@@ -108,6 +108,12 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXmlSimpleReaderPrivate'
 
+  #  What C++ makes a QXmlSimpleReaderPrivate of, unasked, where a
+  #  QXmlSimpleReaderPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QXmlSimpleReaderPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QXmlSimpleReader',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -121,7 +127,7 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def entityExist(self, a0: str) -> bool:
+  def entityExist(self, e: str) -> bool:
     """
     Calls Qt's 'bool QXmlSimpleReaderPrivate::entityExist(const QString &a0)
     const'.
@@ -132,12 +138,12 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    e : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QXmlSimpleReaderPrivate::entityExist(const QString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK23QXmlSimpleReaderPrivate11entityExistERK7QString', a0,
+        'ritual_ZNK23QXmlSimpleReaderPrivate11entityExistERK7QString', e,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +382,7 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str, str, bool)
-  def insertXmlRef(self, a0: str, a1: str, a2: bool) -> bool:
+  def insertXmlRef(self, data: str, name: str, inLiteral: bool) -> bool:
     """
     Calls Qt's 'bool QXmlSimpleReaderPrivate::insertXmlRef(const QString &a0,
     const QString &a1, bool a2)'.
@@ -387,20 +393,20 @@ class QXmlSimpleReaderPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    data : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : bool
+    inLiteral : bool
       Passed on as it is.
     """
     #  bool QXmlSimpleReaderPrivate::insertXmlRef(const QString &a0, const
     #      QString &a1, bool a2)
     return self.uglySide.call(
         'ritual_ZN23QXmlSimpleReaderPrivate12insertXmlRefERK7QStringS2_b',
-        a0, a1, a2,
+        data, name, inLiteral,
     )
 
   def reportEndEntities(self) -> bool:

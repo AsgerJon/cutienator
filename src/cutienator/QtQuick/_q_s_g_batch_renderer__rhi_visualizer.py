@@ -52,8 +52,9 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
     other use for it.
   - Qt's 'void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
     QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, bool blendOneOne)': takes a type Python
-    has no way to hand over yet.
+    QRhiShaderResourceBindings *srb, bool blendOneOne)': names
+    'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -320,13 +321,15 @@ class RhiVisualizer(QSGBatchRenderer.Visualizer):
     """
     Qt's 'void QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const
     QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, bool blendOneOne)': takes a type Python
-    has no way to hand over yet.
+    QRhiShaderResourceBindings *srb, bool blendOneOne)': names
+    'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSGBatchRenderer.RhiVisualizer.recordDrawCalls' has no cute "
         "function yet. Qt's 'void "
         "QSGBatchRenderer::RhiVisualizer::recordDrawCalls(const "
         "QList<DrawCall> &drawCalls, QRhiCommandBuffer *cb, "
-        "QRhiShaderResourceBindings *srb, bool blendOneOne)': takes a type "
-        "Python has no way to hand over yet.")
+        "QRhiShaderResourceBindings *srb, bool blendOneOne)': names "
+        "'QList<QSGBatchRenderer::RhiVisualizer::DrawCall>', which has no "
+        "cute class yet.")

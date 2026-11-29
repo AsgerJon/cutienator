@@ -10,13 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QProtobufMessage
 else:
@@ -40,9 +41,9 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtProtobufPrivate::QProtobufLazyMessagePointerBase
-  that has a ritual and that Python can call so far, 3 names in all:
-  'message', 'setMessage', '__bool__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  that has a ritual and that Python can call so far, 4 names in all:
+  'message', 'setMessage', 'swap', '__bool__'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +58,6 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtProtobufPrivate::QProtobufLazyMessagePointerBase::
     ~QProtobufLazyMessagePointerBase()': the destructor: Python never removes
     a C++ QtProtobufPrivate::QProtobufLazyMessagePointerBase.
-  - Qt's 'void QtProtobufPrivate::QProtobufLazyMessagePointerBase::swap(
-    QProtobufLazyMessagePointerBase &other)': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
@@ -79,9 +77,6 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++
     QtProtobufPrivate::QProtobufLazyMessagePointerBase.
-  - Each name of Qt's QtProtobufPrivate::QProtobufLazyMessagePointerBase that
-    has no cute function yet, 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,16 +249,27 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QProtobufLazyMessagePointerBase) -> None:
     """
-    Qt's 'void QtProtobufPrivate::QProtobufLazyMessagePointerBase::swap(
-    QProtobufLazyMessagePointerBase &other)': takes a type Python has no way
-    to hand over yet.
+    Calls Qt's 'void
+    QtProtobufPrivate::QProtobufLazyMessagePointerBase::swap(
+    QProtobufLazyMessagePointerBase &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobuflazymessagepointerbase.html
+
+    Parameters
+    ----------
+
+    other : QProtobufLazyMessagePointerBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QtProtobufPrivate.QProtobufLazyMessagePointerBase.swap' has no "
-        "cute function yet. Qt's 'void "
-        "QtProtobufPrivate::QProtobufLazyMessagePointerBase::swap(QProtobufL"
-        "azyMessagePointerBase &other)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QtProtobufPrivate::QProtobufLazyMessagePointerBase::swap(
+    #      QProtobufLazyMessagePointerBase &other)
+    self.uglySide.call(
+        'ritual_ZN17QtProtobufPrivate31QProtobufLazyMessagePointerBase4swap'
+        'ERS0_',
+        self._addressOf(other),
+    )

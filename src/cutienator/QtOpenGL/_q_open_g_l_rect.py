@@ -77,6 +77,12 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLRect'
 
+  #  What C++ makes a QOpenGLRect of, unasked, where a QOpenGLRect is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QOpenGLRect is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QRectF',)
+
   #  Qt's '~QOpenGLRect()'. Naming it makes this a value class: Python owns
   #  every C++ QOpenGLRect behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QOpenGLRectD1Ev'

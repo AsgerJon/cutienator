@@ -24,6 +24,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QIdentityProxyModelPrivate = WAIT['QIdentityProxyModelPrivate']
   QItemSelection = WAIT['QItemSelection']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
@@ -53,7 +54,7 @@ class QIdentityProxyModel(QAbstractProxyModel):
   'insertRows', 'removeColumns', 'removeRows', 'moveRows', 'moveColumns',
   'handleSourceLayoutChanges', 'handleSourceDataChanges',
   'setHandleSourceLayoutChanges', 'setHandleSourceDataChanges', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class QIdentityProxyModel(QAbstractProxyModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QIdentityProxyModel::~QIdentityProxyModel()': the destructor:
     Python never removes a C++ QIdentityProxyModel.
-  - Qt's 'QIdentityProxyModel::QIdentityProxyModel(QIdentityProxyModelPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QIdentityProxyModelPrivate *QIdentityProxyModel::d_func()
     const': takes in Python what 'QIdentityProxyModelPrivate
     *QIdentityProxyModel::d_func()' takes.
@@ -656,7 +655,7 @@ class QIdentityProxyModel(QAbstractProxyModel):
     self.uglySide.call(ritual, self._addressOf(sourceModel))
 
   @overload(bool)
-  def setHandleSourceLayoutChanges(self, a0: bool) -> None:
+  def setHandleSourceLayoutChanges(self, b: bool) -> None:
     """
     Calls Qt's 'void QIdentityProxyModel::setHandleSourceLayoutChanges(bool
     a0)'.
@@ -667,16 +666,16 @@ class QIdentityProxyModel(QAbstractProxyModel):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QIdentityProxyModel::setHandleSourceLayoutChanges(bool a0)
     self.uglySide.call(
-        'ritual_ZN19QIdentityProxyModel28setHandleSourceLayoutChangesEb', a0,
+        'ritual_ZN19QIdentityProxyModel28setHandleSourceLayoutChangesEb', b,
     )
 
   @overload(bool)
-  def setHandleSourceDataChanges(self, a0: bool) -> None:
+  def setHandleSourceDataChanges(self, b: bool) -> None:
     """
     Calls Qt's 'void QIdentityProxyModel::setHandleSourceDataChanges(bool
     a0)'.
@@ -687,12 +686,12 @@ class QIdentityProxyModel(QAbstractProxyModel):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QIdentityProxyModel::setHandleSourceDataChanges(bool a0)
     self.uglySide.call(
-        'ritual_ZN19QIdentityProxyModel26setHandleSourceDataChangesEb', a0,
+        'ritual_ZN19QIdentityProxyModel26setHandleSourceDataChangesEb', b,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,6 +729,40 @@ class QIdentityProxyModel(QAbstractProxyModel):
     self._noteCreation(QIdentityProxyModel, lambda: Rituals.call(
         'ritual_ZN19QIdentityProxyModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QIdentityProxyModelPrivate, QObject)
+  @overload(QIdentityProxyModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QIdentityProxyModelPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QIdentityProxyModel::QIdentityProxyModel(QIdentityProxyModelPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qidentityproxymodel.html#QIdentityProxyModel
+
+    Parameters
+    ----------
+
+    dd : QIdentityProxyModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QIdentityProxyModel::QIdentityProxyModel(QIdentityProxyModelPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QIdentityProxyModel, lambda: Rituals.call(
+        'ritual_ZN19QIdentityProxyModelC1ER26QIdentityProxyModelPrivateP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

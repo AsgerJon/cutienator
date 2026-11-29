@@ -107,7 +107,7 @@ class QGfxSourceProxyME(QQuickItem):
   @staticmethod
   @overload(QQuickItem)
   @overload(NoneType)
-  def findLayer(a0: Optional[QQuickItem]) -> Optional[QObject]:
+  def findLayer(item: Optional[QQuickItem]) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QGfxSourceProxyME::findLayer(QQuickItem *a0)'.
 
@@ -116,7 +116,7 @@ class QGfxSourceProxyME(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -130,7 +130,7 @@ class QGfxSourceProxyME(QQuickItem):
     #  QObject *QGfxSourceProxyME::findLayer(QQuickItem *a0)
     address = Rituals.call(
         'ritual_ZN17QGfxSourceProxyME9findLayerEP10QQuickItem',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(item),
     )
     return QObject._cuteAt(address)
 

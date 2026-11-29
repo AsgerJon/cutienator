@@ -12,6 +12,7 @@ QV4::ArgumentsObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,18 +41,16 @@ class ArgumentsObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::ArgumentsObject that has a ritual and that
-  Python can call so far, 13 names in all: '__dataTest', 'd_unchecked', 'd',
-  'context', 'fullyCreated', 'virtualDefineOwnProperty', 'virtualPut',
-  'virtualDeleteProperty', 'virtualGetOwnProperty', 'virtualGetLength',
-  'fullyCreate', 'isMapped', 'removeMapping'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 14 names in all: '__dataTest', 'd_unchecked', 'd',
+  'context', 'fullyCreated', 'virtualDefineOwnProperty', 'virtualGet',
+  'virtualPut', 'virtualDeleteProperty', 'virtualGetOwnProperty',
+  'virtualGetLength', 'fullyCreate', 'isMapped', 'removeMapping'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ReturnedValue QV4::ArgumentsObject::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
   - Qt's 'OwnPropertyKeyIterator
     *QV4::ArgumentsObject::virtualOwnPropertyKeys(const Object *m, Value
     *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
@@ -140,6 +139,55 @@ class ArgumentsObject(QV4.Object):
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
         CuteMixin._addressOf(desc), CuteMixin._valueOf(attrs),
     )
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::ArgumentsObject::virtualGet(const Managed
+    *m, PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-argumentsobject.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::ArgumentsObject::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV415ArgumentsObject10virtualGetEPKNS_7ManagedENS_11Prop'
+        'ertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)

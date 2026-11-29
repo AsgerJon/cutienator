@@ -58,11 +58,11 @@ class MinOverlapPlacer(QMdi.Placer):
   ------------------------------------------
 
   - Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect
-    &domain, const QList<QRect> &rects, QList<QRect> &source)': takes a type
-    Python has no way to hand over yet.
+    &domain, const QList<QRect> &rects, QList<QRect> &source)': names
+    'QList<QRect>', which has no cute class yet.
   - Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
-    &domain, QList<QRect> &source)': takes a type Python has no way to hand
-    over yet.
+    &domain, QList<QRect> &source)': names 'QList<QRect>', which has no cute
+    class yet.
   - Qt's 'QMdi::MinOverlapPlacer::~MinOverlapPlacer()': the destructor:
     Python removes its C++ QMdi::MinOverlapPlacer by it, and has no other use
     for it.
@@ -345,24 +345,24 @@ class MinOverlapPlacer(QMdi.Placer):
   def findBestPlacement(*__, **_) -> Never:
     """
     Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect
-    &domain, const QList<QRect> &rects, QList<QRect> &source)': takes a type
-    Python has no way to hand over yet.
+    &domain, const QList<QRect> &rects, QList<QRect> &source)': names
+    'QList<QRect>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMdi.MinOverlapPlacer.findBestPlacement' has no cute function "
         "yet. Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const "
         "QRect &domain, const QList<QRect> &rects, QList<QRect> &source)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<QRect>', which has no cute class yet.")
 
   @staticmethod
   def findNonInsiders(*__, **_) -> Never:
     """
     Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
-    &domain, QList<QRect> &source)': takes a type Python has no way to hand
-    over yet.
+    &domain, QList<QRect> &source)': names 'QList<QRect>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QMdi.MinOverlapPlacer.findNonInsiders' has no cute function yet. "
         "Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const "
-        "QRect &domain, QList<QRect> &source)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRect &domain, QList<QRect> &source)': names 'QList<QRect>', which "
+        "has no cute class yet.")

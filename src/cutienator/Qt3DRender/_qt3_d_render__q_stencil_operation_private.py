@@ -17,11 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import Qt3DRender
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QStencilOperationPrivate(Qt3DRender.QRenderStatePrivate):
@@ -36,8 +34,9 @@ class QStencilOperationPrivate(Qt3DRender.QRenderStatePrivate):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QStencilOperationPrivate yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  Every function of Qt's Qt3DRender::QStencilOperationPrivate that has a
+  ritual and that Python can call so far, 1 name in all: 'fillData'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,9 +44,6 @@ class QStencilOperationPrivate(Qt3DRender.QRenderStatePrivate):
   - Qt's 'Qt3DRender::QStencilOperationPrivate::~QStencilOperationPrivate()':
     the destructor: Python never removes a C++
     Qt3DRender::QStencilOperationPrivate.
-  - Qt's 'void
-    Qt3DRender::QStencilOperationPrivate::fillData(QStencilOperationData
-    &data) const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -60,9 +56,6 @@ class QStencilOperationPrivate(Qt3DRender.QRenderStatePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QStencilOperationPrivate.
-  - Each name of Qt's Qt3DRender::QStencilOperationPrivate that has no cute
-    function yet, 'fillData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,15 +138,27 @@ class QStencilOperationPrivate(Qt3DRender.QRenderStatePrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def fillData(*__, **_) -> Never:
+  @overload(WAIT['Qt3DRender.QStencilOperationData'])
+  def fillData(self, data: Qt3DRender.QStencilOperationData) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     Qt3DRender::QStencilOperationPrivate::fillData(QStencilOperationData
-    &data) const': takes a type Python has no way to hand over yet.
+    &data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciloperationprivate.html#fillData
+
+    Parameters
+    ----------
+
+    data : Qt3DRender.QStencilOperationData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QStencilOperationPrivate.fillData' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::QStencilOperationPrivate::fillData(QStencilOperationDat"
-        "a &data) const': takes a type Python has no way to hand over yet.")
+    #  void Qt3DRender::QStencilOperationPrivate::fillData(
+    #      QStencilOperationData &data) const
+    self.uglySide.call(
+        'ritual_ZNK10Qt3DRender24QStencilOperationPrivate8fillDataERNS_21QS'
+        'tencilOperationDataE',
+        self._addressOf(data),
+    )

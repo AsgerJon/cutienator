@@ -67,12 +67,12 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTextLayout::~QTextLayout()': the destructor: Python never removes
     a C++ QTextLayout.
   - Qt's 'void QTextLayout::setFormats(const QList<FormatRange> &overrides)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'QList<FormatRange> QTextLayout::formats() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QTextLayout::draw(QPainter *p, const QPointF &pos, const
-    QList<FormatRange> &selections, const QRectF &clip) const': takes a type
-    Python has no way to hand over yet.
+    QList<FormatRange> &selections, const QRectF &clip) const': names
+    'QList<QTextLayout::FormatRange>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -303,6 +303,12 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextLayout'
+
+  #  What C++ makes a QTextLayout of, unasked, where a QTextLayout is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QTextLayout is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('str', 'QTextBlock', 'QTextEngine',)
 
   #  Fallback Variables
 
@@ -1188,14 +1194,14 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   def draw(*__, **_) -> Never:
     """
     Qt's 'void QTextLayout::draw(QPainter *p, const QPointF &pos, const
-    QList<FormatRange> &selections, const QRectF &clip) const': takes a type
-    Python has no way to hand over yet.
+    QList<FormatRange> &selections, const QRectF &clip) const': names
+    'QList<QTextLayout::FormatRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextLayout.draw' has no cute function yet. Qt's 'void "
         "QTextLayout::draw(QPainter *p, const QPointF &pos, const "
-        "QList<FormatRange> &selections, const QRectF &clip) const': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<FormatRange> &selections, const QRectF &clip) const': names "
+        "'QList<QTextLayout::FormatRange>', which has no cute class yet.")
 
   @staticmethod
   def formats(*__, **_) -> Never:
@@ -1212,9 +1218,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   def setFormats(*__, **_) -> Never:
     """
     Qt's 'void QTextLayout::setFormats(const QList<FormatRange> &overrides)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QTextLayout::FormatRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextLayout.setFormats' has no cute function yet. Qt's 'void "
         "QTextLayout::setFormats(const QList<FormatRange> &overrides)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<QTextLayout::FormatRange>', which has no cute class "
+        "yet.")

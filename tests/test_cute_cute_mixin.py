@@ -8,6 +8,7 @@ ritual, and the functions of a program that Qt calls itself.
 from __future__ import annotations
 
 import ctypes
+import gc
 import sys
 import types
 import weakref
@@ -358,6 +359,56 @@ class TestCuteCuteMixin(BaseTest):
     self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
     self.assertIs(self._made(_Watched).uglySide.isWatched(), True)
 
+  def test_a_qobject_made_with_a_parent_is_kept(self) -> None:
+    """A QObject made with a parent is held by Qt: its cute side lives
+    until Qt removes the C++ object."""
+    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    self.calls.answers[Ugly.__parent_ritual__] = self._address()
+    with mock.patch.object(Ugly, '__kept_uglies__', dict()):
+      cute = self._made(_Watched)
+      ugly = cute.uglySide
+      self.assertIs(ugly.isKept(), True)
+      held = weakref.ref(cute)
+      del cute
+      gc.collect()
+      self.assertIsNotNone(held())
+      self.calls.answers[Ugly.__watch_ask_ritual__] = True
+      Ugly.releaseGone()
+      gc.collect()
+      self.assertIsNone(held())
+
+  def test_a_qobject_python_alone_holds_goes_with_it(self) -> None:
+    """A QObject made without a parent is removed by 'deleteLater' when
+    the program lets go of it."""
+    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    cute = self._made(_Watched)
+    address = cute.uglySide.getAddress()
+    self.assertIs(cute.uglySide.isKept(), False)
+    del cute
+    gc.collect()
+    self.assertIn((Ugly.__remove_ritual__, address), self.calls.seen)
+
+  def test_the_first_qobject_sets_the_end(self) -> None:
+    """The first QObject made sets the removals Qt has not got to, to
+    run as Python ends; later ones do not again."""
+    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    with mock.patch.object(CuteMixin, '__finish_noted__', False), \
+        mock.patch('atexit.register') as register:
+      first, second = self._made(_Watched), self._made(_Watched)
+      register.assert_called_once_with(CuteMixin._finishDeletes)
+      self.assertIs(CuteMixin.__finish_noted__, True)
+
+  def test_the_removals_left_as_python_ends(self) -> None:
+    """With no application nothing is run; with one, Qt removes what
+    'deleteLater' left."""
+    application = CuteMixin.__application_ritual__
+    posted = CuteMixin.__posted_ritual__
+    CuteMixin._finishDeletes()
+    self.assertEqual(self.calls.names(), [application])
+    self.calls.answers[application] = self._address()
+    CuteMixin._finishDeletes()
+    self.assertEqual(self.calls.seen[-1], (posted, None, 52))
+
   def test_made_with_the_constructor_of_another_class(self) -> None:
     """An object of a class of Qt made by the constructor of the class
     it is built on is refused; a class of a program, or one of no
@@ -661,10 +712,13 @@ class TestCuteCuteMixin(BaseTest):
     """Has the made-up meta objects say the class names given, each
     built on the next, the last on none."""
     metas = [self._address() for _ in names]
-    byMeta = dict(zip(metas, names))
+    #  The ritual gives the address of the name as C has it.
+    self.names = {meta: ctypes.create_string_buffer(name.encode())
+                  for meta, name in zip(metas, names)}
     after = dict(zip(metas, [*metas[1:], 0]))
     self.calls.answers[_META] = lambda at: metas[0]
-    self.calls.answers[_NAME] = lambda meta: byMeta[meta].encode()
+    self.calls.answers[_NAME] = lambda meta: ctypes.addressof(
+        self.names[meta])
     self.calls.answers[_SUPER] = lambda meta: after[meta]
 
   def test_the_real_class_of_a_qobject(self) -> None:

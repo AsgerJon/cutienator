@@ -38,8 +38,8 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QV4::ReturnedValue QQmlScriptData::scriptValueForContext(const
-    QQmlRefPointer<QQmlContextData> &parentCtxt)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &parentCtxt)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>
     QQmlScriptData::compilationUnit() const': gives a type Python has no way
     to take yet.
@@ -186,12 +186,12 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
   def scriptValueForContext(*__, **_) -> Never:
     """
     Qt's 'QV4::ReturnedValue QQmlScriptData::scriptValueForContext(const
-    QQmlRefPointer<QQmlContextData> &parentCtxt)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &parentCtxt)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlScriptData.scriptValueForContext' has no cute function yet. "
         "Qt's 'QV4::ReturnedValue "
         "QQmlScriptData::scriptValueForContext(const "
-        "QQmlRefPointer<QQmlContextData> &parentCtxt)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &parentCtxt)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")

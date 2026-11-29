@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -45,24 +46,21 @@ class QPointerEvent(QInputEvent):
   -----------
 
   Every function of Qt's QPointerEvent that has a ritual and that Python can
-  call so far, 18 names in all: 'clone', 'pointingDevice', 'pointerType',
-  'setTimestamp', 'pointCount', 'points', 'pointById', 'allPointsGrabbed',
-  'isBeginEvent', 'isUpdateEvent', 'isEndEvent', 'allPointsAccepted',
-  'setAccepted', 'exclusiveGrabber', 'setExclusiveGrabber',
-  'clearPassiveGrabbers', 'addPassiveGrabber', 'removePassiveGrabber'. It can
-  be made from Python, in 1 way; see '__init__'.
+  call so far, 19 names in all: 'clone', 'pointingDevice', 'pointerType',
+  'setTimestamp', 'pointCount', 'point', 'points', 'pointById',
+  'allPointsGrabbed', 'isBeginEvent', 'isUpdateEvent', 'isEndEvent',
+  'allPointsAccepted', 'setAccepted', 'exclusiveGrabber',
+  'setExclusiveGrabber', 'clearPassiveGrabbers', 'addPassiveGrabber',
+  'removePassiveGrabber'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPointerEvent::QPointerEvent(const QPointerEvent &a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QPointerEvent &QPointerEvent::operator=(const QPointerEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPointerEvent::~QPointerEvent()': the destructor: Python never
     removes a C++ QPointerEvent.
-  - Qt's 'QEventPoint &QPointerEvent::point(qsizetype i)': gives a type
-    Python has no way to take yet.
   - Qt's 'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
     QEventPoint &point) const': gives a type Python has no way to take yet.
   - Qt's 'QPointerEvent::QPointerEvent(Type type, SinglePointEventTag a1,
@@ -86,8 +84,8 @@ class QPointerEvent(QInputEvent):
     is as in C++.
   - Python never removes the C++ QPointerEvent.
   - Each name of Qt's QPointerEvent that has no cute function yet,
-    'passiveGrabbers', 'point', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'passiveGrabbers', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,6 +404,26 @@ class QPointerEvent(QInputEvent):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __init__(self, a0: QPointerEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QPointerEvent::QPointerEvent(const
+    QPointerEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#QPointerEvent
+
+    Parameters
+    ----------
+
+    a0 : QPointerEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPointerEvent::QPointerEvent(const QPointerEvent &a0)
+    self._noteCreation(QPointerEvent, lambda: Rituals.call(
+        'ritual_ZN13QPointerEventC1ERKS_', self._addressOf(a0),
+    ))
+
   @overload(
       QEvent.Type, QPointingDevice, Qt.KeyboardModifiers, QList[QEventPoint],
   )
@@ -470,6 +488,31 @@ class QPointerEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def point(self, i: int) -> Optional[QEventPoint]:
+    """
+    Calls Qt's 'QEventPoint &QPointerEvent::point(qsizetype i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointerevent.html#point
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QEventPoint]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QEventPoint &QPointerEvent::point(qsizetype i)
+    address = self.uglySide.call('ritual_ZN13QPointerEvent5pointEx', i)
+    from . import QEventPoint
+    return QEventPoint._cuteAt(address)
 
   @overload(int)
   def pointById(self, id: int) -> Optional[QEventPoint]:
@@ -595,14 +638,3 @@ class QPointerEvent(QInputEvent):
         "'QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const "
         "QEventPoint &point) const': gives a type Python has no way to take "
         "yet.")
-
-  @staticmethod
-  def point(*__, **_) -> Never:
-    """
-    Qt's 'QEventPoint &QPointerEvent::point(qsizetype i)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPointerEvent.point' has no cute function yet. Qt's 'QEventPoint "
-        "&QPointerEvent::point(qsizetype i)': gives a type Python has no "
-        "way to take yet.")

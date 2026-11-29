@@ -24,10 +24,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4, QVector3D
+  from . import Q3DCamera
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  Q3DCamera = WAIT['Q3DCamera']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QVector3D = WAIT['QVector3D']
 
@@ -44,7 +46,7 @@ class Q3DCameraPrivate(QObject):
   -----------
 
   Every function of Qt's Q3DCameraPrivate that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'setXRotation',
+  can call so far, 18 names in all: 'metaObject', 'sync', 'setXRotation',
   'setYRotation', 'minXRotation', 'minYRotation', 'maxXRotation',
   'maxYRotation', 'viewMatrix', 'isViewMatrixAutoUpdateEnabled',
   'setBaseOrientation', 'calculatePositionRelativeToCamera',
@@ -62,8 +64,6 @@ class Q3DCameraPrivate(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DCameraPrivate::~Q3DCameraPrivate()': the destructor: Python
     never removes a C++ Q3DCameraPrivate.
-  - Qt's 'void Q3DCameraPrivate::sync(Q3DCamera &other)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -88,8 +88,8 @@ class Q3DCameraPrivate(QObject):
   - Each name of Qt's Q3DCameraPrivate that has no cute function yet,
     '__init__', 'setMaxXRotation', 'setMaxYRotation', 'setMinXRotation',
     'setMinYRotation', 'setViewMatrix', 'setViewMatrixAutoUpdateEnabled',
-    'sync', 'updateViewMatrix', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'updateViewMatrix', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +380,26 @@ class Q3DCameraPrivate(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(Q3DCamera)
+  def sync(self, other: Q3DCamera) -> None:
+    """
+    Calls Qt's 'void Q3DCameraPrivate::sync(Q3DCamera &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dcameraprivate.html#sync
+
+    Parameters
+    ----------
+
+    other : Q3DCamera
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Q3DCameraPrivate::sync(Q3DCamera &other)
+    self.uglySide.call(
+        'ritual_ZN16Q3DCameraPrivate4syncER9Q3DCamera',
+        self._addressOf(other),
+    )
+
   @overload(float)
   def minXRotationChanged(self, rotation: float) -> None:
     """
@@ -587,17 +607,6 @@ class Q3DCameraPrivate(QObject):
         "leans on 'Q3DCameraPrivate::viewMatrixAutoUpdateChanged(bool)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def sync(*__, **_) -> Never:
-    """
-    Qt's 'void Q3DCameraPrivate::sync(Q3DCamera &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Q3DCameraPrivate.sync' has no cute function yet. Qt's 'void "
-        "Q3DCameraPrivate::sync(Q3DCamera &other)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def updateViewMatrix(*__, **_) -> Never:

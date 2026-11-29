@@ -144,6 +144,13 @@ class HorizontalPercentBarChartItem(AbstractBarChartItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'HorizontalPercentBarChartItem'
 
+  #  What C++ makes a HorizontalPercentBarChartItem of, unasked, where a
+  #  HorizontalPercentBarChartItem is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a HorizontalPercentBarChartItem is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QAbstractBarSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

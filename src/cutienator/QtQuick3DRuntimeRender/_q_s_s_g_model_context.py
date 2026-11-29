@@ -36,8 +36,8 @@ class QSSGModelContext(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGModelContext::QSSGModelContext(const QSSGRenderModel &inModel,
     const QMatrix4x4 &globalTransform, const QMatrix3x3 &inNormalMatrix,
-    const QSSGRenderMvpArray &inModelViewProjections)': takes a type Python
-    has no way to hand over yet.
+    const QSSGRenderMvpArray &inModelViewProjections)': names 'QMatrix3x3',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,16 +105,16 @@ class QSSGModelContext(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSSGModelContext::QSSGModelContext(const QSSGRenderModel &inModel,
     const QMatrix4x4 &globalTransform, const QMatrix3x3 &inNormalMatrix,
-    const QSSGRenderMvpArray &inModelViewProjections)': takes a type Python
-    has no way to hand over yet.
+    const QSSGRenderMvpArray &inModelViewProjections)': names 'QMatrix3x3',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGModelContext.__init__' has no cute function yet. Qt's "
         "'QSSGModelContext::QSSGModelContext(const QSSGRenderModel "
         "&inModel, const QMatrix4x4 &globalTransform, const QMatrix3x3 "
         "&inNormalMatrix, const QSSGRenderMvpArray "
-        "&inModelViewProjections)': takes a type Python has no way to hand "
-        "over yet.")
+        "&inModelViewProjections)': names 'QMatrix3x3', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

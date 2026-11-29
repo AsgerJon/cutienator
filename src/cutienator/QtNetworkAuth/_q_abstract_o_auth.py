@@ -76,13 +76,13 @@ class QAbstractOAuth(QObject):
   - Qt's 'ModifyParametersFunction QAbstractOAuth::modifyParametersFunction()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QAbstractOAuth::setModifyParametersFunction(const
-    ModifyParametersFunction &modifyParametersFunction)': takes a type Python
-    has no way to hand over yet.
+    ModifyParametersFunction &modifyParametersFunction)': names
+    'QAbstractOAuth::ModifyParametersFunction', which has no cute class yet.
   - Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
     type Python has no way to hand over yet.
   - Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
-    const QMultiMap<QString, QVariant> &parameters)': takes a type Python has
-    no way to hand over yet.
+    const QMultiMap<QString, QVariant> &parameters)': names
+    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'const QAbstractOAuthPrivate *QAbstractOAuth::d_func() const': takes
     in Python what 'QAbstractOAuthPrivate *QAbstractOAuth::d_func()' takes.
 
@@ -1195,24 +1195,25 @@ class QAbstractOAuth(QObject):
   def resourceOwnerAuthorization(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
-    const QMultiMap<QString, QVariant> &parameters)': takes a type Python has
-    no way to hand over yet.
+    const QMultiMap<QString, QVariant> &parameters)': names
+    'QMultiMap<QString, QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth.resourceOwnerAuthorization' has no cute function "
         "yet. Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const "
-        "QUrl &url, const QMultiMap<QString, QVariant> &parameters)': takes "
-        "a type Python has no way to hand over yet.")
+        "QUrl &url, const QMultiMap<QString, QVariant> &parameters)': names "
+        "'QMultiMap<QString, QVariant>', which has no cute class yet.")
 
   @staticmethod
   def setModifyParametersFunction(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth::setModifyParametersFunction(const
-    ModifyParametersFunction &modifyParametersFunction)': takes a type Python
-    has no way to hand over yet.
+    ModifyParametersFunction &modifyParametersFunction)': names
+    'QAbstractOAuth::ModifyParametersFunction', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth.setModifyParametersFunction' has no cute function "
         "yet. Qt's 'void QAbstractOAuth::setModifyParametersFunction(const "
-        "ModifyParametersFunction &modifyParametersFunction)': takes a type "
-        "Python has no way to hand over yet.")
+        "ModifyParametersFunction &modifyParametersFunction)': names "
+        "'QAbstractOAuth::ModifyParametersFunction', which has no cute "
+        "class yet.")

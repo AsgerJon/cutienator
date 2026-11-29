@@ -65,11 +65,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   - Qt's 'QOAuth2AuthorizationCodeFlow::~QOAuth2AuthorizationCodeFlow()': the
     destructor: Python never removes a C++ QOAuth2AuthorizationCodeFlow.
   - Qt's 'QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
-    QMultiMap<QString, QVariant> &parameters)': takes a type Python has no
-    way to hand over yet.
+    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
+    QVariant>', which has no cute class yet.
   - Qt's 'void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const
-    QUrl &url, const QMultiMap<QString, QVariant> &parameters)': takes a type
-    Python has no way to hand over yet.
+    QUrl &url, const QMultiMap<QString, QVariant> &parameters)': names
+    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'const QOAuth2AuthorizationCodeFlowPrivate
     *QOAuth2AuthorizationCodeFlow::d_func() const': takes in Python what
     'QOAuth2AuthorizationCodeFlowPrivate
@@ -662,12 +662,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   def buildAuthenticateUrl(*__, **_) -> Never:
     """
     Qt's 'QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
-    QMultiMap<QString, QVariant> &parameters)': takes a type Python has no
-    way to hand over yet.
+    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
+    QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOAuth2AuthorizationCodeFlow.buildAuthenticateUrl' has no cute "
         "function yet. Qt's 'QUrl "
         "QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const "
-        "QMultiMap<QString, QVariant> &parameters)': takes a type Python "
-        "has no way to hand over yet.")
+        "QMultiMap<QString, QVariant> &parameters)': names "
+        "'QMultiMap<QString, QVariant>', which has no cute class yet.")

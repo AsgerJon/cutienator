@@ -44,12 +44,13 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'uint64_t
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-    QRtAudioEngineVoice &arg)': takes a type Python has no way to hand over
-    yet.
+    QRtAudioEngineVoice &arg)': names
+    'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute class yet.
   - Qt's 'uint64_t
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-    std::shared_ptr<QRtAudioEngineVoice> &arg)': takes a type Python has no
-    way to hand over yet.
+    std::shared_ptr<QRtAudioEngineVoice> &arg)': names
+    'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which has no
+    cute class yet.
   - Qt's 'QtMultimediaPrivate::QRtAudioEngineVoiceCompare::
     ~QRtAudioEngineVoiceCompare()': the destructor: Python removes its C++
     QtMultimediaPrivate::QRtAudioEngineVoiceCompare by it, and has no other
@@ -151,12 +152,14 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'uint64_t
       QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-      QRtAudioEngineVoice &arg)': takes a type Python has no way to hand over
+      QRtAudioEngineVoice &arg)': names
+      'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute class
       yet.
     - Qt's 'uint64_t
       QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const
-      std::shared_ptr<QRtAudioEngineVoice> &arg)': takes a type Python has no
-      way to hand over yet.
+      std::shared_ptr<QRtAudioEngineVoice> &arg)': names
+      'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which has
+      no cute class yet.
     - Qt's 'uint64_t
       QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(VoiceId arg)':
       takes or gives a number that is not equally wide on every system:
@@ -166,11 +169,13 @@ class QRtAudioEngineVoiceCompare(CuteMixin, metaclass=MetaCute):
         "'QtMultimediaPrivate.QRtAudioEngineVoiceCompare.getId' has no cute "
         "function yet. Qt's 'uint64_t "
         "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const "
-        "QRtAudioEngineVoice &arg)': takes a type Python has no way to hand "
-        "over yet. Qt's 'uint64_t "
+        "QRtAudioEngineVoice &arg)': names "
+        "'QtMultimediaPrivate::QRtAudioEngineVoice', which has no cute "
+        "class yet. Qt's 'uint64_t "
         "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(const "
-        "std::shared_ptr<QRtAudioEngineVoice> &arg)': takes a type Python "
-        "has no way to hand over yet. Qt's 'uint64_t "
+        "std::shared_ptr<QRtAudioEngineVoice> &arg)': names "
+        "'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngineVoice>', which "
+        "has no cute class yet. Qt's 'uint64_t "
         "QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(VoiceId "
         "arg)': takes or gives a number that is not equally wide on every "
         "system: QtMultimediaPrivate::VoiceId.")

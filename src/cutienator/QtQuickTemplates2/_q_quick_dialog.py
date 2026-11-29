@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from ..QtGui import QAccessible, QPlatformDialogHelper
@@ -29,6 +29,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQuickAbstractButton, QQuickDialogPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickDialogPrivate = WAIT['QQuickDialogPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,8 +62,8 @@ class QQuickDialog(QQuickPopup):
   'helpRequested', 'resultChanged', 'implicitHeaderWidthChanged',
   'implicitHeaderHeightChanged', 'implicitFooterWidthChanged',
   'implicitFooterHeightChanged', 'itemChange', 'accessibleRole',
-  'accessibilityActiveChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'accessibilityActiveChanged', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +76,6 @@ class QQuickDialog(QQuickPopup):
     own inner workings.
   - Qt's 'QQuickDialog::~QQuickDialog()': the destructor: Python never
     removes a C++ QQuickDialog.
-  - Qt's 'QQuickDialog::QQuickDialog(QQuickDialogPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickDialogPrivate *QQuickDialog::d_func() const': takes in
     Python what 'QQuickDialogPrivate *QQuickDialog::d_func()' takes.
 
@@ -581,6 +584,37 @@ class QQuickDialog(QQuickPopup):
     self._noteCreation(QQuickDialog, lambda: Rituals.call(
         'ritual_ZN12QQuickDialogC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickDialogPrivate, QObject)
+  @overload(QQuickDialogPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickDialogPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDialog::QQuickDialog(QQuickDialogPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdialog.html#QQuickDialog
+
+    Parameters
+    ----------
+
+    dd : QQuickDialogPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickDialog::QQuickDialog(QQuickDialogPrivate &dd, QObject *parent)
+    self._noteCreation(QQuickDialog, lambda: Rituals.call(
+        'ritual_ZN12QQuickDialogC1ER19QQuickDialogPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,6 +150,12 @@ class QQuickRectangle(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRectangle'
 
+  #  What C++ makes a QQuickRectangle of, unasked, where a QQuickRectangle is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickRectangle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -273,7 +279,7 @@ class QQuickRectangle(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QColor)
-  def setColor(self, a0: QColor) -> None:
+  def setColor(self, c: QColor) -> None:
     """
     Calls Qt's 'void QQuickRectangle::setColor(const QColor &a0)'.
 
@@ -282,13 +288,13 @@ class QQuickRectangle(QQuickItem):
     Parameters
     ----------
 
-    a0 : QColor
+    c : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
     #  void QQuickRectangle::setColor(const QColor &a0)
     self.uglySide.call(
-        'ritual_ZN15QQuickRectangle8setColorERK6QColor', self._valueOf(a0),
+        'ritual_ZN15QQuickRectangle8setColorERK6QColor', self._valueOf(c),
     )
 
   @overload(QJSValue)
@@ -606,8 +612,8 @@ class QQuickRectangle(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickRectangle::updatePaintNode(QSGNode *a0,
@@ -619,11 +625,11 @@ class QQuickRectangle(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -644,7 +650,7 @@ class QQuickRectangle(QQuickItem):
           'ritual_own_ZN15QQuickRectangle15updatePaintNodeEP7QSGNodePN10QQu'
           'ickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

@@ -76,12 +76,12 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QQuickTextNodeEngine::addText(const QTextBlock &block, const
     QTextCharFormat &charFormat, const QColor &textColor, const
     QVarLengthArray<QTextLayout::FormatRange> &colorChanges, int textPos, int
-    fragmentEnd, int selectionStart, int selectionEnd)': takes a type Python
-    has no way to hand over yet.
+    fragmentEnd, int selectionStart, int selectionEnd)': names
+    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'void QQuickTextNodeEngine::addGlyphsForRanges(const
     QVarLengthArray<QTextLayout::FormatRange> &ranges, int start, int end,
-    int selectionStart, int selectionEnd)': takes a type Python has no way to
-    hand over yet.
+    int selectionStart, int selectionEnd)': names
+    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'void QQuickTextNodeEngine::addTextDecorations(QSpan<const
     TextDecoration> textDecorations, qreal offset, qreal thickness)': takes a
     type Python has no way to hand over yet.
@@ -197,8 +197,9 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       no cute class yet.
     - Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::inOrder(const
       QVarLengthArray<BinaryTreeNode, 16> &binaryTree, QVarLengthArray<int>
-      *sortedIndexes, int currentIndex)': takes a type Python has no way to
-      hand over yet.
+      *sortedIndexes, int currentIndex)': names
+      'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which has
+      no cute class yet.
     - Qt's 'QQuickTextNodeEngine::BinaryTreeNode::~BinaryTreeNode()': the
       destructor: Python removes its C++ QQuickTextNodeEngine::BinaryTreeNode
       by it, and has no other use for it.
@@ -308,16 +309,18 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       """
       Qt's 'void QQuickTextNodeEngine::BinaryTreeNode::inOrder(const
       QVarLengthArray<BinaryTreeNode, 16> &binaryTree, QVarLengthArray<int>
-      *sortedIndexes, int currentIndex)': takes a type Python has no way to
-      hand over yet.
+      *sortedIndexes, int currentIndex)': names
+      'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', which has
+      no cute class yet.
       """
       raise NotImplementedError(
           "'QQuickTextNodeEngine.BinaryTreeNode.inOrder' has no cute "
           "function yet. Qt's 'void "
           "QQuickTextNodeEngine::BinaryTreeNode::inOrder(const "
           "QVarLengthArray<BinaryTreeNode, 16> &binaryTree, "
-          "QVarLengthArray<int> *sortedIndexes, int currentIndex)': takes a "
-          "type Python has no way to hand over yet.")
+          "QVarLengthArray<int> *sortedIndexes, int currentIndex)': names "
+          "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
+          "which has no cute class yet.")
 
     @staticmethod
     def insert(*__, **_) -> Never:
@@ -832,8 +835,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QTextBlock, QPointF, QColor, QColor, int, int, QRectF)
   def addTextBlock(
       self,
-      a0: Optional[QTextDocument],
-      a1: QTextBlock,
+      textDocument: Optional[QTextDocument],
+      block: QTextBlock,
       position: QPointF,
       textColor: QColor,
       anchorColor: QColor,
@@ -853,11 +856,11 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QTextDocument]
+    textDocument : Optional[QTextDocument]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QTextBlock
+    block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
 
@@ -893,9 +896,10 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QQuickTextNodeEngine12addTextBlockEP13QTextDocumentRK10'
         'QTextBlockRK7QPointFRK6QColorSA_iiRK6QRectF',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(position,
-        'QPointF'), self._valueOf(textColor), self._valueOf(anchorColor),
-        selectionStart, selectionEnd, self._valueOf(viewport),
+        self._addressOf(textDocument), self._valueOf(block),
+        self._valueOf(position, 'QPointF'), self._valueOf(textColor),
+        self._valueOf(anchorColor), selectionStart, selectionEnd,
+        self._valueOf(viewport),
     )
 
   @overload(QRectF, float, QTextFrameFormat.BorderStyle, QBrush)
@@ -1228,15 +1232,16 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQuickTextNodeEngine::addGlyphsForRanges(const
     QVarLengthArray<QTextLayout::FormatRange> &ranges, int start, int end,
-    int selectionStart, int selectionEnd)': takes a type Python has no way to
-    hand over yet.
+    int selectionStart, int selectionEnd)': names
+    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTextNodeEngine.addGlyphsForRanges' has no cute function "
         "yet. Qt's 'void QQuickTextNodeEngine::addGlyphsForRanges(const "
         "QVarLengthArray<QTextLayout::FormatRange> &ranges, int start, int "
-        "end, int selectionStart, int selectionEnd)': takes a type Python "
-        "has no way to hand over yet.")
+        "end, int selectionStart, int selectionEnd)': names "
+        "'QVarLengthArray<QTextLayout::FormatRange>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def addText(*__, **_) -> Never:
@@ -1244,8 +1249,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     Qt's 'int QQuickTextNodeEngine::addText(const QTextBlock &block, const
     QTextCharFormat &charFormat, const QColor &textColor, const
     QVarLengthArray<QTextLayout::FormatRange> &colorChanges, int textPos, int
-    fragmentEnd, int selectionStart, int selectionEnd)': takes a type Python
-    has no way to hand over yet.
+    fragmentEnd, int selectionStart, int selectionEnd)': names
+    'QVarLengthArray<QTextLayout::FormatRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTextNodeEngine.addText' has no cute function yet. Qt's 'int "
@@ -1253,7 +1258,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
         "QTextCharFormat &charFormat, const QColor &textColor, const "
         "QVarLengthArray<QTextLayout::FormatRange> &colorChanges, int "
         "textPos, int fragmentEnd, int selectionStart, int selectionEnd)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVarLengthArray<QTextLayout::FormatRange>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def addTextDecorations(*__, **_) -> Never:

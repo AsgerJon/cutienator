@@ -307,7 +307,7 @@ class ExecutionContext(QV4.Managed):
   @overload(NoneType, WAIT['QV4.PropertyKey'])
   def virtualDeleteProperty(
       a0: Optional[QV4.Managed],
-      a1: QV4.PropertyKey,
+      id: QV4.PropertyKey,
   ) -> bool:
     """
     Calls Qt's 'bool QV4::ExecutionContext::virtualDeleteProperty(Managed
@@ -323,7 +323,7 @@ class ExecutionContext(QV4.Managed):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QV4.PropertyKey
+    id : QV4.PropertyKey
       Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
       Python's own.
     """
@@ -332,7 +332,7 @@ class ExecutionContext(QV4.Managed):
     return Rituals.call(
         'ritual_ZN3QV416ExecutionContext21virtualDeletePropertyEPNS_7Manage'
         'dENS_11PropertyKeyE',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(id),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

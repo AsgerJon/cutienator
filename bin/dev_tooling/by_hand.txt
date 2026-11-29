@@ -1026,3 +1026,15 @@ QtCore QAssociativeConstIterator q_associative_const_iterator EDITED the ritual 
 # whose 119 headers are the kit's, byte for byte). RitualTester against
 # the official Linux kit: 137 of 138 files pass; the one is mended here.
 QtWebEngineWidgets QWebEngineViewAccessible q_web_engine_view_accessible EDITED the constructor's ritual and the copy of the constructor are taken out: making one needs the class's table of virtual functions, which Qt's library does not offer, and isValid and child call WebEngine's Chromium side, whose headers Qt does not install, so they cannot be copied
+
+# Cute class files edited by hand, 2026-11-28 and after (his order: "Fix getInt
+# and getText and QImage.bits"). 'ClassGenerator' writes a function
+# raising NotImplementedError for each function of Qt that hands Qt a
+# number to change where it is, as 'bool *ok' (778 such over all
+# parts), or gives 'uchar *' (about 90). The functions named here are
+# written by hand in the cute class file instead, which says so in its
+# first lines; rerunning 'ClassGenerator' must keep them. One to a line:
+#   PART CLASS FILE_STEM EDITED FUNCTIONS REASON
+QtCore QByteArray _q_byte_array EDITED __bytes__,__init__(bytes) every byte of the array, zero bytes too, read from the address 'data' gives for 'size' bytes; an array made of a Python 'bytes' by 'QByteArray(const char *, qsizetype)' (2026-11-29, gap 9 of tmp/gaps_20261129.md)
+QtGui QImage _q_image EDITED bits calls 'uchar *QImage::bits()' and gives its sizeInBytes bytes as a writable memoryview, which holds the image
+QtMultimedia QAudioBuffer _q_audio_buffer EDITED data calls 'void *QAudioBuffer::data()' and gives its byteCount bytes as a writable memoryview, which holds the buffer

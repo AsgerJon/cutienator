@@ -7,6 +7,7 @@ QVariant binding of the Qt C++
 #  QtCore/qvariant.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,10 +19,10 @@ from ..occult import Rituals
 from . import QHash, QList, QMap, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QBitArray, QByteArray, QChar, QDate, QDateTime, QDebug
-  from . import QEasingCurve, QJsonArray, QJsonDocument, QJsonObject
+  from . import QBitArray, QByteArray, QChar, QDataStream, QDate, QDateTime
+  from . import QDebug, QEasingCurve, QJsonArray, QJsonDocument, QJsonObject
   from . import QJsonValue, QLatin1String, QLine, QLineF, QLocale, QMetaType
   from . import QModelIndex, QPartialOrdering, QPersistentModelIndex, QPoint
   from . import QPointF, QRect, QRectF, QRegularExpression, QSize, QSizeF
@@ -33,6 +34,7 @@ else:
   QBitArray = WAIT['QBitArray']
   QByteArray = WAIT['QByteArray']
   QChar = WAIT['QChar']
+  QDataStream = WAIT['QDataStream']
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
   QDebug = WAIT['QDebug']
@@ -77,17 +79,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVariant that has a ritual and that Python can call
-  so far, 52 names in all: 'userType', 'typeId', 'typeName', 'metaType',
-  'canConvert', 'convert', 'canView', 'isValid', 'isNull', 'clear', 'detach',
-  'isDetached', 'toBool', 'toByteArray', 'toBitArray', 'toString',
-  'toStringList', 'toChar', 'toDate', 'toTime', 'toDateTime', 'toList',
-  'toMap', 'toHash', 'toPoint', 'toPointF', 'toRect', 'toSize', 'toSizeF',
-  'toLine', 'toLineF', 'toRectF', 'toLocale', 'toRegularExpression',
-  'toEasingCurve', 'toUuid', 'toUrl', 'toJsonValue', 'toJsonObject',
-  'toJsonArray', 'toJsonDocument', 'toModelIndex', 'toPersistentModelIndex',
-  'type', 'typeToName', 'nameToType', 'setValue', 'compare', '__eq__',
-  '__ne__', 'qdebugHelper', 'equals'. It can be made from Python, in 38 ways;
-  see '__init__'.
+  so far, 62 names in all: 'swap', 'userType', 'typeId', 'typeName',
+  'metaType', 'canConvert', 'convert', 'canView', 'isValid', 'isNull',
+  'clear', 'detach', 'isDetached', 'toInt', 'toUInt', 'toLongLong',
+  'toULongLong', 'toBool', 'toDouble', 'toFloat', 'toReal', 'toByteArray',
+  'toBitArray', 'toString', 'toStringList', 'toChar', 'toDate', 'toTime',
+  'toDateTime', 'toList', 'toMap', 'toHash', 'toPoint', 'toPointF', 'toRect',
+  'toSize', 'toSizeF', 'toLine', 'toLineF', 'toRectF', 'toLocale',
+  'toRegularExpression', 'toEasingCurve', 'toUuid', 'toUrl', 'toJsonValue',
+  'toJsonObject', 'toJsonArray', 'toJsonDocument', 'toModelIndex',
+  'toPersistentModelIndex', 'load', 'save', 'type', 'typeToName',
+  'nameToType', 'setValue', 'compare', '__eq__', '__ne__', 'qdebugHelper',
+  'equals'. It can be made from Python, in 38 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,26 +147,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QVariant &QVariant::operator=(QVariant &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QVariant::swap(QVariant &other)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'int QVariant::toInt(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'uint QVariant::toUInt(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'qlonglong QVariant::toLongLong(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'qulonglong QVariant::toULongLong(bool *ok) const': takes a number
-    to change where it is.
-  - Qt's 'double QVariant::toDouble(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'float QVariant::toFloat(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'qreal QVariant::toReal(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'void QVariant::load(QDataStream &ds)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QVariant::save(QDataStream &ds) const': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void *QVariant::data()': gives 'void', which has no cute class yet.
   - Qt's 'const void *QVariant::constData() const': gives 'void', which has
     no cute class yet.
@@ -189,10 +172,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'void *QVariant::prepareForEmplace(QMetaType type)': gives 'void',
     which has no cute class yet.
-  - Qt's 'DataPtr &QVariant::data_ptr()': gives a type Python has no way to
-    take yet.
-  - Qt's 'const DataPtr &QVariant::data_ptr() const': gives a type Python has
-    no way to take yet.
+  - Qt's 'DataPtr &QVariant::data_ptr()': gives 'Private', which has no cute
+    class yet.
+  - Qt's 'const DataPtr &QVariant::data_ptr() const': gives 'Private', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -213,11 +196,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QVariant that has no cute function yet,
     'canGetTypeFromVariant', 'constData', 'copyConstruct', 'create', 'data',
     'data_ptr', 'emplace', 'emplaceImpl', 'fromMetaType', 'fromStdVariant',
-    'fromStdVariantImpl', 'fromValue', 'load', 'moveConstruct',
-    'prepareForEmplace', 'save', 'swap', 'toDouble', 'toFloat', 'toInt',
-    'toLongLong', 'toReal', 'toUInt', 'toULongLong', 'typedData', 'value',
-    'verifySuitableForEmplace', 'view', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromStdVariantImpl', 'fromValue', 'moveConstruct', 'prepareForEmplace',
+    'typedData', 'value', 'verifySuitableForEmplace', 'view', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVariant, each a class in here as in C++, and
@@ -821,7 +802,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QVariant::typeToName(int typeId)
     chars = Rituals.call('ritual_ZN8QVariant10typeToNameEi', typeId)
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(str)
@@ -894,6 +875,19 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVariant'
 
+  #  What C++ makes a QVariant of, unasked, where a QVariant is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QVariant is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'int', 'bool', 'float', 'QChar', 'QDate', 'QTime', 'QBitArray',
+      'QByteArray', 'QDateTime', 'QJsonArray', 'QJsonObject', 'QLocale',
+      'QRegularExpression', 'str', 'QUrl', 'QJsonValue', 'QModelIndex',
+      'QUuid', 'QSize', 'QSizeF', 'QPoint', 'QPointF', 'QLine', 'QLineF',
+      'QRect', 'QRectF', 'QEasingCurve', 'QJsonDocument',
+      'QPersistentModelIndex', 'QLatin1String',
+  )
+
   #  Qt's '~QVariant()'. Naming it makes this a value class: Python owns
   #  every C++ QVariant behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QVariantD1Ev'
@@ -942,7 +936,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QVariant::typeName() const
     chars = self.uglySide.call('ritual_ZNK8QVariant8typeNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def metaType(self) -> QMetaType:
     """
@@ -1045,6 +1039,82 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  bool QVariant::isDetached() const
     return self.uglySide.call('ritual_ZNK8QVariant10isDetachedEv')
 
+  def toInt(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QVariant::toInt(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toInt
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QVariant::toInt(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant5toIntEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toUInt(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QVariant::toUInt(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toUInt
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QVariant::toUInt(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant6toUIntEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toLongLong(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QVariant::toLongLong(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toLongLong
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QVariant::toLongLong(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant10toLongLongEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toULongLong(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QVariant::toULongLong(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toULongLong
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QVariant::toULongLong(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant11toULongLongEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   def toBool(self) -> bool:
     """
     Calls Qt's 'bool QVariant::toBool() const'.
@@ -1053,6 +1123,63 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  bool QVariant::toBool() const
     return self.uglySide.call('ritual_ZNK8QVariant6toBoolEv')
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QVariant::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QVariant::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QVariant::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QVariant::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toReal(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal QVariant::toReal(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#toReal
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal QVariant::toReal(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QVariant6toRealEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   def toByteArray(self) -> QByteArray:
     """
@@ -1583,7 +1710,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     return QVariant.Type(self.uglySide.call('ritual_ZNK8QVariant4typeEv'))
 
   @overload(QDebug)
-  def qdebugHelper(self, a0: QDebug) -> QDebug:
+  def qdebugHelper(self, dbg: QDebug) -> QDebug:
     """
     Calls Qt's 'QDebug QVariant::qdebugHelper(QDebug a0) const'.
 
@@ -1592,7 +1719,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDebug
+    dbg : QDebug
       Passed on as a value: Qt reads the C++ QDebug, which stays Python's
       own.
 
@@ -1604,7 +1731,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QVariant::qdebugHelper(QDebug a0) const
     address = self.uglySide.call(
-        'ritual_ZNK8QVariant12qdebugHelperE6QDebug', self._valueOf(a0),
+        'ritual_ZNK8QVariant12qdebugHelperE6QDebug', self._valueOf(dbg),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -2486,6 +2613,23 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QVariant) -> None:
+    """
+    Calls Qt's 'void QVariant::swap(QVariant &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#swap
+
+    Parameters
+    ----------
+
+    other : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QVariant::swap(QVariant &other)
+    self.uglySide.call('ritual_ZN8QVariant4swapERS_', self._addressOf(other))
+
   @overload(QMetaType)
   def convert(self, type: QMetaType) -> bool:
     """
@@ -2538,6 +2682,44 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  void QVariant::detach()
     self.uglySide.call('ritual_ZN8QVariant6detachEv')
+
+  @overload(QDataStream)
+  def load(self, ds: QDataStream) -> None:
+    """
+    Calls Qt's 'void QVariant::load(QDataStream &ds)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#load
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QVariant::load(QDataStream &ds)
+    self.uglySide.call(
+        'ritual_ZN8QVariant4loadER11QDataStream', self._addressOf(ds),
+    )
+
+  @overload(QDataStream)
+  def save(self, ds: QDataStream) -> None:
+    """
+    Calls Qt's 'void QVariant::save(QDataStream &ds) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvariant.html#save
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QVariant::save(QDataStream &ds) const
+    self.uglySide.call(
+        'ritual_ZNK8QVariant4saveER11QDataStream', self._addressOf(ds),
+    )
 
   @staticmethod
   def canGetTypeFromVariant(*__, **_) -> Never:
@@ -2603,16 +2785,16 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    - Qt's 'DataPtr &QVariant::data_ptr()': gives a type Python has no way to
-      take yet.
-    - Qt's 'const DataPtr &QVariant::data_ptr() const': gives a type Python
-      has no way to take yet.
+    - Qt's 'DataPtr &QVariant::data_ptr()': gives 'Private', which has no
+      cute class yet.
+    - Qt's 'const DataPtr &QVariant::data_ptr() const': gives 'Private',
+      which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVariant.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QVariant::data_ptr()': gives a type Python has no way to take "
-        "yet. Qt's 'const DataPtr &QVariant::data_ptr() const': gives a "
-        "type Python has no way to take yet.")
+        "&QVariant::data_ptr()': gives 'Private', which has no cute class "
+        "yet. Qt's 'const DataPtr &QVariant::data_ptr() const': gives "
+        "'Private', which has no cute class yet.")
 
   @staticmethod
   def emplace(*__, **_) -> Never:
@@ -2678,17 +2860,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def load(*__, **_) -> Never:
-    """
-    Qt's 'void QVariant::load(QDataStream &ds)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.load' has no cute function yet. Qt's 'void "
-        "QVariant::load(QDataStream &ds)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
   def moveConstruct(*__, **_) -> Never:
     """
     Qt's 'QVariant QVariant::moveConstruct(QMetaType type, void *data)':
@@ -2709,105 +2880,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
         "'QVariant.prepareForEmplace' has no cute function yet. Qt's 'void "
         "*QVariant::prepareForEmplace(QMetaType type)': gives 'void', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def save(*__, **_) -> Never:
-    """
-    Qt's 'void QVariant::save(QDataStream &ds) const': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.save' has no cute function yet. Qt's 'void "
-        "QVariant::save(QDataStream &ds) const': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QVariant::swap(QVariant &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVariant.swap' has no cute function yet. Qt's 'void "
-        "QVariant::swap(QVariant &other)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QVariant::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toDouble' has no cute function yet. Qt's 'double "
-        "QVariant::toDouble(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QVariant::toFloat(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toFloat' has no cute function yet. Qt's 'float "
-        "QVariant::toFloat(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QVariant::toInt(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toInt' has no cute function yet. Qt's 'int "
-        "QVariant::toInt(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QVariant::toLongLong(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QVariant::toLongLong(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toReal(*__, **_) -> Never:
-    """
-    Qt's 'qreal QVariant::toReal(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toReal' has no cute function yet. Qt's 'qreal "
-        "QVariant::toReal(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QVariant::toUInt(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toUInt' has no cute function yet. Qt's 'uint "
-        "QVariant::toUInt(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QVariant::toULongLong(bool *ok) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QVariant.toULongLong' has no cute function yet. Qt's 'qulonglong "
-        "QVariant::toULongLong(bool *ok) const': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def typedData(*__, **_) -> Never:

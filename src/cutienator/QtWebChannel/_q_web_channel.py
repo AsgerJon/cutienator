@@ -25,6 +25,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWebChannelAbstractTransport = WAIT['QWebChannelAbstractTransport']
+  QWebChannelPrivate = WAIT['QWebChannelPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +48,7 @@ class QWebChannel(QObject):
   'registeredObjects', 'registerObject', 'deregisterObject', 'blockUpdates',
   'setBlockUpdates', 'propertyUpdateInterval', 'setPropertyUpdateInterval',
   'blockUpdatesChanged', 'connectTo', 'disconnectFrom', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class QWebChannel(QObject):
     gives a type Python has no way to take yet.
   - Qt's 'const QWebChannelPrivate *QWebChannel::d_func() const': takes in
     Python what 'QWebChannelPrivate *QWebChannel::d_func()' takes.
-  - Qt's 'QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +144,12 @@ class QWebChannel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebChannel'
+
+  #  What C++ makes a QWebChannel of, unasked, where a QWebChannel is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QWebChannel is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QWebChannelPrivate',)
 
   #  A C++ QWebChannel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -293,6 +298,38 @@ class QWebChannel(QObject):
     self._noteCreation(QWebChannel, lambda: Rituals.call(
         'ritual_ZN11QWebChannelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QWebChannelPrivate)
+  @overload(QWebChannelPrivate, QObject)
+  @overload(QWebChannelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QWebChannelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebchannel.html#QWebChannel
+
+    Parameters
+    ----------
+
+    dd : QWebChannelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QWebChannel::QWebChannel(QWebChannelPrivate &dd, QObject *parent)
+    self._noteCreation(QWebChannel, lambda: Rituals.call(
+        'ritual_ZN11QWebChannelC1ER18QWebChannelPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

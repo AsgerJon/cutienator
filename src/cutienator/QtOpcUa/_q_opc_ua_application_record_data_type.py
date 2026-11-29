@@ -493,7 +493,7 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaApplicationRecordDataType) -> None:
+  def __init__(self, rhs: QOpcUaApplicationRecordDataType) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaApplicationRecordDataType::QOpcUaApplicationRecordDataType(const
@@ -505,7 +505,7 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaApplicationRecordDataType
+    rhs : QOpcUaApplicationRecordDataType
       Passed on as a value: Qt reads the C++ QOpcUaApplicationRecordDataType,
       which stays Python's own.
     """
@@ -513,7 +513,7 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
     #      QOpcUaApplicationRecordDataType &a0)
     self._noteCreation(QOpcUaApplicationRecordDataType, lambda: Rituals.call(
         'ritual_ZN31QOpcUaApplicationRecordDataTypeC1ERKS_',
-        self._valueOf(a0),
+        self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

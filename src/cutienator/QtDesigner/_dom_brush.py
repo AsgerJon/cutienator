@@ -21,8 +21,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomColor, DomGradient, DomProperty
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -31,6 +32,8 @@ else:
   DomColor = WAIT['DomColor']
   DomGradient = WAIT['DomGradient']
   DomProperty = WAIT['DomProperty']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,22 +49,19 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomBrush that has a ritual and that Python can call
-  so far, 15 names in all: 'hasAttributeBrushStyle', 'attributeBrushStyle',
-  'setAttributeBrushStyle', 'clearAttributeBrushStyle', 'kind',
-  'elementColor', 'takeElementColor', 'setElementColor', 'elementTexture',
-  'takeElementTexture', 'setElementTexture', 'elementGradient',
-  'takeElementGradient', 'setElementGradient', 'clear'. It can be made from
-  Python, in 1 way; see '__init__'.
+  so far, 17 names in all: 'read', 'write', 'hasAttributeBrushStyle',
+  'attributeBrushStyle', 'setAttributeBrushStyle',
+  'clearAttributeBrushStyle', 'kind', 'elementColor', 'takeElementColor',
+  'setElementColor', 'elementTexture', 'takeElementTexture',
+  'setElementTexture', 'elementGradient', 'takeElementGradient',
+  'setElementGradient', 'clear'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DomBrush::~DomBrush()': the destructor: Python never removes a C++
     DomBrush.
-  - Qt's 'void DomBrush::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void DomBrush::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -78,9 +78,6 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomBrush.
-  - Each name of Qt's DomBrush that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside DomBrush, each a class in here as in C++, and
@@ -345,6 +342,53 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void DomBrush::read(QXmlStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/dombrush.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DomBrush::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN8DomBrush4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
+    """
+    Calls Qt's 'void DomBrush::write(QXmlStreamWriter &writer, const QString
+    &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/dombrush.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomBrush::write(QXmlStreamWriter &writer, const QString &tagName)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK8DomBrush5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )
+
   def clearAttributeBrushStyle(self) -> None:
     """
     Calls Qt's 'void DomBrush::clearAttributeBrushStyle()'.
@@ -417,25 +461,3 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
     """
     #  void DomBrush::clear()
     self.uglySide.call('ritual_ZN8DomBrush5clearEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void DomBrush::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomBrush.read' has no cute function yet. Qt's 'void "
-        "DomBrush::read(QXmlStreamReader &reader)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void DomBrush::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomBrush.write' has no cute function yet. Qt's 'void "
-        "DomBrush::write(QXmlStreamWriter &writer, const QString &tagName) "
-        "const': takes a type Python has no way to hand over yet.")

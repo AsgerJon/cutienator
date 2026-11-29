@@ -12,6 +12,7 @@ QQmlEnumTypeResolver binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QQmlCompilePass, QQmlPropertyCache, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QQmlPropertyData, QQmlTypeCompiler
 else:
@@ -52,9 +53,9 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   -----------
 
   Every function of Qt's QQmlEnumTypeResolver that has a ritual and that
-  Python can call so far, 4 names in all: 'tr', 'resolveEnumBindings',
-  'assignEnumToBinding', 'tryQualifiedEnumAssignment'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'tr', 'resolveEnumBindings',
+  'assignEnumToBinding', 'tryQualifiedEnumAssignment', 'evaluateEnum'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +64,6 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     *binding, const QString &enumName, int enumValue)': takes in Python what
     'bool QQmlEnumTypeResolver::assignEnumToBinding(QmlIR::Binding *binding,
     QStringView enumName, int enumValue)' takes.
-  - Qt's 'int QQmlEnumTypeResolver::evaluateEnum(const QString &scope,
-    QStringView enumName, QStringView enumValue, bool *ok) const': takes a
-    number to change where it is.
   - Qt's 'QQmlEnumTypeResolver::~QQmlEnumTypeResolver()': the destructor:
     Python removes its C++ QQmlEnumTypeResolver by it, and has no other use
     for it.
@@ -82,9 +80,6 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     is as in C++.
   - A function giving a QQmlEnumTypeResolver back gives a copy the ritual
     made for Python, in a new cute QQmlEnumTypeResolver.
-  - Each name of Qt's QQmlEnumTypeResolver that has no cute function yet,
-    'evaluateEnum', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +143,12 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlEnumTypeResolver'
 
+  #  What C++ makes a QQmlEnumTypeResolver of, unasked, where a
+  #  QQmlEnumTypeResolver is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlEnumTypeResolver is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlTypeCompiler',)
+
   #  Qt's '~QQmlEnumTypeResolver()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlEnumTypeResolver behind a cute one, and
   #  removes it by this ritual.
@@ -164,6 +165,48 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str, str, str)
+  def evaluateEnum(
+      self,
+      scope: str,
+      enumName: str,
+      enumValue: str,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlEnumTypeResolver::evaluateEnum(const QString &scope,
+    QStringView enumName, QStringView enumValue, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlenumtyperesolver.html#evaluateEnum
+
+    Parameters
+    ----------
+
+    scope : str
+      Passed on as it is: a QString is made of it for the call.
+
+    enumName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    enumValue : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlEnumTypeResolver::evaluateEnum(const QString &scope,
+    #      QStringView enumName, QStringView enumValue, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK20QQmlEnumTypeResolver12evaluateEnumERK7QString11QString'
+        'ViewS3_Pb',
+        scope, enumName, enumValue, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,16 +386,3 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
         self._addressOf(obj), self._valueOf(propertyCache),
         self._addressOf(prop), self._addressOf(binding),
     )
-
-  @staticmethod
-  def evaluateEnum(*__, **_) -> Never:
-    """
-    Qt's 'int QQmlEnumTypeResolver::evaluateEnum(const QString &scope,
-    QStringView enumName, QStringView enumValue, bool *ok) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlEnumTypeResolver.evaluateEnum' has no cute function yet. Qt's "
-        "'int QQmlEnumTypeResolver::evaluateEnum(const QString &scope, "
-        "QStringView enumName, QStringView enumValue, bool *ok) const': "
-        "takes a number to change where it is.")

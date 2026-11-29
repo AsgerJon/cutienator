@@ -58,11 +58,11 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
   - Qt's 'int QPlatformFontDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'const QSharedPointer<QFontDialogOptions>
-    &QPlatformFontDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformFontDialogHelper::options() const': gives
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
   - Qt's 'void QPlatformFontDialogHelper::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFontDialogOptions> &options)': names
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -320,24 +320,24 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
   def options(*__, **_) -> Never:
     """
     Qt's 'const QSharedPointer<QFontDialogOptions>
-    &QPlatformFontDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformFontDialogHelper::options() const': gives
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformFontDialogHelper.options' has no cute function yet. Qt's "
         "'const QSharedPointer<QFontDialogOptions> "
-        "&QPlatformFontDialogHelper::options() const': gives a type Python "
-        "has no way to take yet.")
+        "&QPlatformFontDialogHelper::options() const': gives "
+        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")
 
   @staticmethod
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QPlatformFontDialogHelper::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFontDialogOptions> &options)': names
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformFontDialogHelper.setOptions' has no cute function yet. "
         "Qt's 'void QPlatformFontDialogHelper::setOptions(const "
-        "QSharedPointer<QFontDialogOptions> &options)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QFontDialogOptions> &options)': names "
+        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")

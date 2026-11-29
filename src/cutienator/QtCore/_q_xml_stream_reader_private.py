@@ -53,15 +53,15 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   -----------
 
   Every function of Qt's QXmlStreamReaderPrivate that has a ritual and that
-  Python can call so far, 26 names in all: 'q_func', 'init',
+  Python can call so far, 27 names in all: 'q_func', 'init',
   'resolvePublicNamespaces', 'resolveDtd', 'resolveCharRef', 'startDocument',
-  'resume', 'entitiesMustBeDeclared', 'reallocateStack', 'clearTextBuffer',
-  'symString', 'symView', 'symName', 'symPrefix', 'clearSym',
-  'filterCarriageReturn', 'putChar', 'putString', 'putStringLiteral',
-  'putReplacement', 'putReplacementInAttributeValue', 'injectToken',
-  'resolveUndeclaredEntity', 'raiseError', 'raiseWellFormedError',
-  'raiseNamePrefixTooLongError'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'resume', 'entitiesMustBeDeclared', 'reallocateStack', 'sym',
+  'clearTextBuffer', 'symString', 'symView', 'symName', 'symPrefix',
+  'clearSym', 'filterCarriageReturn', 'putChar', 'putString',
+  'putStringLiteral', 'putReplacement', 'putReplacementInAttributeValue',
+  'injectToken', 'resolveUndeclaredEntity', 'raiseError',
+  'raiseWellFormedError', 'raiseNamePrefixTooLongError'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   - Qt's 'bool QXmlStreamReaderPrivate::referenceEntity(QHash<QStringView,
     Entity> *hash, Entity &entity)': names 'QHash<QStringView,
     QXmlStreamReaderPrivate::Entity>', which has no cute class yet.
-  - Qt's 'Value &QXmlStreamReaderPrivate::sym(int index) const': gives a type
-    Python has no way to take yet.
   - Qt's 'void QXmlStreamReaderPrivate::setType(const
     QXmlStreamReader::TokenType t)': takes a type Python has no way to hand
     over yet.
@@ -111,7 +109,7 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     'namespaceForPrefix', 'parse', 'parseEntity', 'parseError', 'peekChar',
     'referenceEntity', 'resolveTag', 'scanAfterDefaultDecl',
     'scanAfterLangleBang', 'scanAttType', 'scanNData', 'scanPublicOrSystem',
-    'scanString', 'scanUntil', 'setType', 'sym', 'symQName', 'write', holds a
+    'scanString', 'scanUntil', 'setType', 'symQName', 'write', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
 
@@ -1130,6 +1128,12 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           'ritual_cast_QXmlStreamReaderPrivate_QXmlStreamPrivateTagStack',
   }
 
+  #  What C++ makes a QXmlStreamReaderPrivate of, unasked, where a
+  #  QXmlStreamReaderPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QXmlStreamReaderPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QXmlStreamReader',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1154,6 +1158,32 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     return self.uglySide.call(
         'ritual_ZNK23QXmlStreamReaderPrivate22entitiesMustBeDeclaredEv',
     )
+
+  @overload(int)
+  def sym(self, index: int) -> Optional[Value]:
+    """
+    Calls Qt's 'Value &QXmlStreamReaderPrivate::sym(int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html#sym
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[Value]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  Value &QXmlStreamReaderPrivate::sym(int index) const
+    address = self.uglySide.call(
+        'ritual_ZNK23QXmlStreamReaderPrivate3symEi', index,
+    )
+    return QXmlStreamReaderPrivate.Value._cuteAt(address)
 
   @overload(int)
   def symView(self, index: int) -> str:
@@ -2201,17 +2231,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
         "'void QXmlStreamReaderPrivate::setType(const "
         "QXmlStreamReader::TokenType t)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def sym(*__, **_) -> Never:
-    """
-    Qt's 'Value &QXmlStreamReaderPrivate::sym(int index) const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.sym' has no cute function yet. Qt's "
-        "'Value &QXmlStreamReaderPrivate::sym(int index) const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def symQName(*__, **_) -> Never:

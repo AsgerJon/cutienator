@@ -52,8 +52,9 @@ class BuildBlendTreesJob(Qt3DCore.QAspectJob):
 
   - Qt's 'void
     Qt3DAnimation::Animation::BuildBlendTreesJob::setBlendedClipAnimators(
-    const QVector<HBlendedClipAnimator> &blendedClipAnimatorHandles)': takes
-    a type Python has no way to hand over yet.
+    const QVector<HBlendedClipAnimator> &blendedClipAnimatorHandles)': names
+    'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -229,13 +230,15 @@ class BuildBlendTreesJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void
     Qt3DAnimation::Animation::BuildBlendTreesJob::setBlendedClipAnimators(
-    const QVector<HBlendedClipAnimator> &blendedClipAnimatorHandles)': takes
-    a type Python has no way to hand over yet.
+    const QVector<HBlendedClipAnimator> &blendedClipAnimatorHandles)': names
+    'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.BuildBlendTreesJob.setBlendedClipAnimators"
         "' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::BuildBlendTreesJob::setBlendedClipAnimato"
         "rs(const QVector<HBlendedClipAnimator> "
-        "&blendedClipAnimatorHandles)': takes a type Python has no way to "
-        "hand over yet.")
+        "&blendedClipAnimatorHandles)': names "
+        "'QVector<Qt3DAnimation::Animation::HBlendedClipAnimator>', which "
+        "has no cute class yet.")

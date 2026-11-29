@@ -195,7 +195,7 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, QVariant)
-  def setProperty(self, i: int, a1: QVariant) -> None:
+  def setProperty(self, i: int, prop: QVariant) -> None:
     """
     Calls Qt's 'void QStubReplicaImplementation::setProperty(int i, const
     QVariant &a1)'.
@@ -209,7 +209,7 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     i : int
       Passed on as it is.
 
-    a1 : QVariant
+    prop : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -217,7 +217,7 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     #      &a1)
     self.uglySide.call(
         'ritual_ZN26QStubReplicaImplementation11setPropertyEiRK8QVariant',
-        i, self._valueOf(a1),
+        i, self._valueOf(prop),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,7 +268,7 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def waitForSource(self, a0: int) -> bool:
+  def waitForSource(self, timeout: int) -> bool:
     """
     Calls Qt's 'bool QStubReplicaImplementation::waitForSource(int a0)'.
 
@@ -278,12 +278,12 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     Parameters
     ----------
 
-    a0 : int
+    timeout : int
       Passed on as it is.
     """
     #  bool QStubReplicaImplementation::waitForSource(int a0)
     return self.uglySide.call(
-        'ritual_ZN26QStubReplicaImplementation13waitForSourceEi', a0,
+        'ritual_ZN26QStubReplicaImplementation13waitForSourceEi', timeout,
     )
 
   @overload(QMetaObject.Call, int, QList[QVariant])

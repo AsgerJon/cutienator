@@ -208,7 +208,7 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, iface: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int QAccessibleTable::indexOfChild(const QAccessibleInterface
     *a0) const'.
@@ -218,7 +218,7 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    iface : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -232,7 +232,7 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
           'ritual_own_ZNK16QAccessibleTable12indexOfChildEPK20QAccessibleIn'
           'terface')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QAccessibleInterface'),
+        ritual, self._addressOf(iface, 'QAccessibleInterface'),
     )
 
   def parent(self) -> Optional[QAccessibleInterface]:

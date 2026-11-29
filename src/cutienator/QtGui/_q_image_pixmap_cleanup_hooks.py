@@ -249,7 +249,7 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
   @overload(QPlatformPixmap)
   @overload(NoneType)
   def executePlatformPixmapModificationHooks(
-      a0: Optional[QPlatformPixmap],
+      pmd: Optional[QPlatformPixmap],
   ) -> None:
     """
     Calls Qt's 'void
@@ -262,7 +262,7 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformPixmap]
+    pmd : Optional[QPlatformPixmap]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -271,14 +271,14 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN24QImagePixmapCleanupHooks38executePlatformPixmapModifica'
         'tionHooksEP15QPlatformPixmap',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(pmd),
     )
 
   @staticmethod
   @overload(QPlatformPixmap)
   @overload(NoneType)
   def executePlatformPixmapDestructionHooks(
-      a0: Optional[QPlatformPixmap],
+      pmd: Optional[QPlatformPixmap],
   ) -> None:
     """
     Calls Qt's 'void
@@ -291,7 +291,7 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformPixmap]
+    pmd : Optional[QPlatformPixmap]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -300,7 +300,7 @@ class QImagePixmapCleanupHooks(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN24QImagePixmapCleanupHooks37executePlatformPixmapDestruct'
         'ionHooksEP15QPlatformPixmap',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(pmd),
     )
 
   @staticmethod

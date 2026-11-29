@@ -91,6 +91,12 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIconDirInfo'
 
+  #  What C++ makes a QIconDirInfo of, unasked, where a QIconDirInfo is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QIconDirInfo is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QIconDirInfo()'. Naming it makes this a value class: Python owns
   #  every C++ QIconDirInfo behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12QIconDirInfoD1Ev'

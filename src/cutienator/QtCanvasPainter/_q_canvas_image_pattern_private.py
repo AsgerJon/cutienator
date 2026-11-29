@@ -57,15 +57,14 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasImagePatternPrivate that has a ritual and
-  that Python can call so far, 6 names in all: 'nextSerialNumber', 'clone',
-  'createPaint', 'get', 'create', 'getFromCanvasBrush'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 7 names in all: 'nextSerialNumber', 'clone',
+  'equals', 'createPaint', 'get', 'create', 'getFromCanvasBrush'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'const QCanvasImagePatternPrivate
     *QCanvasImagePatternPrivate::get(const QCanvasImagePattern *brush)':
     takes in Python what 'QCanvasImagePatternPrivate
@@ -247,6 +246,30 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCanvasBrushPrivate)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasImagePatternPrivate::equals(const
+    QCanvasBrushPrivate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagepatternprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK26QCanvasImagePatternPrivate6equalsERK19QCanvasBrushPriv'
+        'ate',
+        self._addressOf(other),
+    )
 
   @overload(QCanvasPainter)
   @overload(NoneType)

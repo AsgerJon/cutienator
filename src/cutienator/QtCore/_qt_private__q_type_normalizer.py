@@ -7,6 +7,7 @@ QtPrivate::QTypeNormalizer binding of the Qt C++
 #  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -174,7 +175,7 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate15QTypeNormalizer10skipStringEPKcS2_',
         CuteMixin._bytesOf(x), CuteMixin._bytesOf(e),
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(str, str)
@@ -221,7 +222,7 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate15QTypeNormalizer12skipTemplateEPKcS2_b',
         CuteMixin._bytesOf(x), CuteMixin._bytesOf(e), stopAtComa,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -73,6 +73,12 @@ class QGeoTileSpecPrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTileSpecPrivate'
 
+  #  What C++ makes a QGeoTileSpecPrivate of, unasked, where a
+  #  QGeoTileSpecPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGeoTileSpecPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QGeoTileSpecPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QGeoTileSpecPrivate behind a cute one, and removes
   #  it by this ritual.

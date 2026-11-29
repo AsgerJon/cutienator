@@ -155,6 +155,15 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSPrimitiveValue'
 
+  #  What C++ makes a QJSPrimitiveValue of, unasked, where a
+  #  QJSPrimitiveValue is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QJSPrimitiveValue is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = (
+      'QJSPrimitiveUndefined', 'QJSPrimitiveNull', 'bool', 'int', 'float',
+      'str',
+  )
+
   #  Qt's '~QJSPrimitiveValue()'. Naming it makes this a value class: Python
   #  owns every C++ QJSPrimitiveValue behind a cute one, and removes it by
   #  this ritual.

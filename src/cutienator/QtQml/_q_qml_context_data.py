@@ -80,26 +80,30 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlContextData::createRefCounted(const QQmlRefPointer<QQmlContextData>
-    &parent)': takes a type Python has no way to hand over yet.
+    &parent)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::createChild(const
-    QQmlRefPointer<QQmlContextData> &parent)': takes a type Python has no way
-    to hand over yet.
+    QQmlRefPointer<QQmlContextData> &parent)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit>
     QQmlContextData::typeCompilationUnit() const': gives a type Python has no
     way to take yet.
   - Qt's 'void QQmlContextData::setTypeCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'void QQmlContextData::initFromTypeCompilationUnit(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, int
-    subComponentIndex)': takes a type Python has no way to hand over yet.
+    subComponentIndex)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::get(QQmlContext
     *context)': gives a type Python has no way to take yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::parent() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQmlContextData::setChildContexts(const
-    QQmlRefPointer<QQmlContextData> &childContexts)': takes a type Python has
-    no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &childContexts)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::childContexts()
     const': gives a type Python has no way to take yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
@@ -110,13 +114,13 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlRefPointer<QQmlTypeNameCache> QQmlContextData::imports()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQmlContextData::setImports(const
-    QQmlRefPointer<QQmlTypeNameCache> &imports)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlTypeNameCache> &imports)': names
+    'QQmlRefPointer<QQmlTypeNameCache>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::linkedContext()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQmlContextData::setLinkedContext(const
-    QQmlRefPointer<QQmlContextData> &context)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlContextData::QQmlContextData(Ownership ownership, QQmlContext
     *publicContext, const QQmlRefPointer<QQmlContextData> &parent, QQmlEngine
     *engine)': names the enum 'QQmlContextData::Ownership', whose class
@@ -265,7 +269,7 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     return QQmlData._cuteAt(address)
 
   @overload(QUrl)
-  def resolvedUrl(self, a0: QUrl) -> QUrl:
+  def resolvedUrl(self, src: QUrl) -> QUrl:
     """
     Calls Qt's 'QUrl QQmlContextData::resolvedUrl(const QUrl &a0) const'.
 
@@ -274,7 +278,7 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    src : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -286,7 +290,7 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     #  QUrl QQmlContextData::resolvedUrl(const QUrl &a0) const
     address = self.uglySide.call(
         'ritual_ZNK15QQmlContextData11resolvedUrlERK4QUrl',
-        self._valueOf(a0),
+        self._valueOf(src),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
@@ -1538,28 +1542,30 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   def createChild(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQmlContextData> QQmlContextData::createChild(const
-    QQmlRefPointer<QQmlContextData> &parent)': takes a type Python has no way
-    to hand over yet.
+    QQmlRefPointer<QQmlContextData> &parent)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.createChild' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlContextData> "
         "QQmlContextData::createChild(const QQmlRefPointer<QQmlContextData> "
-        "&parent)': takes a type Python has no way to hand over yet.")
+        "&parent)': names 'QQmlRefPointer<QQmlContextData>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createRefCounted(*__, **_) -> Never:
     """
     Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlContextData::createRefCounted(const QQmlRefPointer<QQmlContextData>
-    &parent)': takes a type Python has no way to hand over yet.
+    &parent)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.createRefCounted' has no cute function yet. Qt's "
         "'QQmlRefPointer<QQmlContextData> "
         "QQmlContextData::createRefCounted(const "
-        "QQmlRefPointer<QQmlContextData> &parent)': takes a type Python has "
-        "no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &parent)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def get(*__, **_) -> Never:
@@ -1588,14 +1594,17 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlContextData::initFromTypeCompilationUnit(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, int
-    subComponentIndex)': takes a type Python has no way to hand over yet.
+    subComponentIndex)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.initFromTypeCompilationUnit' has no cute function "
         "yet. Qt's 'void QQmlContextData::initFromTypeCompilationUnit(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, int "
-        "subComponentIndex)': takes a type Python has no way to hand over "
-        "yet.")
+        "subComponentIndex)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def linkedContext(*__, **_) -> Never:
@@ -1672,53 +1681,55 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   def setChildContexts(*__, **_) -> Never:
     """
     Qt's 'void QQmlContextData::setChildContexts(const
-    QQmlRefPointer<QQmlContextData> &childContexts)': takes a type Python has
-    no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &childContexts)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.setChildContexts' has no cute function yet. Qt's "
         "'void QQmlContextData::setChildContexts(const "
-        "QQmlRefPointer<QQmlContextData> &childContexts)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &childContexts)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def setImports(*__, **_) -> Never:
     """
     Qt's 'void QQmlContextData::setImports(const
-    QQmlRefPointer<QQmlTypeNameCache> &imports)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlTypeNameCache> &imports)': names
+    'QQmlRefPointer<QQmlTypeNameCache>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.setImports' has no cute function yet. Qt's 'void "
         "QQmlContextData::setImports(const "
-        "QQmlRefPointer<QQmlTypeNameCache> &imports)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlRefPointer<QQmlTypeNameCache> &imports)': names "
+        "'QQmlRefPointer<QQmlTypeNameCache>', which has no cute class yet.")
 
   @staticmethod
   def setLinkedContext(*__, **_) -> Never:
     """
     Qt's 'void QQmlContextData::setLinkedContext(const
-    QQmlRefPointer<QQmlContextData> &context)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.setLinkedContext' has no cute function yet. Qt's "
         "'void QQmlContextData::setLinkedContext(const "
-        "QQmlRefPointer<QQmlContextData> &context)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &context)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def setTypeCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'void QQmlContextData::setTypeCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlContextData.setTypeCompilationUnit' has no cute function yet. "
         "Qt's 'void QQmlContextData::setTypeCompilationUnit(const "
-        "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def takeChildContexts(*__, **_) -> Never:

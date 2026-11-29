@@ -29,6 +29,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBarSeriesPrivate = WAIT['QBarSeriesPrivate']
   QBarSet = WAIT['QtGraphs:QBarSet']
   QColor = WAIT['QColor']
   QQmlComponent = WAIT['QQmlComponent']
@@ -67,7 +68,7 @@ class QBarSeries(QAbstractSeries):
   'setValueRemoved', 'barSetsChanged', 'clicked', 'doubleClicked', 'pressed',
   'released', 'handleSetValueChange', 'handleSetValueAdd',
   'handleSetValueRemove', 'd_func', 'barDelegateDirty',
-  'setBarDelegateDirty'. It can be made from Python, in 1 way; see
+  'setBarDelegateDirty'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -79,8 +80,6 @@ class QBarSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QBarSeries::~QBarSeries()': the destructor: Python never removes a
     C++ QBarSeries.
-  - Qt's 'QBarSeries::QBarSeries(QBarSeriesPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QBarSeriesPrivate *QBarSeries::d_func() const': takes in
     Python what 'QBarSeriesPrivate *QBarSeries::d_func()' takes.
 
@@ -185,6 +184,12 @@ class QBarSeries(QAbstractSeries):
   __qt_class__ = 'QBarSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QBarSeries of, unasked, where a QBarSeries is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QBarSeries is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QBarSeriesPrivate',)
 
   #  A C++ QBarSeries Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -777,6 +782,37 @@ class QBarSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QBarSeriesPrivate)
+  @overload(QBarSeriesPrivate, QObject)
+  @overload(QBarSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QBarSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QBarSeries::QBarSeries(QBarSeriesPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#QBarSeries
+
+    Parameters
+    ----------
+
+    dd : QBarSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QBarSeries::QBarSeries(QBarSeriesPrivate &dd, QObject *parent)
+    self._noteCreation(QBarSeries, lambda: Rituals.call(
+        'ritual_ZN10QBarSeriesC1ER17QBarSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)

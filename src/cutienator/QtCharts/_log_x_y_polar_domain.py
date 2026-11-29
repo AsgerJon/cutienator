@@ -12,6 +12,7 @@ LogXYPolarDomain binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QObject
 from . import AbstractDomain, PolarDomain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from . import QAbstractAxis
@@ -51,10 +52,10 @@ class LogXYPolarDomain(PolarDomain):
   -----------
 
   Every function of Qt's LogXYPolarDomain that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'type', 'setRange',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'type', 'setRange',
   'zoomIn', 'zoomOut', 'move', 'calculateDomainPoint', 'attachAxis',
-  'detachAxis', 'handleHorizontalAxisBaseChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'detachAxis', 'handleHorizontalAxisBaseChanged', 'toAngularCoordinate',
+  'toRadialCoordinate'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +66,6 @@ class LogXYPolarDomain(PolarDomain):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'LogXYPolarDomain::~LogXYPolarDomain()': the destructor: Python
     never removes a C++ LogXYPolarDomain.
-  - Qt's 'qreal LogXYPolarDomain::toAngularCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
-  - Qt's 'qreal LogXYPolarDomain::toRadialCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -222,6 +219,78 @@ class LogXYPolarDomain(PolarDomain):
     address = self.uglySide.call(ritual, self._valueOf(point, 'QPointF'))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
+
+  @overload(float, bool)
+  def toAngularCoordinate(
+      self,
+      value: float,
+      ok: bool,
+  ) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal LogXYPolarDomain::toAngularCoordinate(qreal value, bool
+    &ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/logxypolardomain.html#toAngularCoordinate
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal LogXYPolarDomain::toAngularCoordinate(qreal value, bool &ok)
+    #      const
+    ok = ctypes.c_bool(ok)
+    given = self.uglySide.call(
+        'ritual_ZNK16LogXYPolarDomain19toAngularCoordinateEdRb',
+        value, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(float, bool)
+  def toRadialCoordinate(self, value: float, ok: bool) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal LogXYPolarDomain::toRadialCoordinate(qreal value, bool
+    &ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/logxypolardomain.html#toRadialCoordinate
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal LogXYPolarDomain::toRadialCoordinate(qreal value, bool &ok)
+    #      const
+    ok = ctypes.c_bool(ok)
+    given = self.uglySide.call(
+        'ritual_ZNK16LogXYPolarDomain18toRadialCoordinateEdRb',
+        value, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

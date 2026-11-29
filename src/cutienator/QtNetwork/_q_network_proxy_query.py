@@ -17,8 +17,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,7 +38,7 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkProxyQuery that has a ritual and that Python
-  can call so far, 14 names in all: '__eq__', '__ne__', 'queryType',
+  can call so far, 15 names in all: 'swap', '__eq__', '__ne__', 'queryType',
   'setQueryType', 'peerPort', 'setPeerPort', 'peerHostName',
   'setPeerHostName', 'localPort', 'setLocalPort', 'protocolTag',
   'setProtocolTag', 'url', 'setUrl'. It can be made from Python, in 5 ways;
@@ -57,8 +55,6 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QNetworkProxyQuery::~QNetworkProxyQuery()': the destructor: Python
     removes its C++ QNetworkProxyQuery by it, and has no other use for it.
-  - Qt's 'void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -77,9 +73,6 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkProxyQuery back gives a copy the ritual made
     for Python, in a new cute QNetworkProxyQuery.
-  - Each name of Qt's QNetworkProxyQuery that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkProxyQuery, each a class in here as
@@ -577,13 +570,21 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QNetworkProxyQuery) -> None:
     """
-    Qt's 'void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkproxyquery.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkProxyQuery
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QNetworkProxyQuery.swap' has no cute function yet. Qt's 'void "
-        "QNetworkProxyQuery::swap(QNetworkProxyQuery &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)
+    self.uglySide.call(
+        'ritual_ZN18QNetworkProxyQuery4swapERS_', self._addressOf(other),
+    )

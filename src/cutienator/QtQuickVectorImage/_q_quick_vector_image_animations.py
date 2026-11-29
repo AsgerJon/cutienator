@@ -137,6 +137,13 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVectorImageAnimations'
 
+  #  What C++ makes a QQuickVectorImageAnimations of, unasked, where a
+  #  QQuickVectorImageAnimations is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickVectorImageAnimations is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

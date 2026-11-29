@@ -45,6 +45,7 @@ else:
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QQmlComponent = WAIT['QQmlComponent']
+  QQuickTableViewPrivate = WAIT['QQuickTableViewPrivate']
   QRectF = WAIT['QRectF']
   QVariant = WAIT['QVariant']
 
@@ -104,7 +105,7 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
   'delegateModelAccessChanged', 'geometryChange', 'viewportMoved',
   'keyPressEvent', 'eventFilter', 'componentFinalized', 'd_func',
   'minXExtent', 'maxXExtent', 'minYExtent', 'maxYExtent'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,8 +118,6 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     inner workings.
   - Qt's 'QQuickTableView::~QQuickTableView()': the destructor: Python never
     removes a C++ QQuickTableView.
-  - Qt's 'QQuickTableView::QQuickTableView(QQuickTableViewPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickTableViewPrivate *QQuickTableView::d_func() const':
     takes in Python what 'QQuickTableViewPrivate *QQuickTableView::d_func()'
     takes.
@@ -235,7 +234,7 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickTableViewAttached]:
     """
     Calls Qt's 'QQuickTableViewAttached
@@ -247,7 +246,7 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -262,7 +261,7 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     #      *QQuickTableView::qmlAttachedProperties(QObject *a0)
     address = Rituals.call(
         'ritual_ZN15QQuickTableView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     from . import QQuickTableViewAttached
     return QQuickTableViewAttached._cuteAt(address)
@@ -282,6 +281,12 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
   __cast_rituals__ = {
       'QQmlFinalizerHook': 'ritual_cast_QQuickTableView_QQmlFinalizerHook',
   }
+
+  #  What C++ makes a QQuickTableView of, unasked, where a QQuickTableView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTableView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickTableView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1433,7 +1438,7 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, newDelegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickTableView::setDelegate(QQmlComponent *a0)'.
 
@@ -1442,14 +1447,14 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    newDelegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTableView::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN15QQuickTableView11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(newDelegate),
     )
 
   @overload(bool)
@@ -1866,6 +1871,40 @@ class QQuickTableView(QQuickFlickable, QQmlFinalizerHook):
     self._noteCreation(QQuickTableView, lambda: Rituals.call(
         'ritual_ZN15QQuickTableViewC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickTableViewPrivate, QQuickItem)
+  @overload(QQuickTableViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTableViewPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTableView::QQuickTableView(QQuickTableViewPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableview.html#QQuickTableView
+
+    Parameters
+    ----------
+
+    dd : QQuickTableViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickTableView::QQuickTableView(QQuickTableViewPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickTableView, lambda: Rituals.call(
+        'ritual_ZN15QQuickTableViewC1ER22QQuickTableViewPrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -41,8 +41,8 @@ class QProximityFilter(Qt3DRender.QFrameGraphNode):
   Every function of Qt's Qt3DRender::QProximityFilter that has a ritual and
   that Python can call so far, 9 names in all: 'metaObject', 'tr', 'entity',
   'distanceThreshold', 'setEntity', 'setDistanceThreshold', 'entityChanged',
-  'distanceThresholdChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'distanceThresholdChanged', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +53,6 @@ class QProximityFilter(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QProximityFilter::~QProximityFilter()': the destructor:
     Python never removes a C++ Qt3DRender::QProximityFilter.
-  - Qt's
-    'Qt3DRender::QProximityFilter::QProximityFilter(QProximityFilterPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QProximityFilterPrivate
     *Qt3DRender::QProximityFilter::d_func() const': takes in Python what
     'QProximityFilterPrivate *Qt3DRender::QProximityFilter::d_func()' takes.
@@ -299,6 +295,41 @@ class QProximityFilter(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QProximityFilter, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender16QProximityFilterC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QProximityFilterPrivate'])
+  @overload(WAIT['Qt3DRender.QProximityFilterPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QProximityFilterPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QProximityFilterPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QProximityFilter::QProximityFilter(QProximityFilterPrivate
+    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qproximityfilter.html#QProximityFilter
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QProximityFilterPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QProximityFilter::QProximityFilter(QProximityFilterPrivate
+    #      &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QProximityFilter, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender16QProximityFilterC1ERNS_23QProximityFilterPr'
+        'ivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

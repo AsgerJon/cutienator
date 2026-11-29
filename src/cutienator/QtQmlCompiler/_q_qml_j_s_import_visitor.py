@@ -92,44 +92,44 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   - Qt's 'const QQmlJSImporter *QQmlJSImportVisitor::importer() const': takes
     in Python what 'QQmlJSImporter *QQmlJSImportVisitor::importer()' takes.
   - Qt's 'bool QQmlJSImportVisitor::checkCustomParser(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::setScopeName(QQmlJSScope::Ptr &scope,
-    QQmlJSScope::ScopeType type, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ScopeType type, const QString &name)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'bool QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr
     &scope, const QString &name, const QQmlJSScope::JavaScriptIdentifier
-    &identifier)': takes a type Python has no way to hand over yet.
+    &identifier)': names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'QQmlJSMetaMethod::RelativeFunctionIndex
     QQmlJSImportVisitor::addFunctionOrExpression(const QQmlJSScope::ConstPtr
-    &scope, const QString &name)': takes a type Python has no way to hand
-    over yet.
+    &scope, const QString &name)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'int
     QQmlJSImportVisitor::synthesizeCompilationUnitRuntimeFunctionIndices(
-    const QQmlJSScope::Ptr &scope, int count) const': takes a type Python has
-    no way to hand over yet.
+    const QQmlJSScope::Ptr &scope, int count) const': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'bool QQmlJSImportVisitor::checkTypeResolved(const
-    QQmlJSScope::ConstPtr &type)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::warnUnresolvedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::warnMissingPropertyForBinding(const
     QString &property, const QQmlJS::SourceLocation &location, const
-    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': takes a type Python
-    has no way to hand over yet.
+    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names
+    'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::breakInheritanceCycles(const
-    QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand over
-    yet.
+    QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no cute
+    class yet.
   - Qt's 'void QQmlJSImportVisitor::checkDeprecation(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'void
     QQmlJSImportVisitor::checkGroupedAndAttachedScopes(QQmlJSScope::ConstPtr
     scope)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQmlJSImportVisitor::checkForComponentTypeWithProperties(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'BindingExpressionParseResult
     QQmlJSImportVisitor::parseBindingExpression(const QString &name, const
     QQmlJS::AST::Statement *statement, const QQmlJS::AST::UiPublicMember
@@ -138,12 +138,12 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     be named here.
   - Qt's 'void QQmlJSImportVisitor::checkSignal(const QQmlJSScope::ConstPtr
     &signalScope, const QQmlJS::SourceLocation &location, const QString
-    &handlerName, const QStringList &handlerParameters)': takes a type Python
-    has no way to hand over yet.
+    &handlerName, const QStringList &handlerParameters)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSImportVisitor::processImportWarnings(const QString
     &what, const QList<QQmlJS::DiagnosticMessage> &warnings, const
-    QQmlJS::SourceLocation &srcLocation)': takes a type Python has no way to
-    hand over yet.
+    QQmlJS::SourceLocation &srcLocation)': names
+    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
   - Qt's 'QList<QQmlJS::DiagnosticMessage>
     QQmlJSImportVisitor::importFromHost(const QString &path, const QString
     &prefix, const QQmlJS::SourceLocation &location)': gives a type Python
@@ -2302,8 +2302,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   @overload(QQmlJSMetaPropertyBinding, NoneType)
   def handleLiteralBinding(
       self,
-      a0: QQmlJSMetaPropertyBinding,
-      a1: Optional[QQmlJS.AST.UiPublicMember],
+      binding: QQmlJSMetaPropertyBinding,
+      associatedPropertyDefinition: Optional[QQmlJS.AST.UiPublicMember],
   ) -> None:
     """
     Calls Qt's 'void QQmlJSImportVisitor::handleLiteralBinding(const
@@ -2315,11 +2315,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     Parameters
     ----------
 
-    a0 : QQmlJSMetaPropertyBinding
+    binding : QQmlJSMetaPropertyBinding
       Passed on as a value: Qt reads the C++ QQmlJSMetaPropertyBinding, which
       stays Python's own.
 
-    a1 : Optional[QQmlJS.AST.UiPublicMember]
+    associatedPropertyDefinition : Optional[QQmlJS.AST.UiPublicMember]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2333,7 +2333,11 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       ritual = (
           'ritual_own_ZN19QQmlJSImportVisitor20handleLiteralBindingERK25QQm'
           'lJSMetaPropertyBindingPKN6QQmlJS3AST14UiPublicMemberE')
-    self.uglySide.call(ritual, self._valueOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual,
+        self._valueOf(binding),
+        self._addressOf(associatedPropertyDefinition),
+    )
 
   @overload(WAIT['QQmlJS.AST.FunctionExpression'])
   @overload(NoneType)
@@ -2476,68 +2480,68 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     Qt's 'QQmlJSMetaMethod::RelativeFunctionIndex
     QQmlJSImportVisitor::addFunctionOrExpression(const QQmlJSScope::ConstPtr
-    &scope, const QString &name)': takes a type Python has no way to hand
-    over yet.
+    &scope, const QString &name)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.addFunctionOrExpression' has no cute function "
         "yet. Qt's 'QQmlJSMetaMethod::RelativeFunctionIndex "
         "QQmlJSImportVisitor::addFunctionOrExpression(const "
-        "QQmlJSScope::ConstPtr &scope, const QString &name)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::ConstPtr &scope, const QString &name)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def breakInheritanceCycles(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::breakInheritanceCycles(const
-    QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand over
-    yet.
+    QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.breakInheritanceCycles' has no cute function "
         "yet. Qt's 'void QQmlJSImportVisitor::breakInheritanceCycles(const "
-        "QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def checkCustomParser(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSImportVisitor::checkCustomParser(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.checkCustomParser' has no cute function yet. "
         "Qt's 'bool QQmlJSImportVisitor::checkCustomParser(const "
-        "QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def checkDeprecation(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::checkDeprecation(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.checkDeprecation' has no cute function yet. "
         "Qt's 'void QQmlJSImportVisitor::checkDeprecation(const "
-        "QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def checkForComponentTypeWithProperties(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::checkForComponentTypeWithProperties(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.checkForComponentTypeWithProperties' has no "
         "cute function yet. Qt's 'void "
         "QQmlJSImportVisitor::checkForComponentTypeWithProperties(const "
-        "QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def checkGroupedAndAttachedScopes(*__, **_) -> Never:
@@ -2557,31 +2561,32 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     Qt's 'void QQmlJSImportVisitor::checkSignal(const QQmlJSScope::ConstPtr
     &signalScope, const QQmlJS::SourceLocation &location, const QString
-    &handlerName, const QStringList &handlerParameters)': takes a type Python
-    has no way to hand over yet.
+    &handlerName, const QStringList &handlerParameters)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.checkSignal' has no cute function yet. Qt's "
         "'void QQmlJSImportVisitor::checkSignal(const QQmlJSScope::ConstPtr "
         "&signalScope, const QQmlJS::SourceLocation &location, const "
         "QString &handlerName, const QStringList &handlerParameters)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def checkTypeResolved(*__, **_) -> Never:
     """
     - Qt's 'bool QQmlJSImportVisitor::checkTypeResolved(const
-      QQmlJSScope::ConstPtr &type)': takes a type Python has no way to hand
-      over yet.
+      QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', which has
+      no cute class yet.
     - Qt's 'QQmlJSImportVisitor::checkTypeResolved': a template: a pattern
       and no single function.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.checkTypeResolved' has no cute function yet. "
         "Qt's 'bool QQmlJSImportVisitor::checkTypeResolved(const "
-        "QQmlJSScope::ConstPtr &type)': takes a type Python has no way to "
-        "hand over yet. Qt's 'QQmlJSImportVisitor::checkTypeResolved': a "
-        "template: a pattern and no single function.")
+        "QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet. Qt's "
+        "'QQmlJSImportVisitor::checkTypeResolved': a template: a pattern "
+        "and no single function.")
 
   @staticmethod
   def importFromHost(*__, **_) -> Never:
@@ -2651,15 +2656,15 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     Qt's 'void QQmlJSImportVisitor::processImportWarnings(const QString
     &what, const QList<QQmlJS::DiagnosticMessage> &warnings, const
-    QQmlJS::SourceLocation &srcLocation)': takes a type Python has no way to
-    hand over yet.
+    QQmlJS::SourceLocation &srcLocation)': names
+    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.processImportWarnings' has no cute function "
         "yet. Qt's 'void QQmlJSImportVisitor::processImportWarnings(const "
         "QString &what, const QList<QQmlJS::DiagnosticMessage> &warnings, "
-        "const QQmlJS::SourceLocation &srcLocation)': takes a type Python "
-        "has no way to hand over yet.")
+        "const QQmlJS::SourceLocation &srcLocation)': names "
+        "'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.")
 
   @staticmethod
   def qmlTypes(*__, **_) -> Never:
@@ -2688,15 +2693,15 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     Qt's 'bool QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr
     &scope, const QString &name, const QQmlJSScope::JavaScriptIdentifier
-    &identifier)': takes a type Python has no way to hand over yet.
+    &identifier)': names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.safeInsertJSIdentifier' has no cute function "
         "yet. Qt's 'bool "
         "QQmlJSImportVisitor::safeInsertJSIdentifier(QQmlJSScope::Ptr "
         "&scope, const QString &name, const "
-        "QQmlJSScope::JavaScriptIdentifier &identifier)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::JavaScriptIdentifier &identifier)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def scopesBylocation(*__, **_) -> Never:
@@ -2715,14 +2720,14 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   def setScopeName(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::setScopeName(QQmlJSScope::Ptr &scope,
-    QQmlJSScope::ScopeType type, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ScopeType type, const QString &name)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.setScopeName' has no cute function yet. Qt's "
         "'void QQmlJSImportVisitor::setScopeName(QQmlJSScope::Ptr &scope, "
-        "QQmlJSScope::ScopeType type, const QString &name)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::ScopeType type, const QString &name)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def signalHandlers(*__, **_) -> Never:
@@ -2742,41 +2747,41 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     """
     Qt's 'int
     QQmlJSImportVisitor::synthesizeCompilationUnitRuntimeFunctionIndices(
-    const QQmlJSScope::Ptr &scope, int count) const': takes a type Python has
-    no way to hand over yet.
+    const QQmlJSScope::Ptr &scope, int count) const': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.synthesizeCompilationUnitRuntimeFunctionIndice"
         "s' has no cute function yet. Qt's 'int "
         "QQmlJSImportVisitor::synthesizeCompilationUnitRuntimeFunctionIndice"
-        "s(const QQmlJSScope::Ptr &scope, int count) const': takes a type "
-        "Python has no way to hand over yet.")
+        "s(const QQmlJSScope::Ptr &scope, int count) const': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def warnMissingPropertyForBinding(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::warnMissingPropertyForBinding(const
     QString &property, const QQmlJS::SourceLocation &location, const
-    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': takes a type Python
-    has no way to hand over yet.
+    std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names
+    'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.warnMissingPropertyForBinding' has no cute "
         "function yet. Qt's 'void "
         "QQmlJSImportVisitor::warnMissingPropertyForBinding(const QString "
         "&property, const QQmlJS::SourceLocation &location, const "
-        "std::optional<QQmlJSFixSuggestion> &fixSuggestion)': takes a type "
-        "Python has no way to hand over yet.")
+        "std::optional<QQmlJSFixSuggestion> &fixSuggestion)': names "
+        "'std::optional<QQmlJSFixSuggestion>', which has no cute class yet.")
 
   @staticmethod
   def warnUnresolvedType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImportVisitor::warnUnresolvedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImportVisitor.warnUnresolvedType' has no cute function yet. "
         "Qt's 'void QQmlJSImportVisitor::warnUnresolvedType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")

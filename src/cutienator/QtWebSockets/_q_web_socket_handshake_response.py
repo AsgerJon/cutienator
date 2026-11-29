@@ -17,13 +17,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..QtCore import QObject
 from . import QWebSocketProtocol
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QTextStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTextStream = WAIT['QTextStream']
 
 
 class QWebSocketHandshakeResponse(QObject):
@@ -38,10 +44,11 @@ class QWebSocketHandshakeResponse(QObject):
   -----------
 
   Every function of Qt's QWebSocketHandshakeResponse that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'isValid',
+  that Python can call so far, 10 names in all: 'metaObject', 'isValid',
   'canUpgrade', 'acceptedProtocol', 'acceptedExtension', 'acceptedVersion',
-  'error', 'errorString', 'calculateAcceptKey'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'error', 'errorString', 'calculateAcceptKey', 'writeToStream'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +59,6 @@ class QWebSocketHandshakeResponse(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebSocketHandshakeResponse::~QWebSocketHandshakeResponse()': the
     destructor: Python never removes a C++ QWebSocketHandshakeResponse.
-  - Qt's 'QTextStream &QWebSocketHandshakeResponse::writeToStream(QTextStream
-    &textStream) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -78,8 +83,8 @@ class QWebSocketHandshakeResponse(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebSocketHandshakeResponse that has no cute function
-    yet, '__init__', 'getHandshakeResponse', 'writeToStream', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'getHandshakeResponse', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,6 +291,40 @@ class QWebSocketHandshakeResponse(QObject):
         key,
     )
 
+  @overload(QTextStream)
+  def writeToStream(self, textStream: QTextStream) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream
+    &QWebSocketHandshakeResponse::writeToStream(QTextStream &textStream)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsockethandshakeresponse.html#writeToStream
+
+    Parameters
+    ----------
+
+    textStream : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QWebSocketHandshakeResponse::writeToStream(QTextStream
+    #      &textStream) const
+    address = self.uglySide.call(
+        'ritual_ZNK27QWebSocketHandshakeResponse13writeToStreamER11QTextStr'
+        'eam',
+        self._addressOf(textStream),
+    )
+    from ..QtCore import QTextStream
+    return QTextStream._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,16 +406,3 @@ class QWebSocketHandshakeResponse(QObject):
         "const QList<QString> &supportedExtensions)': Qt's library has no "
         "name for it, and its code in Qt's source does not compile apart "
         "from its file: use of undeclared identifier 'listIntersection'.")
-
-  @staticmethod
-  def writeToStream(*__, **_) -> Never:
-    """
-    Qt's 'QTextStream &QWebSocketHandshakeResponse::writeToStream(QTextStream
-    &textStream) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebSocketHandshakeResponse.writeToStream' has no cute function "
-        "yet. Qt's 'QTextStream "
-        "&QWebSocketHandshakeResponse::writeToStream(QTextStream "
-        "&textStream) const': takes a type Python has no way to hand over "
-        "yet.")

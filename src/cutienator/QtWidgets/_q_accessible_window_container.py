@@ -79,6 +79,13 @@ class QAccessibleWindowContainer(QAccessibleWidgetV2):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleWindowContainer'
 
+  #  What C++ makes a QAccessibleWindowContainer of, unasked, where a
+  #  QAccessibleWindowContainer is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QAccessibleWindowContainer is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -92,7 +99,7 @@ class QAccessibleWindowContainer(QAccessibleWidgetV2):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAccessible.Text)
-  def text(self, a0: QAccessible.Text) -> str:
+  def text(self, Text: QAccessible.Text) -> str:
     """
     Calls Qt's 'QString QAccessibleWindowContainer::text(QAccessible::Text
     a0) const'.
@@ -103,7 +110,7 @@ class QAccessibleWindowContainer(QAccessibleWidgetV2):
     Parameters
     ----------
 
-    a0 : QAccessible.Text
+    Text : QAccessible.Text
       Passed on as its number.
 
     Returns
@@ -119,7 +126,7 @@ class QAccessibleWindowContainer(QAccessibleWidgetV2):
       ritual = (
           'ritual_own_ZNK26QAccessibleWindowContainer4textEN11QAccessible4T'
           'extE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, Text.value)
 
   def childCount(self) -> int:
     """

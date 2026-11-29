@@ -40,6 +40,7 @@ else:
   QStyleHintReturn = WAIT['QStyleHintReturn']
   QStyleOption = WAIT['QStyleOption']
   QStyleOptionComplex = WAIT['QStyleOptionComplex']
+  QStylePrivate = WAIT['QStylePrivate']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -67,7 +68,7 @@ class QStyle(QObject):
   'standardPixmap', 'standardIcon', 'generatedIconPixmap', 'visualRect',
   'visualPos', 'sliderPositionFromValue', 'sliderValueFromPosition',
   'visualAlignment', 'alignedRect', 'layoutSpacing', 'combinedLayoutSpacing',
-  'proxy', 'setName', 'setProxy'. It can be made from Python, in 1 way; see
+  'proxy', 'setName', 'setProxy'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -79,12 +80,8 @@ class QStyle(QObject):
     one of Qt's own inner workings.
   - Qt's 'const QStylePrivate *QStyle::d_func() const': takes in Python what
     'QStylePrivate *QStyle::d_func()' takes.
-  - Qt's 'QStyle::QStyle(QStylePrivate &dd)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QStyle::~QStyle()': the destructor: Python never removes a C++
     QStyle.
-  - Qt's 'void QStyle::polish(QPalette &palette)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1057,6 +1054,12 @@ class QStyle(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyle'
+
+  #  What C++ makes a QStyle of, unasked, where a QStyle is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QStyle is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QStylePrivate',)
 
   #  A C++ QStyle Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -2097,6 +2100,26 @@ class QStyle(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QStylePrivate)
+  def __init__(self, dd: QStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QStyle::QStyle(QStylePrivate &dd)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#QStyle
+
+    Parameters
+    ----------
+
+    dd : QStylePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QStyle::QStyle(QStylePrivate &dd)
+    self._noteCreation(QStyle, lambda: Rituals.call(
+        'ritual_ZN6QStyleC1ER13QStylePrivate', self._addressOf(dd),
+    ))
+
   @overload()
   def __init__(self) -> None:
     """
@@ -2186,6 +2209,25 @@ class QStyle(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QStyle6polishEP12QApplication'
     self.uglySide.call(ritual, self._addressOf(application))
+
+  @overload(QPalette)
+  def polish(self, palette: QPalette) -> None:
+    """
+    Calls Qt's 'void QStyle::polish(QPalette &palette)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstyle.html#polish
+
+    Parameters
+    ----------
+
+    palette : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStyle::polish(QPalette &palette)
+    self.uglySide.call(
+        'ritual_ZN6QStyle6polishER8QPalette', self._addressOf(palette),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

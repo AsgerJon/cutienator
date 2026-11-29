@@ -519,7 +519,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, prop: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQmlAbstractBinding::setTarget(const QQmlProperty &a0)'.
 
@@ -528,7 +528,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    prop : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -536,7 +536,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QQmlAbstractBinding',
         'ritual_ZN19QQmlAbstractBinding9setTargetERK12QQmlProperty',
-        self._valueOf(a0),
+        self._valueOf(prop),
     )
 
   @overload(QObject, QQmlPropertyData, QQmlPropertyData)
@@ -545,8 +545,8 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QQmlPropertyData, NoneType)
   def setTarget(
       self,
-      a0: Optional[QObject],
-      a1: QQmlPropertyData,
+      object: Optional[QObject],
+      core: QQmlPropertyData,
       valueType: Optional[QQmlPropertyData],
   ) -> bool:
     """
@@ -558,11 +558,11 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQmlPropertyData
+    core : QQmlPropertyData
       Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
       Python's own.
 
@@ -576,7 +576,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
         'QQmlAbstractBinding',
         'ritual_ZN19QQmlAbstractBinding9setTargetEP7QObjectRK16QQmlProperty'
         'DataPS3_',
-        self._addressOf(a0, 'QObject'), self._valueOf(a1),
+        self._addressOf(object, 'QObject'), self._valueOf(core),
         self._addressOf(valueType),
     )
 
@@ -584,7 +584,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, int, bool, int)
   def setTarget(
       self,
-      a0: Optional[QObject],
+      object: Optional[QObject],
       coreIndex: int,
       coreIsAlias: bool,
       valueTypeIndex: int,
@@ -598,7 +598,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -616,7 +616,7 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     return self._callAs(
         'QQmlAbstractBinding',
         'ritual_ZN19QQmlAbstractBinding9setTargetEP7QObjectibi',
-        self._addressOf(a0, 'QObject'), coreIndex, coreIsAlias,
+        self._addressOf(object, 'QObject'), coreIndex, coreIsAlias,
         valueTypeIndex,
     )
 

@@ -7,6 +7,7 @@ QGridLayout binding of the Qt C++
 #  QtWidgets/qgridlayout.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import Qt
 from . import QLayout, QLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QRect, QSize
   from . import QWidget
@@ -45,7 +46,7 @@ class QGridLayout(QLayout):
   -----------
 
   Every function of Qt's QGridLayout that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'sizeHint',
+  call so far, 39 names in all: 'metaObject', 'tr', 'sizeHint',
   'minimumSize', 'maximumSize', 'setHorizontalSpacing', 'horizontalSpacing',
   'setVerticalSpacing', 'verticalSpacing', 'setSpacing', 'spacing',
   'setRowStretch', 'setColumnStretch', 'rowStretch', 'columnStretch',
@@ -54,8 +55,8 @@ class QGridLayout(QLayout):
   'hasHeightForWidth', 'heightForWidth', 'minimumHeightForWidth',
   'expandingDirections', 'invalidate', 'addWidget', 'addLayout',
   'setOriginCorner', 'originCorner', 'itemAt', 'itemAtPosition', 'takeAt',
-  'count', 'setGeometry', 'addItem', 'setDefaultPositioning'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'count', 'setGeometry', 'addItem', 'setDefaultPositioning',
+  'getItemPosition'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,6 @@ class QGridLayout(QLayout):
     'QGridLayoutPrivate', which has no cute class yet.
   - Qt's 'QGridLayout::~QGridLayout()': the destructor: Python never removes
     a C++ QGridLayout.
-  - Qt's 'void QGridLayout::getItemPosition(int idx, int *row, int *column,
-    int *rowSpan, int *columnSpan) const': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -93,9 +91,6 @@ class QGridLayout(QLayout):
   - Qt tells when it has removed the C++ QGridLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QGridLayout that has no cute function yet,
-    'getItemPosition', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,7 +404,7 @@ class QGridLayout(QLayout):
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QGridLayout::heightForWidth(int a0) const'.
 
@@ -418,17 +413,17 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QGridLayout::heightForWidth(int a0) const
     ritual = 'ritual_ZNK11QGridLayout14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QGridLayout14heightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   @overload(int)
-  def minimumHeightForWidth(self, a0: int) -> int:
+  def minimumHeightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QGridLayout::minimumHeightForWidth(int a0) const'.
 
@@ -438,14 +433,14 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QGridLayout::minimumHeightForWidth(int a0) const
     ritual = 'ritual_ZNK11QGridLayout21minimumHeightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QGridLayout21minimumHeightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   def expandingDirections(self) -> Qt.Orientations:
     """
@@ -702,7 +697,7 @@ class QGridLayout(QLayout):
     )
 
   @overload(Qt.Corner)
-  def setOriginCorner(self, a0: Qt.Corner) -> None:
+  def setOriginCorner(self, corner: Qt.Corner) -> None:
     """
     Calls Qt's 'void QGridLayout::setOriginCorner(Qt::Corner a0)'.
 
@@ -711,16 +706,16 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Qt.Corner
+    corner : Qt.Corner
       Passed on as its number.
     """
     #  void QGridLayout::setOriginCorner(Qt::Corner a0)
     self.uglySide.call(
-        'ritual_ZN11QGridLayout15setOriginCornerEN2Qt6CornerE', a0.value,
+        'ritual_ZN11QGridLayout15setOriginCornerEN2Qt6CornerE', corner.value,
     )
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, rect: QRect) -> None:
     """
     Calls Qt's 'void QGridLayout::setGeometry(const QRect &a0)'.
 
@@ -729,14 +724,14 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QGridLayout::setGeometry(const QRect &a0)
     ritual = 'ritual_ZN11QGridLayout11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QGridLayout11setGeometryERK5QRect'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(rect))
 
   @overload(int, Qt.Orientation)
   def setDefaultPositioning(self, n: int, orient: Qt.Orientation) -> None:
@@ -854,10 +849,10 @@ class QGridLayout(QLayout):
   @overload(NoneType, int, int, Qt.Alignment)
   def addWidget(
       self,
-      a0: Optional[QWidget],
+      widget: Optional[QWidget],
       row: int,
       column: int,
-      a3: Qt.Alignment = Qt.Alignment(),
+      alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
     """
     Calls Qt's 'void QGridLayout::addWidget(QWidget *a0, int row, int column,
@@ -868,7 +863,7 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -878,7 +873,7 @@ class QGridLayout(QLayout):
     column : int
       Passed on as it is.
 
-    a3 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
     """
@@ -887,7 +882,7 @@ class QGridLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addWidgetEP7QWidgetii6QFlagsIN2Qt13Alignmen'
         'tFlagEE',
-        self._addressOf(a0), row, column, a3.value,
+        self._addressOf(widget), row, column, alignment.value,
     )
 
   @overload(QWidget, int, int, int, int)
@@ -896,12 +891,12 @@ class QGridLayout(QLayout):
   @overload(NoneType, int, int, int, int, Qt.Alignment)
   def addWidget(
       self,
-      a0: Optional[QWidget],
+      widget: Optional[QWidget],
       row: int,
       column: int,
       rowSpan: int,
       columnSpan: int,
-      a5: Qt.Alignment = Qt.Alignment(),
+      alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
     """
     Calls Qt's 'void QGridLayout::addWidget(QWidget *a0, int row, int column,
@@ -912,7 +907,7 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -928,7 +923,7 @@ class QGridLayout(QLayout):
     columnSpan : int
       Passed on as it is.
 
-    a5 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
     """
@@ -937,7 +932,8 @@ class QGridLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addWidgetEP7QWidgetiiii6QFlagsIN2Qt13Alignm'
         'entFlagEE',
-        self._addressOf(a0), row, column, rowSpan, columnSpan, a5.value,
+        self._addressOf(widget), row, column, rowSpan, columnSpan,
+        alignment.value,
     )
 
   @overload(QLayout, int, int)
@@ -946,10 +942,10 @@ class QGridLayout(QLayout):
   @overload(NoneType, int, int, Qt.Alignment)
   def addLayout(
       self,
-      a0: Optional[QLayout],
+      layout: Optional[QLayout],
       row: int,
       column: int,
-      a3: Qt.Alignment = Qt.Alignment(),
+      alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
     """
     Calls Qt's 'void QGridLayout::addLayout(QLayout *a0, int row, int column,
@@ -960,7 +956,7 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QLayout]
+    layout : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -970,7 +966,7 @@ class QGridLayout(QLayout):
     column : int
       Passed on as it is.
 
-    a3 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
     """
@@ -979,7 +975,7 @@ class QGridLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addLayoutEP7QLayoutii6QFlagsIN2Qt13Alignmen'
         'tFlagEE',
-        self._addressOf(a0), row, column, a3.value,
+        self._addressOf(layout), row, column, alignment.value,
     )
 
   @overload(QLayout, int, int, int, int)
@@ -988,12 +984,12 @@ class QGridLayout(QLayout):
   @overload(NoneType, int, int, int, int, Qt.Alignment)
   def addLayout(
       self,
-      a0: Optional[QLayout],
+      layout: Optional[QLayout],
       row: int,
       column: int,
       rowSpan: int,
       columnSpan: int,
-      a5: Qt.Alignment = Qt.Alignment(),
+      alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
     """
     Calls Qt's 'void QGridLayout::addLayout(QLayout *a0, int row, int column,
@@ -1004,7 +1000,7 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QLayout]
+    layout : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1020,7 +1016,7 @@ class QGridLayout(QLayout):
     columnSpan : int
       Passed on as it is.
 
-    a5 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
     """
@@ -1029,7 +1025,8 @@ class QGridLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addLayoutEP7QLayoutiiii6QFlagsIN2Qt13Alignm'
         'entFlagEE',
-        self._addressOf(a0), row, column, rowSpan, columnSpan, a5.value,
+        self._addressOf(layout), row, column, rowSpan, columnSpan,
+        alignment.value,
     )
 
   @overload(int)
@@ -1074,7 +1071,7 @@ class QGridLayout(QLayout):
       column: int,
       rowSpan: int = 1,
       columnSpan: int = 1,
-      a5: Qt.Alignment = Qt.Alignment(),
+      alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
     """
     Calls Qt's 'void QGridLayout::addItem(QLayoutItem *item, int row, int
@@ -1101,7 +1098,7 @@ class QGridLayout(QLayout):
     columnSpan : int
       Passed on as it is. May be left out, as in Qt: it is then 1.
 
-    a5 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Alignment().
     """
@@ -1111,12 +1108,12 @@ class QGridLayout(QLayout):
         'ritual_ZN11QGridLayout7addItemEP11QLayoutItemiiii6QFlagsIN2Qt13Ali'
         'gnmentFlagEE',
         self._addressOf(item, 'QLayoutItem'), row, column, rowSpan,
-        columnSpan, a5.value,
+        columnSpan, alignment.value,
     )
 
   @overload(QLayoutItem)
   @overload(NoneType)
-  def addItem(self, a0: Optional[QLayoutItem]) -> None:
+  def addItem(self, item: Optional[QLayoutItem]) -> None:
     """
     Calls Qt's 'void QGridLayout::addItem(QLayoutItem *a0)'.
 
@@ -1125,7 +1122,7 @@ class QGridLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QLayoutItem]
+    item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1133,17 +1130,38 @@ class QGridLayout(QLayout):
     ritual = 'ritual_ZN11QGridLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QGridLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(a0, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
 
-  @staticmethod
-  def getItemPosition(*__, **_) -> Never:
+  @overload(int)
+  def getItemPosition(self, idx: int) -> Tuple[int, int, int, int]:
     """
-    Qt's 'void QGridLayout::getItemPosition(int idx, int *row, int *column,
-    int *rowSpan, int *columnSpan) const': takes a number to change where it
-    is.
+    Calls Qt's 'void QGridLayout::getItemPosition(int idx, int *row, int
+    *column, int *rowSpan, int *columnSpan) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgridlayout.html#getItemPosition
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'row', 'column', 'rowSpan' and 'columnSpan', in that
+      order.
     """
-    raise NotImplementedError(
-        "'QGridLayout.getItemPosition' has no cute function yet. Qt's 'void "
-        "QGridLayout::getItemPosition(int idx, int *row, int *column, int "
-        "*rowSpan, int *columnSpan) const': takes a number to change where "
-        "it is.")
+    #  void QGridLayout::getItemPosition(int idx, int *row, int *column, int
+    #      *rowSpan, int *columnSpan) const
+    row = ctypes.c_int()
+    column = ctypes.c_int()
+    rowSpan = ctypes.c_int()
+    columnSpan = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QGridLayout15getItemPositionEiPiS0_S0_S0_',
+        idx, ctypes.addressof(row), ctypes.addressof(column),
+        ctypes.addressof(rowSpan), ctypes.addressof(columnSpan),
+    )
+    return row.value, column.value, rowSpan.value, columnSpan.value

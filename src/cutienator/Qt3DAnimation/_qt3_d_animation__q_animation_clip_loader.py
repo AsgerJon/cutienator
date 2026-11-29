@@ -48,7 +48,7 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
   Every function of Qt's Qt3DAnimation::QAnimationClipLoader that has a
   ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'source', 'status', 'setSource', 'sourceChanged', 'statusChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'd_func'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,6 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
   - Qt's 'Qt3DAnimation::QAnimationClipLoader::~QAnimationClipLoader()': the
     destructor: Python never removes a C++
     Qt3DAnimation::QAnimationClipLoader.
-  - Qt's 'Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
-    QAnimationClipLoaderPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QAnimationClipLoaderPrivate
     *Qt3DAnimation::QAnimationClipLoader::d_func() const': takes in Python
     what 'QAnimationClipLoaderPrivate
@@ -337,6 +334,44 @@ class QAnimationClipLoader(Qt3DAnimation.QAbstractAnimationClip):
         'ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1ERK4QUrlPN8Qt3DCor'
         'e5QNodeE',
         self._valueOf(source), self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DAnimation.QAnimationClipLoaderPrivate'])
+  @overload(
+      WAIT['Qt3DAnimation.QAnimationClipLoaderPrivate'], Qt3DCore.QNode,
+  )
+  @overload(WAIT['Qt3DAnimation.QAnimationClipLoaderPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAnimationClipLoaderPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
+    QAnimationClipLoaderPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcliploader.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAnimationClipLoaderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
+    #      QAnimationClipLoaderPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAnimationClipLoader, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation20QAnimationClipLoaderC1ERNS_27QAnimationC'
+        'lipLoaderPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -578,7 +578,7 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QtMocConstants.MetaObjectFlags)
-  def setFlags(self, a0: QtMocConstants.MetaObjectFlags) -> None:
+  def setFlags(self, flags: QtMocConstants.MetaObjectFlags) -> None:
     """
     Calls Qt's 'void QMetaObjectBuilder::setFlags(MetaObjectFlags a0)'.
 
@@ -587,14 +587,14 @@ class QMetaObjectBuilder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QtMocConstants.MetaObjectFlags
+    flags : QtMocConstants.MetaObjectFlags
       Passed on as its number.
     """
     #  void QMetaObjectBuilder::setFlags(MetaObjectFlags a0)
     self.uglySide.call(
         'ritual_ZN18QMetaObjectBuilder8setFlagsE6QFlagsIN14QtMocConstants14'
         'MetaObjectFlagEE',
-        a0.value,
+        flags.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@ QColor binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,14 +19,15 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QLatin1String
+  from ..QtCore import QDataStream, QLatin1String
   from . import QRgba64
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QLatin1String = WAIT['QLatin1String']
   QRgba64 = WAIT['QRgba64']
 
@@ -47,21 +49,22 @@ class QColor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColor that has a ritual and that Python can call so
-  far, 83 names in all: 'fromString', 'isValid', 'name', 'setNamedColor',
+  far, 92 names in all: 'fromString', 'isValid', 'name', 'setNamedColor',
   'colorNames', 'spec', 'alpha', 'setAlpha', 'alphaF', 'setAlphaF', 'red',
   'green', 'blue', 'setRed', 'setGreen', 'setBlue', 'redF', 'greenF',
-  'blueF', 'setRedF', 'setGreenF', 'setBlueF', 'setRgb', 'setRgbF', 'rgba64',
-  'setRgba64', 'rgba', 'setRgba', 'rgb', 'hue', 'saturation', 'hsvHue',
-  'hsvSaturation', 'value', 'hueF', 'saturationF', 'hsvHueF',
-  'hsvSaturationF', 'valueF', 'setHsv', 'setHsvF', 'cyan', 'magenta',
-  'yellow', 'black', 'cyanF', 'magentaF', 'yellowF', 'blackF', 'setCmyk',
-  'setCmykF', 'hslHue', 'hslSaturation', 'lightness', 'hslHueF',
-  'hslSaturationF', 'lightnessF', 'setHsl', 'setHslF', 'toRgb', 'toHsv',
+  'blueF', 'setRedF', 'setGreenF', 'setBlueF', 'getRgb', 'setRgb', 'getRgbF',
+  'setRgbF', 'rgba64', 'setRgba64', 'rgba', 'setRgba', 'rgb', 'hue',
+  'saturation', 'hsvHue', 'hsvSaturation', 'value', 'hueF', 'saturationF',
+  'hsvHueF', 'hsvSaturationF', 'valueF', 'getHsv', 'setHsv', 'getHsvF',
+  'setHsvF', 'cyan', 'magenta', 'yellow', 'black', 'cyanF', 'magentaF',
+  'yellowF', 'blackF', 'getCmyk', 'setCmyk', 'getCmykF', 'setCmykF',
+  'hslHue', 'hslSaturation', 'lightness', 'hslHueF', 'hslSaturationF',
+  'lightnessF', 'getHsl', 'setHsl', 'getHslF', 'setHslF', 'toRgb', 'toHsv',
   'toCmyk', 'toHsl', 'toExtendedRgb', 'convertTo', 'fromRgb', 'fromRgba',
   'fromRgbF', 'fromRgba64', 'fromHsv', 'fromHsvF', 'fromCmyk', 'fromCmykF',
   'fromHsl', 'fromHslF', 'lighter', 'darker', '__eq__', '__ne__',
-  'isValidColor', 'isValidColorName', 'invalidate', 'isRgbaValid'. It can be
-  made from Python, in 10 ways; see '__init__'.
+  'isValidColor', 'isValidColorName', 'invalidate', 'isRgbaValid',
+  '__rlshift__'. It can be made from Python, in 10 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,28 +75,10 @@ class QColor(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'void QColor::setNamedColor(QStringView name)': takes in Python what
     'void QColor::setNamedColor(const QString &name)' takes.
-  - Qt's 'void QColor::getRgb(int *r, int *g, int *b, int *a) const': takes a
-    number to change where it is.
-  - Qt's 'void QColor::getRgbF(float *r, float *g, float *b, float *a)
-    const': takes a number to change where it is.
-  - Qt's 'void QColor::getHsv(int *h, int *s, int *v, int *a) const': takes a
-    number to change where it is.
-  - Qt's 'void QColor::getHsvF(float *h, float *s, float *v, float *a)
-    const': takes a number to change where it is.
-  - Qt's 'void QColor::getCmyk(int *c, int *m, int *y, int *k, int *a)
-    const': takes a number to change where it is.
-  - Qt's 'void QColor::getCmykF(float *c, float *m, float *y, float *k, float
-    *a) const': takes a number to change where it is.
-  - Qt's 'void QColor::getHsl(int *h, int *s, int *l, int *a) const': takes a
-    number to change where it is.
-  - Qt's 'void QColor::getHslF(float *h, float *s, float *l, float *a)
-    const': takes a number to change where it is.
   - Qt's 'QVariant QColor::operator QVariant() const': an operator Python has
     no name for.
   - Qt's 'bool QColor::isValidColor(QStringView a0)': takes in Python what
     'bool QColor::isValidColor(const QString &name)' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QColor &a1)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QColor &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'QColor::~QColor()': the destructor: Python removes its C++ QColor
@@ -110,10 +95,6 @@ class QColor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QColor back gives a copy the ritual made for Python,
     in a new cute QColor.
-  - Each name of Qt's QColor that has no cute function yet, 'getCmyk',
-    'getCmykF', 'getHsl', 'getHslF', 'getHsv', 'getHsvF', 'getRgb',
-    'getRgbF', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QColor, each a class in here as in C++, and
@@ -598,7 +579,7 @@ class QColor(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QLatin1String)
-  def isValidColor(a0: QLatin1String) -> bool:
+  def isValidColor(name: QLatin1String) -> bool:
     """
     Calls Qt's 'bool QColor::isValidColor(QLatin1StringView a0)'.
 
@@ -607,19 +588,19 @@ class QColor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QLatin1String
+    name : QLatin1String
       Passed on as a value: Qt reads the C++ QLatin1String, which stays
       Python's own.
     """
     #  bool QColor::isValidColor(QLatin1StringView a0)
     return Rituals.call(
         'ritual_ZN6QColor12isValidColorE13QLatin1String',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(name),
     )
 
   @staticmethod
   @overload(str)
-  def isValidColorName(a0: str) -> bool:
+  def isValidColorName(name: str) -> bool:
     """
     Calls Qt's 'bool QColor::isValidColorName(QAnyStringView a0)'.
 
@@ -628,12 +609,12 @@ class QColor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QColor::isValidColorName(QAnyStringView a0)
     return Rituals.call(
-        'ritual_ZN6QColor16isValidColorNameE14QAnyStringView', a0,
+        'ritual_ZN6QColor16isValidColorNameE14QAnyStringView', name,
     )
 
   @staticmethod
@@ -670,6 +651,15 @@ class QColor(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColor'
+
+  #  What C++ makes a QColor of, unasked, where a QColor is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QColor is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'Qt.GlobalColor', 'int', 'QRgba64', 'str', 'QLatin1String',
+      'QColor.Spec',
+  )
 
   #  Qt's '~QColor()'. Naming it makes this a value class: Python owns every
   #  C++ QColor behind a cute one, and removes it by this ritual.
@@ -1715,6 +1705,44 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QColor &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QColor &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK6QColor',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1959,6 +1987,206 @@ class QColor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getRgb(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QColor::getRgb(int *r, int *g, int *b, int *a) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getRgb
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'r', 'g', 'b' and 'a', in that order.
+    """
+    #  void QColor::getRgb(int *r, int *g, int *b, int *a) const
+    r = ctypes.c_int()
+    g = ctypes.c_int()
+    b = ctypes.c_int()
+    a = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK6QColor6getRgbEPiS0_S0_S0_',
+        ctypes.addressof(r), ctypes.addressof(g), ctypes.addressof(b),
+        ctypes.addressof(a),
+    )
+    return r.value, g.value, b.value, a.value
+
+  def getRgbF(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QColor::getRgbF(float *r, float *g, float *b, float *a)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getRgbF
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'r', 'g', 'b' and 'a', in that order.
+    """
+    #  void QColor::getRgbF(float *r, float *g, float *b, float *a) const
+    r = ctypes.c_float()
+    g = ctypes.c_float()
+    b = ctypes.c_float()
+    a = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK6QColor7getRgbFEPfS0_S0_S0_',
+        ctypes.addressof(r), ctypes.addressof(g), ctypes.addressof(b),
+        ctypes.addressof(a),
+    )
+    return r.value, g.value, b.value, a.value
+
+  def getHsv(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QColor::getHsv(int *h, int *s, int *v, int *a) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getHsv
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'h', 's', 'v' and 'a', in that order.
+    """
+    #  void QColor::getHsv(int *h, int *s, int *v, int *a) const
+    h = ctypes.c_int()
+    s = ctypes.c_int()
+    v = ctypes.c_int()
+    a = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK6QColor6getHsvEPiS0_S0_S0_',
+        ctypes.addressof(h), ctypes.addressof(s), ctypes.addressof(v),
+        ctypes.addressof(a),
+    )
+    return h.value, s.value, v.value, a.value
+
+  def getHsvF(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QColor::getHsvF(float *h, float *s, float *v, float *a)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getHsvF
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'h', 's', 'v' and 'a', in that order.
+    """
+    #  void QColor::getHsvF(float *h, float *s, float *v, float *a) const
+    h = ctypes.c_float()
+    s = ctypes.c_float()
+    v = ctypes.c_float()
+    a = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK6QColor7getHsvFEPfS0_S0_S0_',
+        ctypes.addressof(h), ctypes.addressof(s), ctypes.addressof(v),
+        ctypes.addressof(a),
+    )
+    return h.value, s.value, v.value, a.value
+
+  def getCmyk(self) -> Tuple[int, int, int, int, int]:
+    """
+    Calls Qt's 'void QColor::getCmyk(int *c, int *m, int *y, int *k, int *a)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getCmyk
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int, int]
+      What Qt left in 'c', 'm', 'y', 'k' and 'a', in that order.
+    """
+    #  void QColor::getCmyk(int *c, int *m, int *y, int *k, int *a) const
+    c = ctypes.c_int()
+    m = ctypes.c_int()
+    y = ctypes.c_int()
+    k = ctypes.c_int()
+    a = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK6QColor7getCmykEPiS0_S0_S0_S0_',
+        ctypes.addressof(c), ctypes.addressof(m), ctypes.addressof(y),
+        ctypes.addressof(k), ctypes.addressof(a),
+    )
+    return c.value, m.value, y.value, k.value, a.value
+
+  def getCmykF(self) -> Tuple[float, float, float, float, float]:
+    """
+    Calls Qt's 'void QColor::getCmykF(float *c, float *m, float *y, float *k,
+    float *a) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getCmykF
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float, float]
+      What Qt left in 'c', 'm', 'y', 'k' and 'a', in that order.
+    """
+    #  void QColor::getCmykF(float *c, float *m, float *y, float *k, float
+    #      *a) const
+    c = ctypes.c_float()
+    m = ctypes.c_float()
+    y = ctypes.c_float()
+    k = ctypes.c_float()
+    a = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK6QColor8getCmykFEPfS0_S0_S0_S0_',
+        ctypes.addressof(c), ctypes.addressof(m), ctypes.addressof(y),
+        ctypes.addressof(k), ctypes.addressof(a),
+    )
+    return c.value, m.value, y.value, k.value, a.value
+
+  def getHsl(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QColor::getHsl(int *h, int *s, int *l, int *a) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getHsl
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'h', 's', 'l' and 'a', in that order.
+    """
+    #  void QColor::getHsl(int *h, int *s, int *l, int *a) const
+    h = ctypes.c_int()
+    s = ctypes.c_int()
+    l = ctypes.c_int()
+    a = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK6QColor6getHslEPiS0_S0_S0_',
+        ctypes.addressof(h), ctypes.addressof(s), ctypes.addressof(l),
+        ctypes.addressof(a),
+    )
+    return h.value, s.value, l.value, a.value
+
+  def getHslF(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QColor::getHslF(float *h, float *s, float *l, float *a)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#getHslF
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'h', 's', 'l' and 'a', in that order.
+    """
+    #  void QColor::getHslF(float *h, float *s, float *l, float *a) const
+    h = ctypes.c_float()
+    s = ctypes.c_float()
+    l = ctypes.c_float()
+    a = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK6QColor7getHslFEPfS0_S0_S0_',
+        ctypes.addressof(h), ctypes.addressof(s), ctypes.addressof(l),
+        ctypes.addressof(a),
+    )
+    return h.value, s.value, l.value, a.value
+
   def invalidate(self) -> None:
     """
     Calls Qt's 'void QColor::invalidate()'.
@@ -1967,94 +2195,6 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  void QColor::invalidate()
     self.uglySide.call('ritual_ZN6QColor10invalidateEv')
-
-  @staticmethod
-  def getCmyk(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getCmyk(int *c, int *m, int *y, int *k, int *a)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getCmyk' has no cute function yet. Qt's 'void "
-        "QColor::getCmyk(int *c, int *m, int *y, int *k, int *a) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def getCmykF(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getCmykF(float *c, float *m, float *y, float *k, float
-    *a) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getCmykF' has no cute function yet. Qt's 'void "
-        "QColor::getCmykF(float *c, float *m, float *y, float *k, float *a) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
-  def getHsl(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getHsl(int *h, int *s, int *l, int *a) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getHsl' has no cute function yet. Qt's 'void "
-        "QColor::getHsl(int *h, int *s, int *l, int *a) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def getHslF(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getHslF(float *h, float *s, float *l, float *a)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getHslF' has no cute function yet. Qt's 'void "
-        "QColor::getHslF(float *h, float *s, float *l, float *a) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def getHsv(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getHsv(int *h, int *s, int *v, int *a) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getHsv' has no cute function yet. Qt's 'void "
-        "QColor::getHsv(int *h, int *s, int *v, int *a) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def getHsvF(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getHsvF(float *h, float *s, float *v, float *a)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getHsvF' has no cute function yet. Qt's 'void "
-        "QColor::getHsvF(float *h, float *s, float *v, float *a) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def getRgb(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getRgb(int *r, int *g, int *b, int *a) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getRgb' has no cute function yet. Qt's 'void "
-        "QColor::getRgb(int *r, int *g, int *b, int *a) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def getRgbF(*__, **_) -> Never:
-    """
-    Qt's 'void QColor::getRgbF(float *r, float *g, float *b, float *a)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QColor.getRgbF' has no cute function yet. Qt's 'void "
-        "QColor::getRgbF(float *r, float *g, float *b, float *a) const': "
-        "takes a number to change where it is.")
 
 
 #  Qt's 'QList<QColor>': the list of QColor, which 'QList[QColor]' gives. It

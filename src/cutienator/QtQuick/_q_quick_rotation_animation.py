@@ -155,6 +155,12 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRotationAnimation'
 
+  #  What C++ makes a QQuickRotationAnimation of, unasked, where a
+  #  QQuickRotationAnimation is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickRotationAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickRotationAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -238,7 +244,7 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setFrom(self, a0: float) -> None:
+  def setFrom(self, f: float) -> None:
     """
     Calls Qt's 'void QQuickRotationAnimation::setFrom(qreal a0)'.
 
@@ -248,14 +254,14 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : float
+    f : float
       Passed on as it is.
     """
     #  void QQuickRotationAnimation::setFrom(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickRotationAnimation7setFromEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickRotationAnimation7setFromEd', f)
 
   @overload(float)
-  def setTo(self, a0: float) -> None:
+  def setTo(self, t: float) -> None:
     """
     Calls Qt's 'void QQuickRotationAnimation::setTo(qreal a0)'.
 
@@ -264,11 +270,11 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : float
+    t : float
       Passed on as it is.
     """
     #  void QQuickRotationAnimation::setTo(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickRotationAnimation5setToEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickRotationAnimation5setToEd', t)
 
   @overload(RotationDirection)
   def setDirection(self, direction: RotationDirection) -> None:

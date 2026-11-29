@@ -20,14 +20,23 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from . import QSSGShaderFeatures
+  from . import QSSGRenderModel, QSSGRhiContext, QSSGRhiShaderPipeline
+  from . import QSSGRhiShaderResourceBindingList, QSSGShaderFeatures
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSSGRenderModel = WAIT['QSSGRenderModel']
+  QSSGRhiContext = WAIT['QSSGRhiContext']
+  QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
+  QSSGRhiShaderResourceBindingList = WAIT['QSSGRhiShaderResourceBindingList']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
@@ -43,9 +52,9 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGParticleRenderer that has a ritual and that
-  Python can call so far, 2 names in all: 'particleShaderFeatures',
-  'setShaderCacheEnabled'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 3 names in all: 'prepareParticlesForModel',
+  'particleShaderFeatures', 'setShaderCacheEnabled'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,22 +62,22 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': takes a type Python
-    has no way to hand over yet.
+    &renderable, const QSSGRenderCameraList &cameras)': names 'char', which
+    has no cute class yet.
   - Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
     QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': takes a type Python has no way
-    to hand over yet.
+    QSSGRenderModel *model, quint32 offset)': names 'char', which has no cute
+    class yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet)': takes a type Python has no way to hand over yet.
+    &inFeatureSet)': gives a type Python has no way to take yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, QByteArray &shaderString, const
-    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': takes a
-    type Python has no way to hand over yet.
+    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': gives a
+    type Python has no way to take yet.
   - Qt's 'void
     QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline
     &shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx,
@@ -76,17 +85,13 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
     *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
     *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': takes a type Python has no way
-    to hand over yet.
+    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
+    cute class yet.
   - Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QSSGParticleRenderer::prepareParticlesForModel(QSSGRhiShaderPipeline
-    &shaderPipeline, QSSGRhiContext *rhiCtx, QSSGRhiShaderResourceBindingList
-    &bindings, const QSSGRenderModel *model)': takes a type Python has no way
-    to hand over yet.
+    &state)': names the enum 'QSSGRenderTextureCubeFace', whose class cannot
+    be named here.
   - Qt's 'QSSGParticleRenderer::~QSSGParticleRenderer()': the destructor:
     Python removes its C++ QSSGParticleRenderer by it, and has no other use
     for it.
@@ -105,15 +110,77 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QSSGParticleRenderer.
   - Each name of Qt's QSSGParticleRenderer that has no cute function yet,
     'generateRhiShaderPipeline', 'getShaderPipelineParticles',
-    'prepareParticlesForModel', 'rhiPrepareRenderable',
-    'rhiRenderRenderable', 'updateUniformsForParticleModel',
-    'updateUniformsForParticles', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rhiPrepareRenderable', 'rhiRenderRenderable',
+    'updateUniformsForParticleModel', 'updateUniformsForParticles', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QSSGRhiShaderPipeline, QSSGRhiContext,
+      QSSGRhiShaderResourceBindingList, QSSGRenderModel,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, QSSGRhiContext,
+      QSSGRhiShaderResourceBindingList, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, NoneType, QSSGRhiShaderResourceBindingList,
+      QSSGRenderModel,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, NoneType, QSSGRhiShaderResourceBindingList,
+      NoneType,
+  )
+  def prepareParticlesForModel(
+      shaderPipeline: QSSGRhiShaderPipeline,
+      rhiCtx: Optional[QSSGRhiContext],
+      bindings: QSSGRhiShaderResourceBindingList,
+      model: Optional[QSSGRenderModel],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGParticleRenderer::prepareParticlesForModel(QSSGRhiShaderPipeline
+    &shaderPipeline, QSSGRhiContext *rhiCtx, QSSGRhiShaderResourceBindingList
+    &bindings, const QSSGRenderModel *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html#prepareParticlesForModel
+
+    Parameters
+    ----------
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rhiCtx : Optional[QSSGRhiContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    bindings : QSSGRhiShaderResourceBindingList
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    model : Optional[QSSGRenderModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSSGParticleRenderer::prepareParticlesForModel(
+    #      QSSGRhiShaderPipeline &shaderPipeline, QSSGRhiContext *rhiCtx,
+    #      QSSGRhiShaderResourceBindingList &bindings, const QSSGRenderModel
+    #      *model)
+    Rituals.call(
+        'ritual_ZN20QSSGParticleRenderer24prepareParticlesForModelER21QSSGR'
+        'hiShaderPipelineP14QSSGRhiContextR32QSSGRhiShaderResourceBindingLi'
+        'stPK15QSSGRenderModel',
+        CuteMixin._addressOf(shaderPipeline), CuteMixin._addressOf(rhiCtx),
+        CuteMixin._addressOf(bindings), CuteMixin._addressOf(model),
+    )
 
   @staticmethod
   @overload(QSSGShaderFeatures)
@@ -241,8 +308,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     QSSGParticleRenderer::generateRhiShaderPipeline(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, QByteArray &shaderString, const
-    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': takes a
-    type Python has no way to hand over yet.
+    QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': gives a
+    type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.generateRhiShaderPipeline' has no cute "
@@ -251,7 +318,7 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "&renderer, QSSGParticlesRenderable &inRenderable, const "
         "QSSGShaderFeatures &inFeatureSet, QByteArray &shaderString, const "
         "QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': "
-        "takes a type Python has no way to hand over yet.")
+        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def getShaderPipelineParticles(*__, **_) -> Never:
@@ -259,32 +326,15 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'QSSGRhiShaderPipelinePtr
     QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer &renderer,
     QSSGParticlesRenderable &inRenderable, const QSSGShaderFeatures
-    &inFeatureSet)': takes a type Python has no way to hand over yet.
+    &inFeatureSet)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.getShaderPipelineParticles' has no cute "
         "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
         "QSSGParticleRenderer::getShaderPipelineParticles(QSSGRenderer "
         "&renderer, QSSGParticlesRenderable &inRenderable, const "
-        "QSSGShaderFeatures &inFeatureSet)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def prepareParticlesForModel(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGParticleRenderer::prepareParticlesForModel(QSSGRhiShaderPipeline
-    &shaderPipeline, QSSGRhiContext *rhiCtx, QSSGRhiShaderResourceBindingList
-    &bindings, const QSSGRenderModel *model)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.prepareParticlesForModel' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGParticleRenderer::prepareParticlesForModel(QSSGRhiShaderPipelin"
-        "e &shaderPipeline, QSSGRhiContext *rhiCtx, "
-        "QSSGRhiShaderResourceBindingList &bindings, const QSSGRenderModel "
-        "*model)': takes a type Python has no way to hand over yet.")
+        "QSSGShaderFeatures &inFeatureSet)': gives a type Python has no way "
+        "to take yet.")
 
   @staticmethod
   def rhiPrepareRenderable(*__, **_) -> Never:
@@ -296,8 +346,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
     *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
     *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': takes a type Python has no way
-    to hand over yet.
+    QSSGReflectionMapEntry *entry, bool oit)': names 'void', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.rhiPrepareRenderable' has no cute function "
@@ -309,7 +359,7 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QRhiRenderPassDescriptor *renderPassDescriptor, int samples, int "
         "viewCount, QSSGRenderCamera *alteredCamera, "
         "QSSGRenderTextureCubeFace cubeFace, QSSGReflectionMapEntry *entry, "
-        "bool oit)': takes a type Python has no way to hand over yet.")
+        "bool oit)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def rhiRenderRenderable(*__, **_) -> Never:
@@ -317,7 +367,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state)': takes a type Python has no way to hand over yet.
+    &state)': names the enum 'QSSGRenderTextureCubeFace', whose class cannot
+    be named here.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.rhiRenderRenderable' has no cute function "
@@ -325,24 +376,24 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext *rhiCtx, "
         "QSSGParticlesRenderable &renderable, bool *needsSetViewport, "
         "QSSGRenderTextureCubeFace cubeFace, const "
-        "QSSGRhiGraphicsPipelineState &state)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGRhiGraphicsPipelineState &state)': names the enum "
+        "'QSSGRenderTextureCubeFace', whose class cannot be named here.")
 
   @staticmethod
   def updateUniformsForParticleModel(*__, **_) -> Never:
     """
     Qt's 'void QSSGParticleRenderer::updateUniformsForParticleModel(
     QSSGRhiShaderPipeline &shaderPipeline, char *ubufData, const
-    QSSGRenderModel *model, quint32 offset)': takes a type Python has no way
-    to hand over yet.
+    QSSGRenderModel *model, quint32 offset)': names 'char', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.updateUniformsForParticleModel' has no cute "
         "function yet. Qt's 'void "
         "QSSGParticleRenderer::updateUniformsForParticleModel(QSSGRhiShaderP"
         "ipeline &shaderPipeline, char *ubufData, const QSSGRenderModel "
-        "*model, quint32 offset)': takes a type Python has no way to hand "
-        "over yet.")
+        "*model, quint32 offset)': names 'char', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updateUniformsForParticles(*__, **_) -> Never:
@@ -350,8 +401,8 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGParticleRenderer::updateUniformsForParticles(const
     QSSGLayerRenderData &inData, QSSGRhiShaderPipeline &shaderPipeline,
     QSSGRhiContext *rhiCtx, char *ubufData, QSSGParticlesRenderable
-    &renderable, const QSSGRenderCameraList &cameras)': takes a type Python
-    has no way to hand over yet.
+    &renderable, const QSSGRenderCameraList &cameras)': names 'char', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGParticleRenderer.updateUniformsForParticles' has no cute "
@@ -360,4 +411,4 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "QSSGLayerRenderData &inData, QSSGRhiShaderPipeline "
         "&shaderPipeline, QSSGRhiContext *rhiCtx, char *ubufData, "
         "QSSGParticlesRenderable &renderable, const QSSGRenderCameraList "
-        "&cameras)': takes a type Python has no way to hand over yet.")
+        "&cameras)': names 'char', which has no cute class yet.")

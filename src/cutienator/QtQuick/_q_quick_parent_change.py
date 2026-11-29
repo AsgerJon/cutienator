@@ -159,6 +159,12 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
           'ritual_cast_QQuickParentChange_QQuickStateActionEvent',
   }
 
+  #  What C++ makes a QQuickParentChange of, unasked, where a
+  #  QQuickParentChange is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickParentChange is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickParentChange Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -447,7 +453,7 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setObject(self, a0: Optional[QQuickItem]) -> None:
+  def setObject(self, target: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickParentChange::setObject(QQuickItem *a0)'.
 
@@ -456,19 +462,19 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    target : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParentChange::setObject(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN18QQuickParentChange9setObjectEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(target),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setParent(self, a0: Optional[QQuickItem]) -> None:
+  def setParent(self, parent: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickParentChange::setParent(QQuickItem *a0)'.
 
@@ -477,14 +483,14 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    parent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParentChange::setParent(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN18QQuickParentChange9setParentEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(parent),
     )
 
   @overload(QQmlScriptString)

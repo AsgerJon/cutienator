@@ -277,7 +277,7 @@ class QButtonGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setExclusive(self, a0: bool) -> None:
+  def setExclusive(self, exclusive: bool) -> None:
     """
     Calls Qt's 'void QButtonGroup::setExclusive(bool a0)'.
 
@@ -286,11 +286,11 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    exclusive : bool
       Passed on as it is.
     """
     #  void QButtonGroup::setExclusive(bool a0)
-    self.uglySide.call('ritual_ZN12QButtonGroup12setExclusiveEb', a0)
+    self.uglySide.call('ritual_ZN12QButtonGroup12setExclusiveEb', exclusive)
 
   @overload(QAbstractButton, int)
   @overload(NoneType, int)
@@ -375,7 +375,11 @@ class QButtonGroup(QObject):
   @overload(NoneType)
   @overload(QAbstractButton, int)
   @overload(NoneType, int)
-  def addButton(self, a0: Optional[QAbstractButton], id: int = -1) -> None:
+  def addButton(
+      self,
+      button: Optional[QAbstractButton],
+      id: int = -1,
+  ) -> None:
     """
     Calls Qt's 'void QButtonGroup::addButton(QAbstractButton *a0, int id)'.
 
@@ -384,7 +388,7 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractButton]
+    button : Optional[QAbstractButton]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -394,12 +398,12 @@ class QButtonGroup(QObject):
     #  void QButtonGroup::addButton(QAbstractButton *a0, int id)
     self.uglySide.call(
         'ritual_ZN12QButtonGroup9addButtonEP15QAbstractButtoni',
-        self._addressOf(a0), id,
+        self._addressOf(button), id,
     )
 
   @overload(QAbstractButton)
   @overload(NoneType)
-  def removeButton(self, a0: Optional[QAbstractButton]) -> None:
+  def removeButton(self, button: Optional[QAbstractButton]) -> None:
     """
     Calls Qt's 'void QButtonGroup::removeButton(QAbstractButton *a0)'.
 
@@ -408,19 +412,19 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractButton]
+    button : Optional[QAbstractButton]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QButtonGroup::removeButton(QAbstractButton *a0)
     self.uglySide.call(
         'ritual_ZN12QButtonGroup12removeButtonEP15QAbstractButton',
-        self._addressOf(a0),
+        self._addressOf(button),
     )
 
   @overload(QAbstractButton)
   @overload(NoneType)
-  def buttonClicked(self, a0: Optional[QAbstractButton]) -> None:
+  def buttonClicked(self, button: Optional[QAbstractButton]) -> None:
     """
     Calls Qt's 'void QButtonGroup::buttonClicked(QAbstractButton *a0)'.
 
@@ -429,14 +433,14 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractButton]
+    button : Optional[QAbstractButton]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QButtonGroup::buttonClicked(QAbstractButton *a0)
     self.uglySide.call(
         'ritual_ZN12QButtonGroup13buttonClickedEP15QAbstractButton',
-        self._addressOf(a0),
+        self._addressOf(button),
     )
 
   @overload(QAbstractButton)

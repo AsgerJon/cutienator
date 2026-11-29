@@ -225,7 +225,7 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setScalar(self, a0: float) -> None:
+  def setScalar(self, scalar: float) -> None:
     """
     Calls Qt's 'void
     Qt3DCore::Quick::QQuick3DQuaternionValueType::setScalar(qreal a0)'.
@@ -236,17 +236,17 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    scalar : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DQuaternionValueType::setScalar(qreal a0)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType9setScalarEd',
-        a0,
+        scalar,
     )
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DQuaternionValueType::setX(qreal
     a0)'.
@@ -257,16 +257,16 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DQuaternionValueType::setX(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setXEd', a0,
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setXEd', x,
     )
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DQuaternionValueType::setY(qreal
     a0)'.
@@ -277,16 +277,16 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DQuaternionValueType::setY(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setYEd', a0,
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setYEd', y,
     )
 
   @overload(float)
-  def setZ(self, a0: float) -> None:
+  def setZ(self, z: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DQuaternionValueType::setZ(qreal
     a0)'.
@@ -297,12 +297,12 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    z : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DQuaternionValueType::setZ(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setZEd', a0,
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType4setZEd', z,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,6 +227,12 @@ class QDoubleVector3D(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDoubleVector3D'
 
+  #  What C++ makes a QDoubleVector3D of, unasked, where a QDoubleVector3D is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDoubleVector3D is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDoubleVector2D',)
+
   #  Qt's '~QDoubleVector3D()'. Naming it makes this a value class: Python
   #  owns every C++ QDoubleVector3D behind a cute one, and removes it by this
   #  ritual.

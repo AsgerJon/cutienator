@@ -24,13 +24,14 @@ from . import QList, QObjectData, QtPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QBindingStatus, QMetaMethod, QMetaProperty, QObject
+  from . import QBindingStatus, QDebug, QMetaMethod, QMetaProperty, QObject
   from . import QThreadData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBindingStatus = WAIT['QBindingStatus']
+  QDebug = WAIT['QDebug']
   QMetaMethod = WAIT['QMetaMethod']
   QMetaProperty = WAIT['QMetaProperty']
   QObject = WAIT['QObject']
@@ -53,15 +54,15 @@ class QObjectPrivate(QObjectData):
   -----------
 
   Every function of Qt's QObjectPrivate that has a ritual and that Python can
-  call so far, 20 names in all: 'q_func', 'ensureExtraData',
+  call so far, 21 names in all: 'q_func', 'ensureExtraData',
   'setObjectNameWithoutBindings', 'deleteChildren', 'clearBindingStorage',
   'setParent_helper', 'moveToThread_helper', 'setThreadData_helper',
   'receiverList', 'ensureConnectionData', 'addConnection', 'get',
   'deleteInOwnThread', 'isSignalConnected', 'maybeSignalConnected',
   'isDeclarativeSignalConnected', 'connectNotify', 'disconnectNotify',
-  'reinitBindingStorageAfterThreadMove', 'getPropertyAdaptorSlotObject'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'reinitBindingStorageAfterThreadMove', 'writeToDebugStream',
+  'getPropertyAdaptorSlotObject'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,8 +100,6 @@ class QObjectPrivate(QObjectData):
     has no way to hand over yet.
   - Qt's 'std::string QObjectPrivate::flagsForDumping() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QObjectPrivate::writeToDebugStream(QDebug &a0) const': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -121,8 +120,8 @@ class QObjectPrivate(QObjectData):
   - Python never removes the C++ QObjectPrivate.
   - Each name of Qt's QObjectPrivate that has no cute function yet,
     '__init__', 'connect', 'connectImpl', 'disconnect', 'flagsForDumping',
-    'removeConnection', 'signalIndex', 'writeToDebugStream', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'removeConnection', 'signalIndex', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QObjectPrivate, each a class in here as in
@@ -304,7 +303,8 @@ class QObjectPrivate(QObjectData):
 
     - Qt's 'ConnectionList
       &QObjectPrivate::ConnectionData::connectionsForSignal(int signal)':
-      gives a type Python has no way to take yet.
+      gives 'QObjectPrivate::ConnectionList', which stands beside this class
+      inside 'QObjectPrivate' and cannot be named from here.
 
     What has no ritual
     ------------------
@@ -481,13 +481,16 @@ class QObjectPrivate(QObjectData):
       """
       Qt's 'ConnectionList
       &QObjectPrivate::ConnectionData::connectionsForSignal(int signal)':
-      gives a type Python has no way to take yet.
+      gives 'QObjectPrivate::ConnectionList', which stands beside this class
+      inside 'QObjectPrivate' and cannot be named from here.
       """
       raise NotImplementedError(
           "'QObjectPrivate.ConnectionData.connectionsForSignal' has no cute "
           "function yet. Qt's 'ConnectionList "
           "&QObjectPrivate::ConnectionData::connectionsForSignal(int "
-          "signal)': gives a type Python has no way to take yet.")
+          "signal)': gives 'QObjectPrivate::ConnectionList', which stands "
+          "beside this class inside 'QObjectPrivate' and cannot be named "
+          "from here.")
 
     @staticmethod
     def deleteOrphaned(*__, **_) -> Never:
@@ -807,6 +810,13 @@ class QObjectPrivate(QObjectData):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QObjectPrivate::ExtraData'
 
+    #  What C++ makes a QObjectPrivate::ExtraData of, unasked, where a
+    #  QObjectPrivate::ExtraData is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QObjectPrivate::ExtraData is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QObjectPrivate',)
+
     #  Qt's '~QObjectPrivate::ExtraData()'. Naming it makes this a value
     #  class: Python owns every C++ QObjectPrivate::ExtraData behind a cute
     #  one, and removes it by this ritual.
@@ -1089,8 +1099,9 @@ class QObjectPrivate(QObjectData):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'ConnectionList &QObjectPrivate::SignalVector::at(int i)': gives a
-      type Python has no way to take yet.
+    - Qt's 'ConnectionList &QObjectPrivate::SignalVector::at(int i)': gives
+      'QObjectPrivate::ConnectionList', which stands beside this class inside
+      'QObjectPrivate' and cannot be named from here.
     - Qt's 'const ConnectionList &QObjectPrivate::SignalVector::at(int i)
       const': gives 'QObjectPrivate::ConnectionList', which stands beside
       this class inside 'QObjectPrivate' and cannot be named from here.
@@ -1196,7 +1207,8 @@ class QObjectPrivate(QObjectData):
     def at(*__, **_) -> Never:
       """
       - Qt's 'ConnectionList &QObjectPrivate::SignalVector::at(int i)': gives
-        a type Python has no way to take yet.
+        'QObjectPrivate::ConnectionList', which stands beside this class
+        inside 'QObjectPrivate' and cannot be named from here.
       - Qt's 'const ConnectionList &QObjectPrivate::SignalVector::at(int i)
         const': gives 'QObjectPrivate::ConnectionList', which stands beside
         this class inside 'QObjectPrivate' and cannot be named from here.
@@ -1204,10 +1216,12 @@ class QObjectPrivate(QObjectData):
       raise NotImplementedError(
           "'QObjectPrivate.SignalVector.at' has no cute function yet. Qt's "
           "'ConnectionList &QObjectPrivate::SignalVector::at(int i)': gives "
-          "a type Python has no way to take yet. Qt's 'const ConnectionList "
-          "&QObjectPrivate::SignalVector::at(int i) const': gives "
           "'QObjectPrivate::ConnectionList', which stands beside this class "
-          "inside 'QObjectPrivate' and cannot be named from here.")
+          "inside 'QObjectPrivate' and cannot be named from here. Qt's "
+          "'const ConnectionList &QObjectPrivate::SignalVector::at(int i) "
+          "const': gives 'QObjectPrivate::ConnectionList', which stands "
+          "beside this class inside 'QObjectPrivate' and cannot be named "
+          "from here.")
 
   class TaggedSignalVector(CuteMixin, metaclass=MetaCute):
     """
@@ -1569,7 +1583,7 @@ class QObjectPrivate(QObjectData):
 
   @overload(QObject)
   @overload(NoneType)
-  def setParent_helper(self, a0: Optional[QObject]) -> None:
+  def setParent_helper(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QObjectPrivate::setParent_helper(QObject *a0)'.
 
@@ -1579,7 +1593,7 @@ class QObjectPrivate(QObjectData):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1587,7 +1601,7 @@ class QObjectPrivate(QObjectData):
     self._callAs(
         'QObjectPrivate',
         'ritual_ZN14QObjectPrivate16setParent_helperEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )
 
   @overload(QThreadData, QThreadData, QBindingStatus)
@@ -1845,6 +1859,28 @@ class QObjectPrivate(QObjectData):
         'ritual_ZN14QObjectPrivate35reinitBindingStorageAfterThreadMoveEv',
     )
 
+  @overload(QDebug)
+  def writeToDebugStream(self, dbg: QDebug) -> None:
+    """
+    Calls Qt's 'void QObjectPrivate::writeToDebugStream(QDebug &a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qobjectprivate.html#writeToDebugStream
+
+    Parameters
+    ----------
+
+    dbg : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+    self._callAs(
+        'QObjectPrivate',
+        'ritual_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug',
+        self._addressOf(dbg),
+    )
+
   @overload(QMetaProperty)
   def getPropertyAdaptorSlotObject(
       self,
@@ -1985,14 +2021,3 @@ class QObjectPrivate(QObjectData):
         "QObjectPrivate::signalIndex(const char *signalName, const "
         "QMetaObject **meta) const': takes a type Python has no way to hand "
         "over yet.")
-
-  @staticmethod
-  def writeToDebugStream(*__, **_) -> Never:
-    """
-    Qt's 'void QObjectPrivate::writeToDebugStream(QDebug &a0) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QObjectPrivate.writeToDebugStream' has no cute function yet. Qt's "
-        "'void QObjectPrivate::writeToDebugStream(QDebug &a0) const': takes "
-        "a type Python has no way to hand over yet.")

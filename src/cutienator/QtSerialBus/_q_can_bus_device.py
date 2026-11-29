@@ -835,7 +835,7 @@ class QCanBusDevice(QObject):
     )
 
   @overload(str, CanBusError)
-  def setError(self, errorText: str, a1: CanBusError) -> None:
+  def setError(self, errorText: str, errorId: CanBusError) -> None:
     """
     Calls Qt's 'void QCanBusDevice::setError(const QString &errorText,
     QCanBusDevice::CanBusError a1)'.
@@ -848,14 +848,14 @@ class QCanBusDevice(QObject):
     errorText : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : CanBusError
+    errorId : CanBusError
       Passed on as its number.
     """
     #  void QCanBusDevice::setError(const QString &errorText,
     #      QCanBusDevice::CanBusError a1)
     self.uglySide.call(
         'ritual_ZN13QCanBusDevice8setErrorERK7QStringNS_11CanBusErrorE',
-        errorText, a1.value,
+        errorText, errorId.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,9 +50,10 @@ class Armature(Qt3DRender.Render.BackendNode):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'UniformValue
-    &Qt3DRender::Render::Armature::skinningPaletteUniform()': gives a type
-    Python has no way to take yet.
+  - Qt's 'const UniformValue
+    &Qt3DRender::Render::Armature::skinningPaletteUniform() const': takes in
+    Python what 'UniformValue
+    &Qt3DRender::Render::Armature::skinningPaletteUniform()' takes.
 
   What to expect
   --------------
@@ -111,28 +112,6 @@ class Armature(Qt3DRender.Render.BackendNode):
         'ritual_ZNK10Qt3DRender6Render8Armature10skeletonIdEv',
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
-
-  def skinningPaletteUniform(self) -> Qt3DRender.Render.UniformValue:
-    """
-    Calls Qt's 'const UniformValue
-    &Qt3DRender::Render::Armature::skinningPaletteUniform() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3drender-render-armature.html
-
-    Returns
-    -------
-
-    Qt3DRender.Render.UniformValue
-      A new cute Qt3DRender::Render::UniformValue around the copy Qt gave
-      back. Python owns it.
-    """
-    #  const UniformValue
-    #      &Qt3DRender::Render::Armature::skinningPaletteUniform() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender6Render8Armature22skinningPaletteUniformEv',
-    )
-    return Qt3DRender.Render.UniformValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,3 +208,26 @@ class Armature(Qt3DRender.Render.BackendNode):
     """
     #  void Qt3DRender::Render::Armature::cleanup()
     self.uglySide.call('ritual_ZN10Qt3DRender6Render8Armature7cleanupEv')
+
+  def skinningPaletteUniform(
+      self,
+  ) -> Optional[Qt3DRender.Render.UniformValue]:
+    """
+    Calls Qt's 'UniformValue
+    &Qt3DRender::Render::Armature::skinningPaletteUniform()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-armature.html
+
+    Returns
+    -------
+
+    Optional[Qt3DRender.Render.UniformValue]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  UniformValue &Qt3DRender::Render::Armature::skinningPaletteUniform()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render8Armature22skinningPaletteUniformEv',
+    )
+    return Qt3DRender.Render.UniformValue._cuteAt(address)

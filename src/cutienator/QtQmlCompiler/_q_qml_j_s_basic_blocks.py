@@ -12,6 +12,7 @@ QQmlJSBasicBlocks binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtQml import QV4
 from . import QQmlJSAotCompiler, QQmlJSCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QQmlJSLogger, QQmlJSTypeResolver
 else:
@@ -49,7 +50,7 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   -----------
 
   Every function of Qt's QQmlJSBasicBlocks that has a ritual and that Python
-  can call so far, 16 names in all: 'basicBlocksValidation',
+  can call so far, 17 names in all: 'run', 'basicBlocksValidation',
   'endInstruction', 'generate_Jump', 'generate_JumpTrue',
   'generate_JumpFalse', 'generate_JumpNoException',
   'generate_JumpNotUndefined', 'generate_IteratorNext',
@@ -63,10 +64,6 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
 
   - Qt's 'QQmlJSBasicBlocks::~QQmlJSBasicBlocks()': the destructor: Python
     never removes a C++ QQmlJSBasicBlocks.
-  - Qt's 'QQmlJSCompilePass::BlocksAndAnnotations
-    QQmlJSBasicBlocks::run(const Function *function, QQmlJSAotCompiler::Flags
-    compileFlags, bool &basicBlocksValidationFailed)': takes a number to
-    change where it is.
   - Qt's 'QList<ObjectOrArrayDefinition>
     QQmlJSBasicBlocks::objectAndArrayDefinitions() const': gives a type
     Python has no way to take yet.
@@ -98,8 +95,8 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   - Each name of Qt's QQmlJSBasicBlocks that has no cute function yet,
     'basicBlockForInstruction', 'constBasicBlockForInstruction',
     'findBasicBlockForInstruction', 'objectAndArrayDefinitions',
-    'processJump', 'run', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'processJump', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlJSBasicBlocks, each a class in here as
@@ -367,6 +364,56 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQmlJSCompilePass.Function, QQmlJSAotCompiler.Flags, bool)
+  @overload(NoneType, QQmlJSAotCompiler.Flags, bool)
+  def run(
+      self,
+      function: Optional[QQmlJSCompilePass.Function],
+      compileFlags: QQmlJSAotCompiler.Flags,
+      basicBlocksValidationFailed: bool,
+  ) -> Tuple[QQmlJSCompilePass.BlocksAndAnnotations, bool]:
+    """
+    Calls Qt's 'QQmlJSCompilePass::BlocksAndAnnotations
+    QQmlJSBasicBlocks::run(const Function *function, QQmlJSAotCompiler::Flags
+    compileFlags, bool &basicBlocksValidationFailed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsbasicblocks.html#run
+
+    Parameters
+    ----------
+
+    function : Optional[QQmlJSCompilePass.Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    compileFlags : QQmlJSAotCompiler.Flags
+      Passed on as its number.
+
+    basicBlocksValidationFailed : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QQmlJSCompilePass.BlocksAndAnnotations, bool]
+      A new cute QQmlJSCompilePass::BlocksAndAnnotations around the copy Qt
+      gave back. Python owns it. Then what Qt left in
+      'basicBlocksValidationFailed'.
+    """
+    #  QQmlJSCompilePass::BlocksAndAnnotations QQmlJSBasicBlocks::run(const
+    #      Function *function, QQmlJSAotCompiler::Flags compileFlags, bool
+    #      &basicBlocksValidationFailed)
+    basicBlocksValidationFailed = ctypes.c_bool(basicBlocksValidationFailed)
+    address = self.uglySide.call(
+        'ritual_ZN17QQmlJSBasicBlocks3runEPKN17QQmlJSCompilePass8FunctionE6'
+        'QFlagsIN17QQmlJSAotCompiler4FlagEERb',
+        self._addressOf(function), compileFlags.value,
+        ctypes.addressof(basicBlocksValidationFailed),
+    )
+    given = QQmlJSCompilePass.BlocksAndAnnotations._cuteOwning(address)
+    return given, basicBlocksValidationFailed.value
 
   def basicBlocksValidation(self) -> BasicBlocksValidationResult:
     """
@@ -771,19 +818,3 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
         "'void QQmlJSBasicBlocks::processJump(int offset, JumpMode mode)': "
         "names the enum 'QQmlJSBasicBlocks::JumpMode', whose class cannot "
         "be named here.")
-
-  @staticmethod
-  def run(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSCompilePass::BlocksAndAnnotations
-    QQmlJSBasicBlocks::run(const Function *function, QQmlJSAotCompiler::Flags
-    compileFlags, bool &basicBlocksValidationFailed)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlJSBasicBlocks.run' has no cute function yet. Qt's "
-        "'QQmlJSCompilePass::BlocksAndAnnotations "
-        "QQmlJSBasicBlocks::run(const Function *function, "
-        "QQmlJSAotCompiler::Flags compileFlags, bool "
-        "&basicBlocksValidationFailed)': takes a number to change where it "
-        "is.")

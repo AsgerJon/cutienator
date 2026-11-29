@@ -50,7 +50,7 @@ class MutableData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBinaryJsonPrivate::MutableData::~MutableData()': the destructor:
     Python never removes a C++ QBinaryJsonPrivate::MutableData.
   - Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)':
-    takes a number to change where it is.
+    gives 'char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -216,9 +216,9 @@ class MutableData(CuteMixin, metaclass=MetaCute):
   def takeRawData(*__, **_) -> Never:
     """
     Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)':
-    takes a number to change where it is.
+    gives 'char', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBinaryJsonPrivate.MutableData.takeRawData' has no cute function "
         "yet. Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint "
-        "*size)': takes a number to change where it is.")
+        "*size)': gives 'char', which has no cute class yet.")

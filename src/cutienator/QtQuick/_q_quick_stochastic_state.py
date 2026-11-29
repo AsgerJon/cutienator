@@ -138,6 +138,12 @@ class QQuickStochasticState(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStochasticState'
 
+  #  What C++ makes a QQuickStochasticState of, unasked, where a
+  #  QQuickStochasticState is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickStochasticState is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  The functions Qt calls itself that QQuickStochasticState is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what

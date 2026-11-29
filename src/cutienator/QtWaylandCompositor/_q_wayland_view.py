@@ -150,6 +150,12 @@ class QWaylandView(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandView'
 
+  #  What C++ makes a QWaylandView of, unasked, where a QWaylandView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWaylandView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QWaylandView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

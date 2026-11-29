@@ -112,7 +112,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   - Qt's 'DataChangeRelevanceFlags
     QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
     &sourceTopLeft, const QModelIndex &sourceBottomRight, const QList<int>
-    &roles) const': takes a type Python has no way to hand over yet.
+    &roles) const': names 'QList<int>', which has no cute class yet.
   - Qt's 'QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()':
     gives 'QSortFilterProxyModelPrivate', which has no cute class yet.
   - Qt's 'const QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
@@ -2393,12 +2393,12 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     Qt's 'DataChangeRelevanceFlags
     QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
     &sourceTopLeft, const QModelIndex &sourceBottomRight, const QList<int>
-    &roles) const': takes a type Python has no way to hand over yet.
+    &roles) const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModel.dataChangeRelevanceFlags' has no cute "
         "function yet. Qt's 'DataChangeRelevanceFlags "
         "QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex "
         "&sourceTopLeft, const QModelIndex &sourceBottomRight, const "
-        "QList<int> &roles) const': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<int> &roles) const': names 'QList<int>', which has no cute "
+        "class yet.")

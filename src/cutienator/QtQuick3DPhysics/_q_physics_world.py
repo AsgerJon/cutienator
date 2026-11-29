@@ -92,7 +92,7 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   - Qt's 'void QPhysicsWorld::registerContact(QAbstractPhysicsNode *sender,
     QAbstractPhysicsNode *receiver, const QVector<QVector3D> &positions,
     const QVector<QVector3D> &impulses, const QVector<QVector3D> &normals)':
-    takes a type Python has no way to hand over yet.
+    names 'QVector<QVector3D>', which has no cute class yet.
   - Qt's 'physx::PxControllerManager *QPhysicsWorld::controllerManager()':
     gives 'physx::PxControllerManager', which has no cute class yet.
   - Qt's 'physx::PxPhysics *QPhysicsWorld::getPhysics()': gives
@@ -1384,12 +1384,12 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     Qt's 'void QPhysicsWorld::registerContact(QAbstractPhysicsNode *sender,
     QAbstractPhysicsNode *receiver, const QVector<QVector3D> &positions,
     const QVector<QVector3D> &impulses, const QVector<QVector3D> &normals)':
-    takes a type Python has no way to hand over yet.
+    names 'QVector<QVector3D>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPhysicsWorld.registerContact' has no cute function yet. Qt's "
         "'void QPhysicsWorld::registerContact(QAbstractPhysicsNode *sender, "
         "QAbstractPhysicsNode *receiver, const QVector<QVector3D> "
         "&positions, const QVector<QVector3D> &impulses, const "
-        "QVector<QVector3D> &normals)': takes a type Python has no way to "
-        "hand over yet.")
+        "QVector<QVector3D> &normals)': names 'QVector<QVector3D>', which "
+        "has no cute class yet.")

@@ -72,6 +72,13 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::Profiling::FunctionLocation'
 
+  #  What C++ makes a QV4::Profiling::FunctionLocation of, unasked, where a
+  #  QV4::Profiling::FunctionLocation is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QV4::Profiling::FunctionLocation is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QV4::Profiling::FunctionLocation()'. Naming it makes this a value
   #  class: Python owns every C++ QV4::Profiling::FunctionLocation behind a
   #  cute one, and removes it by this ritual.

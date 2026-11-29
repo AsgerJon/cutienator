@@ -12,6 +12,7 @@ QPainterPathPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,10 +23,10 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QPointF
-  from . import QPainterPath
+  from . import QBezier, QPainterPath, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,12 +52,12 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPathPrivate that has a ritual and that
-  Python can call so far, 13 names in all: 'isClosed', 'close',
+  Python can call so far, 15 names in all: 'isClosed', 'close',
   'maybeMoveTo', 'clear', 'endPointOfElement', 'computeRunLengths',
-  'elementAtLength', 'elementAtT', 'appendTrimmedElement',
+  'elementAtLength', 'elementAtT', 'bezierAtT', 'appendTrimmedElement',
   'appendStartOfElement', 'appendEndOfElement', 'appendSliceOfElement',
-  'appendElementRange'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'appendElementRange', 'vectorPath'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +65,6 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPainterPathPrivate::~QPainterPathPrivate()': the destructor:
     Python removes its C++ QPainterPathPrivate by it, and has no other use
     for it.
-  - Qt's 'QBezier QPainterPathPrivate::bezierAtT(const QPainterPath &path,
-    qreal t, qreal *startingLength, qreal *bezierLength) const': takes a
-    number to change where it is.
-  - Qt's 'const QVectorPath &QPainterPathPrivate::vectorPath()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -88,9 +84,6 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPainterPathPrivate back gives a copy the ritual made
     for Python, in a new cute QPainterPathPrivate.
-  - Each name of Qt's QPainterPathPrivate that has no cute function yet,
-    'bezierAtT', 'vectorPath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPainterPathPrivate, each a class in here as
@@ -116,6 +109,12 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainterPathPrivate'
+
+  #  What C++ makes a QPainterPathPrivate of, unasked, where a
+  #  QPainterPathPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPainterPathPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPointF',)
 
   #  Qt's '~QPainterPathPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QPainterPathPrivate behind a cute one, and removes
@@ -170,6 +169,48 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
+
+  @overload(QPainterPath, float)
+  def bezierAtT(
+      self,
+      path: QPainterPath,
+      t: float,
+  ) -> Tuple[QBezier, float, float]:
+    """
+    Calls Qt's 'QBezier QPainterPathPrivate::bezierAtT(const QPainterPath
+    &path, qreal t, qreal *startingLength, qreal *bezierLength) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpainterpathprivate.html#bezierAtT
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as a value: Qt reads the C++ QPainterPath, which stays
+      Python's own.
+
+    t : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[QBezier, float, float]
+      A new cute QBezier around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'startingLength' and 'bezierLength'.
+    """
+    #  QBezier QPainterPathPrivate::bezierAtT(const QPainterPath &path, qreal
+    #      t, qreal *startingLength, qreal *bezierLength) const
+    startingLength = ctypes.c_double()
+    bezierLength = ctypes.c_double()
+    address = self.uglySide.call(
+        'ritual_ZNK19QPainterPathPrivate9bezierAtTERK12QPainterPathdPdS3_',
+        self._valueOf(path), t, ctypes.addressof(startingLength),
+        ctypes.addressof(bezierLength),
+    )
+    from . import QBezier
+    given = QBezier._cuteOwning(address)
+    return given, startingLength.value, bezierLength.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,26 +577,23 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(to), first, last,
     )
 
-  @staticmethod
-  def bezierAtT(*__, **_) -> Never:
+  def vectorPath(self) -> Optional[QVectorPath]:
     """
-    Qt's 'QBezier QPainterPathPrivate::bezierAtT(const QPainterPath &path,
-    qreal t, qreal *startingLength, qreal *bezierLength) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QPainterPathPrivate.bezierAtT' has no cute function yet. Qt's "
-        "'QBezier QPainterPathPrivate::bezierAtT(const QPainterPath &path, "
-        "qreal t, qreal *startingLength, qreal *bezierLength) const': takes "
-        "a number to change where it is.")
+    Calls Qt's 'const QVectorPath &QPainterPathPrivate::vectorPath()'.
 
-  @staticmethod
-  def vectorPath(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterpathprivate.html#vectorPath
+
+    Returns
+    -------
+
+    Optional[QVectorPath]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'const QVectorPath &QPainterPathPrivate::vectorPath()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPainterPathPrivate.vectorPath' has no cute function yet. Qt's "
-        "'const QVectorPath &QPainterPathPrivate::vectorPath()': gives a "
-        "type Python has no way to take yet.")
+    #  const QVectorPath &QPainterPathPrivate::vectorPath()
+    address = self.uglySide.call(
+        'ritual_ZN19QPainterPathPrivate10vectorPathEv',
+    )
+    from . import QVectorPath
+    return QVectorPath._cuteAt(address)

@@ -28,18 +28,17 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::StorageBase that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'swap', '__eq__', '__ne__'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::StorageBase::StorageBase(StorageBase &&other)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void QtTaskTree::StorageBase::swap(StorageBase &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::StorageBase::StorageBase(const StorageCreator
-    &creator)': takes a type Python has no way to hand over yet.
+    &creator)': names 'QtTaskTree::StorageBase::StorageCreator', which has no
+    cute class yet.
   - Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() const': gives
     'void', which has no cute class yet.
 
@@ -62,8 +61,8 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::StorageBase.
   - Each name of Qt's QtTaskTree::StorageBase that has no cute function yet,
-    'activeStorageVoid', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'activeStorageVoid', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +209,26 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: StorageBase) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::StorageBase::swap(StorageBase &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-storagebase.html#swap
+
+    Parameters
+    ----------
+
+    other : StorageBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::StorageBase::swap(StorageBase &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree11StorageBase4swapERS0_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def activeStorageVoid(*__, **_) -> Never:
     """
@@ -220,14 +239,3 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
         "'QtTaskTree.StorageBase.activeStorageVoid' has no cute function "
         "yet. Qt's 'void *QtTaskTree::StorageBase::activeStorageVoid() "
         "const': gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::StorageBase::swap(StorageBase &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.StorageBase.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::StorageBase::swap(StorageBase &other)': takes a type "
-        "Python has no way to hand over yet.")

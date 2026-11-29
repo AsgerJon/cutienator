@@ -109,6 +109,12 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNdefNfcSmartPosterRecord'
 
+  #  What C++ makes a QNdefNfcSmartPosterRecord of, unasked, where a
+  #  QNdefNfcSmartPosterRecord is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QNdefNfcSmartPosterRecord is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QNdefRecord',)
+
   #  Qt's '~QNdefNfcSmartPosterRecord()'. Naming it makes this a value class:
   #  Python owns every C++ QNdefNfcSmartPosterRecord behind a cute one, and
   #  removes it by this ritual.

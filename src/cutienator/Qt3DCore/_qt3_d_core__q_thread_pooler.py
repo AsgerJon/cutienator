@@ -59,12 +59,13 @@ class QThreadPooler(QObject):
     never removes a C++ Qt3DCore::QThreadPooler.
   - Qt's 'QFuture<void>
     Qt3DCore::QThreadPooler::mapDependables(QList<RunnableInterface *>
-    &taskQueue)': takes a type Python has no way to hand over yet.
+    &taskQueue)': names 'QList<Qt3DCore::RunnableInterface *>', which has no
+    cute class yet.
   - Qt's 'QFuture<void> Qt3DCore::QThreadPooler::future()': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const
-    QList<RunnableInterface *> &tasks)': takes a type Python has no way to
-    hand over yet.
+    QList<RunnableInterface *> &tasks)': names
+    'QList<Qt3DCore::RunnableInterface *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -377,14 +378,15 @@ class QThreadPooler(QObject):
   def enqueueTasks(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const
-    QList<RunnableInterface *> &tasks)': takes a type Python has no way to
-    hand over yet.
+    QList<RunnableInterface *> &tasks)': names
+    'QList<Qt3DCore::RunnableInterface *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QThreadPooler.enqueueTasks' has no cute function yet. "
         "Qt's 'void Qt3DCore::QThreadPooler::enqueueTasks(const "
-        "QList<RunnableInterface *> &tasks)': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<RunnableInterface *> &tasks)': names "
+        "'QList<Qt3DCore::RunnableInterface *>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def future(*__, **_) -> Never:
@@ -402,10 +404,12 @@ class QThreadPooler(QObject):
     """
     Qt's 'QFuture<void>
     Qt3DCore::QThreadPooler::mapDependables(QList<RunnableInterface *>
-    &taskQueue)': takes a type Python has no way to hand over yet.
+    &taskQueue)': names 'QList<Qt3DCore::RunnableInterface *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QThreadPooler.mapDependables' has no cute function yet. "
         "Qt's 'QFuture<void> "
         "Qt3DCore::QThreadPooler::mapDependables(QList<RunnableInterface *> "
-        "&taskQueue)': takes a type Python has no way to hand over yet.")
+        "&taskQueue)': names 'QList<Qt3DCore::RunnableInterface *>', which "
+        "has no cute class yet.")

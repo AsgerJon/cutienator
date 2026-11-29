@@ -24,7 +24,7 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QAreaSeries, QLegend, QLegendMarker, QLineSeries
 else:
@@ -33,6 +33,7 @@ else:
   #  see 'WAIT'.
   ChartTheme = WAIT['ChartTheme']
   QAreaSeries = WAIT['QtCharts:QAreaSeries']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
   QLineSeries = WAIT['QtCharts:QLineSeries']
@@ -55,10 +56,11 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QAreaSeriesPrivate that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'initializeDomain',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'initializeDomain',
   'initializeAxes', 'initializeGraphics', 'initializeTheme',
-  'createLegendMarkers', 'defaultAxisType', 'createDefaultAxis', 'updated',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'initializeAnimations', 'createLegendMarkers', 'defaultAxisType',
+  'createDefaultAxis', 'updated', 'q_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +69,6 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
     own inner workings.
   - Qt's 'int QAreaSeriesPrivate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    QAreaSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAreaSeries *QAreaSeriesPrivate::q_func() const': takes in
     Python what 'QAreaSeries *QAreaSeriesPrivate::q_func()' takes.
 
@@ -222,7 +220,10 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
     ))
 
   @overload(Qt.Orientation)
-  def createDefaultAxis(self, a0: Qt.Orientation) -> Optional[QAbstractAxis]:
+  def createDefaultAxis(
+      self,
+      orientation: Qt.Orientation,
+  ) -> Optional[QAbstractAxis]:
     """
     Calls Qt's 'QAbstractAxis
     *QAreaSeriesPrivate::createDefaultAxis(Qt::Orientation a0) const'.
@@ -233,7 +234,7 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
     Returns
@@ -252,7 +253,7 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
       ritual = (
           'ritual_own_ZNK18QAreaSeriesPrivate17createDefaultAxisEN2Qt11Orie'
           'ntationE')
-    address = self.uglySide.call(ritual, a0.value)
+    address = self.uglySide.call(ritual, orientation.value)
     return QAbstractAxis._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,6 +428,42 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
           'ritual_own_ZN18QAreaSeriesPrivate15initializeThemeEiP10ChartThem'
           'eb')
     self.uglySide.call(ritual, index, self._addressOf(theme), forced)
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAreaSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qareaseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAreaSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    #      options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN18QAreaSeriesPrivate20initializeAnimationsE6QFlagsIN6QCha'
+        'rt15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(QLegend)
   @overload(NoneType)

@@ -21,14 +21,15 @@ from ..occult import Rituals
 from . import Http2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QByteArrayView
+  from ..QtCore import QByteArrayView, QIODevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
+  QIODevice = WAIT['QIODevice']
 
 
 class FrameWriter(CuteMixin, metaclass=MetaCute):
@@ -44,28 +45,23 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Http2::FrameWriter that has a ritual and that Python
-  can call so far, 7 names in all: 'start', 'setPayloadSize', 'setType',
-  'setFlags', 'addFlag', 'append', 'updatePayloadSize'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 10 names in all: 'outboundFrame', 'start',
+  'setPayloadSize', 'setType', 'setFlags', 'addFlag', 'append', 'write',
+  'writeHEADERS', 'updatePayloadSize'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Frame &Http2::FrameWriter::outboundFrame()': gives a type Python
-    has no way to take yet.
   - Qt's 'void Http2::FrameWriter::setOutboundFrame(Frame &&newFrame)': takes
     a type Python has no way to hand over yet.
   - Qt's 'void Http2::FrameWriter::append(const payload_type &payload)':
-    takes a type Python has no way to hand over yet.
+    names 'Http2::FrameWriter::payload_type', which has no cute class yet.
   - Qt's 'void Http2::FrameWriter::append(const uchar *begin, const uchar
     *end)': names 'uchar', which has no cute class yet.
-  - Qt's 'bool Http2::FrameWriter::write(QIODevice &socket) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool Http2::FrameWriter::writeHEADERS(QIODevice &socket, quint32
-    sizeLimit)': takes a type Python has no way to hand over yet.
   - Qt's 'bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
-    sizeLimit, const uchar *src, quint32 size)': takes a type Python has no
-    way to hand over yet.
+    sizeLimit, const uchar *src, quint32 size)': names 'uchar', which has no
+    cute class yet.
   - Qt's 'Http2::FrameWriter::~FrameWriter()': the destructor: Python removes
     its C++ Http2::FrameWriter by it, and has no other use for it.
 
@@ -87,9 +83,8 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   - A function giving a Http2::FrameWriter back gives a copy the ritual made
     for Python, in a new cute Http2::FrameWriter.
   - Each name of Qt's Http2::FrameWriter that has no cute function yet,
-    'outboundFrame', 'setOutboundFrame', 'write', 'writeDATA',
-    'writeHEADERS', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'setOutboundFrame', 'writeDATA', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +115,26 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QIODevice)
+  def write(self, socket: QIODevice) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameWriter::write(QIODevice &socket) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framewriter.html#write
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Http2::FrameWriter::write(QIODevice &socket) const
+    return self.uglySide.call(
+        'ritual_ZNK5Http211FrameWriter5writeER9QIODevice',
+        self._addressOf(socket),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,6 +275,26 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def outboundFrame(self) -> Optional[Http2.Frame]:
+    """
+    Calls Qt's 'Frame &Http2::FrameWriter::outboundFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/http2-framewriter.html#outboundFrame
+
+    Returns
+    -------
+
+    Optional[Http2.Frame]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  Frame &Http2::FrameWriter::outboundFrame()
+    address = self.uglySide.call(
+        'ritual_ZN5Http211FrameWriter13outboundFrameEv',
+    )
+    return Http2.Frame._cuteAt(address)
+
   @overload(Http2.FrameType, Http2.FrameFlags, int)
   def start(
       self,
@@ -366,6 +401,32 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         self._valueOf(payload),
     )
 
+  @overload(QIODevice, int)
+  def writeHEADERS(self, socket: QIODevice, sizeLimit: int) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameWriter::writeHEADERS(QIODevice &socket,
+    quint32 sizeLimit)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/http2-framewriter.html#writeHEADERS
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    sizeLimit : int
+      Passed on as it is.
+    """
+    #  bool Http2::FrameWriter::writeHEADERS(QIODevice &socket, quint32
+    #      sizeLimit)
+    return self.uglySide.call(
+        'ritual_ZN5Http211FrameWriter12writeHEADERSER9QIODevicej',
+        self._addressOf(socket), sizeLimit,
+    )
+
   def updatePayloadSize(self) -> None:
     """
     Calls Qt's 'void Http2::FrameWriter::updatePayloadSize()'.
@@ -375,17 +436,6 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     """
     #  void Http2::FrameWriter::updatePayloadSize()
     self.uglySide.call('ritual_ZN5Http211FrameWriter17updatePayloadSizeEv')
-
-  @staticmethod
-  def outboundFrame(*__, **_) -> Never:
-    """
-    Qt's 'Frame &Http2::FrameWriter::outboundFrame()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameWriter.outboundFrame' has no cute function yet. Qt's "
-        "'Frame &Http2::FrameWriter::outboundFrame()': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def setOutboundFrame(*__, **_) -> Never:
@@ -399,36 +449,14 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         "&&newFrame)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'bool Http2::FrameWriter::write(QIODevice &socket) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameWriter.write' has no cute function yet. Qt's 'bool "
-        "Http2::FrameWriter::write(QIODevice &socket) const': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
   def writeDATA(*__, **_) -> Never:
     """
     Qt's 'bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
-    sizeLimit, const uchar *src, quint32 size)': takes a type Python has no
-    way to hand over yet.
+    sizeLimit, const uchar *src, quint32 size)': names 'uchar', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Http2.FrameWriter.writeDATA' has no cute function yet. Qt's 'bool "
         "Http2::FrameWriter::writeDATA(QIODevice &socket, quint32 "
-        "sizeLimit, const uchar *src, quint32 size)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def writeHEADERS(*__, **_) -> Never:
-    """
-    Qt's 'bool Http2::FrameWriter::writeHEADERS(QIODevice &socket, quint32
-    sizeLimit)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameWriter.writeHEADERS' has no cute function yet. Qt's "
-        "'bool Http2::FrameWriter::writeHEADERS(QIODevice &socket, quint32 "
-        "sizeLimit)': takes a type Python has no way to hand over yet.")
+        "sizeLimit, const uchar *src, quint32 size)': names 'uchar', which "
+        "has no cute class yet.")

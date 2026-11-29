@@ -71,7 +71,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsBars that has a ritual and that Python
-  can call so far, 118 names in all: 'metaObject', 'tr', 'rowAxis',
+  can call so far, 120 names in all: 'metaObject', 'tr', 'rowAxis',
   'setRowAxis', 'valueAxis', 'setValueAxis', 'columnAxis', 'setColumnAxis',
   'setMultiSeriesUniform', 'isMultiSeriesUniform', 'setBarThickness',
   'barThickness', 'setBarSpacing', 'barSpacing', 'setBarSpacingRelative',
@@ -106,12 +106,13 @@ class QQuickGraphsBars(QQuickGraphsItem):
   'selectedSeriesChanged', 'floorLevelChanged', 'sliceImageChanged',
   'calculateHeightAdjustment', 'calculateSeriesStartPosition',
   'connectSeries', 'disconnectSeries', 'createDataItem', 'getMeshFileName',
-  'updateBarVisuality', 'updateBarPositions', 'updateBarHeightParameters',
-  'updateBarVisuals', 'updateItemMaterial', 'updateMaterialProperties',
-  'removeBarModels', 'deleteBarModels', 'deleteBarItemHolders',
-  'createTexture', 'updateSelectedBar', 'resetClickedStatus',
-  'removeSlicedBarModels', 'updateBarSpecs', 'updateBarSeriesMargin'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'fixMeshFileName', 'updateBarVisuality', 'updateBarPositions',
+  'updateBarHeightParameters', 'updateBarVisuals', 'updateItemMaterial',
+  'updateMaterialProperties', 'removeBarModels', 'deleteBarModels',
+  'deleteBarItemHolders', 'createTexture', 'updateSelectedBar',
+  'resetClickedStatus', 'removeSlicedBarModels', 'updateBarSpecs',
+  'updateBarSeriesMargin', 'adjustSelectionPosition'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,18 +140,14 @@ class QQuickGraphsBars(QQuickGraphsItem):
     QQuickGraphsBars::clearSeriesFunc(QQmlListProperty<QBar3DSeries> *list)':
     names 'QQmlListProperty<QBar3DSeries>', which has no cute class yet.
   - Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
-    &barSeriesList)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickGraphsBars::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh meshType)': takes a type Python has no way to
-    hand over yet.
+    &barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute class
+    yet.
   - Qt's 'SelectionType QQuickGraphsBars::isSelected(int row, int bar,
     QBar3DSeries *series)': gives the enum 'QQuickGraphsBars::SelectionType',
     whose class cannot be named here.
   - Qt's 'void QQuickGraphsBars::createBarItemHolders(QBar3DSeries *series,
     QList<BarModel *> barList, bool slice)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void QQuickGraphsBars::adjustSelectionPosition(QPoint &pos, const
-    QBar3DSeries *series)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -172,10 +169,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickGraphsBars that has no cute function yet,
-    'adjustSelectionPosition', 'appendSeriesFunc', 'atSeriesFunc',
-    'clearSeriesFunc', 'countSeriesFunc', 'createBarItemHolders',
-    'fixMeshFileName', 'generateBars', 'isSelected', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'appendSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'countSeriesFunc',
+    'createBarItemHolders', 'generateBars', 'isSelected', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuickGraphsBars, each a class in here as
@@ -2735,6 +2731,45 @@ class QQuickGraphsBars(QQuickGraphsItem):
         'ritual_ZN16QQuickGraphsBars15getMeshFileNameEv',
     )
 
+  @overload(str, QAbstract3DSeries.Mesh)
+  def fixMeshFileName(
+      self,
+      fileName: str,
+      meshType: QAbstract3DSeries.Mesh,
+  ) -> str:
+    """
+    Calls Qt's 'void QQuickGraphsBars::fixMeshFileName(QString &fileName,
+    QAbstract3DSeries::Mesh meshType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#fixMeshFileName
+
+    Parameters
+    ----------
+
+    fileName : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    meshType : QAbstract3DSeries.Mesh
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'fileName', in that order.
+    """
+    #  void QQuickGraphsBars::fixMeshFileName(QString &fileName,
+    #      QAbstract3DSeries::Mesh meshType)
+    fileName = Rituals.holdText(fileName)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsBars15fixMeshFileNameER7QStringN17QAbstract'
+        '3DSeries4MeshE',
+        fileName, meshType.value,
+    )
+    return Rituals.releaseText(fileName)
+
   @overload(QBar3DSeries, int)
   @overload(NoneType, int)
   def updateBarVisuality(
@@ -3116,17 +3151,38 @@ class QQuickGraphsBars(QQuickGraphsItem):
         self._valueOf(margin),
     )
 
-  @staticmethod
-  def adjustSelectionPosition(*__, **_) -> Never:
+  @overload(QPoint, QBar3DSeries)
+  @overload(QPoint, NoneType)
+  def adjustSelectionPosition(
+      self,
+      pos: QPoint,
+      series: Optional[QBar3DSeries],
+  ) -> None:
     """
-    Qt's 'void QQuickGraphsBars::adjustSelectionPosition(QPoint &pos, const
-    QBar3DSeries *series)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QQuickGraphsBars::adjustSelectionPosition(QPoint &pos,
+    const QBar3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsbars.html#adjustSelectionPosition
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.adjustSelectionPosition' has no cute function "
-        "yet. Qt's 'void QQuickGraphsBars::adjustSelectionPosition(QPoint "
-        "&pos, const QBar3DSeries *series)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QQuickGraphsBars::adjustSelectionPosition(QPoint &pos, const
+    #      QBar3DSeries *series)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsBars23adjustSelectionPositionER6QPointPK12Q'
+        'Bar3DSeries',
+        self._addressOf(pos), self._addressOf(series),
+    )
 
   @staticmethod
   def appendSeriesFunc(*__, **_) -> Never:
@@ -3200,28 +3256,17 @@ class QQuickGraphsBars(QQuickGraphsItem):
         "Python has no way to hand over yet.")
 
   @staticmethod
-  def fixMeshFileName(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsBars::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh meshType)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.fixMeshFileName' has no cute function yet. Qt's "
-        "'void QQuickGraphsBars::fixMeshFileName(QString &fileName, "
-        "QAbstract3DSeries::Mesh meshType)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
   def generateBars(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
-    &barSeriesList)': takes a type Python has no way to hand over yet.
+    &barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsBars.generateBars' has no cute function yet. Qt's "
         "'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *> "
-        "&barSeriesList)': takes a type Python has no way to hand over yet.")
+        "&barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def isSelected(*__, **_) -> Never:

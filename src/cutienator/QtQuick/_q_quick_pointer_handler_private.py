@@ -69,7 +69,7 @@ class QQuickPointerHandlerPrivate(QObjectPrivate):
     *QQuickPointerHandlerPrivate::get(QQuickPointerHandler *q)' takes.
   - Qt's 'QList<QObject *>
     &QQuickPointerHandlerPrivate::deviceDeliveryTargets(const QInputDevice
-    *device)': gives a type Python has no way to take yet.
+    *device)': gives 'QList<QObject *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -303,8 +303,8 @@ class QQuickPointerHandlerPrivate(QObjectPrivate):
   @overload(NoneType, NoneType)
   def onParentChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      oldParent: Optional[QQuickItem],
+      newParent: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickPointerHandlerPrivate::onParentChanged(QQuickItem
@@ -316,11 +316,11 @@ class QQuickPointerHandlerPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    oldParent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    newParent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -333,7 +333,9 @@ class QQuickPointerHandlerPrivate(QObjectPrivate):
       ritual = (
           'ritual_own_ZN27QQuickPointerHandlerPrivate15onParentChangedEP10Q'
           'QuickItemS1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual, self._addressOf(oldParent), self._addressOf(newParent),
+    )
 
   def onEnabledChanged(self) -> None:
     """
@@ -354,11 +356,11 @@ class QQuickPointerHandlerPrivate(QObjectPrivate):
     """
     Qt's 'QList<QObject *>
     &QQuickPointerHandlerPrivate::deviceDeliveryTargets(const QInputDevice
-    *device)': gives a type Python has no way to take yet.
+    *device)': gives 'QList<QObject *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickPointerHandlerPrivate.deviceDeliveryTargets' has no cute "
         "function yet. Qt's 'QList<QObject *> "
         "&QQuickPointerHandlerPrivate::deviceDeliveryTargets(const "
-        "QInputDevice *device)': gives a type Python has no way to take yet."
-    )
+        "QInputDevice *device)': gives 'QList<QObject *>', which has no "
+        "cute class yet.")

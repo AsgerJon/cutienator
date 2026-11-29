@@ -156,6 +156,12 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
           'ritual_cast_QQuickAnchorChanges_QQuickStateActionEvent',
   }
 
+  #  What C++ makes a QQuickAnchorChanges of, unasked, where a
+  #  QQuickAnchorChanges is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickAnchorChanges is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickAnchorChanges Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -278,7 +284,7 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setObject(self, a0: Optional[QQuickItem]) -> None:
+  def setObject(self, target: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchorChanges::setObject(QQuickItem *a0)'.
 
@@ -287,14 +293,14 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    target : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchorChanges::setObject(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickAnchorChanges9setObjectEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(target),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,7 +483,7 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
 
   @overload(QQuickStateActionEvent)
   @overload(NoneType)
-  def copyOriginals(self, a0: Optional[QQuickStateActionEvent]) -> None:
+  def copyOriginals(self, other: Optional[QQuickStateActionEvent]) -> None:
     """
     Calls Qt's 'void
     QQuickAnchorChanges::copyOriginals(QQuickStateActionEvent *a0)'.
@@ -488,7 +494,7 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : Optional[QQuickStateActionEvent]
+    other : Optional[QQuickStateActionEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -500,7 +506,9 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
       ritual = (
           'ritual_own_ZN19QQuickAnchorChanges13copyOriginalsEP22QQuickState'
           'ActionEvent')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QQuickStateActionEvent'))
+    self.uglySide.call(
+        ritual, self._addressOf(other, 'QQuickStateActionEvent'),
+    )
 
   def clearBindings(self) -> None:
     """

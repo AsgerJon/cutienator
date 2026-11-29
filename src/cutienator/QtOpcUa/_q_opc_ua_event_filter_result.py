@@ -57,14 +57,14 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     QOpcUaEventFilterResult::selectClauseResults() const': gives a type
     Python has no way to take yet.
   - Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaEventFilterResult::selectClauseResultsRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEventFilterResult::selectClauseResultsRef()': gives
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
   - Qt's 'void QOpcUaEventFilterResult::setSelectClauseResults(const
-    QList<QOpcUa::UaStatusCode> &selectClausesResult)': takes a type Python
-    has no way to hand over yet.
+    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
   - Qt's 'QList<QOpcUaContentFilterElementResult>
-    &QOpcUaEventFilterResult::whereClauseResultsRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEventFilterResult::whereClauseResultsRef()': gives
+    'QList<QOpcUaContentFilterElementResult>', which has no cute class yet.
 
   What to expect
   --------------
@@ -205,7 +205,7 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaEventFilterResult) -> None:
+  def __init__(self, rhs: QOpcUaEventFilterResult) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaEventFilterResult::QOpcUaEventFilterResult(const
@@ -217,14 +217,14 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaEventFilterResult
+    rhs : QOpcUaEventFilterResult
       Passed on as a value: Qt reads the C++ QOpcUaEventFilterResult, which
       stays Python's own.
     """
     #  QOpcUaEventFilterResult::QOpcUaEventFilterResult(const
     #      QOpcUaEventFilterResult &a0)
     self._noteCreation(QOpcUaEventFilterResult, lambda: Rituals.call(
-        'ritual_ZN23QOpcUaEventFilterResultC1ERKS_', self._valueOf(a0),
+        'ritual_ZN23QOpcUaEventFilterResultC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,38 +264,39 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
   def selectClauseResultsRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaEventFilterResult::selectClauseResultsRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEventFilterResult::selectClauseResultsRef()': gives
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaEventFilterResult.selectClauseResultsRef' has no cute "
         "function yet. Qt's 'QList<QOpcUa::UaStatusCode> "
-        "&QOpcUaEventFilterResult::selectClauseResultsRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaEventFilterResult::selectClauseResultsRef()': gives "
+        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
 
   @staticmethod
   def setSelectClauseResults(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaEventFilterResult::setSelectClauseResults(const
-    QList<QOpcUa::UaStatusCode> &selectClausesResult)': takes a type Python
-    has no way to hand over yet.
+    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaEventFilterResult.setSelectClauseResults' has no cute "
         "function yet. Qt's 'void "
         "QOpcUaEventFilterResult::setSelectClauseResults(const "
-        "QList<QOpcUa::UaStatusCode> &selectClausesResult)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QOpcUa::UaStatusCode> &selectClausesResult)': names "
+        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
 
   @staticmethod
   def whereClauseResultsRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUaContentFilterElementResult>
-    &QOpcUaEventFilterResult::whereClauseResultsRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEventFilterResult::whereClauseResultsRef()': gives
+    'QList<QOpcUaContentFilterElementResult>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaEventFilterResult.whereClauseResultsRef' has no cute "
         "function yet. Qt's 'QList<QOpcUaContentFilterElementResult> "
-        "&QOpcUaEventFilterResult::whereClauseResultsRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaEventFilterResult::whereClauseResultsRef()': gives "
+        "'QList<QOpcUaContentFilterElementResult>', which has no cute class "
+        "yet.")

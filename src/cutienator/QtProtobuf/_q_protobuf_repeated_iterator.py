@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -30,8 +31,9 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufRepeatedIterator that has a ritual and that
-  Python can call so far, 5 names in all: 'isValid', 'hasNext', 'next',
-  'addNext', 'push'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'swap', 'isValid', 'hasNext',
+  'next', 'addNext', 'push'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,8 +46,6 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufRepeatedIterator
     &QProtobufRepeatedIterator::operator=(QProtobufRepeatedIterator
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator
-    &other)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -64,8 +64,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QProtobufRepeatedIterator.
   - Each name of Qt's QProtobufRepeatedIterator that has no cute function
-    yet, 'MakeImpl', 'fromHash', 'fromList', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'MakeImpl', 'fromHash', 'fromList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +167,28 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QProtobufRepeatedIterator) -> None:
+    """
+    Calls Qt's 'void
+    QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufrepeatediterator.html#swap
+
+    Parameters
+    ----------
+
+    other : QProtobufRepeatedIterator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator &other)
+    self.uglySide.call(
+        'ritual_ZN25QProtobufRepeatedIterator4swapERS_',
+        self._addressOf(other),
+    )
+
   def next(self) -> Optional[QProtobufMessage]:
     """
     Calls Qt's 'QProtobufMessage *QProtobufRepeatedIterator::next()'.
@@ -251,14 +273,3 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
         "'QProtobufRepeatedIterator.fromList' has no cute function yet. "
         "Qt's 'QProtobufRepeatedIterator::fromList': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufRepeatedIterator.swap' has no cute function yet. Qt's "
-        "'void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator "
-        "&other)': takes a type Python has no way to hand over yet.")

@@ -46,12 +46,12 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   -----------
 
   Every function of Qt's QLogValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr', 'setBase',
+  Python can call so far, 18 names in all: 'metaObject', 'tr', 'setBase',
   'base', 'setAutoSubGrid', 'autoSubGrid', 'setShowEdgeLabels',
   'showEdgeLabels', 'baseChanged', 'autoSubGridChanged',
   'showEdgeLabelsChanged', 'createNewInstance', 'recalculate', 'positionAt',
-  'valueAt', 'dptr', 'dptrc'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'valueAt', 'populateCopy', 'dptr', 'dptrc'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +62,6 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QLogValue3DAxisFormatter::~QLogValue3DAxisFormatter()': the
     destructor: Python never removes a C++ QLogValue3DAxisFormatter.
-  - Qt's 'void QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
-    &copy) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -532,6 +530,31 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN24QLogValue3DAxisFormatter11recalculateEv'
     self.uglySide.call(ritual)
+
+  @overload(QValue3DAxisFormatter)
+  def populateCopy(self, copy: QValue3DAxisFormatter) -> None:
+    """
+    Calls Qt's 'void
+    QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#populateCopy
+
+    Parameters
+    ----------
+
+    copy : QValue3DAxisFormatter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
+    #      &copy) const
+    self.uglySide.call(
+        'ritual_ZNK24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxis'
+        'Formatter',
+        self._addressOf(copy),
+    )
 
   def dptr(self) -> Optional[QLogValue3DAxisFormatterPrivate]:
     """

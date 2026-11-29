@@ -65,8 +65,8 @@ class DistanceFieldTextRenderer(Qt3DCore.QEntity):
   - Qt's 'void
     Qt3DExtras::DistanceFieldTextRenderer::setGlyphData(Qt3DRender::
     QAbstractTexture *glyphTexture, const std::vector<float> &vertexData,
-    const std::vector<quint16> &indexData)': takes a type Python has no way
-    to hand over yet.
+    const std::vector<quint16> &indexData)': names 'std::vector<float>',
+    which has no cute class yet.
   - Qt's 'const DistanceFieldTextRendererPrivate
     *Qt3DExtras::DistanceFieldTextRenderer::d_func() const': takes in Python
     what 'DistanceFieldTextRendererPrivate
@@ -255,13 +255,13 @@ class DistanceFieldTextRenderer(Qt3DCore.QEntity):
     Qt's 'void
     Qt3DExtras::DistanceFieldTextRenderer::setGlyphData(Qt3DRender::
     QAbstractTexture *glyphTexture, const std::vector<float> &vertexData,
-    const std::vector<quint16> &indexData)': takes a type Python has no way
-    to hand over yet.
+    const std::vector<quint16> &indexData)': names 'std::vector<float>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DExtras.DistanceFieldTextRenderer.setGlyphData' has no cute "
         "function yet. Qt's 'void "
         "Qt3DExtras::DistanceFieldTextRenderer::setGlyphData(Qt3DRender::QAb"
         "stractTexture *glyphTexture, const std::vector<float> &vertexData, "
-        "const std::vector<quint16> &indexData)': takes a type Python has "
-        "no way to hand over yet.")
+        "const std::vector<quint16> &indexData)': names "
+        "'std::vector<float>', which has no cute class yet.")

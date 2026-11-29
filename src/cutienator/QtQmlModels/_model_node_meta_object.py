@@ -64,7 +64,7 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     Python removes its C++ ModelNodeMetaObject by it, and has no other use
     for it.
   - Qt's 'void ModelNodeMetaObject::updateValues(const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int
     *changedRoles, int roleCount)': names 'int', which has no cute class yet.
 

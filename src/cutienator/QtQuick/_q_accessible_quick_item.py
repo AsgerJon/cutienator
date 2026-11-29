@@ -12,6 +12,7 @@ QAccessibleQuickItem binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -25,7 +26,7 @@ from ..QtGui import QAccessibleObject, QAccessibleTextInterface
 from ..QtGui import QAccessibleValueInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QVariant
   from ..QtGui import QTextDocument, QWindow
@@ -66,16 +67,17 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   -----------
 
   Every function of Qt's QAccessibleQuickItem that has a ritual and that
-  Python can call so far, 37 names in all: 'isValid', 'window', 'rect',
+  Python can call so far, 42 names in all: 'isValid', 'window', 'rect',
   'viewRect', 'clipsChildren', 'childAt', 'parent', 'child', 'childCount',
   'indexOfChild', 'childItems', 'state', 'role', 'text', 'setText',
   'isAccessible', 'actionNames', 'doAction', 'keyBindingsForAction',
   'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
-  'minimumStepSize', 'selectionCount', 'addSelection', 'removeSelection',
-  'setSelection', 'cursorPosition', 'setCursorPosition', 'characterCount',
-  'characterRect', 'offsetAtPoint', 'scrollToSubstring', 'textDocument',
-  'attributeValue', 'item'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'minimumStepSize', 'selection', 'selectionCount', 'addSelection',
+  'removeSelection', 'setSelection', 'cursorPosition', 'setCursorPosition',
+  'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'characterCount',
+  'characterRect', 'offsetAtPoint', 'scrollToSubstring', 'attributes',
+  'textDocument', 'attributeValue', 'item'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,20 +85,6 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   - Qt's 'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>>
     QAccessibleQuickItem::relations(QAccessible::Relation match) const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QAccessibleQuickItem::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'QString QAccessibleQuickItem::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleQuickItem::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleQuickItem::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleQuickItem::attributes(int a0, int *startOffset,
-    int *endOffset) const': takes a number to change where it is.
   - Qt's 'QList<QAccessible::Attribute> QAccessibleQuickItem::attributeKeys()
     const': gives a type Python has no way to take yet.
   - Qt's 'void
@@ -142,6 +130,12 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       'QAccessibleAttributesInterface':
           'ritual_cast_QAccessibleQuickItem_QAccessibleAttributesInterface',
   }
+
+  #  What C++ makes a QAccessibleQuickItem of, unasked, where a
+  #  QAccessibleQuickItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAccessibleQuickItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  Fallback Variables
 
@@ -424,7 +418,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     return QAccessible.Role(self.uglySide.call(ritual))
 
   @overload(QAccessible.Text)
-  def text(self, a0: QAccessible.Text) -> str:
+  def text(self, textType: QAccessible.Text) -> str:
     """
     Calls Qt's 'QString QAccessibleQuickItem::text(QAccessible::Text a0)
     const'.
@@ -434,7 +428,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     Parameters
     ----------
 
-    a0 : QAccessible.Text
+    textType : QAccessible.Text
       Passed on as its number.
 
     Returns
@@ -448,7 +442,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK20QAccessibleQuickItem4textEN11QAccessible4TextE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, textType.value)
 
   @overload(int, int)
   def text(self, startOffset: int, endOffset: int) -> str:
@@ -650,6 +644,135 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       ritual = 'ritual_own_ZNK20QAccessibleQuickItem14cursorPositionEv'
     return self.uglySide.call(ritual)
 
+  @overload(int, QAccessible.TextBoundaryType)
+  def textBeforeOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleQuickItem::textBeforeOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#textBeforeOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleQuickItem::textBeforeOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem16textBeforeOffsetEiN11QAccessible'
+        '16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAfterOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleQuickItem::textAfterOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#textAfterOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleQuickItem::textAfterOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem15textAfterOffsetEiN11QAccessible1'
+        '6TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAtOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleQuickItem::textAtOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#textAtOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleQuickItem::textAtOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem12textAtOffsetEiN11QAccessible16Te'
+        'xtBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
   def characterCount(self) -> int:
     """
     Calls Qt's 'int QAccessibleQuickItem::characterCount() const'.
@@ -713,6 +836,38 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       ritual = (
           'ritual_own_ZNK20QAccessibleQuickItem13offsetAtPointERK6QPoint')
     return self.uglySide.call(ritual, self._valueOf(a0))
+
+  @overload(int)
+  def attributes(self, a0: int) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleQuickItem::attributes(int a0, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#attributes
+
+    Parameters
+    ----------
+
+    a0 : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleQuickItem::attributes(int a0, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem10attributesEiPiS0_',
+        a0, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   def textDocument(self) -> Optional[QTextDocument]:
     """
@@ -792,7 +947,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAccessible.Text, str)
-  def setText(self, a0: QAccessible.Text, text: str) -> None:
+  def setText(self, textType: QAccessible.Text, text: str) -> None:
     """
     Calls Qt's 'void QAccessibleQuickItem::setText(QAccessible::Text a0,
     const QString &text)'.
@@ -802,7 +957,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     Parameters
     ----------
 
-    a0 : QAccessible.Text
+    textType : QAccessible.Text
       Passed on as its number.
 
     text : str
@@ -817,7 +972,7 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       ritual = (
           'ritual_own_ZN20QAccessibleQuickItem7setTextEN11QAccessible4TextE'
           'RK7QString')
-    self.uglySide.call(ritual, a0.value, text)
+    self.uglySide.call(ritual, textType.value, text)
 
   @overload(QVariant)
   def setCurrentValue(self, value: QVariant) -> None:
@@ -970,6 +1125,38 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QAccessibleQuickItem8doActionERK7QString'
     self.uglySide.call(ritual, actionName)
+
+  @overload(int)
+  def selection(self, selectionIndex: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAccessibleQuickItem::selection(int selectionIndex, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickitem.html#selection
+
+    Parameters
+    ----------
+
+    selectionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'startOffset' and 'endOffset', in that order.
+    """
+    #  void QAccessibleQuickItem::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK20QAccessibleQuickItem9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
 
   @overload(int, int)
   def addSelection(self, startOffset: int, endOffset: int) -> None:

@@ -201,7 +201,7 @@ class QQuickViewPrivate(QQuickWindowPrivate):
 
   @overload(QObject)
   @overload(NoneType)
-  def setRootObject(self, a0: Optional[QObject]) -> bool:
+  def setRootObject(self, obj: Optional[QObject]) -> bool:
     """
     Calls Qt's 'bool QQuickViewPrivate::setRootObject(QObject *a0)'.
 
@@ -211,14 +211,14 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQuickViewPrivate::setRootObject(QObject *a0)
     return self.uglySide.call(
         'ritual_ZN17QQuickViewPrivate13setRootObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(obj, 'QObject'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +345,7 @@ class QQuickViewPrivate(QQuickWindowPrivate):
       self,
       item: Optional[QQuickItem],
       change: QQuickGeometryChange,
-      a2: QRectF,
+      oldGeometry: QRectF,
   ) -> None:
     """
     Calls Qt's 'void QQuickViewPrivate::itemGeometryChanged(QQuickItem *item,
@@ -365,7 +365,7 @@ class QQuickViewPrivate(QQuickWindowPrivate):
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
-    a2 : QRectF
+    oldGeometry : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
@@ -380,7 +380,8 @@ class QQuickViewPrivate(QQuickWindowPrivate):
           'tem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
         ritual,
-        self._addressOf(item), self._valueOf(change), self._valueOf(a2),
+        self._addressOf(item), self._valueOf(change),
+        self._valueOf(oldGeometry),
     )
 
   def initResize(self) -> None:

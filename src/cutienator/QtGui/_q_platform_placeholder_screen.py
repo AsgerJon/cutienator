@@ -62,6 +62,13 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformPlaceholderScreen'
 
+  #  What C++ makes a QPlatformPlaceholderScreen of, unasked, where a
+  #  QPlatformPlaceholderScreen is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QPlatformPlaceholderScreen is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('bool',)
+
   #  Fallback Variables
 
   #  Private Variables

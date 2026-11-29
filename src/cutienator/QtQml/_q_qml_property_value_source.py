@@ -102,7 +102,7 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, prop: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQmlPropertyValueSource::setTarget(const QQmlProperty
     &a0)'.
@@ -113,7 +113,7 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    prop : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -121,7 +121,7 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QQmlPropertyValueSource',
         'ritual_ZN23QQmlPropertyValueSource9setTargetERK12QQmlProperty',
-        self._valueOf(a0),
+        self._valueOf(prop),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

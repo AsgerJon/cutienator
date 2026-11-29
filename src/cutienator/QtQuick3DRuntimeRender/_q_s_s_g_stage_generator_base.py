@@ -49,9 +49,9 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGStageGeneratorBase that has a ritual and that
-  Python can call so far, 21 names in all: 'addIncoming', 'addOutgoing',
+  Python can call so far, 22 names in all: 'addIncoming', 'addOutgoing',
   'addFlatIncoming', 'addFlatOutgoing', 'addUniform', 'addUniformArray',
-  'addConstantBuffer', 'addConstantBufferParam', 'append',
+  'addConstantBuffer', 'addConstantBufferParam', '__lshift__', 'append',
   'addShaderPass2Marker', 'addShaderIncomingMap', 'addShaderUniformMap',
   'addShaderOutgoingMap', 'appendShaderCode', 'addInclude',
   'buildShaderSourcePass1', 'buildShaderSourcePass2', 'addFunction',
@@ -71,18 +71,17 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGStageGeneratorBase::begin(QSSGShaderGeneratorStageFlags
     inEnabledStages)': names the enum 'QSSGShaderGeneratorStage', whose class
     cannot be named here.
-  - Qt's 'QSSGStageGeneratorBase &QSSGStageGeneratorBase::operator<<(const
-    QByteArray &data)': gives a type Python has no way to take yet.
   - Qt's 'QSSGShaderGeneratorStage QSSGStageGeneratorBase::stage() const':
     gives the enum 'QSSGShaderGeneratorStage', whose class cannot be named
     here.
   - Qt's 'void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType
     itemType, const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class
+    yet.
   - Qt's 'void QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const
     QByteArray &itemType, const TStrTableStrMap &cbMap,
-    TConstantBufferParamArray cbParamsArray)': takes a type Python has no way
-    to hand over yet.
+    TConstantBufferParamArray cbParamsArray)': names
+    'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
 
   What to expect
   --------------
@@ -289,6 +288,46 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QByteArray)
+  def __lshift__(self, data: QByteArray) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGStageGeneratorBase::operator<<(const QByteArray &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgstagegeneratorbase.html#operator<<
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase &QSSGStageGeneratorBase::operator<<(const
+    #      QByteArray &data)
+    address = self.uglySide.call(
+        'ritual_ZN22QSSGStageGeneratorBaselsERK10QByteArray',
+        self._valueOf(data),
+    )
+    return QSSGStageGeneratorBase._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -887,30 +926,33 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const
     QByteArray &itemType, const TStrTableStrMap &cbMap,
-    TConstantBufferParamArray cbParamsArray)': takes a type Python has no way
-    to hand over yet.
+    TConstantBufferParamArray cbParamsArray)': names
+    'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGStageGeneratorBase.addShaderConstantBufferItemMap' has no "
         "cute function yet. Qt's 'void "
         "QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const "
         "QByteArray &itemType, const TStrTableStrMap &cbMap, "
-        "TConstantBufferParamArray cbParamsArray)': takes a type Python has "
-        "no way to hand over yet.")
+        "TConstantBufferParamArray cbParamsArray)': names "
+        "'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class "
+        "yet.")
 
   @staticmethod
   def addShaderItemMap(*__, **_) -> Never:
     """
     Qt's 'void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType
     itemType, const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGStageGeneratorBase.addShaderItemMap' has no cute function "
         "yet. Qt's 'void "
         "QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType itemType, "
-        "const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)': takes "
-        "a type Python has no way to hand over yet.")
+        "const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)': names "
+        "'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class "
+        "yet.")
 
   @staticmethod
   def begin(*__, **_) -> Never:

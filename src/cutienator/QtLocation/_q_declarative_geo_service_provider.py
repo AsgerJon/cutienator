@@ -76,20 +76,25 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     QDeclarativeGeoServiceProvider::parameters()': gives a type Python has no
     way to take yet.
   - Qt's 'bool QDeclarativeGeoServiceProvider::supportsRouting(const
-    RoutingFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    RoutingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
   - Qt's 'bool QDeclarativeGeoServiceProvider::supportsGeocoding(const
-    GeocodingFeatures &feature) const': takes a type Python has no way to
-    hand over yet.
+    GeocodingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no cute
+    class yet.
   - Qt's 'bool QDeclarativeGeoServiceProvider::supportsMapping(const
-    MappingFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    MappingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
   - Qt's 'bool QDeclarativeGeoServiceProvider::supportsPlaces(const
-    PlacesFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    PlacesFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
   - Qt's 'bool QDeclarativeGeoServiceProvider::supportsNavigation(const
-    NavigationFeature &feature) const': takes a type Python has no way to
-    hand over yet.
+    NavigationFeature &feature) const': names
+    'QDeclarativeGeoServiceProvider::NavigationFeature', which has no cute
+    class yet.
   - Qt's 'void QDeclarativeGeoServiceProvider::parameter_append(
     QQmlListProperty<QDeclarativePluginParameter> *prop,
     QDeclarativePluginParameter *mapObject)': names
@@ -914,68 +919,78 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   def supportsGeocoding(*__, **_) -> Never:
     """
     Qt's 'bool QDeclarativeGeoServiceProvider::supportsGeocoding(const
-    GeocodingFeatures &feature) const': takes a type Python has no way to
-    hand over yet.
+    GeocodingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProvider.supportsGeocoding' has no cute "
         "function yet. Qt's 'bool "
         "QDeclarativeGeoServiceProvider::supportsGeocoding(const "
-        "GeocodingFeatures &feature) const': takes a type Python has no way "
-        "to hand over yet.")
+        "GeocodingFeatures &feature) const': names "
+        "'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def supportsMapping(*__, **_) -> Never:
     """
     Qt's 'bool QDeclarativeGeoServiceProvider::supportsMapping(const
-    MappingFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    MappingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProvider.supportsMapping' has no cute "
         "function yet. Qt's 'bool "
         "QDeclarativeGeoServiceProvider::supportsMapping(const "
-        "MappingFeatures &feature) const': takes a type Python has no way "
-        "to hand over yet.")
+        "MappingFeatures &feature) const': names "
+        "'QDeclarativeGeoServiceProvider::MappingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def supportsNavigation(*__, **_) -> Never:
     """
     Qt's 'bool QDeclarativeGeoServiceProvider::supportsNavigation(const
-    NavigationFeature &feature) const': takes a type Python has no way to
-    hand over yet.
+    NavigationFeature &feature) const': names
+    'QDeclarativeGeoServiceProvider::NavigationFeature', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProvider.supportsNavigation' has no cute "
         "function yet. Qt's 'bool "
         "QDeclarativeGeoServiceProvider::supportsNavigation(const "
-        "NavigationFeature &feature) const': takes a type Python has no way "
-        "to hand over yet.")
+        "NavigationFeature &feature) const': names "
+        "'QDeclarativeGeoServiceProvider::NavigationFeature', which has no "
+        "cute class yet.")
 
   @staticmethod
   def supportsPlaces(*__, **_) -> Never:
     """
     Qt's 'bool QDeclarativeGeoServiceProvider::supportsPlaces(const
-    PlacesFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    PlacesFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProvider.supportsPlaces' has no cute "
         "function yet. Qt's 'bool "
         "QDeclarativeGeoServiceProvider::supportsPlaces(const "
-        "PlacesFeatures &feature) const': takes a type Python has no way to "
-        "hand over yet.")
+        "PlacesFeatures &feature) const': names "
+        "'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def supportsRouting(*__, **_) -> Never:
     """
     Qt's 'bool QDeclarativeGeoServiceProvider::supportsRouting(const
-    RoutingFeatures &feature) const': takes a type Python has no way to hand
-    over yet.
+    RoutingFeatures &feature) const': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProvider.supportsRouting' has no cute "
         "function yet. Qt's 'bool "
         "QDeclarativeGeoServiceProvider::supportsRouting(const "
-        "RoutingFeatures &feature) const': takes a type Python has no way "
-        "to hand over yet.")
+        "RoutingFeatures &feature) const': names "
+        "'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no "
+        "cute class yet.")

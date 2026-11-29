@@ -38,10 +38,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyAdvertisingParameters that has a ritual
-  and that Python can call so far, 9 names in all: '__eq__', '__ne__',
+  and that Python can call so far, 10 names in all: '__eq__', '__ne__',
   'setMode', 'mode', 'filterPolicy', 'setInterval', 'minimumInterval',
-  'maximumInterval', 'equals'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'maximumInterval', 'swap', 'equals'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,13 +55,11 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     QLowEnergyAdvertisingParameters &other)': assignment: Python binds a name
     and has no operator for it.
   - Qt's 'void QLowEnergyAdvertisingParameters::setWhiteList(const
-    QList<AddressInfo> &whiteList, FilterPolicy policy)': takes a type Python
-    has no way to hand over yet.
+    QList<AddressInfo> &whiteList, FilterPolicy policy)': names
+    'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has no cute
+    class yet.
   - Qt's 'QList<AddressInfo> QLowEnergyAdvertisingParameters::whiteList()
     const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    QLowEnergyAdvertisingParameters::swap(QLowEnergyAdvertisingParameters
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -76,8 +74,8 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   - A function giving a QLowEnergyAdvertisingParameters back gives a copy the
     ritual made for Python, in a new cute QLowEnergyAdvertisingParameters.
   - Each name of Qt's QLowEnergyAdvertisingParameters that has no cute
-    function yet, 'setWhiteList', 'swap', 'whiteList', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'setWhiteList', 'whiteList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLowEnergyAdvertisingParameters, each a class
@@ -687,32 +685,45 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QLowEnergyAdvertisingParameters) -> None:
+    """
+    Calls Qt's 'void
+    QLowEnergyAdvertisingParameters::swap(QLowEnergyAdvertisingParameters
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergyadvertisingparameters.html#swap
+
+    Parameters
+    ----------
+
+    other : QLowEnergyAdvertisingParameters
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLowEnergyAdvertisingParameters::swap(
+    #      QLowEnergyAdvertisingParameters &other)
+    self.uglySide.call(
+        'ritual_ZN31QLowEnergyAdvertisingParameters4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def setWhiteList(*__, **_) -> Never:
     """
     Qt's 'void QLowEnergyAdvertisingParameters::setWhiteList(const
-    QList<AddressInfo> &whiteList, FilterPolicy policy)': takes a type Python
-    has no way to hand over yet.
+    QList<AddressInfo> &whiteList, FilterPolicy policy)': names
+    'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QLowEnergyAdvertisingParameters.setWhiteList' has no cute "
         "function yet. Qt's 'void "
         "QLowEnergyAdvertisingParameters::setWhiteList(const "
-        "QList<AddressInfo> &whiteList, FilterPolicy policy)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QLowEnergyAdvertisingParameters::swap(QLowEnergyAdvertisingParameters
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyAdvertisingParameters.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QLowEnergyAdvertisingParameters::swap(QLowEnergyAdvertisingParamete"
-        "rs &other)': takes a type Python has no way to hand over yet.")
+        "QList<AddressInfo> &whiteList, FilterPolicy policy)': names "
+        "'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def whiteList(*__, **_) -> Never:

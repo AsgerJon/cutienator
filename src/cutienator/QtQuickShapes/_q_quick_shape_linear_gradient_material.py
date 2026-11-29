@@ -76,6 +76,13 @@ class QQuickShapeLinearGradientMaterial(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeLinearGradientMaterial'
 
+  #  What C++ makes a QQuickShapeLinearGradientMaterial of, unasked, where a
+  #  QQuickShapeLinearGradientMaterial is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickShapeLinearGradientMaterial is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickShapeGenericStrokeFillNode',)
+
   #  Fallback Variables
 
   #  Private Variables

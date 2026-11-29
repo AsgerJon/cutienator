@@ -27,6 +27,7 @@ else:
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
   QQuickItem = WAIT['QQuickItem']
+  QQuickTransformPrivate = WAIT['QQuickTransformPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +48,7 @@ class QQuickTransform(QObject):
   Every function of Qt's QQuickTransform that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'appendToItem',
   'prependToItem', 'applyTo', 'update', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QQuickTransform(QObject):
     inner workings.
   - Qt's 'QQuickTransform::~QQuickTransform()': the destructor: Python never
     removes a C++ QQuickTransform.
-  - Qt's 'QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickTransformPrivate *QQuickTransform::d_func() const':
     takes in Python what 'QQuickTransformPrivate *QQuickTransform::d_func()'
     takes.
@@ -231,6 +230,39 @@ class QQuickTransform(QObject):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QQuickTransformPrivate, QObject)
+  @overload(QQuickTransformPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTransformPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktransform.html#QQuickTransform
+
+    Parameters
+    ----------
+
+    dd : QQuickTransformPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickTransform::QQuickTransform(QQuickTransformPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QQuickTransform, lambda: Rituals.call(
+        'ritual_ZN15QQuickTransformC1ER22QQuickTransformPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +285,7 @@ class QQuickTransform(QObject):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def appendToItem(self, a0: Optional[QQuickItem]) -> None:
+  def appendToItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickTransform::appendToItem(QQuickItem *a0)'.
 
@@ -262,19 +294,19 @@ class QQuickTransform(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTransform::appendToItem(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN15QQuickTransform12appendToItemEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def prependToItem(self, a0: Optional[QQuickItem]) -> None:
+  def prependToItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickTransform::prependToItem(QQuickItem *a0)'.
 
@@ -283,14 +315,14 @@ class QQuickTransform(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTransform::prependToItem(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN15QQuickTransform13prependToItemEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QMatrix4x4)

@@ -66,7 +66,7 @@ class AbstractItemModelHandler(QObject):
     destructor: Python never removes a C++ AbstractItemModelHandler.
   - Qt's 'void AbstractItemModelHandler::handleDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -747,11 +747,11 @@ class AbstractItemModelHandler(QObject):
     """
     Qt's 'void AbstractItemModelHandler::handleDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'AbstractItemModelHandler.handleDataChanged' has no cute function "
         "yet. Qt's 'void AbstractItemModelHandler::handleDataChanged(const "
         "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': takes a type Python has no way to hand over "
+        "QList<int> &roles)': names 'QList<int>', which has no cute class "
         "yet.")

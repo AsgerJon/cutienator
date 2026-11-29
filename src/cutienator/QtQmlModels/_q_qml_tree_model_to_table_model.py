@@ -79,10 +79,11 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQmlTreeModelToTableModel::showModelChildItems(const TreeItem
     &parent, int start, int end, bool doInsertRows, bool
-    doExpandPendingRows)': takes a type Python has no way to hand over yet.
+    doExpandPendingRows)': names 'QQmlTreeModelToTableModel::TreeItem', which
+    has no cute class yet.
   - Qt's 'void QQmlTreeModelToTableModel::modelDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'void QQmlTreeModelToTableModel::queueDataChanged(int top, int
     bottom, std::initializer_list<int> roles)': takes a type Python has no
     way to hand over yet.
@@ -406,7 +407,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     return QHash[int, QByteArray]._cuteOwning(address)
 
   @overload(QModelIndex, int)
-  def data(self, a0: QModelIndex, role: int) -> QVariant:
+  def data(self, index: QModelIndex, role: int) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlTreeModelToTableModel::data(const QModelIndex
     &a0, int role) const'.
@@ -417,7 +418,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -436,7 +437,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK25QQmlTreeModelToTableModel4dataERK11QModelIndexi')
-    address = self.uglySide.call(ritual, self._valueOf(a0), role)
+    address = self.uglySide.call(ritual, self._valueOf(index), role)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -1212,7 +1213,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     )
 
   @overload(QModelIndex)
-  def expand(self, a0: QModelIndex) -> None:
+  def expand(self, idx: QModelIndex) -> None:
     """
     Calls Qt's 'void QQmlTreeModelToTableModel::expand(const QModelIndex
     &a0)'.
@@ -1223,18 +1224,18 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    idx : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
     #  void QQmlTreeModelToTableModel::expand(const QModelIndex &a0)
     self.uglySide.call(
         'ritual_ZN25QQmlTreeModelToTableModel6expandERK11QModelIndex',
-        self._valueOf(a0),
+        self._valueOf(idx),
     )
 
   @overload(QModelIndex)
-  def collapse(self, a0: QModelIndex) -> None:
+  def collapse(self, idx: QModelIndex) -> None:
     """
     Calls Qt's 'void QQmlTreeModelToTableModel::collapse(const QModelIndex
     &a0)'.
@@ -1245,14 +1246,14 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    idx : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
     #  void QQmlTreeModelToTableModel::collapse(const QModelIndex &a0)
     self.uglySide.call(
         'ritual_ZN25QQmlTreeModelToTableModel8collapseERK11QModelIndex',
-        self._valueOf(a0),
+        self._valueOf(idx),
     )
 
   @overload(int)
@@ -1864,13 +1865,13 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     """
     Qt's 'void QQmlTreeModelToTableModel::modelDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTreeModelToTableModel.modelDataChanged' has no cute function "
         "yet. Qt's 'void QQmlTreeModelToTableModel::modelDataChanged(const "
         "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': takes a type Python has no way to hand over "
+        "QList<int> &roles)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
@@ -1891,12 +1892,14 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     """
     Qt's 'void QQmlTreeModelToTableModel::showModelChildItems(const TreeItem
     &parent, int start, int end, bool doInsertRows, bool
-    doExpandPendingRows)': takes a type Python has no way to hand over yet.
+    doExpandPendingRows)': names 'QQmlTreeModelToTableModel::TreeItem', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTreeModelToTableModel.showModelChildItems' has no cute "
         "function yet. Qt's 'void "
         "QQmlTreeModelToTableModel::showModelChildItems(const TreeItem "
         "&parent, int start, int end, bool doInsertRows, bool "
-        "doExpandPendingRows)': takes a type Python has no way to hand over "
-        "yet.")
+        "doExpandPendingRows)': names "
+        "'QQmlTreeModelToTableModel::TreeItem', which has no cute class yet."
+    )

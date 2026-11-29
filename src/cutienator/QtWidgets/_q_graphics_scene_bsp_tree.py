@@ -55,7 +55,7 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     Python removes its C++ QGraphicsSceneBspTree by it, and has no other use
     for it.
   - Qt's 'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem *>
-    &items)': takes a type Python has no way to hand over yet.
+    &items)': names 'QSet<QGraphicsItem *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -533,9 +533,10 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   def removeItems(*__, **_) -> Never:
     """
     Qt's 'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem *>
-    &items)': takes a type Python has no way to hand over yet.
+    &items)': names 'QSet<QGraphicsItem *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsSceneBspTree.removeItems' has no cute function yet. Qt's "
         "'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem "
-        "*> &items)': takes a type Python has no way to hand over yet.")
+        "*> &items)': names 'QSet<QGraphicsItem *>', which has no cute "
+        "class yet.")

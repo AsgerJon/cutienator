@@ -51,8 +51,8 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
     const': gives a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::QTextureData::addImageData(const
-    QTextureImageDataPtr &imageData)': takes a type Python has no way to hand
-    over yet.
+    QTextureImageDataPtr &imageData)': names
+    'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -398,7 +398,10 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(Qt3DRender.QAbstractTexture.TextureFormat)
-  def setFormat(self, a0: Qt3DRender.QAbstractTexture.TextureFormat) -> None:
+  def setFormat(
+      self,
+      format: Qt3DRender.QAbstractTexture.TextureFormat,
+  ) -> None:
     """
     Calls Qt's 'void
     Qt3DRender::QTextureData::setFormat(QAbstractTexture::TextureFormat a0)'.
@@ -409,7 +412,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt3DRender.QAbstractTexture.TextureFormat
+    format : Qt3DRender.QAbstractTexture.TextureFormat
       Passed on as its number.
     """
     #  void Qt3DRender::QTextureData::setFormat(QAbstractTexture::
@@ -417,7 +420,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender12QTextureData9setFormatENS_16QAbstractTextur'
         'e13TextureFormatE',
-        a0.value,
+        format.value,
     )
 
   @overload(int)
@@ -785,14 +788,14 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   def addImageData(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QTextureData::addImageData(const
-    QTextureImageDataPtr &imageData)': takes a type Python has no way to hand
-    over yet.
+    QTextureImageDataPtr &imageData)': names
+    'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QTextureData.addImageData' has no cute function yet. "
         "Qt's 'void Qt3DRender::QTextureData::addImageData(const "
-        "QTextureImageDataPtr &imageData)': takes a type Python has no way "
-        "to hand over yet.")
+        "QTextureImageDataPtr &imageData)': names "
+        "'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.")
 
   @staticmethod
   def d_func(*__, **_) -> Never:

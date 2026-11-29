@@ -189,6 +189,13 @@ class QDateTimePrivate(QSharedData):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDateTimePrivate::ZoneState'
 
+    #  What C++ makes a QDateTimePrivate::ZoneState of, unasked, where a
+    #  QDateTimePrivate::ZoneState is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QDateTimePrivate::ZoneState is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('int',)
+
     #  Qt's '~QDateTimePrivate::ZoneState()'. Naming it makes this a value
     #  class: Python owns every C++ QDateTimePrivate::ZoneState behind a cute
     #  one, and removes it by this ritual.

@@ -25,13 +25,16 @@ from . import QSoundEffect, QSoundEffectPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAudioDevice, QAudioFormat
+  from ..QtCore import QUrl
+  from . import QAudioDevice, QAudioFormat, QSampleCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioDevice = WAIT['QAudioDevice']
   QAudioFormat = WAIT['QAudioFormat']
+  QSampleCache = WAIT['QSampleCache']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,10 +58,10 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::QSoundEffectPrivateWithPlayer
-  that has a ritual and that Python can call so far, 18 names in all:
-  'setAudioDevice', 'audioDevice', 'status', 'loopCount', 'setLoopCount',
-  'loopsRemaining', 'volume', 'setVolume', 'muted', 'setMuted', 'play',
-  'stop', 'playing', 'setStatus', 'formatIsSupported',
+  that has a ritual and that Python can call so far, 19 names in all:
+  'setAudioDevice', 'audioDevice', 'setSource', 'status', 'loopCount',
+  'setLoopCount', 'loopsRemaining', 'volume', 'setVolume', 'muted',
+  'setMuted', 'play', 'stop', 'playing', 'setStatus', 'formatIsSupported',
   'setResolvedAudioDevice', 'resolveAudioDevice', 'setLoopsRemaining'. It can
   be made from Python, in 1 way; see '__init__'.
 
@@ -72,23 +75,23 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
   - Qt's 'QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
     ~QSoundEffectPrivateWithPlayer()': the destructor: Python never removes a
     C++ QtMultimediaPrivate::QSoundEffectPrivateWithPlayer.
-  - Qt's 'void
-    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setSource(QUrl a0,
-    QSampleCache &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'const std::shared_ptr<QRtAudioEngine>
     &QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::player() const':
-    gives a type Python has no way to take yet.
+    gives 'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>', which has
+    no cute class yet.
   - Qt's 'const std::set<std::shared_ptr<QSoundEffectVoice>,
     QRtAudioEngineVoiceCompare>
     &QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::voices() const':
-    gives a type Python has no way to take yet.
+    gives 'std::set<std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice>,
+    QtMultimediaPrivate::QRtAudioEngineVoiceCompare>', which has no cute
+    class yet.
   - Qt's 'void QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::play(std::
     shared_ptr<QSoundEffectVoice> a0)': takes a type Python has no way to
     hand over yet.
   - Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::updatePlayer(const
-    SharedSamplePtr &sample)': takes a type Python has no way to hand over
-    yet.
+    SharedSamplePtr &sample)': names 'SharedSamplePtr', which has no cute
+    class yet.
   - Qt's 'std::optional<VoiceId>
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::activeVoice() const':
     gives a type Python has no way to take yet.
@@ -127,7 +130,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
 
   @staticmethod
   @overload(QAudioFormat)
-  def formatIsSupported(a0: QAudioFormat) -> bool:
+  def formatIsSupported(fmt: QAudioFormat) -> bool:
     """
     Calls Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::formatIsSupported(
@@ -139,7 +142,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : QAudioFormat
+    fmt : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
     """
@@ -148,7 +151,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     return Rituals.call(
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer17for'
         'matIsSupportedERK12QAudioFormat',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(fmt),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,8 +335,37 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
         self._valueOf(device),
     )
 
+  @overload(QUrl, QSampleCache)
+  def setSource(self, url: QUrl, sampleCache: QSampleCache) -> None:
+    """
+    Calls Qt's 'void
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setSource(QUrl a0,
+    QSampleCache &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qsoundeffectprivatewithplayer.html
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    sampleCache : QSampleCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setSource(QUrl
+    #      a0, QSampleCache &a1)
+    self.uglySide.call(
+        'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer9setS'
+        'ourceE4QUrlR12QSampleCache',
+        self._valueOf(url), self._addressOf(sampleCache),
+    )
+
   @overload(int)
-  def setLoopCount(self, a0: int) -> bool:
+  def setLoopCount(self, loopCount: int) -> bool:
     """
     Calls Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setLoopCount(int
@@ -345,7 +377,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    loopCount : int
       Passed on as it is.
     """
     #  bool QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setLoopCount(
@@ -353,11 +385,11 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     return self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer12set'
         'LoopCountEi',
-        a0,
+        loopCount,
     )
 
   @overload(float)
-  def setVolume(self, a0: float) -> bool:
+  def setVolume(self, volume: float) -> bool:
     """
     Calls Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setVolume(float a0)'.
@@ -368,7 +400,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : float
+    volume : float
       Passed on as it is.
     """
     #  bool QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setVolume(
@@ -376,11 +408,11 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     return self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer9setV'
         'olumeEf',
-        a0,
+        volume,
     )
 
   @overload(bool)
-  def setMuted(self, a0: bool) -> bool:
+  def setMuted(self, muted: bool) -> bool:
     """
     Calls Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setMuted(bool a0)'.
@@ -391,7 +423,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    muted : bool
       Passed on as it is.
     """
     #  bool QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setMuted(bool
@@ -399,7 +431,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     return self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8setM'
         'utedEb',
-        a0,
+        muted,
     )
 
   @overload(QSoundEffect.Status)
@@ -451,7 +483,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     )
 
   @overload(int)
-  def setLoopsRemaining(self, a0: int) -> None:
+  def setLoopsRemaining(self, loopsRemaining: int) -> None:
     """
     Calls Qt's 'void
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::setLoopsRemaining(int
@@ -463,7 +495,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    loopsRemaining : int
       Passed on as it is.
     """
     #  void QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
@@ -471,7 +503,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer17set'
         'LoopsRemainingEi',
-        a0,
+        loopsRemaining,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,28 +651,31 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     """
     Qt's 'const std::shared_ptr<QRtAudioEngine>
     &QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::player() const':
-    gives a type Python has no way to take yet.
+    gives 'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QSoundEffectPrivateWithPlayer.player' has no "
         "cute function yet. Qt's 'const std::shared_ptr<QRtAudioEngine> "
         "&QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::player() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives "
+        "'std::shared_ptr<QtMultimediaPrivate::QRtAudioEngine>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def updatePlayer(*__, **_) -> Never:
     """
     Qt's 'bool
     QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::updatePlayer(const
-    SharedSamplePtr &sample)': takes a type Python has no way to hand over
-    yet.
+    SharedSamplePtr &sample)': names 'SharedSamplePtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QSoundEffectPrivateWithPlayer.updatePlayer' "
         "has no cute function yet. Qt's 'bool "
         "QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::updatePlayer(co"
-        "nst SharedSamplePtr &sample)': takes a type Python has no way to "
-        "hand over yet.")
+        "nst SharedSamplePtr &sample)': names 'SharedSamplePtr', which has "
+        "no cute class yet.")
 
   @staticmethod
   def voices(*__, **_) -> Never:
@@ -648,7 +683,9 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
     Qt's 'const std::set<std::shared_ptr<QSoundEffectVoice>,
     QRtAudioEngineVoiceCompare>
     &QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::voices() const':
-    gives a type Python has no way to take yet.
+    gives 'std::set<std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice>,
+    QtMultimediaPrivate::QRtAudioEngineVoiceCompare>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QSoundEffectPrivateWithPlayer.voices' has no "
@@ -656,4 +693,7 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
         "std::set<std::shared_ptr<QSoundEffectVoice>, "
         "QRtAudioEngineVoiceCompare> "
         "&QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::voices() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives "
+        "'std::set<std::shared_ptr<QtMultimediaPrivate::QSoundEffectVoice>, "
+        "QtMultimediaPrivate::QRtAudioEngineVoiceCompare>', which has no "
+        "cute class yet.")

@@ -12,6 +12,7 @@ QWavefrontMesh binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,15 +23,16 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject, QObject, QRectF, QUrl
+  from ..QtCore import QByteArray, QMetaObject, QObject, QRectF, QUrl
   from ..QtGui import QVector3D
   from ..QtQuick import QSGGeometry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QObject = WAIT['QObject']
   QRectF = WAIT['QRectF']
   QSGGeometry = WAIT['QSGGeometry']
@@ -51,12 +53,12 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWavefrontMesh that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'source', 'setSource',
-  'lastError', 'setLastError', 'updateGeometry', 'log', 'projectionPlaneV',
-  'setProjectionPlaneV', 'projectionPlaneW', 'setProjectionPlaneW',
-  'sourceChanged', 'lastErrorChanged', 'projectionPlaneVChanged',
-  'projectionPlaneWChanged', 'readData'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 18 names in all: 'metaObject', 'tr', 'source', 'setSource',
+  'lastError', 'setLastError', 'validateAttributes', 'updateGeometry', 'log',
+  'projectionPlaneV', 'setProjectionPlaneV', 'projectionPlaneW',
+  'setProjectionPlaneW', 'sourceChanged', 'lastErrorChanged',
+  'projectionPlaneVChanged', 'projectionPlaneWChanged', 'readData'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +69,6 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWavefrontMesh::~QWavefrontMesh()': the destructor: Python never
     removes a C++ QWavefrontMesh.
-  - Qt's 'bool QWavefrontMesh::validateAttributes(const QList<QByteArray>
-    &attributes, int *posIndex)': takes a number to change where it is.
   - Qt's 'QWavefrontMeshPrivate *QWavefrontMesh::d_func()': gives
     'QWavefrontMeshPrivate', which has no cute class yet.
   - Qt's 'const QWavefrontMeshPrivate *QWavefrontMesh::d_func() const': gives
@@ -169,6 +169,12 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWavefrontMesh'
+
+  #  What C++ makes a QWavefrontMesh of, unasked, where a QWavefrontMesh is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWavefrontMesh is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QWavefrontMesh Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -439,6 +445,42 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[QByteArray])
+  def validateAttributes(
+      self,
+      attributes: QList[QByteArray],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QWavefrontMesh::validateAttributes(const
+    QList<QByteArray> &attributes, int *posIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwavefrontmesh.html#validateAttributes
+
+    Parameters
+    ----------
+
+    attributes : QList[QByteArray]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'posIndex'.
+    """
+    #  bool QWavefrontMesh::validateAttributes(const QList<QByteArray>
+    #      &attributes, int *posIndex)
+    posIndex = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN14QWavefrontMesh18validateAttributesERK5QListI10QByteArra'
+        'yEPi',
+        self._valueOf(attributes), ctypes.addressof(posIndex),
+    )
+    return given, posIndex.value
 
   @overload(QSGGeometry, int, int, QRectF, QRectF)
   @overload(NoneType, int, int, QRectF, QRectF)

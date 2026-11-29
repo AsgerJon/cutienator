@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QRegularExpression, QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +30,8 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegularExpressionMatch that has a ritual and that
-  Python can call so far, 14 names in all: 'regularExpression', 'matchType',
-  'matchOptions', 'hasMatch', 'hasPartialMatch', 'isValid',
+  Python can call so far, 15 names in all: 'swap', 'regularExpression',
+  'matchType', 'matchOptions', 'hasMatch', 'hasPartialMatch', 'isValid',
   'lastCapturedIndex', 'hasCaptured', 'captured', 'capturedView',
   'capturedTexts', 'capturedStart', 'capturedLength', 'capturedEnd'. It can
   be made from Python, in 2 ways; see '__init__'.
@@ -54,11 +51,9 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   - Qt's 'QRegularExpressionMatch
     &QRegularExpressionMatch::operator=(QRegularExpressionMatch &&match)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QRegularExpressionMatch::swap(QRegularExpressionMatch
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QRegularExpressionMatch::QRegularExpressionMatch(
-    QRegularExpressionMatchPrivate &dd)': takes a type Python has no way to
-    hand over yet.
+    QRegularExpressionMatchPrivate &dd)': names
+    'QRegularExpressionMatchPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -72,9 +67,6 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRegularExpressionMatch back gives a copy the ritual
     made for Python, in a new cute QRegularExpressionMatch.
-  - Each name of Qt's QRegularExpressionMatch that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,13 +581,23 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QRegularExpressionMatch) -> None:
     """
-    Qt's 'void QRegularExpressionMatch::swap(QRegularExpressionMatch
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QRegularExpressionMatch::swap(QRegularExpressionMatch
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregularexpressionmatch.html#swap
+
+    Parameters
+    ----------
+
+    other : QRegularExpressionMatch
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QRegularExpressionMatch.swap' has no cute function yet. Qt's "
-        "'void QRegularExpressionMatch::swap(QRegularExpressionMatch "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QRegularExpressionMatch::swap(QRegularExpressionMatch &other)
+    self.uglySide.call(
+        'ritual_ZN23QRegularExpressionMatch4swapERS_',
+        self._addressOf(other),
+    )

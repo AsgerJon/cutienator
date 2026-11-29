@@ -217,8 +217,8 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DSimpleQuadRenderer::itemChange(ItemChange a0,
@@ -230,10 +230,10 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -242,7 +242,7 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN26QQuick3DSimpleQuadRenderer10itemChangeEN14QQuick3DObjec'
         't10ItemChangeERKNS0_14ItemChangeDataE',
-        a0.value, self._valueOf(a1),
+        change.value, self._valueOf(value),
     )
 
   @overload(QQuick3DSceneManager)

@@ -13,6 +13,7 @@ qdesigner_internal::DeviceProfile binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QString
   from ..QtWidgets import QWidget
@@ -55,12 +56,12 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::DeviceProfile that has a ritual
-  and that Python can call so far, 22 names in all: 'clear', 'name',
+  and that Python can call so far, 24 names in all: 'clear', 'name',
   'setName', 'isEmpty', 'fontFamily', 'setFontFamily', 'fontPointSize',
   'setFontPointSize', 'dpiX', 'setDpiX', 'dpiY', 'setDpiY', 'style',
-  'setStyle', 'fromSystem', 'apply', 'applyDPI', 'toString', 'toXml',
-  'fromXml', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'setStyle', 'fromSystem', 'systemResolution', 'widgetResolution', 'apply',
+  'applyDPI', 'toString', 'toXml', 'fromXml', '__eq__', '__ne__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,6 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   - Qt's 'qdesigner_internal::DeviceProfile::~DeviceProfile()': the
     destructor: Python removes its C++ qdesigner_internal::DeviceProfile by
     it, and has no other use for it.
-  - Qt's 'void qdesigner_internal::DeviceProfile::systemResolution(int *dpiX,
-    int *dpiY)': takes a number to change where it is.
-  - Qt's 'void qdesigner_internal::DeviceProfile::widgetResolution(const
-    QWidget *w, int *dpiX, int *dpiY)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -89,9 +86,6 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   - A function giving a qdesigner_internal::DeviceProfile back gives a copy
     the ritual made for Python, in a new cute
     qdesigner_internal::DeviceProfile.
-  - Each name of Qt's qdesigner_internal::DeviceProfile that has no cute
-    function yet, 'systemResolution', 'widgetResolution', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::DeviceProfile, each a
@@ -110,6 +104,69 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def systemResolution() -> Tuple[int, int]:
+    """
+    Calls Qt's 'void qdesigner_internal::DeviceProfile::systemResolution(int
+    *dpiX, int *dpiY)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-deviceprofile.html
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'dpiX' and 'dpiY', in that order.
+    """
+    #  void qdesigner_internal::DeviceProfile::systemResolution(int *dpiX,
+    #      int *dpiY)
+    dpiX = ctypes.c_int()
+    dpiY = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal13DeviceProfile16systemResolutionEPiS'
+        '1_',
+        ctypes.addressof(dpiX), ctypes.addressof(dpiY),
+    )
+    return dpiX.value, dpiY.value
+
+  @staticmethod
+  @overload(QWidget)
+  @overload(NoneType)
+  def widgetResolution(w: Optional[QWidget]) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::DeviceProfile::widgetResolution(const QWidget *w, int
+    *dpiX, int *dpiY)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-deviceprofile.html
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'dpiX' and 'dpiY', in that order.
+    """
+    #  void qdesigner_internal::DeviceProfile::widgetResolution(const QWidget
+    #      *w, int *dpiX, int *dpiY)
+    dpiX = ctypes.c_int()
+    dpiY = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal13DeviceProfile16widgetResolutionEPK7'
+        'QWidgetPiS4_',
+        CuteMixin._addressOf(w), ctypes.addressof(dpiX),
+        ctypes.addressof(dpiY),
+    )
+    return dpiX.value, dpiY.value
 
   @staticmethod
   @overload(int, int, QWidget)
@@ -312,7 +369,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setName(self, a0: str) -> None:
+  def setName(self, n: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::DeviceProfile::setName(const QString
     &a0)'.
@@ -323,17 +380,16 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    n : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::DeviceProfile::setName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18qdesigner_internal13DeviceProfile7setNameERK7QString',
-        a0,
+        'ritual_ZN18qdesigner_internal13DeviceProfile7setNameERK7QString', n,
     )
 
   @overload(str)
-  def setFontFamily(self, a0: str) -> None:
+  def setFontFamily(self, f: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::DeviceProfile::setFontFamily(const
     QString &a0)'.
@@ -344,7 +400,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    f : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::DeviceProfile::setFontFamily(const QString
@@ -352,7 +408,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal13DeviceProfile13setFontFamilyERK7QSt'
         'ring',
-        a0,
+        f,
     )
 
   @overload(int)
@@ -415,7 +471,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str)
-  def setStyle(self, a0: str) -> None:
+  def setStyle(self, s: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::DeviceProfile::setStyle(const
     QString &a0)'.
@@ -426,13 +482,13 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::DeviceProfile::setStyle(const QString &a0)
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal13DeviceProfile8setStyleERK7QString',
-        a0,
+        s,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,7 +581,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: DeviceProfile) -> None:
+  def __init__(self, o: DeviceProfile) -> None:
     """
     Notes what was given, for Qt's
     'qdesigner_internal::DeviceProfile::DeviceProfile(const DeviceProfile
@@ -537,7 +593,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : DeviceProfile
+    o : DeviceProfile
       Passed on as a value: Qt reads the C++
       qdesigner_internal::DeviceProfile, which stays Python's own.
     """
@@ -545,7 +601,7 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(DeviceProfile, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal13DeviceProfileC1ERKS0_',
-        self._valueOf(a0),
+        self._valueOf(o),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,27 +716,3 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
         '_',
         xml, self._addressOf(errorMessage),
     )
-
-  @staticmethod
-  def systemResolution(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::DeviceProfile::systemResolution(int *dpiX,
-    int *dpiY)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.DeviceProfile.systemResolution' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::DeviceProfile::systemResolution(int *dpiX, int "
-        "*dpiY)': takes a number to change where it is.")
-
-  @staticmethod
-  def widgetResolution(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::DeviceProfile::widgetResolution(const
-    QWidget *w, int *dpiX, int *dpiY)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.DeviceProfile.widgetResolution' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::DeviceProfile::widgetResolution(const QWidget "
-        "*w, int *dpiX, int *dpiY)': takes a number to change where it is.")

@@ -5,13 +5,16 @@ of its cute class."""
 from __future__ import annotations
 
 import keyword
+import re
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
 from . import RitualGenerator
 from .class_tables import (
-    BINARY_OPERATORS, IN_PLACE_OPERATORS, PYTHON_NUMBERS, UNARY_OPERATORS)
+    BINARY_OPERATORS, CTYPES_NUMBERS, IN_PLACE_OPERATORS, PYTHON_NUMBERS,
+    UNARY_OPERATORS)
+from .ritual_experts import NumberExpert, ValueExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Tuple
@@ -69,7 +72,7 @@ class FunctionPlan:
     for each place None is taken. A signature naming a late class is
     one of them as any other.
     """
-    parameters = function['parameters']
+    parameters = [p for p in function['parameters'] if not p.get('hidden')]
     fewest = len(parameters)
     for parameter in reversed(parameters):
       if parameter['default'] is None:
@@ -99,6 +102,13 @@ class FunctionPlan:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The words of C++ that end a type, never a name: an argument
+  #  written as 'unsigned int' has no name.
+  __type_words__ = frozenset((
+      'int', 'char', 'bool', 'short', 'long', 'float', 'double', 'void',
+      'unsigned', 'signed', 'const', 'volatile', 'auto', 'wchar_t',
+      'char16_t', 'char32_t'))
 
   #  Private Variables
   __ritual_plan__ = None  # type: Optional[Record]
@@ -238,8 +248,12 @@ class FunctionPlan:
       if isinstance(own, str):
         return own
       selfPassed = own['passed']
+    sourceNames = self._findSourceNames()
     while arguments:
       argument = arguments.pop(0)
+      named = self._nameFromSource(argument, sourceNames)
+      if named is not None:
+        argument = dict(argument, name=named)
       passing = argument['passing']
       following = arguments[0]['passing']['kind'] if arguments else ''
       if passing['kind'] == 'number address':
@@ -266,11 +280,18 @@ class FunctionPlan:
         return parameter
       parameter['argument'] = argument
       parameters.append(parameter)
+    changed = [p for p in parameters if p['kind'] in ('changed', 'held')]
+    if changed and kind == 'constructor':
+      infoSpec = """takes a number or text to change, which a constructor
+      cannot give back"""
+      return ' '.join(infoSpec.split())
     gives = None  # type: Optional[Record]
     if kind != 'constructor':
       gives = self._planGiving(static)
       if isinstance(gives, str):
         return gives
+    if changed and operator is not None:
+      return 'an operator taking a number or text to change'
     pythonName = '__init__' if kind == 'constructor' else name
     if operator is not None:
       pythonName = operator['pythonName']
@@ -279,6 +300,8 @@ class FunctionPlan:
     #  What Qt fills in, from the last argument backwards for as long as
     #  it can be said in Python.
     for parameter in reversed(parameters):
+      if parameter.get('hidden'):
+        continue
       argument = parameter.get('argument')
       if argument is None or argument['default'] is None:
         break
@@ -287,14 +310,97 @@ class FunctionPlan:
         break
       parameter['default'] = default
     for parameter in parameters:
-      #  C++ lets nothing be given wherever an address is taken.
-      if parameter['kind'] in ('address', 'chars'):
+      #  C++ lets nothing be given wherever an address is taken; a
+      #  reference always names an object.
+      if parameter['kind'] in ('address', 'chars') and not parameter.get(
+          'reference'):
         parameter['nullable'] = True
     return dict(
         pythonName=pythonName, plan=plan, kind=kind,
         parameters=parameters, gives=gives, operator=operator,
         selfPassed=selfPassed, inPlace=plan.get('inPlace', False),
     )
+
+  def _findSourceNames(self) -> Optional[List[Optional[str]]]:
+    """
+    Gives the names Qt's own source gives the arguments of the function
+    where its header leaves one unnamed, which the plan then calls
+    'a0', 'a1' and so on; or None. The definitions of the function in
+    the '.cpp' files of its part that take as many arguments are read,
+    or, for a function the class never defines, as a pure virtual one,
+    those of the classes that write it anew. A place gets the name the
+    definitions that name it give, when they all give the same; else,
+    or when none names it, None.
+    """
+    plan = self.getPlan()
+    arguments = plan['arguments']
+    if not any(a['name'] == 'a%d' % i for i, a in enumerate(arguments)):
+      return None
+    viewer = self.getViewer()
+    source = viewer.getDependencyTree().getSourceReader()
+    if source is None:
+      return None
+    className = viewer.getClassName()
+    name = plan['name']
+    if plan['kind'] == 'constructor':
+      name = className.split('::')[-1]
+    found = source.findDefinitions(
+        viewer.getPartName(), '%s::%s' % (className, name))
+    if not found and plan['kind'] != 'constructor':
+      #  A function declared and never defined, as one each class built
+      #  on this one writes itself: those classes name its arguments.
+      found = source.findDefinitionsNamed(viewer.getPartName(), name)
+    #  For each place, the names the definitions give it.
+    given = [set() for _ in arguments]  # type: List[set]
+    for definition in found:
+      if len(definition['arguments']) != len(arguments):
+        continue
+      for place, written in enumerate(definition['arguments']):
+        name = self._readArgumentName(written)
+        if name is not None:
+          given[place].add(name)
+    names = [next(iter(one)) if len(one) == 1 else None for one in given]
+    return names if any(names) else None
+
+  @staticmethod
+  def _readArgumentName(written: str) -> Optional[str]:
+    """Gives the name an argument written in a definition has, as 'mode'
+    of 'MoveMode mode = MoveAnchor', or None when it has none."""
+    depth, cut = 0, len(written)
+    for index, character in enumerate(written):
+      if character in '<([{':
+        depth += 1
+      elif character in '>)]}':
+        depth -= 1
+      elif character == '=' and depth == 0:
+        cut = index
+        break
+    text = re.sub(r'\[[^\]]*\]\s*$', '', written[:cut].strip()).strip()
+    found = re.search(r'([A-Za-z_]\w*)$', text)
+    if found is None:
+      return None
+    head = text[:found.start()].strip()
+    if not head or found.group(1) in FunctionPlan.__type_words__:
+      return None
+    return found.group(1)
+
+  @staticmethod
+  def _nameFromSource(argument: Record,
+                      sourceNames: Optional[List[Optional[str]]]
+                      ) -> Optional[str]:
+    """Gives the name from Qt's source for an argument the header left
+    unnamed, or None to keep the name it has."""
+    if not sourceNames:
+      return None
+    name = argument['name']
+    if not re.fullmatch(r'a\d+', name):
+      return None
+    index = int(name[1:])
+    if index >= len(sourceNames) or sourceNames[index] is None:
+      return None
+    named = sourceNames[index]
+    others = [n for i, n in enumerate(sourceNames) if i != index]
+    return None if named in others else named
 
   def _planParameter(self, argument: Record, static: bool) -> Any:
     """
@@ -429,8 +535,86 @@ class FunctionPlan:
           holder=found['holder'], key='class %s' % pointed,
       )
     if kind == 'number address':
-      return 'takes a number to change where it is'
+      return self._planChanged(argument, record)
+    if kind == 'reference':
+      return self._planReference(argument, record, helper)
     return 'takes a type Python has no way to hand over yet'
+
+  def _planChanged(self, argument: Record, record: Record) -> Any:
+    """
+    Says how a number Qt may change looks in Python. The address of
+    one, as 'int *x', is how Qt gives more than one thing back: Python
+    takes nothing for it, and the number Qt wrote there is given back
+    after the result. A reference to one, as 'int &pos', is a number Qt
+    reads and may change: Python takes it, and gives it back as Qt left
+    it. Either way the number lives in a 'ctypes' number of its own for
+    the call, whose address the ritual is handed.
+    """
+    passing, name = argument['passing'], record['name']
+    number = passing['className']
+    held = argument['written'].strip()[:-1].strip()
+    if held.startswith('const '):
+      held = held[6:]
+    word = NumberExpert.findNumberWord(held, number)
+    maker = CTYPES_NUMBERS.get(word)
+    if maker is None:
+      infoSpec = """takes a number to change, '%s', whose size is not the
+      same on every system"""
+      return ' '.join((infoSpec % held).split())
+    annotation = PYTHON_NUMBERS.get(number, 'int')
+    pointed = passing['pointed']
+    if pointed:
+      infoSpec = """Not taken: Qt writes a number at its address, which
+      is given back after the result."""
+    else:
+      infoSpec = """Qt reads it and may change it: the number as Qt left
+      it is given back after the result."""
+    return dict(
+        record, kind='changed', entry=annotation, annotation=annotation,
+        passed='ctypes.addressof(%s)' % name, hidden=pointed,
+        maker='ctypes.%s' % maker, words=' '.join(infoSpec.split()),
+    )
+
+  def _planReference(self, argument: Record, record: Record,
+                     helper: str) -> Any:
+    """
+    Says how an object Qt takes by a reference it may change, as
+    'QDataStream &stream', looks in Python. Qt reads and changes the
+    C++ object of the cute object itself, so the change is seen in
+    Python: the ritual is handed its address. Text, 'QString &', has no
+    object in Python that could change: it is taken as a 'str', made a
+    QString for the call, and given back as Qt left it, after the
+    result.
+    """
+    viewer, name = self.getViewer(), record['name']
+    pointed = argument['plain'].strip()[:-1].strip()
+    if pointed.startswith('const '):
+      pointed = pointed[6:]
+    if pointed == ValueExpert.getTextName():
+      infoSpec = """Qt reads the text and may change it: the text as Qt
+      left it is given back after the result."""
+      return dict(
+          record, kind='held', entry='str', annotation='str',
+          passed=name, hidden=False, words=' '.join(infoSpec.split()),
+      )
+    found = viewer.getCuteName(pointed).findClassEntry()
+    if isinstance(found, str):
+      return found
+    if found is None:
+      return "names '%s', which has no cute class yet" % pointed
+    isPart = viewer._isCute(pointed) and (
+        viewer._keyOf(pointed) in viewer._getPartNames())
+    part = ", '%s'" % pointed if isPart else ''
+    infoSpec = """Passed on as the address of its C++ object, which Qt
+    reads and may change: the change is seen in the object."""
+    return dict(
+        record, kind='address', entry=found['entry'],
+        annotation=found['name'],
+        passed='%s._addressOf(%s%s)' % (helper, name, part),
+        words=' '.join(infoSpec.split()), late=found['late'],
+        className=pointed, bring=found['bring'], hint=found['hint'],
+        holder=found['holder'], key='class %s' % pointed, reference=True,
+    )
 
   def _planGiving(self, static: bool) -> Any:
     """
@@ -553,7 +737,42 @@ class FunctionPlan:
           bring=found['bring'], hint=found['hint'],
           holder=found['holder'],
       )
+    if kind == 'reference':
+      return self._planGivenReference(giving)
     return 'gives a type Python has no way to take yet'
+
+  def _planGivenReference(self, giving: Record) -> Any:
+    """
+    Says how an object Qt gives by a reference looks in Python: the
+    cute object standing for Qt's own object, which Qt keeps owning, as
+    an address gives it; text, 'QString &', is read from Qt's own
+    QString, which stays Qt's.
+    """
+    viewer = self.getViewer()
+    generator = viewer.getRitualGenerator()
+    pointed = generator._followAliases(giving['written']).strip()
+    if pointed.endswith('&'):
+      pointed = pointed[:-1].strip()
+    if pointed.startswith('const '):
+      pointed = pointed[6:]
+    pointed = generator._followAliases(pointed)
+    if pointed == ValueExpert.getTextName():
+      return dict(kind='text reference', annotation='str',
+                  words='The text Qt gave back, read from its own QString.')
+    found = viewer.getCuteName(pointed).findClassEntry()
+    if isinstance(found, str):
+      return found.replace('names', 'gives', 1)
+    if found is None:
+      return "gives '%s', which has no cute class yet" % pointed
+    viewer._note('typing', 'Optional')
+    infoSpec = """The cute object standing for Qt's own object, which Qt
+    keeps owning. None when Qt gave back no object."""
+    return dict(
+        kind='address', annotation='Optional[%s]' % found['name'],
+        name=found['name'], words=' '.join(infoSpec.split()),
+        late=found['late'], bring=found['bring'], hint=found['hint'],
+        holder=found['holder'],
+    )
 
   def _planOperator(self) -> Any:
     """

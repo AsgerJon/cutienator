@@ -12,6 +12,7 @@ QAbstractSocketEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,9 +23,9 @@ from ..QtCore import QObject
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QDeadlineTimer, QMetaObject
   from . import QAbstractSocketEnginePrivate, QAbstractSocketEngineReceiver
   from . import QAuthenticator, QHostAddress, QIpPacketHeader
   from . import QNetworkInterface, QNetworkProxy
@@ -34,6 +35,7 @@ else:
   #  see 'WAIT'.
   QAbstractSocketEngineReceiver = WAIT['QAbstractSocketEngineReceiver']
   QAuthenticator = WAIT['QAuthenticator']
+  QDeadlineTimer = WAIT['QDeadlineTimer']
   QHostAddress = WAIT['QHostAddress']
   QIpPacketHeader = WAIT['QIpPacketHeader']
   QNetworkInterface = WAIT['QNetworkInterface']
@@ -56,19 +58,20 @@ class QAbstractSocketEngine(QObject):
   -----------
 
   Every function of Qt's QAbstractSocketEngine that has a ritual and that
-  Python can call so far, 55 names in all: 'metaObject', 'initialize',
+  Python can call so far, 58 names in all: 'metaObject', 'initialize',
   'socketDescriptor', 'isValid', 'connectToHost', 'connectToHostByName',
   'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'write',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'writeDatagram', 'bytesToWrite', 'option', 'setOption', 'error',
-  'errorString', 'state', 'socketType', 'protocol', 'localAddress',
-  'localPort', 'peerAddress', 'peerPort', 'inboundStreamCount',
-  'outboundStreamCount', 'isReadNotificationEnabled',
-  'setReadNotificationEnabled', 'isWriteNotificationEnabled',
-  'setWriteNotificationEnabled', 'isExceptionNotificationEnabled',
-  'setExceptionNotificationEnabled', 'readNotification', 'writeNotification',
-  'closeNotification', 'exceptionNotification', 'connectionNotification',
+  'writeDatagram', 'bytesToWrite', 'option', 'setOption', 'waitForRead',
+  'waitForWrite', 'waitForReadOrWrite', 'error', 'errorString', 'state',
+  'socketType', 'protocol', 'localAddress', 'localPort', 'peerAddress',
+  'peerPort', 'inboundStreamCount', 'outboundStreamCount',
+  'isReadNotificationEnabled', 'setReadNotificationEnabled',
+  'isWriteNotificationEnabled', 'setWriteNotificationEnabled',
+  'isExceptionNotificationEnabled', 'setExceptionNotificationEnabled',
+  'readNotification', 'writeNotification', 'closeNotification',
+  'exceptionNotification', 'connectionNotification',
   'proxyAuthenticationRequired', 'setReceiver', 'setError', 'setState',
   'setSocketType', 'setProtocol', 'setLocalAddress', 'setLocalPort',
   'setPeerAddress', 'setPeerPort', 'd_func'. None can be made from Python:
@@ -86,13 +89,6 @@ class QAbstractSocketEngine(QObject):
   - Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
     maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)': names 'char',
     which has no cute class yet.
-  - Qt's 'bool QAbstractSocketEngine::waitForRead(QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QAbstractSocketEngine::waitForReadOrWrite(bool *readyToRead,
-    bool *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
-    deadline, bool *timedOut)': takes a number to change where it is.
   - Qt's 'const QAbstractSocketEnginePrivate *QAbstractSocketEngine::d_func()
     const': takes in Python what 'QAbstractSocketEnginePrivate
     *QAbstractSocketEngine::d_func()' takes.
@@ -121,9 +117,8 @@ class QAbstractSocketEngine(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractSocketEngine that has no cute function yet,
-    '__init__', 'createSocketEngine', 'read', 'readDatagram', 'waitForRead',
-    'waitForReadOrWrite', 'waitForWrite', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'createSocketEngine', 'read', 'readDatagram', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractSocketEngine, each a class in here
@@ -1458,6 +1453,118 @@ class QAbstractSocketEngine(QObject):
         self._bytesOf(data), len, self._valueOf(header),
     )
 
+  @overload(QDeadlineTimer)
+  def waitForRead(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QAbstractSocketEngine::waitForRead(QDeadlineTimer
+    deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForRead
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QAbstractSocketEngine::waitForRead(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine11waitForReadE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(QDeadlineTimer)
+  def waitForWrite(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer
+    deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForWrite
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine12waitForWriteE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(bool, bool, QDeadlineTimer)
+  def waitForReadOrWrite(
+      self,
+      checkRead: bool,
+      checkWrite: bool,
+      deadline: QDeadlineTimer,
+  ) -> Tuple[bool, bool, bool, bool]:
+    """
+    Calls Qt's 'bool QAbstractSocketEngine::waitForReadOrWrite(bool
+    *readyToRead, bool *readyToWrite, bool checkRead, bool checkWrite,
+    QDeadlineTimer deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForReadOrWrite
+
+    Parameters
+    ----------
+
+    checkRead : bool
+      Passed on as it is.
+
+    checkWrite : bool
+      Passed on as it is.
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool, bool, bool]
+      What Qt gave back. Then what Qt left in 'readyToRead', 'readyToWrite'
+      and 'timedOut'.
+    """
+    #  bool QAbstractSocketEngine::waitForReadOrWrite(bool *readyToRead, bool
+    #      *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
+    #      deadline, bool *timedOut)
+    readyToRead = ctypes.c_bool()
+    readyToWrite = ctypes.c_bool()
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine18waitForReadOrWriteEPbS0_bb14QDea'
+        'dlineTimerS0_',
+        ctypes.addressof(readyToRead), ctypes.addressof(readyToWrite),
+        checkRead, checkWrite, self._valueOf(deadline),
+        ctypes.addressof(timedOut),
+    )
+    return given, readyToRead.value, readyToWrite.value, timedOut.value
+
   def readNotification(self) -> None:
     """
     Calls Qt's 'void QAbstractSocketEngine::readNotification()'.
@@ -1620,39 +1727,3 @@ class QAbstractSocketEngine(QObject):
         "Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, "
         "qint64 maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)': "
         "names 'char', which has no cute class yet.")
-
-  @staticmethod
-  def waitForRead(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractSocketEngine::waitForRead(QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractSocketEngine.waitForRead' has no cute function yet. Qt's "
-        "'bool QAbstractSocketEngine::waitForRead(QDeadlineTimer deadline, "
-        "bool *timedOut)': takes a number to change where it is.")
-
-  @staticmethod
-  def waitForReadOrWrite(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractSocketEngine::waitForReadOrWrite(bool *readyToRead,
-    bool *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
-    deadline, bool *timedOut)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractSocketEngine.waitForReadOrWrite' has no cute function "
-        "yet. Qt's 'bool QAbstractSocketEngine::waitForReadOrWrite(bool "
-        "*readyToRead, bool *readyToWrite, bool checkRead, bool checkWrite, "
-        "QDeadlineTimer deadline, bool *timedOut)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def waitForWrite(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractSocketEngine.waitForWrite' has no cute function yet. "
-        "Qt's 'bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer "
-        "deadline, bool *timedOut)': takes a number to change where it is.")

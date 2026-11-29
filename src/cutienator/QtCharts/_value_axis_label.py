@@ -137,6 +137,12 @@ class ValueAxisLabel(EditableAxisLabel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ValueAxisLabel'
 
+  #  What C++ makes a ValueAxisLabel of, unasked, where a ValueAxisLabel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a ValueAxisLabel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem',)
+
   #  A C++ ValueAxisLabel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

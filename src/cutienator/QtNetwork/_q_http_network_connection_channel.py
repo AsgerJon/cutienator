@@ -69,7 +69,7 @@ class QHttpNetworkConnectionChannel(QObject):
   ------------------------------------------
 
   - Qt's 'void QHttpNetworkConnectionChannel::pipelineInto(HttpMessagePair
-    &pair)': takes a type Python has no way to hand over yet.
+    &pair)': names 'HttpMessagePair', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -910,10 +910,10 @@ class QHttpNetworkConnectionChannel(QObject):
   def pipelineInto(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionChannel::pipelineInto(HttpMessagePair
-    &pair)': takes a type Python has no way to hand over yet.
+    &pair)': names 'HttpMessagePair', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionChannel.pipelineInto' has no cute function "
         "yet. Qt's 'void "
         "QHttpNetworkConnectionChannel::pipelineInto(HttpMessagePair "
-        "&pair)': takes a type Python has no way to hand over yet.")
+        "&pair)': names 'HttpMessagePair', which has no cute class yet.")

@@ -35,6 +35,7 @@ else:
   #  see 'WAIT'.
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
+  QQuickPointerDeviceHandlerPrivate = WAIT['QQuickPointerDeviceHandlerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -60,7 +61,7 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
   'setAcceptedButtons', 'setAcceptedModifiers', 'acceptedDevicesChanged',
   'acceptedPointerTypesChanged', 'acceptedButtonsChanged',
   'acceptedModifiersChanged', 'wantsPointerEvent', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +70,6 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
     of Qt's own inner workings.
   - Qt's 'int QQuickPointerDeviceHandler::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickPointerDeviceHandler::QQuickPointerDeviceHandler(
-    QQuickPointerDeviceHandlerPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QQuickPointerDeviceHandlerPrivate
     *QQuickPointerDeviceHandler::d_func() const': takes in Python what
     'QQuickPointerDeviceHandlerPrivate *QQuickPointerDeviceHandler::d_func()'
@@ -153,6 +151,13 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPointerDeviceHandler'
+
+  #  What C++ makes a QQuickPointerDeviceHandler of, unasked, where a
+  #  QQuickPointerDeviceHandler is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickPointerDeviceHandler is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickPointerDeviceHandlerPrivate',)
 
   #  A C++ QQuickPointerDeviceHandler Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -417,6 +422,42 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
     self._noteCreation(QQuickPointerDeviceHandler, lambda: Rituals.call(
         'ritual_ZN26QQuickPointerDeviceHandlerC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickPointerDeviceHandlerPrivate)
+  @overload(QQuickPointerDeviceHandlerPrivate, QQuickItem)
+  @overload(QQuickPointerDeviceHandlerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPointerDeviceHandlerPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPointerDeviceHandler::QQuickPointerDeviceHandler(
+    QQuickPointerDeviceHandlerPrivate &dd, QQuickItem *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointerdevicehandler.html
+
+    Parameters
+    ----------
+
+    dd : QQuickPointerDeviceHandlerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickPointerDeviceHandler::QQuickPointerDeviceHandler(
+    #      QQuickPointerDeviceHandlerPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickPointerDeviceHandler, lambda: Rituals.call(
+        'ritual_ZN26QQuickPointerDeviceHandlerC1ER33QQuickPointerDeviceHand'
+        'lerPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

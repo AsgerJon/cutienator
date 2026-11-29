@@ -52,14 +52,14 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAbstract3DSeriesPrivate that has a ritual and that
-  Python can call so far, 23 names in all: 'q_func', 'dataProxy',
+  Python can call so far, 24 names in all: 'q_func', 'dataProxy',
   'setDataProxy', 'setGraph', 'connectGraphAndProxy', 'createItemLabel',
   'setItemLabelFormat', 'setVisible', 'setMesh', 'setMeshSmooth',
   'setMeshRotation', 'setUserDefinedMesh', 'setColorStyle', 'setBaseColor',
   'setSingleHighlightColor', 'setMultiHighlightColor', 'setName',
-  'itemLabel', 'markItemLabelDirty', 'itemLabelDirty', 'setItemLabelVisible',
-  'isUsingGradient', 'setLightingMode'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'resetToTheme', 'itemLabel', 'markItemLabelDirty', 'itemLabelDirty',
+  'setItemLabelVisible', 'isUsingGradient', 'setLightingMode'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
     *QAbstract3DSeriesPrivate::q_func()' takes.
   - Qt's 'QAbstract3DSeriesPrivate::~QAbstract3DSeriesPrivate()': the
     destructor: Python never removes a C++ QAbstract3DSeriesPrivate.
-  - Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const QGraphsTheme
-    &theme, qsizetype seriesIndex, bool force)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -91,7 +88,7 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QAbstract3DSeriesPrivate.
   - Each name of Qt's QAbstract3DSeriesPrivate that has no cute function yet,
-    'resetToTheme', 'setBaseGradient', 'setMultiHighlightGradient',
+    'setBaseGradient', 'setMultiHighlightGradient',
     'setSingleHighlightGradient', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -109,6 +106,12 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
   __qt_class__ = 'QAbstract3DSeriesPrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QAbstract3DSeriesPrivate of, unasked, where a
+  #  QAbstract3DSeriesPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QAbstract3DSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstract3DSeries.SeriesType',)
 
   #  A C++ QAbstract3DSeriesPrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -652,6 +655,41 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
         'ritual_ZN24QAbstract3DSeriesPrivate15createItemLabelEv',
     )
 
+  @overload(QGraphsTheme, int, bool)
+  def resetToTheme(
+      self,
+      theme: QGraphsTheme,
+      seriesIndex: int,
+      force: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const
+    QGraphsTheme &theme, qsizetype seriesIndex, bool force)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstract3dseriesprivate.html#resetToTheme
+
+    Parameters
+    ----------
+
+    theme : QGraphsTheme
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    seriesIndex : int
+      Passed on as it is.
+
+    force : bool
+      Passed on as it is.
+    """
+    #  void QAbstract3DSeriesPrivate::resetToTheme(const QGraphsTheme &theme,
+    #      qsizetype seriesIndex, bool force)
+    self.uglySide.call(
+        'ritual_ZN24QAbstract3DSeriesPrivate12resetToThemeERK12QGraphsTheme'
+        'xb',
+        self._addressOf(theme), seriesIndex, force,
+    )
+
   def itemLabel(self) -> str:
     """
     Calls Qt's 'QString QAbstract3DSeriesPrivate::itemLabel()'.
@@ -693,19 +731,6 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN24QAbstract3DSeriesPrivate15isUsingGradientEv',
     )
-
-  @staticmethod
-  def resetToTheme(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const QGraphsTheme
-    &theme, qsizetype seriesIndex, bool force)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstract3DSeriesPrivate.resetToTheme' has no cute function yet. "
-        "Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const "
-        "QGraphsTheme &theme, qsizetype seriesIndex, bool force)': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def setBaseGradient(*__, **_) -> Never:

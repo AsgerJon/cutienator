@@ -57,7 +57,7 @@ class QBlendTreeNode(QObject):
   - Qt's 'void QBlendTreeNode::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'const QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QQmlProperty, QVariant>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -289,9 +289,9 @@ class QBlendTreeNode(QObject):
   def frameData(*__, **_) -> Never:
     """
     Qt's 'const QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QQmlProperty, QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBlendTreeNode.frameData' has no cute function yet. Qt's 'const "
         "QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()': gives "
-        "a type Python has no way to take yet.")
+        "'QHash<QQmlProperty, QVariant>', which has no cute class yet.")

@@ -55,9 +55,9 @@ class QAxisSetting(Qt3DCore.QNode):
   - Qt's 'QList<int> Qt3DInput::QAxisSetting::axes() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'const QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()
     const': takes in Python what 'QAxisSettingPrivate
     *Qt3DInput::QAxisSetting::d_func()' takes.
@@ -382,20 +382,20 @@ class QAxisSetting(Qt3DCore.QNode):
   def axesChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QAxisSetting.axesChanged' has no cute function yet. "
         "Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> "
-        "&axes)': takes a type Python has no way to hand over yet.")
+        "&axes)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def setAxes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QAxisSetting.setAxes' has no cute function yet. Qt's "
         "'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<int>', which has no cute class yet.")

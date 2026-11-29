@@ -57,8 +57,8 @@ class QBuffer(QIODevice):
     one of Qt's own inner workings.
   - Qt's 'QBuffer::~QBuffer()': the destructor: Python never removes a C++
     QBuffer.
-  - Qt's 'QByteArray &QBuffer::buffer()': gives a type Python has no way to
-    take yet.
+  - Qt's 'const QByteArray &QBuffer::buffer() const': takes in Python what
+    'QByteArray &QBuffer::buffer()' takes.
   - Qt's 'qint64 QBuffer::readData(char *data, qint64 maxlen)': names 'char',
     which has no cute class yet.
   - Qt's 'QBufferPrivate *QBuffer::d_func()': gives 'QBufferPrivate', which
@@ -140,6 +140,12 @@ class QBuffer(QIODevice):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBuffer'
 
+  #  What C++ makes a QBuffer of, unasked, where a QBuffer is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QBuffer is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QByteArray',)
+
   #  A C++ QBuffer Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -174,23 +180,6 @@ class QBuffer(QIODevice):
     address = self.uglySide.call('ritual_ZNK7QBuffer10metaObjectEv')
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  def buffer(self) -> QByteArray:
-    """
-    Calls Qt's 'const QByteArray &QBuffer::buffer() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbuffer.html#buffer
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  const QByteArray &QBuffer::buffer() const
-    address = self.uglySide.call('ritual_ZNK7QBuffer6bufferEv')
-    from . import QByteArray
-    return QByteArray._cuteOwning(address)
 
   def data(self) -> QByteArray:
     """
@@ -409,6 +398,24 @@ class QBuffer(QIODevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def buffer(self) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QBuffer::buffer()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbuffer.html#buffer
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QBuffer::buffer()
+    address = self.uglySide.call('ritual_ZN7QBuffer6bufferEv')
+    from . import QByteArray
+    return QByteArray._cuteAt(address)
+
   @overload(QIODeviceBase.OpenMode)
   def open(self, openMode: QIODeviceBase.OpenMode) -> bool:
     """
@@ -463,7 +470,7 @@ class QBuffer(QIODevice):
     return self.uglySide.call(ritual, off)
 
   @overload(QMetaMethod)
-  def connectNotify(self, a0: QMetaMethod) -> None:
+  def connectNotify(self, signal: QMetaMethod) -> None:
     """
     Calls Qt's 'void QBuffer::connectNotify(const QMetaMethod &a0)'.
 
@@ -472,7 +479,7 @@ class QBuffer(QIODevice):
     Parameters
     ----------
 
-    a0 : QMetaMethod
+    signal : QMetaMethod
       Passed on as a value: Qt reads the C++ QMetaMethod, which stays
       Python's own.
     """
@@ -480,10 +487,10 @@ class QBuffer(QIODevice):
     ritual = 'ritual_ZN7QBuffer13connectNotifyERK11QMetaMethod'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QBuffer13connectNotifyERK11QMetaMethod'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   @overload(QMetaMethod)
-  def disconnectNotify(self, a0: QMetaMethod) -> None:
+  def disconnectNotify(self, signal: QMetaMethod) -> None:
     """
     Calls Qt's 'void QBuffer::disconnectNotify(const QMetaMethod &a0)'.
 
@@ -492,7 +499,7 @@ class QBuffer(QIODevice):
     Parameters
     ----------
 
-    a0 : QMetaMethod
+    signal : QMetaMethod
       Passed on as a value: Qt reads the C++ QMetaMethod, which stays
       Python's own.
     """
@@ -500,7 +507,7 @@ class QBuffer(QIODevice):
     ritual = 'ritual_ZN7QBuffer16disconnectNotifyERK11QMetaMethod'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QBuffer16disconnectNotifyERK11QMetaMethod'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   @overload(str, int)
   @overload(NoneType, int)

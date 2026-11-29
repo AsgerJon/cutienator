@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +44,9 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Profiling::FunctionCall that has a ritual and
-  that Python can call so far, 3 names in all: 'function', 'resolveLocation',
-  'properties'. It can be made from Python, in 3 ways; see '__init__'.
+  that Python can call so far, 4 names in all: 'swap', 'function',
+  'resolveLocation', 'properties'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'FunctionCall &QV4::Profiling::FunctionCall::operator=(FunctionCall
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QV4::Profiling::FunctionCall::swap(FunctionCall &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,9 +80,6 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::Profiling::FunctionCall back gives a copy the
     ritual made for Python, in a new cute QV4::Profiling::FunctionCall.
-  - Each name of Qt's QV4::Profiling::FunctionCall that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,13 +284,24 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: FunctionCall) -> None:
     """
-    Qt's 'void QV4::Profiling::FunctionCall::swap(FunctionCall &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QV4::Profiling::FunctionCall::swap(FunctionCall
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-profiling-functioncall.html#swap
+
+    Parameters
+    ----------
+
+    other : FunctionCall
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QV4.Profiling.FunctionCall.swap' has no cute function yet. Qt's "
-        "'void QV4::Profiling::FunctionCall::swap(FunctionCall &other)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void QV4::Profiling::FunctionCall::swap(FunctionCall &other)
+    self.uglySide.call(
+        'ritual_ZN3QV49Profiling12FunctionCall4swapERS1_',
+        self._addressOf(other),
+    )

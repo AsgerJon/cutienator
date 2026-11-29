@@ -20,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QNativeIpcKey
 else:
@@ -43,20 +43,13 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeIpcKeyPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'legacyKey'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 4 names in all: 'legacyKey', 'setLegacyKey',
+  'setNativeAndLegacyKeys', 'makeExtended'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key, const
-    QString &legacyKey)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey
-    &key, const QString &nativeKey, const QString &legacyKey)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QNativeIpcKeyPrivate
-    *QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey &key)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QNativeIpcKeyPrivate::~QNativeIpcKeyPrivate()': the destructor:
     Python removes its C++ QNativeIpcKeyPrivate by it, and has no other use
     for it.
@@ -73,9 +66,6 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNativeIpcKeyPrivate back gives a copy the ritual
     made for Python, in a new cute QNativeIpcKeyPrivate.
-  - Each name of Qt's QNativeIpcKeyPrivate that has no cute function yet,
-    'makeExtended', 'setLegacyKey', 'setNativeAndLegacyKeys', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +100,102 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QNativeIpcKeyPrivate9legacyKeyERK13QNativeIpcKey',
         CuteMixin._valueOf(key),
     )
+
+  @staticmethod
+  @overload(QNativeIpcKey, str)
+  def setLegacyKey(key: QNativeIpcKey, legacyKey: str) -> None:
+    """
+    Calls Qt's 'void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key,
+    const QString &legacyKey)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeipckeyprivate.html#setLegacyKey
+
+    Parameters
+    ----------
+
+    key : QNativeIpcKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    legacyKey : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key, const
+    #      QString &legacyKey)
+    Rituals.call(
+        'ritual_ZN20QNativeIpcKeyPrivate12setLegacyKeyER13QNativeIpcKeyRK7Q'
+        'String',
+        CuteMixin._addressOf(key), legacyKey,
+    )
+
+  @staticmethod
+  @overload(QNativeIpcKey, str, str)
+  def setNativeAndLegacyKeys(
+      key: QNativeIpcKey,
+      nativeKey: str,
+      legacyKey: str,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey &key, const
+    QString &nativeKey, const QString &legacyKey)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeipckeyprivate.html#setNativeAndLegacyKeys
+
+    Parameters
+    ----------
+
+    key : QNativeIpcKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    nativeKey : str
+      Passed on as it is: a QString is made of it for the call.
+
+    legacyKey : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey &key,
+    #      const QString &nativeKey, const QString &legacyKey)
+    Rituals.call(
+        'ritual_ZN20QNativeIpcKeyPrivate22setNativeAndLegacyKeysER13QNative'
+        'IpcKeyRK7QStringS4_',
+        CuteMixin._addressOf(key), nativeKey, legacyKey,
+    )
+
+  @staticmethod
+  @overload(QNativeIpcKey)
+  def makeExtended(key: QNativeIpcKey) -> Optional[QNativeIpcKeyPrivate]:
+    """
+    Calls Qt's 'QNativeIpcKeyPrivate
+    *QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey &key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeipckeyprivate.html#makeExtended
+
+    Parameters
+    ----------
+
+    key : QNativeIpcKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QNativeIpcKeyPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QNativeIpcKeyPrivate *QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey
+    #      &key)
+    address = Rituals.call(
+        'ritual_ZN20QNativeIpcKeyPrivate12makeExtendedER13QNativeIpcKey',
+        CuteMixin._addressOf(key),
+    )
+    return QNativeIpcKeyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,42 +257,3 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def makeExtended(*__, **_) -> Never:
-    """
-    Qt's 'QNativeIpcKeyPrivate
-    *QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey &key)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNativeIpcKeyPrivate.makeExtended' has no cute function yet. Qt's "
-        "'QNativeIpcKeyPrivate "
-        "*QNativeIpcKeyPrivate::makeExtended(QNativeIpcKey &key)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setLegacyKey(*__, **_) -> Never:
-    """
-    Qt's 'void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key, const
-    QString &legacyKey)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNativeIpcKeyPrivate.setLegacyKey' has no cute function yet. Qt's "
-        "'void QNativeIpcKeyPrivate::setLegacyKey(QNativeIpcKey &key, const "
-        "QString &legacyKey)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def setNativeAndLegacyKeys(*__, **_) -> Never:
-    """
-    Qt's 'void QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey
-    &key, const QString &nativeKey, const QString &legacyKey)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNativeIpcKeyPrivate.setNativeAndLegacyKeys' has no cute function "
-        "yet. Qt's 'void "
-        "QNativeIpcKeyPrivate::setNativeAndLegacyKeys(QNativeIpcKey &key, "
-        "const QString &nativeKey, const QString &legacyKey)': takes a type "
-        "Python has no way to hand over yet.")

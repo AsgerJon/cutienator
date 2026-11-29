@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QPlaceContentRequestPrivate
@@ -41,8 +41,8 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContentRequest that has a ritual and that
-  Python can call so far, 13 names in all: '__eq__', '__ne__', 'contentType',
-  'setContentType', 'placeId', 'setPlaceId', 'contentContext',
+  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
+  'contentType', 'setContentType', 'placeId', 'setPlaceId', 'contentContext',
   'setContentContext', 'limit', 'setLimit', 'clear', 'isEqual', 'd_func'. It
   can be made from Python, in 2 ways; see '__init__'.
 
@@ -60,8 +60,6 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceContentRequest
     &QPlaceContentRequest::operator=(QPlaceContentRequest &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceContentRequest::swap(QPlaceContentRequest &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QPlaceContentRequestPrivate *QPlaceContentRequest::d_func()
     const': takes in Python what 'QPlaceContentRequestPrivate
     *QPlaceContentRequest::d_func()' takes.
@@ -78,9 +76,6 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceContentRequest back gives a copy the ritual
     made for Python, in a new cute QPlaceContentRequest.
-  - Each name of Qt's QPlaceContentRequest that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,6 +412,26 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaceContentRequest) -> None:
+    """
+    Calls Qt's 'void QPlaceContentRequest::swap(QPlaceContentRequest
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacecontentrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceContentRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaceContentRequest::swap(QPlaceContentRequest &other)
+    self.uglySide.call(
+        'ritual_ZN20QPlaceContentRequest4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QPlaceContentRequest::clear()'.
@@ -443,14 +458,3 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QPlaceContentRequest6d_funcEv')
     from . import QPlaceContentRequestPrivate
     return QPlaceContentRequestPrivate._cuteAt(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaceContentRequest::swap(QPlaceContentRequest &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceContentRequest.swap' has no cute function yet. Qt's 'void "
-        "QPlaceContentRequest::swap(QPlaceContentRequest &other)': takes a "
-        "type Python has no way to hand over yet.")

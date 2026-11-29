@@ -8,6 +8,7 @@ import ctypes
 import glob
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING
@@ -97,7 +98,11 @@ class Rituals:
     the call a C++ QString is made from the 'str', and removed again
     when the ritual has run. A QString coming back is read into a 'str'
     and removed.
-  - 'chars': text as C has it. It crosses as 'bytes', or 'None'.
+  - 'chars': text as C has it. It goes in as 'bytes', or 'None'. It
+    comes back as the address of its first character, an 'int', or
+    'None' for no address, since C's text may hold zero bytes and only
+    the cute function knows how long it is: it reads the bytes with
+    'ctypes.string_at', to the end of the text or for the size it has.
   - A number goes by the name C++ has for it, as 'int', 'bool' and
     'long long', and 'size_t' for the number of that name.
 
@@ -144,6 +149,9 @@ class Rituals:
   #  'ctypes.c_void_p' means a number as wide as an address, and nothing
   #  more: it checks nothing and knows nothing of what the number is for.
   #  Text crosses as the address of a QString.
+  #  Text as C has it comes back as its address, which 'c_char_p' would
+  #  read into 'bytes' at once, cut at the first zero byte.
+  __chars_given__ = ctypes.c_void_p
   __sigil_words__ = {
       'nothing': None,
       'address': ctypes.c_void_p,
@@ -457,6 +465,40 @@ class Rituals:
       if os.path.exists(path):
         return path
     return None
+
+  @staticmethod
+  def _findBuiltQtVersion(target: str) -> Optional[str]:
+    """
+    Gives the version of Qt a target file was built against, as
+    '6.12.0', or None when the file does not say.
+
+    Qt names a few of its private functions by its exact version, as
+    'QObjectPrivate::QObjectPrivate(QtPrivate_6_12_0)', so that a file
+    built against one version of Qt is refused by every other. A target
+    file calling one carries that name among the names it needs, on
+    every system, and it is read from there.
+    """
+    with open(target, 'rb') as file:
+      found = re.search(rb'QtPrivate_(\d+)_(\d+)_(\d+)', file.read())
+    if found is None:
+      return None
+    return '.'.join(word.decode() for word in found.groups())
+
+  @classmethod
+  def _findRunningQtVersion(cls) -> Optional[str]:
+    """Gives the version of the Qt of this machine, as '6.12.1', as
+    'qVersion' of its QtCore says it, or None when there is no QtCore
+    here that can be opened and asked."""
+    path = cls._findQtFile('QtCore')
+    if path is None:
+      return None
+    try:
+      asked = ctypes.CDLL(path).qVersion
+    except (OSError, AttributeError):
+      return None
+    asked.restype = ctypes.c_char_p
+    asked.argtypes = []
+    return asked().decode()
 
   @classmethod
   def getQtSharedObjects(cls) -> Paths:
@@ -916,7 +958,25 @@ class Rituals:
     seen = (*cls.getPartsFirst(partName), partName)
     qtFiles = cls._findSharedObjects(seen)
     System.getHere().prepareOpening(*dict.fromkeys(qtFiles))
-    opened = ctypes.CDLL(target)
+    try:
+      opened = ctypes.CDLL(target)
+    except OSError as refusal:
+      #  Qt names a few private functions by its exact version, so a
+      #  target file built against another version is refused. Then it
+      #  is said so, as the system's words do not say it, and on
+      #  Windows do not even name the function.
+      built = cls._findBuiltQtVersion(target)
+      running = None if built is None else cls._findRunningQtVersion()
+      if running is None or running == built:
+        raise
+      infoSpec = """The target file '%s' was built against Qt %s, and
+      this machine runs Qt %s. Qt names some of its private functions
+      by its exact version, so a target file built against one version
+      opens with no other. Build it again here, by 'Rituals.summon()',
+      or by 'python bin/check_summon.py REPORT_FILE %s'. Opening it,
+      the system said: %s"""
+      info = infoSpec % (target, built, running, partName, refusal)
+      raise OSError(' '.join(info.split())) from refusal
     words = cls.__sigil_words__
     missing = set()  # type: Set[str]
     for name, (gives, *takes) in sigils.items():
@@ -928,7 +988,10 @@ class Rituals:
         #  called.
         missing.add(name)
         continue
-      ritual.restype = words[gives]
+      if gives == 'chars':
+        ritual.restype = cls.__chars_given__
+      else:
+        ritual.restype = words[gives]
       ritual.argtypes = [words[take] for take in takes]
     if partName == cls.__text_part__:
       for name in cls._getTextRituals():
@@ -969,6 +1032,11 @@ class Rituals:
 
     FileNotFoundError
       The target file is missing.
+
+    OSError
+      The system refused to open the target file. When it was built
+      against another version of Qt than this machine runs, as after an
+      update of Qt, it says so, and how to build it again.
 
     LookupError
       The ritual folder has no folder of that part, or the part is not
@@ -1284,6 +1352,44 @@ class Rituals:
       'text' is not a 'str'.
     """
     return cls._makeText(text)
+
+  @classmethod
+  def holdText(cls, text: str) -> int:
+    """
+    Makes a text of Qt from a 'str' for one call of a ritual that takes
+    text Qt may change, as 'QString &', and gives its address. After the
+    call 'releaseText' gives the text as Qt left it, and removes it.
+
+    Parameters
+    ----------
+
+    text : str
+      The text handed to Qt.
+
+    Raises
+    ------
+
+    TypeException
+      'text' is not a 'str'.
+    """
+    return cls._makeText(text)
+
+  @classmethod
+  def releaseText(cls, address: int) -> str:
+    """
+    Gives the letters of a text of Qt that 'holdText' made, as Qt left
+    them, and removes it.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the C++ QString is, as 'holdText' gave it.
+    """
+    try:
+      return cls._readText(address)
+    finally:
+      cls._dropText(address)
 
   @classmethod
   def keepException(cls, exception: BaseException) -> None:

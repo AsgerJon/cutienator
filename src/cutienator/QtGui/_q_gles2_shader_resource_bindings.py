@@ -83,6 +83,13 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGles2ShaderResourceBindings'
 
+  #  What C++ makes a QGles2ShaderResourceBindings of, unasked, where a
+  #  QGles2ShaderResourceBindings is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QGles2ShaderResourceBindings is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  A C++ QGles2ShaderResourceBindings Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

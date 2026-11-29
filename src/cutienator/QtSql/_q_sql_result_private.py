@@ -149,7 +149,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def fieldSerial(self, a0: int) -> str:
+  def fieldSerial(self, i: int) -> str:
     """
     Calls Qt's 'QString QSqlResultPrivate::fieldSerial(qsizetype a0) const'.
 
@@ -158,7 +158,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
 
     Returns
@@ -171,7 +171,7 @@ class QSqlResultPrivate(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK17QSqlResultPrivate11fieldSerialEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QSqlResultPrivate11fieldSerialEx'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, i)
 
   @overload(str)
   def positionalToNamedBinding(self, query: str) -> str:

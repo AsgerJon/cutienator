@@ -64,23 +64,23 @@ class QMorphingAnimation(QAbstractAnimation):
   - Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::targetPositions()
     const': gives a type Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
-    QVector<Qt3DAnimation::QMorphTarget *> &targets)': takes a type Python
-    has no way to hand over yet.
+    QVector<Qt3DAnimation::QMorphTarget *> &targets)': names
+    'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
   - Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int
-    positionIndex, const QVector<float> &weights)': takes a type Python has
-    no way to hand over yet.
+    positionIndex, const QVector<float> &weights)': names 'QVector<float>',
+    which has no cute class yet.
   - Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::getWeights(int
     positionIndex)': gives a type Python has no way to take yet.
   - Qt's 'QVector<Qt3DAnimation::QMorphTarget *>
     Qt3DAnimation::QMorphingAnimation::morphTargetList()': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
-    QVector<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QVector<float> &targetPositions)': names 'QVector<float>', which has no
+    cute class yet.
   - Qt's 'void
     Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
-    QVector<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QVector<float> &targetPositions)': names 'QVector<float>', which has no
+    cute class yet.
   - Qt's 'const QMorphingAnimationPrivate
     *Qt3DAnimation::QMorphingAnimation::d_func() const': takes in Python what
     'QMorphingAnimationPrivate *Qt3DAnimation::QMorphingAnimation::d_func()'
@@ -729,42 +729,43 @@ class QMorphingAnimation(QAbstractAnimation):
   def setMorphTargets(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
-    QVector<Qt3DAnimation::QMorphTarget *> &targets)': takes a type Python
-    has no way to hand over yet.
+    QVector<Qt3DAnimation::QMorphTarget *> &targets)': names
+    'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QMorphingAnimation.setMorphTargets' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::QMorphingAnimation::setMorphTargets(const "
-        "QVector<Qt3DAnimation::QMorphTarget *> &targets)': takes a type "
-        "Python has no way to hand over yet.")
+        "QVector<Qt3DAnimation::QMorphTarget *> &targets)': names "
+        "'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setTargetPositions(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
-    QVector<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QVector<float> &targetPositions)': names 'QVector<float>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QMorphingAnimation.setTargetPositions' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::QMorphingAnimation::setTargetPositions(const "
-        "QVector<float> &targetPositions)': takes a type Python has no way "
-        "to hand over yet.")
+        "QVector<float> &targetPositions)': names 'QVector<float>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setWeights(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int
-    positionIndex, const QVector<float> &weights)': takes a type Python has
-    no way to hand over yet.
+    positionIndex, const QVector<float> &weights)': names 'QVector<float>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QMorphingAnimation.setWeights' has no cute function "
         "yet. Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int "
-        "positionIndex, const QVector<float> &weights)': takes a type "
-        "Python has no way to hand over yet.")
+        "positionIndex, const QVector<float> &weights)': names "
+        "'QVector<float>', which has no cute class yet.")
 
   @staticmethod
   def targetPositions(*__, **_) -> Never:
@@ -783,12 +784,12 @@ class QMorphingAnimation(QAbstractAnimation):
     """
     Qt's 'void
     Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
-    QVector<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QVector<float> &targetPositions)': names 'QVector<float>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QMorphingAnimation.targetPositionsChanged' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const "
-        "QVector<float> &targetPositions)': takes a type Python has no way "
-        "to hand over yet.")
+        "QVector<float> &targetPositions)': names 'QVector<float>', which "
+        "has no cute class yet.")

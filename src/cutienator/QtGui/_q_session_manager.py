@@ -57,7 +57,8 @@ class QSessionManager(QObject):
     takes in Python what 'QSessionManagerPrivate *QSessionManager::d_func()'
     takes.
   - Qt's 'QSessionManager::QSessionManager(QGuiApplication *app, QString &id,
-    QString &key)': takes a type Python has no way to hand over yet.
+    QString &key)': takes a number or text to change, which a constructor
+    cannot give back.
   - Qt's 'QSessionManager::~QSessionManager()': the destructor: Python never
     removes a C++ QSessionManager.
 
@@ -285,7 +286,7 @@ class QSessionManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(RestartHint)
-  def setRestartHint(self, a0: RestartHint) -> None:
+  def setRestartHint(self, hint: RestartHint) -> None:
     """
     Calls Qt's 'void QSessionManager::setRestartHint(RestartHint a0)'.
 
@@ -295,17 +296,17 @@ class QSessionManager(QObject):
     Parameters
     ----------
 
-    a0 : RestartHint
+    hint : RestartHint
       Passed on as its number.
     """
     #  void QSessionManager::setRestartHint(RestartHint a0)
     self.uglySide.call(
         'ritual_ZN15QSessionManager14setRestartHintENS_11RestartHintE',
-        a0.value,
+        hint.value,
     )
 
   @overload(QStringList)
-  def setRestartCommand(self, a0: QStringList) -> None:
+  def setRestartCommand(self, command: QStringList) -> None:
     """
     Calls Qt's 'void QSessionManager::setRestartCommand(const QStringList
     &a0)'.
@@ -316,7 +317,7 @@ class QSessionManager(QObject):
     Parameters
     ----------
 
-    a0 : QStringList
+    command : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -324,11 +325,11 @@ class QSessionManager(QObject):
     #  void QSessionManager::setRestartCommand(const QStringList &a0)
     self.uglySide.call(
         'ritual_ZN15QSessionManager17setRestartCommandERK5QListI7QStringE',
-        self._valueOf(a0),
+        self._valueOf(command),
     )
 
   @overload(QStringList)
-  def setDiscardCommand(self, a0: QStringList) -> None:
+  def setDiscardCommand(self, command: QStringList) -> None:
     """
     Calls Qt's 'void QSessionManager::setDiscardCommand(const QStringList
     &a0)'.
@@ -339,7 +340,7 @@ class QSessionManager(QObject):
     Parameters
     ----------
 
-    a0 : QStringList
+    command : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -347,7 +348,7 @@ class QSessionManager(QObject):
     #  void QSessionManager::setDiscardCommand(const QStringList &a0)
     self.uglySide.call(
         'ritual_ZN15QSessionManager17setDiscardCommandERK5QListI7QStringE',
-        self._valueOf(a0),
+        self._valueOf(command),
     )
 
   @overload(str, str)
@@ -419,13 +420,14 @@ class QSessionManager(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSessionManager::QSessionManager(QGuiApplication *app, QString &id,
-    QString &key)': takes a type Python has no way to hand over yet.
+    QString &key)': takes a number or text to change, which a constructor
+    cannot give back.
     """
     raise NotImplementedError(
         "'QSessionManager.__init__' has no cute function yet. Qt's "
         "'QSessionManager::QSessionManager(QGuiApplication *app, QString "
-        "&id, QString &key)': takes a type Python has no way to hand over "
-        "yet.")
+        "&id, QString &key)': takes a number or text to change, which a "
+        "constructor cannot give back.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

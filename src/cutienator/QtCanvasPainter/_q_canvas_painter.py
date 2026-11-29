@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QCanvasOffscreenCanvas
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF, QSize
   from ..QtGui import QColor, QFont, QImage, QPainterPath, QRhiTexture
@@ -56,7 +56,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainter that has a ritual and that Python can
-  call so far, 68 names in all: 'save', 'restore', 'reset', 'setStrokeStyle',
+  call so far, 69 names in all: 'save', 'restore', 'reset', 'setStrokeStyle',
   'setFillStyle', 'setMiterLimit', 'setLineWidth', 'setLineCap',
   'setLineJoin', 'setGlobalAlpha', 'setGlobalCompositeOperation',
   'setGlobalBrightness', 'setGlobalContrast', 'setGlobalSaturation',
@@ -71,16 +71,14 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   'setTextLineHeight', 'setTextAntialias', 'fillText', 'textBoundingBox',
   'setAntialias', 'setWindingEnforce', 'setHighQualityStroking', 'addImage',
   'removeImage', 'cleanupResources', 'activeImageMemoryUsage',
-  'activeImageCount', 'removePathGroup', 'createCanvas', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'activeImageCount', 'removePathGroup', 'createCanvas', 'destroyCanvas',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasPainter::~QCanvasPainter()': the destructor: Python never
     removes a C++ QCanvasPainter.
-  - Qt's 'void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
   - Qt's 'const QCanvasPainterPrivate *QCanvasPainter::d_func() const': takes
     in Python what 'QCanvasPainterPrivate *QCanvasPainter::d_func()' takes.
 
@@ -100,9 +98,6 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanvasPainter.
-  - Each name of Qt's QCanvasPainter that has no cute function yet,
-    'destroyCanvas', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QCanvasPainter, each a class in here as in
@@ -2851,6 +2846,27 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     )
     return QCanvasOffscreenCanvas._cuteOwning(address)
 
+  @overload(QCanvasOffscreenCanvas)
+  def destroyCanvas(self, canvas: QCanvasOffscreenCanvas) -> None:
+    """
+    Calls Qt's 'void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas
+    &canvas)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#destroyCanvas
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas &canvas)
+    self.uglySide.call(
+        'ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas',
+        self._addressOf(canvas),
+    )
+
   def d_func(self) -> Optional[QCanvasPainterPrivate]:
     """
     Calls Qt's 'QCanvasPainterPrivate *QCanvasPainter::d_func()'.
@@ -2868,14 +2884,3 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN14QCanvasPainter6d_funcEv')
     from . import QCanvasPainterPrivate
     return QCanvasPainterPrivate._cuteAt(address)
-
-  @staticmethod
-  def destroyCanvas(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPainter.destroyCanvas' has no cute function yet. Qt's "
-        "'void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas "
-        "&canvas)': takes a type Python has no way to hand over yet.")

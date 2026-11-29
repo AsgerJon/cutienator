@@ -64,9 +64,9 @@ class QScroller(QObject):
   - Qt's 'const QScroller *QScroller::scroller(const QObject *target)': takes
     in Python what 'QScroller *QScroller::scroller(QObject *target)' takes.
   - Qt's 'void QScroller::setSnapPositionsX(const QList<qreal> &positions)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'void QScroller::setSnapPositionsY(const QList<qreal> &positions)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QScroller::~QScroller()': the destructor: Python never removes a
     C++ QScroller.
   - Qt's 'const QScrollerPrivate *QScroller::d_func() const': takes in Python
@@ -337,6 +337,12 @@ class QScroller(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScroller'
+
+  #  What C++ makes a QScroller of, unasked, where a QScroller is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QScroller is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 

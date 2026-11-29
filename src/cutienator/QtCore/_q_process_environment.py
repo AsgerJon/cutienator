@@ -17,9 +17,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from . import QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   """
@@ -34,10 +31,10 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProcessEnvironment that has a ritual and that
-  Python can call so far, 12 names in all: 'isEmpty', 'inheritsFromParent',
-  'clear', 'contains', 'insert', 'remove', 'value', 'toStringList', 'keys',
-  'systemEnvironment', '__eq__', '__ne__'. It can be made from Python, in 3
-  ways; see '__init__'.
+  Python can call so far, 13 names in all: 'swap', 'isEmpty',
+  'inheritsFromParent', 'clear', 'contains', 'insert', 'remove', 'value',
+  'toStringList', 'keys', 'systemEnvironment', '__eq__', '__ne__'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +48,6 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProcessEnvironment &QProcessEnvironment::operator=(const
     QProcessEnvironment &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'void QProcessEnvironment::swap(QProcessEnvironment &other)': takes
-    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -66,9 +61,6 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QProcessEnvironment back gives a copy the ritual made
     for Python, in a new cute QProcessEnvironment.
-  - Each name of Qt's QProcessEnvironment that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QProcessEnvironment, each a class in here as
@@ -115,6 +107,12 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProcessEnvironment'
+
+  #  What C++ makes a QProcessEnvironment of, unasked, where a
+  #  QProcessEnvironment is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QProcessEnvironment is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QProcessEnvironment.Initialization',)
 
   #  Qt's '~QProcessEnvironment()'. Naming it makes this a value class:
   #  Python owns every C++ QProcessEnvironment behind a cute one, and removes
@@ -399,6 +397,25 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QProcessEnvironment) -> None:
+    """
+    Calls Qt's 'void QProcessEnvironment::swap(QProcessEnvironment &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocessenvironment.html#swap
+
+    Parameters
+    ----------
+
+    other : QProcessEnvironment
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QProcessEnvironment::swap(QProcessEnvironment &other)
+    self.uglySide.call(
+        'ritual_ZN19QProcessEnvironment4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QProcessEnvironment::clear()'.
@@ -468,14 +485,3 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QProcessEnvironment6removeERK7QString', name,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QProcessEnvironment::swap(QProcessEnvironment &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QProcessEnvironment.swap' has no cute function yet. Qt's 'void "
-        "QProcessEnvironment::swap(QProcessEnvironment &other)': takes a "
-        "type Python has no way to hand over yet.")

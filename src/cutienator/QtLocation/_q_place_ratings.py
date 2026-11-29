@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   """
@@ -32,9 +29,9 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceRatings that has a ritual and that Python can
-  call so far, 10 names in all: '__eq__', '__ne__', 'average', 'setAverage',
-  'count', 'setCount', 'maximum', 'setMaximum', 'isEmpty', 'isEqual'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 11 names in all: 'swap', '__eq__', '__ne__', 'average',
+  'setAverage', 'count', 'setCount', 'maximum', 'setMaximum', 'isEmpty',
+  'isEqual'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +44,6 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceRatings &QPlaceRatings::operator=(QPlaceRatings &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceRatings::swap(QPlaceRatings &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -67,9 +62,6 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceRatings back gives a copy the ritual made for
     Python, in a new cute QPlaceRatings.
-  - Each name of Qt's QPlaceRatings that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,13 +326,21 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPlaceRatings) -> None:
     """
-    Qt's 'void QPlaceRatings::swap(QPlaceRatings &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QPlaceRatings::swap(QPlaceRatings &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceratings.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceRatings
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPlaceRatings.swap' has no cute function yet. Qt's 'void "
-        "QPlaceRatings::swap(QPlaceRatings &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QPlaceRatings::swap(QPlaceRatings &other)
+    self.uglySide.call(
+        'ritual_ZN13QPlaceRatings4swapERS_', self._addressOf(other),
+    )

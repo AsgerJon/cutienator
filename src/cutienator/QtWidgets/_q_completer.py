@@ -171,6 +171,12 @@ class QCompleter(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCompleter'
 
+  #  What C++ makes a QCompleter of, unasked, where a QCompleter is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QCompleter is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QAbstractItemModel', 'QObject',)
+
   #  A C++ QCompleter Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -953,7 +959,7 @@ class QCompleter(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, ev: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QCompleter::event(QEvent *a0)'.
 
@@ -962,7 +968,7 @@ class QCompleter(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -970,7 +976,7 @@ class QCompleter(QObject):
     ritual = 'ritual_ZN10QCompleter5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QCompleter5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(str)
   def activated(self, text: str) -> None:

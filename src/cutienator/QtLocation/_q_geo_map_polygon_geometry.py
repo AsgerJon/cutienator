@@ -48,7 +48,7 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
 
   - Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap &map,
     const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour wrapping)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QList<QDoubleVector2D>>', which has no cute class yet.
 
   What to expect
   --------------
@@ -215,11 +215,11 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
     """
     Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap &map,
     const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour wrapping)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QList<QDoubleVector2D>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoMapPolygonGeometry.updateSourcePoints' has no cute function "
         "yet. Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const "
         "QGeoMap &map, const QList<QList<QDoubleVector2D>> &path, "
-        "MapBorderBehaviour wrapping)': takes a type Python has no way to "
-        "hand over yet.")
+        "MapBorderBehaviour wrapping)': names "
+        "'QList<QList<QDoubleVector2D>>', which has no cute class yet.")

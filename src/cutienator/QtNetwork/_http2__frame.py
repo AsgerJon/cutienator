@@ -12,6 +12,7 @@ Http2::Frame binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import Http2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class Frame(CuteMixin, metaclass=MetaCute):
@@ -37,16 +38,14 @@ class Frame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Http2::Frame that has a ritual and that Python can
-  call so far, 11 names in all: 'type', 'streamID', 'flags', 'payloadSize',
-  'padding', 'supportsPaddedFlag', 'isPadded', 'validateHeader',
+  call so far, 12 names in all: 'type', 'streamID', 'flags', 'payloadSize',
+  'padding', 'supportsPaddedFlag', 'isPadded', 'priority', 'validateHeader',
   'validatePayload', 'dataSize', 'hpackBlockSize'. It can be made from
   Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool Http2::Frame::priority(quint32 *streamID, uchar *weight)
-    const': takes a number to change where it is.
   - Qt's 'const uchar *Http2::Frame::dataBegin() const': gives 'unsigned
     char', which has no cute class yet.
   - Qt's 'const uchar *Http2::Frame::hpackBlockBegin() const': gives
@@ -67,7 +66,7 @@ class Frame(CuteMixin, metaclass=MetaCute):
   - A function giving a Http2::Frame back gives a copy the ritual made for
     Python, in a new cute Http2::Frame.
   - Each name of Qt's Http2::Frame that has no cute function yet,
-    'dataBegin', 'hpackBlockBegin', 'priority', holds a function that raises
+    'dataBegin', 'hpackBlockBegin', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -180,6 +179,28 @@ class Frame(CuteMixin, metaclass=MetaCute):
     """
     #  bool Http2::Frame::isPadded() const
     return self.uglySide.call('ritual_ZNK5Http25Frame8isPaddedEv')
+
+  def priority(self) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool Http2::Frame::priority(quint32 *streamID, uchar *weight)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-frame.html#priority
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'streamID' and 'weight'.
+    """
+    #  bool Http2::Frame::priority(quint32 *streamID, uchar *weight) const
+    streamID = ctypes.c_uint()
+    weight = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZNK5Http25Frame8priorityEPjPh',
+        ctypes.addressof(streamID), ctypes.addressof(weight),
+    )
+    return given, streamID.value, weight.value
 
   def validateHeader(self) -> Http2.FrameStatus:
     """
@@ -307,14 +328,3 @@ class Frame(CuteMixin, metaclass=MetaCute):
         "'Http2.Frame.hpackBlockBegin' has no cute function yet. Qt's "
         "'const uchar *Http2::Frame::hpackBlockBegin() const': gives "
         "'unsigned char', which has no cute class yet.")
-
-  @staticmethod
-  def priority(*__, **_) -> Never:
-    """
-    Qt's 'bool Http2::Frame::priority(quint32 *streamID, uchar *weight)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'Http2.Frame.priority' has no cute function yet. Qt's 'bool "
-        "Http2::Frame::priority(quint32 *streamID, uchar *weight) const': "
-        "takes a number to change where it is.")

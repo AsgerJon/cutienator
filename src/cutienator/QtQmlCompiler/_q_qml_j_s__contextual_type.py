@@ -39,8 +39,8 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QQmlJS::ContextualType::ContextualType(const QQmlJSScope::ConstPtr
-    &type, QTypeRevision revision, quint8 precedence)': takes a type Python
-    has no way to hand over yet.
+    &type, QTypeRevision revision, quint8 precedence)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJS::ContextualType::~ContextualType()': the destructor: Python
     removes its C++ QQmlJS::ContextualType by it, and has no other use for
     it.

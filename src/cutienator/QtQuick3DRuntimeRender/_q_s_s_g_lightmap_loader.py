@@ -40,8 +40,8 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGLightmapLoader::~QSSGLightmapLoader()': the destructor: Python
     never removes a C++ QSSGLightmapLoader.
   - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-    QSharedPointer<QIODevice> &stream)': takes a type Python has no way to
-    hand over yet.
+    QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
+    which has no cute class yet.
   - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
     QString &path)': gives a type Python has no way to take yet.
   - Qt's 'QByteArray QSSGLightmapLoader::readF32Image(const QString &key,
@@ -193,18 +193,18 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   def open(*__, **_) -> Never:
     """
     - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
-      QSharedPointer<QIODevice> &stream)': takes a type Python has no way to
-      hand over yet.
+      QSharedPointer<QIODevice> &stream)': names 'QSharedPointer<QIODevice>',
+      which has no cute class yet.
     - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
       QString &path)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGLightmapLoader.open' has no cute function yet. Qt's "
         "'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const "
-        "QSharedPointer<QIODevice> &stream)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QSharedPointer<QSSGLightmapLoader> "
-        "QSSGLightmapLoader::open(const QString &path)': gives a type "
-        "Python has no way to take yet.")
+        "QSharedPointer<QIODevice> &stream)': names "
+        "'QSharedPointer<QIODevice>', which has no cute class yet. Qt's "
+        "'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const "
+        "QString &path)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def readData(*__, **_) -> Never:

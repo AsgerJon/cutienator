@@ -17,8 +17,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class QmlElement(CuteMixin, metaclass=MetaCute):
@@ -34,8 +44,9 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlDebugTranslation::QmlElement yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  Every function of Qt's QQmlDebugTranslation::QmlElement that has a ritual
+  and that Python can call so far, 1 name in all: '__rlshift__'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,8 +54,6 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QmlElement
     &qmlElement)': an operator between other classes, written inside this
     one.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const QmlElement
-    &qmlElement)': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlDebugTranslation::QmlElement::~QmlElement()': the destructor:
     Python removes its C++ QQmlDebugTranslation::QmlElement by it, and has no
     other use for it.
@@ -104,6 +113,47 @@ class QmlElement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const QmlElement
+    &qmlElement)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugtranslation-qmlelement.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QmlElement
+    #      &qmlElement)
+    address = Rituals.call(
+        'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_10QmlElementE',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

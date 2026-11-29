@@ -19,7 +19,7 @@ from ..QtCore import QList, QStringList
 from . import QSql
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QSqlDatabase, QSqlDriver, QSqlError, QSqlRecord, QSqlResult
@@ -49,7 +49,7 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlQuery that has a ritual and that Python can call
-  so far, 38 names in all: 'isValid', 'isActive', 'isNull', 'at',
+  so far, 39 names in all: 'swap', 'isValid', 'isActive', 'isNull', 'at',
   'lastQuery', 'numRowsAffected', 'lastError', 'isSelect', 'size', 'driver',
   'result', 'isForwardOnly', 'record', 'setForwardOnly', 'exec', 'value',
   'setNumericalPrecisionPolicy', 'numericalPrecisionPolicy',
@@ -71,8 +71,6 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlQuery::~QSqlQuery()': the destructor: Python removes its C++
     QSqlQuery by it, and has no other use for it.
-  - Qt's 'void QSqlQuery::swap(QSqlQuery &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,8 +88,6 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSqlQuery back gives a copy the ritual made for
     Python, in a new cute QSqlQuery.
-  - Each name of Qt's QSqlQuery that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSqlQuery, each a class in here as in C++,
@@ -732,6 +728,25 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSqlQuery) -> None:
+    """
+    Calls Qt's 'void QSqlQuery::swap(QSqlQuery &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlQuery
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlQuery::swap(QSqlQuery &other)
+    self.uglySide.call(
+        'ritual_ZN9QSqlQuery4swapERS_', self._addressOf(other),
+    )
+
   @overload(str)
   def exec(self, query: str) -> bool:
     """
@@ -985,14 +1000,3 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSqlQuery::nextResult()
     return self.uglySide.call('ritual_ZN9QSqlQuery10nextResultEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlQuery::swap(QSqlQuery &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlQuery.swap' has no cute function yet. Qt's 'void "
-        "QSqlQuery::swap(QSqlQuery &other)': takes a type Python has no way "
-        "to hand over yet.")

@@ -74,21 +74,21 @@ class QTableModel(QAbstractTableModel):
   - Qt's 'QTableModel::~QTableModel()': the destructor: Python never removes
     a C++ QTableModel.
   - Qt's 'bool QTableModel::itemLessThan(const std::pair<QTableWidgetItem *,
-    int> &left, const std::pair<QTableWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTableWidgetItem *, int> &right)': names
+    'std::pair<QTableWidgetItem *, int>', which has no cute class yet.
   - Qt's 'bool QTableModel::itemGreaterThan(const std::pair<QTableWidgetItem
-    *, int> &left, const std::pair<QTableWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    *, int> &left, const std::pair<QTableWidgetItem *, int> &right)': names
+    'std::pair<QTableWidgetItem *, int>', which has no cute class yet.
   - Qt's 'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int
-    movedFromRow, int movedToRow)': takes a type Python has no way to hand
-    over yet.
+    movedFromRow, int movedToRow)': names 'QModelIndexList', which has no
+    cute class yet.
   - Qt's 'QList<QTableWidgetItem *>::iterator
     QTableModel::sortedInsertionIterator(const QList<QTableWidgetItem
     *>::iterator &begin, const QList<QTableWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QTableWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QTableWidgetItem *item)': names
+    'QList<QTableWidgetItem *>::iterator', which has no cute class yet.
   - Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1543,38 +1543,39 @@ class QTableModel(QAbstractTableModel):
   def itemChanged(*__, **_) -> Never:
     """
     Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTableModel.itemChanged' has no cute function yet. Qt's 'void "
         "QTableModel::itemChanged(QTableWidgetItem *item, const QList<int> "
-        "&roles)': takes a type Python has no way to hand over yet.")
+        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:
     """
     Qt's 'bool QTableModel::itemGreaterThan(const std::pair<QTableWidgetItem
-    *, int> &left, const std::pair<QTableWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    *, int> &left, const std::pair<QTableWidgetItem *, int> &right)': names
+    'std::pair<QTableWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTableModel.itemGreaterThan' has no cute function yet. Qt's 'bool "
         "QTableModel::itemGreaterThan(const std::pair<QTableWidgetItem *, "
         "int> &left, const std::pair<QTableWidgetItem *, int> &right)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::pair<QTableWidgetItem *, int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def itemLessThan(*__, **_) -> Never:
     """
     Qt's 'bool QTableModel::itemLessThan(const std::pair<QTableWidgetItem *,
-    int> &left, const std::pair<QTableWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTableWidgetItem *, int> &right)': names
+    'std::pair<QTableWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTableModel.itemLessThan' has no cute function yet. Qt's 'bool "
         "QTableModel::itemLessThan(const std::pair<QTableWidgetItem *, int> "
-        "&left, const std::pair<QTableWidgetItem *, int> &right)': takes a "
-        "type Python has no way to hand over yet.")
+        "&left, const std::pair<QTableWidgetItem *, int> &right)': names "
+        "'std::pair<QTableWidgetItem *, int>', which has no cute class yet.")
 
   @staticmethod
   def sortedInsertionIterator(*__, **_) -> Never:
@@ -1582,26 +1583,27 @@ class QTableModel(QAbstractTableModel):
     Qt's 'QList<QTableWidgetItem *>::iterator
     QTableModel::sortedInsertionIterator(const QList<QTableWidgetItem
     *>::iterator &begin, const QList<QTableWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QTableWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QTableWidgetItem *item)': names
+    'QList<QTableWidgetItem *>::iterator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTableModel.sortedInsertionIterator' has no cute function yet. "
         "Qt's 'QList<QTableWidgetItem *>::iterator "
         "QTableModel::sortedInsertionIterator(const QList<QTableWidgetItem "
         "*>::iterator &begin, const QList<QTableWidgetItem *>::iterator "
-        "&end, Qt::SortOrder order, QTableWidgetItem *item)': takes a type "
-        "Python has no way to hand over yet.")
+        "&end, Qt::SortOrder order, QTableWidgetItem *item)': names "
+        "'QList<QTableWidgetItem *>::iterator', which has no cute class yet."
+    )
 
   @staticmethod
   def updateRowIndexes(*__, **_) -> Never:
     """
     Qt's 'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int
-    movedFromRow, int movedToRow)': takes a type Python has no way to hand
-    over yet.
+    movedFromRow, int movedToRow)': names 'QModelIndexList', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QTableModel.updateRowIndexes' has no cute function yet. Qt's "
         "'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int "
-        "movedFromRow, int movedToRow)': takes a type Python has no way to "
-        "hand over yet.")
+        "movedFromRow, int movedToRow)': names 'QModelIndexList', which has "
+        "no cute class yet.")

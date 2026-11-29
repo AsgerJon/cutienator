@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QRect, QRectF, QSize, QSizeF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,10 +40,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPageSize that has a ritual and that Python can call
-  so far, 17 names in all: 'isEquivalentTo', 'isValid', 'key', 'name', 'id',
-  'windowsId', 'definitionSize', 'definitionUnits', 'size', 'sizePoints',
-  'sizePixels', 'rect', 'rectPoints', 'rectPixels', 'equals', '__eq__',
-  '__ne__'. It can be made from Python, in 7 ways; see '__init__'.
+  so far, 18 names in all: 'swap', 'isEquivalentTo', 'isValid', 'key',
+  'name', 'id', 'windowsId', 'definitionSize', 'definitionUnits', 'size',
+  'sizePoints', 'sizePixels', 'rect', 'rectPoints', 'rectPixels', 'equals',
+  '__eq__', '__ne__'. It can be made from Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,10 +54,8 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPageSize::~QPageSize()': the destructor: Python removes its C++
     QPageSize by it, and has no other use for it.
-  - Qt's 'void QPageSize::swap(QPageSize &other)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QPageSize::QPageSize(QPageSizePrivate &dd)': takes a type Python
-    has no way to hand over yet.
+  - Qt's 'QPageSize::QPageSize(QPageSizePrivate &dd)': names
+    'QPageSizePrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -72,8 +68,6 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPageSize back gives a copy the ritual made for
     Python, in a new cute QPageSize.
-  - Each name of Qt's QPageSize that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPageSize, each a class in here as in C++,
@@ -242,6 +236,12 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPageSize'
+
+  #  What C++ makes a QPageSize of, unasked, where a QPageSize is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPageSize is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPageSize.PageSizeId',)
 
   #  Qt's '~QPageSize()'. Naming it makes this a value class: Python owns
   #  every C++ QPageSize behind a cute one, and removes it by this ritual.
@@ -1149,16 +1149,24 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPageSize) -> None:
     """
-    Qt's 'void QPageSize::swap(QPageSize &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QPageSize::swap(QPageSize &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpagesize.html#swap
+
+    Parameters
+    ----------
+
+    other : QPageSize
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPageSize.swap' has no cute function yet. Qt's 'void "
-        "QPageSize::swap(QPageSize &other)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QPageSize::swap(QPageSize &other)
+    self.uglySide.call(
+        'ritual_ZN9QPageSize4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QPageSize>': the list of QPageSize, which 'QList[QPageSize]'

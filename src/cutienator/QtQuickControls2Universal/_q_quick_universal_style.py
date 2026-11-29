@@ -12,6 +12,7 @@ QQuickUniversalStyle binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QObject, QVariant
   from ..QtGui import QColor
@@ -48,7 +49,7 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickUniversalStyle that has a ritual and that
-  Python can call so far, 56 names in all: 'metaObject', 'tr',
+  Python can call so far, 57 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'theme', 'setTheme', 'inheritTheme',
   'propagateTheme', 'resetTheme', 'accent', 'setAccent', 'inheritAccent',
   'propagateAccent', 'resetAccent', 'foreground', 'setForeground',
@@ -64,8 +65,8 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   'chromeMediumColor', 'chromeMediumLowColor', 'chromeWhiteColor',
   'listLowColor', 'listMediumColor', 'systemColor', 'initGlobals',
   'themeChanged', 'accentChanged', 'foregroundChanged', 'backgroundChanged',
-  'paletteChanged', 'attachedParentChange'. It can be made from Python, in 1
-  way; see '__init__'.
+  'paletteChanged', 'attachedParentChange', 'variantToRgba'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +79,6 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'void QQuickUniversalStyle::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
-  - Qt's 'bool QQuickUniversalStyle::variantToRgba(const QVariant &var, const
-    char *name, QRgb *rgba) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -100,9 +99,6 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickUniversalStyle. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickUniversalStyle that has no cute function yet,
-    'variantToRgba', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickUniversalStyle, each a class in here as
@@ -922,6 +918,45 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
+  @overload(QVariant, str)
+  @overload(QVariant, NoneType)
+  def variantToRgba(
+      self,
+      var: QVariant,
+      name: Optional[str],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQuickUniversalStyle::variantToRgba(const QVariant &var,
+    const char *name, QRgb *rgba) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickuniversalstyle.html#variantToRgba
+
+    Parameters
+    ----------
+
+    var : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'rgba'.
+    """
+    #  bool QQuickUniversalStyle::variantToRgba(const QVariant &var, const
+    #      char *name, QRgb *rgba) const
+    rgba = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZNK20QQuickUniversalStyle13variantToRgbaERK8QVariantPKcPj',
+        self._valueOf(var), self._bytesOf(name), ctypes.addressof(rgba),
+    )
+    return given, rgba.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1337,15 +1372,3 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         ritual, self._addressOf(newParent), self._addressOf(oldParent),
     )
-
-  @staticmethod
-  def variantToRgba(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickUniversalStyle::variantToRgba(const QVariant &var, const
-    char *name, QRgb *rgba) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickUniversalStyle.variantToRgba' has no cute function yet. "
-        "Qt's 'bool QQuickUniversalStyle::variantToRgba(const QVariant "
-        "&var, const char *name, QRgb *rgba) const': takes a number to "
-        "change where it is.")

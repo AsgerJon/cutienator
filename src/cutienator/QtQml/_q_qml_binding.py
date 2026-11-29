@@ -59,11 +59,11 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   -----------
 
   Every function of Qt's QQmlBinding that has a ritual and that Python can
-  call so far, 19 names in all: 'create', 'kind',
+  call so far, 20 names in all: 'create', 'kind',
   'mustCaptureBindableProperty', 'refresh', 'setEnabled', 'expression',
   'update', 'printBindingLoopError', 'evaluate', 'expressionChanged',
   'sourceLocation', 'setSourceLocation', 'setBoundFunction',
-  'hasBoundFunction', 'dependencies', 'hasDependencies', 'write',
+  'hasBoundFunction', 'dependencies', 'hasDependencies', 'doUpdate', 'write',
   'slowWrite', 'newBinding'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -72,33 +72,32 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
 
   - Qt's 'QQmlBinding *QQmlBinding::create(const QQmlPropertyData *a0, const
     QString &a1, QObject *a2, const QQmlRefPointer<QQmlContextData> &a3,
-    const QString &url, quint16 lineNumber)': takes a type Python has no way
-    to hand over yet.
+    const QString &url, quint16 lineNumber)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlBinding *QQmlBinding::create(const QQmlPropertyData *property,
     QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlBinding *QQmlBinding::create(QMetaType propertyType,
     QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlBinding *QQmlBinding::createTranslationBinding(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QV4::CompiledData::Binding *binding, QObject *obj, const
-    QQmlRefPointer<QQmlContextData> &ctxt)': takes a type Python has no way
-    to hand over yet.
+    QQmlRefPointer<QQmlContextData> &ctxt)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlBinding *QQmlBinding::createTranslationBinding(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlRefPointer<QQmlContextData> &ctxt, const QString &propertyName, const
     QQmlTranslation &translationData, const QQmlSourceLocation &location,
-    QObject *obj)': takes a type Python has no way to hand over yet.
+    QObject *obj)': names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>',
+    which has no cute class yet.
   - Qt's 'QQmlBinding::~QQmlBinding()': the destructor: Python never removes
     a C++ QQmlBinding.
   - Qt's 'bool QQmlBinding::evaluate(void *result, QMetaType type)': names
     'void', which has no cute class yet.
-  - Qt's 'void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
-    QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool QQmlBinding::write(void *result, QMetaType type, bool
     isUndefined, QQmlPropertyData::WriteFlags flags)': names 'void', which
     has no cute class yet.
@@ -107,7 +106,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     resultType, bool isUndefined, QQmlPropertyData::WriteFlags flags)': names
     'void', which has no cute class yet.
   - Qt's 'QV4::ReturnedValue QQmlBinding::evaluate(bool *isUndefined)': takes
-    a number to change where it is.
+    in Python what 'QVariant QQmlBinding::evaluate()' takes.
   - Qt's 'void QQmlBinding::handleWriteError(const void *result, QMetaType
     resultType, QMetaType metaType)': names 'void', which has no cute class
     yet.
@@ -130,9 +129,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     is as in C++.
   - Python never removes the C++ QQmlBinding.
   - Each name of Qt's QQmlBinding that has no cute function yet,
-    'createTranslationBinding', 'doUpdate', 'getPropertyType',
-    'handleWriteError', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'createTranslationBinding', 'getPropertyType', 'handleWriteError', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,10 +147,10 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   @overload(NoneType, QQmlScriptString, NoneType, QQmlContext)
   @overload(NoneType, QQmlScriptString, NoneType, NoneType)
   def create(
-      a0: Optional[QQmlPropertyData],
-      a1: QQmlScriptString,
-      a2: Optional[QObject],
-      a3: Optional[QQmlContext],
+      property: Optional[QQmlPropertyData],
+      script: QQmlScriptString,
+      obj: Optional[QObject],
+      ctxt: Optional[QQmlContext],
   ) -> Optional[QQmlBinding]:
     """
     Calls Qt's 'QQmlBinding *QQmlBinding::create(const QQmlPropertyData *a0,
@@ -163,19 +161,19 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     Parameters
     ----------
 
-    a0 : Optional[QQmlPropertyData]
+    property : Optional[QQmlPropertyData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQmlScriptString
+    script : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
 
-    a2 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a3 : Optional[QQmlContext]
+    ctxt : Optional[QQmlContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -191,8 +189,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     address = Rituals.call(
         'ritual_ZN11QQmlBinding6createEPK16QQmlPropertyDataRK16QQmlScriptSt'
         'ringP7QObjectP11QQmlContext',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-        CuteMixin._addressOf(a2, 'QObject'), CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(property), CuteMixin._valueOf(script),
+        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
     )
     return QQmlBinding._cuteAt(address)
 
@@ -441,7 +439,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   @overload(bool, QQmlPropertyData.WriteFlags)
   def setEnabled(
       self,
-      a0: bool,
+      e: bool,
       flags: QQmlPropertyData.WriteFlags = (
           QQmlPropertyData.WriteFlags.DontRemoveBinding),
   ) -> None:
@@ -454,7 +452,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     Parameters
     ----------
 
-    a0 : bool
+    e : bool
       Passed on as it is.
 
     flags : QQmlPropertyData.WriteFlags
@@ -470,7 +468,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       ritual = (
           'ritual_own_ZN11QQmlBinding10setEnabledEb6QFlagsIN16QQmlPropertyD'
           'ata9WriteFlagEE')
-    self.uglySide.call(ritual, a0, flags.value)
+    self.uglySide.call(ritual, e, flags.value)
 
   @overload(QQmlSourceLocation)
   def setSourceLocation(self, location: QQmlSourceLocation) -> None:
@@ -643,6 +641,44 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
       ritual = 'ritual_own_ZN11QQmlBinding17expressionChangedEv'
     self.uglySide.call(ritual)
 
+  @overload(
+      QQmlJavaScriptExpression.DeleteWatcher, QQmlPropertyData.WriteFlags,
+      WAIT['QV4.Scope'],
+  )
+  def doUpdate(
+      self,
+      watcher: QQmlJavaScriptExpression.DeleteWatcher,
+      flags: QQmlPropertyData.WriteFlags,
+      scope: QV4.Scope,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
+    QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#doUpdate
+
+    Parameters
+    ----------
+
+    watcher : QQmlJavaScriptExpression.DeleteWatcher
+      Passed on as a value: Qt reads the C++
+      QQmlJavaScriptExpression::DeleteWatcher, which stays Python's own.
+
+    flags : QQmlPropertyData.WriteFlags
+      Passed on as its number.
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
+    #      QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)
+    self.uglySide.call(
+        'ritual_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13Del'
+        'eteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE',
+        self._valueOf(watcher), flags.value, self._addressOf(scope),
+    )
+
   @overload(WAIT['QV4.Value'], bool, QQmlPropertyData.WriteFlags)
   def write(
       self,
@@ -733,41 +769,32 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     - Qt's 'QQmlBinding *QQmlBinding::createTranslationBinding(const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
       QV4::CompiledData::Binding *binding, QObject *obj, const
-      QQmlRefPointer<QQmlContextData> &ctxt)': takes a type Python has no way
-      to hand over yet.
+      QQmlRefPointer<QQmlContextData> &ctxt)': names
+      'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+      class yet.
     - Qt's 'QQmlBinding *QQmlBinding::createTranslationBinding(const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
       QQmlRefPointer<QQmlContextData> &ctxt, const QString &propertyName,
       const QQmlTranslation &translationData, const QQmlSourceLocation
-      &location, QObject *obj)': takes a type Python has no way to hand over
-      yet.
+      &location, QObject *obj)': names
+      'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QQmlBinding.createTranslationBinding' has no cute function yet. "
         "Qt's 'QQmlBinding *QQmlBinding::createTranslationBinding(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const "
         "QV4::CompiledData::Binding *binding, QObject *obj, const "
-        "QQmlRefPointer<QQmlContextData> &ctxt)': takes a type Python has "
-        "no way to hand over yet. Qt's 'QQmlBinding "
+        "QQmlRefPointer<QQmlContextData> &ctxt)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet. Qt's 'QQmlBinding "
         "*QQmlBinding::createTranslationBinding(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const "
         "QQmlRefPointer<QQmlContextData> &ctxt, const QString "
         "&propertyName, const QQmlTranslation &translationData, const "
-        "QQmlSourceLocation &location, QObject *obj)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def doUpdate(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlBinding::doUpdate(const DeleteWatcher &watcher,
-    QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlBinding.doUpdate' has no cute function yet. Qt's 'void "
-        "QQmlBinding::doUpdate(const DeleteWatcher &watcher, "
-        "QQmlPropertyData::WriteFlags flags, QV4::Scope &scope)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlSourceLocation &location, QObject *obj)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def getPropertyType(*__, **_) -> Never:

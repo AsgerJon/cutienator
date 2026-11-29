@@ -9,10 +9,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QByteArray
+  from . import QGrpcInterceptionContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
 
 
 class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
@@ -23,9 +32,10 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcMessageReceivedInterceptor yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Every function of Qt's QGrpcMessageReceivedInterceptor that has a ritual
+  and that Python can call so far, 1 name in all: 'onMessageReceived'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -34,9 +44,6 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
     'QGrpcMessageReceivedInterceptor::~QGrpcMessageReceivedInterceptor()':
     the destructor: Python never removes a C++
     QGrpcMessageReceivedInterceptor.
-  - Qt's 'void QGrpcMessageReceivedInterceptor::onMessageReceived(
-    QGrpcInterceptionContext &context, QByteArray &messageData)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -49,9 +56,6 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcMessageReceivedInterceptor.
-  - Each name of Qt's QGrpcMessageReceivedInterceptor that has no cute
-    function yet, 'onMessageReceived', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,16 +131,34 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onMessageReceived(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext, QByteArray)
+  def onMessageReceived(
+      self,
+      context: QGrpcInterceptionContext,
+      messageData: QByteArray,
+  ) -> None:
     """
-    Qt's 'void QGrpcMessageReceivedInterceptor::onMessageReceived(
-    QGrpcInterceptionContext &context, QByteArray &messageData)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QGrpcMessageReceivedInterceptor::onMessageReceived(
+    QGrpcInterceptionContext &context, QByteArray &messageData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcmessagereceivedinterceptor.html
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    messageData : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcMessageReceivedInterceptor.onMessageReceived' has no cute "
-        "function yet. Qt's 'void "
-        "QGrpcMessageReceivedInterceptor::onMessageReceived(QGrpcInterceptio"
-        "nContext &context, QByteArray &messageData)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QGrpcMessageReceivedInterceptor::onMessageReceived(
+    #      QGrpcInterceptionContext &context, QByteArray &messageData)
+    self.uglySide.call(
+        'ritual_ZN31QGrpcMessageReceivedInterceptor17onMessageReceivedER24Q'
+        'GrpcInterceptionContextR10QByteArray',
+        self._addressOf(context), self._addressOf(messageData),
+    )

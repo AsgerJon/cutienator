@@ -70,18 +70,19 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   - Qt's 'void QBarDataProxyPrivate::setRow(int rowIndex, QBarDataRow *row,
     const QString *label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'void QBarDataProxyPrivate::setRows(int rowIndex, const
-    QBarDataArray &rows, const QStringList *labels)': takes a type Python has
-    no way to hand over yet.
+    QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
+    which has no cute class yet.
   - Qt's 'int QBarDataProxyPrivate::addRow(QBarDataRow *row, const QString
     *label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'int QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const
-    QStringList *labels)': takes a type Python has no way to hand over yet.
+    QStringList *labels)': names 'QBarDataArray', which has no cute class
+    yet.
   - Qt's 'void QBarDataProxyPrivate::insertRow(int rowIndex, QBarDataRow
     *row, const QString *label)': names 'QBarDataRow', which has no cute
     class yet.
   - Qt's 'void QBarDataProxyPrivate::insertRows(int rowIndex, const
-    QBarDataArray &rows, const QStringList *labels)': takes a type Python has
-    no way to hand over yet.
+    QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
+    which has no cute class yet.
   - Qt's 'QPair<GLfloat, GLfloat> QBarDataProxyPrivate::limitValues(int
     startRow, int startColumn, int rowCount, int columnCount) const': gives a
     type Python has no way to take yet.
@@ -407,13 +408,14 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   def addRows(*__, **_) -> Never:
     """
     Qt's 'int QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const
-    QStringList *labels)': takes a type Python has no way to hand over yet.
+    QStringList *labels)': names 'QBarDataArray', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QBarDataProxyPrivate.addRows' has no cute function yet. Qt's 'int "
         "QBarDataProxyPrivate::addRows(const QBarDataArray &rows, const "
-        "QStringList *labels)': takes a type Python has no way to hand over "
-        "yet.")
+        "QStringList *labels)': names 'QBarDataArray', which has no cute "
+        "class yet.")
 
   @staticmethod
   def insertRow(*__, **_) -> Never:
@@ -432,14 +434,14 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   def insertRows(*__, **_) -> Never:
     """
     Qt's 'void QBarDataProxyPrivate::insertRows(int rowIndex, const
-    QBarDataArray &rows, const QStringList *labels)': takes a type Python has
-    no way to hand over yet.
+    QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarDataProxyPrivate.insertRows' has no cute function yet. Qt's "
         "'void QBarDataProxyPrivate::insertRows(int rowIndex, const "
-        "QBarDataArray &rows, const QStringList *labels)': takes a type "
-        "Python has no way to hand over yet.")
+        "QBarDataArray &rows, const QStringList *labels)': names "
+        "'QBarDataArray', which has no cute class yet.")
 
   @staticmethod
   def limitValues(*__, **_) -> Never:
@@ -483,11 +485,11 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   def setRows(*__, **_) -> Never:
     """
     Qt's 'void QBarDataProxyPrivate::setRows(int rowIndex, const
-    QBarDataArray &rows, const QStringList *labels)': takes a type Python has
-    no way to hand over yet.
+    QBarDataArray &rows, const QStringList *labels)': names 'QBarDataArray',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarDataProxyPrivate.setRows' has no cute function yet. Qt's "
         "'void QBarDataProxyPrivate::setRows(int rowIndex, const "
-        "QBarDataArray &rows, const QStringList *labels)': takes a type "
-        "Python has no way to hand over yet.")
+        "QBarDataArray &rows, const QStringList *labels)': names "
+        "'QBarDataArray', which has no cute class yet.")

@@ -23,12 +23,13 @@ from ..QtCore import QAbstractItemModelPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QModelIndex
+  from ..QtCore import QDataStream, QModelIndex
   from . import QStandardItem, QStandardItemModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QModelIndex = WAIT['QModelIndex']
   QStandardItem = WAIT['QStandardItem']
 
@@ -50,12 +51,12 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
   -----------
 
   Every function of Qt's QStandardItemModelPrivate that has a ritual and that
-  Python can call so far, 14 names in all: 'q_func', 'init', 'createItem',
+  Python can call so far, 15 names in all: 'q_func', 'init', 'createItem',
   'itemFromIndex', 'rowsAboutToBeInserted', 'columnsAboutToBeInserted',
   'rowsAboutToBeRemoved', 'columnsAboutToBeRemoved', 'rowsInserted',
   'columnsInserted', 'rowsRemoved', 'columnsRemoved', '_q_emitItemChanged',
-  '_qt_property_sortRole_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'decodeDataRecursive', '_qt_property_sortRole_offset'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +67,8 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
   - Qt's 'QStandardItemModelPrivate::~QStandardItemModelPrivate()': the
     destructor: Python never removes a C++ QStandardItemModelPrivate.
   - Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem *item,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
-  - Qt's 'void QStandardItemModelPrivate::decodeDataRecursive(QDataStream
-    &stream, QStandardItem *item)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -90,8 +88,8 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     is as in C++.
   - Python never removes the C++ QStandardItemModelPrivate.
   - Each name of Qt's QStandardItemModelPrivate that has no cute function
-    yet, 'decodeDataRecursive', 'itemChanged', 'sort', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'itemChanged', 'sort', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,32 +597,52 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
         self._valueOf(topLeft), self._valueOf(bottomRight),
     )
 
-  @staticmethod
-  def decodeDataRecursive(*__, **_) -> Never:
+  @overload(QDataStream, QStandardItem)
+  @overload(QDataStream, NoneType)
+  def decodeDataRecursive(
+      self,
+      stream: QDataStream,
+      item: Optional[QStandardItem],
+  ) -> None:
     """
-    Qt's 'void QStandardItemModelPrivate::decodeDataRecursive(QDataStream
-    &stream, QStandardItem *item)': takes a type Python has no way to hand
-    over yet.
+    Calls Qt's 'void
+    QStandardItemModelPrivate::decodeDataRecursive(QDataStream &stream,
+    QStandardItem *item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemmodelprivate.html#decodeDataRecursive
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    item : Optional[QStandardItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QStandardItemModelPrivate.decodeDataRecursive' has no cute "
-        "function yet. Qt's 'void "
-        "QStandardItemModelPrivate::decodeDataRecursive(QDataStream "
-        "&stream, QStandardItem *item)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QStandardItemModelPrivate::decodeDataRecursive(QDataStream
+    #      &stream, QStandardItem *item)
+    self.uglySide.call(
+        'ritual_ZN25QStandardItemModelPrivate19decodeDataRecursiveER11QData'
+        'StreamP13QStandardItem',
+        self._addressOf(stream), self._addressOf(item),
+    )
 
   @staticmethod
   def itemChanged(*__, **_) -> Never:
     """
     Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem *item,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QStandardItemModelPrivate.itemChanged' has no cute function yet. "
         "Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem "
-        "*item, const QList<int> &roles)': takes a type Python has no way "
-        "to hand over yet.")
+        "*item, const QList<int> &roles)': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def sort(*__, **_) -> Never:

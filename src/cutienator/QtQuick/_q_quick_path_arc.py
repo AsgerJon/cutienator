@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickCurve
@@ -26,6 +26,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QPainterPath
+  from . import QQuickPathData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
+  QQuickPathData = WAIT['QQuickPathData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,12 +52,12 @@ class QQuickPathArc(QQuickCurve):
   -----------
 
   Every function of Qt's QQuickPathArc that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'radiusX', 'setRadiusX',
+  call so far, 18 names in all: 'metaObject', 'tr', 'radiusX', 'setRadiusX',
   'radiusY', 'setRadiusY', 'useLargeArc', 'setUseLargeArc', 'direction',
-  'setDirection', 'xAxisRotation', 'setXAxisRotation', 'radiusXChanged',
-  'radiusYChanged', 'useLargeArcChanged', 'directionChanged',
-  'xAxisRotationChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setDirection', 'xAxisRotation', 'setXAxisRotation', 'addToPath',
+  'radiusXChanged', 'radiusYChanged', 'useLargeArcChanged',
+  'directionChanged', 'xAxisRotationChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +66,6 @@ class QQuickPathArc(QQuickCurve):
     inner workings.
   - Qt's 'int QQuickPathArc::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPathArc::addToPath(QPainterPath &path, const
-    QQuickPathData &a1)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -148,6 +154,12 @@ class QQuickPathArc(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathArc'
+
+  #  What C++ makes a QQuickPathArc of, unasked, where a QQuickPathArc is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPathArc is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -239,7 +251,7 @@ class QQuickPathArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setRadiusX(self, a0: float) -> None:
+  def setRadiusX(self, radius: float) -> None:
     """
     Calls Qt's 'void QQuickPathArc::setRadiusX(qreal a0)'.
 
@@ -248,14 +260,14 @@ class QQuickPathArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    radius : float
       Passed on as it is.
     """
     #  void QQuickPathArc::setRadiusX(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickPathArc10setRadiusXEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickPathArc10setRadiusXEd', radius)
 
   @overload(float)
-  def setRadiusY(self, a0: float) -> None:
+  def setRadiusY(self, radius: float) -> None:
     """
     Calls Qt's 'void QQuickPathArc::setRadiusY(qreal a0)'.
 
@@ -264,14 +276,14 @@ class QQuickPathArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    radius : float
       Passed on as it is.
     """
     #  void QQuickPathArc::setRadiusY(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickPathArc10setRadiusYEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickPathArc10setRadiusYEd', radius)
 
   @overload(bool)
-  def setUseLargeArc(self, a0: bool) -> None:
+  def setUseLargeArc(self, largeArc: bool) -> None:
     """
     Calls Qt's 'void QQuickPathArc::setUseLargeArc(bool a0)'.
 
@@ -280,11 +292,13 @@ class QQuickPathArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : bool
+    largeArc : bool
       Passed on as it is.
     """
     #  void QQuickPathArc::setUseLargeArc(bool a0)
-    self.uglySide.call('ritual_ZN13QQuickPathArc14setUseLargeArcEb', a0)
+    self.uglySide.call(
+        'ritual_ZN13QQuickPathArc14setUseLargeArcEb', largeArc,
+    )
 
   @overload(ArcDirection)
   def setDirection(self, direction: ArcDirection) -> None:
@@ -378,6 +392,33 @@ class QQuickPathArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, data: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QQuickPathArc::addToPath(QPainterPath &path, const
+    QQuickPathData &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpatharc.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QQuickPathArc::addToPath(QPainterPath &path, const QQuickPathData
+    #      &a1)
+    self.uglySide.call(
+        'ritual_ZN13QQuickPathArc9addToPathER12QPainterPathRK14QQuickPathDa'
+        'ta',
+        self._addressOf(path), self._valueOf(data),
+    )
 
   def radiusXChanged(self) -> None:
     """

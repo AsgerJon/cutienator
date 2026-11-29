@@ -23,13 +23,14 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QLottieTrimPath
+  from . import QLottieRenderer, QLottieTrimPath
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
   QLottieTrimPath = WAIT['QLottieTrimPath']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,15 +54,13 @@ class QLottieGroup(QLottieShape):
   -----------
 
   Every function of Qt's QLottieGroup that has a ritual and that Python can
-  call so far, 5 names in all: 'clone', 'updateProperties', 'parse',
-  'acceptsTrim', 'applyTrim'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 6 names in all: 'clone', 'updateProperties', 'render',
+  'parse', 'acceptsTrim', 'applyTrim'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieGroup::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QLottieGroup::~QLottieGroup()': the destructor: Python removes its
     C++ QLottieGroup by it, and has no other use for it.
 
@@ -90,6 +89,12 @@ class QLottieGroup(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieGroup'
+
+  #  What C++ makes a QLottieGroup of, unasked, where a QLottieGroup is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieGroup is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieGroup Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -220,6 +225,26 @@ class QLottieGroup(QLottieShape):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLottieGroup16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieGroup::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiegroup.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieGroup::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieGroup6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

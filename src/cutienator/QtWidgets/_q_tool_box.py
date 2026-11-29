@@ -797,7 +797,7 @@ class QToolBox(QFrame):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QToolBox::changeEvent(QEvent *a0)'.
 
@@ -806,7 +806,7 @@ class QToolBox(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -814,4 +814,4 @@ class QToolBox(QFrame):
     ritual = 'ritual_ZN8QToolBox11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QToolBox11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))

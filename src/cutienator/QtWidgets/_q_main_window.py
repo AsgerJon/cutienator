@@ -81,8 +81,8 @@ class QMainWindow(QWidget):
   - Qt's 'QMainWindow::~QMainWindow()': the destructor: Python never removes
     a C++ QMainWindow.
   - Qt's 'void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks,
-    const QList<int> &sizes, Qt::Orientation orientation)': takes a type
-    Python has no way to hand over yet.
+    const QList<int> &sizes, Qt::Orientation orientation)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QMainWindowPrivate *QMainWindow::d_func()': gives
     'QMainWindowPrivate', which has no cute class yet.
   - Qt's 'const QMainWindowPrivate *QMainWindow::d_func() const': gives
@@ -1559,11 +1559,11 @@ class QMainWindow(QWidget):
   def resizeDocks(*__, **_) -> Never:
     """
     Qt's 'void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks,
-    const QList<int> &sizes, Qt::Orientation orientation)': takes a type
-    Python has no way to hand over yet.
+    const QList<int> &sizes, Qt::Orientation orientation)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMainWindow.resizeDocks' has no cute function yet. Qt's 'void "
         "QMainWindow::resizeDocks(const QList<QDockWidget *> &docks, const "
-        "QList<int> &sizes, Qt::Orientation orientation)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<int> &sizes, Qt::Orientation orientation)': names "
+        "'QList<int>', which has no cute class yet.")

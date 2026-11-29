@@ -546,7 +546,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def urlFromLocalFileOrQrcOrUrl(a0: str) -> QUrl:
+  def urlFromLocalFileOrQrcOrUrl(file: str) -> QUrl:
     """
     Calls Qt's 'QUrl QQmlImports::urlFromLocalFileOrQrcOrUrl(const QString
     &a0)'.
@@ -557,7 +557,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    file : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -568,7 +568,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl QQmlImports::urlFromLocalFileOrQrcOrUrl(const QString &a0)
     address = Rituals.call(
-        'ritual_ZN11QQmlImports26urlFromLocalFileOrQrcOrUrlERK7QString', a0,
+        'ritual_ZN11QQmlImports26urlFromLocalFileOrQrcOrUrlERK7QString',
+        file,
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
@@ -777,7 +778,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   @overload(QHashedStringRef)
   def findQualifiedNamespace(
       self,
-      a0: QHashedStringRef,
+      prefix: QHashedStringRef,
   ) -> Optional[QQmlImportNamespace]:
     """
     Calls Qt's 'QQmlImportNamespace
@@ -789,7 +790,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QHashedStringRef
+    prefix : QHashedStringRef
       Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
       Python's own.
 
@@ -805,7 +806,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK11QQmlImports22findQualifiedNamespaceERK16QHashedStringR'
         'ef',
-        self._valueOf(a0),
+        self._valueOf(prefix),
     )
     from . import QQmlImportNamespace
     return QQmlImportNamespace._cuteAt(address)

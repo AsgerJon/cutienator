@@ -286,7 +286,7 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   def itemGeometryChanged(
       self,
       a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
+      change: QQuickGeometryChange,
       a2: QRectF,
   ) -> None:
     """
@@ -304,7 +304,7 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
@@ -322,7 +322,8 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
           'ritual_own_ZN25QQuickDragAttachedPrivate19itemGeometryChangedEP1'
           '0QQuickItem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
-        ritual, self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        ritual,
+        self._addressOf(a0), self._valueOf(change), self._valueOf(a2),
     )
 
   @overload(QQuickItem, QQuickItem)

@@ -33,8 +33,8 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::SlotObjSharedPtr that has a ritual and
-  that Python can call so far, 1 name in all: '__bool__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  that Python can call so far, 2 names in all: 'swap', '__bool__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +53,6 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::SlotObjSharedPtr::~SlotObjSharedPtr()': the destructor:
     Python removes its C++ QtPrivate::SlotObjSharedPtr by it, and has no
     other use for it.
-  - Qt's 'void QtPrivate::SlotObjSharedPtr::swap(SlotObjSharedPtr &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -75,8 +73,8 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   - A function giving a QtPrivate::SlotObjSharedPtr back gives a copy the
     ritual made for Python, in a new cute QtPrivate::SlotObjSharedPtr.
   - Each name of Qt's QtPrivate::SlotObjSharedPtr that has no cute function
-    yet, 'get', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'get', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +191,28 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: SlotObjSharedPtr) -> None:
+    """
+    Calls Qt's 'void QtPrivate::SlotObjSharedPtr::swap(SlotObjSharedPtr
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-slotobjsharedptr.html#swap
+
+    Parameters
+    ----------
+
+    other : SlotObjSharedPtr
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtPrivate::SlotObjSharedPtr::swap(SlotObjSharedPtr &other)
+    self.uglySide.call(
+        'ritual_ZN9QtPrivate16SlotObjSharedPtr4swapERS0_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def get(*__, **_) -> Never:
     """
@@ -205,14 +225,3 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
         "'pointer QtPrivate::SlotObjSharedPtr::get() const': the compiler "
         "refuses its ritual as it would be written here: unknown type name "
         "'pointer'.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtPrivate::SlotObjSharedPtr::swap(SlotObjSharedPtr &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.SlotObjSharedPtr.swap' has no cute function yet. Qt's "
-        "'void QtPrivate::SlotObjSharedPtr::swap(SlotObjSharedPtr &other)': "
-        "takes a type Python has no way to hand over yet.")

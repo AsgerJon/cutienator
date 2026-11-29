@@ -40,7 +40,7 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
 
   Every function of Qt's Qt3DRender::QLevelOfDetailSwitch that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +51,6 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLevelOfDetailSwitch::~QLevelOfDetailSwitch()': the
     destructor: Python never removes a C++ Qt3DRender::QLevelOfDetailSwitch.
-  - Qt's 'Qt3DRender::QLevelOfDetailSwitch::QLevelOfDetailSwitch(
-    QLevelOfDetailPrivate &dd, Qt3DCore::QNode *parent)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QLevelOfDetailSwitchPrivate
     *Qt3DRender::QLevelOfDetailSwitch::d_func() const': takes in Python what
     'QLevelOfDetailSwitchPrivate *Qt3DRender::QLevelOfDetailSwitch::d_func()'
@@ -217,6 +214,42 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
     self._noteCreation(QLevelOfDetailSwitch, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender20QLevelOfDetailSwitchC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'])
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QLevelOfDetailPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QLevelOfDetailSwitch::QLevelOfDetailSwitch(
+    QLevelOfDetailPrivate &dd, Qt3DCore::QNode *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetailswitch.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QLevelOfDetailPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QLevelOfDetailSwitch::QLevelOfDetailSwitch(
+    #      QLevelOfDetailPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QLevelOfDetailSwitch, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender20QLevelOfDetailSwitchC1ERNS_21QLevelOfDetail'
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

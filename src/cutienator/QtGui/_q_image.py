@@ -4,9 +4,11 @@ QImage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qimage.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'bits', written by hand on
+#  2026-11-28 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -62,39 +64,39 @@ class QImage(QPaintDevice):
   -----------
 
   Every function of Qt's QImage that has a ritual and that Python can call so
-  far, 86 names in all: 'isNull', 'devType', '__eq__', '__ne__', 'detach',
-  'isDetached', 'copy', 'format', 'convertToFormat', 'reinterpretAsFormat',
-  'convertedTo', 'convertTo', 'width', 'height', 'size', 'rect', 'depth',
-  'colorCount', 'bitPlaneCount', 'color', 'setColor', 'setColorCount',
-  'allGray', 'isGrayscale', 'sizeInBytes', 'bytesPerLine', 'valid',
-  'pixelIndex', 'pixel', 'setPixel', 'pixelColor', 'setPixelColor',
-  'devicePixelRatio', 'setDevicePixelRatio', 'deviceIndependentSize', 'fill',
-  'hasAlphaChannel', 'setAlphaChannel', 'createAlphaMask',
-  'createHeuristicMask', 'createMaskFromColor', 'scaled', 'scaledToWidth',
-  'scaledToHeight', 'transformed', 'trueMatrix', 'mirrored', 'mirror',
-  'rgbSwapped', 'flipped', 'flip', 'rgbSwap', 'invertPixels', 'colorSpace',
-  'convertedToColorSpace', 'convertToColorSpace', 'setColorSpace',
-  'colorTransformed', 'applyColorTransform', 'load', 'loadFromData', 'save',
-  'fromData', 'cacheKey', 'paintEngine', 'dotsPerMeterX', 'dotsPerMeterY',
-  'setDotsPerMeterX', 'setDotsPerMeterY', 'offset', 'setOffset', 'textKeys',
-  'text', 'setText', 'pixelFormat', 'toPixelFormat', 'toImageFormat',
-  'metric', 'mirrored_helper', 'rgbSwapped_helper', 'mirrored_inplace',
-  'rgbSwapped_inplace', 'convertToFormat_helper', 'convertToFormat_inplace',
-  'smoothScaled', 'detachMetadata'. It can be made from Python, in 5 ways;
-  see '__init__'.
+  far, 87 names in all: 'swap', 'isNull', 'devType', '__eq__', '__ne__',
+  'detach', 'isDetached', 'copy', 'format', 'convertToFormat',
+  'reinterpretAsFormat', 'convertedTo', 'convertTo', 'width', 'height',
+  'size', 'rect', 'depth', 'colorCount', 'bitPlaneCount', 'color',
+  'setColor', 'setColorCount', 'allGray', 'isGrayscale', 'sizeInBytes',
+  'bytesPerLine', 'valid', 'pixelIndex', 'pixel', 'setPixel', 'pixelColor',
+  'setPixelColor', 'devicePixelRatio', 'setDevicePixelRatio',
+  'deviceIndependentSize', 'fill', 'hasAlphaChannel', 'setAlphaChannel',
+  'createAlphaMask', 'createHeuristicMask', 'createMaskFromColor', 'scaled',
+  'scaledToWidth', 'scaledToHeight', 'transformed', 'trueMatrix', 'mirrored',
+  'mirror', 'rgbSwapped', 'flipped', 'flip', 'rgbSwap', 'invertPixels',
+  'colorSpace', 'convertedToColorSpace', 'convertToColorSpace',
+  'setColorSpace', 'colorTransformed', 'applyColorTransform', 'load',
+  'loadFromData', 'save', 'fromData', 'cacheKey', 'paintEngine',
+  'dotsPerMeterX', 'dotsPerMeterY', 'setDotsPerMeterX', 'setDotsPerMeterY',
+  'offset', 'setOffset', 'textKeys', 'text', 'setText', 'pixelFormat',
+  'toPixelFormat', 'toImageFormat', 'metric', 'mirrored_helper',
+  'rgbSwapped_helper', 'mirrored_inplace', 'rgbSwapped_inplace',
+  'convertToFormat_helper', 'convertToFormat_inplace', 'smoothScaled',
+  'detachMetadata'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QImage::QImage(uchar *data, int width, int height, Format format,
-    QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes a
-    number to change where it is.
+    QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes a type
+    Python has no way to hand over yet.
   - Qt's 'QImage::QImage(const uchar *data, int width, int height, Format
     format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)': names
     'uchar', which has no cute class yet.
   - Qt's 'QImage::QImage(uchar *data, int width, int height, qsizetype
     bytesPerLine, Format format, QImageCleanupFunction cleanupFunction, void
-    *cleanupInfo)': takes a number to change where it is.
+    *cleanupInfo)': takes a type Python has no way to hand over yet.
   - Qt's 'QImage::QImage(const uchar *data, int width, int height, qsizetype
     bytesPerLine, Format format, QImageCleanupFunction cleanupFunction, void
     *cleanupInfo)': names 'uchar', which has no cute class yet.
@@ -108,13 +110,11 @@ class QImage(QPaintDevice):
     binds a name and has no operator for it.
   - Qt's 'QImage &QImage::operator=(QImage &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QImage::swap(QImage &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QVariant QImage::operator QVariant() const': an operator Python has
     no name for.
   - Qt's 'QImage QImage::convertToFormat(Format f, const QList<QRgb>
-    &colorTable, Qt::ImageConversionFlags flags) const': takes a type Python
-    has no way to hand over yet.
+    &colorTable, Qt::ImageConversionFlags flags) const': names 'QList<QRgb>',
+    which has no cute class yet.
   - Qt's 'const uchar *QImage::bits() const': gives 'unsigned char', which
     has no cute class yet.
   - Qt's 'const uchar *QImage::constBits() const': gives 'unsigned char',
@@ -125,14 +125,14 @@ class QImage(QPaintDevice):
     char', which has no cute class yet.
   - Qt's 'QList<QRgb> QImage::colorTable() const': gives a type Python has no
     way to take yet.
-  - Qt's 'void QImage::setColorTable(const QList<QRgb> &colors)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QImage::setColorTable(const QList<QRgb> &colors)': names
+    'QList<QRgb>', which has no cute class yet.
   - Qt's 'bool QImage::loadFromData(const uchar *buf, int len, const char
     *format)': names 'uchar', which has no cute class yet.
   - Qt's 'QImage QImage::fromData(const uchar *data, int size, const char
     *format)': names 'uchar', which has no cute class yet.
-  - Qt's 'DataPtr &QImage::data_ptr()': gives a type Python has no way to
-    take yet.
+  - Qt's 'DataPtr &QImage::data_ptr()': gives 'QImageData *', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -153,8 +153,8 @@ class QImage(QPaintDevice):
     in a new cute QImage.
   - Each name of Qt's QImage that has no cute function yet, 'bits',
     'colorTable', 'constBits', 'constScanLine', 'data_ptr', 'scanLine',
-    'setColorTable', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setColorTable', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QImage, each a class in here as in C++, and
@@ -216,7 +216,7 @@ class QImage(QPaintDevice):
 
   @staticmethod
   @overload(QTransform, int, int)
-  def trueMatrix(a0: QTransform, w: int, h: int) -> QTransform:
+  def trueMatrix(matrix: QTransform, w: int, h: int) -> QTransform:
     """
     Calls Qt's 'QTransform QImage::trueMatrix(const QTransform &a0, int w,
     int h)'.
@@ -226,7 +226,7 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QTransform
+    matrix : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
 
@@ -245,7 +245,7 @@ class QImage(QPaintDevice):
     #  QTransform QImage::trueMatrix(const QTransform &a0, int w, int h)
     address = Rituals.call(
         'ritual_ZN6QImage10trueMatrixERK10QTransformii',
-        CuteMixin._valueOf(a0), w, h,
+        CuteMixin._valueOf(matrix), w, h,
     )
     from . import QTransform
     return QTransform._cuteOwning(address)
@@ -1822,7 +1822,7 @@ class QImage(QPaintDevice):
     self.uglySide.call('ritual_ZN6QImage8setColorEij', i, c)
 
   @overload(int)
-  def setColorCount(self, a0: int) -> None:
+  def setColorCount(self, colorCount: int) -> None:
     """
     Calls Qt's 'void QImage::setColorCount(int a0)'.
 
@@ -1831,11 +1831,11 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    colorCount : int
       Passed on as it is.
     """
     #  void QImage::setColorCount(int a0)
-    self.uglySide.call('ritual_ZN6QImage13setColorCountEi', a0)
+    self.uglySide.call('ritual_ZN6QImage13setColorCountEi', colorCount)
 
   @overload(int, int, int)
   def setPixel(self, x: int, y: int, index_or_rgb: int) -> None:
@@ -1992,7 +1992,7 @@ class QImage(QPaintDevice):
     )
 
   @overload(int)
-  def setDotsPerMeterX(self, a0: int) -> None:
+  def setDotsPerMeterX(self, x: int) -> None:
     """
     Calls Qt's 'void QImage::setDotsPerMeterX(int a0)'.
 
@@ -2001,14 +2001,14 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    x : int
       Passed on as it is.
     """
     #  void QImage::setDotsPerMeterX(int a0)
-    self.uglySide.call('ritual_ZN6QImage16setDotsPerMeterXEi', a0)
+    self.uglySide.call('ritual_ZN6QImage16setDotsPerMeterXEi', x)
 
   @overload(int)
-  def setDotsPerMeterY(self, a0: int) -> None:
+  def setDotsPerMeterY(self, y: int) -> None:
     """
     Calls Qt's 'void QImage::setDotsPerMeterY(int a0)'.
 
@@ -2017,14 +2017,14 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    y : int
       Passed on as it is.
     """
     #  void QImage::setDotsPerMeterY(int a0)
-    self.uglySide.call('ritual_ZN6QImage16setDotsPerMeterYEi', a0)
+    self.uglySide.call('ritual_ZN6QImage16setDotsPerMeterYEi', y)
 
   @overload(QPoint)
-  def setOffset(self, a0: QPoint) -> None:
+  def setOffset(self, p: QPoint) -> None:
     """
     Calls Qt's 'void QImage::setOffset(const QPoint &a0)'.
 
@@ -2033,13 +2033,13 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    p : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
     #  void QImage::setOffset(const QPoint &a0)
     self.uglySide.call(
-        'ritual_ZN6QImage9setOffsetERK6QPoint', self._valueOf(a0),
+        'ritual_ZN6QImage9setOffsetERK6QPoint', self._valueOf(p),
     )
 
   @overload(str, str)
@@ -2071,7 +2071,7 @@ class QImage(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QImage) -> bool:
+  def __eq__(self, i: QImage) -> bool:
     """
     Calls Qt's 'bool QImage::operator==(const QImage &a0) const'.
 
@@ -2080,12 +2080,12 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QImage
+    i : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
     #  bool QImage::operator==(const QImage &a0) const
-    return self.uglySide.call('ritual_ZNK6QImageeqERKS_', self._valueOf(a0))
+    return self.uglySide.call('ritual_ZNK6QImageeqERKS_', self._valueOf(i))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2097,7 +2097,7 @@ class QImage(QPaintDevice):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QImage) -> bool:
+  def __ne__(self, i: QImage) -> bool:
     """
     Calls Qt's 'bool QImage::operator!=(const QImage &a0) const'.
 
@@ -2106,12 +2106,12 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QImage
+    i : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
     #  bool QImage::operator!=(const QImage &a0) const
-    return self.uglySide.call('ritual_ZNK6QImageneERKS_', self._valueOf(a0))
+    return self.uglySide.call('ritual_ZNK6QImageneERKS_', self._valueOf(i))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2249,6 +2249,23 @@ class QImage(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QImage) -> None:
+    """
+    Calls Qt's 'void QImage::swap(QImage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#swap
+
+    Parameters
+    ----------
+
+    other : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QImage::swap(QImage &other)
+    self.uglySide.call('ritual_ZN6QImage4swapERS_', self._addressOf(other))
 
   def detach(self) -> None:
     """
@@ -2418,7 +2435,7 @@ class QImage(QPaintDevice):
 
   @overload()
   @overload(InvertMode)
-  def invertPixels(self, a0: InvertMode = InvertMode.InvertRgb) -> None:
+  def invertPixels(self, mode: InvertMode = InvertMode.InvertRgb) -> None:
     """
     Calls Qt's 'void QImage::invertPixels(InvertMode a0)'.
 
@@ -2427,13 +2444,13 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    a0 : InvertMode
+    mode : InvertMode
       Passed on as its number. May be left out, as in Qt: it is then
       InvertMode.InvertRgb.
     """
     #  void QImage::invertPixels(InvertMode a0)
     self.uglySide.call(
-        'ritual_ZN6QImage12invertPixelsENS_10InvertModeE', a0.value,
+        'ritual_ZN6QImage12invertPixelsENS_10InvertModeE', mode.value,
     )
 
   @overload(QColorSpace)
@@ -2742,19 +2759,46 @@ class QImage(QPaintDevice):
     #  void QImage::detachMetadata(bool invalidateCache)
     self.uglySide.call('ritual_ZN6QImage14detachMetadataEb', invalidateCache)
 
-  @staticmethod
-  def bits(*__, **_) -> Never:
+  def bits(self) -> memoryview:
     """
-    - Qt's 'const uchar *QImage::bits() const': gives 'unsigned char', which
-      has no cute class yet.
-    - Qt's 'uchar *QImage::bits()': takes or gives a type that cannot be
-      passed yet: uchar *.
+    Calls Qt's 'uchar *QImage::bits()', and gives the bytes of the pixels
+    it points at as a 'memoryview', which Python can read and write.
+
+    Qt's own words: https://doc.qt.io/qt-6/qimage.html#bits
+
+    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
+    writes no function that gives 'uchar *'; see
+    'bin/dev_tooling/by_hand.txt'.
+
+    It is Qt's 'bits()', not 'bits() const': as in C++ on an image that
+    is not const, the image first gets pixels of its own, where it
+    shares them with another QImage, so what is written into the view
+    changes this image alone.
+
+    The view is 'sizeInBytes' long: 'height' lines of 'bytesPerLine'
+    bytes, each pixel as the 'format' of the image lays it out. The view
+    holds the image, so the image lives at least as long as the view.
+    As Qt's pointer, it shows the pixels the image has at the call: once
+    Qt gives the image other pixels, as 'convertTo' does, or the image
+    shares them again, the view is no longer the image's pixels. Take a
+    new view after such a change.
+
+    Returns
+    -------
+
+    memoryview
+      The bytes of the pixels, of the format 'B'. Empty for a null image,
+      which has no pixels and for which Qt gives no pointer.
     """
-    raise NotImplementedError(
-        "'QImage.bits' has no cute function yet. Qt's 'const uchar "
-        "*QImage::bits() const': gives 'unsigned char', which has no cute "
-        "class yet. Qt's 'uchar *QImage::bits()': takes or gives a type "
-        "that cannot be passed yet: uchar *.")
+    #  uchar *QImage::bits()
+    address = self.uglySide.call('ritual_ZN6QImage4bitsEv')
+    size = self.sizeInBytes()
+    if not address or not size:
+      return memoryview(bytearray())
+    pixels = (ctypes.c_ubyte * size).from_address(address)
+    #  The array over Qt's pixels holds the image, and the view the array.
+    pixels.image = self
+    return memoryview(pixels).cast('B')
 
   @staticmethod
   def colorTable(*__, **_) -> Never:
@@ -2792,12 +2836,13 @@ class QImage(QPaintDevice):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QImage::data_ptr()': gives a type Python has no way to
-    take yet.
+    Qt's 'DataPtr &QImage::data_ptr()': gives 'QImageData *', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QImage.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QImage::data_ptr()': gives a type Python has no way to take yet.")
+        "&QImage::data_ptr()': gives 'QImageData *', which has no cute "
+        "class yet.")
 
   @staticmethod
   def scanLine(*__, **_) -> Never:
@@ -2816,24 +2861,13 @@ class QImage(QPaintDevice):
   @staticmethod
   def setColorTable(*__, **_) -> Never:
     """
-    Qt's 'void QImage::setColorTable(const QList<QRgb> &colors)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QImage::setColorTable(const QList<QRgb> &colors)': names
+    'QList<QRgb>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QImage.setColorTable' has no cute function yet. Qt's 'void "
-        "QImage::setColorTable(const QList<QRgb> &colors)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QImage::swap(QImage &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QImage.swap' has no cute function yet. Qt's 'void "
-        "QImage::swap(QImage &other)': takes a type Python has no way to "
-        "hand over yet.")
+        "QImage::setColorTable(const QList<QRgb> &colors)': names "
+        "'QList<QRgb>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QImage>': the list of QImage, which 'QList[QImage]' gives. It

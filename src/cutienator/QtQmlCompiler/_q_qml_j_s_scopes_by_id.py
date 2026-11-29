@@ -51,20 +51,20 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QString QQmlJSScopesById::id(const QQmlJSScope::ConstPtr &scope,
     const QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions options)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScopesById::scope(const QString &id,
     const QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions options)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSScopesById::insert(const QString &id, const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'std::multimap<QQmlJSScope::ConstPtr, IdWithScope>
     QQmlJSScopesById::computeComponentRootsToIds()': gives a type Python has
     no way to take yet.
   - Qt's 'bool QQmlJSScopesById::isComponentVisible(const
     QQmlJSScope::ConstPtr &observed, const QQmlJSScope::ConstPtr &observer,
-    QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSScopesById::~QQmlJSScopesById()': the destructor: Python
     removes its C++ QQmlJSScopesById by it, and has no other use for it.
 
@@ -511,41 +511,42 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QString QQmlJSScopesById::id(const QQmlJSScope::ConstPtr &scope,
     const QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions options)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScopesById.id' has no cute function yet. Qt's 'QString "
         "QQmlJSScopesById::id(const QQmlJSScope::ConstPtr &scope, const "
         "QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions options) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def insert(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScopesById::insert(const QString &id, const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScopesById.insert' has no cute function yet. Qt's 'void "
         "QQmlJSScopesById::insert(const QString &id, const "
-        "QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def isComponentVisible(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSScopesById::isComponentVisible(const
     QQmlJSScope::ConstPtr &observed, const QQmlJSScope::ConstPtr &observer,
-    QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScopesById.isComponentVisible' has no cute function yet. "
         "Qt's 'bool QQmlJSScopesById::isComponentVisible(const "
         "QQmlJSScope::ConstPtr &observed, const QQmlJSScope::ConstPtr "
-        "&observer, QQmlJSScopesByIdOptions options) const': takes a type "
-        "Python has no way to hand over yet.")
+        "&observer, QQmlJSScopesByIdOptions options) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def possibleComponentRoots(*__, **_) -> Never:
@@ -585,10 +586,11 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSScopesById::scope(const QString &id,
     const QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions options)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScopesById.scope' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSScopesById::scope(const QString &id, "
         "const QQmlJSScope::ConstPtr &referrer, QQmlJSScopesByIdOptions "
-        "options) const': takes a type Python has no way to hand over yet.")
+        "options) const': names 'QQmlJSScope::ConstPtr', which has no cute "
+        "class yet.")

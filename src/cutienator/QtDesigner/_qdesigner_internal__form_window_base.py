@@ -1078,7 +1078,7 @@ class FormWindowBase(QDesignerFormWindowInterface):
     )
 
   @overload(str)
-  def setIdBasedTranslationLabel(self, a0: str) -> None:
+  def setIdBasedTranslationLabel(self, v: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::FormWindowBase::setIdBasedTranslationLabel(const
@@ -1090,7 +1090,7 @@ class FormWindowBase(QDesignerFormWindowInterface):
     Parameters
     ----------
 
-    a0 : str
+    v : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::FormWindowBase::setIdBasedTranslationLabel(
@@ -1098,7 +1098,7 @@ class FormWindowBase(QDesignerFormWindowInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14FormWindowBase26setIdBasedTranslati'
         'onLabelERK7QString',
-        a0,
+        v,
     )
 
   @overload(bool)

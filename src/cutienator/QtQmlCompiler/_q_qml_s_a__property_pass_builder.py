@@ -92,6 +92,13 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSA::PropertyPassBuilder'
 
+  #  What C++ makes a QQmlSA::PropertyPassBuilder of, unasked, where a
+  #  QQmlSA::PropertyPassBuilder is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQmlSA::PropertyPassBuilder is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlSA.PassManager',)
+
   #  Fallback Variables
 
   #  Private Variables

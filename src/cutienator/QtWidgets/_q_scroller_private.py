@@ -12,6 +12,7 @@ QScrollerPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -67,8 +68,8 @@ class QScrollerPrivate(QObject):
   - Qt's 'const QScroller *QScrollerPrivate::q_func() const': takes in Python
     what 'QScroller *QScrollerPrivate::q_func()' takes.
   - Qt's 'qreal QScrollerPrivate::nextSegmentPosition(QQueue<ScrollSegment>
-    &segments, qint64 now, qreal oldPos)': takes a type Python has no way to
-    hand over yet.
+    &segments, qint64 now, qreal oldPos)': names
+    'QQueue<QScrollerPrivate::ScrollSegment>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -253,7 +254,7 @@ class QScrollerPrivate(QObject):
         'ritual_ZN16QScrollerPrivate9stateNameEN9QScroller5StateE',
         state.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(QScroller.Input)
@@ -281,7 +282,7 @@ class QScrollerPrivate(QObject):
         'ritual_ZN16QScrollerPrivate9inputNameEN9QScroller5InputE',
         input.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,15 +659,16 @@ class QScrollerPrivate(QObject):
   def nextSegmentPosition(*__, **_) -> Never:
     """
     Qt's 'qreal QScrollerPrivate::nextSegmentPosition(QQueue<ScrollSegment>
-    &segments, qint64 now, qreal oldPos)': takes a type Python has no way to
-    hand over yet.
+    &segments, qint64 now, qreal oldPos)': names
+    'QQueue<QScrollerPrivate::ScrollSegment>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScrollerPrivate.nextSegmentPosition' has no cute function yet. "
         "Qt's 'qreal "
         "QScrollerPrivate::nextSegmentPosition(QQueue<ScrollSegment> "
-        "&segments, qint64 now, qreal oldPos)': takes a type Python has no "
-        "way to hand over yet.")
+        "&segments, qint64 now, qreal oldPos)': names "
+        "'QQueue<QScrollerPrivate::ScrollSegment>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def prepareScrolling(*__, **_) -> Never:

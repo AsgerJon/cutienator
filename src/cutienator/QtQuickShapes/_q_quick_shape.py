@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPointF = WAIT['QPointF']
+  QQuickShapePrivate = WAIT['QQuickShapePrivate']
   QSGNode = WAIT['QSGNode']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -59,8 +60,8 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
   'vendorExtensionsEnabledChanged', 'statusChanged',
   'preferredRendererTypeChanged', 'boundingRectChanged',
   'containsModeChanged', 'fillModeChanged', 'horizontalAlignmentChanged',
-  'verticalAlignmentChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'verticalAlignmentChanged', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
     a C++ QQuickShape.
   - Qt's 'QQmlListProperty<QObject> QQuickShape::data()': gives a type Python
     has no way to take yet.
-  - Qt's 'QQuickShape::QQuickShape(QQuickShapePrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickShapePrivate *QQuickShape::d_func() const': takes in
     Python what 'QQuickShapePrivate *QQuickShape::d_func()' takes.
 
@@ -219,6 +218,12 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShape'
+
+  #  What C++ makes a QQuickShape of, unasked, where a QQuickShape is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickShape is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickShape Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -628,6 +633,37 @@ class QQuickShape(CuteMixin, metaclass=MetaCute):
     #  QQuickShape::QQuickShape(QQuickItem *parent)
     self._noteCreation(QQuickShape, lambda: Rituals.call(
         'ritual_ZN11QQuickShapeC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickShapePrivate, QQuickItem)
+  @overload(QQuickShapePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickShapePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShape::QQuickShape(QQuickShapePrivate &dd, QQuickItem *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshape.html#QQuickShape
+
+    Parameters
+    ----------
+
+    dd : QQuickShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickShape::QQuickShape(QQuickShapePrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickShape, lambda: Rituals.call(
+        'ritual_ZN11QQuickShapeC1ER18QQuickShapePrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

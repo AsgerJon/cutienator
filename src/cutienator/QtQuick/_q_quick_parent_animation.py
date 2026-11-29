@@ -68,7 +68,8 @@ class QQuickParentAnimation(QQuickAnimationGroup):
   - Qt's 'QAbstractAnimationJob
     *QQuickParentAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -145,6 +146,12 @@ class QQuickParentAnimation(QQuickAnimationGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickParentAnimation'
+
+  #  What C++ makes a QQuickParentAnimation of, unasked, where a
+  #  QQuickParentAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickParentAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickParentAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -250,7 +257,7 @@ class QQuickParentAnimation(QQuickAnimationGroup):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setTargetObject(self, a0: Optional[QQuickItem]) -> None:
+  def setTargetObject(self, target: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickParentAnimation::setTargetObject(QQuickItem *a0)'.
 
@@ -260,19 +267,19 @@ class QQuickParentAnimation(QQuickAnimationGroup):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    target : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParentAnimation::setTargetObject(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickParentAnimation15setTargetObjectEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(target),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setNewParent(self, a0: Optional[QQuickItem]) -> None:
+  def setNewParent(self, newParent: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickParentAnimation::setNewParent(QQuickItem *a0)'.
 
@@ -282,19 +289,19 @@ class QQuickParentAnimation(QQuickAnimationGroup):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    newParent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParentAnimation::setNewParent(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickParentAnimation12setNewParentEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(newParent),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setVia(self, a0: Optional[QQuickItem]) -> None:
+  def setVia(self, via: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickParentAnimation::setVia(QQuickItem *a0)'.
 
@@ -303,14 +310,14 @@ class QQuickParentAnimation(QQuickAnimationGroup):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    via : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParentAnimation::setVia(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickParentAnimation6setViaEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(via),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

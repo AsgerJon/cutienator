@@ -226,7 +226,7 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setCurrentValue(self, a0: QVariant) -> None:
+  def setCurrentValue(self, value: QVariant) -> None:
     """
     Calls Qt's 'void QAccessibleProgressBar::setCurrentValue(const QVariant
     &a0)'.
@@ -237,7 +237,7 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
     Parameters
     ----------
 
-    a0 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -247,7 +247,7 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
       ritual = (
           'ritual_own_ZN22QAccessibleProgressBar15setCurrentValueERK8QVaria'
           'nt')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

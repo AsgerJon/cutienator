@@ -19,7 +19,7 @@ from . import QIODeviceBase, QStringConverter
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QByteArray, QChar, QIODevice, QLocale, QString
+  from . import QByteArray, QChar, QIODevice, QLatin1String, QLocale, QString
   from . import QTextStreamPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -28,6 +28,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QChar = WAIT['QChar']
   QIODevice = WAIT['QIODevice']
+  QLatin1String = WAIT['QLatin1String']
   QLocale = WAIT['QLocale']
   QString = WAIT['QString']
 
@@ -48,7 +49,7 @@ class QTextStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QTextStream that has a ritual and that Python can
-  call so far, 41 names in all: 'd_func', 'setEncoding', 'encoding',
+  call so far, 43 names in all: 'd_func', 'setEncoding', 'encoding',
   'setAutoDetectUnicode', 'autoDetectUnicode', 'setGenerateByteOrderMark',
   'generateByteOrderMark', 'setLocale', 'locale', 'setDevice', 'device',
   'setString', 'string', 'status', 'setStatus', 'resetStatus', 'atEnd',
@@ -57,7 +58,8 @@ class QTextStream(QIODeviceBase):
   'setPadChar', 'padChar', 'setFieldWidth', 'fieldWidth', 'setNumberFlags',
   'numberFlags', 'setIntegerBase', 'integerBase', 'setRealNumberNotation',
   'realNumberNotation', 'setRealNumberPrecision', 'realNumberPrecision',
-  '__bool__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__rshift__', '__lshift__', '__bool__'. It can be made from Python, in 4
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,74 +73,57 @@ class QTextStream(QIODeviceBase):
     *array, OpenMode openMode)' takes.
   - Qt's 'QTextStream::~QTextStream()': the destructor: Python never removes
     a C++ QTextStream.
-  - Qt's 'QTextStream &QTextStream::operator>>(QChar &ch)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QTextStream &QTextStream::operator>>(char &ch)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QTextStream &QTextStream::operator>>(char16_t &ch)': takes a number
-    to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(short &i)': takes a number to
-    change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(unsigned short &i)': takes a
-    number to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(int &i)': takes a number to
-    change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(unsigned int &i)': takes a
-    number to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(long &i)': takes a number to
-    change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(unsigned long &i)': takes a
-    number to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(qlonglong &i)': takes a number
-    to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(qulonglong &i)': takes a
-    number to change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(float &f)': takes a number to
-    change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(double &f)': takes a number to
-    change where it is.
-  - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QTextStream &QTextStream::operator>>(QByteArray &array)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QTextStream &QTextStream::operator>>(char &ch)': names 'char',
+    which has no cute class yet.
+  - Qt's 'QTextStream &QTextStream::operator>>(char16_t &ch)': an operator
+    taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(short &i)': an operator taking
+    a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(unsigned short &i)': an
+    operator taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(int &i)': an operator taking a
+    number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(unsigned int &i)': an operator
+    taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(long &i)': an operator taking
+    a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(unsigned long &i)': an
+    operator taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(qlonglong &i)': an operator
+    taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(qulonglong &i)': an operator
+    taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(float &f)': an operator taking
+    a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(double &f)': an operator
+    taking a number or text to change.
+  - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': an operator
+    taking a number or text to change.
   - Qt's 'QTextStream &QTextStream::operator>>(char *c)': names 'char', which
     has no cute class yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(QChar ch)': gives a type
-    Python has no way to take yet.
   - Qt's 'QTextStream &QTextStream::operator<<(char ch)': takes a single
     letter as C has it.
-  - Qt's 'QTextStream &QTextStream::operator<<(char16_t ch)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(short i)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(unsigned short i)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(int i)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(unsigned int i)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(long i)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(unsigned long i)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(qlonglong i)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(qulonglong i)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(float f)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(double f)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(const QString &s)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(QStringView s)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(QLatin1StringView s)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(const QByteArray &array)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QTextStream &QTextStream::operator<<(const char *c)': gives a type
-    Python has no way to take yet.
+  - Qt's 'QTextStream &QTextStream::operator<<(short i)': takes in Python
+    what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(unsigned short i)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(int i)': takes in Python what
+    'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(unsigned int i)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(long i)': takes in Python what
+    'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(unsigned long i)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(qlonglong i)': takes in Python
+    what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(qulonglong i)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(double f)': takes in Python
+    what 'QTextStream &QTextStream::operator<<(float f)' takes.
+  - Qt's 'QTextStream &QTextStream::operator<<(QStringView s)': takes in
+    Python what 'QTextStream &QTextStream::operator<<(const QString &s)'
+    takes.
   - Qt's 'QTextStream &QTextStream::operator<<(const void *ptr)': names
     'void', which has no cute class yet.
 
@@ -754,6 +739,257 @@ class QTextStream(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QChar)
+  def __rshift__(self, ch: QChar) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator>>(QChar &ch)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator>>
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator>>(QChar &ch)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamrsER5QChar', self._addressOf(ch),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload(QByteArray)
+  def __rshift__(self, array: QByteArray) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator>>(QByteArray &array)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator>>
+
+    Parameters
+    ----------
+
+    array : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator>>(QByteArray &array)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamrsER10QByteArray', self._addressOf(array),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload.fallback
+  def __rshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QChar)
+  def __lshift__(self, ch: QChar) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(QChar ch)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    ch : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(QChar ch)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamlsE5QChar', self._valueOf(ch),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload(int)
+  def __lshift__(self, ch: int) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(char16_t ch)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    ch : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(char16_t ch)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsEDs', ch)
+    return QTextStream._cuteAt(address)
+
+  @overload(float)
+  def __lshift__(self, f: float) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(float f)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    f : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(float f)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsEf', f)
+    return QTextStream._cuteAt(address)
+
+  @overload(str)
+  def __lshift__(self, s: str) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(const QString &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(const QString &s)
+    address = self.uglySide.call('ritual_ZN11QTextStreamlsERK7QString', s)
+    return QTextStream._cuteAt(address)
+
+  @overload(QLatin1String)
+  def __lshift__(self, s: QLatin1String) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(QLatin1StringView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    s : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(QLatin1StringView s)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamlsE13QLatin1String', self._valueOf(s),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload(QByteArray)
+  def __lshift__(self, array: QByteArray) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(const QByteArray
+    &array)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    array : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(const QByteArray &array)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamlsERK10QByteArray', self._valueOf(array),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload(NoneType)
+  def __lshift__(self, c: Optional[str]) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &QTextStream::operator<<(const char *c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstream.html#operator<<
+
+    Parameters
+    ----------
+
+    c : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &QTextStream::operator<<(const char *c)
+    address = self.uglySide.call(
+        'ritual_ZN11QTextStreamlsEPKc', self._bytesOf(c),
+    )
+    return QTextStream._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   def __bool__(self) -> bool:
     """

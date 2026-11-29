@@ -12,6 +12,7 @@ QXdgNotificationInterface binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -60,8 +61,8 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
     has no way to take yet.
   - Qt's 'QDBusReply<QString>
     QXdgNotificationInterface::getServerInformation(QString &vendor, QString
-    &version, QString &specVersion)': takes a type Python has no way to hand
-    over yet.
+    &version, QString &specVersion)': gives a type Python has no way to take
+    yet.
   - Qt's 'QDBusPendingReply<uint> QXdgNotificationInterface::notify(const
     QString &appName, uint replacesId, const QString &appIcon, const QString
     &summary, const QString &body, const QStringList &actions, const
@@ -117,7 +118,7 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN25QXdgNotificationInterface19staticInterfaceNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,8 +306,8 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
       has no way to take yet.
     - Qt's 'QDBusReply<QString>
       QXdgNotificationInterface::getServerInformation(QString &vendor,
-      QString &version, QString &specVersion)': takes a type Python has no
-      way to hand over yet.
+      QString &version, QString &specVersion)': gives a type Python has no
+      way to take yet.
     """
     raise NotImplementedError(
         "'QXdgNotificationInterface.getServerInformation' has no cute "
@@ -314,8 +315,8 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
         "QString> QXdgNotificationInterface::getServerInformation()': gives "
         "a type Python has no way to take yet. Qt's 'QDBusReply<QString> "
         "QXdgNotificationInterface::getServerInformation(QString &vendor, "
-        "QString &version, QString &specVersion)': takes a type Python has "
-        "no way to hand over yet.")
+        "QString &version, QString &specVersion)': gives a type Python has "
+        "no way to take yet.")
 
   @staticmethod
   def notify(*__, **_) -> Never:

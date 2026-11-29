@@ -19,7 +19,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QByteArray, QIODevice, QString, QXmlStreamAttribute
-  from . import QXmlStreamAttributes
+  from . import QXmlStreamAttributes, QXmlStreamReader
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -29,6 +29,7 @@ else:
   QString = WAIT['QString']
   QXmlStreamAttribute = WAIT['QXmlStreamAttribute']
   QXmlStreamAttributes = WAIT['QXmlStreamAttributes']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,23 +45,22 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamWriter that has a ritual and that Python
-  can call so far, 28 names in all: 'setDevice', 'device',
+  can call so far, 29 names in all: 'setDevice', 'device',
   'setAutoFormatting', 'autoFormatting', 'setAutoFormattingIndent',
   'autoFormattingIndent', 'setStopWritingOnError', 'stopWritingOnError',
   'writeAttribute', 'writeAttributes', 'writeCDATA', 'writeCharacters',
   'writeComment', 'writeDTD', 'writeEmptyElement', 'writeTextElement',
   'writeEndDocument', 'writeEndElement', 'writeEntityReference',
   'writeNamespace', 'writeDefaultNamespace', 'writeProcessingInstruction',
-  'writeStartDocument', 'writeStartElement', 'raiseError', 'errorString',
-  'error', 'hasError'. It can be made from Python, in 4 ways; see '__init__'.
+  'writeStartDocument', 'writeStartElement', 'writeCurrentToken',
+  'raiseError', 'errorString', 'error', 'hasError'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlStreamWriter::~QXmlStreamWriter()': the destructor: Python
     never removes a C++ QXmlStreamWriter.
-  - Qt's 'void QXmlStreamWriter::writeCurrentToken(const QXmlStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
   - Qt's 'QXmlStreamWriterPrivate *QXmlStreamWriter::d_func()': gives
     'QXmlStreamWriterPrivate', which has no cute class yet.
   - Qt's 'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const':
@@ -83,8 +83,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QXmlStreamWriter.
   - Each name of Qt's QXmlStreamWriter that has no cute function yet,
-    'd_func', 'writeCurrentToken', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'd_func', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QXmlStreamWriter, each a class in here as in
@@ -249,7 +249,7 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(bool)
-  def setAutoFormatting(self, a0: bool) -> None:
+  def setAutoFormatting(self, enable: bool) -> None:
     """
     Calls Qt's 'void QXmlStreamWriter::setAutoFormatting(bool a0)'.
 
@@ -259,12 +259,12 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QXmlStreamWriter::setAutoFormatting(bool a0)
     self.uglySide.call(
-        'ritual_ZN16QXmlStreamWriter17setAutoFormattingEb', a0,
+        'ritual_ZN16QXmlStreamWriter17setAutoFormattingEb', enable,
     )
 
   @overload(int)
@@ -924,6 +924,30 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         namespaceUri, name,
     )
 
+  @overload(QXmlStreamReader)
+  def writeCurrentToken(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void QXmlStreamWriter::writeCurrentToken(const
+    QXmlStreamReader &reader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamwriter.html#writeCurrentToken
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QXmlStreamWriter::writeCurrentToken(const QXmlStreamReader
+    #      &reader)
+    self.uglySide.call(
+        'ritual_ZN16QXmlStreamWriter17writeCurrentTokenERK16QXmlStreamReade'
+        'r',
+        self._addressOf(reader),
+    )
+
   @overload(str)
   def raiseError(self, message: str) -> None:
     """
@@ -956,15 +980,3 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
         "'QXmlStreamWriterPrivate', which has no cute class yet. Qt's "
         "'const QXmlStreamWriterPrivate *QXmlStreamWriter::d_func() const': "
         "gives 'QXmlStreamWriterPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def writeCurrentToken(*__, **_) -> Never:
-    """
-    Qt's 'void QXmlStreamWriter::writeCurrentToken(const QXmlStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamWriter.writeCurrentToken' has no cute function yet. "
-        "Qt's 'void QXmlStreamWriter::writeCurrentToken(const "
-        "QXmlStreamReader &reader)': takes a type Python has no way to hand "
-        "over yet.")

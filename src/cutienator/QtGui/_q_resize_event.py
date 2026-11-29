@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -39,13 +40,11 @@ class QResizeEvent(QEvent):
 
   Every function of Qt's QResizeEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'size', 'oldSize'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QResizeEvent::QResizeEvent(const QResizeEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QResizeEvent &QResizeEvent::operator=(const QResizeEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QResizeEvent::~QResizeEvent()': the destructor: Python never
@@ -167,6 +166,26 @@ class QResizeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QResizeEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QResizeEvent::QResizeEvent(const
+    QResizeEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresizeevent.html#QResizeEvent
+
+    Parameters
+    ----------
+
+    a0 : QResizeEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QResizeEvent::QResizeEvent(const QResizeEvent &a0)
+    self._noteCreation(QResizeEvent, lambda: Rituals.call(
+        'ritual_ZN12QResizeEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QSize, QSize)
   def __init__(self, size: QSize, oldSize: QSize) -> None:

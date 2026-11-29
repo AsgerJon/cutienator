@@ -7,6 +7,7 @@ QXmlSimpleReader binding of the Qt C++
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from . import QXmlReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from . import QXmlContentHandler, QXmlDTDHandler, QXmlDeclHandler
   from . import QXmlEntityResolver, QXmlErrorHandler, QXmlInputSource
@@ -50,7 +51,7 @@ class QXmlSimpleReader(QXmlReader):
   -----------
 
   Every function of Qt's QXmlSimpleReader that has a ritual and that Python
-  can call so far, 18 names in all: 'setFeature', 'hasFeature',
+  can call so far, 19 names in all: 'feature', 'setFeature', 'hasFeature',
   'hasProperty', 'setEntityResolver', 'entityResolver', 'setDTDHandler',
   'DTDHandler', 'setContentHandler', 'contentHandler', 'setErrorHandler',
   'errorHandler', 'setLexicalHandler', 'lexicalHandler', 'setDeclHandler',
@@ -62,10 +63,8 @@ class QXmlSimpleReader(QXmlReader):
 
   - Qt's 'QXmlSimpleReader::~QXmlSimpleReader()': the destructor: Python
     never removes a C++ QXmlSimpleReader.
-  - Qt's 'bool QXmlSimpleReader::feature(const QString &name, bool *ok)
-    const': takes a number to change where it is.
   - Qt's 'void *QXmlSimpleReader::property(const QString &name, bool *ok)
-    const': takes a number to change where it is.
+    const': gives 'void', which has no cute class yet.
   - Qt's 'void QXmlSimpleReader::setProperty(const QString &name, void
     *value)': names 'void', which has no cute class yet.
   - Qt's 'const QXmlSimpleReaderPrivate *QXmlSimpleReader::d_func() const':
@@ -138,6 +137,34 @@ class QXmlSimpleReader(QXmlReader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def feature(self, name: str) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QXmlSimpleReader::feature(const QString &name, bool *ok)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereader.html#feature
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK16QXmlSimpleReader7featureERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(str)
   def hasFeature(self, name: str) -> bool:

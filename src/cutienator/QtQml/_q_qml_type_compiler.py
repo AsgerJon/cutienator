@@ -64,8 +64,8 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlTypeCompiler::QQmlTypeCompiler(QQmlTypeLoader *typeLoader,
     QQmlTypeData *typeData, QmlIR::Document *document,
     QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache, const
-    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': takes a type
-    Python has no way to hand over yet.
+    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
   - Qt's 'QmlIR::Object *QQmlTypeCompiler::objectAt(int index)': takes in
     Python what 'const QmlIR::Object *QQmlTypeCompiler::objectAt(int index)
     const' takes.
@@ -589,8 +589,8 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlTypeCompiler::QQmlTypeCompiler(QQmlTypeLoader *typeLoader,
     QQmlTypeData *typeData, QmlIR::Document *document,
     QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache, const
-    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': takes a type
-    Python has no way to hand over yet.
+    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeCompiler.__init__' has no cute function yet. Qt's "
@@ -598,7 +598,8 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
         "QQmlTypeData *typeData, QmlIR::Document *document, "
         "QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache, "
         "const QV4::CompiledData::DependentTypesHasher &dependencyHasher)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QV4::CompiledData::DependentTypesHasher', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

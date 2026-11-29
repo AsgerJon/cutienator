@@ -308,7 +308,7 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
 
   @overload(THIS)
   @overload(NoneType)
-  def copyOriginals(self, a0: Optional[QQuickStateActionEvent]) -> None:
+  def copyOriginals(self, other: Optional[QQuickStateActionEvent]) -> None:
     """
     Calls Qt's 'void
     QQuickStateActionEvent::copyOriginals(QQuickStateActionEvent *a0)'.
@@ -319,7 +319,7 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickStateActionEvent]
+    other : Optional[QQuickStateActionEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -329,7 +329,7 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN22QQuickStateActionEvent13copyOriginalsEPS_'
     self._callAs(
         'QQuickStateActionEvent', ritual,
-        self._addressOf(a0, 'QQuickStateActionEvent'),
+        self._addressOf(other, 'QQuickStateActionEvent'),
     )
 
   def isRewindable(self) -> bool:

@@ -14,12 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QSSGRenderImage, QSSGRenderImageTexture
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderImage = WAIT['QSSGRenderImage']
+  QSSGRenderImageTexture = WAIT['QSSGRenderImageTexture']
 
 
 class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
@@ -34,15 +42,12 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderableImage yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRenderableImage yet. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const
-    QSSGRenderImage &inImageNode, const QSSGRenderImageTexture &inTexture)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSSGRenderableImage::~QSSGRenderableImage()': the destructor:
     Python removes its C++ QSSGRenderableImage by it, and has no other use
     for it.
@@ -59,9 +64,6 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRenderableImage back gives a copy the ritual made
     for Python, in a new cute QSSGRenderableImage.
-  - Each name of Qt's QSSGRenderableImage that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderableImage, each a class in here as
@@ -139,18 +141,45 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(Type, QSSGRenderImage, QSSGRenderImageTexture)
+  def __init__(
+      self,
+      inMapType: Type,
+      inImageNode: QSSGRenderImage,
+      inTexture: QSSGRenderImageTexture,
+  ) -> None:
     """
-    Qt's 'QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const
-    QSSGRenderImage &inImageNode, const QSSGRenderImageTexture &inTexture)':
-    takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const
+    QSSGRenderImage &inImageNode, const QSSGRenderImageTexture &inTexture)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderableimage.html#QSSGRenderableImage
+
+    Parameters
+    ----------
+
+    inMapType : Type
+      Passed on as its number.
+
+    inImageNode : QSSGRenderImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inTexture : QSSGRenderImageTexture
+      Passed on as a value: Qt reads the C++ QSSGRenderImageTexture, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGRenderableImage.__init__' has no cute function yet. Qt's "
-        "'QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const "
-        "QSSGRenderImage &inImageNode, const QSSGRenderImageTexture "
-        "&inTexture)': takes a type Python has no way to hand over yet.")
+    #  QSSGRenderableImage::QSSGRenderableImage(Type inMapType, const
+    #      QSSGRenderImage &inImageNode, const QSSGRenderImageTexture
+    #      &inTexture)
+    self._noteCreation(QSSGRenderableImage, lambda: Rituals.call(
+        'ritual_ZN19QSSGRenderableImageC1ENS_4TypeERK15QSSGRenderImageRK22Q'
+        'SSGRenderImageTexture',
+        inMapType.value, self._addressOf(inImageNode),
+        self._valueOf(inTexture),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

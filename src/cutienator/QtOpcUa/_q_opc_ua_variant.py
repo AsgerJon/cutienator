@@ -40,8 +40,9 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaVariant that has a ritual and that Python can
-  call so far, 6 names in all: 'value', 'setValue', 'type', 'isArray',
-  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 7 names in all: 'swap', 'value', 'setValue', 'type',
+  'isArray', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +52,6 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     hand over yet.
   - Qt's 'QOpcUaVariant::~QOpcUaVariant()': the destructor: Python removes
     its C++ QOpcUaVariant by it, and has no other use for it.
-  - Qt's 'void QOpcUaVariant::swap(QOpcUaVariant &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QOpcUaVariant &QOpcUaVariant::operator=(QOpcUaVariant &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpcUaVariant::QOpcUaVariant(QOpcUaVariant &&other)': takes a type
@@ -60,12 +59,12 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaVariant &QOpcUaVariant::operator=(const QOpcUaVariant &rhs)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'void QOpcUaVariant::setValue(ValueType type, const QVariant &value,
-    const QList<qint32> &arrayDimensions)': takes a type Python has no way to
-    hand over yet.
+    const QList<qint32> &arrayDimensions)': names 'QList<qint32>', which has
+    no cute class yet.
   - Qt's 'QList<qint32> QOpcUaVariant::arrayDimensions() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QOpcUaVariant::setArrayDimensions(const QList<qint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<qint32>', which has no cute class yet.
   - Qt's 'QVariant QOpcUaVariant::operator QVariant() const': an operator
     Python has no name for.
 
@@ -82,8 +81,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaVariant back gives a copy the ritual made for
     Python, in a new cute QOpcUaVariant.
   - Each name of Qt's QOpcUaVariant that has no cute function yet,
-    'arrayDimensions', 'setArrayDimensions', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'arrayDimensions', 'setArrayDimensions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaVariant, each a class in here as in
@@ -373,6 +372,25 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaVariant) -> None:
+    """
+    Calls Qt's 'void QOpcUaVariant::swap(QOpcUaVariant &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaVariant::swap(QOpcUaVariant &other)
+    self.uglySide.call(
+        'ritual_ZN13QOpcUaVariant4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def arrayDimensions(*__, **_) -> Never:
     """
@@ -388,21 +406,10 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   def setArrayDimensions(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaVariant::setArrayDimensions(const QList<qint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<qint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaVariant.setArrayDimensions' has no cute function yet. Qt's "
         "'void QOpcUaVariant::setArrayDimensions(const QList<qint32> "
-        "&arrayDimensions)': takes a type Python has no way to hand over "
+        "&arrayDimensions)': names 'QList<qint32>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaVariant::swap(QOpcUaVariant &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaVariant.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaVariant::swap(QOpcUaVariant &other)': takes a type Python "
-        "has no way to hand over yet.")

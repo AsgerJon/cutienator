@@ -13,6 +13,7 @@ qdesigner_internal::DesignerMetaFlags binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
@@ -39,15 +40,13 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::DesignerMetaFlags that has a
-  ritual and that Python can call so far, 2 names in all: 'flags',
-  'messageParseFailed'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  ritual and that Python can call so far, 3 names in all: 'flags',
+  'messageParseFailed', 'parseFlags'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int qdesigner_internal::DesignerMetaFlags::parseFlags(const QString
-    &s, bool *ok) const': takes a number to change where it is.
   - Qt's 'qdesigner_internal::DesignerMetaFlags::~DesignerMetaFlags()': the
     destructor: Python removes its C++ qdesigner_internal::DesignerMetaFlags
     by it, and has no other use for it.
@@ -72,7 +71,7 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
     copy the ritual made for Python, in a new cute
     qdesigner_internal::DesignerMetaFlags.
   - Each name of Qt's qdesigner_internal::DesignerMetaFlags that has no cute
-    function yet, 'parseFlags', 'toString', holds a function that raises
+    function yet, 'toString', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -164,6 +163,37 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
         s,
     )
 
+  @overload(str)
+  def parseFlags(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int qdesigner_internal::DesignerMetaFlags::parseFlags(const
+    QString &s, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-designermetaflags.html
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int qdesigner_internal::DesignerMetaFlags::parseFlags(const QString
+    #      &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal17DesignerMetaFlags10parseFlagsERK7Q'
+        'StringPb',
+        s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,18 +275,6 @@ class DesignerMetaFlags(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def parseFlags(*__, **_) -> Never:
-    """
-    Qt's 'int qdesigner_internal::DesignerMetaFlags::parseFlags(const QString
-    &s, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.DesignerMetaFlags.parseFlags' has no cute "
-        "function yet. Qt's 'int "
-        "qdesigner_internal::DesignerMetaFlags::parseFlags(const QString "
-        "&s, bool *ok) const': takes a number to change where it is.")
 
   @staticmethod
   def toString(*__, **_) -> Never:

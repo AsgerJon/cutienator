@@ -59,8 +59,7 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 11 names in all: 'q_func', 'teardown',
   'isValid', 'get', 'setPosePositionAndRotation', 'registerController',
   'unregisterController', 'isPoseInUse', 'leftHandInput', 'rightHandInput',
-  'setupHandModel'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'setupHandModel'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +67,6 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQuick3DXrInputManager
     *QQuick3DXrInputManagerPrivate::q_func() const': takes in Python what
     'QQuick3DXrInputManager *QQuick3DXrInputManagerPrivate::q_func()' takes.
-  - Qt's 'QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(
-    QQuick3DXrInputManager &manager)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQuick3DXrInputManagerPrivate::~QQuick3DXrInputManagerPrivate()':
     the destructor: Python removes its C++ QQuick3DXrInputManagerPrivate by
     it, and has no other use for it.
@@ -94,10 +90,9 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuick3DXrInputManagerPrivate back gives a copy the
     ritual made for Python, in a new cute QQuick3DXrInputManagerPrivate.
   - Each name of Qt's QQuick3DXrInputManagerPrivate that has no cute function
-    yet, '__init__', 'getPokeJointIndex', 'initHandtracking',
-    'prepareHandtracking', 'processSpatialEvents', 'updateHandtracking',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, 'getPokeJointIndex', 'initHandtracking', 'prepareHandtracking',
+    'processSpatialEvents', 'updateHandtracking', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,19 +284,30 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuick3DXrInputManager)
+  def __init__(self, manager: QQuick3DXrInputManager) -> None:
     """
-    Qt's 'QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(
-    QQuick3DXrInputManager &manager)': takes a type Python has no way to hand
-    over yet.
+    Notes what was given, for Qt's
+    'QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(
+    QQuick3DXrInputManager &manager)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrinputmanagerprivate.html
+
+    Parameters
+    ----------
+
+    manager : QQuick3DXrInputManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QQuick3DXrInputManagerPrivate.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(QQuic"
-        "k3DXrInputManager &manager)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(
+    #      QQuick3DXrInputManager &manager)
+    self._noteCreation(QQuick3DXrInputManagerPrivate, lambda: Rituals.call(
+        'ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputManag'
+        'er',
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

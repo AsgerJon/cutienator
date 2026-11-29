@@ -7,6 +7,7 @@ QQuickItem binding of the Qt C++
 #  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,14 +20,14 @@ from ..QtCore import Qt, QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QPointF, QRectF, QSize, QSizeF
   from ..QtCore import QVariant
   from ..QtGui import QCursor, QDragEnterEvent, QDragLeaveEvent
   from ..QtGui import QDragMoveEvent, QDropEvent, QFocusEvent, QHoverEvent
   from ..QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent, QTouchEvent
-  from ..QtGui import QWheelEvent
+  from ..QtGui import QTransform, QWheelEvent
   from ..QtQml import QJSValue, QQmlV4Function
   from . import QQuickItemPrivate, QQuickWindow, QSGNode, QSGTextureProvider
 else:
@@ -47,6 +48,7 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPointF = WAIT['QPointF']
   QQmlV4Function = WAIT['QQmlV4Function']
+  QQuickItemPrivate = WAIT['QQuickItemPrivate']
   QQuickWindow = WAIT['QQuickWindow']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
@@ -74,7 +76,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickItem that has a ritual and that Python can
-  call so far, 181 names in all: 'metaObject', 'tr', 'window', 'parentItem',
+  call so far, 182 names in all: 'metaObject', 'tr', 'window', 'parentItem',
   'setParentItem', 'stackBefore', 'stackAfter', 'childrenRect', 'childItems',
   'clip', 'setClip', 'state', 'setState', 'baselineOffset',
   'setBaselineOffset', 'x', 'y', 'position', 'setX', 'setY', 'setPosition',
@@ -95,9 +97,9 @@ class QQuickItem(QObject, QQmlParserStatus):
   'setKeepMouseGrab', 'filtersChildMouseEvents',
   'setFiltersChildMouseEvents', 'ungrabTouchPoints', 'keepTouchGrab',
   'setKeepTouchGrab', 'grabToImage', 'contains', 'containmentMask',
-  'setContainmentMask', 'mapToScene', 'mapRectToItem', 'mapRectToScene',
-  'mapFromScene', 'mapRectFromItem', 'mapRectFromScene', 'polish',
-  'mapFromItem', 'mapToItem', 'mapFromGlobal', 'mapToGlobal',
+  'setContainmentMask', 'itemTransform', 'mapToScene', 'mapRectToItem',
+  'mapRectToScene', 'mapFromScene', 'mapRectFromItem', 'mapRectFromScene',
+  'polish', 'mapFromItem', 'mapToItem', 'mapFromGlobal', 'mapToGlobal',
   'forceActiveFocus', 'nextItemInFocusChain', 'childAt', 'ensurePolished',
   'dumpItemTree', 'inputMethodQuery', 'isTextureProvider', 'textureProvider',
   'setMutabilityGroup', 'mutabilityGroup', 'update', 'childrenRectChanged',
@@ -119,7 +121,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'dragEnterEvent',
   'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'childMouseEventFilter',
   'updatePaintNode', 'releaseResources', 'updatePolish', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -140,14 +142,10 @@ class QQuickItem(QObject, QQmlParserStatus):
     has no way to take yet.
   - Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a type Python
     has no way to take yet.
-  - Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     QSize &targetSize)': gives a type Python has no way to take yet.
-  - Qt's 'QTransform QQuickItem::itemTransform(QQuickItem *a0, bool *a1)
-    const': takes a number to change where it is.
-  - Qt's 'QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
     between other classes, written inside this one.
   - Qt's 'const QQuickItemPrivate *QQuickItem::d_func() const': takes in
@@ -173,8 +171,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     and nothing reaches C++.
   - Each name of Qt's QQuickItem that has no cute function yet,
     'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY',
-    'grabTouchPoints', 'itemTransform', 'transform', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'grabTouchPoints', 'transform', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItem, each a class in here as in C++,
@@ -300,6 +298,13 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQuickItem::ItemChangeData'
+
+    #  What C++ makes a QQuickItem::ItemChangeData of, unasked, where a
+    #  QQuickItem::ItemChangeData is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQuickItem::ItemChangeData is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QQuickItem', 'QQuickWindow', 'float', 'bool',)
 
     #  Qt's '~QQuickItem::ItemChangeData()'. Naming it makes this a value
     #  class: Python owns every C++ QQuickItem::ItemChangeData behind a cute
@@ -622,6 +627,12 @@ class QQuickItem(QObject, QQmlParserStatus):
   __cast_rituals__ = {
       'QQmlParserStatus': 'ritual_cast_QQuickItem_QQmlParserStatus',
   }
+
+  #  What C++ makes a QQuickItem of, unasked, where a QQuickItem is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickItem is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItemPrivate',)
 
   #  A C++ QQuickItem Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1459,6 +1470,42 @@ class QQuickItem(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZNK10QQuickItem15containmentMaskEv')
     return QObject._cuteAt(address)
 
+  @overload(THIS)
+  @overload(NoneType)
+  def itemTransform(
+      self,
+      other: Optional[QQuickItem],
+  ) -> Tuple[QTransform, bool]:
+    """
+    Calls Qt's 'QTransform QQuickItem::itemTransform(QQuickItem *a0, bool
+    *a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#itemTransform
+
+    Parameters
+    ----------
+
+    other : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[QTransform, bool]
+      A new cute QTransform around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'ok'.
+    """
+    #  QTransform QQuickItem::itemTransform(QQuickItem *a0, bool *a1) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickItem13itemTransformEPS_Pb',
+        self._addressOf(other), ctypes.addressof(ok),
+    )
+    from ..QtGui import QTransform
+    given = QTransform._cuteOwning(address)
+    return given, ok.value
+
   @overload(QPointF)
   def mapToScene(self, point: QPointF) -> QPointF:
     """
@@ -1807,7 +1854,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(bool)
-  def setClip(self, a0: bool) -> None:
+  def setClip(self, c: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setClip(bool a0)'.
 
@@ -1816,14 +1863,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    c : bool
       Passed on as it is.
     """
     #  void QQuickItem::setClip(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem7setClipEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem7setClipEb', c)
 
   @overload(str)
-  def setState(self, a0: str) -> None:
+  def setState(self, state: str) -> None:
     """
     Calls Qt's 'void QQuickItem::setState(const QString &a0)'.
 
@@ -1832,14 +1879,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    state : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickItem::setState(const QString &a0)
-    self.uglySide.call('ritual_ZN10QQuickItem8setStateERK7QString', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem8setStateERK7QString', state)
 
   @overload(float)
-  def setBaselineOffset(self, a0: float) -> None:
+  def setBaselineOffset(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setBaselineOffset(qreal a0)'.
 
@@ -1848,14 +1895,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickItem::setBaselineOffset(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem17setBaselineOffsetEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem17setBaselineOffsetEd', offset)
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setX(qreal a0)'.
 
@@ -1864,14 +1911,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickItem::setX(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem4setXEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem4setXEd', v)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setY(qreal a0)'.
 
@@ -1880,14 +1927,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickItem::setY(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem4setYEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem4setYEd', v)
 
   @overload(QPointF)
-  def setPosition(self, a0: QPointF) -> None:
+  def setPosition(self, pos: QPointF) -> None:
     """
     Calls Qt's 'void QQuickItem::setPosition(const QPointF &a0)'.
 
@@ -1896,18 +1943,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
     #  void QQuickItem::setPosition(const QPointF &a0)
     self.uglySide.call(
         'ritual_ZN10QQuickItem11setPositionERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(pos, 'QPointF'),
     )
 
   @overload(float)
-  def setWidth(self, a0: float) -> None:
+  def setWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setWidth(qreal a0)'.
 
@@ -1916,14 +1963,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQuickItem::setWidth(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem8setWidthEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem8setWidthEd', w)
 
   @overload(float)
-  def setImplicitWidth(self, a0: float) -> None:
+  def setImplicitWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setImplicitWidth(qreal a0)'.
 
@@ -1932,14 +1979,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQuickItem::setImplicitWidth(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem16setImplicitWidthEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem16setImplicitWidthEd', w)
 
   @overload(float)
-  def setHeight(self, a0: float) -> None:
+  def setHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setHeight(qreal a0)'.
 
@@ -1948,14 +1995,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QQuickItem::setHeight(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem9setHeightEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem9setHeightEd', h)
 
   @overload(float)
-  def setImplicitHeight(self, a0: float) -> None:
+  def setImplicitHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setImplicitHeight(qreal a0)'.
 
@@ -1964,11 +2011,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QQuickItem::setImplicitHeight(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem17setImplicitHeightEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem17setImplicitHeightEd', h)
 
   @overload(QSizeF)
   def setSize(self, size: QSizeF) -> None:
@@ -1990,7 +2037,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(TransformOrigin)
-  def setTransformOrigin(self, a0: TransformOrigin) -> None:
+  def setTransformOrigin(self, origin: TransformOrigin) -> None:
     """
     Calls Qt's 'void QQuickItem::setTransformOrigin(TransformOrigin a0)'.
 
@@ -1999,17 +2046,17 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : TransformOrigin
+    origin : TransformOrigin
       Passed on as its number.
     """
     #  void QQuickItem::setTransformOrigin(TransformOrigin a0)
     self.uglySide.call(
         'ritual_ZN10QQuickItem18setTransformOriginENS_15TransformOriginE',
-        a0.value,
+        origin.value,
     )
 
   @overload(QPointF)
-  def setTransformOriginPoint(self, a0: QPointF) -> None:
+  def setTransformOriginPoint(self, point: QPointF) -> None:
     """
     Calls Qt's 'void QQuickItem::setTransformOriginPoint(const QPointF &a0)'.
 
@@ -2019,18 +2066,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QPointF
+    point : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
     #  void QQuickItem::setTransformOriginPoint(const QPointF &a0)
     self.uglySide.call(
         'ritual_ZN10QQuickItem23setTransformOriginPointERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(point, 'QPointF'),
     )
 
   @overload(float)
-  def setZ(self, a0: float) -> None:
+  def setZ(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setZ(qreal a0)'.
 
@@ -2039,14 +2086,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickItem::setZ(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem4setZEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem4setZEd', v)
 
   @overload(float)
-  def setRotation(self, a0: float) -> None:
+  def setRotation(self, r: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setRotation(qreal a0)'.
 
@@ -2055,14 +2102,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    r : float
       Passed on as it is.
     """
     #  void QQuickItem::setRotation(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem11setRotationEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem11setRotationEd', r)
 
   @overload(float)
-  def setScale(self, a0: float) -> None:
+  def setScale(self, s: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setScale(qreal a0)'.
 
@@ -2071,14 +2118,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    s : float
       Passed on as it is.
     """
     #  void QQuickItem::setScale(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem8setScaleEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem8setScaleEd', s)
 
   @overload(float)
-  def setOpacity(self, a0: float) -> None:
+  def setOpacity(self, newOpacity: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setOpacity(qreal a0)'.
 
@@ -2087,14 +2134,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    newOpacity : float
       Passed on as it is.
     """
     #  void QQuickItem::setOpacity(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickItem10setOpacityEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem10setOpacityEd', newOpacity)
 
   @overload(bool)
-  def setVisible(self, a0: bool) -> None:
+  def setVisible(self, v: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setVisible(bool a0)'.
 
@@ -2103,14 +2150,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    v : bool
       Passed on as it is.
     """
     #  void QQuickItem::setVisible(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem10setVisibleEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem10setVisibleEb', v)
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, e: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setEnabled(bool a0)'.
 
@@ -2119,14 +2166,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    e : bool
       Passed on as it is.
     """
     #  void QQuickItem::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem10setEnabledEb', e)
 
   @overload(bool)
-  def setSmooth(self, a0: bool) -> None:
+  def setSmooth(self, smooth: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setSmooth(bool a0)'.
 
@@ -2135,14 +2182,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    smooth : bool
       Passed on as it is.
     """
     #  void QQuickItem::setSmooth(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem9setSmoothEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem9setSmoothEb', smooth)
 
   @overload(bool)
-  def setActiveFocusOnTab(self, a0: bool) -> None:
+  def setActiveFocusOnTab(self, activeFocusOnTab: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setActiveFocusOnTab(bool a0)'.
 
@@ -2152,14 +2199,16 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    activeFocusOnTab : bool
       Passed on as it is.
     """
     #  void QQuickItem::setActiveFocusOnTab(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem19setActiveFocusOnTabEb', a0)
+    self.uglySide.call(
+        'ritual_ZN10QQuickItem19setActiveFocusOnTabEb', activeFocusOnTab,
+    )
 
   @overload(bool)
-  def setAntialiasing(self, a0: bool) -> None:
+  def setAntialiasing(self, aa: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setAntialiasing(bool a0)'.
 
@@ -2168,11 +2217,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    aa : bool
       Passed on as it is.
     """
     #  void QQuickItem::setAntialiasing(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem15setAntialiasingEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem15setAntialiasingEb', aa)
 
   @overload(Flag)
   @overload(Flag, bool)
@@ -2215,7 +2264,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(bool)
-  def setFocus(self, a0: bool) -> None:
+  def setFocus(self, focus: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setFocus(bool a0)'.
 
@@ -2224,11 +2273,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    focus : bool
       Passed on as it is.
     """
     #  void QQuickItem::setFocus(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem8setFocusEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem8setFocusEb', focus)
 
   @overload(bool, Qt.FocusReason)
   def setFocus(self, focus: bool, reason: Qt.FocusReason) -> None:
@@ -2352,7 +2401,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(bool)
-  def setKeepMouseGrab(self, a0: bool) -> None:
+  def setKeepMouseGrab(self, keep: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setKeepMouseGrab(bool a0)'.
 
@@ -2361,11 +2410,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    keep : bool
       Passed on as it is.
     """
     #  void QQuickItem::setKeepMouseGrab(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem16setKeepMouseGrabEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem16setKeepMouseGrabEb', keep)
 
   @overload(bool)
   def setFiltersChildMouseEvents(self, filter: bool) -> None:
@@ -2387,7 +2436,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(bool)
-  def setKeepTouchGrab(self, a0: bool) -> None:
+  def setKeepTouchGrab(self, keep: bool) -> None:
     """
     Calls Qt's 'void QQuickItem::setKeepTouchGrab(bool a0)'.
 
@@ -2396,11 +2445,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    keep : bool
       Passed on as it is.
     """
     #  void QQuickItem::setKeepTouchGrab(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickItem16setKeepTouchGrabEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickItem16setKeepTouchGrabEb', keep)
 
   @overload(QObject)
   @overload(NoneType)
@@ -2442,7 +2491,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     )
 
   @overload(float, float)
-  def setImplicitSize(self, a0: float, a1: float) -> None:
+  def setImplicitSize(self, w: float, h: float) -> None:
     """
     Calls Qt's 'void QQuickItem::setImplicitSize(qreal a0, qreal a1)'.
 
@@ -2451,14 +2500,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
 
-    a1 : float
+    h : float
       Passed on as it is.
     """
     #  void QQuickItem::setImplicitSize(qreal a0, qreal a1)
-    self.uglySide.call('ritual_ZN10QQuickItem15setImplicitSizeEdd', a0, a1)
+    self.uglySide.call('ritual_ZN10QQuickItem15setImplicitSizeEdd', w, h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2494,6 +2543,37 @@ class QQuickItem(QObject, QQmlParserStatus):
         'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent),
     ))
 
+  @overload(QQuickItemPrivate)
+  @overload(QQuickItemPrivate, THIS)
+  @overload(QQuickItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickItemPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickItem::QQuickItem(QQuickItemPrivate
+    &dd, QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#QQuickItem
+
+    Parameters
+    ----------
+
+    dd : QQuickItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickItem, lambda: Rituals.call(
+        'ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2516,7 +2596,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(THIS)
   @overload(NoneType)
-  def stackBefore(self, a0: Optional[QQuickItem]) -> None:
+  def stackBefore(self, sibling: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItem::stackBefore(const QQuickItem *a0)'.
 
@@ -2525,18 +2605,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    sibling : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItem::stackBefore(const QQuickItem *a0)
     self.uglySide.call(
-        'ritual_ZN10QQuickItem11stackBeforeEPKS_', self._addressOf(a0),
+        'ritual_ZN10QQuickItem11stackBeforeEPKS_', self._addressOf(sibling),
     )
 
   @overload(THIS)
   @overload(NoneType)
-  def stackAfter(self, a0: Optional[QQuickItem]) -> None:
+  def stackAfter(self, sibling: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItem::stackAfter(const QQuickItem *a0)'.
 
@@ -2545,13 +2625,13 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    sibling : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItem::stackAfter(const QQuickItem *a0)
     self.uglySide.call(
-        'ritual_ZN10QQuickItem10stackAfterEPKS_', self._addressOf(a0),
+        'ritual_ZN10QQuickItem10stackAfterEPKS_', self._addressOf(sibling),
     )
 
   def childrenRect(self) -> QRectF:
@@ -2679,7 +2759,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def mapFromItem(self, a0: Optional[QQmlV4Function]) -> None:
+  def mapFromItem(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQuickItem::mapFromItem(QQmlV4FunctionPtr a0) const'.
 
@@ -2688,14 +2768,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItem::mapFromItem(QQmlV4FunctionPtr a0) const
     self.uglySide.call(
         'ritual_ZNK10QQuickItem11mapFromItemEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(THIS, QPointF)
@@ -2866,7 +2946,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def mapToItem(self, a0: Optional[QQmlV4Function]) -> None:
+  def mapToItem(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQuickItem::mapToItem(QQmlV4FunctionPtr a0) const'.
 
@@ -2875,14 +2955,14 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItem::mapToItem(QQmlV4FunctionPtr a0) const
     self.uglySide.call(
         'ritual_ZNK10QQuickItem9mapToItemEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(THIS, QPointF)
@@ -3704,7 +3784,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, ev: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickItem::event(QEvent *a0)'.
 
@@ -3713,7 +3793,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3721,10 +3801,10 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(ItemChange, ItemChangeData)
-  def itemChange(self, a0: ItemChange, a1: ItemChangeData) -> None:
+  def itemChange(self, change: ItemChange, value: ItemChangeData) -> None:
     """
     Calls Qt's 'void QQuickItem::itemChange(ItemChange a0, const
     ItemChangeData &a1)'.
@@ -3734,10 +3814,10 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : ItemChange
+    change : ItemChange
       Passed on as its number.
 
-    a1 : ItemChangeData
+    value : ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -3749,7 +3829,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       ritual = (
           'ritual_own_ZN10QQuickItem10itemChangeENS_10ItemChangeERKNS_14Ite'
           'mChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QRectF, QRectF)
   def geometryChange(self, newGeometry: QRectF, oldGeometry: QRectF) -> None:
@@ -3873,7 +3953,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -3882,7 +3962,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    event : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3891,11 +3971,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN10QQuickItem16inputMethodEventEP17QInputMethodEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusInEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusInEvent(self, event: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::focusInEvent(QFocusEvent *a0)'.
 
@@ -3904,7 +3984,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    event : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3912,11 +3992,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem12focusInEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusOutEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusOutEvent(self, event: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::focusOutEvent(QFocusEvent *a0)'.
 
@@ -3925,7 +4005,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    event : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3933,7 +4013,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem13focusOutEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -4152,7 +4232,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   @overload(QDragEnterEvent)
   @overload(NoneType)
-  def dragEnterEvent(self, a0: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, event: Optional[QDragEnterEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::dragEnterEvent(QDragEnterEvent *a0)'.
 
@@ -4161,7 +4241,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QDragEnterEvent]
+    event : Optional[QDragEnterEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4169,11 +4249,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem14dragEnterEventEP15QDragEnterEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem14dragEnterEventEP15QDragEnterEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragMoveEvent)
   @overload(NoneType)
-  def dragMoveEvent(self, a0: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, event: Optional[QDragMoveEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::dragMoveEvent(QDragMoveEvent *a0)'.
 
@@ -4182,7 +4262,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QDragMoveEvent]
+    event : Optional[QDragMoveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4190,11 +4270,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragLeaveEvent)
   @overload(NoneType)
-  def dragLeaveEvent(self, a0: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, event: Optional[QDragLeaveEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::dragLeaveEvent(QDragLeaveEvent *a0)'.
 
@@ -4203,7 +4283,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QDragLeaveEvent]
+    event : Optional[QDragLeaveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4211,11 +4291,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDropEvent)
   @overload(NoneType)
-  def dropEvent(self, a0: Optional[QDropEvent]) -> None:
+  def dropEvent(self, event: Optional[QDropEvent]) -> None:
     """
     Calls Qt's 'void QQuickItem::dropEvent(QDropEvent *a0)'.
 
@@ -4224,7 +4304,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QDropEvent]
+    event : Optional[QDropEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4232,7 +4312,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN10QQuickItem9dropEventEP10QDropEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem9dropEventEP10QDropEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(THIS, QEvent)
   @overload(THIS, NoneType)
@@ -4240,8 +4320,8 @@ class QQuickItem(QObject, QQmlParserStatus):
   @overload(NoneType, NoneType)
   def childMouseEventFilter(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QEvent],
+      item: Optional[QQuickItem],
+      event: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickItem::childMouseEventFilter(QQuickItem *a0, QEvent
@@ -4253,11 +4333,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4266,7 +4346,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0), self._addressOf(a1),
+        ritual, self._addressOf(item), self._addressOf(event),
     )
 
   @overload(QSGNode, UpdatePaintNodeData)
@@ -4275,8 +4355,8 @@ class QQuickItem(QObject, QQmlParserStatus):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      updatePaintNodeData: Optional[UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickItem::updatePaintNode(QSGNode *a0,
@@ -4287,11 +4367,11 @@ class QQuickItem(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[UpdatePaintNodeData]
+    updatePaintNodeData : Optional[UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -4312,7 +4392,9 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_own_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19Update'
           'PaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual,
+        self._addressOf(oldNode, 'QSGNode'),
+        self._addressOf(updatePaintNodeData),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -4406,24 +4488,13 @@ class QQuickItem(QObject, QQmlParserStatus):
   @staticmethod
   def grabTouchPoints(*__, **_) -> Never:
     """
-    Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickItem.grabTouchPoints' has no cute function yet. Qt's 'void "
-        "QQuickItem::grabTouchPoints(const QList<int> &ids)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def itemTransform(*__, **_) -> Never:
-    """
-    Qt's 'QTransform QQuickItem::itemTransform(QQuickItem *a0, bool *a1)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickItem.itemTransform' has no cute function yet. Qt's "
-        "'QTransform QQuickItem::itemTransform(QQuickItem *a0, bool *a1) "
-        "const': takes a number to change where it is.")
+        "QQuickItem::grabTouchPoints(const QList<int> &ids)': names "
+        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def transform(*__, **_) -> Never:

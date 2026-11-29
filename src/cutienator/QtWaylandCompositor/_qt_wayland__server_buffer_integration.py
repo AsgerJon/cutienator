@@ -228,7 +228,10 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
-  def initializeHardware(self, a0: Optional[QWaylandCompositor]) -> bool:
+  def initializeHardware(
+      self,
+      compositor: Optional[QWaylandCompositor],
+  ) -> bool:
     """
     Calls Qt's 'bool
     QtWayland::ServerBufferIntegration::initializeHardware(QWaylandCompositor
@@ -240,7 +243,7 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QWaylandCompositor]
+    compositor : Optional[QWaylandCompositor]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -253,7 +256,7 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN9QtWayland23ServerBufferIntegration18initializeHard'
           'wareEP18QWaylandCompositor')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(compositor))
 
   @overload(QImage, QtWayland.ServerBuffer.Format)
   def createServerBufferFromImage(

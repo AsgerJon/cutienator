@@ -24,6 +24,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractFileIconProviderPrivate = WAIT['QAbstractFileIconProviderPrivate']
   QFileInfo = WAIT['QFileInfo']
 
 
@@ -37,16 +38,13 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAbstractFileIconProvider that has a ritual and that
   Python can call so far, 5 names in all: 'icon', 'type', 'setOptions',
-  'options', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'options', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFileIconProvider::~QAbstractFileIconProvider()': the
     destructor: Python never removes a C++ QAbstractFileIconProvider.
-  - Qt's 'QAbstractFileIconProvider::QAbstractFileIconProvider(
-    QAbstractFileIconProviderPrivate &dd)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'const QAbstractFileIconProviderPrivate
     *QAbstractFileIconProvider::d_func() const': takes in Python what
     'QAbstractFileIconProviderPrivate *QAbstractFileIconProvider::d_func()'
@@ -110,6 +108,12 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractFileIconProvider'
+
+  #  What C++ makes a QAbstractFileIconProvider of, unasked, where a
+  #  QAbstractFileIconProvider is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QAbstractFileIconProvider is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractFileIconProviderPrivate',)
 
   #  A C++ QAbstractFileIconProvider Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -225,7 +229,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     return QIcon._cuteOwning(address)
 
   @overload(QFileInfo)
-  def type(self, a0: QFileInfo) -> str:
+  def type(self, info: QFileInfo) -> str:
     """
     Calls Qt's 'QString QAbstractFileIconProvider::type(const QFileInfo &a0)
     const'.
@@ -236,7 +240,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFileInfo
+    info : QFileInfo
       Passed on as a value: Qt reads the C++ QFileInfo, which stays Python's
       own.
 
@@ -250,7 +254,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK25QAbstractFileIconProvider4typeERK9QFileInfo'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK25QAbstractFileIconProvider4typeERK9QFileInfo'
-    return self.uglySide.call(ritual, self._valueOf(a0))
+    return self.uglySide.call(ritual, self._valueOf(info))
 
   def options(self) -> Options:
     """
@@ -276,7 +280,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Options)
-  def setOptions(self, a0: Options) -> None:
+  def setOptions(self, options: Options) -> None:
     """
     Calls Qt's 'void QAbstractFileIconProvider::setOptions(Options a0)'.
 
@@ -286,7 +290,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Options
+    options : Options
       Passed on as its number.
     """
     #  void QAbstractFileIconProvider::setOptions(Options a0)
@@ -297,7 +301,7 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN25QAbstractFileIconProvider10setOptionsE6QFlagsINS_'
           '6OptionEE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, options.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,6 +328,31 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     #  QAbstractFileIconProvider::QAbstractFileIconProvider()
     self._noteCreation(QAbstractFileIconProvider, lambda: Rituals.call(
         'ritual_ZN25QAbstractFileIconProviderC1Ev',
+    ))
+
+  @overload(QAbstractFileIconProviderPrivate)
+  def __init__(self, dd: QAbstractFileIconProviderPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractFileIconProvider::QAbstractFileIconProvider(
+    QAbstractFileIconProviderPrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileiconprovider.html
+
+    Parameters
+    ----------
+
+    dd : QAbstractFileIconProviderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QAbstractFileIconProvider::QAbstractFileIconProvider(
+    #      QAbstractFileIconProviderPrivate &dd)
+    self._noteCreation(QAbstractFileIconProvider, lambda: Rituals.call(
+        'ritual_ZN25QAbstractFileIconProviderC1ER32QAbstractFileIconProvide'
+        'rPrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

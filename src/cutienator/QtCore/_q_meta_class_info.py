@@ -7,6 +7,7 @@ QMetaClassInfo binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -99,7 +100,7 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaClassInfo::name() const
     chars = self.uglySide.call('ritual_ZNK14QMetaClassInfo4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def value(self) -> Optional[str]:
     """
@@ -115,7 +116,7 @@ class QMetaClassInfo(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaClassInfo::value() const
     chars = self.uglySide.call('ritual_ZNK14QMetaClassInfo5valueEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def enclosingMetaObject(self) -> Optional[QMetaObject]:
     """

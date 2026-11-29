@@ -13,6 +13,7 @@ QOpenGLVertexArrayObjectHelper binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -44,15 +45,14 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLVertexArrayObjectHelper that has a ritual and
-  that Python can call so far, 5 names in all: 'initializeFromContext',
-  'vertexArrayObjectHelperForContext', 'isValid', 'glBindVertexArray',
-  'glIsVertexArray'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 6 names in all: 'initializeFromContext',
+  'vertexArrayObjectHelperForContext', 'isValid', 'glGenVertexArrays',
+  'glBindVertexArray', 'glIsVertexArray'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpenGLVertexArrayObjectHelper::glGenVertexArrays(GLsizei n,
-    GLuint *arrays) const': takes a number to change where it is.
   - Qt's 'void QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei
     n, const GLuint *arrays) const': names 'GLuint', which has no cute class
     yet.
@@ -74,8 +74,8 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QOpenGLVertexArrayObjectHelper.
   - Each name of Qt's QOpenGLVertexArrayObjectHelper that has no cute
-    function yet, 'glDeleteVertexArrays', 'glGenVertexArrays', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'glDeleteVertexArrays', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +261,37 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  def glGenVertexArrays(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLVertexArrayObjectHelper::glGenVertexArrays(GLsizei n, GLuint
+    *arrays) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglvertexarrayobjecthelper.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'arrays', in that order.
+    """
+    #  void QOpenGLVertexArrayObjectHelper::glGenVertexArrays(GLsizei n,
+    #      GLuint *arrays) const
+    arrays = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZNK30QOpenGLVertexArrayObjectHelper17glGenVertexArraysEiPj',
+        n, ctypes.addressof(arrays),
+    )
+    return arrays.value
+
+  @overload(int)
   def glBindVertexArray(self, array: int) -> None:
     """
     Calls Qt's 'void QOpenGLVertexArrayObjectHelper::glBindVertexArray(GLuint
@@ -295,15 +326,3 @@ class QOpenGLVertexArrayObjectHelper(CuteMixin, metaclass=MetaCute):
         "QOpenGLVertexArrayObjectHelper::glDeleteVertexArrays(GLsizei n, "
         "const GLuint *arrays) const': names 'GLuint', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def glGenVertexArrays(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLVertexArrayObjectHelper::glGenVertexArrays(GLsizei n,
-    GLuint *arrays) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLVertexArrayObjectHelper.glGenVertexArrays' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLVertexArrayObjectHelper::glGenVertexArrays(GLsizei n, "
-        "GLuint *arrays) const': takes a number to change where it is.")

@@ -70,6 +70,12 @@ class QQuickDefaultClipNode(QSGClipNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDefaultClipNode'
 
+  #  What C++ makes a QQuickDefaultClipNode of, unasked, where a
+  #  QQuickDefaultClipNode is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickDefaultClipNode is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRectF',)
+
   #  The functions Qt calls itself that QQuickDefaultClipNode is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -125,7 +131,7 @@ class QQuickDefaultClipNode(QSGClipNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
-  def setRect(self, a0: QRectF) -> None:
+  def setRect(self, rect: QRectF) -> None:
     """
     Calls Qt's 'void QQuickDefaultClipNode::setRect(const QRectF &a0)'.
 
@@ -134,14 +140,14 @@ class QQuickDefaultClipNode(QSGClipNode):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
     #  void QQuickDefaultClipNode::setRect(const QRectF &a0)
     self.uglySide.call(
         'ritual_ZN21QQuickDefaultClipNode7setRectERK6QRectF',
-        self._valueOf(a0),
+        self._valueOf(rect),
     )
 
   @overload(float)
@@ -176,7 +182,7 @@ class QQuickDefaultClipNode(QSGClipNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
-  def __init__(self, a0: QRectF) -> None:
+  def __init__(self, rect: QRectF) -> None:
     """
     Notes what was given, for Qt's
     'QQuickDefaultClipNode::QQuickDefaultClipNode(const QRectF &a0)', which
@@ -188,13 +194,13 @@ class QQuickDefaultClipNode(QSGClipNode):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
     #  QQuickDefaultClipNode::QQuickDefaultClipNode(const QRectF &a0)
     self._noteCreation(QQuickDefaultClipNode, lambda: Rituals.call(
-        'ritual_ZN21QQuickDefaultClipNodeC1ERK6QRectF', self._valueOf(a0),
+        'ritual_ZN21QQuickDefaultClipNodeC1ERK6QRectF', self._valueOf(rect),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

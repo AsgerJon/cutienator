@@ -55,7 +55,7 @@ class UniformBlockValueBuilder(CuteMixin, metaclass=MetaCute):
     'Qt3DRender::Render::UniformBlockValueBuilder::UniformBlockValueBuilder(
     const std::vector<int> &uniformNamesIds, ShaderDataManager
     *shaderDataManager, TextureManager *textureManager, const Matrix4x4
-    &matrix)': takes a type Python has no way to hand over yet.
+    &matrix)': names 'std::vector<int>', which has no cute class yet.
   - Qt's
     'Qt3DRender::Render::UniformBlockValueBuilder::~UniformBlockValueBuilder(
     )': the destructor: Python removes its C++
@@ -134,7 +134,7 @@ class UniformBlockValueBuilder(CuteMixin, metaclass=MetaCute):
     'Qt3DRender::Render::UniformBlockValueBuilder::UniformBlockValueBuilder(
     const std::vector<int> &uniformNamesIds, ShaderDataManager
     *shaderDataManager, TextureManager *textureManager, const Matrix4x4
-    &matrix)': takes a type Python has no way to hand over yet.
+    &matrix)': names 'std::vector<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.UniformBlockValueBuilder.__init__' has no cute "
@@ -142,8 +142,8 @@ class UniformBlockValueBuilder(CuteMixin, metaclass=MetaCute):
         "'Qt3DRender::Render::UniformBlockValueBuilder::UniformBlockValueBui"
         "lder(const std::vector<int> &uniformNamesIds, ShaderDataManager "
         "*shaderDataManager, TextureManager *textureManager, const "
-        "Matrix4x4 &matrix)': takes a type Python has no way to hand over "
-        "yet.")
+        "Matrix4x4 &matrix)': names 'std::vector<int>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

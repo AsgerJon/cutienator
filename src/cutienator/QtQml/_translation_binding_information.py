@@ -45,8 +45,9 @@ class TranslationBindingInformation(CuteMixin, metaclass=MetaCute):
     TranslationBindingInformation::create(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
     QV4::CompiledData::Binding *binding, QObject *scopeObject,
-    QQmlRefPointer<QQmlContextData> ctxt)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> ctxt)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'TranslationBindingInformation::~TranslationBindingInformation()':
     the destructor: Python removes its C++ TranslationBindingInformation by
     it, and has no other use for it.
@@ -140,8 +141,9 @@ class TranslationBindingInformation(CuteMixin, metaclass=MetaCute):
     TranslationBindingInformation::create(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
     QV4::CompiledData::Binding *binding, QObject *scopeObject,
-    QQmlRefPointer<QQmlContextData> ctxt)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> ctxt)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'TranslationBindingInformation.create' has no cute function yet. "
@@ -149,5 +151,6 @@ class TranslationBindingInformation(CuteMixin, metaclass=MetaCute):
         "TranslationBindingInformation::create(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
         "const QV4::CompiledData::Binding *binding, QObject *scopeObject, "
-        "QQmlRefPointer<QQmlContextData> ctxt)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> ctxt)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")

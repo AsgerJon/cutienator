@@ -44,7 +44,7 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   and that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'axisCount', 'buttonCount', 'axisNames', 'buttonNames', 'axisIdentifier',
   'buttonIdentifier', 'addAxisSetting', 'removeAxisSetting', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +60,6 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   - Qt's 'QList<QAxisSetting *>
     Qt3DInput::QAbstractPhysicalDevice::axisSettings() const': gives a type
     Python has no way to take yet.
-  - Qt's 'Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
-    QAbstractPhysicalDevicePrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QAbstractPhysicalDevicePrivate
     *Qt3DInput::QAbstractPhysicalDevice::d_func() const': takes in Python
     what 'QAbstractPhysicalDevicePrivate
@@ -148,6 +145,13 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractPhysicalDevice'
+
+  #  What C++ makes a Qt3DInput::QAbstractPhysicalDevice of, unasked, where a
+  #  Qt3DInput::QAbstractPhysicalDevice is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DInput::QAbstractPhysicalDevice is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DInput.QAbstractPhysicalDevicePrivate',)
 
   #  A C++ Qt3DInput::QAbstractPhysicalDevice Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -399,6 +403,42 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
     self._noteCreation(QAbstractPhysicalDevice, lambda: Rituals.call(
         'ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'])
+  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DInput.QAbstractPhysicalDevicePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
+    QAbstractPhysicalDevicePrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevice.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QAbstractPhysicalDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
+    #      QAbstractPhysicalDevicePrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractPhysicalDevice, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1ERNS_30QAbstractPhys'
+        'icalDevicePrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

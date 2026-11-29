@@ -58,11 +58,13 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'const std::vector<std::unique_ptr<QQmlTreeRow>>
-    &QQmlTreeRow::children() const': gives a type Python has no way to take
-    yet.
+    &QQmlTreeRow::children() const': gives
+    'std::vector<std::unique_ptr<QQmlTreeRow>>', which has no cute class yet.
   - Qt's 'void
     QQmlTreeRow::removeChild(std::vector<std::unique_ptr<QQmlTreeRow>>::
-    const_iterator &child)': takes a type Python has no way to hand over yet.
+    const_iterator &child)': names
+    'std::vector<std::unique_ptr<QQmlTreeRow>>::const_iterator', which has no
+    cute class yet.
   - Qt's 'std::unique_ptr<QQmlTreeRow> QQmlTreeRow::takeChild(int i)': gives
     a type Python has no way to take yet.
   - Qt's 'QQmlTreeRow::~QQmlTreeRow()': the destructor: Python removes its
@@ -510,13 +512,14 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
   def children(*__, **_) -> Never:
     """
     Qt's 'const std::vector<std::unique_ptr<QQmlTreeRow>>
-    &QQmlTreeRow::children() const': gives a type Python has no way to take
-    yet.
+    &QQmlTreeRow::children() const': gives
+    'std::vector<std::unique_ptr<QQmlTreeRow>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTreeRow.children' has no cute function yet. Qt's 'const "
         "std::vector<std::unique_ptr<QQmlTreeRow>> &QQmlTreeRow::children() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'std::vector<std::unique_ptr<QQmlTreeRow>>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def insertChild(*__, **_) -> Never:
@@ -538,13 +541,16 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     QQmlTreeRow::removeChild(std::vector<std::unique_ptr<QQmlTreeRow>>::
-    const_iterator &child)': takes a type Python has no way to hand over yet.
+    const_iterator &child)': names
+    'std::vector<std::unique_ptr<QQmlTreeRow>>::const_iterator', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTreeRow.removeChild' has no cute function yet. Qt's 'void "
         "QQmlTreeRow::removeChild(std::vector<std::unique_ptr<QQmlTreeRow>>:"
-        ":const_iterator &child)': takes a type Python has no way to hand "
-        "over yet.")
+        ":const_iterator &child)': names "
+        "'std::vector<std::unique_ptr<QQmlTreeRow>>::const_iterator', which "
+        "has no cute class yet.")
 
   @staticmethod
   def takeChild(*__, **_) -> Never:

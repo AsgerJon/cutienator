@@ -20,12 +20,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QColor, QRhiCommandBuffer
-  from . import QCanvasPainter
+  from . import QCanvasOffscreenCanvas, QCanvasPainter
   from ..QtWidgets import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
   QCanvasPainter = WAIT['QCanvasPainter']
   QColor = WAIT['QColor']
   QEvent = WAIT['QEvent']
@@ -46,11 +47,11 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterWidget that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'fillColor',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'fillColor',
   'setFillColor', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'graphicsResourcesInvalidated',
-  'initialize', 'render', 'releaseResources', 'event', 'endCanvasPainting'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'initialize', 'render', 'releaseResources', 'event', 'beginCanvasPainting',
+  'endCanvasPainting'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +62,6 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QCanvasPainterWidget::~QCanvasPainterWidget()': the destructor:
     Python never removes a C++ QCanvasPainterWidget.
-  - Qt's 'void
-    QCanvasPainterWidget::beginCanvasPainting(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
   - Qt's 'QCanvasPainterWidgetPrivate *QCanvasPainterWidget::d_func()': gives
     'QCanvasPainterWidgetPrivate', which has no cute class yet.
   - Qt's 'const QCanvasPainterWidgetPrivate *QCanvasPainterWidget::d_func()
@@ -93,8 +91,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCanvasPainterWidget that has no cute function yet,
-    'beginCanvasPainting', 'grabCanvas', 'grabCanvasImpl', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'grabCanvas', 'grabCanvasImpl', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,6 +525,31 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN20QCanvasPainterWidget5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
+  @overload(QCanvasOffscreenCanvas)
+  def beginCanvasPainting(self, canvas: QCanvasOffscreenCanvas) -> None:
+    """
+    Calls Qt's 'void
+    QCanvasPainterWidget::beginCanvasPainting(QCanvasOffscreenCanvas
+    &canvas)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterwidget.html#beginCanvasPainting
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasPainterWidget::beginCanvasPainting(QCanvasOffscreenCanvas
+    #      &canvas)
+    self.uglySide.call(
+        'ritual_ZN20QCanvasPainterWidget19beginCanvasPaintingER22QCanvasOff'
+        'screenCanvas',
+        self._addressOf(canvas),
+    )
+
   def endCanvasPainting(self) -> None:
     """
     Calls Qt's 'void QCanvasPainterWidget::endCanvasPainting()'.
@@ -538,19 +561,6 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QCanvasPainterWidget17endCanvasPaintingEv',
     )
-
-  @staticmethod
-  def beginCanvasPainting(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QCanvasPainterWidget::beginCanvasPainting(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPainterWidget.beginCanvasPainting' has no cute function "
-        "yet. Qt's 'void "
-        "QCanvasPainterWidget::beginCanvasPainting(QCanvasOffscreenCanvas "
-        "&canvas)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def grabCanvas(*__, **_) -> Never:

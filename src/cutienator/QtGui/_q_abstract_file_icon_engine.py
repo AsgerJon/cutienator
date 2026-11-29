@@ -232,7 +232,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
       self,
       size: QSize,
       mode: QIcon.Mode,
-      a2: QIcon.State,
+      state: QIcon.State,
   ) -> QPixmap:
     """
     Calls Qt's 'QPixmap QAbstractFileIconEngine::pixmap(const QSize &size,
@@ -250,7 +250,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
     mode : QIcon.Mode
       Passed on as its number.
 
-    a2 : QIcon.State
+    state : QIcon.State
       Passed on as its number.
 
     Returns
@@ -269,7 +269,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
           'ritual_own_ZN23QAbstractFileIconEngine6pixmapERK5QSizeN5QIcon4Mo'
           'deENS3_5StateE')
     address = self.uglySide.call(
-        ritual, self._valueOf(size), mode.value, a2.value,
+        ritual, self._valueOf(size), mode.value, state.value,
     )
     from . import QPixmap
     return QPixmap._cuteOwning(address)
@@ -279,7 +279,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
       self,
       size: QSize,
       mode: QIcon.Mode,
-      a2: QIcon.State,
+      state: QIcon.State,
       scale: float,
   ) -> QPixmap:
     """
@@ -298,7 +298,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
     mode : QIcon.Mode
       Passed on as its number.
 
-    a2 : QIcon.State
+    state : QIcon.State
       Passed on as its number.
 
     scale : float
@@ -320,7 +320,7 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
           'ritual_own_ZN23QAbstractFileIconEngine12scaledPixmapERK5QSizeN5Q'
           'Icon4ModeENS3_5StateEd')
     address = self.uglySide.call(
-        ritual, self._valueOf(size), mode.value, a2.value, scale,
+        ritual, self._valueOf(size), mode.value, state.value, scale,
     )
     from . import QPixmap
     return QPixmap._cuteOwning(address)

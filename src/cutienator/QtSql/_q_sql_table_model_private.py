@@ -103,10 +103,10 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     -----------
 
     Every function of Qt's QSqlTableModelPrivate::ModifiedRow that has a
-    ritual and that Python can call so far, 8 names in all: 'rec',
+    ritual and that Python can call so far, 10 names in all: 'rec', 'recRef',
     'setValue', 'submitted', 'setSubmitted', 'refresh', 'insert', 'revert',
-    'primaryValues'. None can be made from Python: one comes out of a
-    function of another class that gives one back.
+    'primaryValues', 'setGenerated'. None can be made from Python: one comes
+    out of a function of another class that gives one back.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -118,10 +118,6 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       enum 'QSqlTableModelPrivate::Op', whose class cannot be named here.
     - Qt's 'void QSqlTableModelPrivate::ModifiedRow::setOp(Op o)': names the
       enum 'QSqlTableModelPrivate::Op', whose class cannot be named here.
-    - Qt's 'QSqlRecord &QSqlTableModelPrivate::ModifiedRow::recRef()': gives
-      a type Python has no way to take yet.
-    - Qt's 'void QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord
-      &r, bool g)': takes a type Python has no way to hand over yet.
     - Qt's 'QSqlTableModelPrivate::ModifiedRow::~ModifiedRow()': the
       destructor: Python removes its C++ QSqlTableModelPrivate::ModifiedRow
       by it, and has no other use for it.
@@ -140,9 +136,8 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       copy the ritual made for Python, in a new cute
       QSqlTableModelPrivate::ModifiedRow.
     - Each name of Qt's QSqlTableModelPrivate::ModifiedRow that has no cute
-      function yet, '__init__', 'op', 'recRef', 'setGenerated', 'setOp',
-      holds a function that raises 'NotImplementedError', and its docstring
-      says why.
+      function yet, '__init__', 'op', 'setOp', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -155,6 +150,35 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    @overload(QSqlRecord, bool)
+    def setGenerated(r: QSqlRecord, g: bool) -> None:
+      """
+      Calls Qt's 'void
+      QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord &r, bool
+      g)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsqltablemodelprivate-modifiedrow.html
+
+      Parameters
+      ----------
+
+      r : QSqlRecord
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      g : bool
+        Passed on as it is.
+      """
+      #  void QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord &r,
+      #      bool g)
+      Rituals.call(
+          'ritual_ZN21QSqlTableModelPrivate11ModifiedRow12setGeneratedER10Q'
+          'SqlRecordb',
+          CuteMixin._addressOf(r), g,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,6 +373,27 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def recRef(self) -> Optional[QSqlRecord]:
+      """
+      Calls Qt's 'QSqlRecord &QSqlTableModelPrivate::ModifiedRow::recRef()'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsqltablemodelprivate-modifiedrow.html#recRef
+
+      Returns
+      -------
+
+      Optional[QSqlRecord]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  QSqlRecord &QSqlTableModelPrivate::ModifiedRow::recRef()
+      address = self.uglySide.call(
+          'ritual_ZN21QSqlTableModelPrivate11ModifiedRow6recRefEv',
+      )
+      from . import QSqlRecord
+      return QSqlRecord._cuteAt(address)
+
     @overload(bool, QSqlRecord)
     def refresh(self, exists: bool, newvals: QSqlRecord) -> None:
       """
@@ -399,30 +444,6 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
           "Qt's 'Op QSqlTableModelPrivate::ModifiedRow::op() const': gives "
           "the enum 'QSqlTableModelPrivate::Op', whose class cannot be "
           "named here.")
-
-    @staticmethod
-    def recRef(*__, **_) -> Never:
-      """
-      Qt's 'QSqlRecord &QSqlTableModelPrivate::ModifiedRow::recRef()': gives
-      a type Python has no way to take yet.
-      """
-      raise NotImplementedError(
-          "'QSqlTableModelPrivate.ModifiedRow.recRef' has no cute function "
-          "yet. Qt's 'QSqlRecord "
-          "&QSqlTableModelPrivate::ModifiedRow::recRef()': gives a type "
-          "Python has no way to take yet.")
-
-    @staticmethod
-    def setGenerated(*__, **_) -> Never:
-      """
-      Qt's 'void QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord
-      &r, bool g)': takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QSqlTableModelPrivate.ModifiedRow.setGenerated' has no cute "
-          "function yet. Qt's 'void "
-          "QSqlTableModelPrivate::ModifiedRow::setGenerated(QSqlRecord &r, "
-          "bool g)': takes a type Python has no way to hand over yet.")
 
     @staticmethod
     def setOp(*__, **_) -> Never:

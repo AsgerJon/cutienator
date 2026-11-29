@@ -32,10 +32,11 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaTimeRange that has a ritual and that Python
-  can call so far, 15 names in all: 'detach', 'earliestTime', 'latestTime',
-  'isEmpty', 'isContinuous', 'contains', 'addInterval', 'addTimeRange',
-  'removeInterval', 'removeTimeRange', '__iadd__', '__isub__', 'clear',
-  '__eq__', '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  can call so far, 16 names in all: 'swap', 'detach', 'earliestTime',
+  'latestTime', 'isEmpty', 'isContinuous', 'contains', 'addInterval',
+  'addTimeRange', 'removeInterval', 'removeTimeRange', '__iadd__',
+  '__isub__', 'clear', '__eq__', '__ne__'. It can be made from Python, in 4
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +49,6 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QMediaTimeRange &QMediaTimeRange::operator=(QMediaTimeRange
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMediaTimeRange::swap(QMediaTimeRange &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QMediaTimeRange &QMediaTimeRange::operator=(const Interval &a0)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals()
@@ -68,8 +67,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   - A function giving a QMediaTimeRange back gives a copy the ritual made for
     Python, in a new cute QMediaTimeRange.
   - Each name of Qt's QMediaTimeRange that has no cute function yet,
-    'intervals', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'intervals', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QMediaTimeRange, each a class in here as in
@@ -390,6 +389,12 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaTimeRange'
+
+  #  What C++ makes a QMediaTimeRange of, unasked, where a QMediaTimeRange is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMediaTimeRange is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMediaTimeRange.Interval',)
 
   #  Qt's '~QMediaTimeRange()'. Naming it makes this a value class: Python
   #  owns every C++ QMediaTimeRange behind a cute one, and removes it by this
@@ -741,6 +746,25 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QMediaTimeRange) -> None:
+    """
+    Calls Qt's 'void QMediaTimeRange::swap(QMediaTimeRange &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediatimerange.html#swap
+
+    Parameters
+    ----------
+
+    other : QMediaTimeRange
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMediaTimeRange::swap(QMediaTimeRange &other)
+    self.uglySide.call(
+        'ritual_ZN15QMediaTimeRange4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QMediaTimeRange::detach()'.
@@ -792,7 +816,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(THIS)
-  def addTimeRange(self, a0: QMediaTimeRange) -> None:
+  def addTimeRange(self, range: QMediaTimeRange) -> None:
     """
     Calls Qt's 'void QMediaTimeRange::addTimeRange(const QMediaTimeRange
     &a0)'.
@@ -802,13 +826,14 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMediaTimeRange
+    range : QMediaTimeRange
       Passed on as a value: Qt reads the C++ QMediaTimeRange, which stays
       Python's own.
     """
     #  void QMediaTimeRange::addTimeRange(const QMediaTimeRange &a0)
     self.uglySide.call(
-        'ritual_ZN15QMediaTimeRange12addTimeRangeERKS_', self._valueOf(a0),
+        'ritual_ZN15QMediaTimeRange12addTimeRangeERKS_',
+        self._valueOf(range),
     )
 
   @overload(int, int)
@@ -857,7 +882,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(THIS)
-  def removeTimeRange(self, a0: QMediaTimeRange) -> None:
+  def removeTimeRange(self, range: QMediaTimeRange) -> None:
     """
     Calls Qt's 'void QMediaTimeRange::removeTimeRange(const QMediaTimeRange
     &a0)'.
@@ -868,14 +893,14 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMediaTimeRange
+    range : QMediaTimeRange
       Passed on as a value: Qt reads the C++ QMediaTimeRange, which stays
       Python's own.
     """
     #  void QMediaTimeRange::removeTimeRange(const QMediaTimeRange &a0)
     self.uglySide.call(
         'ritual_ZN15QMediaTimeRange15removeTimeRangeERKS_',
-        self._valueOf(a0),
+        self._valueOf(range),
     )
 
   def clear(self) -> None:
@@ -897,14 +922,3 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
         "'QMediaTimeRange.intervals' has no cute function yet. Qt's "
         "'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QMediaTimeRange::swap(QMediaTimeRange &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMediaTimeRange.swap' has no cute function yet. Qt's 'void "
-        "QMediaTimeRange::swap(QMediaTimeRange &other)': takes a type "
-        "Python has no way to hand over yet.")

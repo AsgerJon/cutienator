@@ -58,11 +58,11 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QColorTransferTable::QColorTransferTable(uint32_t size, const
-    QList<uint8_t> &table, Type type)': takes a type Python has no way to
-    hand over yet.
+    QList<uint8_t> &table, Type type)': names 'QList<uint8_t>', which has no
+    cute class yet.
   - Qt's 'QColorTransferTable::QColorTransferTable(uint32_t size, const
-    QList<uint16_t> &table, Type type)': takes a type Python has no way to
-    hand over yet.
+    QList<uint16_t> &table, Type type)': names 'QList<uint16_t>', which has
+    no cute class yet.
   - Qt's 'QColorTransferTable::~QColorTransferTable()': the destructor:
     Python removes its C++ QColorTransferTable by it, and has no other use
     for it.

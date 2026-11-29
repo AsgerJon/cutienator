@@ -18,15 +18,18 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSSGRenderImageTexture, QSSGRenderSkyMaterial
+  from . import QSSGRenderContextInterface, QSSGRenderImageTexture
+  from . import QSSGRenderSkyMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderSkyMaterial = WAIT['QSSGRenderSkyMaterial']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,16 +47,12 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderSkyMaterialManager that has a ritual and
   that Python can call so far, 4 names in all: 'releaseCachedResources',
-  'resolve', 'ensureEnvironmentMap', 'clearPrefilterCache'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'resolve', 'ensureEnvironmentMap', 'clearPrefilterCache'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QSSGRenderSkyMaterialManager::~QSSGRenderSkyMaterialManager()': the
     destructor: Python never removes a C++ QSSGRenderSkyMaterialManager.
 
@@ -76,9 +75,9 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderSkyMaterialManager.
   - Each name of Qt's QSSGRenderSkyMaterialManager that has no cute function
-    yet, '__init__', 'computeFrameState', 'deriveCycleState',
-    'ensureSharedResources', 'ensureTextures', 'initializeTailMips',
-    'renderEnvironmentCube', 'runEnvironmentMipChain', 'runPrefilterCycle',
+    yet, 'computeFrameState', 'deriveCycleState', 'ensureSharedResources',
+    'ensureTextures', 'initializeTailMips', 'renderEnvironmentCube',
+    'runEnvironmentMipChain', 'runPrefilterCycle',
     'validateAndUpdateCacheKey', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -123,19 +122,31 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderContextInterface)
+  def __init__(self, inContext: QSSGRenderContextInterface) -> None:
     """
-    Qt's 'QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const
+    QSSGRenderContextInterface &inContext)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderskymaterialmanager.html
+
+    Parameters
+    ----------
+
+    inContext : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGRenderSkyMaterialManager.__init__' has no cute function yet. "
-        "Qt's "
-        "'QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const "
-        "QSSGRenderContextInterface &inContext)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QSSGRenderSkyMaterialManager::QSSGRenderSkyMaterialManager(const
+    #      QSSGRenderContextInterface &inContext)
+    self._noteCreation(QSSGRenderSkyMaterialManager, lambda: Rituals.call(
+        'ritual_ZN28QSSGRenderSkyMaterialManagerC1ERK26QSSGRenderContextInt'
+        'erface',
+        self._addressOf(inContext),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -49,7 +49,8 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtTaskTree::QThreadFunctionBase::~QThreadFunctionBase()': the
     destructor: Python never removes a C++ QtTaskTree::QThreadFunctionBase.
   - Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const
-    QFuture<void> &future)': takes a type Python has no way to hand over yet.
+    QFuture<void> &future)': names 'QFuture<void>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -302,10 +303,11 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   def storeFuture(*__, **_) -> Never:
     """
     Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const
-    QFuture<void> &future)': takes a type Python has no way to hand over yet.
+    QFuture<void> &future)': names 'QFuture<void>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.QThreadFunctionBase.storeFuture' has no cute function "
         "yet. Qt's 'void QtTaskTree::QThreadFunctionBase::storeFuture(const "
-        "QFuture<void> &future)': takes a type Python has no way to hand "
-        "over yet.")
+        "QFuture<void> &future)': names 'QFuture<void>', which has no cute "
+        "class yet.")

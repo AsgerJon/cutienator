@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQmlContextPrivate = WAIT['QQmlContextPrivate']
   QQmlEngine = WAIT['QQmlEngine']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
@@ -51,7 +52,7 @@ class QQmlContext(QObject):
   'setContextObject', 'contextProperty', 'setContextProperty',
   'nameForObject', 'objectForName', 'findObjectRecursively',
   'findObjectsRecursively', 'resolvedUrl', 'setBaseUrl', 'baseUrl',
-  'importedScript'. It can be made from Python, in 3 ways; see '__init__'.
+  'importedScript'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +66,8 @@ class QQmlContext(QObject):
   - Qt's 'QQmlContext::~QQmlContext()': the destructor: Python never removes
     a C++ QQmlContext.
   - Qt's 'void QQmlContext::setContextProperties(const QList<PropertyPair>
-    &properties)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
+    &properties)': names 'QList<QQmlContext::PropertyPair>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -253,6 +253,12 @@ class QQmlContext(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlContext'
 
+  #  What C++ makes a QQmlContext of, unasked, where a QQmlContext is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQmlContext is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QQmlEngine', 'QQmlContextPrivate',)
+
   #  A C++ QQmlContext Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -366,7 +372,7 @@ class QQmlContext(QObject):
     return QObject._cuteAt(address)
 
   @overload(str)
-  def contextProperty(self, a0: str) -> QVariant:
+  def contextProperty(self, name: str) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlContext::contextProperty(const QString &a0)
     const'.
@@ -376,7 +382,7 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -387,14 +393,14 @@ class QQmlContext(QObject):
     """
     #  QVariant QQmlContext::contextProperty(const QString &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK11QQmlContext15contextPropertyERK7QString', a0,
+        'ritual_ZNK11QQmlContext15contextPropertyERK7QString', name,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
   @overload(QObject)
   @overload(NoneType)
-  def nameForObject(self, a0: Optional[QObject]) -> str:
+  def nameForObject(self, object: Optional[QObject]) -> str:
     """
     Calls Qt's 'QString QQmlContext::nameForObject(const QObject *a0) const'.
 
@@ -403,7 +409,7 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -416,11 +422,11 @@ class QQmlContext(QObject):
     #  QString QQmlContext::nameForObject(const QObject *a0) const
     return self.uglySide.call(
         'ritual_ZNK11QQmlContext13nameForObjectEPK7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @overload(str)
-  def objectForName(self, a0: str) -> Optional[QObject]:
+  def objectForName(self, name: str) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQmlContext::objectForName(const QString &a0)
     const'.
@@ -430,7 +436,7 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -442,7 +448,7 @@ class QQmlContext(QObject):
     """
     #  QObject *QQmlContext::objectForName(const QString &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK11QQmlContext13objectForNameERK7QString', a0,
+        'ritual_ZNK11QQmlContext13objectForNameERK7QString', name,
     )
     return QObject._cuteAt(address)
 
@@ -503,7 +509,7 @@ class QQmlContext(QObject):
     return QList[QObject]._cuteOwning(address)
 
   @overload(QUrl)
-  def resolvedUrl(self, a0: QUrl) -> QUrl:
+  def resolvedUrl(self, src: QUrl) -> QUrl:
     """
     Calls Qt's 'QUrl QQmlContext::resolvedUrl(const QUrl &a0) const'.
 
@@ -512,7 +518,7 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : QUrl
+    src : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -523,7 +529,7 @@ class QQmlContext(QObject):
     """
     #  QUrl QQmlContext::resolvedUrl(const QUrl &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK11QQmlContext11resolvedUrlERK4QUrl', self._valueOf(a0),
+        'ritual_ZNK11QQmlContext11resolvedUrlERK4QUrl', self._valueOf(src),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
@@ -578,7 +584,7 @@ class QQmlContext(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  def setContextObject(self, a0: Optional[QObject]) -> None:
+  def setContextObject(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlContext::setContextObject(QObject *a0)'.
 
@@ -587,19 +593,19 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlContext::setContextObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN11QQmlContext16setContextObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @overload(str, QObject)
   @overload(str, NoneType)
-  def setContextProperty(self, a0: str, a1: Optional[QObject]) -> None:
+  def setContextProperty(self, name: str, value: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlContext::setContextProperty(const QString &a0,
     QObject *a1)'.
@@ -610,21 +616,21 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QObject]
+    value : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlContext::setContextProperty(const QString &a0, QObject *a1)
     self.uglySide.call(
         'ritual_ZN11QQmlContext18setContextPropertyERK7QStringP7QObject',
-        a0, self._addressOf(a1, 'QObject'),
+        name, self._addressOf(value, 'QObject'),
     )
 
   @overload(str, QVariant)
-  def setContextProperty(self, a0: str, a1: QVariant) -> None:
+  def setContextProperty(self, name: str, value: QVariant) -> None:
     """
     Calls Qt's 'void QQmlContext::setContextProperty(const QString &a0, const
     QVariant &a1)'.
@@ -635,10 +641,10 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -646,11 +652,11 @@ class QQmlContext(QObject):
     #      &a1)
     self.uglySide.call(
         'ritual_ZN11QQmlContext18setContextPropertyERK7QStringRK8QVariant',
-        a0, self._valueOf(a1),
+        name, self._valueOf(value),
     )
 
   @overload(QUrl)
-  def setBaseUrl(self, a0: QUrl) -> None:
+  def setBaseUrl(self, baseUrl: QUrl) -> None:
     """
     Calls Qt's 'void QQmlContext::setBaseUrl(const QUrl &a0)'.
 
@@ -659,12 +665,12 @@ class QQmlContext(QObject):
     Parameters
     ----------
 
-    a0 : QUrl
+    baseUrl : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlContext::setBaseUrl(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN11QQmlContext10setBaseUrlERK4QUrl', self._valueOf(a0),
+        'ritual_ZN11QQmlContext10setBaseUrlERK4QUrl', self._valueOf(baseUrl),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,9 +750,41 @@ class QQmlContext(QObject):
         self._addressOf(parent), self._addressOf(objParent, 'QObject'),
     ))
 
+  @overload(QQmlContextPrivate)
+  @overload(QQmlContextPrivate, QObject)
+  @overload(QQmlContextPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQmlContextPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlcontext.html#QQmlContext
+
+    Parameters
+    ----------
+
+    dd : QQmlContextPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)
+    self._noteCreation(QQmlContext, lambda: Rituals.call(
+        'ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   @overload(QQmlEngine, bool)
   @overload(NoneType, bool)
-  def __init__(self, a0: Optional[QQmlEngine], a1: bool) -> None:
+  def __init__(self, a0: Optional[QQmlEngine], parent: bool) -> None:
     """
     Notes what was given, for Qt's 'QQmlContext::QQmlContext(QQmlEngine *a0,
     bool a1)', which is called at the first use.
@@ -760,12 +798,13 @@ class QQmlContext(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : bool
+    parent : bool
       Passed on as it is.
     """
     #  QQmlContext::QQmlContext(QQmlEngine *a0, bool a1)
     self._noteCreation(QQmlContext, lambda: Rituals.call(
-        'ritual_ZN11QQmlContextC1EP10QQmlEngineb', self._addressOf(a0), a1,
+        'ritual_ZN11QQmlContextC1EP10QQmlEngineb',
+        self._addressOf(a0), parent,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -810,12 +849,14 @@ class QQmlContext(QObject):
   def setContextProperties(*__, **_) -> Never:
     """
     Qt's 'void QQmlContext::setContextProperties(const QList<PropertyPair>
-    &properties)': takes a type Python has no way to hand over yet.
+    &properties)': names 'QList<QQmlContext::PropertyPair>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlContext.setContextProperties' has no cute function yet. Qt's "
         "'void QQmlContext::setContextProperties(const QList<PropertyPair> "
-        "&properties)': takes a type Python has no way to hand over yet.")
+        "&properties)': names 'QList<QQmlContext::PropertyPair>', which has "
+        "no cute class yet.")
 
 
 #  Qt's 'QList<QQmlContext *>': the list of QQmlContext, which

@@ -63,11 +63,11 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
   - Qt's 'Qt3DCore::QDownloadHelperService::~QDownloadHelperService()': the
     destructor: Python never removes a C++ Qt3DCore::QDownloadHelperService.
   - Qt's 'void Qt3DCore::QDownloadHelperService::submitRequest(const
-    QDownloadRequestPtr &request)': takes a type Python has no way to hand
-    over yet.
+    QDownloadRequestPtr &request)': names 'Qt3DCore::QDownloadRequestPtr',
+    which has no cute class yet.
   - Qt's 'void Qt3DCore::QDownloadHelperService::cancelRequest(const
-    QDownloadRequestPtr &request)': takes a type Python has no way to hand
-    over yet.
+    QDownloadRequestPtr &request)': names 'Qt3DCore::QDownloadRequestPtr',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -357,26 +357,26 @@ class QDownloadHelperService(Qt3DCore.QAbstractServiceProvider):
   def cancelRequest(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadHelperService::cancelRequest(const
-    QDownloadRequestPtr &request)': takes a type Python has no way to hand
-    over yet.
+    QDownloadRequestPtr &request)': names 'Qt3DCore::QDownloadRequestPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadHelperService.cancelRequest' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadHelperService::cancelRequest(const "
-        "QDownloadRequestPtr &request)': takes a type Python has no way to "
-        "hand over yet.")
+        "QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")
 
   @staticmethod
   def submitRequest(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadHelperService::submitRequest(const
-    QDownloadRequestPtr &request)': takes a type Python has no way to hand
-    over yet.
+    QDownloadRequestPtr &request)': names 'Qt3DCore::QDownloadRequestPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadHelperService.submitRequest' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadHelperService::submitRequest(const "
-        "QDownloadRequestPtr &request)': takes a type Python has no way to "
-        "hand over yet.")
+        "QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")

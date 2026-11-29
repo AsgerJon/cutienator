@@ -135,7 +135,12 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, str, QVariant)
   @overload(NoneType, str, QVariant)
-  def __init__(self, a0: Optional[QObject], a1: str, a2: QVariant) -> None:
+  def __init__(
+      self,
+      target: Optional[QObject],
+      propertyName: str,
+      value: QVariant,
+  ) -> None:
     """
     Notes what was given, for Qt's
     'QQuickStateAction::QQuickStateAction(QObject *a0, const QString &a1,
@@ -147,14 +152,14 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    target : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    propertyName : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -162,17 +167,18 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     #      const QVariant &a2)
     self._noteCreation(QQuickStateAction, lambda: Rituals.call(
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK7QStringRK8QVariant',
-        self._addressOf(a0, 'QObject'), a1, self._valueOf(a2),
+        self._addressOf(target, 'QObject'), propertyName,
+        self._valueOf(value),
     ))
 
   @overload(QObject, QQmlProperty, str, QVariant)
   @overload(NoneType, QQmlProperty, str, QVariant)
   def __init__(
       self,
-      a0: Optional[QObject],
+      target: Optional[QObject],
       property: QQmlProperty,
-      a2: str,
-      a3: QVariant,
+      propertyName: str,
+      value: QVariant,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -186,7 +192,7 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    target : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -194,10 +200,10 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
 
-    a2 : str
+    propertyName : str
       Passed on as it is: a QString is made of it for the call.
 
-    a3 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -206,8 +212,8 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickStateAction, lambda: Rituals.call(
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK12QQmlPropertyRK7QString'
         'RK8QVariant',
-        self._addressOf(a0, 'QObject'), self._valueOf(property), a2,
-        self._valueOf(a3),
+        self._addressOf(target, 'QObject'), self._valueOf(property),
+        propertyName, self._valueOf(value),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

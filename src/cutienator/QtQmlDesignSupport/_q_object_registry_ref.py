@@ -353,7 +353,7 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QObjectRegistryRef::event(QEvent *a0)'.
 
@@ -362,7 +362,7 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -370,7 +370,7 @@ class QObjectRegistryRef(QAbstractObjectRegistryRef):
     ritual = 'ritual_ZN18QObjectRegistryRef5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QObjectRegistryRef5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject)
   @overload(NoneType)

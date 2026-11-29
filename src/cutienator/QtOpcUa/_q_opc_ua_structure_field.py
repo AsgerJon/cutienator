@@ -40,16 +40,15 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaStructureField that has a ritual and that
-  Python can call so far, 14 names in all: 'name', 'setName', 'description',
-  'setDescription', 'dataType', 'setDataType', 'valueRank', 'setValueRank',
-  'maxStringLength', 'setMaxStringLength', 'isOptional', 'setIsOptional',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 15 names in all: 'swap', 'name', 'setName',
+  'description', 'setDescription', 'dataType', 'setDataType', 'valueRank',
+  'setValueRank', 'maxStringLength', 'setMaxStringLength', 'isOptional',
+  'setIsOptional', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpcUaStructureField::swap(QOpcUaStructureField &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaStructureField
     &QOpcUaStructureField::operator=(QOpcUaStructureField &&other)':
     assignment: Python binds a name and has no operator for it.
@@ -66,7 +65,7 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<quint32> QOpcUaStructureField::arrayDimensions() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QOpcUaStructureField::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
 
   What to expect
   --------------
@@ -81,8 +80,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaStructureField back gives a copy the ritual
     made for Python, in a new cute QOpcUaStructureField.
   - Each name of Qt's QOpcUaStructureField that has no cute function yet,
-    'arrayDimensions', 'setArrayDimensions', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'arrayDimensions', 'setArrayDimensions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,6 +466,26 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaStructureField) -> None:
+    """
+    Calls Qt's 'void QOpcUaStructureField::swap(QOpcUaStructureField
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuastructurefield.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaStructureField
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaStructureField::swap(QOpcUaStructureField &other)
+    self.uglySide.call(
+        'ritual_ZN20QOpcUaStructureField4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def arrayDimensions(*__, **_) -> Never:
     """
@@ -482,24 +501,13 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   def setArrayDimensions(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaStructureField::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaStructureField.setArrayDimensions' has no cute function "
         "yet. Qt's 'void QOpcUaStructureField::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaStructureField::swap(QOpcUaStructureField &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaStructureField.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaStructureField::swap(QOpcUaStructureField &other)': takes a "
-        "type Python has no way to hand over yet.")
+        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
+        "has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaStructureField>': the list of QOpcUaStructureField,

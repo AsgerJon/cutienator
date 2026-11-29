@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
+  QJSEnginePrivate = WAIT['QJSEnginePrivate']
   QMetaObject = WAIT['QMetaObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,7 +55,7 @@ class QJSEngine(QObject):
   'catchError', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'convertQObjectToString', 'convertDateTimeToString',
   'convertDateTimeToNumber', 'convertDateTimeToDate', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,10 +78,9 @@ class QJSEngine(QObject):
   - Qt's 'bool QJSEngine::convertPrimitive(const QJSPrimitiveValue &value,
     QMetaType type, void *ptr)': names 'void', which has no cute class yet.
   - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value, int
-    type, void *ptr)': takes a type Python has no way to hand over yet.
+    type, void *ptr)': names 'void', which has no cute class yet.
   - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
-    QMetaType type, void *ptr)': takes a type Python has no way to hand over
-    yet.
+    QMetaType type, void *ptr)': names 'void', which has no cute class yet.
   - Qt's 'bool QJSEngine::convertV2(const QJSValue &value, QMetaType
     metaType, void *ptr)': names 'void', which has no cute class yet.
   - Qt's 'bool QJSEngine::convertString(const QString &string, QMetaType
@@ -90,8 +90,6 @@ class QJSEngine(QObject):
   - Qt's 'bool QJSEngine::convertMetaType(QMetaType fromType, const void
     *from, QMetaType toType, void *to)': names 'void', which has no cute
     class yet.
-  - Qt's 'QJSEngine::QJSEngine(QJSEnginePrivate &dd, QObject *parent)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'const QJSEnginePrivate *QJSEngine::d_func() const': takes in Python
     what 'QJSEnginePrivate *QJSEngine::d_func()' takes.
 
@@ -196,7 +194,10 @@ class QJSEngine(QObject):
   @staticmethod
   @overload(QObject, ObjectOwnership)
   @overload(NoneType, ObjectOwnership)
-  def setObjectOwnership(a0: Optional[QObject], a1: ObjectOwnership) -> None:
+  def setObjectOwnership(
+      object: Optional[QObject],
+      ownership: ObjectOwnership,
+  ) -> None:
     """
     Calls Qt's 'void QJSEngine::setObjectOwnership(QObject *a0,
     ObjectOwnership a1)'.
@@ -206,24 +207,24 @@ class QJSEngine(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : ObjectOwnership
+    ownership : ObjectOwnership
       Passed on as its number.
     """
     #  void QJSEngine::setObjectOwnership(QObject *a0, ObjectOwnership a1)
     Rituals.call(
         'ritual_ZN9QJSEngine18setObjectOwnershipEP7QObjectNS_15ObjectOwners'
         'hipE',
-        CuteMixin._addressOf(a0, 'QObject'), a1.value,
+        CuteMixin._addressOf(object, 'QObject'), ownership.value,
     )
 
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def objectOwnership(a0: Optional[QObject]) -> ObjectOwnership:
+  def objectOwnership(object: Optional[QObject]) -> ObjectOwnership:
     """
     Calls Qt's 'ObjectOwnership QJSEngine::objectOwnership(QObject *a0)'.
 
@@ -232,7 +233,7 @@ class QJSEngine(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -247,7 +248,7 @@ class QJSEngine(QObject):
     #  ObjectOwnership QJSEngine::objectOwnership(QObject *a0)
     return QJSEngine.ObjectOwnership(Rituals.call(
         'ritual_ZN9QJSEngine15objectOwnershipEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(object, 'QObject'),
     ))
 
   @staticmethod
@@ -288,6 +289,12 @@ class QJSEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSEngine'
+
+  #  What C++ makes a QJSEngine of, unasked, where a QJSEngine is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QJSEngine is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QJSEnginePrivate',)
 
   #  A C++ QJSEngine Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -473,6 +480,37 @@ class QJSEngine(QObject):
     self._noteCreation(QJSEngine, lambda: Rituals.call(
         'ritual_ZN9QJSEngineC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QJSEnginePrivate)
+  @overload(QJSEnginePrivate, QObject)
+  @overload(QJSEnginePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QJSEnginePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QJSEngine::QJSEngine(QJSEnginePrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsengine.html#QJSEngine
+
+    Parameters
+    ----------
+
+    dd : QJSEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QJSEngine::QJSEngine(QJSEnginePrivate &dd, QObject *parent)
+    self._noteCreation(QJSEngine, lambda: Rituals.call(
+        'ritual_ZN9QJSEngineC1ER16QJSEnginePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -945,18 +983,16 @@ class QJSEngine(QObject):
   def convertManaged(*__, **_) -> Never:
     """
     - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value, int
-      type, void *ptr)': takes a type Python has no way to hand over yet.
+      type, void *ptr)': names 'void', which has no cute class yet.
     - Qt's 'bool QJSEngine::convertManaged(const QJSManagedValue &value,
-      QMetaType type, void *ptr)': takes a type Python has no way to hand
-      over yet.
+      QMetaType type, void *ptr)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QJSEngine.convertManaged' has no cute function yet. Qt's 'bool "
         "QJSEngine::convertManaged(const QJSManagedValue &value, int type, "
-        "void *ptr)': takes a type Python has no way to hand over yet. Qt's "
-        "'bool QJSEngine::convertManaged(const QJSManagedValue &value, "
-        "QMetaType type, void *ptr)': takes a type Python has no way to "
-        "hand over yet.")
+        "void *ptr)': names 'void', which has no cute class yet. Qt's 'bool "
+        "QJSEngine::convertManaged(const QJSManagedValue &value, QMetaType "
+        "type, void *ptr)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def convertMetaType(*__, **_) -> Never:

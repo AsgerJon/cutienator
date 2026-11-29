@@ -39,8 +39,8 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaderRangeSet that has a ritual and that
-  Python can call so far, 3 names in all: '__rlshift__', '__eq__', '__ne__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', '__rlshift__', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaderRangeSet::~QHttpHeaderRangeSet()': the destructor:
     Python removes its C++ QHttpHeaderRangeSet by it, and has no other use
     for it.
-  - Qt's 'void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QSpan<const QHttpHeaderRangeSpec> QHttpHeaderRangeSet::ranges()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QHttpHeaderRangeSet::setRanges(QSpan<const
@@ -87,7 +85,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpHeaderRangeSet back gives a copy the ritual made
     for Python, in a new cute QHttpHeaderRangeSet.
   - Each name of Qt's QHttpHeaderRangeSet that has no cute function yet,
-    'd_func', 'ranges', 'setRanges', 'swap', holds a function that raises
+    'd_func', 'ranges', 'setRanges', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -297,6 +295,25 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QHttpHeaderRangeSet) -> None:
+    """
+    Calls Qt's 'void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaderrangeset.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpHeaderRangeSet
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)
+    self.uglySide.call(
+        'ritual_ZN19QHttpHeaderRangeSet4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def d_func(*__, **_) -> Never:
     """
@@ -337,14 +354,3 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
         "'void QHttpHeaderRangeSet::setRanges(QSpan<const "
         "QHttpHeaderRangeSpec> r)': takes a type Python has no way to hand "
         "over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaderRangeSet.swap' has no cute function yet. Qt's 'void "
-        "QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)': takes a "
-        "type Python has no way to hand over yet.")

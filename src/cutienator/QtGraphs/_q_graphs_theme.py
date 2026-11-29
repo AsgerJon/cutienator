@@ -32,6 +32,7 @@ else:
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QGraphsLine = WAIT['QGraphsLine']
+  QGraphsThemePrivate = WAIT['QGraphsThemePrivate']
   QLinearGradient = WAIT['QLinearGradient']
   QQuickGradient = WAIT['QQuickGradient']
   QQuickGraphsColor = WAIT['QQuickGraphsColor']
@@ -94,8 +95,8 @@ class QGraphsTheme(QObject, QQmlParserStatus):
   'colorList', 'clearColors', 'clearDummyColors', 'clearGradients',
   'gradientList', 'addGradient', 'setSingleHighlightGradientQML',
   'singleHighlightGradientQML', 'setMultiHighlightGradientQML',
-  'multiHighlightGradientQML', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'multiHighlightGradientQML', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,8 +107,6 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphsTheme::~QGraphsTheme()': the destructor: Python never
     removes a C++ QGraphsTheme.
-  - Qt's 'QGraphsTheme::QGraphsTheme(QGraphsThemePrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'void QGraphsTheme::setThemeGradient(QQuickGradient *gradient,
     GradientQMLStyle type)': names the enum 'QGraphsTheme::GradientQMLStyle',
     whose class cannot be named here.
@@ -1623,6 +1622,38 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     self._noteCreation(QGraphsTheme, lambda: Rituals.call(
         'ritual_ZN12QGraphsThemeC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QGraphsThemePrivate)
+  @overload(QGraphsThemePrivate, QObject)
+  @overload(QGraphsThemePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGraphsThemePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphsTheme::QGraphsTheme(QGraphsThemePrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphstheme.html#QGraphsTheme
+
+    Parameters
+    ----------
+
+    dd : QGraphsThemePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QGraphsTheme::QGraphsTheme(QGraphsThemePrivate &dd, QObject *parent)
+    self._noteCreation(QGraphsTheme, lambda: Rituals.call(
+        'ritual_ZN12QGraphsThemeC1ER19QGraphsThemePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

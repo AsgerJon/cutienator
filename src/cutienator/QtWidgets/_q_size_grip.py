@@ -203,7 +203,7 @@ class QSizeGrip(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setVisible(self, a0: bool) -> None:
+  def setVisible(self, visible: bool) -> None:
     """
     Calls Qt's 'void QSizeGrip::setVisible(bool a0)'.
 
@@ -212,14 +212,14 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    visible : bool
       Passed on as it is.
     """
     #  void QSizeGrip::setVisible(bool a0)
     ritual = 'ritual_ZN9QSizeGrip10setVisibleEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip10setVisibleEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, visible)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,7 +276,7 @@ class QSizeGrip(QWidget):
 
   @overload(QPaintEvent)
   @overload(NoneType)
-  def paintEvent(self, a0: Optional[QPaintEvent]) -> None:
+  def paintEvent(self, event: Optional[QPaintEvent]) -> None:
     """
     Calls Qt's 'void QSizeGrip::paintEvent(QPaintEvent *a0)'.
 
@@ -285,7 +285,7 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPaintEvent]
+    event : Optional[QPaintEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -293,11 +293,11 @@ class QSizeGrip(QWidget):
     ritual = 'ritual_ZN9QSizeGrip10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip10paintEventEP11QPaintEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QSizeGrip::mousePressEvent(QMouseEvent *a0)'.
 
@@ -306,7 +306,7 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -314,11 +314,11 @@ class QSizeGrip(QWidget):
     ritual = 'ritual_ZN9QSizeGrip15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QSizeGrip::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -327,7 +327,7 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -335,7 +335,7 @@ class QSizeGrip(QWidget):
     ritual = 'ritual_ZN9QSizeGrip14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -425,7 +425,7 @@ class QSizeGrip(QWidget):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSizeGrip::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -434,11 +434,11 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -447,12 +447,12 @@ class QSizeGrip(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSizeGrip::event(QEvent *a0)'.
 
@@ -461,7 +461,7 @@ class QSizeGrip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -469,4 +469,4 @@ class QSizeGrip(QWidget):
     ritual = 'ritual_ZN9QSizeGrip5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSizeGrip5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))

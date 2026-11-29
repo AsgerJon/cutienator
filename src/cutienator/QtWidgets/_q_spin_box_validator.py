@@ -12,6 +12,7 @@ QSpinBoxValidator binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtGui import QValidator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from . import QAbstractSpinBox, QAbstractSpinBoxPrivate
 else:
@@ -47,16 +48,9 @@ class QSpinBoxValidator(QValidator):
   What exists
   -----------
 
-  No function of Qt's QSpinBoxValidator yet. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QValidator::State QSpinBoxValidator::validate(QString &input, int
-    &a1) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSpinBoxValidator::fixup(QString &a0) const': takes a type
-    Python has no way to hand over yet.
+  Every function of Qt's QSpinBoxValidator that has a ritual and that Python
+  can call so far, 2 names in all: 'validate', 'fixup'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -97,6 +91,47 @@ class QSpinBoxValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QSpinBoxValidator::validate(QString &input,
+    int &a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspinboxvalidator.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QSpinBoxValidator::validate(QString &input, int &a1)
+    #      const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK17QSpinBoxValidator8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,3 +204,30 @@ class QSpinBoxValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def fixup(self, input: str) -> str:
+    """
+    Calls Qt's 'void QSpinBoxValidator::fixup(QString &a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspinboxvalidator.html#fixup
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'input', in that order.
+    """
+    #  void QSpinBoxValidator::fixup(QString &a0) const
+    input = Rituals.holdText(input)
+    self.uglySide.call(
+        'ritual_ZNK17QSpinBoxValidator5fixupER7QString', input,
+    )
+    return Rituals.releaseText(input)

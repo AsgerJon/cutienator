@@ -553,7 +553,7 @@ class QQuickParticleAffector(QQuickItem):
 
   @overload(QQuickParticleData)
   @overload(NoneType)
-  def reset(self, a0: Optional[QQuickParticleData]) -> None:
+  def reset(self, pd: Optional[QQuickParticleData]) -> None:
     """
     Calls Qt's 'void QQuickParticleAffector::reset(QQuickParticleData *a0)'.
 
@@ -562,7 +562,7 @@ class QQuickParticleAffector(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickParticleData]
+    pd : Optional[QQuickParticleData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -572,7 +572,7 @@ class QQuickParticleAffector(QQuickItem):
       ritual = (
           'ritual_own_ZN22QQuickParticleAffector5resetEP18QQuickParticleDat'
           'a')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(pd))
 
   @overload(QQuickParticleSystem)
   @overload(NoneType)

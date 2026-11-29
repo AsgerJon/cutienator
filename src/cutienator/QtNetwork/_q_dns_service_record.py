@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,9 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDnsServiceRecord that has a ritual and that Python
-  can call so far, 6 names in all: 'name', 'port', 'priority', 'target',
-  'timeToLive', 'weight'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 7 names in all: 'swap', 'name', 'port', 'priority',
+  'target', 'timeToLive', 'weight'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +44,6 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QDnsServiceRecord::~QDnsServiceRecord()': the destructor: Python
     removes its C++ QDnsServiceRecord by it, and has no other use for it.
-  - Qt's 'void QDnsServiceRecord::swap(QDnsServiceRecord &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -62,9 +57,6 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDnsServiceRecord back gives a copy the ritual made
     for Python, in a new cute QDnsServiceRecord.
-  - Each name of Qt's QDnsServiceRecord that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,16 +226,24 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDnsServiceRecord) -> None:
     """
-    Qt's 'void QDnsServiceRecord::swap(QDnsServiceRecord &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QDnsServiceRecord::swap(QDnsServiceRecord &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdnsservicerecord.html#swap
+
+    Parameters
+    ----------
+
+    other : QDnsServiceRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDnsServiceRecord.swap' has no cute function yet. Qt's 'void "
-        "QDnsServiceRecord::swap(QDnsServiceRecord &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QDnsServiceRecord::swap(QDnsServiceRecord &other)
+    self.uglySide.call(
+        'ritual_ZN17QDnsServiceRecord4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QDnsServiceRecord>': the list of QDnsServiceRecord, which

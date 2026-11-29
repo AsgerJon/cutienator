@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
@@ -33,14 +33,9 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlStreamPrivateTagStack that has a ritual and that
-  Python can call so far, 2 names in all: 'addToStringStorage',
-  'tagStack_pop'. It can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'Tag &QXmlStreamPrivateTagStack::tagStack_push()': gives a type
-    Python has no way to take yet.
+  Python can call so far, 3 names in all: 'addToStringStorage',
+  'tagStack_pop', 'tagStack_push'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has no ritual
   ------------------
@@ -58,9 +53,6 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlStreamPrivateTagStack.
-  - Each name of Qt's QXmlStreamPrivateTagStack that has no cute function
-    yet, 'tagStack_push', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QXmlStreamPrivateTagStack, each a class in
@@ -407,13 +399,23 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     )
     return QXmlStreamPrivateTagStack.Tag._cuteOwning(address)
 
-  @staticmethod
-  def tagStack_push(*__, **_) -> Never:
+  def tagStack_push(self) -> Optional[Tag]:
     """
-    Qt's 'Tag &QXmlStreamPrivateTagStack::tagStack_push()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'Tag &QXmlStreamPrivateTagStack::tagStack_push()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamprivatetagstack.html#tagStack_push
+
+    Returns
+    -------
+
+    Optional[Tag]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QXmlStreamPrivateTagStack.tagStack_push' has no cute function "
-        "yet. Qt's 'Tag &QXmlStreamPrivateTagStack::tagStack_push()': gives "
-        "a type Python has no way to take yet.")
+    #  Tag &QXmlStreamPrivateTagStack::tagStack_push()
+    address = self._callAs(
+        'QXmlStreamPrivateTagStack',
+        'ritual_ZN25QXmlStreamPrivateTagStack13tagStack_pushEv',
+    )
+    return QXmlStreamPrivateTagStack.Tag._cuteAt(address)

@@ -23,14 +23,18 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRect
-  from . import QSSGRenderContextInterface, QSSGRenderGraphObject
+  from . import QSSGLayerRenderData, QSSGRenderContextInterface
+  from . import QSSGRenderGraphObject, QSSGRenderItem2D, QSSGRenderItem2DData
   from . import QSSGRenderLayer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRect = WAIT['QRect']
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+  QSSGRenderItem2D = WAIT['QSSGRenderItem2D']
+  QSSGRenderItem2DData = WAIT['QSSGRenderItem2DData']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,11 +51,14 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderer that has a ritual and that Python can
-  call so far, 14 names in all: 'frameCount', 'setViewport', 'viewport',
-  'setDpr', 'dpr', 'setScissorRect', 'scissorRect', 'frameDepth',
-  'contextInterface', 'endLayerRender', 'addMaterialDirtyClear',
-  'cleanupUnreferencedBuffers', 'resetResourceCounters',
-  'releaseCachedResources'. It can be made from Python, in 1 way; see
+  call so far, 26 names in all: 'prepareLayerForRender', 'rhiPrepare',
+  'rhiRender', 'beginFrame', 'endFrame', 'frameCount', 'setViewport',
+  'viewport', 'setDpr', 'dpr', 'setScissorRect', 'scissorRect', 'frameDepth',
+  'contextInterface', 'beginSubLayerRender', 'endSubLayerRender',
+  'releaseItem2DData', 'getOrCreateLayerRenderData', 'beginLayerRender',
+  'endLayerRender', 'addMaterialDirtyClear', 'cleanupUnreferencedBuffers',
+  'resetResourceCounters', 'releaseCachedResources', 'registerItem2DData',
+  'unregisterItem2DData'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,41 +66,18 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGRenderer::~QSSGRenderer()': the destructor: Python never
     removes a C++ QSSGRenderer.
-  - Qt's 'bool QSSGRenderer::prepareLayerForRender(QSSGRenderLayer
-    &inLayer)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::rhiPrepare(QSSGRenderLayer &inLayer)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::rhiRender(QSSGRenderLayer &inLayer)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::beginFrame(QSSGRenderLayer &layer, bool
-    allowRecursion)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSSGRenderer::endFrame(QSSGRenderLayer &layer, bool
-    allowRecursion)': takes a type Python has no way to hand over yet.
   - Qt's 'const std::unique_ptr<QSSGRhiQuadRenderer>
-    &QSSGRenderer::rhiQuadRenderer() const': gives a type Python has no way
-    to take yet.
+    &QSSGRenderer::rhiQuadRenderer() const': gives
+    'std::unique_ptr<QSSGRhiQuadRenderer>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGRhiCubeRenderer>
-    &QSSGRenderer::rhiCubeRenderer() const': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QSSGRenderer::beginSubLayerRender(QSSGLayerRenderData
-    &inLayer)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::endSubLayerRender(QSSGLayerRenderData
-    &inLayer)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::releaseItem2DData(const QSSGRenderItem2D
-    &item2D)': takes a type Python has no way to hand over yet.
+    &QSSGRenderer::rhiCubeRenderer() const': gives
+    'std::unique_ptr<QSSGRhiCubeRenderer>', which has no cute class yet.
   - Qt's 'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject *>
-    &resources)': takes a type Python has no way to hand over yet.
+    &resources)': names 'QList<QSSGRenderGraphObject *>', which has no cute
+    class yet.
   - Qt's 'void QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *>
-    &resources)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSSGLayerRenderData
-    *QSSGRenderer::getOrCreateLayerRenderData(QSSGRenderLayer &layer)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::beginLayerRender(QSSGLayerRenderData &inLayer)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::registerItem2DData(QSSGRenderItem2DData &data)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderer::unregisterItem2DData(QSSGRenderItem2DData
-    &data)': takes a type Python has no way to hand over yet.
+    &resources)': names 'QSet<QSSGRenderGraphObject *>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -112,13 +96,8 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderer.
   - Each name of Qt's QSSGRenderer that has no cute function yet,
-    'beginFrame', 'beginLayerRender', 'beginSubLayerRender',
-    'cleanupResources', 'endFrame', 'endSubLayerRender',
-    'getOrCreateLayerRenderData', 'prepareLayerForRender',
-    'registerItem2DData', 'releaseItem2DData', 'rhiCubeRenderer',
-    'rhiPrepare', 'rhiQuadRenderer', 'rhiRender', 'unregisterItem2DData',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'cleanupResources', 'rhiCubeRenderer', 'rhiQuadRenderer', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,6 +309,252 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderLayer)
+  def prepareLayerForRender(self, inLayer: QSSGRenderLayer) -> bool:
+    """
+    Calls Qt's 'bool QSSGRenderer::prepareLayerForRender(QSSGRenderLayer
+    &inLayer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#prepareLayerForRender
+
+    Parameters
+    ----------
+
+    inLayer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRenderer::prepareLayerForRender(QSSGRenderLayer &inLayer)
+    return self.uglySide.call(
+        'ritual_ZN12QSSGRenderer21prepareLayerForRenderER15QSSGRenderLayer',
+        self._addressOf(inLayer),
+    )
+
+  @overload(QSSGRenderLayer)
+  def rhiPrepare(self, inLayer: QSSGRenderLayer) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::rhiPrepare(QSSGRenderLayer &inLayer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#rhiPrepare
+
+    Parameters
+    ----------
+
+    inLayer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::rhiPrepare(QSSGRenderLayer &inLayer)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer10rhiPrepareER15QSSGRenderLayer',
+        self._addressOf(inLayer),
+    )
+
+  @overload(QSSGRenderLayer)
+  def rhiRender(self, inLayer: QSSGRenderLayer) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::rhiRender(QSSGRenderLayer &inLayer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#rhiRender
+
+    Parameters
+    ----------
+
+    inLayer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::rhiRender(QSSGRenderLayer &inLayer)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer9rhiRenderER15QSSGRenderLayer',
+        self._addressOf(inLayer),
+    )
+
+  @overload(QSSGRenderLayer)
+  @overload(QSSGRenderLayer, bool)
+  def beginFrame(
+      self,
+      layer: QSSGRenderLayer,
+      allowRecursion: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::beginFrame(QSSGRenderLayer &layer, bool
+    allowRecursion)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#beginFrame
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    allowRecursion : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QSSGRenderer::beginFrame(QSSGRenderLayer &layer, bool
+    #      allowRecursion)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer10beginFrameER15QSSGRenderLayerb',
+        self._addressOf(layer), allowRecursion,
+    )
+
+  @overload(QSSGRenderLayer)
+  @overload(QSSGRenderLayer, bool)
+  def endFrame(
+      self,
+      layer: QSSGRenderLayer,
+      allowRecursion: bool = True,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGRenderer::endFrame(QSSGRenderLayer &layer, bool
+    allowRecursion)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#endFrame
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    allowRecursion : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  bool QSSGRenderer::endFrame(QSSGRenderLayer &layer, bool
+    #      allowRecursion)
+    return self.uglySide.call(
+        'ritual_ZN12QSSGRenderer8endFrameER15QSSGRenderLayerb',
+        self._addressOf(layer), allowRecursion,
+    )
+
+  @overload(QSSGLayerRenderData)
+  def beginSubLayerRender(self, inLayer: QSSGLayerRenderData) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::beginSubLayerRender(QSSGLayerRenderData
+    &inLayer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#beginSubLayerRender
+
+    Parameters
+    ----------
+
+    inLayer : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::beginSubLayerRender(QSSGLayerRenderData &inLayer)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer19beginSubLayerRenderER19QSSGLayerRenderDat'
+        'a',
+        self._addressOf(inLayer),
+    )
+
+  @overload(QSSGLayerRenderData)
+  def endSubLayerRender(self, inLayer: QSSGLayerRenderData) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::endSubLayerRender(QSSGLayerRenderData
+    &inLayer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#endSubLayerRender
+
+    Parameters
+    ----------
+
+    inLayer : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::endSubLayerRender(QSSGLayerRenderData &inLayer)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer17endSubLayerRenderER19QSSGLayerRenderData',
+        self._addressOf(inLayer),
+    )
+
+  @overload(QSSGRenderItem2D)
+  def releaseItem2DData(self, item2D: QSSGRenderItem2D) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::releaseItem2DData(const QSSGRenderItem2D
+    &item2D)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#releaseItem2DData
+
+    Parameters
+    ----------
+
+    item2D : QSSGRenderItem2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::releaseItem2DData(const QSSGRenderItem2D &item2D)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer17releaseItem2DDataERK16QSSGRenderItem2D',
+        self._addressOf(item2D),
+    )
+
+  @overload(QSSGRenderLayer)
+  def getOrCreateLayerRenderData(
+      self,
+      layer: QSSGRenderLayer,
+  ) -> Optional[QSSGLayerRenderData]:
+    """
+    Calls Qt's 'QSSGLayerRenderData
+    *QSSGRenderer::getOrCreateLayerRenderData(QSSGRenderLayer &layer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#getOrCreateLayerRenderData
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGLayerRenderData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGLayerRenderData
+    #      *QSSGRenderer::getOrCreateLayerRenderData(QSSGRenderLayer &layer)
+    address = self.uglySide.call(
+        'ritual_ZN12QSSGRenderer26getOrCreateLayerRenderDataER15QSSGRenderL'
+        'ayer',
+        self._addressOf(layer),
+    )
+    from . import QSSGLayerRenderData
+    return QSSGLayerRenderData._cuteAt(address)
+
+  @overload(QSSGLayerRenderData)
+  def beginLayerRender(self, inLayer: QSSGLayerRenderData) -> None:
+    """
+    Calls Qt's 'void QSSGRenderer::beginLayerRender(QSSGLayerRenderData
+    &inLayer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#beginLayerRender
+
+    Parameters
+    ----------
+
+    inLayer : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::beginLayerRender(QSSGLayerRenderData &inLayer)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer16beginLayerRenderER19QSSGLayerRenderData',
+        self._addressOf(inLayer),
+    )
+
   def endLayerRender(self) -> None:
     """
     Calls Qt's 'void QSSGRenderer::endLayerRender()'.
@@ -431,178 +656,95 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     #  void QSSGRenderer::releaseCachedResources()
     self.uglySide.call('ritual_ZN12QSSGRenderer22releaseCachedResourcesEv')
 
-  @staticmethod
-  def beginFrame(*__, **_) -> Never:
+  @overload(QSSGRenderItem2DData)
+  def registerItem2DData(self, data: QSSGRenderItem2DData) -> None:
     """
-    Qt's 'void QSSGRenderer::beginFrame(QSSGRenderLayer &layer, bool
-    allowRecursion)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.beginFrame' has no cute function yet. Qt's 'void "
-        "QSSGRenderer::beginFrame(QSSGRenderLayer &layer, bool "
-        "allowRecursion)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QSSGRenderer::registerItem2DData(QSSGRenderItem2DData
+    &data)'.
 
-  @staticmethod
-  def beginLayerRender(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::beginLayerRender(QSSGLayerRenderData &inLayer)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.beginLayerRender' has no cute function yet. Qt's "
-        "'void QSSGRenderer::beginLayerRender(QSSGLayerRenderData "
-        "&inLayer)': takes a type Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#registerItem2DData
 
-  @staticmethod
-  def beginSubLayerRender(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    data : QSSGRenderItem2DData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QSSGRenderer::beginSubLayerRender(QSSGLayerRenderData
-    &inLayer)': takes a type Python has no way to hand over yet.
+    #  void QSSGRenderer::registerItem2DData(QSSGRenderItem2DData &data)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer18registerItem2DDataER20QSSGRenderItem2DDat'
+        'a',
+        self._addressOf(data),
+    )
+
+  @overload(QSSGRenderItem2DData)
+  def unregisterItem2DData(self, data: QSSGRenderItem2DData) -> None:
     """
-    raise NotImplementedError(
-        "'QSSGRenderer.beginSubLayerRender' has no cute function yet. Qt's "
-        "'void QSSGRenderer::beginSubLayerRender(QSSGLayerRenderData "
-        "&inLayer)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QSSGRenderer::unregisterItem2DData(QSSGRenderItem2DData
+    &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderer.html#unregisterItem2DData
+
+    Parameters
+    ----------
+
+    data : QSSGRenderItem2DData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderer::unregisterItem2DData(QSSGRenderItem2DData &data)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer20unregisterItem2DDataER20QSSGRenderItem2DD'
+        'ata',
+        self._addressOf(data),
+    )
 
   @staticmethod
   def cleanupResources(*__, **_) -> Never:
     """
     - Qt's 'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject
-      *> &resources)': takes a type Python has no way to hand over yet.
+      *> &resources)': names 'QList<QSSGRenderGraphObject *>', which has no
+      cute class yet.
     - Qt's 'void QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *>
-      &resources)': takes a type Python has no way to hand over yet.
+      &resources)': names 'QSet<QSSGRenderGraphObject *>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderer.cleanupResources' has no cute function yet. Qt's "
         "'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject "
-        "*> &resources)': takes a type Python has no way to hand over yet. "
-        "Qt's 'void "
+        "*> &resources)': names 'QList<QSSGRenderGraphObject *>', which has "
+        "no cute class yet. Qt's 'void "
         "QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *> "
-        "&resources)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def endFrame(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderer::endFrame(QSSGRenderLayer &layer, bool
-    allowRecursion)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.endFrame' has no cute function yet. Qt's 'bool "
-        "QSSGRenderer::endFrame(QSSGRenderLayer &layer, bool "
-        "allowRecursion)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def endSubLayerRender(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::endSubLayerRender(QSSGLayerRenderData
-    &inLayer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.endSubLayerRender' has no cute function yet. Qt's "
-        "'void QSSGRenderer::endSubLayerRender(QSSGLayerRenderData "
-        "&inLayer)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getOrCreateLayerRenderData(*__, **_) -> Never:
-    """
-    Qt's 'QSSGLayerRenderData
-    *QSSGRenderer::getOrCreateLayerRenderData(QSSGRenderLayer &layer)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.getOrCreateLayerRenderData' has no cute function "
-        "yet. Qt's 'QSSGLayerRenderData "
-        "*QSSGRenderer::getOrCreateLayerRenderData(QSSGRenderLayer "
-        "&layer)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def prepareLayerForRender(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderer::prepareLayerForRender(QSSGRenderLayer
-    &inLayer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.prepareLayerForRender' has no cute function yet. "
-        "Qt's 'bool QSSGRenderer::prepareLayerForRender(QSSGRenderLayer "
-        "&inLayer)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def registerItem2DData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::registerItem2DData(QSSGRenderItem2DData &data)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.registerItem2DData' has no cute function yet. Qt's "
-        "'void QSSGRenderer::registerItem2DData(QSSGRenderItem2DData "
-        "&data)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def releaseItem2DData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::releaseItem2DData(const QSSGRenderItem2D
-    &item2D)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.releaseItem2DData' has no cute function yet. Qt's "
-        "'void QSSGRenderer::releaseItem2DData(const QSSGRenderItem2D "
-        "&item2D)': takes a type Python has no way to hand over yet.")
+        "&resources)': names 'QSet<QSSGRenderGraphObject *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def rhiCubeRenderer(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGRhiCubeRenderer>
-    &QSSGRenderer::rhiCubeRenderer() const': gives a type Python has no way
-    to take yet.
+    &QSSGRenderer::rhiCubeRenderer() const': gives
+    'std::unique_ptr<QSSGRhiCubeRenderer>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderer.rhiCubeRenderer' has no cute function yet. Qt's "
         "'const std::unique_ptr<QSSGRhiCubeRenderer> "
-        "&QSSGRenderer::rhiCubeRenderer() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def rhiPrepare(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::rhiPrepare(QSSGRenderLayer &inLayer)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.rhiPrepare' has no cute function yet. Qt's 'void "
-        "QSSGRenderer::rhiPrepare(QSSGRenderLayer &inLayer)': takes a type "
-        "Python has no way to hand over yet.")
+        "&QSSGRenderer::rhiCubeRenderer() const': gives "
+        "'std::unique_ptr<QSSGRhiCubeRenderer>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def rhiQuadRenderer(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGRhiQuadRenderer>
-    &QSSGRenderer::rhiQuadRenderer() const': gives a type Python has no way
-    to take yet.
+    &QSSGRenderer::rhiQuadRenderer() const': gives
+    'std::unique_ptr<QSSGRhiQuadRenderer>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderer.rhiQuadRenderer' has no cute function yet. Qt's "
         "'const std::unique_ptr<QSSGRhiQuadRenderer> "
-        "&QSSGRenderer::rhiQuadRenderer() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def rhiRender(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::rhiRender(QSSGRenderLayer &inLayer)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.rhiRender' has no cute function yet. Qt's 'void "
-        "QSSGRenderer::rhiRender(QSSGRenderLayer &inLayer)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def unregisterItem2DData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderer::unregisterItem2DData(QSSGRenderItem2DData
-    &data)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.unregisterItem2DData' has no cute function yet. Qt's "
-        "'void QSSGRenderer::unregisterItem2DData(QSSGRenderItem2DData "
-        "&data)': takes a type Python has no way to hand over yet.")
+        "&QSSGRenderer::rhiQuadRenderer() const': gives "
+        "'std::unique_ptr<QSSGRhiQuadRenderer>', which has no cute class "
+        "yet.")

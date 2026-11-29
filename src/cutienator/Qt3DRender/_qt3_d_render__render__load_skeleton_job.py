@@ -49,18 +49,10 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
   -----------
 
   Every function of Qt's Qt3DRender::Render::LoadSkeletonJob that has a
-  ritual and that Python can call so far, 5 names in all: 'setNodeManagers',
+  ritual and that Python can call so far, 6 names in all: 'setNodeManagers',
   'run', 'loadSkeletonFromData', 'createFrontendJoints',
-  'createFrontendJoint'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    Qt3DRender::Render::LoadSkeletonJob::processJointHierarchy(Qt3DCore::
-    QNodeId jointId, int parentJointIndex, SkeletonData &skeletonData)':
-    takes a type Python has no way to hand over yet.
+  'createFrontendJoint', 'processJointHierarchy'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -81,9 +73,8 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::LoadSkeletonJob.
   - Each name of Qt's Qt3DRender::Render::LoadSkeletonJob that has no cute
-    function yet, '__init__', 'loadSkeleton', 'loadSkeletonFromUrl',
-    'processJointHierarchy', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'loadSkeleton', 'loadSkeletonFromUrl', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,6 +310,47 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
         self._addressOf(skeleton),
     )
 
+  @overload(
+      WAIT['Qt3DCore.QNodeId'], int, WAIT['Qt3DRender.Render.SkeletonData'],
+  )
+  def processJointHierarchy(
+      self,
+      jointId: Qt3DCore.QNodeId,
+      parentJointIndex: int,
+      skeletonData: Qt3DRender.Render.SkeletonData,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::LoadSkeletonJob::processJointHierarchy(Qt3DCore::
+    QNodeId jointId, int parentJointIndex, SkeletonData &skeletonData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-loadskeletonjob.html
+
+    Parameters
+    ----------
+
+    jointId : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    parentJointIndex : int
+      Passed on as it is.
+
+    skeletonData : Qt3DRender.Render.SkeletonData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Qt3DRender::Render::LoadSkeletonJob::processJointHierarchy(
+    #      Qt3DCore::QNodeId jointId, int parentJointIndex, SkeletonData
+    #      &skeletonData)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render15LoadSkeletonJob21processJointHierarc'
+        'hyEN8Qt3DCore7QNodeIdEiRNS0_12SkeletonDataE',
+        self._valueOf(jointId), parentJointIndex,
+        self._addressOf(skeletonData),
+    )
+
   @staticmethod
   def loadSkeleton(*__, **_) -> Never:
     """
@@ -353,18 +385,3 @@ class LoadSkeletonJob(Qt3DCore.QAspectJob):
         "*skeleton)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: member access into "
         "incomplete type 'LoadSkeletonJobPrivate'.")
-
-  @staticmethod
-  def processJointHierarchy(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::Render::LoadSkeletonJob::processJointHierarchy(Qt3DCore::
-    QNodeId jointId, int parentJointIndex, SkeletonData &skeletonData)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.LoadSkeletonJob.processJointHierarchy' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DRender::Render::LoadSkeletonJob::processJointHierarchy(Qt3DCore"
-        "::QNodeId jointId, int parentJointIndex, SkeletonData "
-        "&skeletonData)': takes a type Python has no way to hand over yet.")

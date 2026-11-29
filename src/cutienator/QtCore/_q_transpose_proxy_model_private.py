@@ -64,7 +64,7 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
     destructor: Python never removes a C++ QTransposeProxyModelPrivate.
   - Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -602,11 +602,11 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
     """
     Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTransposeProxyModelPrivate.onDataChanged' has no cute function "
         "yet. Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const "
         "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': takes a type Python has no way to hand over "
+        "QList<int> &roles)': names 'QList<int>', which has no cute class "
         "yet.")

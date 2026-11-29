@@ -386,7 +386,7 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: SourceLocation) -> None:
+  def __init__(self, other: SourceLocation) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::SourceLocation::SourceLocation(const SourceLocation &a0)', which
@@ -398,13 +398,13 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : SourceLocation
+    other : SourceLocation
       Passed on as a value: Qt reads the C++ QQmlSA::SourceLocation, which
       stays Python's own.
     """
     #  QQmlSA::SourceLocation::SourceLocation(const SourceLocation &a0)
     self._noteCreation(SourceLocation, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA14SourceLocationC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA14SourceLocationC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

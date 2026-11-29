@@ -12,12 +12,13 @@ QCss::Selector binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
 
 class Selector(CuteMixin, metaclass=MetaCute):
@@ -33,15 +34,13 @@ class Selector(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Selector that has a ritual and that Python can
-  call so far, 2 names in all: 'specificity', 'pseudoElement'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 3 names in all: 'specificity', 'pseudoClass', 'pseudoElement'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'quint64 QCss::Selector::pseudoClass(quint64 *negated) const': takes
-    a number to change where it is.
   - Qt's 'QCss::Selector::~Selector()': the destructor: Python removes its
     C++ QCss::Selector by it, and has no other use for it.
 
@@ -57,9 +56,6 @@ class Selector(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::Selector back gives a copy the ritual made for
     Python, in a new cute QCss::Selector.
-  - Each name of Qt's QCss::Selector that has no cute function yet,
-    'pseudoClass', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +95,26 @@ class Selector(CuteMixin, metaclass=MetaCute):
     """
     #  int QCss::Selector::specificity() const
     return self.uglySide.call('ritual_ZNK4QCss8Selector11specificityEv')
+
+  def pseudoClass(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'quint64 QCss::Selector::pseudoClass(quint64 *negated) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-selector.html#pseudoClass
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'negated'.
+    """
+    #  quint64 QCss::Selector::pseudoClass(quint64 *negated) const
+    negated = ctypes.c_ulonglong()
+    given = self.uglySide.call(
+        'ritual_ZNK4QCss8Selector11pseudoClassEPy',
+        ctypes.addressof(negated),
+    )
+    return given, negated.value
 
   def pseudoElement(self) -> str:
     """
@@ -150,14 +166,3 @@ class Selector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def pseudoClass(*__, **_) -> Never:
-    """
-    Qt's 'quint64 QCss::Selector::pseudoClass(quint64 *negated) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.Selector.pseudoClass' has no cute function yet. Qt's "
-        "'quint64 QCss::Selector::pseudoClass(quint64 *negated) const': "
-        "takes a number to change where it is.")

@@ -21,14 +21,14 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMargins, QMetaObject, QPointF, QRectF, QSize
   from ..QtGui import QImage, QTransform
   from ..QtPositioning import QGeoCoordinate, QGeoRectangle, QGeoShape
   from ..QtQuick import QQuickWindow, QSGNode
   from . import QDeclarativeGeoMapItemBase, QGeoCameraCapabilities
-  from . import QGeoCameraData, QGeoMapPrivate, QGeoMapType
+  from . import QGeoCameraData, QGeoMapPrivate, QGeoMapType, QGeoProjection
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,6 +38,7 @@ else:
   QGeoCameraCapabilities = WAIT['QGeoCameraCapabilities']
   QGeoCameraData = WAIT['QGeoCameraData']
   QGeoCoordinate = WAIT['QGeoCoordinate']
+  QGeoMapPrivate = WAIT['QGeoMapPrivate']
   QGeoMapType = WAIT['QGeoMapType']
   QGeoRectangle = WAIT['QGeoRectangle']
   QImage = WAIT['QImage']
@@ -66,21 +67,22 @@ class QGeoMap(QObject):
   -----------
 
   Every function of Qt's QGeoMap that has a ritual and that Python can call
-  so far, 45 names in all: 'metaObject', 'tr', 'd_func', 'setViewportSize',
+  so far, 46 names in all: 'metaObject', 'tr', 'd_func', 'setViewportSize',
   'viewportSize', 'viewportWidth', 'viewportHeight', 'cameraData',
   'cameraCapabilities', 'capabilities', 'setActiveMapType', 'activeMapType',
   'minimumZoom', 'maximumCenterLatitudeAtZoom',
-  'minimumCenterLatitudeAtZoom', 'mapWidth', 'mapHeight', 'prefetchData',
-  'clearData', 'supportedMapItemTypes', 'addMapItem', 'removeMapItem',
-  'clearMapItems', 'copyrightsStyleSheet', 'setAcceptedGestures',
-  'handleEvent', 'setBearing', 'visibleRegion', 'anchorCoordinateToPoint',
-  'fitViewportToGeoRectangle', 'setCopyrightVisible',
-  'setItemToWindowTransform', 'setVisibleArea', 'visibleArea',
-  'setCameraData', 'setCameraCapabilities', 'updateSceneGraph',
-  'cameraDataChanged', 'sgNodeChanged', 'activeMapTypeChanged',
-  'cameraCapabilitiesChanged', 'copyrightsImageChanged', 'copyrightsChanged',
-  'copyrightsStyleSheetChanged', 'visibleAreaChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'minimumCenterLatitudeAtZoom', 'mapWidth', 'mapHeight', 'geoProjection',
+  'prefetchData', 'clearData', 'supportedMapItemTypes', 'addMapItem',
+  'removeMapItem', 'clearMapItems', 'copyrightsStyleSheet',
+  'setAcceptedGestures', 'handleEvent', 'setBearing', 'visibleRegion',
+  'anchorCoordinateToPoint', 'fitViewportToGeoRectangle',
+  'setCopyrightVisible', 'setItemToWindowTransform', 'setVisibleArea',
+  'visibleArea', 'setCameraData', 'setCameraCapabilities',
+  'updateSceneGraph', 'cameraDataChanged', 'sgNodeChanged',
+  'activeMapTypeChanged', 'cameraCapabilitiesChanged',
+  'copyrightsImageChanged', 'copyrightsChanged',
+  'copyrightsStyleSheetChanged', 'visibleAreaChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,10 +95,6 @@ class QGeoMap(QObject):
     what 'QGeoMapPrivate *QGeoMap::d_func()' takes.
   - Qt's 'QGeoMap::~QGeoMap()': the destructor: Python never removes a C++
     QGeoMap.
-  - Qt's 'const QGeoProjection &QGeoMap::geoProjection() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QGeoMap::QGeoMap(QGeoMapPrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -116,9 +114,6 @@ class QGeoMap(QObject):
   - Qt tells when it has removed the C++ QGeoMap. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QGeoMap that has no cute function yet, '__init__',
-    'geoProjection', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoMap, each a class in here as in C++, and
@@ -208,6 +203,12 @@ class QGeoMap(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoMap'
+
+  #  What C++ makes a QGeoMap of, unasked, where a QGeoMap is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QGeoMap is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGeoMapPrivate',)
 
   #  A C++ QGeoMap Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -520,6 +521,24 @@ class QGeoMap(QObject):
     #  double QGeoMap::mapHeight() const
     return self.uglySide.call('ritual_ZNK7QGeoMap9mapHeightEv')
 
+  def geoProjection(self) -> Optional[QGeoProjection]:
+    """
+    Calls Qt's 'const QGeoProjection &QGeoMap::geoProjection() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeomap.html#geoProjection
+
+    Returns
+    -------
+
+    Optional[QGeoProjection]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QGeoProjection &QGeoMap::geoProjection() const
+    address = self.uglySide.call('ritual_ZNK7QGeoMap13geoProjectionEv')
+    from . import QGeoProjection
+    return QGeoProjection._cuteAt(address)
+
   def supportedMapItemTypes(self) -> ItemTypes:
     """
     Calls Qt's 'ItemTypes QGeoMap::supportedMapItemTypes() const'.
@@ -825,16 +844,36 @@ class QGeoMap(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QGeoMapPrivate)
+  @overload(QGeoMapPrivate, QObject)
+  @overload(QGeoMapPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGeoMapPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QGeoMap::QGeoMap(QGeoMapPrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QGeoMap::QGeoMap(QGeoMapPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeomap.html#QGeoMap
+
+    Parameters
+    ----------
+
+    dd : QGeoMapPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QGeoMap.__init__' has no cute function yet. Qt's "
-        "'QGeoMap::QGeoMap(QGeoMapPrivate &dd, QObject *parent)': takes a "
-        "type Python has no way to hand over yet.")
+    #  QGeoMap::QGeoMap(QGeoMapPrivate &dd, QObject *parent)
+    self._noteCreation(QGeoMap, lambda: Rituals.call(
+        'ritual_ZN7QGeoMapC1ER14QGeoMapPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1227,14 +1266,3 @@ class QGeoMap(QObject):
     """
     #  void QGeoMap::visibleAreaChanged()
     self.uglySide.call('ritual_ZN7QGeoMap18visibleAreaChangedEv')
-
-  @staticmethod
-  def geoProjection(*__, **_) -> Never:
-    """
-    Qt's 'const QGeoProjection &QGeoMap::geoProjection() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoMap.geoProjection' has no cute function yet. Qt's 'const "
-        "QGeoProjection &QGeoMap::geoProjection() const': gives a type "
-        "Python has no way to take yet.")

@@ -49,8 +49,8 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLTextureBlitter::~QOpenGLTextureBlitter()': the destructor:
     Python never removes a C++ QOpenGLTextureBlitter.
   - Qt's 'void QOpenGLTextureBlitter::blit(GLuint texture, const QMatrix4x4
-    &targetTransform, const QMatrix3x3 &sourceTransform)': takes a type
-    Python has no way to hand over yet.
+    &targetTransform, const QMatrix3x3 &sourceTransform)': names
+    'QMatrix3x3', which has no cute class yet.
   - Qt's 'QMatrix3x3 QOpenGLTextureBlitter::sourceTransform(const QRectF
     &subTexture, const QSize &textureSize, Origin origin)': gives a type
     Python has no way to take yet.

@@ -24,9 +24,9 @@ from . import QLottieBase
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QLottieBasicTransform
+  from . import QLottieBasicTransform, QLottieRenderer
   from ..QtCore import QJsonArray, QJsonObject, QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -34,6 +34,7 @@ else:
   #  see 'WAIT'.
   QJsonArray = WAIT['QJsonArray']
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,11 +57,12 @@ class QLottieLayer(QLottieBase):
   -----------
 
   Every function of Qt's QLottieLayer that has a ritual and that Python can
-  call so far, 25 names in all: 'clone', 'construct', 'constructMaskLayer',
-  'constructLayers', 'active', 'parse', 'updateProperties', 'findChild',
-  'isUsingMatteLayer', 'isMatteLayer', 'matteMode', 'isAutoOrienting',
-  'layerId', 'transform', 'hasLinkedLayer', 'linkedLayerId', 'layerSize',
-  'startFrame', 'endFrame', 'frameOffset', 'timeStretch', 'checkedCast',
+  call so far, 28 names in all: 'clone', 'construct', 'constructMaskLayer',
+  'constructLayers', 'active', 'parse', 'updateProperties', 'render',
+  'findChild', 'isUsingMatteLayer', 'isMatteLayer', 'matteMode',
+  'isAutoOrienting', 'layerId', 'transform', 'hasLinkedLayer',
+  'linkedLayerId', 'applyLayerTransform', 'layerSize', 'startFrame',
+  'endFrame', 'frameOffset', 'timeStretch', 'checkedCast', 'renderEffects',
   'resolveLinkedLayer', 'linkedLayer', 'parseEffects'. It can be made from
   Python, in 2 ways; see '__init__'.
 
@@ -69,12 +71,6 @@ class QLottieLayer(QLottieBase):
 
   - Qt's 'QLottieLayer::~QLottieLayer()': the destructor: Python removes its
     C++ QLottieLayer by it, and has no other use for it.
-  - Qt's 'void QLottieLayer::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QLottieLayer::applyLayerTransform(QLottieRenderer &renderer)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QLottieLayer::renderEffects(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -88,9 +84,6 @@ class QLottieLayer(QLottieBase):
     is as in C++.
   - A function giving a QLottieLayer back gives a copy the ritual made for
     Python, in a new cute QLottieLayer.
-  - Each name of Qt's QLottieLayer that has no cute function yet,
-    'applyLayerTransform', 'renderEffects', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLottieLayer, each a class in here as in C++,
@@ -609,6 +602,26 @@ class QLottieLayer(QLottieBase):
       ritual = 'ritual_own_ZN12QLottieLayer16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieLayer::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottielayer.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieLayer::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieLayer6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   @overload(str)
   def findChild(self, childName: str) -> Optional[QLottieBase]:
     """
@@ -636,6 +649,50 @@ class QLottieLayer(QLottieBase):
       ritual = 'ritual_own_ZN12QLottieLayer9findChildERK7QString'
     address = self.uglySide.call(ritual, childName)
     return QLottieBase._cuteAt(address)
+
+  @overload(QLottieRenderer)
+  def applyLayerTransform(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieLayer::applyLayerTransform(QLottieRenderer
+    &renderer) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlottielayer.html#applyLayerTransform
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieLayer::applyLayerTransform(QLottieRenderer &renderer)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieLayer19applyLayerTransformER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
+  @overload(QLottieRenderer)
+  def renderEffects(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieLayer::renderEffects(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottielayer.html#renderEffects
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieLayer::renderEffects(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieLayer13renderEffectsER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   def resolveLinkedLayer(self) -> Optional[QLottieLayer]:
     """
@@ -689,25 +746,3 @@ class QLottieLayer(QLottieBase):
         'ritual_ZN12QLottieLayer12parseEffectsERK10QJsonArrayP11QLottieBase',
         self._valueOf(definition), self._addressOf(effectRoot),
     )
-
-  @staticmethod
-  def applyLayerTransform(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieLayer::applyLayerTransform(QLottieRenderer &renderer)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieLayer.applyLayerTransform' has no cute function yet. Qt's "
-        "'void QLottieLayer::applyLayerTransform(QLottieRenderer &renderer) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def renderEffects(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieLayer::renderEffects(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieLayer.renderEffects' has no cute function yet. Qt's 'void "
-        "QLottieLayer::renderEffects(QLottieRenderer &renderer) const': "
-        "takes a type Python has no way to hand over yet.")

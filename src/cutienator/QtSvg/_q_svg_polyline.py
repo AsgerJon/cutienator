@@ -23,6 +23,7 @@ from . import QSvgNode
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QRectF
   from ..QtGui import QPainter, QPolygonF
   from . import QSvgExtraStates
 else:
@@ -50,7 +51,8 @@ class QSvgPolyline(QSvgNode):
   -----------
 
   Every function of Qt's QSvgPolyline that has a ritual and that Python can
-  call so far, 4 names in all: 'separateFillStroke', 'type',
+  call so far, 8 names in all: 'separateFillStroke', 'drawCommand', 'type',
+  'internalFastBounds', 'internalBounds', 'decoratedInternalBounds',
   'requiresGroupRendering', 'polygon'. It can be made from Python, in 1 way;
   see '__init__'.
 
@@ -59,19 +61,9 @@ class QSvgPolyline(QSvgNode):
 
   - Qt's 'QSvgPolyline::~QSvgPolyline()': the destructor: Python never
     removes a C++ QSvgPolyline.
-  - Qt's 'void QSvgPolyline::drawCommand(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgPolyline::internalFastBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QRectF QSvgPolyline::internalBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgPolyline::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QRectF QSvgPolyline::internalBounds(QPainter *p, QSvgExtraStates
-    &states, BoundsMode mode) const': takes a type Python has no way to hand
-    over yet.
+    &states, BoundsMode mode) const': names the enum 'QSvgNode::BoundsMode',
+    whose class cannot be named here.
 
   What to expect
   --------------
@@ -171,6 +163,128 @@ class QSvgPolyline(QSvgNode):
       ritual = 'ritual_own_ZNK12QSvgPolyline4typeEv'
     return QSvgNode.Type(self.uglySide.call(ritual))
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalFastBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgPolyline::internalFastBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgpolyline.html#internalFastBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgPolyline::internalFastBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSvgPolyline18internalFastBoundsEP8QPainterR15QSvgExtr'
+        'aStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgPolyline::internalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpolyline.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgPolyline::internalBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSvgPolyline14internalBoundsEP8QPainterR15QSvgExtraSta'
+        'tes',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedInternalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgPolyline::decoratedInternalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgpolyline.html#decoratedInternalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgPolyline::decoratedInternalBounds(QPainter *p,
+    #      QSvgExtraStates &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QSvgPolyline23decoratedInternalBoundsEP8QPainterR15QSv'
+        'gExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
   def requiresGroupRendering(self) -> bool:
     """
     Calls Qt's 'bool QSvgPolyline::requiresGroupRendering() const'.
@@ -262,3 +376,33 @@ class QSvgPolyline(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgPolyline::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpolyline.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgPolyline::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN12QSvgPolyline11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

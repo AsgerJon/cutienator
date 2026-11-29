@@ -158,7 +158,7 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlObjectCreator)
   @overload(NoneType)
-  def guard(self, a0: Optional[QQmlObjectCreator]) -> None:
+  def guard(self, creator: Optional[QQmlObjectCreator]) -> None:
     """
     Calls Qt's 'void QQmlVMEGuard::guard(QQmlObjectCreator *a0)'.
 
@@ -167,14 +167,14 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlObjectCreator]
+    creator : Optional[QQmlObjectCreator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlVMEGuard::guard(QQmlObjectCreator *a0)
     self.uglySide.call(
         'ritual_ZN12QQmlVMEGuard5guardEP17QQmlObjectCreator',
-        self._addressOf(a0),
+        self._addressOf(creator),
     )
 
   def clear(self) -> None:

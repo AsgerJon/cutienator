@@ -12,6 +12,7 @@ QV4::Object binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..QtCore import QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,7 +44,7 @@ class Object(QV4.Managed):
   -----------
 
   Every function of Qt's QV4::Object that has a ritual and that Python can
-  call so far, 72 names in all: '__dataTest', 'd_unchecked', 'd',
+  call so far, 77 names in all: '__dataTest', 'd_unchecked', 'd',
   'defaultInternalClass', 'defaultPrototype', 'setInternalClass',
   'propertyData', 'arrayData', 'setArrayData', 'getProperty', 'setProperty',
   'getOwnProperty', 'getValueOrSetter', 'hasProperty', 'defineOwnProperty',
@@ -54,18 +55,18 @@ class Object(QV4.Managed):
   'setPrototypeUnchecked', 'copyArrayData', 'setArrayLength',
   'setArrayLengthUnchecked', 'arraySet', 'arrayPut', 'setArrayAttributes',
   'push_back', 'setArrayType', 'arrayReserve', 'arrayCreate',
-  'initSparseArray', 'sparseBegin', 'sparseEnd', 'protoHasArray', 'put',
-  'putIndexed', 'setIndexed', 'set', 'deleteProperty', 'getLength',
-  'instanceOf', 'isConcatSpreadable', 'isArray', 'setProtoFromNewTarget',
-  'resolveLookupGetter', 'resolveLookupSetter', 'virtualPut',
-  'virtualDeleteProperty', 'virtualHasProperty', 'virtualGetOwnProperty',
-  'virtualDefineOwnProperty', 'virtualIsExtensible',
-  'virtualPreventExtensions', 'virtualGetPrototypeOf',
+  'initSparseArray', 'sparseBegin', 'sparseEnd', 'protoHasArray', 'get',
+  'getIndexed', 'put', 'putIndexed', 'setIndexed', 'set', 'deleteProperty',
+  'getLength', 'instanceOf', 'isConcatSpreadable', 'isArray',
+  'speciesConstructor', 'setProtoFromNewTarget', 'resolveLookupGetter',
+  'resolveLookupSetter', 'virtualGet', 'virtualPut', 'virtualDeleteProperty',
+  'virtualHasProperty', 'virtualGetOwnProperty', 'virtualDefineOwnProperty',
+  'virtualIsExtensible', 'virtualPreventExtensions', 'virtualGetPrototypeOf',
   'virtualSetPrototypeOf', 'virtualGetLength', 'virtualInstanceOf',
   'virtualResolveLookupGetter', 'virtualResolveLookupSetter',
-  'checkedInstanceOf', 'internalDefineOwnProperty', 'internalPut',
-  'internalDeleteProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'checkedInstanceOf', 'internalDefineOwnProperty', 'internalGet',
+  'internalPut', 'internalDeleteProperty'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,35 +89,16 @@ class Object(QV4.Managed):
     way to hand over yet.
   - Qt's 'ArrayData::Type QV4::Object::arrayType() const': gives a type
     Python has no way to take yet.
-  - Qt's 'ReturnedValue QV4::Object::get(StringOrSymbol *name, bool
-    *hasProperty, const Value *receiver) const': takes a number to change
-    where it is.
-  - Qt's 'ReturnedValue QV4::Object::get(uint idx, bool *hasProperty, const
-    Value *receiver) const': takes a number to change where it is.
-  - Qt's 'ReturnedValue QV4::Object::getIndexed(uint idx, bool *hasProperty)
-    const': takes a number to change where it is.
-  - Qt's 'ReturnedValue QV4::Object::get(PropertyKey id, const Value
-    *receiver, bool *hasProperty) const': takes a number to change where it
-    is.
   - Qt's 'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value *target)
     const': gives 'QV4::OwnPropertyKeyIterator', which has no cute class yet.
-  - Qt's 'const FunctionObject *QV4::Object::speciesConstructor(Scope &scope,
-    const FunctionObject *defaultConstructor) const': takes a type Python has
-    no way to hand over yet.
   - Qt's 'int QV4::Object::metacall(QMetaObject::Call call, int index, void
     **a)': takes a type Python has no way to hand over yet.
-  - Qt's 'ReturnedValue QV4::Object::virtualGet(const Managed *m, PropertyKey
-    id, const Value *receiver, bool *hasProperty)': takes a number to change
-    where it is.
   - Qt's 'OwnPropertyKeyIterator *QV4::Object::virtualOwnPropertyKeys(const
     Object *m, Value *target)': gives 'QV4::OwnPropertyKeyIterator', which
     has no cute class yet.
   - Qt's 'int QV4::Object::virtualMetacall(Object *object, QMetaObject::Call
     call, int index, void **a)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'ReturnedValue QV4::Object::internalGet(PropertyKey id, const Value
-    *receiver, bool *hasProperty) const': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -135,9 +117,8 @@ class Object(QV4.Managed):
     is as in C++.
   - Python never removes the C++ QV4::Object.
   - Each name of Qt's QV4::Object that has no cute function yet, 'arrayType',
-    'defineAccessorProperty', 'get', 'getIndexed', 'internalGet', 'metacall',
-    'ownPropertyKeys', 'speciesConstructor', 'virtualGet', 'virtualMetacall',
-    'virtualOwnPropertyKeys', holds a function that raises
+    'defineAccessorProperty', 'metacall', 'ownPropertyKeys',
+    'virtualMetacall', 'virtualOwnPropertyKeys', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -325,6 +306,54 @@ class Object(QV4.Managed):
         CuteMixin._addressOf(thisObject), CuteMixin._valueOf(v),
         CuteMixin._valueOf(attrs),
     )
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::virtualGet(const Managed *m,
+    PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::virtualGet(const Managed *m, PropertyKey
+    #      id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV46Object10virtualGetEPKNS_7ManagedENS_11PropertyKeyEPK'
+        'NS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -567,7 +596,7 @@ class Object(QV4.Managed):
   @staticmethod
   @overload(QV4.Managed)
   @overload(NoneType)
-  def virtualPreventExtensions(a0: Optional[QV4.Managed]) -> bool:
+  def virtualPreventExtensions(m: Optional[QV4.Managed]) -> bool:
     """
     Calls Qt's 'bool QV4::Object::virtualPreventExtensions(Managed *a0)'.
 
@@ -577,21 +606,21 @@ class Object(QV4.Managed):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QV4::Object::virtualPreventExtensions(Managed *a0)
     return Rituals.call(
         'ritual_ZN3QV46Object24virtualPreventExtensionsEPNS_7ManagedE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(m),
     )
 
   @staticmethod
   @overload(QV4.Managed)
   @overload(NoneType)
   def virtualGetPrototypeOf(
-      a0: Optional[QV4.Managed],
+      m: Optional[QV4.Managed],
   ) -> Optional[QV4.Heap.Object]:
     """
     Calls Qt's 'Heap::Object *QV4::Object::virtualGetPrototypeOf(const
@@ -603,7 +632,7 @@ class Object(QV4.Managed):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -617,7 +646,7 @@ class Object(QV4.Managed):
     #  Heap::Object *QV4::Object::virtualGetPrototypeOf(const Managed *a0)
     address = Rituals.call(
         'ritual_ZN3QV46Object21virtualGetPrototypeOfEPKNS_7ManagedE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(m),
     )
     return QV4.Heap.Object._cuteAt(address)
 
@@ -627,8 +656,8 @@ class Object(QV4.Managed):
   @overload(NoneType, THIS)
   @overload(NoneType, NoneType)
   def virtualSetPrototypeOf(
-      a0: Optional[QV4.Managed],
-      a1: Optional[Object],
+      m: Optional[QV4.Managed],
+      proto: Optional[Object],
   ) -> bool:
     """
     Calls Qt's 'bool QV4::Object::virtualSetPrototypeOf(Managed *a0, const
@@ -640,18 +669,18 @@ class Object(QV4.Managed):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[Object]
+    proto : Optional[Object]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QV4::Object::virtualSetPrototypeOf(Managed *a0, const Object *a1)
     return Rituals.call(
         'ritual_ZN3QV46Object21virtualSetPrototypeOfEPNS_7ManagedEPKS0_',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(m), CuteMixin._addressOf(proto),
     )
 
   @staticmethod
@@ -1080,6 +1109,159 @@ class Object(QV4.Managed):
     address = self.uglySide.call('ritual_ZNK3QV46Object9sparseEndEv')
     return QV4.SparseArrayNode._cuteAt(address)
 
+  @overload(WAIT['QV4.StringOrSymbol'])
+  @overload(NoneType)
+  @overload(WAIT['QV4.StringOrSymbol'], QV4.Value)
+  @overload(WAIT['QV4.StringOrSymbol'], NoneType)
+  @overload(NoneType, QV4.Value)
+  @overload(NoneType, NoneType)
+  def get(
+      self,
+      name: Optional[QV4.StringOrSymbol],
+      receiver: Optional[QV4.Value] = None,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::get(StringOrSymbol *name, bool
+    *hasProperty, const Value *receiver) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#get
+
+    Parameters
+    ----------
+
+    name : Optional[QV4.StringOrSymbol]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::get(StringOrSymbol *name, bool
+    #      *hasProperty, const Value *receiver) const
+    hasProperty = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46Object3getEPNS_14StringOrSymbolEPbPKNS_5ValueE',
+        self._addressOf(name), ctypes.addressof(hasProperty),
+        self._addressOf(receiver),
+    )
+    return given, hasProperty.value
+
+  @overload(int)
+  @overload(int, QV4.Value)
+  @overload(int, NoneType)
+  def get(
+      self,
+      idx: int,
+      receiver: Optional[QV4.Value] = None,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::get(uint idx, bool *hasProperty,
+    const Value *receiver) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#get
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::get(uint idx, bool *hasProperty, const
+    #      Value *receiver) const
+    hasProperty = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46Object3getEjPbPKNS_5ValueE',
+        idx, ctypes.addressof(hasProperty), self._addressOf(receiver),
+    )
+    return given, hasProperty.value
+
+  @overload(WAIT['QV4.PropertyKey'])
+  @overload(WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(WAIT['QV4.PropertyKey'], NoneType)
+  def get(
+      self,
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value] = None,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::get(PropertyKey id, const Value
+    *receiver, bool *hasProperty) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#get
+
+    Parameters
+    ----------
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::get(PropertyKey id, const Value *receiver,
+    #      bool *hasProperty) const
+    hasProperty = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46Object3getENS_11PropertyKeyEPKNS_5ValueEPb',
+        self._valueOf(id), self._addressOf(receiver),
+        ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
+
+  @overload(int)
+  def getIndexed(self, idx: int) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::getIndexed(uint idx, bool
+    *hasProperty) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#getIndexed
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::getIndexed(uint idx, bool *hasProperty)
+    #      const
+    hasProperty = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46Object10getIndexedEjPb',
+        idx, ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
+
   def getLength(self) -> int:
     """
     Calls Qt's 'qint64 QV4::Object::getLength() const'.
@@ -1127,6 +1309,46 @@ class Object(QV4.Managed):
     #  bool QV4::Object::isArray() const
     return self.uglySide.call('ritual_ZNK3QV46Object7isArrayEv')
 
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.FunctionObject'])
+  @overload(WAIT['QV4.Scope'], NoneType)
+  def speciesConstructor(
+      self,
+      scope: QV4.Scope,
+      defaultConstructor: Optional[QV4.FunctionObject],
+  ) -> Optional[QV4.FunctionObject]:
+    """
+    Calls Qt's 'const FunctionObject *QV4::Object::speciesConstructor(Scope
+    &scope, const FunctionObject *defaultConstructor) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#speciesConstructor
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    defaultConstructor : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QV4.FunctionObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const FunctionObject *QV4::Object::speciesConstructor(Scope &scope,
+    #      const FunctionObject *defaultConstructor) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV46Object18speciesConstructorERNS_5ScopeEPKNS_14Functi'
+        'onObjectE',
+        self._addressOf(scope), self._addressOf(defaultConstructor),
+    )
+    return QV4.FunctionObject._cuteAt(address)
+
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Lookup'])
   @overload(WAIT['QV4.ExecutionEngine'], NoneType)
   @overload(NoneType, WAIT['QV4.Lookup'])
@@ -1162,6 +1384,46 @@ class Object(QV4.Managed):
         'NS_6LookupE',
         self._addressOf(engine), self._addressOf(lookup),
     )
+
+  @overload(WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(WAIT['QV4.PropertyKey'], NoneType)
+  def internalGet(
+      self,
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::Object::internalGet(PropertyKey id, const
+    Value *receiver, bool *hasProperty) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#internalGet
+
+    Parameters
+    ----------
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::Object::internalGet(PropertyKey id, const Value
+    #      *receiver, bool *hasProperty) const
+    hasProperty = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46Object11internalGetENS_11PropertyKeyEPKNS_5ValueEPb',
+        self._valueOf(id), self._addressOf(receiver),
+        ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2630,52 +2892,6 @@ class Object(QV4.Managed):
         "has no way to hand over yet.")
 
   @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    - Qt's 'ReturnedValue QV4::Object::get(StringOrSymbol *name, bool
-      *hasProperty, const Value *receiver) const': takes a number to change
-      where it is.
-    - Qt's 'ReturnedValue QV4::Object::get(uint idx, bool *hasProperty, const
-      Value *receiver) const': takes a number to change where it is.
-    - Qt's 'ReturnedValue QV4::Object::get(PropertyKey id, const Value
-      *receiver, bool *hasProperty) const': takes a number to change where it
-      is.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.get' has no cute function yet. Qt's 'ReturnedValue "
-        "QV4::Object::get(StringOrSymbol *name, bool *hasProperty, const "
-        "Value *receiver) const': takes a number to change where it is. "
-        "Qt's 'ReturnedValue QV4::Object::get(uint idx, bool *hasProperty, "
-        "const Value *receiver) const': takes a number to change where it "
-        "is. Qt's 'ReturnedValue QV4::Object::get(PropertyKey id, const "
-        "Value *receiver, bool *hasProperty) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def getIndexed(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::Object::getIndexed(uint idx, bool *hasProperty)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.getIndexed' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::Object::getIndexed(uint idx, bool "
-        "*hasProperty) const': takes a number to change where it is.")
-
-  @staticmethod
-  def internalGet(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::Object::internalGet(PropertyKey id, const Value
-    *receiver, bool *hasProperty) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.internalGet' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::Object::internalGet(PropertyKey id, const "
-        "Value *receiver, bool *hasProperty) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
   def metacall(*__, **_) -> Never:
     """
     Qt's 'int QV4::Object::metacall(QMetaObject::Call call, int index, void
@@ -2697,32 +2913,6 @@ class Object(QV4.Managed):
         "'OwnPropertyKeyIterator *QV4::Object::ownPropertyKeys(Value "
         "*target) const': gives 'QV4::OwnPropertyKeyIterator', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def speciesConstructor(*__, **_) -> Never:
-    """
-    Qt's 'const FunctionObject *QV4::Object::speciesConstructor(Scope &scope,
-    const FunctionObject *defaultConstructor) const': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.speciesConstructor' has no cute function yet. Qt's "
-        "'const FunctionObject *QV4::Object::speciesConstructor(Scope "
-        "&scope, const FunctionObject *defaultConstructor) const': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def virtualGet(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::Object::virtualGet(const Managed *m, PropertyKey
-    id, const Value *receiver, bool *hasProperty)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.Object.virtualGet' has no cute function yet. Qt's "
-        "'ReturnedValue QV4::Object::virtualGet(const Managed *m, "
-        "PropertyKey id, const Value *receiver, bool *hasProperty)': takes "
-        "a number to change where it is.")
 
   @staticmethod
   def virtualMetacall(*__, **_) -> Never:

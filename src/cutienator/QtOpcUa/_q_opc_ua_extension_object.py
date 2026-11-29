@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QByteArray
 else:
@@ -40,8 +40,8 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaExtensionObject that has a ritual and that
-  Python can call so far, 9 names in all: '__eq__', 'encodingTypeId',
-  'setEncodingTypeId', 'encodedBody', 'setEncodedBody',
+  Python can call so far, 10 names in all: '__eq__', 'encodingTypeId',
+  'setEncodingTypeId', 'encodedBody', 'encodedBodyRef', 'setEncodedBody',
   'setBinaryEncodedBody', 'setXmlEncodedBody', 'encoding', 'setEncoding'. It
   can be made from Python, in 3 ways; see '__init__'.
 
@@ -56,8 +56,6 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QVariant QOpcUaExtensionObject::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'QByteArray &QOpcUaExtensionObject::encodedBodyRef()': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -71,9 +69,6 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaExtensionObject back gives a copy the ritual
     made for Python, in a new cute QOpcUaExtensionObject.
-  - Each name of Qt's QOpcUaExtensionObject that has no cute function yet,
-    'encodedBodyRef', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaExtensionObject, each a class in here
@@ -367,7 +362,7 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaExtensionObject) -> None:
+  def __init__(self, rhs: QOpcUaExtensionObject) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaExtensionObject::QOpcUaExtensionObject(const QOpcUaExtensionObject
@@ -379,14 +374,14 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaExtensionObject
+    rhs : QOpcUaExtensionObject
       Passed on as a value: Qt reads the C++ QOpcUaExtensionObject, which
       stays Python's own.
     """
     #  QOpcUaExtensionObject::QOpcUaExtensionObject(const
     #      QOpcUaExtensionObject &a0)
     self._noteCreation(QOpcUaExtensionObject, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaExtensionObjectC1ERKS_', self._valueOf(a0),
+        'ritual_ZN21QOpcUaExtensionObjectC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(str)
@@ -441,13 +436,23 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def encodedBodyRef(*__, **_) -> Never:
+  def encodedBodyRef(self) -> Optional[QByteArray]:
     """
-    Qt's 'QByteArray &QOpcUaExtensionObject::encodedBodyRef()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QByteArray &QOpcUaExtensionObject::encodedBodyRef()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaextensionobject.html#encodedBodyRef
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QOpcUaExtensionObject.encodedBodyRef' has no cute function yet. "
-        "Qt's 'QByteArray &QOpcUaExtensionObject::encodedBodyRef()': gives "
-        "a type Python has no way to take yet.")
+    #  QByteArray &QOpcUaExtensionObject::encodedBodyRef()
+    address = self.uglySide.call(
+        'ritual_ZN21QOpcUaExtensionObject14encodedBodyRefEv',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)

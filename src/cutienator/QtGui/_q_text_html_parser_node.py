@@ -61,9 +61,10 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'void QTextHtmlParserNode::applyCssDeclarations(const
     QList<QCss::Declaration> &declarations, const QTextDocument
-    *resourceProvider)': takes a type Python has no way to hand over yet.
+    *resourceProvider)': names 'QList<QCss::Declaration>', which has no cute
+    class yet.
   - Qt's 'void QTextHtmlParserNode::setListStyle(const QList<QCss::Value>
-    &cssValues)': takes a type Python has no way to hand over yet.
+    &cssValues)': names 'QList<QCss::Value>', which has no cute class yet.
   - Qt's 'QTextHtmlParserNode::~QTextHtmlParserNode()': the destructor:
     Python removes its C++ QTextHtmlParserNode by it, and has no other use
     for it.
@@ -449,22 +450,24 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QTextHtmlParserNode::applyCssDeclarations(const
     QList<QCss::Declaration> &declarations, const QTextDocument
-    *resourceProvider)': takes a type Python has no way to hand over yet.
+    *resourceProvider)': names 'QList<QCss::Declaration>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QTextHtmlParserNode.applyCssDeclarations' has no cute function "
         "yet. Qt's 'void QTextHtmlParserNode::applyCssDeclarations(const "
         "QList<QCss::Declaration> &declarations, const QTextDocument "
-        "*resourceProvider)': takes a type Python has no way to hand over "
-        "yet.")
+        "*resourceProvider)': names 'QList<QCss::Declaration>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setListStyle(*__, **_) -> Never:
     """
     Qt's 'void QTextHtmlParserNode::setListStyle(const QList<QCss::Value>
-    &cssValues)': takes a type Python has no way to hand over yet.
+    &cssValues)': names 'QList<QCss::Value>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextHtmlParserNode.setListStyle' has no cute function yet. Qt's "
         "'void QTextHtmlParserNode::setListStyle(const QList<QCss::Value> "
-        "&cssValues)': takes a type Python has no way to hand over yet.")
+        "&cssValues)': names 'QList<QCss::Value>', which has no cute class "
+        "yet.")

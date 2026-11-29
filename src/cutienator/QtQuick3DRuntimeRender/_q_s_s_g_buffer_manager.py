@@ -29,10 +29,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QRhiResourceUpdateBatch
   from ..QtQuick3DUtils import QSSGBounds3, QSSGRenderTextureFormat
   from . import QSSGLoadedTexture, QSSGMeshProcessingOptions
-  from . import QSSGRenderContextInterface, QSSGRenderGeometry
-  from . import QSSGRenderImage, QSSGRenderImageTexture, QSSGRenderLayer
-  from . import QSSGRenderMesh, QSSGRenderModel, QSSGRenderPath
-  from . import QSSGRenderResourceLoader, QSSGRenderTextureData
+  from . import QSSGRenderContextInterface, QSSGRenderExtension
+  from . import QSSGRenderGeometry, QSSGRenderImage, QSSGRenderImageTexture
+  from . import QSSGRenderLayer, QSSGRenderMesh, QSSGRenderModel
+  from . import QSSGRenderPath, QSSGRenderResourceLoader
+  from . import QSSGRenderTextureData, QSSGRenderUserPass
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,6 +41,7 @@ else:
   QSSGLoadedTexture = WAIT['QSSGLoadedTexture']
   QSSGMeshProcessingOptions = WAIT['QSSGMeshProcessingOptions']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderExtension = WAIT['QSSGRenderExtension']
   QSSGRenderGeometry = WAIT['QSSGRenderGeometry']
   QSSGRenderImage = WAIT['QSSGRenderImage']
   QSSGRenderImageTexture = WAIT['QSSGRenderImageTexture']
@@ -50,6 +52,7 @@ else:
   QSSGRenderResourceLoader = WAIT['QSSGRenderResourceLoader']
   QSSGRenderTextureData = WAIT['QSSGRenderTextureData']
   QSSGRenderTextureFormat = WAIT['QSSGRenderTextureFormat']
+  QSSGRenderUserPass = WAIT['QSSGRenderUserPass']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -65,41 +68,26 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBufferManager that has a ritual and that Python
-  can call so far, 32 names in all: 'setRenderContextInterface',
+  can call so far, 39 names in all: 'setRenderContextInterface',
   'releaseCachedResources', 'releaseResourcesForLayer', 'loadRenderImage',
-  'loadTextureData', 'loadSkinmap', 'getModelBounds',
+  'loadTextureData', 'loadLightmap', 'loadSkinmap', 'getMeshForPicking',
+  'getModelBounds', 'loadMesh', 'loadLightmapMesh',
   'cleanupUnreferencedBuffers', 'resetUsageCounters', 'releaseGeometry',
-  'releaseTextureData', 'commitBufferResourceUpdates',
-  'processResourceLoader', 'loadMeshData', 'toRhiFormat',
-  'unregisterMeshData', 'runtimeMeshSourceName', 'primitivePath',
-  'meshUpdateMutex', 'increaseMemoryStat', 'decreaseMemoryStat',
-  'setLightmapSource', 'setCurrentlyLightmapBaking', 'clear',
-  'meshBufferUpdateBatch', 'loadPrimitive', 'loadRenderMesh',
-  'createRenderMesh', 'createEnvironmentMap', 'releaseMesh', 'releaseImage',
-  'validateLightmap'. It can be made from Python, in 1 way; see '__init__'.
+  'releaseTextureData', 'releaseExtensionResult', 'releaseUserRenderPass',
+  'commitBufferResourceUpdates', 'processResourceLoader', 'loadMeshData',
+  'registerExtensionResult', 'toRhiFormat', 'unregisterMeshData',
+  'runtimeMeshSourceName', 'primitivePath', 'meshUpdateMutex',
+  'increaseMemoryStat', 'decreaseMemoryStat', 'setLightmapSource',
+  'setCurrentlyLightmapBaking', 'clear', 'meshBufferUpdateBatch',
+  'loadPrimitive', 'loadRenderMesh', 'createRenderMesh',
+  'createEnvironmentMap', 'releaseMesh', 'releaseImage', 'validateLightmap'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGBufferManager::~QSSGBufferManager()': the destructor: Python
     never removes a C++ QSSGBufferManager.
-  - Qt's 'QSSGRenderImageTexture QSSGBufferManager::loadLightmap(const
-    QSSGRenderModel &model)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QSSGRenderMesh *QSSGBufferManager::getMeshForPicking(const
-    QSSGRenderModel &model, const QString &lightmap) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QSSGRenderMesh *QSSGBufferManager::loadMesh(const QSSGRenderModel
-    &model)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSSGMesh::Mesh QSSGBufferManager::loadLightmapMesh(const
-    QSSGRenderModel &model)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSSGBufferManager::releaseExtensionResult(const
-    QSSGRenderExtension &rext)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSSGBufferManager::releaseUserRenderPass(const
-    QSSGRenderUserPass &upass)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
     QSSGRenderPath &inSourcePath)': gives a type Python has no way to take
     yet.
@@ -108,34 +96,37 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     type Python has no way to take yet.
   - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
     QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet.
-  - Qt's 'void QSSGBufferManager::registerExtensionResult(const
-    QSSGRenderExtension &extensions, QRhiTexture *texture)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QSSGBufferManager::registerMeshData(const QString &assetId,
-    const QVector<QSSGMesh::Mesh> &meshData)': takes a type Python has no way
-    to hand over yet.
+    const QVector<QSSGMesh::Mesh> &meshData)': names
+    'QVector<QSSGMesh::Mesh>', which has no cute class yet.
   - Qt's 'const QHash<ImageCacheKey, ImageData>
-    &QSSGBufferManager::getImageMap() const': gives a type Python has no way
-    to take yet.
+    &QSSGBufferManager::getImageMap() const': gives
+    'QHash<QSSGBufferManager::ImageCacheKey, QSSGBufferManager::ImageData>',
+    which has no cute class yet.
   - Qt's 'const QHash<CustomImageCacheKey, ImageData>
-    &QSSGBufferManager::getCustomTextureMap() const': gives a type Python has
-    no way to take yet.
+    &QSSGBufferManager::getCustomTextureMap() const': gives
+    'QHash<QSSGBufferManager::CustomImageCacheKey,
+    QSSGBufferManager::ImageData>', which has no cute class yet.
   - Qt's 'const QHash<QSGTexture *, ImageData>
-    &QSSGBufferManager::getSGImageMap() const': gives a type Python has no
-    way to take yet.
+    &QSSGBufferManager::getSGImageMap() const': gives 'QHash<QSGTexture *,
+    QSSGBufferManager::ImageData>', which has no cute class yet.
   - Qt's 'const QHash<std::pair<QSSGRenderPath, QString>, MeshData>
-    &QSSGBufferManager::getMeshMap() const': gives a type Python has no way
-    to take yet.
+    &QSSGBufferManager::getMeshMap() const': gives
+    'QHash<std::pair<QSSGRenderPath, QString>, QSSGBufferManager::MeshData>',
+    which has no cute class yet.
   - Qt's 'const QHash<std::pair<QSSGRenderGeometry *, QString>, MeshData>
-    &QSSGBufferManager::getCustomMeshMap() const': gives a type Python has no
-    way to take yet.
+    &QSSGBufferManager::getCustomMeshMap() const': gives
+    'QHash<std::pair<QSSGRenderGeometry *, QString>,
+    QSSGBufferManager::MeshData>', which has no cute class yet.
   - Qt's 'void QSSGBufferManager::registerUserRenderPassManager(const
-    QSSGUserRenderPassManagerPtr &userPassManager)': takes a type Python has
-    no way to hand over yet.
+    QSSGUserRenderPassManagerPtr &userPassManager)': names
+    'QSSGUserRenderPassManagerPtr', which has no cute class yet.
   - Qt's 'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture
     &texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode,
     CreateRhiTextureFlags inFlags, const QString &debugObjectName, bool
-    *wasTextureCreated)': takes a type Python has no way to hand over yet.
+    *wasTextureCreated)': names the enum
+    'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -154,12 +145,10 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGBufferManager.
   - Each name of Qt's QSSGBufferManager that has no cute function yet,
-    'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap',
-    'getMeshForPicking', 'getMeshMap', 'getSGImageMap', 'loadLightmap',
-    'loadLightmapMesh', 'loadMesh', 'loadMeshBVH', 'registerExtensionResult',
-    'registerMeshData', 'registerUserRenderPassManager',
-    'releaseExtensionResult', 'releaseUserRenderPass', 'setRhiTexture', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap', 'getMeshMap',
+    'getSGImageMap', 'loadMeshBVH', 'registerMeshData',
+    'registerUserRenderPassManager', 'setRhiTexture', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGBufferManager, each a class in here as in
@@ -944,6 +933,46 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderModel, str)
+  def getMeshForPicking(
+      self,
+      model: QSSGRenderModel,
+      lightmap: str,
+  ) -> Optional[QSSGRenderMesh]:
+    """
+    Calls Qt's 'QSSGRenderMesh *QSSGBufferManager::getMeshForPicking(const
+    QSSGRenderModel &model, const QString &lightmap) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#getMeshForPicking
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    lightmap : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderMesh]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderMesh *QSSGBufferManager::getMeshForPicking(const
+    #      QSSGRenderModel &model, const QString &lightmap) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QSSGBufferManager17getMeshForPickingERK15QSSGRenderMod'
+        'elRK7QString',
+        self._addressOf(model), lightmap,
+    )
+    from . import QSSGRenderMesh
+    return QSSGRenderMesh._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1199,6 +1228,38 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     from . import QSSGRenderImageTexture
     return QSSGRenderImageTexture._cuteOwning(address)
 
+  @overload(QSSGRenderModel)
+  def loadLightmap(self, model: QSSGRenderModel) -> QSSGRenderImageTexture:
+    """
+    Calls Qt's 'QSSGRenderImageTexture QSSGBufferManager::loadLightmap(const
+    QSSGRenderModel &model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#loadLightmap
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGRenderImageTexture
+      A new cute QSSGRenderImageTexture around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QSSGRenderImageTexture QSSGBufferManager::loadLightmap(const
+    #      QSSGRenderModel &model)
+    address = self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager12loadLightmapERK15QSSGRenderModel',
+        self._addressOf(model),
+    )
+    from . import QSSGRenderImageTexture
+    return QSSGRenderImageTexture._cuteOwning(address)
+
   @overload(QSSGRenderTextureData)
   @overload(NoneType)
   def loadSkinmap(
@@ -1265,6 +1326,67 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQuick3DUtils import QSSGBounds3
     return QSSGBounds3._cuteOwning(address)
+
+  @overload(QSSGRenderModel)
+  def loadMesh(self, model: QSSGRenderModel) -> Optional[QSSGRenderMesh]:
+    """
+    Calls Qt's 'QSSGRenderMesh *QSSGBufferManager::loadMesh(const
+    QSSGRenderModel &model)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgbuffermanager.html#loadMesh
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderMesh]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderMesh *QSSGBufferManager::loadMesh(const QSSGRenderModel
+    #      &model)
+    address = self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager8loadMeshERK15QSSGRenderModel',
+        self._addressOf(model),
+    )
+    from . import QSSGRenderMesh
+    return QSSGRenderMesh._cuteAt(address)
+
+  @overload(QSSGRenderModel)
+  def loadLightmapMesh(self, model: QSSGRenderModel) -> QSSGMesh.Mesh:
+    """
+    Calls Qt's 'QSSGMesh::Mesh QSSGBufferManager::loadLightmapMesh(const
+    QSSGRenderModel &model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#loadLightmapMesh
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGMesh.Mesh
+      A new cute QSSGMesh::Mesh around the copy Qt gave back. Python owns it.
+    """
+    #  QSSGMesh::Mesh QSSGBufferManager::loadLightmapMesh(const
+    #      QSSGRenderModel &model)
+    address = self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager16loadLightmapMeshERK15QSSGRenderModel',
+        self._addressOf(model),
+    )
+    return QSSGMesh.Mesh._cuteOwning(address)
 
   @overload(int, QSSGRenderLayer)
   @overload(int, NoneType)
@@ -1417,6 +1539,54 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(key),
     )
 
+  @overload(QSSGRenderExtension)
+  def releaseExtensionResult(self, rext: QSSGRenderExtension) -> None:
+    """
+    Calls Qt's 'void QSSGBufferManager::releaseExtensionResult(const
+    QSSGRenderExtension &rext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#releaseExtensionResult
+
+    Parameters
+    ----------
+
+    rext : QSSGRenderExtension
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGBufferManager::releaseExtensionResult(const
+    #      QSSGRenderExtension &rext)
+    self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager22releaseExtensionResultERK19QSSGRende'
+        'rExtension',
+        self._addressOf(rext),
+    )
+
+  @overload(QSSGRenderUserPass)
+  def releaseUserRenderPass(self, upass: QSSGRenderUserPass) -> None:
+    """
+    Calls Qt's 'void QSSGBufferManager::releaseUserRenderPass(const
+    QSSGRenderUserPass &upass)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#releaseUserRenderPass
+
+    Parameters
+    ----------
+
+    upass : QSSGRenderUserPass
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGBufferManager::releaseUserRenderPass(const QSSGRenderUserPass
+    #      &upass)
+    self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager21releaseUserRenderPassERK18QSSGRender'
+        'UserPass',
+        self._addressOf(upass),
+    )
+
   def commitBufferResourceUpdates(self) -> None:
     """
     Calls Qt's 'void QSSGBufferManager::commitBufferResourceUpdates()'.
@@ -1455,6 +1625,39 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QSSGBufferManager21processResourceLoaderEPK24QSSGRender'
         'ResourceLoader',
         self._addressOf(loader),
+    )
+
+  @overload(QSSGRenderExtension, QRhiTexture)
+  @overload(QSSGRenderExtension, NoneType)
+  def registerExtensionResult(
+      self,
+      extensions: QSSGRenderExtension,
+      texture: Optional[QRhiTexture],
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGBufferManager::registerExtensionResult(const
+    QSSGRenderExtension &extensions, QRhiTexture *texture)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#registerExtensionResult
+
+    Parameters
+    ----------
+
+    extensions : QSSGRenderExtension
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    texture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSSGBufferManager::registerExtensionResult(const
+    #      QSSGRenderExtension &extensions, QRhiTexture *texture)
+    self.uglySide.call(
+        'ritual_ZN17QSSGBufferManager23registerExtensionResultERK19QSSGRend'
+        'erExtensionP11QRhiTexture',
+        self._addressOf(extensions), self._addressOf(texture),
     )
 
   def meshUpdateMutex(self) -> Optional[QMutex]:
@@ -1827,116 +2030,75 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   def getCustomMeshMap(*__, **_) -> Never:
     """
     Qt's 'const QHash<std::pair<QSSGRenderGeometry *, QString>, MeshData>
-    &QSSGBufferManager::getCustomMeshMap() const': gives a type Python has no
-    way to take yet.
+    &QSSGBufferManager::getCustomMeshMap() const': gives
+    'QHash<std::pair<QSSGRenderGeometry *, QString>,
+    QSSGBufferManager::MeshData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.getCustomMeshMap' has no cute function yet. "
         "Qt's 'const QHash<std::pair<QSSGRenderGeometry *, QString>, "
-        "MeshData> &QSSGBufferManager::getCustomMeshMap() const': gives a "
-        "type Python has no way to take yet.")
+        "MeshData> &QSSGBufferManager::getCustomMeshMap() const': gives "
+        "'QHash<std::pair<QSSGRenderGeometry *, QString>, "
+        "QSSGBufferManager::MeshData>', which has no cute class yet.")
 
   @staticmethod
   def getCustomTextureMap(*__, **_) -> Never:
     """
     Qt's 'const QHash<CustomImageCacheKey, ImageData>
-    &QSSGBufferManager::getCustomTextureMap() const': gives a type Python has
-    no way to take yet.
+    &QSSGBufferManager::getCustomTextureMap() const': gives
+    'QHash<QSSGBufferManager::CustomImageCacheKey,
+    QSSGBufferManager::ImageData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.getCustomTextureMap' has no cute function yet. "
         "Qt's 'const QHash<CustomImageCacheKey, ImageData> "
-        "&QSSGBufferManager::getCustomTextureMap() const': gives a type "
-        "Python has no way to take yet.")
+        "&QSSGBufferManager::getCustomTextureMap() const': gives "
+        "'QHash<QSSGBufferManager::CustomImageCacheKey, "
+        "QSSGBufferManager::ImageData>', which has no cute class yet.")
 
   @staticmethod
   def getImageMap(*__, **_) -> Never:
     """
     Qt's 'const QHash<ImageCacheKey, ImageData>
-    &QSSGBufferManager::getImageMap() const': gives a type Python has no way
-    to take yet.
+    &QSSGBufferManager::getImageMap() const': gives
+    'QHash<QSSGBufferManager::ImageCacheKey, QSSGBufferManager::ImageData>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.getImageMap' has no cute function yet. Qt's "
         "'const QHash<ImageCacheKey, ImageData> "
-        "&QSSGBufferManager::getImageMap() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def getMeshForPicking(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderMesh *QSSGBufferManager::getMeshForPicking(const
-    QSSGRenderModel &model, const QString &lightmap) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.getMeshForPicking' has no cute function yet. "
-        "Qt's 'QSSGRenderMesh *QSSGBufferManager::getMeshForPicking(const "
-        "QSSGRenderModel &model, const QString &lightmap) const': takes a "
-        "type Python has no way to hand over yet.")
+        "&QSSGBufferManager::getImageMap() const': gives "
+        "'QHash<QSSGBufferManager::ImageCacheKey, "
+        "QSSGBufferManager::ImageData>', which has no cute class yet.")
 
   @staticmethod
   def getMeshMap(*__, **_) -> Never:
     """
     Qt's 'const QHash<std::pair<QSSGRenderPath, QString>, MeshData>
-    &QSSGBufferManager::getMeshMap() const': gives a type Python has no way
-    to take yet.
+    &QSSGBufferManager::getMeshMap() const': gives
+    'QHash<std::pair<QSSGRenderPath, QString>, QSSGBufferManager::MeshData>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.getMeshMap' has no cute function yet. Qt's "
         "'const QHash<std::pair<QSSGRenderPath, QString>, MeshData> "
-        "&QSSGBufferManager::getMeshMap() const': gives a type Python has "
-        "no way to take yet.")
+        "&QSSGBufferManager::getMeshMap() const': gives "
+        "'QHash<std::pair<QSSGRenderPath, QString>, "
+        "QSSGBufferManager::MeshData>', which has no cute class yet.")
 
   @staticmethod
   def getSGImageMap(*__, **_) -> Never:
     """
     Qt's 'const QHash<QSGTexture *, ImageData>
-    &QSSGBufferManager::getSGImageMap() const': gives a type Python has no
-    way to take yet.
+    &QSSGBufferManager::getSGImageMap() const': gives 'QHash<QSGTexture *,
+    QSSGBufferManager::ImageData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.getSGImageMap' has no cute function yet. Qt's "
         "'const QHash<QSGTexture *, ImageData> "
-        "&QSSGBufferManager::getSGImageMap() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def loadLightmap(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderImageTexture QSSGBufferManager::loadLightmap(const
-    QSSGRenderModel &model)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.loadLightmap' has no cute function yet. Qt's "
-        "'QSSGRenderImageTexture QSSGBufferManager::loadLightmap(const "
-        "QSSGRenderModel &model)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def loadLightmapMesh(*__, **_) -> Never:
-    """
-    Qt's 'QSSGMesh::Mesh QSSGBufferManager::loadLightmapMesh(const
-    QSSGRenderModel &model)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.loadLightmapMesh' has no cute function yet. "
-        "Qt's 'QSSGMesh::Mesh QSSGBufferManager::loadLightmapMesh(const "
-        "QSSGRenderModel &model)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def loadMesh(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderMesh *QSSGBufferManager::loadMesh(const QSSGRenderModel
-    &model)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.loadMesh' has no cute function yet. Qt's "
-        "'QSSGRenderMesh *QSSGBufferManager::loadMesh(const QSSGRenderModel "
-        "&model)': takes a type Python has no way to hand over yet.")
+        "&QSSGBufferManager::getSGImageMap() const': gives "
+        "'QHash<QSGTexture *, QSSGBufferManager::ImageData>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def loadMeshBVH(*__, **_) -> Never:
@@ -1962,70 +2124,31 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def registerExtensionResult(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGBufferManager::registerExtensionResult(const
-    QSSGRenderExtension &extensions, QRhiTexture *texture)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.registerExtensionResult' has no cute function "
-        "yet. Qt's 'void QSSGBufferManager::registerExtensionResult(const "
-        "QSSGRenderExtension &extensions, QRhiTexture *texture)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def registerMeshData(*__, **_) -> Never:
     """
     Qt's 'void QSSGBufferManager::registerMeshData(const QString &assetId,
-    const QVector<QSSGMesh::Mesh> &meshData)': takes a type Python has no way
-    to hand over yet.
+    const QVector<QSSGMesh::Mesh> &meshData)': names
+    'QVector<QSSGMesh::Mesh>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.registerMeshData' has no cute function yet. "
         "Qt's 'void QSSGBufferManager::registerMeshData(const QString "
-        "&assetId, const QVector<QSSGMesh::Mesh> &meshData)': takes a type "
-        "Python has no way to hand over yet.")
+        "&assetId, const QVector<QSSGMesh::Mesh> &meshData)': names "
+        "'QVector<QSSGMesh::Mesh>', which has no cute class yet.")
 
   @staticmethod
   def registerUserRenderPassManager(*__, **_) -> Never:
     """
     Qt's 'void QSSGBufferManager::registerUserRenderPassManager(const
-    QSSGUserRenderPassManagerPtr &userPassManager)': takes a type Python has
-    no way to hand over yet.
+    QSSGUserRenderPassManagerPtr &userPassManager)': names
+    'QSSGUserRenderPassManagerPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.registerUserRenderPassManager' has no cute "
         "function yet. Qt's 'void "
         "QSSGBufferManager::registerUserRenderPassManager(const "
-        "QSSGUserRenderPassManagerPtr &userPassManager)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def releaseExtensionResult(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGBufferManager::releaseExtensionResult(const
-    QSSGRenderExtension &rext)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.releaseExtensionResult' has no cute function "
-        "yet. Qt's 'void QSSGBufferManager::releaseExtensionResult(const "
-        "QSSGRenderExtension &rext)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def releaseUserRenderPass(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGBufferManager::releaseUserRenderPass(const
-    QSSGRenderUserPass &upass)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.releaseUserRenderPass' has no cute function "
-        "yet. Qt's 'void QSSGBufferManager::releaseUserRenderPass(const "
-        "QSSGRenderUserPass &upass)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGUserRenderPassManagerPtr &userPassManager)': names "
+        "'QSSGUserRenderPassManagerPtr', which has no cute class yet.")
 
   @staticmethod
   def setRhiTexture(*__, **_) -> Never:
@@ -2033,12 +2156,15 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture
     &texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode,
     CreateRhiTextureFlags inFlags, const QString &debugObjectName, bool
-    *wasTextureCreated)': takes a type Python has no way to hand over yet.
+    *wasTextureCreated)': names the enum
+    'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be named
+    here.
     """
     raise NotImplementedError(
         "'QSSGBufferManager.setRhiTexture' has no cute function yet. Qt's "
         "'bool QSSGBufferManager::setRhiTexture(QSSGRenderImageTexture "
         "&texture, const QSSGLoadedTexture *inTexture, MipMode inMipMode, "
         "CreateRhiTextureFlags inFlags, const QString &debugObjectName, "
-        "bool *wasTextureCreated)': takes a type Python has no way to hand "
-        "over yet.")
+        "bool *wasTextureCreated)': names the enum "
+        "'QSSGBufferManager::CreateRhiTextureFlag', whose class cannot be "
+        "named here.")

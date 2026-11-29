@@ -61,7 +61,8 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<quint32> QMqttPublishProperties::subscriptionIdentifiers()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QMqttPublishProperties::setSubscriptionIdentifiers(const
-    QList<quint32> &ids)': takes a type Python has no way to hand over yet.
+    QList<quint32> &ids)': names 'QList<quint32>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -511,14 +512,15 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   def setSubscriptionIdentifiers(*__, **_) -> Never:
     """
     Qt's 'void QMqttPublishProperties::setSubscriptionIdentifiers(const
-    QList<quint32> &ids)': takes a type Python has no way to hand over yet.
+    QList<quint32> &ids)': names 'QList<quint32>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QMqttPublishProperties.setSubscriptionIdentifiers' has no cute "
         "function yet. Qt's 'void "
         "QMqttPublishProperties::setSubscriptionIdentifiers(const "
-        "QList<quint32> &ids)': takes a type Python has no way to hand over "
-        "yet.")
+        "QList<quint32> &ids)': names 'QList<quint32>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def subscriptionIdentifiers(*__, **_) -> Never:

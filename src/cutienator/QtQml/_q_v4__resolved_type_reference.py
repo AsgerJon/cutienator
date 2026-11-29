@@ -59,8 +59,9 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
     QV4::ResolvedTypeReference::compilationUnit() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QV4::ResolvedTypeReference::setCompilationUnit(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -421,12 +422,14 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   def setCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'void QV4::ResolvedTypeReference::setCompilationUnit(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QV4.ResolvedTypeReference.setCompilationUnit' has no cute "
         "function yet. Qt's 'void "
         "QV4::ResolvedTypeReference::setCompilationUnit(const "
-        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': takes "
-        "a type Python has no way to hand over yet.")
+        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")

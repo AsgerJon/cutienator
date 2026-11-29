@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -17,8 +18,6 @@ from ..QtCore import QList
 from . import QCanvasBrush
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtGui import QColor
   from . import QCanvasGradientStop, QCanvasImage
 else:
@@ -39,9 +38,10 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasGradient that has a ritual and that Python
-  can call so far, 10 names in all: 'type', 'startColor', 'setStartColor',
+  can call so far, 11 names in all: 'type', 'startColor', 'setStartColor',
   'endColor', 'setEndColor', 'setColorAt', 'setStops', 'stops', 'setImage',
-  'addColorStop'. It can be made from Python, in 2 ways; see '__init__'.
+  'addColorStop', 'swap'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +50,6 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QVariant QCanvasGradient::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QCanvasGradient &QCanvasGradient::operator=(const QCanvasGradient
     &a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QCanvasGradient::QCanvasGradient(QCanvasGradient &&a0)': takes a
@@ -60,8 +58,6 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCanvasGradient::~QCanvasGradient()': the destructor: Python never
     removes a C++ QCanvasGradient.
-  - Qt's 'void QCanvasGradient::swap(QCanvasGradient &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool operator==(const QCanvasGradient &lhs, const QCanvasGradient
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QCanvasGradient &lhs, const QCanvasGradient
@@ -89,9 +85,6 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanvasGradient.
-  - Each name of Qt's QCanvasGradient that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,6 +353,27 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
         self._valueOf(brush),
     ))
 
+  @overload(THIS)
+  def __init__(self, a0: QCanvasGradient) -> None:
+    """
+    Notes what was given, for Qt's 'QCanvasGradient::QCanvasGradient(const
+    QCanvasGradient &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradient.html#QCanvasGradient
+
+    Parameters
+    ----------
+
+    a0 : QCanvasGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)
+    self._noteCreation(QCanvasGradient, lambda: Rituals.call(
+        'ritual_ZN15QCanvasGradientC1ERKS_', self._addressOf(a0),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,13 +418,21 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
         position, self._valueOf(color),
     )
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QCanvasGradient) -> None:
     """
-    Qt's 'void QCanvasGradient::swap(QCanvasGradient &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QCanvasGradient::swap(QCanvasGradient &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgradient.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QCanvasGradient.swap' has no cute function yet. Qt's 'void "
-        "QCanvasGradient::swap(QCanvasGradient &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QCanvasGradient::swap(QCanvasGradient &other)
+    self.uglySide.call(
+        'ritual_ZN15QCanvasGradient4swapERS_', self._addressOf(other),
+    )

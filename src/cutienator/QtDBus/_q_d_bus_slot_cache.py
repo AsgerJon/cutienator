@@ -20,9 +20,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
   """
@@ -36,14 +33,13 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QDBusSlotCache yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  Every function of Qt's QDBusSlotCache that has a ritual and that Python can
+  call so far, 1 name in all: 'swap'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDBusSlotCache::swap(QDBusSlotCache &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDBusSlotCache::~QDBusSlotCache()': the destructor: Python removes
     its C++ QDBusSlotCache by it, and has no other use for it.
 
@@ -59,9 +55,6 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusSlotCache back gives a copy the ritual made for
     Python, in a new cute QDBusSlotCache.
-  - Each name of Qt's QDBusSlotCache that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The classes Qt writes inside QDBusSlotCache, each a class in here as in
@@ -79,14 +72,13 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QDBusSlotCache::Data yet. None can be made from
+    Every function of Qt's QDBusSlotCache::Data that has a ritual and that
+    Python can call so far, 1 name in all: 'swap'. None can be made from
     Python: one comes out of a function of another class that gives one back.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'void QDBusSlotCache::Data::swap(Data &other)': takes a type
-      Python has no way to hand over yet.
     - Qt's 'QDBusSlotCache::Data::~Data()': the destructor: Python removes
       its C++ QDBusSlotCache::Data by it, and has no other use for it.
 
@@ -102,9 +94,6 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QDBusSlotCache::Data back gives a copy the ritual
       made for Python, in a new cute QDBusSlotCache::Data.
-    - Each name of Qt's QDBusSlotCache::Data that has no cute function yet,
-      'swap', holds a function that raises 'NotImplementedError', and its
-      docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,16 +161,24 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def swap(*__, **_) -> Never:
+    @overload(THIS)
+    def swap(self, other: QDBusSlotCache.Data) -> None:
       """
-      Qt's 'void QDBusSlotCache::Data::swap(Data &other)': takes a type
-      Python has no way to hand over yet.
+      Calls Qt's 'void QDBusSlotCache::Data::swap(Data &other)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qdbusslotcache-data.html#swap
+
+      Parameters
+      ----------
+
+      other : QDBusSlotCache.Data
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      raise NotImplementedError(
-          "'QDBusSlotCache.Data.swap' has no cute function yet. Qt's 'void "
-          "QDBusSlotCache::Data::swap(Data &other)': takes a type Python "
-          "has no way to hand over yet.")
+      #  void QDBusSlotCache::Data::swap(Data &other)
+      self.uglySide.call(
+          'ritual_ZN14QDBusSlotCache4Data4swapERS0_', self._addressOf(other),
+      )
 
   class Key(CuteMixin, metaclass=MetaCute):
     """
@@ -379,13 +376,21 @@ class QDBusSlotCache(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDBusSlotCache) -> None:
     """
-    Qt's 'void QDBusSlotCache::swap(QDBusSlotCache &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QDBusSlotCache::swap(QDBusSlotCache &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusslotcache.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusSlotCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDBusSlotCache.swap' has no cute function yet. Qt's 'void "
-        "QDBusSlotCache::swap(QDBusSlotCache &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QDBusSlotCache::swap(QDBusSlotCache &other)
+    self.uglySide.call(
+        'ritual_ZN14QDBusSlotCache4swapERS_', self._addressOf(other),
+    )

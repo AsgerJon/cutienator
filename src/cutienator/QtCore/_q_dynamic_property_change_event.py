@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -39,14 +40,11 @@ class QDynamicPropertyChangeEvent(QEvent):
 
   Every function of Qt's QDynamicPropertyChangeEvent that has a ritual and
   that Python can call so far, 2 names in all: 'clone', 'propertyName'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
-    QDynamicPropertyChangeEvent &a0)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QDynamicPropertyChangeEvent
     &QDynamicPropertyChangeEvent::operator=(const QDynamicPropertyChangeEvent
     &other)': assignment: Python binds a name and has no operator for it.
@@ -159,6 +157,30 @@ class QDynamicPropertyChangeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, name: QDynamicPropertyChangeEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
+    QDynamicPropertyChangeEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicpropertychangeevent.html
+
+    Parameters
+    ----------
+
+    name : QDynamicPropertyChangeEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
+    #      QDynamicPropertyChangeEvent &a0)
+    self._noteCreation(QDynamicPropertyChangeEvent, lambda: Rituals.call(
+        'ritual_ZN27QDynamicPropertyChangeEventC1ERKS_',
+        self._addressOf(name),
+    ))
 
   @overload(QByteArray)
   def __init__(self, name: QByteArray) -> None:

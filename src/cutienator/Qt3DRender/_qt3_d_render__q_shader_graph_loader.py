@@ -61,8 +61,8 @@ class QShaderGraphLoader(CuteMixin, metaclass=MetaCute):
     Qt3DRender::QShaderGraphLoader::prototypes() const': gives a type Python
     has no way to take yet.
   - Qt's 'void Qt3DRender::QShaderGraphLoader::setPrototypes(const
-    QHash<QString, QShaderNode> &prototypes)': takes a type Python has no way
-    to hand over yet.
+    QHash<QString, QShaderNode> &prototypes)': names 'QHash<QString,
+    Qt3DRender::QShaderNode>', which has no cute class yet.
   - Qt's 'Qt3DRender::QShaderGraphLoader::~QShaderGraphLoader()': the
     destructor: Python removes its C++ Qt3DRender::QShaderGraphLoader by it,
     and has no other use for it.
@@ -289,12 +289,12 @@ class QShaderGraphLoader(CuteMixin, metaclass=MetaCute):
   def setPrototypes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QShaderGraphLoader::setPrototypes(const
-    QHash<QString, QShaderNode> &prototypes)': takes a type Python has no way
-    to hand over yet.
+    QHash<QString, QShaderNode> &prototypes)': names 'QHash<QString,
+    Qt3DRender::QShaderNode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QShaderGraphLoader.setPrototypes' has no cute function "
         "yet. Qt's 'void "
         "Qt3DRender::QShaderGraphLoader::setPrototypes(const QHash<QString, "
-        "QShaderNode> &prototypes)': takes a type Python has no way to hand "
-        "over yet.")
+        "QShaderNode> &prototypes)': names 'QHash<QString, "
+        "Qt3DRender::QShaderNode>', which has no cute class yet.")

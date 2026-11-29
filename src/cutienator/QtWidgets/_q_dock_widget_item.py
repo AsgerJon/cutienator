@@ -77,6 +77,12 @@ class QDockWidgetItem(QWidgetItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDockWidgetItem'
 
+  #  What C++ makes a QDockWidgetItem of, unasked, where a QDockWidgetItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDockWidgetItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDockWidget',)
+
   #  Fallback Variables
 
   #  Private Variables

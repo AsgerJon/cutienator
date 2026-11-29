@@ -12,6 +12,7 @@ QSplitterPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QFramePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QSize
   from . import QSplitter, QSplitterLayoutStruct, QWidget
@@ -51,10 +52,12 @@ class QSplitterPrivate(QFramePrivate):
   -----------
 
   Every function of Qt's QSplitterPrivate that has a ritual and that Python
-  can call so far, 14 names in all: 'q_func', 'pick', 'trans', 'init',
-  'recalc', 'doResize', 'storeSizes', 'collapsible', 'findWidget',
-  'insertWidget_helper', 'insertWidget', 'setGeo', 'updateHandles',
-  'shouldShowWidget'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 19 names in all: 'q_func', 'pick', 'trans', 'init',
+  'recalc', 'doResize', 'storeSizes', 'getRange', 'addContribution',
+  'adjustPos', 'collapsible', 'findWidget', 'insertWidget_helper',
+  'insertWidget', 'doMove', 'setGeo', 'findWidgetJustBeforeOrJustAfter',
+  'updateHandles', 'shouldShowWidget'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,20 +66,8 @@ class QSplitterPrivate(QFramePrivate):
     what 'QSplitter *QSplitterPrivate::q_func()' takes.
   - Qt's 'QSplitterPrivate::~QSplitterPrivate()': the destructor: Python
     never removes a C++ QSplitterPrivate.
-  - Qt's 'void QSplitterPrivate::getRange(int index, int *a1, int *a2, int
-    *a3, int *a4) const': takes a number to change where it is.
-  - Qt's 'void QSplitterPrivate::addContribution(int a0, int *a1, int *a2,
-    bool a3) const': takes a number to change where it is.
-  - Qt's 'int QSplitterPrivate::adjustPos(int a0, int a1, int *a2, int *a3,
-    int *a4, int *a5) const': takes a number to change where it is.
-  - Qt's 'void QSplitterPrivate::doMove(bool backwards, int pos, int index,
-    int delta, bool mayCollapse, int *positions, int *widths)': takes a
-    number to change where it is.
-  - Qt's 'int QSplitterPrivate::findWidgetJustBeforeOrJustAfter(int index,
-    int delta, int &collapsibleSize) const': takes a number to change where
-    it is.
   - Qt's 'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes,
-    bool clampNegativeSize)': takes a type Python has no way to hand over
+    bool clampNegativeSize)': names 'QList<int>', which has no cute class
     yet.
 
   What to expect
@@ -91,9 +82,8 @@ class QSplitterPrivate(QFramePrivate):
     is as in C++.
   - Python never removes the C++ QSplitterPrivate.
   - Each name of Qt's QSplitterPrivate that has no cute function yet,
-    'addContribution', 'adjustPos', 'doMove',
-    'findWidgetJustBeforeOrJustAfter', 'getRange', 'setSizes_helper', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setSizes_helper', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,9 +189,50 @@ class QSplitterPrivate(QFramePrivate):
         'ritual_ZNK16QSplitterPrivate5transERK5QSize', self._valueOf(s),
     )
 
+  @overload(int, int)
+  def adjustPos(
+      self,
+      pos: int,
+      index: int,
+  ) -> Tuple[int, int, int, int, int]:
+    """
+    Calls Qt's 'int QSplitterPrivate::adjustPos(int a0, int a1, int *a2, int
+    *a3, int *a4, int *a5) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitterprivate.html#adjustPos
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int, int]
+      What Qt gave back. Then what Qt left in 'farMin', 'min', 'max' and
+      'farMax'.
+    """
+    #  int QSplitterPrivate::adjustPos(int a0, int a1, int *a2, int *a3, int
+    #      *a4, int *a5) const
+    farMin = ctypes.c_int()
+    min = ctypes.c_int()
+    max = ctypes.c_int()
+    farMax = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK16QSplitterPrivate9adjustPosEiiPiS0_S0_S0_',
+        pos, index, ctypes.addressof(farMin), ctypes.addressof(min),
+        ctypes.addressof(max), ctypes.addressof(farMax),
+    )
+    return given, farMin.value, min.value, max.value, farMax.value
+
   @overload(QSplitterLayoutStruct)
   @overload(NoneType)
-  def collapsible(self, a0: Optional[QSplitterLayoutStruct]) -> bool:
+  def collapsible(self, s: Optional[QSplitterLayoutStruct]) -> bool:
     """
     Calls Qt's 'bool QSplitterPrivate::collapsible(QSplitterLayoutStruct *a0)
     const'.
@@ -211,14 +242,14 @@ class QSplitterPrivate(QFramePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSplitterLayoutStruct]
+    s : Optional[QSplitterLayoutStruct]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSplitterPrivate::collapsible(QSplitterLayoutStruct *a0) const
     return self.uglySide.call(
         'ritual_ZNK16QSplitterPrivate11collapsibleEP21QSplitterLayoutStruct',
-        self._addressOf(a0),
+        self._addressOf(s),
     )
 
   @overload(int)
@@ -243,7 +274,7 @@ class QSplitterPrivate(QFramePrivate):
   @overload(NoneType)
   def findWidget(
       self,
-      a0: Optional[QWidget],
+      w: Optional[QWidget],
   ) -> Optional[QSplitterLayoutStruct]:
     """
     Calls Qt's 'QSplitterLayoutStruct *QSplitterPrivate::findWidget(QWidget
@@ -254,7 +285,7 @@ class QSplitterPrivate(QFramePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -268,10 +299,52 @@ class QSplitterPrivate(QFramePrivate):
     #  QSplitterLayoutStruct *QSplitterPrivate::findWidget(QWidget *a0) const
     address = self.uglySide.call(
         'ritual_ZNK16QSplitterPrivate10findWidgetEP7QWidget',
-        self._addressOf(a0),
+        self._addressOf(w),
     )
     from . import QSplitterLayoutStruct
     return QSplitterLayoutStruct._cuteAt(address)
+
+  @overload(int, int, int)
+  def findWidgetJustBeforeOrJustAfter(
+      self,
+      index: int,
+      delta: int,
+      collapsibleSize: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QSplitterPrivate::findWidgetJustBeforeOrJustAfter(int
+    index, int delta, int &collapsibleSize) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsplitterprivate.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    delta : int
+      Passed on as it is.
+
+    collapsibleSize : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'collapsibleSize'.
+    """
+    #  int QSplitterPrivate::findWidgetJustBeforeOrJustAfter(int index, int
+    #      delta, int &collapsibleSize) const
+    collapsibleSize = ctypes.c_int(collapsibleSize)
+    given = self.uglySide.call(
+        'ritual_ZNK16QSplitterPrivate31findWidgetJustBeforeOrJustAfterEiiRi',
+        index, delta, ctypes.addressof(collapsibleSize),
+    )
+    return given, collapsibleSize.value
 
   @overload(QWidget)
   @overload(NoneType)
@@ -446,6 +519,77 @@ class QSplitterPrivate(QFramePrivate):
     #  void QSplitterPrivate::storeSizes()
     self.uglySide.call('ritual_ZN16QSplitterPrivate10storeSizesEv')
 
+  @overload(int)
+  def getRange(self, index: int) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QSplitterPrivate::getRange(int index, int *a1, int *a2,
+    int *a3, int *a4) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitterprivate.html#getRange
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'farMin', 'min', 'max' and 'farMax', in that order.
+    """
+    #  void QSplitterPrivate::getRange(int index, int *a1, int *a2, int *a3,
+    #      int *a4) const
+    farMin = ctypes.c_int()
+    min = ctypes.c_int()
+    max = ctypes.c_int()
+    farMax = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK16QSplitterPrivate8getRangeEiPiS0_S0_S0_',
+        index, ctypes.addressof(farMin), ctypes.addressof(min),
+        ctypes.addressof(max), ctypes.addressof(farMax),
+    )
+    return farMin.value, min.value, max.value, farMax.value
+
+  @overload(int, bool)
+  def addContribution(
+      self,
+      index: int,
+      mayCollapse: bool,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QSplitterPrivate::addContribution(int a0, int *a1, int
+    *a2, bool a3) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsplitterprivate.html#addContribution
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    mayCollapse : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'min' and 'max', in that order.
+    """
+    #  void QSplitterPrivate::addContribution(int a0, int *a1, int *a2, bool
+    #      a3) const
+    min = ctypes.c_int()
+    max = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK16QSplitterPrivate15addContributionEiPiS0_b',
+        index, ctypes.addressof(min), ctypes.addressof(max), mayCollapse,
+    )
+    return min.value, max.value
+
   @overload(int, QWidget, bool)
   @overload(int, NoneType, bool)
   def insertWidget_helper(
@@ -486,7 +630,7 @@ class QSplitterPrivate(QFramePrivate):
   def insertWidget(
       self,
       index: int,
-      a1: Optional[QWidget],
+      w: Optional[QWidget],
   ) -> Optional[QSplitterLayoutStruct]:
     """
     Calls Qt's 'QSplitterLayoutStruct *QSplitterPrivate::insertWidget(int
@@ -500,7 +644,7 @@ class QSplitterPrivate(QFramePrivate):
     index : int
       Passed on as it is.
 
-    a1 : Optional[QWidget]
+    w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -515,10 +659,60 @@ class QSplitterPrivate(QFramePrivate):
     #      QWidget *a1)
     address = self.uglySide.call(
         'ritual_ZN16QSplitterPrivate12insertWidgetEiP7QWidget',
-        index, self._addressOf(a1),
+        index, self._addressOf(w),
     )
     from . import QSplitterLayoutStruct
     return QSplitterLayoutStruct._cuteAt(address)
+
+  @overload(bool, int, int, int, bool)
+  def doMove(
+      self,
+      backwards: bool,
+      pos: int,
+      index: int,
+      delta: int,
+      mayCollapse: bool,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QSplitterPrivate::doMove(bool backwards, int pos, int
+    index, int delta, bool mayCollapse, int *positions, int *widths)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitterprivate.html#doMove
+
+    Parameters
+    ----------
+
+    backwards : bool
+      Passed on as it is.
+
+    pos : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    delta : int
+      Passed on as it is.
+
+    mayCollapse : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'positions' and 'widths', in that order.
+    """
+    #  void QSplitterPrivate::doMove(bool backwards, int pos, int index, int
+    #      delta, bool mayCollapse, int *positions, int *widths)
+    positions = ctypes.c_int()
+    widths = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN16QSplitterPrivate6doMoveEbiiibPiS0_',
+        backwards, pos, index, delta, mayCollapse,
+        ctypes.addressof(positions), ctypes.addressof(widths),
+    )
+    return positions.value, widths.value
 
   def updateHandles(self) -> None:
     """
@@ -531,74 +725,14 @@ class QSplitterPrivate(QFramePrivate):
     self.uglySide.call('ritual_ZN16QSplitterPrivate13updateHandlesEv')
 
   @staticmethod
-  def addContribution(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitterPrivate::addContribution(int a0, int *a1, int *a2,
-    bool a3) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.addContribution' has no cute function yet. Qt's "
-        "'void QSplitterPrivate::addContribution(int a0, int *a1, int *a2, "
-        "bool a3) const': takes a number to change where it is.")
-
-  @staticmethod
-  def adjustPos(*__, **_) -> Never:
-    """
-    Qt's 'int QSplitterPrivate::adjustPos(int a0, int a1, int *a2, int *a3,
-    int *a4, int *a5) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.adjustPos' has no cute function yet. Qt's 'int "
-        "QSplitterPrivate::adjustPos(int a0, int a1, int *a2, int *a3, int "
-        "*a4, int *a5) const': takes a number to change where it is.")
-
-  @staticmethod
-  def doMove(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitterPrivate::doMove(bool backwards, int pos, int index,
-    int delta, bool mayCollapse, int *positions, int *widths)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.doMove' has no cute function yet. Qt's 'void "
-        "QSplitterPrivate::doMove(bool backwards, int pos, int index, int "
-        "delta, bool mayCollapse, int *positions, int *widths)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def findWidgetJustBeforeOrJustAfter(*__, **_) -> Never:
-    """
-    Qt's 'int QSplitterPrivate::findWidgetJustBeforeOrJustAfter(int index,
-    int delta, int &collapsibleSize) const': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.findWidgetJustBeforeOrJustAfter' has no cute "
-        "function yet. Qt's 'int "
-        "QSplitterPrivate::findWidgetJustBeforeOrJustAfter(int index, int "
-        "delta, int &collapsibleSize) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def getRange(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitterPrivate::getRange(int index, int *a1, int *a2, int
-    *a3, int *a4) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.getRange' has no cute function yet. Qt's 'void "
-        "QSplitterPrivate::getRange(int index, int *a1, int *a2, int *a3, "
-        "int *a4) const': takes a number to change where it is.")
-
-  @staticmethod
   def setSizes_helper(*__, **_) -> Never:
     """
     Qt's 'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes,
-    bool clampNegativeSize)': takes a type Python has no way to hand over
+    bool clampNegativeSize)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QSplitterPrivate.setSizes_helper' has no cute function yet. Qt's "
         "'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes, "
-        "bool clampNegativeSize)': takes a type Python has no way to hand "
-        "over yet.")
+        "bool clampNegativeSize)': names 'QList<int>', which has no cute "
+        "class yet.")

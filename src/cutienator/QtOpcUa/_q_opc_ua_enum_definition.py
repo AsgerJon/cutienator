@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaEnumField
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,14 +38,12 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaEnumDefinition that has a ritual and that
-  Python can call so far, 4 names in all: 'fields', 'setFields', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'swap', 'fields', 'setFields',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaEnumDefinition
     &QOpcUaEnumDefinition::operator=(QOpcUaEnumDefinition &&other)':
     assignment: Python binds a name and has no operator for it.
@@ -74,9 +70,6 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaEnumDefinition back gives a copy the ritual
     made for Python, in a new cute QOpcUaEnumDefinition.
-  - Each name of Qt's QOpcUaEnumDefinition that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,13 +281,22 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QOpcUaEnumDefinition) -> None:
     """
-    Qt's 'void QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaenumdefinition.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaEnumDefinition
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QOpcUaEnumDefinition.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition &other)
+    self.uglySide.call(
+        'ritual_ZN20QOpcUaEnumDefinition4swapERS_', self._addressOf(other),
+    )

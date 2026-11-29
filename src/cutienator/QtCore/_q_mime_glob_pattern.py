@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -37,15 +38,13 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeGlobPattern that has a ritual and that Python
-  can call so far, 5 names in all: 'matchFileName', 'pattern', 'weight',
-  'mimeType', 'isCaseSensitive'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 6 names in all: 'swap', 'matchFileName', 'pattern',
+  'weight', 'mimeType', 'isCaseSensitive'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMimeGlobPattern::swap(QMimeGlobPattern &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView
     pattern) const': gives the enum 'QMimeGlobPattern::PatternType', whose
     class cannot be named here.
@@ -65,8 +64,8 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
   - A function giving a QMimeGlobPattern back gives a copy the ritual made
     for Python, in a new cute QMimeGlobPattern.
   - Each name of Qt's QMimeGlobPattern that has no cute function yet,
-    'detectPatternType', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'detectPatternType', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,6 +245,25 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QMimeGlobPattern) -> None:
+    """
+    Calls Qt's 'void QMimeGlobPattern::swap(QMimeGlobPattern &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimeglobpattern.html#swap
+
+    Parameters
+    ----------
+
+    other : QMimeGlobPattern
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeGlobPattern::swap(QMimeGlobPattern &other)
+    self.uglySide.call(
+        'ritual_ZN16QMimeGlobPattern4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def detectPatternType(*__, **_) -> Never:
     """
@@ -258,14 +276,3 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
         "Qt's 'PatternType QMimeGlobPattern::detectPatternType(QStringView "
         "pattern) const': gives the enum 'QMimeGlobPattern::PatternType', "
         "whose class cannot be named here.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeGlobPattern::swap(QMimeGlobPattern &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMimeGlobPattern.swap' has no cute function yet. Qt's 'void "
-        "QMimeGlobPattern::swap(QMimeGlobPattern &other)': takes a type "
-        "Python has no way to hand over yet.")

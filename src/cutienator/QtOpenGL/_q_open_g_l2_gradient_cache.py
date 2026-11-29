@@ -12,6 +12,7 @@ QOpenGL2GradientCache binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -60,9 +61,6 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
 
   - Qt's 'QOpenGL2GradientCache::~QOpenGL2GradientCache()': the destructor:
     Python never removes a C++ QOpenGL2GradientCache.
-  - Qt's 'void QOpenGL2GradientCache::generateGradientColorTable(const
-    QGradient &gradient, uint *colorTable, int size, qreal opacity) const':
-    takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -97,6 +95,12 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGL2GradientCache'
+
+  #  What C++ makes a QOpenGL2GradientCache of, unasked, where a
+  #  QOpenGL2GradientCache is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QOpenGL2GradientCache is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QOpenGLContext',)
 
   #  A C++ QOpenGL2GradientCache Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -157,7 +161,7 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
 
   @overload(QOpenGLContext)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QOpenGLContext]) -> None:
+  def __init__(self, ctx: Optional[QOpenGLContext]) -> None:
     """
     Notes what was given, for Qt's
     'QOpenGL2GradientCache::QOpenGL2GradientCache(QOpenGLContext *a0)', which
@@ -169,14 +173,14 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
     Parameters
     ----------
 
-    a0 : Optional[QOpenGLContext]
+    ctx : Optional[QOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QOpenGL2GradientCache::QOpenGL2GradientCache(QOpenGLContext *a0)
     self._noteCreation(QOpenGL2GradientCache, lambda: Rituals.call(
         'ritual_ZN21QOpenGL2GradientCacheC1EP14QOpenGLContext',
-        self._addressOf(a0),
+        self._addressOf(ctx),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,6 +309,49 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
         'GradientP7QRgba64id',
         self._valueOf(gradient), self._addressOf(colorTable), size, opacity,
     )
+
+  @overload(QGradient, int, float)
+  def generateGradientColorTable(
+      self,
+      gradient: QGradient,
+      size: int,
+      opacity: float,
+  ) -> int:
+    """
+    Calls Qt's 'void QOpenGL2GradientCache::generateGradientColorTable(const
+    QGradient &gradient, uint *colorTable, int size, qreal opacity) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2gradientcache.html
+
+    Parameters
+    ----------
+
+    gradient : QGradient
+      Passed on as a value: Qt reads the C++ QGradient, which stays Python's
+      own.
+
+    size : int
+      Passed on as it is.
+
+    opacity : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'colorTable', in that order.
+    """
+    #  void QOpenGL2GradientCache::generateGradientColorTable(const QGradient
+    #      &gradient, uint *colorTable, int size, qreal opacity) const
+    colorTable = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZNK21QOpenGL2GradientCache26generateGradientColorTableERK9Q'
+        'GradientPjid',
+        self._valueOf(gradient), ctypes.addressof(colorTable), size, opacity,
+    )
+    return colorTable.value
 
   @overload(int, QGradient, float)
   def addCacheElement(

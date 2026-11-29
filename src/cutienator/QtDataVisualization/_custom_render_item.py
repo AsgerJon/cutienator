@@ -81,7 +81,7 @@ class CustomRenderItem(AbstractRenderItem):
   - Qt's 'CustomRenderItem::~CustomRenderItem()': the destructor: Python
     never removes a C++ CustomRenderItem.
   - Qt's 'void CustomRenderItem::setColorTable(const QList<QRgb> &colors)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QRgb>', which has no cute class yet.
 
   What has no ritual
   ------------------

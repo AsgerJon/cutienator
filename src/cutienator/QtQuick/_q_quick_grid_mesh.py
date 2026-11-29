@@ -12,6 +12,7 @@ QQuickGridMesh binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,14 +23,15 @@ from ..QtCore import QList, QObject
 from . import QQuickShaderEffectMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject, QRectF, QSize
+  from ..QtCore import QByteArray, QMetaObject, QRectF, QSize
   from . import QSGGeometry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QRectF = WAIT['QRectF']
   QSGGeometry = WAIT['QSGGeometry']
   QSize = WAIT['QSize']
@@ -51,9 +53,9 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   -----------
 
   Every function of Qt's QQuickGridMesh that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'updateGeometry', 'log',
-  'setResolution', 'resolution', 'resolutionChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'validateAttributes',
+  'updateGeometry', 'log', 'setResolution', 'resolution',
+  'resolutionChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +64,6 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
     inner workings.
   - Qt's 'int QQuickGridMesh::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'bool QQuickGridMesh::validateAttributes(const QList<QByteArray>
-    &attributes, int *posIndex)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -140,6 +140,12 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGridMesh'
+
+  #  What C++ makes a QQuickGridMesh of, unasked, where a QQuickGridMesh is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickGridMesh is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -283,6 +289,42 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[QByteArray])
+  def validateAttributes(
+      self,
+      attributes: QList[QByteArray],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQuickGridMesh::validateAttributes(const
+    QList<QByteArray> &attributes, int *posIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgridmesh.html#validateAttributes
+
+    Parameters
+    ----------
+
+    attributes : QList[QByteArray]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'posIndex'.
+    """
+    #  bool QQuickGridMesh::validateAttributes(const QList<QByteArray>
+    #      &attributes, int *posIndex)
+    posIndex = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN14QQuickGridMesh18validateAttributesERK5QListI10QByteArra'
+        'yEPi',
+        self._valueOf(attributes), ctypes.addressof(posIndex),
+    )
+    return given, posIndex.value
 
   @overload(QSGGeometry, int, int, QRectF, QRectF)
   @overload(NoneType, int, int, QRectF, QRectF)

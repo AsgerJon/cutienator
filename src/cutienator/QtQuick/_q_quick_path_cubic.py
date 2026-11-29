@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickCurve
@@ -25,6 +25,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QPainterPath
+  from . import QQuickPathData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
+  QQuickPathData = WAIT['QQuickPathData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,17 +51,17 @@ class QQuickPathCubic(QQuickCurve):
   -----------
 
   Every function of Qt's QQuickPathCubic that has a ritual and that Python
-  can call so far, 30 names in all: 'metaObject', 'tr', 'control1X',
+  can call so far, 31 names in all: 'metaObject', 'tr', 'control1X',
   'setControl1X', 'control1Y', 'setControl1Y', 'control2X', 'setControl2X',
   'control2Y', 'setControl2Y', 'relativeControl1X', 'setRelativeControl1X',
   'hasRelativeControl1X', 'relativeControl1Y', 'setRelativeControl1Y',
   'hasRelativeControl1Y', 'relativeControl2X', 'setRelativeControl2X',
   'hasRelativeControl2X', 'relativeControl2Y', 'setRelativeControl2Y',
-  'hasRelativeControl2Y', 'control1XChanged', 'control1YChanged',
-  'control2XChanged', 'control2YChanged', 'relativeControl1XChanged',
-  'relativeControl1YChanged', 'relativeControl2XChanged',
-  'relativeControl2YChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'hasRelativeControl2Y', 'addToPath', 'control1XChanged',
+  'control1YChanged', 'control2XChanged', 'control2YChanged',
+  'relativeControl1XChanged', 'relativeControl1YChanged',
+  'relativeControl2XChanged', 'relativeControl2YChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +70,6 @@ class QQuickPathCubic(QQuickCurve):
     own inner workings.
   - Qt's 'int QQuickPathCubic::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPathCubic::addToPath(QPainterPath &path, const
-    QQuickPathData &a1)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -140,6 +146,12 @@ class QQuickPathCubic(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathCubic'
+
+  #  What C++ makes a QQuickPathCubic of, unasked, where a QQuickPathCubic is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPathCubic is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -501,6 +513,33 @@ class QQuickPathCubic(QQuickCurve):
     #  bool QQuickPathCubic::hasRelativeControl2Y()
     return self.uglySide.call(
         'ritual_ZN15QQuickPathCubic20hasRelativeControl2YEv',
+    )
+
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, data: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QQuickPathCubic::addToPath(QPainterPath &path, const
+    QQuickPathData &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpathcubic.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QQuickPathCubic::addToPath(QPainterPath &path, const
+    #      QQuickPathData &a1)
+    self.uglySide.call(
+        'ritual_ZN15QQuickPathCubic9addToPathER12QPainterPathRK14QQuickPath'
+        'Data',
+        self._addressOf(path), self._valueOf(data),
     )
 
   def control1XChanged(self) -> None:

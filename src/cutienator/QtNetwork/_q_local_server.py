@@ -7,6 +7,7 @@ QLocalServer binding of the Qt C++
 #  QtNetwork/qlocalserver.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QLocalServerPrivate, QLocalSocket
@@ -44,14 +45,14 @@ class QLocalServer(QObject):
   -----------
 
   Every function of Qt's QLocalServer that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
   'newConnection', 'close', 'errorString', 'hasPendingConnections',
   'isListening', 'listen', 'maxPendingConnections', 'nextPendingConnection',
   'serverName', 'fullServerName', 'removeServer', 'serverError',
-  'setMaxPendingConnections', 'setListenBacklogSize', 'listenBacklogSize',
-  'setSocketOptions', 'socketOptions', 'socketDescriptor',
-  'incomingConnection', 'addPendingConnection'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'setMaxPendingConnections', 'waitForNewConnection', 'setListenBacklogSize',
+  'listenBacklogSize', 'setSocketOptions', 'socketOptions',
+  'socketDescriptor', 'incomingConnection', 'addPendingConnection'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class QLocalServer(QObject):
     Python what 'QLocalServerPrivate *QLocalServer::d_func()' takes.
   - Qt's 'QLocalServer::~QLocalServer()': the destructor: Python never
     removes a C++ QLocalServer.
-  - Qt's 'bool QLocalServer::waitForNewConnection(int msec, bool *timedOut)':
-    takes a number to change where it is.
   - Qt's 'QBindable<SocketOptions> QLocalServer::bindableSocketOptions()':
     gives a type Python has no way to take yet.
 
@@ -89,8 +88,8 @@ class QLocalServer(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QLocalServer that has no cute function yet,
-    'bindableSocketOptions', 'waitForNewConnection', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'bindableSocketOptions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocalServer, each a class in here as in C++,
@@ -595,6 +594,36 @@ class QLocalServer(QObject):
     from . import QLocalSocket
     return QLocalSocket._cuteAt(address)
 
+  @overload()
+  @overload(int)
+  def waitForNewConnection(self, msec: int = 0) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QLocalServer::waitForNewConnection(int msec, bool
+    *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocalserver.html#waitForNewConnection
+
+    Parameters
+    ----------
+
+    msec : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QLocalServer::waitForNewConnection(int msec, bool *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN12QLocalServer20waitForNewConnectionEiPb',
+        msec, ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
   @overload(int)
   def incomingConnection(self, socketDescriptor: int) -> None:
     """
@@ -650,17 +679,6 @@ class QLocalServer(QObject):
         "Qt's 'QBindable<SocketOptions> "
         "QLocalServer::bindableSocketOptions()': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def waitForNewConnection(*__, **_) -> Never:
-    """
-    Qt's 'bool QLocalServer::waitForNewConnection(int msec, bool *timedOut)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocalServer.waitForNewConnection' has no cute function yet. Qt's "
-        "'bool QLocalServer::waitForNewConnection(int msec, bool "
-        "*timedOut)': takes a number to change where it is.")
 
 
 #  Qt's 'QList<QLocalServer *>': the list of QLocalServer, which

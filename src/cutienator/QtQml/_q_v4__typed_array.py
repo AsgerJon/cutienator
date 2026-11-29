@@ -12,6 +12,7 @@ QV4::TypedArray binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,9 +41,9 @@ class TypedArray(QV4.Object):
   -----------
 
   Every function of Qt's QV4::TypedArray that has a ritual and that Python
-  can call so far, 15 names in all: '__dataTest', 'd_unchecked', 'd',
+  can call so far, 16 names in all: '__dataTest', 'd_unchecked', 'd',
   'create', 'byteOffset', 'byteLength', 'bytesPerElement', 'length',
-  'constArrayData', 'hasDetachedArrayData', 'arrayDataLength',
+  'constArrayData', 'hasDetachedArrayData', 'arrayDataLength', 'virtualGet',
   'virtualHasProperty', 'virtualGetOwnProperty', 'virtualPut',
   'virtualDefineOwnProperty'. None can be made from Python: one comes out of
   a function of another class that gives one back.
@@ -56,9 +57,6 @@ class TypedArray(QV4.Object):
     cute class yet.
   - Qt's 'Heap::TypedArray::Type QV4::TypedArray::arrayType() const': gives a
     type Python has no way to take yet.
-  - Qt's 'ReturnedValue QV4::TypedArray::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
   - Qt's 'OwnPropertyKeyIterator
     *QV4::TypedArray::virtualOwnPropertyKeys(const Object *m, Value
     *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
@@ -125,6 +123,54 @@ class TypedArray(QV4.Object):
         CuteMixin._addressOf(e), t.value,
     )
     return QV4.Heap.TypedArray._cuteAt(address)
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::TypedArray::virtualGet(const Managed *m,
+    PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-typedarray.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::TypedArray::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV410TypedArray10virtualGetEPKNS_7ManagedENS_11PropertyK'
+        'eyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
@@ -421,7 +467,7 @@ class TypedArray(QV4.Object):
     chars = self.uglySide.call(
         'ritual_ZNK3QV410TypedArray14constArrayDataEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def hasDetachedArrayData(self) -> bool:
     """

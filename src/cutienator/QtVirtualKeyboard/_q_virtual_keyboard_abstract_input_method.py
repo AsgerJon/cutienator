@@ -86,7 +86,8 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     gives a type Python has no way to take yet.
   - Qt's 'bool QVirtualKeyboardAbstractInputMethod::reselect(int
     cursorPosition, const QVirtualKeyboardInputEngine::ReselectFlags
-    &reselectFlags)': takes a type Python has no way to hand over yet.
+    &reselectFlags)': names 'QVirtualKeyboardInputEngine::ReselectFlags',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1013,14 +1014,16 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     """
     Qt's 'bool QVirtualKeyboardAbstractInputMethod::reselect(int
     cursorPosition, const QVirtualKeyboardInputEngine::ReselectFlags
-    &reselectFlags)': takes a type Python has no way to hand over yet.
+    &reselectFlags)': names 'QVirtualKeyboardInputEngine::ReselectFlags',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardAbstractInputMethod.reselect' has no cute "
         "function yet. Qt's 'bool "
         "QVirtualKeyboardAbstractInputMethod::reselect(int cursorPosition, "
         "const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVirtualKeyboardInputEngine::ReselectFlags', which has no "
+        "cute class yet.")
 
   @staticmethod
   def selectionLists(*__, **_) -> Never:

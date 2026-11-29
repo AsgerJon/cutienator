@@ -79,6 +79,12 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
 
+  #  What C++ makes a QSurfaceDataItem of, unasked, where a QSurfaceDataItem
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSurfaceDataItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVector3D',)
+
   #  Qt's '~QSurfaceDataItem()'. Naming it makes this a value class: Python
   #  owns every C++ QSurfaceDataItem behind a cute one, and removes it by
   #  this ritual.

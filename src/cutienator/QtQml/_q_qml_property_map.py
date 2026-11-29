@@ -59,8 +59,9 @@ class QQmlPropertyMap(QObject):
     inner workings.
   - Qt's 'QQmlPropertyMap::~QQmlPropertyMap()': the destructor: Python never
     removes a C++ QQmlPropertyMap.
-  - Qt's 'QVariant &QQmlPropertyMap::operator[](const QString &key)': gives a
-    type Python has no way to take yet.
+  - Qt's 'QVariant QQmlPropertyMap::operator[](const QString &key) const':
+    takes in Python what 'QVariant &QQmlPropertyMap::operator[](const QString
+    &key)' takes.
   - Qt's 'QQmlPropertyMapPrivate *QQmlPropertyMap::d_func()': gives
     'QQmlPropertyMapPrivate', which has no cute class yet.
   - Qt's 'const QQmlPropertyMapPrivate *QQmlPropertyMap::d_func() const':
@@ -323,10 +324,9 @@ class QQmlPropertyMap(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def __getitem__(self, key: str) -> QVariant:
+  def __getitem__(self, key: str) -> Optional[QVariant]:
     """
-    Calls Qt's 'QVariant QQmlPropertyMap::operator[](const QString &key)
-    const'.
+    Calls Qt's 'QVariant &QQmlPropertyMap::operator[](const QString &key)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlpropertymap.html#operator[]
 
@@ -339,15 +339,16 @@ class QQmlPropertyMap(QObject):
     Returns
     -------
 
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
+    Optional[QVariant]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    #  QVariant QQmlPropertyMap::operator[](const QString &key) const
+    #  QVariant &QQmlPropertyMap::operator[](const QString &key)
     address = self.uglySide.call(
-        'ritual_ZNK15QQmlPropertyMapixERK7QString', key,
+        'ritual_ZN15QQmlPropertyMapixERK7QString', key,
     )
     from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
+    return QVariant._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

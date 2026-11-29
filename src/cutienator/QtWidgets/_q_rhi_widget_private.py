@@ -12,6 +12,7 @@ QRhiWidgetPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..QtGui import QPlatformTextureList
 from . import QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QImage, QPlatformBackingStoreRhiConfig
   from ..QtGui import QRhiCommandBuffer
@@ -49,19 +50,17 @@ class QRhiWidgetPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QRhiWidgetPrivate that has a ritual and that Python
-  can call so far, 12 names in all: 'q_func', 'texture', 'textureListFlags',
+  can call so far, 13 names in all: 'q_func', 'texture', 'textureListFlags',
   'rhiConfig', 'endCompose', 'grabFramebuffer', 'init', 'ensureRhi',
-  'invokeInitialize', 'resetColorBufferObjects', 'resetRenderTargetObjects',
-  'releaseResources'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'ensureTexture', 'invokeInitialize', 'resetColorBufferObjects',
+  'resetRenderTargetObjects', 'releaseResources'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QRhiWidget *QRhiWidgetPrivate::q_func() const': takes in
     Python what 'QRhiWidget *QRhiWidgetPrivate::q_func()' takes.
-  - Qt's 'void QRhiWidgetPrivate::ensureTexture(bool *changed)': takes a
-    number to change where it is.
 
   What to expect
   --------------
@@ -74,9 +73,6 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiWidgetPrivate.
-  - Each name of Qt's QRhiWidgetPrivate that has no cute function yet,
-    'ensureTexture', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,6 +271,27 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     #  void QRhiWidgetPrivate::ensureRhi()
     self.uglySide.call('ritual_ZN17QRhiWidgetPrivate9ensureRhiEv')
 
+  def ensureTexture(self) -> bool:
+    """
+    Calls Qt's 'void QRhiWidgetPrivate::ensureTexture(bool *changed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiwidgetprivate.html#ensureTexture
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'changed', in that order.
+    """
+    #  void QRhiWidgetPrivate::ensureTexture(bool *changed)
+    changed = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN17QRhiWidgetPrivate13ensureTextureEPb',
+        ctypes.addressof(changed),
+    )
+    return changed.value
+
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
   def invokeInitialize(self, cb: Optional[QRhiCommandBuffer]) -> bool:
@@ -332,14 +349,3 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     """
     #  void QRhiWidgetPrivate::releaseResources()
     self.uglySide.call('ritual_ZN17QRhiWidgetPrivate16releaseResourcesEv')
-
-  @staticmethod
-  def ensureTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QRhiWidgetPrivate::ensureTexture(bool *changed)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRhiWidgetPrivate.ensureTexture' has no cute function yet. Qt's "
-        "'void QRhiWidgetPrivate::ensureTexture(bool *changed)': takes a "
-        "number to change where it is.")

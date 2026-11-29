@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,15 +40,13 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::JSCallData yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  Every function of Qt's QV4::JSCallData that has a ritual and that Python
+  can call so far, 1 name in all: 'callData'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'CallData *QV4::JSCallData::callData(const Scope &scope, const
-    FunctionObject *f) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QV4::JSCallData::~JSCallData()': the destructor: Python removes its
     C++ QV4::JSCallData by it, and has no other use for it.
 
@@ -64,9 +62,6 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::JSCallData back gives a copy the ritual made for
     Python, in a new cute QV4::JSCallData.
-  - Each name of Qt's QV4::JSCallData that has no cute function yet,
-    'callData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +75,12 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::JSCallData'
+
+  #  What C++ makes a QV4::JSCallData of, unasked, where a QV4::JSCallData is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QV4::JSCallData is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.JSCallArguments',)
 
   #  Qt's '~QV4::JSCallData()'. Naming it makes this a value class: Python
   #  owns every C++ QV4::JSCallData behind a cute one, and removes it by this
@@ -97,6 +98,47 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.Scope'])
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.FunctionObject'])
+  @overload(WAIT['QV4.Scope'], NoneType)
+  def callData(
+      self,
+      scope: QV4.Scope,
+      f: Optional[QV4.FunctionObject] = None,
+  ) -> Optional[QV4.CallData]:
+    """
+    Calls Qt's 'CallData *QV4::JSCallData::callData(const Scope &scope, const
+    FunctionObject *f) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-jscalldata.html#callData
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    f : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QV4.CallData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  CallData *QV4::JSCallData::callData(const Scope &scope, const
+    #      FunctionObject *f) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV410JSCallData8callDataERKNS_5ScopeEPKNS_14FunctionObj'
+        'ectE',
+        self._addressOf(scope), self._addressOf(f),
+    )
+    return QV4.CallData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,16 +234,3 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def callData(*__, **_) -> Never:
-    """
-    Qt's 'CallData *QV4::JSCallData::callData(const Scope &scope, const
-    FunctionObject *f) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QV4.JSCallData.callData' has no cute function yet. Qt's 'CallData "
-        "*QV4::JSCallData::callData(const Scope &scope, const "
-        "FunctionObject *f) const': takes a type Python has no way to hand "
-        "over yet.")

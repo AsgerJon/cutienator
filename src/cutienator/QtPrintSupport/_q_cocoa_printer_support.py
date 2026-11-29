@@ -254,7 +254,7 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
   @overload(NoneType, QPrinter.PrinterMode)
   def createPaintEngine(
       self,
-      a0: Optional[QPrintEngine],
+      engine: Optional[QPrintEngine],
       printerMode: QPrinter.PrinterMode,
   ) -> Optional[QPaintEngine]:
     """
@@ -268,7 +268,7 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
     Parameters
     ----------
 
-    a0 : Optional[QPrintEngine]
+    engine : Optional[QPrintEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -292,7 +292,7 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
           'ritual_own_ZN20QCocoaPrinterSupport17createPaintEngineEP12QPrint'
           'EngineN8QPrinter11PrinterModeE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QPrintEngine'), printerMode.value,
+        ritual, self._addressOf(engine, 'QPrintEngine'), printerMode.value,
     )
     from ..QtGui import QPaintEngine
     return QPaintEngine._cuteAt(address)

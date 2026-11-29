@@ -209,7 +209,7 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     self.uglySide.call('ritual_ZN18QSmoothedAnimation13clearTemplateEv')
 
   @overload(int)
-  def updateCurrentTime(self, a0: int) -> None:
+  def updateCurrentTime(self, t: int) -> None:
     """
     Calls Qt's 'void QSmoothedAnimation::updateCurrentTime(int a0)'.
 
@@ -219,19 +219,19 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : int
+    t : int
       Passed on as it is.
     """
     #  void QSmoothedAnimation::updateCurrentTime(int a0)
     ritual = 'ritual_ZN18QSmoothedAnimation17updateCurrentTimeEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QSmoothedAnimation17updateCurrentTimeEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, t)
 
   @overload(QAbstractAnimationJob.State, QAbstractAnimationJob.State)
   def updateState(
       self,
-      a0: QAbstractAnimationJob.State,
+      newState: QAbstractAnimationJob.State,
       a1: QAbstractAnimationJob.State,
   ) -> None:
     """
@@ -245,7 +245,7 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : QAbstractAnimationJob.State
+    newState : QAbstractAnimationJob.State
       Passed on as its number.
 
     a1 : QAbstractAnimationJob.State
@@ -260,7 +260,7 @@ class QSmoothedAnimation(QAbstractAnimationJob):
       ritual = (
           'ritual_own_ZN18QSmoothedAnimation11updateStateEN21QAbstractAnima'
           'tionJob5StateES1_')
-    self.uglySide.call(ritual, a0.value, a1.value)
+    self.uglySide.call(ritual, newState.value, a1.value)
 
   @overload(QDebug)
   def debugAnimation(self, d: QDebug) -> None:
@@ -284,7 +284,7 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     self.uglySide.call(ritual, self._valueOf(d))
 
   @overload(float)
-  def easeFollow(self, a0: float) -> float:
+  def easeFollow(self, time_seconds: float) -> float:
     """
     Calls Qt's 'qreal QSmoothedAnimation::easeFollow(qreal a0)'.
 
@@ -293,12 +293,12 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : float
+    time_seconds : float
       Passed on as it is.
     """
     #  qreal QSmoothedAnimation::easeFollow(qreal a0)
     return self.uglySide.call(
-        'ritual_ZN18QSmoothedAnimation10easeFollowEd', a0,
+        'ritual_ZN18QSmoothedAnimation10easeFollowEd', time_seconds,
     )
 
   def recalc(self) -> bool:

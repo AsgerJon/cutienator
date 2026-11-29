@@ -12,6 +12,7 @@ TextureHelper binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,14 +21,16 @@ from ..cute import WAIT
 from ..QtGui import QOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
+  from ..QtCore import QSize
   from ..QtGui import QImage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
+  QSize = WAIT['QSize']
 
 
 class TextureHelper(QOpenGLFunctions):
@@ -46,22 +49,16 @@ class TextureHelper(QOpenGLFunctions):
   -----------
 
   Every function of Qt's TextureHelper that has a ritual and that Python can
-  call so far, 2 names in all: 'createCubeMapTexture', 'convertToGLFormat'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  call so far, 5 names in all: 'createCubeMapTexture',
+  'createCursorPositionTexture', 'deleteTexture', 'convertToGLFormat',
+  'convertToGLFormatHelper'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'TextureHelper::~TextureHelper()': the destructor: Python removes
     its C++ TextureHelper by it, and has no other use for it.
-  - Qt's 'GLuint TextureHelper::createCursorPositionTexture(const QSize
-    &size, GLuint &frameBuffer)': takes a number to change where it is.
-  - Qt's 'void TextureHelper::deleteTexture(GLuint *texture)': takes a number
-    to change where it is.
-  - Qt's 'void TextureHelper::convertToGLFormatHelper(QImage &dstImage, const
-    QImage &srcImage, GLenum texture_format)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QRgb TextureHelper::qt_gl_convertToGLFormatHelper(QRgb src_pixel,
     GLenum texture_format)': one of Qt's own inner workings.
 
@@ -85,11 +82,10 @@ class TextureHelper(QOpenGLFunctions):
   - A function giving a TextureHelper back gives a copy the ritual made for
     Python, in a new cute TextureHelper.
   - Each name of Qt's TextureHelper that has no cute function yet,
-    '__init__', 'convertToGLFormatHelper', 'create2DTexture',
-    'create3DTexture', 'createCursorPositionTexture', 'createDepthTexture',
+    '__init__', 'create2DTexture', 'create3DTexture', 'createDepthTexture',
     'createDepthTextureFrameBuffer', 'createGradientTexture',
-    'createSelectionTexture', 'createUniformTexture', 'deleteTexture', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'createSelectionTexture', 'createUniformTexture', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +197,64 @@ class TextureHelper(QOpenGLFunctions):
         self._valueOf(image), useTrilinearFiltering,
     )
 
+  @overload(QSize, int)
+  def createCursorPositionTexture(
+      self,
+      size: QSize,
+      frameBuffer: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'GLuint TextureHelper::createCursorPositionTexture(const QSize
+    &size, GLuint &frameBuffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/texturehelper.html#createCursorPositionTexture
+
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    frameBuffer : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'frameBuffer'.
+    """
+    #  GLuint TextureHelper::createCursorPositionTexture(const QSize &size,
+    #      GLuint &frameBuffer)
+    frameBuffer = ctypes.c_uint(frameBuffer)
+    given = self.uglySide.call(
+        'ritual_ZN13TextureHelper27createCursorPositionTextureERK5QSizeRj',
+        self._valueOf(size), ctypes.addressof(frameBuffer),
+    )
+    return given, frameBuffer.value
+
+  def deleteTexture(self) -> int:
+    """
+    Calls Qt's 'void TextureHelper::deleteTexture(GLuint *texture)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/texturehelper.html#deleteTexture
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'texture', in that order.
+    """
+    #  void TextureHelper::deleteTexture(GLuint *texture)
+    texture = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN13TextureHelper13deleteTextureEPj',
+        ctypes.addressof(texture),
+    )
+    return texture.value
+
   @overload(QImage)
   def convertToGLFormat(self, srcImage: QImage) -> QImage:
     """
@@ -231,18 +285,40 @@ class TextureHelper(QOpenGLFunctions):
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
-  @staticmethod
-  def convertToGLFormatHelper(*__, **_) -> Never:
+  @overload(QImage, QImage, int)
+  def convertToGLFormatHelper(
+      self,
+      dstImage: QImage,
+      srcImage: QImage,
+      texture_format: int,
+  ) -> None:
     """
-    Qt's 'void TextureHelper::convertToGLFormatHelper(QImage &dstImage, const
-    QImage &srcImage, GLenum texture_format)': takes a type Python has no way
-    to hand over yet.
+    Calls Qt's 'void TextureHelper::convertToGLFormatHelper(QImage &dstImage,
+    const QImage &srcImage, GLenum texture_format)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/texturehelper.html#convertToGLFormatHelper
+
+    Parameters
+    ----------
+
+    dstImage : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    srcImage : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    texture_format : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'TextureHelper.convertToGLFormatHelper' has no cute function yet. "
-        "Qt's 'void TextureHelper::convertToGLFormatHelper(QImage "
-        "&dstImage, const QImage &srcImage, GLenum texture_format)': takes "
-        "a type Python has no way to hand over yet.")
+    #  void TextureHelper::convertToGLFormatHelper(QImage &dstImage, const
+    #      QImage &srcImage, GLenum texture_format)
+    self.uglySide.call(
+        'ritual_ZN13TextureHelper23convertToGLFormatHelperER6QImageRKS0_j',
+        self._addressOf(dstImage), self._valueOf(srcImage), texture_format,
+    )
 
   @staticmethod
   def create2DTexture(*__, **_) -> Never:
@@ -274,18 +350,6 @@ class TextureHelper(QOpenGLFunctions):
         "int width, int height, int depth, QImage::Format dataFormat)': "
         "leans on 'Utils::isOpenGLES()', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def createCursorPositionTexture(*__, **_) -> Never:
-    """
-    Qt's 'GLuint TextureHelper::createCursorPositionTexture(const QSize
-    &size, GLuint &frameBuffer)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'TextureHelper.createCursorPositionTexture' has no cute function "
-        "yet. Qt's 'GLuint TextureHelper::createCursorPositionTexture(const "
-        "QSize &size, GLuint &frameBuffer)': takes a number to change where "
-        "it is.")
 
   @staticmethod
   def createDepthTexture(*__, **_) -> Never:
@@ -359,14 +423,3 @@ class TextureHelper(QOpenGLFunctions):
         "&color)': leans on 'Utils::isOpenGLES()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def deleteTexture(*__, **_) -> Never:
-    """
-    Qt's 'void TextureHelper::deleteTexture(GLuint *texture)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'TextureHelper.deleteTexture' has no cute function yet. Qt's 'void "
-        "TextureHelper::deleteTexture(GLuint *texture)': takes a number to "
-        "change where it is.")

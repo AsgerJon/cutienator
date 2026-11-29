@@ -49,13 +49,11 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderableNodeEntry that has a ritual and that
   Python can call so far, 1 name in all: 'isNull'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(QSSGRenderNode
-    &inNode)': takes a type Python has no way to hand over yet.
   - Qt's 'QSSGRenderableNodeEntry::~QSSGRenderableNodeEntry()': the
     destructor: Python removes its C++ QSSGRenderableNodeEntry by it, and has
     no other use for it.
@@ -213,6 +211,12 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRenderableNodeEntry'
 
+  #  What C++ makes a QSSGRenderableNodeEntry of, unasked, where a
+  #  QSSGRenderableNodeEntry is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSSGRenderableNodeEntry is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderNode',)
+
   #  Qt's '~QSSGRenderableNodeEntry()'. Naming it makes this a value class:
   #  Python owns every C++ QSSGRenderableNodeEntry behind a cute one, and
   #  removes it by this ritual.
@@ -272,6 +276,29 @@ class QSSGRenderableNodeEntry(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QSSGRenderNode)
+  def __init__(self, inNode: QSSGRenderNode) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(QSSGRenderNode
+    &inNode)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderablenodeentry.html
+
+    Parameters
+    ----------
+
+    inNode : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(QSSGRenderNode
+    #      &inNode)
+    self._noteCreation(QSSGRenderableNodeEntry, lambda: Rituals.call(
+        'ritual_ZN23QSSGRenderableNodeEntryC1ER14QSSGRenderNode',
+        self._addressOf(inNode),
+    ))
+
   @overload(NoneType)
   def __init__(self, inNode: Optional[QSSGRenderNode]) -> None:
     """

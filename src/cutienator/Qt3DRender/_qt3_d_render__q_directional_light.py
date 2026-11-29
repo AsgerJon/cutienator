@@ -47,7 +47,7 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
   Every function of Qt's Qt3DRender::QDirectionalLight that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'worldDirection', 'setWorldDirection', 'worldDirectionChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,6 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QDirectionalLight::~QDirectionalLight()': the
     destructor: Python never removes a C++ Qt3DRender::QDirectionalLight.
-  - Qt's 'Qt3DRender::QDirectionalLight::QDirectionalLight(
-    QDirectionalLightPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QDirectionalLightPrivate
     *Qt3DRender::QDirectionalLight::d_func() const': takes in Python what
     'QDirectionalLightPrivate *Qt3DRender::QDirectionalLight::d_func()'
@@ -268,6 +265,42 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QDirectionalLight, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender17QDirectionalLightC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'])
+  @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QDirectionalLightPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QDirectionalLight::QDirectionalLight(
+    QDirectionalLightPrivate &dd, Qt3DCore::QNode *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qdirectionallight.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QDirectionalLightPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QDirectionalLight::QDirectionalLight(
+    #      QDirectionalLightPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QDirectionalLight, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17QDirectionalLightC1ERNS_24QDirectionalLight'
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

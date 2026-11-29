@@ -40,8 +40,8 @@ class QPhysicsCommandSetMass(QPhysicsCommand):
   - Qt's 'QPhysicsCommandSetMass::~QPhysicsCommandSetMass()': the destructor:
     Python never removes a C++ QPhysicsCommandSetMass.
   - Qt's 'void QPhysicsCommandSetMass::execute(const QDynamicRigidBody
-    &rigidBody, physx::PxRigidBody &body)': takes a type Python has no way to
-    hand over yet.
+    &rigidBody, physx::PxRigidBody &body)': names 'physx::PxRigidBody', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

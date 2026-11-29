@@ -12,6 +12,7 @@ QRhiVulkan binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -25,7 +26,7 @@ from . import QRhiPassResourceTracker, QRhiRenderBuffer, QRhiSampler
 from . import QRhiTexture, QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QSize
   from . import QColor, QMatrix4x4, QRhiAdapter, QRhiComputePipeline
@@ -77,7 +78,7 @@ class QRhiVulkan(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiVulkan that has a ritual and that Python can
-  call so far, 61 names in all: 'create', 'destroy',
+  call so far, 62 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
@@ -96,8 +97,9 @@ class QRhiVulkan(QRhiImplementation):
   'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
   'setPipelineCacheData', 'enqueueTransitionPassResources',
   'trackedRegisterBuffer', 'depthStencilExplicitBarrier',
-  'printDeviceLossErrorInfo'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'elapsedSecondsFromTimestamp', 'printDeviceLossErrorInfo'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,8 +134,6 @@ class QRhiVulkan(QRhiImplementation):
     VkPipelineStageFlags dstStage, int startLayer, int layerCount, int
     startLevel, int levelCount)': names 'struct VkImage_T', which has no cute
     class yet.
-  - Qt's 'double QRhiVulkan::elapsedSecondsFromTimestamp(quint64 *timestamp,
-    bool *ok)': takes a number to change where it is.
   - Qt's 'void QRhiVulkan::printExtraErrorInfo(VkResult err)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QRhiVulkan::~QRhiVulkan()': the destructor: Python removes its C++
@@ -162,7 +162,7 @@ class QRhiVulkan(QRhiImplementation):
     'chooseTransientImageMemType', 'createDefaultRenderPass',
     'createDescriptorPool', 'createOffscreenRenderPass', 'createShader',
     'createTransientImage', 'effectiveSampleCountBits',
-    'elapsedSecondsFromTimestamp', 'endAndEnqueueSecondaryCommandBuffer',
+    'endAndEnqueueSecondaryCommandBuffer',
     'endAndSubmitPrimaryCommandBuffer', 'enqueueResourceUpdates',
     'ensureCommandPoolForNewFrame', 'ensurePipelineCache',
     'executeBufferHostWritesForSlot', 'executeDeferredReleases',
@@ -583,6 +583,13 @@ class QRhiVulkan(QRhiImplementation):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QRhiVulkan::OffscreenFrame'
+
+    #  What C++ makes a QRhiVulkan::OffscreenFrame of, unasked, where a
+    #  QRhiVulkan::OffscreenFrame is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QRhiVulkan::OffscreenFrame is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QRhiImplementation',)
 
     #  Qt's '~QRhiVulkan::OffscreenFrame()'. Naming it makes this a value
     #  class: Python owns every C++ QRhiVulkan::OffscreenFrame behind a cute
@@ -2732,6 +2739,30 @@ class QRhiVulkan(QRhiImplementation):
         self._addressOf(cbD), self._addressOf(rbD),
     )
 
+  def elapsedSecondsFromTimestamp(self) -> Tuple[float, int, bool]:
+    """
+    Calls Qt's 'double QRhiVulkan::elapsedSecondsFromTimestamp(quint64
+    *timestamp, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#elapsedSecondsFromTimestamp
+
+    Returns
+    -------
+
+    Tuple[float, int, bool]
+      What Qt gave back. Then what Qt left in 'timestamp' and 'ok'.
+    """
+    #  double QRhiVulkan::elapsedSecondsFromTimestamp(quint64 *timestamp,
+    #      bool *ok)
+    timestamp = ctypes.c_ulonglong()
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN10QRhiVulkan27elapsedSecondsFromTimestampEPyPb',
+        ctypes.addressof(timestamp), ctypes.addressof(ok),
+    )
+    return given, timestamp.value, ok.value
+
   def printDeviceLossErrorInfo(self) -> None:
     """
     Calls Qt's 'void QRhiVulkan::printDeviceLossErrorInfo() const'.
@@ -2905,17 +2936,6 @@ class QRhiVulkan(QRhiImplementation):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'qvk_sampleCounts'; did you mean 'sampleCount'?.")
-
-  @staticmethod
-  def elapsedSecondsFromTimestamp(*__, **_) -> Never:
-    """
-    Qt's 'double QRhiVulkan::elapsedSecondsFromTimestamp(quint64 *timestamp,
-    bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRhiVulkan.elapsedSecondsFromTimestamp' has no cute function yet. "
-        "Qt's 'double QRhiVulkan::elapsedSecondsFromTimestamp(quint64 "
-        "*timestamp, bool *ok)': takes a number to change where it is.")
 
   @staticmethod
   def endAndEnqueueSecondaryCommandBuffer(*__, **_) -> Never:

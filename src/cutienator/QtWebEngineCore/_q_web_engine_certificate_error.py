@@ -53,7 +53,9 @@ class QWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
     has no other use for it.
   - Qt's 'QWebEngineCertificateError::QWebEngineCertificateError(const
     QSharedPointer<QtWebEngineCore::CertificateErrorController>
-    &controller)': takes a type Python has no way to hand over yet.
+    &controller)': names
+    'QSharedPointer<QtWebEngineCore::CertificateErrorController>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

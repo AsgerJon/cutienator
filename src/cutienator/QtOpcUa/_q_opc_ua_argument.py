@@ -48,8 +48,8 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QOpcUaArgument::QOpcUaArgument(const QString &name, const QString
     &dataTypeId, qint32 valueRank, const QList<quint32> &arrayDimensions,
-    const QOpcUaLocalizedText &description)': takes a type Python has no way
-    to hand over yet.
+    const QOpcUaLocalizedText &description)': names 'QList<quint32>', which
+    has no cute class yet.
   - Qt's 'QOpcUaArgument &QOpcUaArgument::operator=(const QOpcUaArgument
     &a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QOpcUaArgument::operator QVariant() const': an operator
@@ -58,10 +58,10 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     its C++ QOpcUaArgument by it, and has no other use for it.
   - Qt's 'QList<quint32> QOpcUaArgument::arrayDimensions() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
+    'QList<quint32>', which has no cute class yet.
   - Qt's 'void QOpcUaArgument::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
 
   What to expect
   --------------
@@ -353,22 +353,22 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def arrayDimensionsRef(*__, **_) -> Never:
     """
-    Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives a type
-    Python has no way to take yet.
+    Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
+    'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaArgument.arrayDimensionsRef' has no cute function yet. Qt's "
-        "'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives a "
-        "type Python has no way to take yet.")
+        "'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives "
+        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def setArrayDimensions(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaArgument::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': takes a type Python has no way to hand over yet.
+    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaArgument.setArrayDimensions' has no cute function yet. Qt's "
         "'void QOpcUaArgument::setArrayDimensions(const QList<quint32> "
-        "&arrayDimensions)': takes a type Python has no way to hand over "
-        "yet.")
+        "&arrayDimensions)': names 'QList<quint32>', which has no cute "
+        "class yet.")

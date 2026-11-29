@@ -57,8 +57,8 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QQmlTypeModule::walkCompositeSingletons(const
-    std::function<void (const QQmlType &)> &callback) const': takes a type
-    Python has no way to hand over yet.
+    std::function<void (const QQmlType &)> &callback) const': names
+    'std::function<void (const QQmlType &)>', which has no cute class yet.
   - Qt's 'QQmlType QQmlTypeModule::findType(const QList<QQmlTypePrivate *>
     *types, QTypeRevision version)': names 'QList<QQmlTypePrivate *>', which
     has no cute class yet.
@@ -349,7 +349,7 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlTypePrivate)
   @overload(NoneType)
-  def add(self, a0: Optional[QQmlTypePrivate]) -> None:
+  def add(self, type: Optional[QQmlTypePrivate]) -> None:
     """
     Calls Qt's 'void QQmlTypeModule::add(QQmlTypePrivate *a0)'.
 
@@ -358,14 +358,14 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlTypePrivate]
+    type : Optional[QQmlTypePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlTypeModule::add(QQmlTypePrivate *a0)
     self.uglySide.call(
         'ritual_ZN14QQmlTypeModule3addEP15QQmlTypePrivate',
-        self._addressOf(a0),
+        self._addressOf(type),
     )
 
   @overload(QQmlTypePrivate)
@@ -425,11 +425,12 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   def walkCompositeSingletons(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeModule::walkCompositeSingletons(const
-    std::function<void (const QQmlType &)> &callback) const': takes a type
-    Python has no way to hand over yet.
+    std::function<void (const QQmlType &)> &callback) const': names
+    'std::function<void (const QQmlType &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeModule.walkCompositeSingletons' has no cute function yet. "
         "Qt's 'void QQmlTypeModule::walkCompositeSingletons(const "
-        "std::function<void (const QQmlType &)> &callback) const': takes a "
-        "type Python has no way to hand over yet.")
+        "std::function<void (const QQmlType &)> &callback) const': names "
+        "'std::function<void (const QQmlType &)>', which has no cute class "
+        "yet.")

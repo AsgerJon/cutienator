@@ -7,6 +7,7 @@ QXmlReader binding of the Qt C++
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -14,7 +15,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QXmlContentHandler, QXmlDTDHandler, QXmlDeclHandler
   from . import QXmlEntityResolver, QXmlErrorHandler, QXmlInputSource
@@ -45,22 +46,20 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlReader that has a ritual and that Python can
-  call so far, 16 names in all: 'setFeature', 'hasFeature', 'hasProperty',
-  'setEntityResolver', 'entityResolver', 'setDTDHandler', 'DTDHandler',
-  'setContentHandler', 'contentHandler', 'setErrorHandler', 'errorHandler',
-  'setLexicalHandler', 'lexicalHandler', 'setDeclHandler', 'declHandler',
-  'parse'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  call so far, 17 names in all: 'feature', 'setFeature', 'hasFeature',
+  'hasProperty', 'setEntityResolver', 'entityResolver', 'setDTDHandler',
+  'DTDHandler', 'setContentHandler', 'contentHandler', 'setErrorHandler',
+  'errorHandler', 'setLexicalHandler', 'lexicalHandler', 'setDeclHandler',
+  'declHandler', 'parse'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlReader::~QXmlReader()': the destructor: Python never removes a
     C++ QXmlReader.
-  - Qt's 'bool QXmlReader::feature(const QString &name, bool *ok) const':
-    takes a number to change where it is.
   - Qt's 'void *QXmlReader::property(const QString &name, bool *ok) const':
-    takes a number to change where it is.
+    gives 'void', which has no cute class yet.
   - Qt's 'void QXmlReader::setProperty(const QString &name, void *value)':
     names 'void', which has no cute class yet.
 
@@ -74,9 +73,9 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlReader.
-  - Each name of Qt's QXmlReader that has no cute function yet, 'feature',
-    'property', 'setProperty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QXmlReader that has no cute function yet, 'property',
+    'setProperty', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +235,34 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def feature(self, name: str) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QXmlReader::feature(const QString &name, bool *ok)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#feature
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  bool QXmlReader::feature(const QString &name, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QXmlReader7featureERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(str)
   def hasFeature(self, name: str) -> bool:
@@ -609,26 +636,15 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def feature(*__, **_) -> Never:
-    """
-    Qt's 'bool QXmlReader::feature(const QString &name, bool *ok) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QXmlReader.feature' has no cute function yet. Qt's 'bool "
-        "QXmlReader::feature(const QString &name, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def property(*__, **_) -> Never:
     """
     Qt's 'void *QXmlReader::property(const QString &name, bool *ok) const':
-    takes a number to change where it is.
+    gives 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QXmlReader.property' has no cute function yet. Qt's 'void "
-        "*QXmlReader::property(const QString &name, bool *ok) const': takes "
-        "a number to change where it is.")
+        "*QXmlReader::property(const QString &name, bool *ok) const': gives "
+        "'void', which has no cute class yet.")
 
   @staticmethod
   def setProperty(*__, **_) -> Never:

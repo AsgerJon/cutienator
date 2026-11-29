@@ -168,7 +168,7 @@ class QApplication(QGuiApplication):
   @staticmethod
   @overload(QStyle)
   @overload(NoneType)
-  def setStyle(a0: Optional[QStyle]) -> None:
+  def setStyle(style: Optional[QStyle]) -> None:
     """
     Calls Qt's 'void QApplication::setStyle(QStyle *a0)'.
 
@@ -177,19 +177,19 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Optional[QStyle]
+    style : Optional[QStyle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QApplication::setStyle(QStyle *a0)
     Rituals.call(
         'ritual_ZN12QApplication8setStyleEP6QStyle',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(style),
     )
 
   @staticmethod
   @overload(str)
-  def setStyle(a0: str) -> Optional[QStyle]:
+  def setStyle(style: str) -> Optional[QStyle]:
     """
     Calls Qt's 'QStyle *QApplication::setStyle(const QString &a0)'.
 
@@ -198,7 +198,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : str
+    style : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -209,7 +209,9 @@ class QApplication(QGuiApplication):
       no object.
     """
     #  QStyle *QApplication::setStyle(const QString &a0)
-    address = Rituals.call('ritual_ZN12QApplication8setStyleERK7QString', a0)
+    address = Rituals.call(
+        'ritual_ZN12QApplication8setStyleERK7QString', style,
+    )
     from . import QStyle
     return QStyle._cuteAt(address)
 
@@ -274,7 +276,7 @@ class QApplication(QGuiApplication):
   @overload(QPalette)
   @overload(QPalette, str)
   @overload(QPalette, NoneType)
-  def setPalette(a0: QPalette, className: Optional[str] = None) -> None:
+  def setPalette(palette: QPalette, className: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QApplication::setPalette(const QPalette &a0, const char
     *className)'.
@@ -284,7 +286,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : QPalette
+    palette : QPalette
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own.
 
@@ -296,7 +298,7 @@ class QApplication(QGuiApplication):
     #      *className)
     Rituals.call(
         'ritual_ZN12QApplication10setPaletteERK8QPalettePKc',
-        CuteMixin._valueOf(a0), CuteMixin._bytesOf(className),
+        CuteMixin._valueOf(palette), CuteMixin._bytesOf(className),
     )
 
   @staticmethod
@@ -378,7 +380,7 @@ class QApplication(QGuiApplication):
   @overload(QFont)
   @overload(QFont, str)
   @overload(QFont, NoneType)
-  def setFont(a0: QFont, className: Optional[str] = None) -> None:
+  def setFont(font: QFont, className: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QApplication::setFont(const QFont &a0, const char
     *className)'.
@@ -388,7 +390,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : QFont
+    font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
 
     className : Optional[str]
@@ -398,7 +400,7 @@ class QApplication(QGuiApplication):
     #  void QApplication::setFont(const QFont &a0, const char *className)
     Rituals.call(
         'ritual_ZN12QApplication7setFontERK5QFontPKc',
-        CuteMixin._valueOf(a0), CuteMixin._bytesOf(className),
+        CuteMixin._valueOf(font), CuteMixin._bytesOf(className),
     )
 
   @staticmethod
@@ -711,7 +713,7 @@ class QApplication(QGuiApplication):
 
   @staticmethod
   @overload(int)
-  def setCursorFlashTime(a0: int) -> None:
+  def setCursorFlashTime(msecs: int) -> None:
     """
     Calls Qt's 'void QApplication::setCursorFlashTime(int a0)'.
 
@@ -721,11 +723,11 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : int
+    msecs : int
       Passed on as it is.
     """
     #  void QApplication::setCursorFlashTime(int a0)
-    Rituals.call('ritual_ZN12QApplication18setCursorFlashTimeEi', a0)
+    Rituals.call('ritual_ZN12QApplication18setCursorFlashTimeEi', msecs)
 
   @staticmethod
   def cursorFlashTime() -> int:
@@ -739,7 +741,7 @@ class QApplication(QGuiApplication):
 
   @staticmethod
   @overload(int)
-  def setDoubleClickInterval(a0: int) -> None:
+  def setDoubleClickInterval(ms: int) -> None:
     """
     Calls Qt's 'void QApplication::setDoubleClickInterval(int a0)'.
 
@@ -749,11 +751,11 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : int
+    ms : int
       Passed on as it is.
     """
     #  void QApplication::setDoubleClickInterval(int a0)
-    Rituals.call('ritual_ZN12QApplication22setDoubleClickIntervalEi', a0)
+    Rituals.call('ritual_ZN12QApplication22setDoubleClickIntervalEi', ms)
 
   @staticmethod
   def doubleClickInterval() -> int:
@@ -768,7 +770,7 @@ class QApplication(QGuiApplication):
 
   @staticmethod
   @overload(int)
-  def setKeyboardInputInterval(a0: int) -> None:
+  def setKeyboardInputInterval(ms: int) -> None:
     """
     Calls Qt's 'void QApplication::setKeyboardInputInterval(int a0)'.
 
@@ -778,11 +780,11 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : int
+    ms : int
       Passed on as it is.
     """
     #  void QApplication::setKeyboardInputInterval(int a0)
-    Rituals.call('ritual_ZN12QApplication24setKeyboardInputIntervalEi', a0)
+    Rituals.call('ritual_ZN12QApplication24setKeyboardInputIntervalEi', ms)
 
   @staticmethod
   def keyboardInputInterval() -> int:
@@ -797,7 +799,7 @@ class QApplication(QGuiApplication):
 
   @staticmethod
   @overload(int)
-  def setWheelScrollLines(a0: int) -> None:
+  def setWheelScrollLines(lines: int) -> None:
     """
     Calls Qt's 'void QApplication::setWheelScrollLines(int a0)'.
 
@@ -807,11 +809,11 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : int
+    lines : int
       Passed on as it is.
     """
     #  void QApplication::setWheelScrollLines(int a0)
-    Rituals.call('ritual_ZN12QApplication19setWheelScrollLinesEi', a0)
+    Rituals.call('ritual_ZN12QApplication19setWheelScrollLinesEi', lines)
 
   @staticmethod
   def wheelScrollLines() -> int:
@@ -881,7 +883,7 @@ class QApplication(QGuiApplication):
 
   @staticmethod
   @overload(Qt.UIEffect)
-  def isEffectEnabled(a0: Qt.UIEffect) -> bool:
+  def isEffectEnabled(effect: Qt.UIEffect) -> bool:
     """
     Calls Qt's 'bool QApplication::isEffectEnabled(Qt::UIEffect a0)'.
 
@@ -890,18 +892,19 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Qt.UIEffect
+    effect : Qt.UIEffect
       Passed on as its number.
     """
     #  bool QApplication::isEffectEnabled(Qt::UIEffect a0)
     return Rituals.call(
-        'ritual_ZN12QApplication15isEffectEnabledEN2Qt8UIEffectE', a0.value,
+        'ritual_ZN12QApplication15isEffectEnabledEN2Qt8UIEffectE',
+        effect.value,
     )
 
   @staticmethod
   @overload(Qt.UIEffect)
   @overload(Qt.UIEffect, bool)
-  def setEffectEnabled(a0: Qt.UIEffect, enable: bool = True) -> None:
+  def setEffectEnabled(effect: Qt.UIEffect, enable: bool = True) -> None:
     """
     Calls Qt's 'void QApplication::setEffectEnabled(Qt::UIEffect a0, bool
     enable)'.
@@ -911,7 +914,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Qt.UIEffect
+    effect : Qt.UIEffect
       Passed on as its number.
 
     enable : bool
@@ -920,7 +923,7 @@ class QApplication(QGuiApplication):
     #  void QApplication::setEffectEnabled(Qt::UIEffect a0, bool enable)
     Rituals.call(
         'ritual_ZN12QApplication16setEffectEnabledEN2Qt8UIEffectEb',
-        a0.value, enable,
+        effect.value, enable,
     )
 
   @staticmethod
@@ -1123,7 +1126,7 @@ class QApplication(QGuiApplication):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def notify(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def notify(self, receiver: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QApplication::notify(QObject *a0, QEvent *a1)'.
 
@@ -1132,11 +1135,11 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1145,7 +1148,7 @@ class QApplication(QGuiApplication):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QApplication6notifyEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(receiver, 'QObject'), self._addressOf(e),
     )
 
   @overload(QWidget, QWidget)
@@ -1181,7 +1184,7 @@ class QApplication(QGuiApplication):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QApplication::event(QEvent *a0)'.
 
@@ -1190,7 +1193,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1198,7 +1201,7 @@ class QApplication(QGuiApplication):
     ritual = 'ritual_ZN12QApplication5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QApplication5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent, QObject, QPostEventList)
   @overload(QEvent, QObject, NoneType)
@@ -1210,9 +1213,9 @@ class QApplication(QGuiApplication):
   @overload(NoneType, NoneType, NoneType)
   def compressEvent(
       self,
-      a0: Optional[QEvent],
+      event: Optional[QEvent],
       receiver: Optional[QObject],
-      a2: Optional[QPostEventList],
+      postedEvents: Optional[QPostEventList],
   ) -> bool:
     """
     Calls Qt's 'bool QApplication::compressEvent(QEvent *a0, QObject
@@ -1223,7 +1226,7 @@ class QApplication(QGuiApplication):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1231,7 +1234,7 @@ class QApplication(QGuiApplication):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QPostEventList]
+    postedEvents : Optional[QPostEventList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1246,8 +1249,8 @@ class QApplication(QGuiApplication):
           'PostEventList')
     return self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._addressOf(receiver, 'QObject'),
-        self._addressOf(a2),
+        self._addressOf(event), self._addressOf(receiver, 'QObject'),
+        self._addressOf(postedEvents),
     )
 
   def d_func(self) -> Optional[QApplicationPrivate]:

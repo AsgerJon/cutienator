@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QWaylandCompositorExtensionPrivate = WAIT['QWaylandCompositorExtensionPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,7 +49,7 @@ class QWaylandCompositorExtension(QWaylandObject):
   Every function of Qt's QWaylandCompositorExtension that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
   'extensionContainer', 'setExtensionContainer', 'initialize',
-  'isInitialized', 'event'. It can be made from Python, in 2 ways; see
+  'isInitialized', 'event'. It can be made from Python, in 4 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -69,13 +70,6 @@ class QWaylandCompositorExtension(QWaylandObject):
   - Qt's 'const struct wl_interface
     *QWaylandCompositorExtension::extensionInterface() const': gives 'struct
     wl_interface', which has no cute class yet.
-  - Qt's 'QWaylandCompositorExtension::QWaylandCompositorExtension(
-    QWaylandCompositorExtensionPrivate &dd)': takes a type Python has no way
-    to hand over yet.
-  - Qt's
-    'QWaylandCompositorExtension::QWaylandCompositorExtension(QWaylandObject
-    *container, QWaylandCompositorExtensionPrivate &dd)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -157,6 +151,15 @@ class QWaylandCompositorExtension(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandCompositorExtension'
+
+  #  What C++ makes a QWaylandCompositorExtension of, unasked, where a
+  #  QWaylandCompositorExtension is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QWaylandCompositorExtension is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'QWaylandObject', 'QWaylandCompositorExtensionPrivate',
+  )
 
   #  A C++ QWaylandCompositorExtension Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -338,6 +341,67 @@ class QWaylandCompositorExtension(QWaylandObject):
     self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
         'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObject',
         self._addressOf(container),
+    ))
+
+  @overload(QWaylandCompositorExtensionPrivate)
+  def __init__(self, dd: QWaylandCompositorExtensionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandCompositorExtension::QWaylandCompositorExtension(
+    QWaylandCompositorExtensionPrivate &dd)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandcompositorextension.html
+
+    Parameters
+    ----------
+
+    dd : QWaylandCompositorExtensionPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandCompositorExtension::QWaylandCompositorExtension(
+    #      QWaylandCompositorExtensionPrivate &dd)
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
+        'ritual_ZN27QWaylandCompositorExtensionC1ER34QWaylandCompositorExte'
+        'nsionPrivate',
+        self._addressOf(dd),
+    ))
+
+  @overload(QWaylandObject, QWaylandCompositorExtensionPrivate)
+  @overload(NoneType, QWaylandCompositorExtensionPrivate)
+  def __init__(
+      self,
+      container: Optional[QWaylandObject],
+      dd: QWaylandCompositorExtensionPrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandCompositorExtension::QWaylandCompositorExtension(QWaylandObject
+    *container, QWaylandCompositorExtensionPrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandcompositorextension.html
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dd : QWaylandCompositorExtensionPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandCompositorExtension::QWaylandCompositorExtension(
+    #      QWaylandObject *container, QWaylandCompositorExtensionPrivate &dd)
+    self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.call(
+        'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObjectR34QWayl'
+        'andCompositorExtensionPrivate',
+        self._addressOf(container), self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QColor, QFont
@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAxisPrivate = WAIT['QtGraphs:QAbstractAxisPrivate']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QQmlComponent = WAIT['QQmlComponent']
@@ -61,9 +62,8 @@ class QAbstractAxis(QObject):
   'labelDelegateChanged', 'gridVisibleChanged', 'subGridVisibleChanged',
   'titleTextChanged', 'titleColorChanged', 'titleVisibleChanged',
   'titleFontChanged', 'alignmentChanged', 'textElideModeChanged',
-  'subColorChanged', 'colorChanged', 'update', 'rangeChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'subColorChanged', 'colorChanged', 'update', 'rangeChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +78,6 @@ class QAbstractAxis(QObject):
     inner workings.
   - Qt's 'const QAbstractAxisPrivate *QAbstractAxis::d_func() const': takes
     in Python what 'QAbstractAxisPrivate *QAbstractAxis::d_func()' takes.
-  - Qt's 'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QAbstractAxis::~QAbstractAxis()': the destructor: Python never
     removes a C++ QAbstractAxis.
 
@@ -102,9 +100,6 @@ class QAbstractAxis(QObject):
   - Qt tells when it has removed the C++ QAbstractAxis. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractAxis that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractAxis, each a class in here as in
@@ -820,16 +815,38 @@ class QAbstractAxis(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxisPrivate)
+  @overload(QAbstractAxisPrivate, QObject)
+  @overload(QAbstractAxisPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractAxisPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#QAbstractAxis
+
+    Parameters
+    ----------
+
+    dd : QAbstractAxisPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractAxis.__init__' has no cute function yet. Qt's "
-        "'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject "
-        "*parent)': takes a type Python has no way to hand over yet.")
+    #  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QAbstractAxis, lambda: Rituals.call(
+        'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

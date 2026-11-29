@@ -43,7 +43,7 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
   Every function of Qt's Qt3DRender::QRenderAspect that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
   'executeCommand', 'onRegistered', 'onUnregistered', 'onEngineStartup',
-  'dependencies'. It can be made from Python, in 2 ways; see '__init__'.
+  'dependencies'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +54,6 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderAspect::~QRenderAspect()': the destructor:
     Python never removes a C++ Qt3DRender::QRenderAspect.
-  - Qt's 'Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QRenderAspectPrivate *Qt3DRender::QRenderAspect::d_func()
     const': takes in Python what 'QRenderAspectPrivate
     *Qt3DRender::QRenderAspect::d_func()' takes.
@@ -284,6 +282,40 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
         'ritual_ZN10Qt3DRender13QRenderAspectC1ENS0_14SubmissionTypeEP7QObj'
         'ect',
         submissionType.value, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], QObject)
+  @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QRenderAspectPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderaspect.html#QRenderAspect
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QRenderAspectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DRender::QRenderAspect::QRenderAspect(QRenderAspectPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QRenderAspect, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender13QRenderAspectC1ERNS_20QRenderAspectPrivateE'
+        'P7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

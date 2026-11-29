@@ -108,6 +108,12 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMqttControlPacket'
 
+  #  What C++ makes a QMqttControlPacket of, unasked, where a
+  #  QMqttControlPacket is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QMqttControlPacket is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QMqttControlPacket()'. Naming it makes this a value class: Python
   #  owns every C++ QMqttControlPacket behind a cute one, and removes it by
   #  this ritual.

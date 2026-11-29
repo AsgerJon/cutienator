@@ -13,6 +13,7 @@ QLoggingCategoryWithEnvironmentOverride binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -103,7 +104,7 @@ class QLoggingCategoryWithEnvironmentOverride(QLoggingCategory):
         'deEPKcS1_',
         CuteMixin._bytesOf(categoryName), CuteMixin._bytesOf(environment),
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

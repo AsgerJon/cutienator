@@ -43,8 +43,8 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QSGGradientCacheKey::QSGGradientCacheKey(const QGradientStops
-    &stops, QGradient::Spread spread)': takes a type Python has no way to
-    hand over yet.
+    &stops, QGradient::Spread spread)': names 'QGradientStops', which has no
+    cute class yet.
   - Qt's 'QSGGradientCacheKey::~QSGGradientCacheKey()': the destructor:
     Python removes its C++ QSGGradientCacheKey by it, and has no other use
     for it.
@@ -146,14 +146,14 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSGGradientCacheKey::QSGGradientCacheKey(const QGradientStops
-    &stops, QGradient::Spread spread)': takes a type Python has no way to
-    hand over yet.
+    &stops, QGradient::Spread spread)': names 'QGradientStops', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSGGradientCacheKey.__init__' has no cute function yet. Qt's "
         "'QSGGradientCacheKey::QSGGradientCacheKey(const QGradientStops "
-        "&stops, QGradient::Spread spread)': takes a type Python has no way "
-        "to hand over yet.")
+        "&stops, QGradient::Spread spread)': names 'QGradientStops', which "
+        "has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

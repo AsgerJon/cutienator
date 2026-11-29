@@ -39,7 +39,7 @@ class QComponent(Qt3DCore.QNode):
   Every function of Qt's Qt3DCore::QComponent that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'isShareable',
   'setShareable', 'shareableChanged', 'addedToEntity', 'removedFromEntity',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +52,6 @@ class QComponent(Qt3DCore.QNode):
     removes a C++ Qt3DCore::QComponent.
   - Qt's 'QList<QEntity *> Qt3DCore::QComponent::entities() const': gives a
     type Python has no way to take yet.
-  - Qt's 'Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QComponentPrivate *Qt3DCore::QComponent::d_func() const':
     takes in Python what 'QComponentPrivate *Qt3DCore::QComponent::d_func()'
     takes.
@@ -244,6 +242,40 @@ class QComponent(Qt3DCore.QNode):
     self._noteCreation(QComponent, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore10QComponentC1EPNS_5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QComponentPrivate'])
+  @overload(WAIT['Qt3DCore.QComponentPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QComponentPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QComponentPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode *parent)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qcomponent.html#QComponent
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QComponentPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QComponent::QComponent(QComponentPrivate &dd, QNode *parent)
+    self._noteCreation(QComponent, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QComponentC1ERNS_17QComponentPrivateEPNS_5QNod'
+        'eE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

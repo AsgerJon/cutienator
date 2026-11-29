@@ -65,7 +65,8 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     QPlatformDialogHelper::ButtonRole role, void *buttonImpl, int buttonId)':
     names 'void', which has no cute class yet.
   - Qt's 'const QList<CustomButton> &QMessageDialogOptions::customButtons()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QMessageDialogOptions::CustomButton>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -499,7 +500,7 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setWindowTitle(self, a0: str) -> None:
+  def setWindowTitle(self, title: str) -> None:
     """
     Calls Qt's 'void QMessageDialogOptions::setWindowTitle(const QString
     &a0)'.
@@ -510,12 +511,12 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    title : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QMessageDialogOptions::setWindowTitle(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QMessageDialogOptions14setWindowTitleERK7QString', a0,
+        'ritual_ZN21QMessageDialogOptions14setWindowTitleERK7QString', title,
     )
 
   @overload(StandardIcon)
@@ -904,10 +905,12 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   def customButtons(*__, **_) -> Never:
     """
     Qt's 'const QList<CustomButton> &QMessageDialogOptions::customButtons()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QMessageDialogOptions::CustomButton>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QMessageDialogOptions.customButtons' has no cute function yet. "
         "Qt's 'const QList<CustomButton> "
-        "&QMessageDialogOptions::customButtons()': gives a type Python has "
-        "no way to take yet.")
+        "&QMessageDialogOptions::customButtons()': gives "
+        "'QList<QMessageDialogOptions::CustomButton>', which has no cute "
+        "class yet.")

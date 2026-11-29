@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug, QLatin1String
 else:
@@ -44,7 +45,7 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusObjectPath that has a ritual and that Python
-  can call so far, 4 names in all: 'setPath', 'path', '__rlshift__',
+  can call so far, 5 names in all: 'swap', 'setPath', 'path', '__rlshift__',
   'doCheck'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,8 +55,6 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     Python what 'QDBusObjectPath::QDBusObjectPath(const char *path)' takes.
   - Qt's 'QDBusObjectPath::QDBusObjectPath(QString &&p)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'void QDBusObjectPath::swap(QDBusObjectPath &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QVariant QDBusObjectPath::operator QVariant() const': an operator
     Python has no name for.
   - Qt's 'QDBusObjectPath::~QDBusObjectPath()': the destructor: Python
@@ -73,9 +72,6 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusObjectPath back gives a copy the ritual made for
     Python, in a new cute QDBusObjectPath.
-  - Each name of Qt's QDBusObjectPath that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,6 +264,25 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDBusObjectPath) -> None:
+    """
+    Calls Qt's 'void QDBusObjectPath::swap(QDBusObjectPath &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusobjectpath.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusObjectPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDBusObjectPath::swap(QDBusObjectPath &other)
+    self.uglySide.call(
+        'ritual_ZN15QDBusObjectPath4swapERS_', self._addressOf(other),
+    )
+
   def doCheck(self) -> None:
     """
     Calls Qt's 'void QDBusObjectPath::doCheck()'.
@@ -276,17 +291,6 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusObjectPath::doCheck()
     self.uglySide.call('ritual_ZN15QDBusObjectPath7doCheckEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusObjectPath::swap(QDBusObjectPath &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusObjectPath.swap' has no cute function yet. Qt's 'void "
-        "QDBusObjectPath::swap(QDBusObjectPath &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QDBusObjectPath>': the list of QDBusObjectPath, which

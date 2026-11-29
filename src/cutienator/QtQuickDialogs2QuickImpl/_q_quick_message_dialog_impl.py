@@ -66,8 +66,8 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     QQuickMessageDialogImpl::options() const': gives a type Python has no way
     to take yet.
   - Qt's 'void QQuickMessageDialogImpl::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QMessageDialogOptions> &options)': names
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickMessageDialogImplPrivate
     *QQuickMessageDialogImpl::d_func() const': takes in Python what
     'QQuickMessageDialogImplPrivate *QQuickMessageDialogImpl::d_func()'
@@ -491,11 +491,12 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QQuickMessageDialogImpl::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QMessageDialogOptions> &options)': names
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickMessageDialogImpl.setOptions' has no cute function yet. "
         "Qt's 'void QQuickMessageDialogImpl::setOptions(const "
-        "QSharedPointer<QMessageDialogOptions> &options)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<QMessageDialogOptions> &options)': names "
+        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
+        "yet.")

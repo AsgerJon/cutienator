@@ -15,7 +15,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from . import QAudioDevicePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAudioDevicePrivate = WAIT['QAudioDevicePrivate']
 
 
 class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
@@ -31,16 +41,14 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAudioDevicePrivateAllMembersEqual yet. None can be
+  Every function of Qt's QAudioDevicePrivateAllMembersEqual that has a ritual
+  and that Python can call so far, 1 name in all: '__call__'. None can be
   made from Python: one comes out of a function of another class that gives
   one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QAudioDevicePrivateAllMembersEqual::operator()(const
-    QAudioDevicePrivate &lhs, const QAudioDevicePrivate &rhs)': takes a type
-    Python has no way to hand over yet.
   - Qt's
     'QAudioDevicePrivateAllMembersEqual::~QAudioDevicePrivateAllMembersEqual(
     )': the destructor: Python removes its C++
@@ -101,6 +109,38 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAudioDevicePrivate, QAudioDevicePrivate)
+  def __call__(
+      self,
+      lhs: QAudioDevicePrivate,
+      rhs: QAudioDevicePrivate,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAudioDevicePrivateAllMembersEqual::operator()(const
+    QAudioDevicePrivate &lhs, const QAudioDevicePrivate &rhs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodeviceprivateallmembersequal.html#operator()
+
+    Parameters
+    ----------
+
+    lhs : QAudioDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rhs : QAudioDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QAudioDevicePrivateAllMembersEqual::operator()(const
+    #      QAudioDevicePrivate &lhs, const QAudioDevicePrivate &rhs)
+    return self.uglySide.call(
+        'ritual_ZN34QAudioDevicePrivateAllMembersEqualclERK19QAudioDevicePr'
+        'ivateS2_',
+        self._addressOf(lhs), self._addressOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

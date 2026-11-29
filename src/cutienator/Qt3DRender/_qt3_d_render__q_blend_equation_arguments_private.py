@@ -75,6 +75,13 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QBlendEquationArgumentsPrivate'
 
+  #  What C++ makes a Qt3DRender::QBlendEquationArgumentsPrivate of, unasked,
+  #  where a Qt3DRender::QBlendEquationArgumentsPrivate is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DRender::QBlendEquationArgumentsPrivate is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.Render.StateMask',)
+
   #  A C++ Qt3DRender::QBlendEquationArgumentsPrivate Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual
   #  hands one over; see 'CuteMixin._takeOver'.

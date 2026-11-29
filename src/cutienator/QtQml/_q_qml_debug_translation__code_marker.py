@@ -18,8 +18,18 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class CodeMarker(CuteMixin, metaclass=MetaCute):
@@ -36,9 +46,9 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlDebugTranslation::CodeMarker that has a ritual
-  and that Python can call so far, 2 names in all: '__lt__', '__eq__'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 3 names in all: '__rlshift__', '__lt__',
+  '__eq__'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +56,6 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDataStream &operator>>(QDataStream &stream, CodeMarker
     &codeMarker)': an operator between other classes, written inside this
     one.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const CodeMarker
-    &codeMarker)': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlDebugTranslation::CodeMarker::~CodeMarker()': the destructor:
     Python removes its C++ QQmlDebugTranslation::CodeMarker by it, and has no
     other use for it.
@@ -107,6 +115,47 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const CodeMarker
+    &codeMarker)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugtranslation-codemarker.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const CodeMarker
+    #      &codeMarker)
+    address = Rituals.call(
+        'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_10CodeMarkerE',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   @overload(THIS)
   def __lt__(self, second: CodeMarker) -> bool:

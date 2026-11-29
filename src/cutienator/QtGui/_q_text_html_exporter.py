@@ -64,7 +64,7 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
-    &frameIt)': takes a type Python has no way to hand over yet.
+    &frameIt)': names 'QTextFrame::Iterator', which has no cute class yet.
   - Qt's 'void QTextHtmlExporter::emitFloatStyle(QTextFrameFormat::Position
     pos, StyleMode mode)': names the enum 'QTextHtmlExporter::StyleMode',
     whose class cannot be named here.
@@ -119,6 +119,12 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextHtmlExporter'
+
+  #  What C++ makes a QTextHtmlExporter of, unasked, where a
+  #  QTextHtmlExporter is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QTextHtmlExporter is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextDocument',)
 
   #  Qt's '~QTextHtmlExporter()'. Naming it makes this a value class: Python
   #  owns every C++ QTextHtmlExporter behind a cute one, and removes it by
@@ -574,12 +580,13 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   def emitFrame(*__, **_) -> Never:
     """
     Qt's 'void QTextHtmlExporter::emitFrame(const QTextFrame::Iterator
-    &frameIt)': takes a type Python has no way to hand over yet.
+    &frameIt)': names 'QTextFrame::Iterator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextHtmlExporter.emitFrame' has no cute function yet. Qt's 'void "
         "QTextHtmlExporter::emitFrame(const QTextFrame::Iterator "
-        "&frameIt)': takes a type Python has no way to hand over yet.")
+        "&frameIt)': names 'QTextFrame::Iterator', which has no cute class "
+        "yet.")
 
   @staticmethod
   def emitFrameStyle(*__, **_) -> Never:

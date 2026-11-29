@@ -124,7 +124,7 @@ class QWebEngineForwardHistoryModelPrivate(QWebEngineHistoryModelPrivate):
     )
 
   @overload(int)
-  def index(self, a0: int) -> int:
+  def index(self, i: int) -> int:
     """
     Calls Qt's 'int QWebEngineForwardHistoryModelPrivate::index(int a0)
     const'.
@@ -135,16 +135,16 @@ class QWebEngineForwardHistoryModelPrivate(QWebEngineHistoryModelPrivate):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
     """
     #  int QWebEngineForwardHistoryModelPrivate::index(int a0) const
     return self.uglySide.call(
-        'ritual_ZNK36QWebEngineForwardHistoryModelPrivate5indexEi', a0,
+        'ritual_ZNK36QWebEngineForwardHistoryModelPrivate5indexEi', i,
     )
 
   @overload(int)
-  def offsetForIndex(self, a0: int) -> int:
+  def offsetForIndex(self, index: int) -> int:
     """
     Calls Qt's 'int QWebEngineForwardHistoryModelPrivate::offsetForIndex(int
     a0) const'.
@@ -155,7 +155,7 @@ class QWebEngineForwardHistoryModelPrivate(QWebEngineHistoryModelPrivate):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  int QWebEngineForwardHistoryModelPrivate::offsetForIndex(int a0) const
@@ -165,7 +165,7 @@ class QWebEngineForwardHistoryModelPrivate(QWebEngineHistoryModelPrivate):
       ritual = (
           'ritual_own_ZNK36QWebEngineForwardHistoryModelPrivate14offsetForI'
           'ndexEi')
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, index)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

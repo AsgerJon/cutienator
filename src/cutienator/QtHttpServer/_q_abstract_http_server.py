@@ -21,12 +21,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtNetwork import QHttp2Configuration, QLocalServer, QTcpServer
   from . import QAbstractHttpServerPrivate, QHttpServerConfiguration
+  from . import QHttpServerRequest, QHttpServerResponder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHttp2Configuration = WAIT['QHttp2Configuration']
   QHttpServerConfiguration = WAIT['QHttpServerConfiguration']
+  QHttpServerRequest = WAIT['QHttpServerRequest']
+  QHttpServerResponder = WAIT['QHttpServerResponder']
   QLocalServer = WAIT['QLocalServer']
   QTcpServer = WAIT['QTcpServer']
 
@@ -47,10 +50,11 @@ class QAbstractHttpServer(QObject):
   -----------
 
   Every function of Qt's QAbstractHttpServer that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr', 'bind',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'bind',
   'servers', 'localServers', 'http2Configuration', 'setHttp2Configuration',
-  'setConfiguration', 'configuration', 'd_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'setConfiguration', 'configuration', 'handleRequest', 'missingHandler',
+  'd_func'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +67,6 @@ class QAbstractHttpServer(QObject):
     Python never removes a C++ QAbstractHttpServer.
   - Qt's 'QList<quint16> QAbstractHttpServer::serverPorts() const': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
-    &request, QHttpServerResponder &responder)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QAbstractHttpServer::missingHandler(const QHttpServerRequest
-    &request, QHttpServerResponder &responder)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()
     const': takes in Python what 'QAbstractHttpServerPrivate
     *QAbstractHttpServer::d_func()' takes.
@@ -95,8 +93,8 @@ class QAbstractHttpServer(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractHttpServer that has no cute function yet,
-    '__init__', 'handleRequest', 'missingHandler', 'serverPorts', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'serverPorts', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,6 +437,70 @@ class QAbstractHttpServer(QObject):
         self._addressOf(server),
     )
 
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def handleRequest(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAbstractHttpServer::handleRequest(const
+    QHttpServerRequest &request, QHttpServerResponder &responder)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserver.html#handleRequest
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
+    #      &request, QHttpServerResponder &responder)
+    return self.uglySide.call(
+        'ritual_ZN19QAbstractHttpServer13handleRequestERK18QHttpServerReque'
+        'stR20QHttpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
+
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def missingHandler(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractHttpServer::missingHandler(const
+    QHttpServerRequest &request, QHttpServerResponder &responder)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserver.html#missingHandler
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAbstractHttpServer::missingHandler(const QHttpServerRequest
+    #      &request, QHttpServerResponder &responder)
+    self.uglySide.call(
+        'ritual_ZN19QAbstractHttpServer14missingHandlerERK18QHttpServerRequ'
+        'estR20QHttpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
+
   def d_func(self) -> Optional[QAbstractHttpServerPrivate]:
     """
     Calls Qt's 'QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()'.
@@ -456,32 +518,6 @@ class QAbstractHttpServer(QObject):
     address = self.uglySide.call('ritual_ZN19QAbstractHttpServer6d_funcEv')
     from . import QAbstractHttpServerPrivate
     return QAbstractHttpServerPrivate._cuteAt(address)
-
-  @staticmethod
-  def handleRequest(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractHttpServer::handleRequest(const QHttpServerRequest
-    &request, QHttpServerResponder &responder)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractHttpServer.handleRequest' has no cute function yet. Qt's "
-        "'bool QAbstractHttpServer::handleRequest(const QHttpServerRequest "
-        "&request, QHttpServerResponder &responder)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def missingHandler(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractHttpServer::missingHandler(const QHttpServerRequest
-    &request, QHttpServerResponder &responder)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractHttpServer.missingHandler' has no cute function yet. "
-        "Qt's 'void QAbstractHttpServer::missingHandler(const "
-        "QHttpServerRequest &request, QHttpServerResponder &responder)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def serverPorts(*__, **_) -> Never:

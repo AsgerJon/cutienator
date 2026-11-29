@@ -127,7 +127,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get_buffer(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -143,7 +143,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -165,7 +165,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype17method_get_bufferEPKN'
         'S_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -179,7 +179,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get_byteLength(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -196,7 +196,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -218,7 +218,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype21method_get_byteLength'
         'EPKNS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -232,7 +232,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get_byteOffset(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -249,7 +249,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -271,7 +271,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype21method_get_byteOffset'
         'EPKNS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -285,7 +285,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get_length(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -301,7 +301,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -323,7 +323,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype17method_get_lengthEPKN'
         'S_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -337,7 +337,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_copyWithin(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -353,7 +353,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -375,7 +375,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype17method_copyWithinEPKN'
         'S_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -389,7 +389,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_every(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -405,7 +405,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -426,7 +426,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype12method_everyEPKNS_14F'
         'unctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -440,7 +440,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_fill(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -456,7 +456,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -477,7 +477,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype11method_fillEPKNS_14Fu'
         'nctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -491,7 +491,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_find(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -507,7 +507,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -528,7 +528,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype11method_findEPKNS_14Fu'
         'nctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -542,7 +542,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_findIndex(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -558,7 +558,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -580,7 +580,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype16method_findIndexEPKNS'
         '_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -594,7 +594,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_forEach(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -610,7 +610,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -631,7 +631,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype14method_forEachEPKNS_1'
         '4FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -645,7 +645,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_includes(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -661,7 +661,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -682,7 +682,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype15method_includesEPKNS_'
         '14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -696,7 +696,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_indexOf(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -712,7 +712,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -733,7 +733,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype14method_indexOfEPKNS_1'
         '4FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -747,7 +747,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_join(
-      a0: Optional[QV4.FunctionObject],
+      functionObject: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -763,7 +763,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    functionObject : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -784,8 +784,8 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype11method_joinEPKNS_14Fu'
         'nctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(functionObject),
+        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc,
     )
 
   @staticmethod
@@ -798,7 +798,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_lastIndexOf(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -815,7 +815,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -837,7 +837,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype18method_lastIndexOfEPK'
         'NS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -851,7 +851,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reduce(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -867,7 +867,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -888,7 +888,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype13method_reduceEPKNS_14'
         'FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -902,7 +902,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reduceRight(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -919,7 +919,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -941,7 +941,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype18method_reduceRightEPK'
         'NS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -955,7 +955,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reverse(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -971,7 +971,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -992,7 +992,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype14method_reverseEPKNS_1'
         '4FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1006,7 +1006,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_some(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1022,7 +1022,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1043,7 +1043,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype11method_someEPKNS_14Fu'
         'nctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1057,7 +1057,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_set(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1073,7 +1073,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1094,7 +1094,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype10method_setEPKNS_14Fun'
         'ctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1108,7 +1108,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_subarray(
-      a0: Optional[QV4.FunctionObject],
+      builtin: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1124,7 +1124,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    builtin : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1145,7 +1145,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype15method_subarrayEPKNS_'
         '14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(builtin), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1159,7 +1159,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_toLocaleString(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1176,7 +1176,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1198,7 +1198,7 @@ class IntrinsicTypedArrayPrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV428IntrinsicTypedArrayPrototype21method_toLocaleString'
         'EPKNS_14FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

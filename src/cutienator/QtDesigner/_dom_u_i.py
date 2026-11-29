@@ -20,8 +20,9 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomButtonGroups, DomConnections, DomCustomWidgets
   from . import DomDesignerData, DomIncludes, DomLayoutDefault
   from . import DomLayoutFunction, DomResources, DomSlots, DomTabStops
@@ -41,6 +42,8 @@ else:
   DomSlots = WAIT['DomSlots']
   DomTabStops = WAIT['DomTabStops']
   DomWidget = WAIT['DomWidget']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,14 +59,14 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomUI that has a ritual and that Python can call so
-  far, 107 names in all: 'hasAttributeVersion', 'attributeVersion',
-  'setAttributeVersion', 'clearAttributeVersion', 'hasAttributeLanguage',
-  'attributeLanguage', 'setAttributeLanguage', 'clearAttributeLanguage',
-  'hasAttributeDisplayname', 'attributeDisplayname',
-  'setAttributeDisplayname', 'clearAttributeDisplayname',
-  'hasAttributeIdbasedtr', 'attributeIdbasedtr', 'setAttributeIdbasedtr',
-  'clearAttributeIdbasedtr', 'hasAttributeLabel', 'attributeLabel',
-  'setAttributeLabel', 'clearAttributeLabel',
+  far, 109 names in all: 'read', 'write', 'hasAttributeVersion',
+  'attributeVersion', 'setAttributeVersion', 'clearAttributeVersion',
+  'hasAttributeLanguage', 'attributeLanguage', 'setAttributeLanguage',
+  'clearAttributeLanguage', 'hasAttributeDisplayname',
+  'attributeDisplayname', 'setAttributeDisplayname',
+  'clearAttributeDisplayname', 'hasAttributeIdbasedtr', 'attributeIdbasedtr',
+  'setAttributeIdbasedtr', 'clearAttributeIdbasedtr', 'hasAttributeLabel',
+  'attributeLabel', 'setAttributeLabel', 'clearAttributeLabel',
   'hasAttributeConnectslotsbyname', 'attributeConnectslotsbyname',
   'setAttributeConnectslotsbyname', 'clearAttributeConnectslotsbyname',
   'hasAttributeStdsetdef', 'attributeStdsetdef', 'setAttributeStdsetdef',
@@ -104,10 +107,6 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'DomUI::~DomUI()': the destructor: Python never removes a C++ DomUI.
-  - Qt's 'void DomUI::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void DomUI::write(QXmlStreamWriter &writer, const QString &tagName)
-    const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -124,9 +123,6 @@ class DomUI(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomUI.
-  - Each name of Qt's DomUI that has no cute function yet, 'read', 'write',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1241,6 +1237,52 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void DomUI::read(QXmlStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domui.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DomUI::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN5DomUI4readER16QXmlStreamReader', self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
+    """
+    Calls Qt's 'void DomUI::write(QXmlStreamWriter &writer, const QString
+    &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domui.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomUI::write(QXmlStreamWriter &writer, const QString &tagName)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK5DomUI5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )
+
   def clearAttributeVersion(self) -> None:
     """
     Calls Qt's 'void DomUI::clearAttributeVersion()'.
@@ -1675,25 +1717,3 @@ class DomUI(CuteMixin, metaclass=MetaCute):
     """
     #  void DomUI::clearElementButtonGroups()
     self.uglySide.call('ritual_ZN5DomUI24clearElementButtonGroupsEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void DomUI::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomUI.read' has no cute function yet. Qt's 'void "
-        "DomUI::read(QXmlStreamReader &reader)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void DomUI::write(QXmlStreamWriter &writer, const QString &tagName)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomUI.write' has no cute function yet. Qt's 'void "
-        "DomUI::write(QXmlStreamWriter &writer, const QString &tagName) "
-        "const': takes a type Python has no way to hand over yet.")

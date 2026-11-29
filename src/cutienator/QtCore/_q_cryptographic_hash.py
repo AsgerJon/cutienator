@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -40,9 +41,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCryptographicHash that has a ritual and that Python
-  can call so far, 8 names in all: 'reset', 'algorithm', 'addData', 'result',
-  'resultView', 'hash', 'hashLength', 'supportsAlgorithm'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 9 names in all: 'swap', 'reset', 'algorithm', 'addData',
+  'result', 'resultView', 'hash', 'hashLength', 'supportsAlgorithm'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +55,6 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCryptographicHash
     &QCryptographicHash::operator=(QCryptographicHash &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QCryptographicHash::swap(QCryptographicHash &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QByteArrayView QCryptographicHash::hashInto(QSpan<char> buffer,
     QByteArrayView data, Algorithm method)': takes a type Python has no way
     to hand over yet.
@@ -92,8 +91,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCryptographicHash.
   - Each name of Qt's QCryptographicHash that has no cute function yet,
-    'hashInto', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'hashInto', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QCryptographicHash, each a class in here as
@@ -345,6 +344,25 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCryptographicHash) -> None:
+    """
+    Calls Qt's 'void QCryptographicHash::swap(QCryptographicHash &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcryptographichash.html#swap
+
+    Parameters
+    ----------
+
+    other : QCryptographicHash
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCryptographicHash::swap(QCryptographicHash &other)
+    self.uglySide.call(
+        'ritual_ZN18QCryptographicHash4swapERS_', self._addressOf(other),
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QCryptographicHash::reset()'.
@@ -461,14 +479,3 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
         "QCryptographicHash::hashInto(QSpan<std::byte> buffer, QSpan<const "
         "QByteArrayView> data, Algorithm method)': takes a type Python has "
         "no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCryptographicHash::swap(QCryptographicHash &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCryptographicHash.swap' has no cute function yet. Qt's 'void "
-        "QCryptographicHash::swap(QCryptographicHash &other)': takes a type "
-        "Python has no way to hand over yet.")

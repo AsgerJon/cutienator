@@ -12,6 +12,7 @@ ChartDataSet binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import Qt, QList, QObject
 from . import AbstractDomain, QAbstractAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from . import GLXYSeriesDataManager, QAbstractSeries, QChart
@@ -52,15 +53,15 @@ class ChartDataSet(QObject):
   -----------
 
   Every function of Qt's ChartDataSet that has a ritual and that Python can
-  call so far, 30 names in all: 'metaObject', 'tr', 'addSeries',
+  call so far, 31 names in all: 'metaObject', 'tr', 'addSeries',
   'removeSeries', 'series', 'addAxis', 'removeAxis', 'axes', 'attachAxis',
   'detachAxis', 'createDefaultAxes', 'zoomInDomain', 'zoomOutDomain',
   'zoomResetDomain', 'isZoomedDomain', 'scrollDomain', 'mapToValue',
   'mapToPosition', 'glXYSeriesDataManager', 'createDomain',
   'domainForSeries', 'axisAdded', 'axisRemoved', 'seriesAdded',
   'seriesRemoved', 'reverseChanged', 'createAxes', 'selectDomain',
-  'deleteAllAxes', 'deleteAllSeries'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'deleteAllAxes', 'deleteAllSeries', 'findMinMaxForSeries'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,6 @@ class ChartDataSet(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'ChartDataSet::~ChartDataSet()': the destructor: Python never
     removes a C++ ChartDataSet.
-  - Qt's 'void ChartDataSet::findMinMaxForSeries(const QList<QAbstractSeries
-    *> &series, Qt::Orientations orientation, qreal &min, qreal &max)': takes
-    a number to change where it is.
 
   What has no ritual
   ------------------
@@ -94,9 +92,6 @@ class ChartDataSet(QObject):
   - Qt tells when it has removed the C++ ChartDataSet. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's ChartDataSet that has no cute function yet,
-    'findMinMaxForSeries', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +148,12 @@ class ChartDataSet(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartDataSet'
+
+  #  What C++ makes a ChartDataSet of, unasked, where a ChartDataSet is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a ChartDataSet is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QChart',)
 
   #  A C++ ChartDataSet Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -872,15 +873,55 @@ class ChartDataSet(QObject):
     #  void ChartDataSet::deleteAllSeries()
     self.uglySide.call('ritual_ZN12ChartDataSet15deleteAllSeriesEv')
 
-  @staticmethod
-  def findMinMaxForSeries(*__, **_) -> Never:
+  @overload(QList[QAbstractSeries], Qt.Orientations, float, float)
+  def findMinMaxForSeries(
+      self,
+      series: QList[QAbstractSeries],
+      orientation: Qt.Orientations,
+      min: float,
+      max: float,
+  ) -> Tuple[float, float]:
     """
-    Qt's 'void ChartDataSet::findMinMaxForSeries(const QList<QAbstractSeries
-    *> &series, Qt::Orientations orientation, qreal &min, qreal &max)': takes
-    a number to change where it is.
+    Calls Qt's 'void ChartDataSet::findMinMaxForSeries(const
+    QList<QAbstractSeries *> &series, Qt::Orientations orientation, qreal
+    &min, qreal &max)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartdataset.html#findMinMaxForSeries
+
+    Parameters
+    ----------
+
+    series : QList[QAbstractSeries]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    orientation : Qt.Orientations
+      Passed on as its number.
+
+    min : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    max : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'min' and 'max', in that order.
     """
-    raise NotImplementedError(
-        "'ChartDataSet.findMinMaxForSeries' has no cute function yet. Qt's "
-        "'void ChartDataSet::findMinMaxForSeries(const "
-        "QList<QAbstractSeries *> &series, Qt::Orientations orientation, "
-        "qreal &min, qreal &max)': takes a number to change where it is.")
+    #  void ChartDataSet::findMinMaxForSeries(const QList<QAbstractSeries *>
+    #      &series, Qt::Orientations orientation, qreal &min, qreal &max)
+    min = ctypes.c_double(min)
+    max = ctypes.c_double(max)
+    self.uglySide.call(
+        'ritual_ZN12ChartDataSet19findMinMaxForSeriesERK5QListIP15QAbstract'
+        'SeriesE6QFlagsIN2Qt11OrientationEERdSA_',
+        self._valueOf(series), orientation.value, ctypes.addressof(min),
+        ctypes.addressof(max),
+    )
+    return min.value, max.value

@@ -17,13 +17,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from . import QValue3DAxisFormatterPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QLogValue3DAxisFormatter
+  from . import QLogValue3DAxisFormatter, QValue3DAxisFormatter
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QValue3DAxisFormatter = WAIT['QtDataVisualization:QValue3DAxisFormatter']
 
 
 class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
@@ -39,9 +45,10 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
   -----------
 
   Every function of Qt's QLogValue3DAxisFormatterPrivate that has a ritual
-  and that Python can call so far, 5 names in all: 'metaObject',
-  'recalculate', 'positionAt', 'valueAt', 'qptr'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  and that Python can call so far, 6 names in all: 'metaObject',
+  'recalculate', 'populateCopy', 'positionAt', 'valueAt', 'qptr'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +61,6 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
     'QLogValue3DAxisFormatterPrivate::~QLogValue3DAxisFormatterPrivate()':
     the destructor: Python never removes a C++
     QLogValue3DAxisFormatterPrivate.
-  - Qt's 'void
-    QLogValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter
-    &copy) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -238,6 +242,31 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
     #  void QLogValue3DAxisFormatterPrivate::recalculate()
     self.uglySide.call(
         'ritual_ZN31QLogValue3DAxisFormatterPrivate11recalculateEv',
+    )
+
+  @overload(QValue3DAxisFormatter)
+  def populateCopy(self, copy: QValue3DAxisFormatter) -> None:
+    """
+    Calls Qt's 'void
+    QLogValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter
+    &copy) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlogvalue3daxisformatterprivate.html#populateCopy
+
+    Parameters
+    ----------
+
+    copy : QValue3DAxisFormatter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLogValue3DAxisFormatterPrivate::populateCopy(
+    #      QValue3DAxisFormatter &copy) const
+    self.uglySide.call(
+        'ritual_ZNK31QLogValue3DAxisFormatterPrivate12populateCopyER21QValu'
+        'e3DAxisFormatter',
+        self._addressOf(copy),
     )
 
   def qptr(self) -> Optional[QLogValue3DAxisFormatter]:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -39,13 +40,11 @@ class QExposeEvent(QEvent):
 
   Every function of Qt's QExposeEvent that has a ritual and that Python can
   call so far, 2 names in all: 'clone', 'region'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QExposeEvent::QExposeEvent(const QExposeEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QExposeEvent &QExposeEvent::operator=(const QExposeEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QExposeEvent::~QExposeEvent()': the destructor: Python never
@@ -150,6 +149,26 @@ class QExposeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, exposeRegion: QExposeEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QExposeEvent::QExposeEvent(const
+    QExposeEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qexposeevent.html#QExposeEvent
+
+    Parameters
+    ----------
+
+    exposeRegion : QExposeEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QExposeEvent::QExposeEvent(const QExposeEvent &a0)
+    self._noteCreation(QExposeEvent, lambda: Rituals.call(
+        'ritual_ZN12QExposeEventC1ERKS_', self._addressOf(exposeRegion),
+    ))
 
   @overload(QRegion)
   def __init__(self, m_region: QRegion) -> None:

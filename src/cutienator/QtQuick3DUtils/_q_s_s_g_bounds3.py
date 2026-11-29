@@ -55,13 +55,13 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGBounds3::QSSGBounds3(const QSSGBoxPoints &points)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QSSGBounds3::QSSGBounds3(const QSSGBoxPoints &points)': names
+    'QSSGBoxPoints', which has no cute class yet.
   - Qt's 'QSSGBounds3 QSSGBounds3::basisExtent(const QVector3D &center, const
-    QMatrix3x3 &basis, const QVector3D &extent)': takes a type Python has no
-    way to hand over yet.
+    QMatrix3x3 &basis, const QVector3D &extent)': names 'QMatrix3x3', which
+    has no cute class yet.
   - Qt's 'QSSGBounds3 QSSGBounds3::transform(const QMatrix3x3 &matrix, const
-    QSSGBounds3 &bounds)': takes a type Python has no way to hand over yet.
+    QSSGBounds3 &bounds)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'QSSGBoxPoints QSSGBounds3::toQSSGBoxPointsNoEmptyCheck() const':
     gives a type Python has no way to take yet.
   - Qt's 'QSSGBoxPoints QSSGBounds3::toQSSGBoxPoints() const': gives a type
@@ -603,14 +603,14 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   def basisExtent(*__, **_) -> Never:
     """
     Qt's 'QSSGBounds3 QSSGBounds3::basisExtent(const QVector3D &center, const
-    QMatrix3x3 &basis, const QVector3D &extent)': takes a type Python has no
-    way to hand over yet.
+    QMatrix3x3 &basis, const QVector3D &extent)': names 'QMatrix3x3', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBounds3.basisExtent' has no cute function yet. Qt's "
         "'QSSGBounds3 QSSGBounds3::basisExtent(const QVector3D &center, "
-        "const QMatrix3x3 &basis, const QVector3D &extent)': takes a type "
-        "Python has no way to hand over yet.")
+        "const QMatrix3x3 &basis, const QVector3D &extent)': names "
+        "'QMatrix3x3', which has no cute class yet.")
 
   @staticmethod
   def toQSSGBoxPoints(*__, **_) -> Never:

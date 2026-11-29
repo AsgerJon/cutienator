@@ -11,12 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +39,8 @@ class QAbstractActionInput(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractActionInput that has a ritual
-  and that Python can call so far, 2 names in all: 'metaObject', 'tr'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'metaObject', 'tr'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +51,6 @@ class QAbstractActionInput(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAbstractActionInput::~QAbstractActionInput()': the
     destructor: Python never removes a C++ Qt3DInput::QAbstractActionInput.
-  - Qt's 'Qt3DInput::QAbstractActionInput::QAbstractActionInput(
-    QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -74,9 +71,6 @@ class QAbstractActionInput(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DInput::QAbstractActionInput.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QAbstractActionInput that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,19 +185,41 @@ class QAbstractActionInput(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'])
+  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DInput.QAbstractActionInputPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DInput.QAbstractActionInputPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DInput::QAbstractActionInput::QAbstractActionInput(
-    QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractActionInput::QAbstractActionInput(
+    QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractactioninput.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QAbstractActionInputPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DInput.QAbstractActionInput.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DInput::QAbstractActionInput::QAbstractActionInput(QAbstractAct"
-        "ionInputPrivate &dd, Qt3DCore::QNode *parent)': takes a type "
-        "Python has no way to hand over yet.")
+    #  Qt3DInput::QAbstractActionInput::QAbstractActionInput(
+    #      QAbstractActionInputPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractActionInput, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput20QAbstractActionInputC1ERNS_27QAbstractActionI'
+        'nputPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

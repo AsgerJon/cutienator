@@ -30,13 +30,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QObject
   from ..QtQuick import QQuickStateGroup
-  from . import QQuick3DObjectChangeListener
+  from . import QQuick3DObjectChangeListener, QQuick3DSceneManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QObject = WAIT['QObject']
   QQuick3DObjectChangeListener = WAIT['QQuick3DObjectChangeListener']
+  QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -55,16 +56,16 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuick3DObjectPrivate that has a ritual and that
-  Python can call so far, 27 names in all: 'q_func', 'get',
+  Python can call so far, 28 names in all: 'q_func', 'get',
   'updateSpatialNode', 'init', 'state', 'setState',
   '_q_resourceObjectDeleted', '_q_cleanupContentItem2D',
   '_q_createJSWrapper', 'addItemChangeListener',
   'updateOrAddItemChangeListener', 'removeItemChangeListener', '_states',
   'dirtyToString', 'dirty', 'addToDirtyList', 'removeFromDirtyList',
   'hasFlag', 'setCulled', 'addChild', 'removeChild', 'siblingOrderChanged',
-  'derefSceneManager', 'updateSubFocusItem', 'itemChange', 'updatePolish',
-  'requestSecondaryUpdate'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'refSceneManager', 'derefSceneManager', 'updateSubFocusItem', 'itemChange',
+  'updatePolish', 'requestSecondaryUpdate'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,11 +130,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObject>
     *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
     yet.
-  - Qt's 'void QQuick3DObjectPrivate::refSceneManager(QQuick3DSceneManager
-    &a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuick3DObjectPrivate::refSceneManager(QQuick3DObject *obj,
-    QQuick3DSceneManager &mgr)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -154,10 +150,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   - Each name of Qt's QQuick3DObjectPrivate that has no cute function yet,
     'attachWatcher', 'attachWatcherPriv', 'children_append', 'children_at',
     'children_clear', 'children_count', 'data', 'data_append', 'data_at',
-    'data_clear', 'data_count', 'refSceneManager', 'resources',
-    'resources_append', 'resources_at', 'resources_clear', 'resources_count',
-    'states', 'transitions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'data_clear', 'data_count', 'resources', 'resources_append',
+    'resources_at', 'resources_clear', 'resources_count', 'states',
+    'transitions', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DObjectPrivate, each a class in here
@@ -818,7 +814,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setState(self, a0: str) -> None:
+  def setState(self, state: str) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::setState(const QString &a0)'.
 
@@ -828,16 +824,16 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : str
+    state : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuick3DObjectPrivate::setState(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QQuick3DObjectPrivate8setStateERK7QString', a0,
+        'ritual_ZN21QQuick3DObjectPrivate8setStateERK7QString', state,
     )
 
   @overload(bool)
-  def setCulled(self, a0: bool) -> None:
+  def setCulled(self, cull: bool) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::setCulled(bool a0)'.
 
@@ -847,11 +843,11 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    cull : bool
       Passed on as it is.
     """
     #  void QQuick3DObjectPrivate::setCulled(bool a0)
-    self.uglySide.call('ritual_ZN21QQuick3DObjectPrivate9setCulledEb', a0)
+    self.uglySide.call('ritual_ZN21QQuick3DObjectPrivate9setCulledEb', cull)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -998,7 +994,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
 
   @overload(QObject)
   @overload(NoneType)
-  def _q_resourceObjectDeleted(self, a0: Optional[QObject]) -> None:
+  def _q_resourceObjectDeleted(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::_q_resourceObjectDeleted(QObject
     *a0)'.
@@ -1009,7 +1005,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1017,7 +1013,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate24_q_resourceObjectDeletedEP7QObje'
         'ct',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   def _q_cleanupContentItem2D(self) -> None:
@@ -1128,7 +1124,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   @overload(NoneType, ChangeTypes)
   def removeItemChangeListener(
       self,
-      a0: Optional[QQuick3DObjectChangeListener],
+      listener: Optional[QQuick3DObjectChangeListener],
       types: ChangeTypes,
   ) -> None:
     """
@@ -1141,7 +1137,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DObjectChangeListener]
+    listener : Optional[QQuick3DObjectChangeListener]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1153,7 +1149,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate24removeItemChangeListenerEP28QQui'
         'ck3DObjectChangeListener6QFlagsINS_10ChangeTypeEE',
-        self._addressOf(a0), types.value,
+        self._addressOf(listener), types.value,
     )
 
   def _states(self) -> Optional[QQuickStateGroup]:
@@ -1177,7 +1173,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     return QQuickStateGroup._cuteAt(address)
 
   @overload(DirtyType)
-  def dirty(self, a0: DirtyType) -> None:
+  def dirty(self, type: DirtyType) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::dirty(DirtyType a0)'.
 
@@ -1186,12 +1182,12 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : DirtyType
+    type : DirtyType
       Passed on as its number.
     """
     #  void QQuick3DObjectPrivate::dirty(DirtyType a0)
     self.uglySide.call(
-        'ritual_ZN21QQuick3DObjectPrivate5dirtyENS_9DirtyTypeE', a0.value,
+        'ritual_ZN21QQuick3DObjectPrivate5dirtyENS_9DirtyTypeE', type.value,
     )
 
   def addToDirtyList(self) -> None:
@@ -1236,7 +1232,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
 
   @overload(QQuick3DObject)
   @overload(NoneType)
-  def addChild(self, a0: Optional[QQuick3DObject]) -> None:
+  def addChild(self, child: Optional[QQuick3DObject]) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::addChild(QQuick3DObject *a0)'.
 
@@ -1246,19 +1242,19 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DObject]
+    child : Optional[QQuick3DObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuick3DObjectPrivate::addChild(QQuick3DObject *a0)
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate8addChildEP14QQuick3DObject',
-        self._addressOf(a0),
+        self._addressOf(child),
     )
 
   @overload(QQuick3DObject)
   @overload(NoneType)
-  def removeChild(self, a0: Optional[QQuick3DObject]) -> None:
+  def removeChild(self, child: Optional[QQuick3DObject]) -> None:
     """
     Calls Qt's 'void QQuick3DObjectPrivate::removeChild(QQuick3DObject *a0)'.
 
@@ -1268,14 +1264,14 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DObject]
+    child : Optional[QQuick3DObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuick3DObjectPrivate::removeChild(QQuick3DObject *a0)
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate11removeChildEP14QQuick3DObject',
-        self._addressOf(a0),
+        self._addressOf(child),
     )
 
   def siblingOrderChanged(self) -> None:
@@ -1288,6 +1284,62 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  void QQuick3DObjectPrivate::siblingOrderChanged()
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate19siblingOrderChangedEv',
+    )
+
+  @overload(QQuick3DSceneManager)
+  def refSceneManager(self, c: QQuick3DSceneManager) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DObjectPrivate::refSceneManager(QQuick3DSceneManager &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#refSceneManager
+
+    Parameters
+    ----------
+
+    c : QQuick3DSceneManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DObjectPrivate::refSceneManager(QQuick3DSceneManager &a0)
+    self.uglySide.call(
+        'ritual_ZN21QQuick3DObjectPrivate15refSceneManagerER20QQuick3DScene'
+        'Manager',
+        self._addressOf(c),
+    )
+
+  @staticmethod
+  @overload(QQuick3DObject, QQuick3DSceneManager)
+  @overload(NoneType, QQuick3DSceneManager)
+  def refSceneManager(
+      obj: Optional[QQuick3DObject],
+      mgr: QQuick3DSceneManager,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DObjectPrivate::refSceneManager(QQuick3DObject
+    *obj, QQuick3DSceneManager &mgr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dobjectprivate.html#refSceneManager
+
+    Parameters
+    ----------
+
+    obj : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mgr : QQuick3DSceneManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DObjectPrivate::refSceneManager(QQuick3DObject *obj,
+    #      QQuick3DSceneManager &mgr)
+    Rituals.call(
+        'ritual_ZN21QQuick3DObjectPrivate15refSceneManagerEP14QQuick3DObjec'
+        'tR20QQuick3DSceneManager',
+        CuteMixin._addressOf(obj), CuteMixin._addressOf(mgr),
     )
 
   @overload()
@@ -1363,8 +1415,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      data: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1377,10 +1429,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    data : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -1389,7 +1441,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN21QQuick3DObjectPrivate10itemChangeEN14QQuick3DObject10It'
         'emChangeERKNS0_14ItemChangeDataE',
-        a0.value, self._valueOf(a1),
+        change.value, self._valueOf(data),
     )
 
   def updatePolish(self) -> None:
@@ -1560,24 +1612,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         "'qsizetype "
         "QQuick3DObjectPrivate::data_count(QQmlListProperty<QObject> *a0)': "
         "names 'QQmlListProperty<QObject>', which has no cute class yet.")
-
-  @staticmethod
-  def refSceneManager(*__, **_) -> Never:
-    """
-    - Qt's 'void QQuick3DObjectPrivate::refSceneManager(QQuick3DSceneManager
-      &a0)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QQuick3DObjectPrivate::refSceneManager(QQuick3DObject *obj,
-      QQuick3DSceneManager &mgr)': takes a type Python has no way to hand
-      over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DObjectPrivate.refSceneManager' has no cute function yet. "
-        "Qt's 'void "
-        "QQuick3DObjectPrivate::refSceneManager(QQuick3DSceneManager &a0)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QQuick3DObjectPrivate::refSceneManager(QQuick3DObject *obj, "
-        "QQuick3DSceneManager &mgr)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def resources(*__, **_) -> Never:

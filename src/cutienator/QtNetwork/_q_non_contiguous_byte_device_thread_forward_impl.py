@@ -13,6 +13,7 @@ QNonContiguousByteDeviceThreadForwardImpl binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import WAIT
 from ..QtCore import QNonContiguousByteDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
 else:
@@ -45,10 +46,11 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   -----------
 
   Every function of Qt's QNonContiguousByteDeviceThreadForwardImpl that has a
-  ritual and that Python can call so far, 9 names in all: 'metaObject',
-  'pos', 'advanceReadPointer', 'atEnd', 'reset', 'size', 'haveDataSlot',
-  'wantData', 'processedData'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  ritual and that Python can call so far, 11 names in all: 'metaObject',
+  'pos', 'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size',
+  'haveDataSlot', 'wantData', 'processedData', 'resetData'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,11 +63,6 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   - Qt's 'QNonContiguousByteDeviceThreadForwardImpl::
     ~QNonContiguousByteDeviceThreadForwardImpl()': the destructor: Python
     never removes a C++ QNonContiguousByteDeviceThreadForwardImpl.
-  - Qt's 'const char
-    *QNonContiguousByteDeviceThreadForwardImpl::readPointer(qint64
-    maximumLength, qint64 &len)': takes a number to change where it is.
-  - Qt's 'void QNonContiguousByteDeviceThreadForwardImpl::resetData(bool
-    *b)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -89,7 +86,7 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
   - Each name of Qt's QNonContiguousByteDeviceThreadForwardImpl that has no
-    cute function yet, '__init__', 'resetData', holds a function that raises
+    cute function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -246,6 +243,49 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, int)
+  def readPointer(
+      self,
+      maximumLength: int,
+      len: int,
+  ) -> Tuple[Optional[str], int]:
+    """
+    Calls Qt's 'const char
+    *QNonContiguousByteDeviceThreadForwardImpl::readPointer(qint64
+    maximumLength, qint64 &len)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicethreadforwardimpl.html
+
+    Parameters
+    ----------
+
+    maximumLength : int
+      Passed on as it is.
+
+    len : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[Optional[str], int]
+      The text Qt gave back. None when Qt gave back no text. Then what Qt
+      left in 'len'.
+    """
+    #  const char
+    #      *QNonContiguousByteDeviceThreadForwardImpl::readPointer(qint64
+    #      maximumLength, qint64 &len)
+    len = ctypes.c_longlong(len)
+    chars = self.uglySide.call(
+        'ritual_ZN41QNonContiguousByteDeviceThreadForwardImpl11readPointerE'
+        'xRx',
+        maximumLength, ctypes.addressof(len),
+    )
+    given = None if not chars else ctypes.string_at(chars).decode()
+    return given, len.value
+
   @overload(int)
   def advanceReadPointer(self, a: int) -> bool:
     """
@@ -369,14 +409,24 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
         pos, amount,
     )
 
-  @staticmethod
-  def resetData(*__, **_) -> Never:
+  def resetData(self) -> bool:
     """
-    Qt's 'void QNonContiguousByteDeviceThreadForwardImpl::resetData(bool
-    *b)': takes a number to change where it is.
+    Calls Qt's 'void
+    QNonContiguousByteDeviceThreadForwardImpl::resetData(bool *b)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicethreadforwardimpl.html
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'b', in that order.
     """
-    raise NotImplementedError(
-        "'QNonContiguousByteDeviceThreadForwardImpl.resetData' has no cute "
-        "function yet. Qt's 'void "
-        "QNonContiguousByteDeviceThreadForwardImpl::resetData(bool *b)': "
-        "takes a number to change where it is.")
+    #  void QNonContiguousByteDeviceThreadForwardImpl::resetData(bool *b)
+    b = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN41QNonContiguousByteDeviceThreadForwardImpl9resetDataEPb',
+        ctypes.addressof(b),
+    )
+    return b.value

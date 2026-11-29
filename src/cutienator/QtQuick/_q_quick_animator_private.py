@@ -48,8 +48,8 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
     in Python what 'QQuickAnimator *QQuickAnimatorPrivate::q_func()' takes.
   - Qt's 'void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const
     QString &propertyName, QQuickStateActions &actions, QQmlProperties
-    &modified, QObject *defaultTarget)': takes a type Python has no way to
-    hand over yet.
+    &modified, QObject *defaultTarget)': names 'QQuickStateActions', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -170,12 +170,12 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
     """
     Qt's 'void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const
     QString &propertyName, QQuickStateActions &actions, QQmlProperties
-    &modified, QObject *defaultTarget)': takes a type Python has no way to
-    hand over yet.
+    &modified, QObject *defaultTarget)': names 'QQuickStateActions', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorPrivate.apply' has no cute function yet. Qt's 'void "
         "QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const QString "
         "&propertyName, QQuickStateActions &actions, QQmlProperties "
-        "&modified, QObject *defaultTarget)': takes a type Python has no "
-        "way to hand over yet.")
+        "&modified, QObject *defaultTarget)': names 'QQuickStateActions', "
+        "which has no cute class yet.")

@@ -84,6 +84,12 @@ class QDomAttr(QDomNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomAttr'
 
+  #  What C++ makes a QDomAttr of, unasked, where a QDomAttr is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QDomAttr is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDomAttrPrivate',)
+
   #  Qt's '~QDomAttr()'. Naming it makes this a value class: Python owns
   #  every C++ QDomAttr behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QDomAttrD1Ev'

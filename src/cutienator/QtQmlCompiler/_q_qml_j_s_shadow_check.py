@@ -61,8 +61,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   - Qt's 'QQmlJSShadowCheck::QQmlJSShadowCheck(const
     QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations)': takes a type Python has no
-    way to hand over yet.
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
   - Qt's 'QQmlJSShadowCheck::~QQmlJSShadowCheck()': the destructor: Python
     never removes a C++ QQmlJSShadowCheck.
   - Qt's 'QV4::Moth::ByteCodeHandler::Verdict
@@ -145,8 +145,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
     Qt's 'QQmlJSShadowCheck::QQmlJSShadowCheck(const
     QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations)': takes a type Python has no
-    way to hand over yet.
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSShadowCheck.__init__' has no cute function yet. Qt's "
@@ -154,7 +154,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
         "QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const "
         "QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger, const "
         "BasicBlocks &basicBlocks, const InstructionAnnotations "
-        "&annotations)': takes a type Python has no way to hand over yet.")
+        "&annotations)': names 'QQmlJSCompilePass::BasicBlocks', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +427,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
     self.uglySide.call(ritual, nameIndex, base, argc, argv)
 
   @overload(QV4.Moth.Instr.Type)
-  def endInstruction(self, a0: QV4.Moth.Instr.Type) -> None:
+  def endInstruction(self, Type: QV4.Moth.Instr.Type) -> None:
     """
     Calls Qt's 'void QQmlJSShadowCheck::endInstruction(QV4::Moth::Instr::Type
     a0)'.
@@ -437,7 +438,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
     Parameters
     ----------
 
-    a0 : QV4.Moth.Instr.Type
+    Type : QV4.Moth.Instr.Type
       Passed on as its number.
     """
     #  void QQmlJSShadowCheck::endInstruction(QV4::Moth::Instr::Type a0)
@@ -448,7 +449,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
       ritual = (
           'ritual_own_ZN17QQmlJSShadowCheck14endInstructionEN3QV44Moth5Inst'
           'r4TypeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, Type.value)
 
   @overload(QQmlJSRegisterContent, int)
   def checkResettable(

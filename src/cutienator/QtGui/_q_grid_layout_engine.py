@@ -139,6 +139,12 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGridLayoutEngine'
 
+  #  What C++ makes a QGridLayoutEngine of, unasked, where a
+  #  QGridLayoutEngine is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QGridLayoutEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt.AlignmentFlag',)
+
   #  Qt's '~QGridLayoutEngine()'. Naming it makes this a value class: Python
   #  owns every C++ QGridLayoutEngine behind a cute one, and removes it by
   #  this ritual.

@@ -66,8 +66,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     way to take yet.
   - Qt's 'void QQStyleKitPropertyResolver::addInstanceVariationsToReader(
     QQStyleKitReader *styleReader, QQStyleKitStyleAndThemeBase *styleOrTheme,
-    const AttachedVariationList &attachedVariations)': takes a type Python
-    has no way to hand over yet.
+    const AttachedVariationList &attachedVariations)': names
+    'AttachedVariationList', which has no cute class yet.
   - Qt's 'QQStyleKitPropertyResolver::~QQStyleKitPropertyResolver()': the
     destructor: Python removes its C++ QQStyleKitPropertyResolver by it, and
     has no other use for it.
@@ -346,16 +346,16 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQStyleKitPropertyResolver::addInstanceVariationsToReader(
     QQStyleKitReader *styleReader, QQStyleKitStyleAndThemeBase *styleOrTheme,
-    const AttachedVariationList &attachedVariations)': takes a type Python
-    has no way to hand over yet.
+    const AttachedVariationList &attachedVariations)': names
+    'AttachedVariationList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQStyleKitPropertyResolver.addInstanceVariationsToReader' has no "
         "cute function yet. Qt's 'void "
         "QQStyleKitPropertyResolver::addInstanceVariationsToReader(QQStyleKi"
         "tReader *styleReader, QQStyleKitStyleAndThemeBase *styleOrTheme, "
-        "const AttachedVariationList &attachedVariations)': takes a type "
-        "Python has no way to hand over yet.")
+        "const AttachedVariationList &attachedVariations)': names "
+        "'AttachedVariationList', which has no cute class yet.")
 
   @staticmethod
   def addTypeVariationsToReader(*__, **_) -> Never:

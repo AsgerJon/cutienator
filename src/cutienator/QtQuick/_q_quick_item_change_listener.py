@@ -364,7 +364,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   def itemGeometryChanged(
       self,
       a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
+      change: QQuickGeometryChange,
       a2: QRectF,
   ) -> None:
     """
@@ -381,7 +381,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
@@ -400,7 +400,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
           'QQuickItem20QQuickGeometryChangeRK6QRectF')
     self._callAs(
         'QQuickItemChangeListener', ritual,
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        self._addressOf(a0), self._valueOf(change), self._valueOf(a2),
     )
 
   @overload(QQuickItem)
@@ -486,7 +486,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def itemOpacityChanged(self, a0: Optional[QQuickItem]) -> None:
+  def itemOpacityChanged(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::itemOpacityChanged(QQuickItem
     *a0)'.
@@ -497,7 +497,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -509,11 +509,11 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN24QQuickItemChangeListener18itemOpacityChangedEP10Q'
           'QuickItem')
-    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(a0))
+    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(item))
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def itemDestroyed(self, a0: Optional[QQuickItem]) -> None:
+  def itemDestroyed(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::itemDestroyed(QQuickItem
     *a0)'.
@@ -524,7 +524,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -535,7 +535,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN24QQuickItemChangeListener13itemDestroyedEP10QQuick'
           'Item')
-    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(a0))
+    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(item))
 
   @overload(QQuickItem, QQuickItem)
   @overload(QQuickItem, NoneType)
@@ -544,7 +544,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   def itemChildAdded(
       self,
       a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::itemChildAdded(QQuickItem *a0,
@@ -560,7 +560,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -575,7 +575,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
           'kItemS1_')
     self._callAs(
         'QQuickItemChangeListener', ritual,
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(a0), self._addressOf(item),
     )
 
   @overload(QQuickItem, QQuickItem)
@@ -585,7 +585,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   def itemChildRemoved(
       self,
       a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::itemChildRemoved(QQuickItem
@@ -601,7 +601,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -616,7 +616,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
           'ickItemS1_')
     self._callAs(
         'QQuickItemChangeListener', ritual,
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(a0), self._addressOf(item),
     )
 
   @overload(QQuickItem, QQuickItem)
@@ -625,8 +625,8 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def itemParentChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
+      parent: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::itemParentChanged(QQuickItem
@@ -638,11 +638,11 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    parent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -657,7 +657,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
           'uickItemS1_')
     self._callAs(
         'QQuickItemChangeListener', ritual,
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(item), self._addressOf(parent),
     )
 
   @overload(QQuickItem)
@@ -813,8 +813,8 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def itemTransformChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
+      transformedItem: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void
@@ -827,11 +827,11 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    transformedItem : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -846,7 +846,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
           '0QQuickItemS1_')
     self._callAs(
         'QQuickItemChangeListener', ritual,
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(item), self._addressOf(transformedItem),
     )
 
   def anchorPrivate(self) -> Optional[QQuickAnchorsPrivate]:
@@ -874,7 +874,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def addSourceItem(self, a0: Optional[QQuickItem]) -> None:
+  def addSourceItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::addSourceItem(QQuickItem
     *a0)'.
@@ -885,7 +885,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -896,11 +896,11 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN24QQuickItemChangeListener13addSourceItemEP10QQuick'
           'Item')
-    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(a0))
+    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(item))
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def removeSourceItem(self, a0: Optional[QQuickItem]) -> None:
+  def removeSourceItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemChangeListener::removeSourceItem(QQuickItem
     *a0)'.
@@ -911,7 +911,7 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -923,4 +923,4 @@ class QQuickItemChangeListener(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN24QQuickItemChangeListener16removeSourceItemEP10QQu'
           'ickItem')
-    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(a0))
+    self._callAs('QQuickItemChangeListener', ritual, self._addressOf(item))

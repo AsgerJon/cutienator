@@ -108,6 +108,12 @@ class QDistanceField(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDistanceField'
 
+  #  What C++ makes a QDistanceField of, unasked, where a QDistanceField is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDistanceField is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDistanceFieldData',)
+
   #  Qt's '~QDistanceField()'. Naming it makes this a value class: Python
   #  owns every C++ QDistanceField behind a cute one, and removes it by this
   #  ritual.

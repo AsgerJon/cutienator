@@ -21,9 +21,9 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QLottieBase
+  from . import QLottieBase, QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QPen
 else:
@@ -32,6 +32,7 @@ else:
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
   QLottieBase = WAIT['QLottieBase']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,14 +52,12 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLottieGStroke that has a ritual and that Python can
-  call so far, 4 names in all: 'clone', 'updateProperties', 'parse', 'pen'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'clone', 'updateProperties', 'render',
+  'parse', 'pen'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieGStroke::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieGStroke::~QLottieGStroke()': the destructor: Python removes
     its C++ QLottieGStroke by it, and has no other use for it.
 
@@ -74,9 +73,6 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLottieGStroke back gives a copy the ritual made for
     Python, in a new cute QLottieGStroke.
-  - Each name of Qt's QLottieGStroke that has no cute function yet, 'render',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,6 +86,12 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieGStroke'
+
+  #  What C++ makes a QLottieGStroke of, unasked, where a QLottieGStroke is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieGStroke is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieGStroke Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -295,6 +297,27 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN14QLottieGStroke16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieGStroke::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiegstroke.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieGStroke::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK14QLottieGStroke6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:
     """
@@ -314,14 +337,3 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QLottieGStroke5parseERK11QJsonObject'
     return self.uglySide.call(ritual, self._valueOf(definition))
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieGStroke::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieGStroke.render' has no cute function yet. Qt's 'void "
-        "QLottieGStroke::render(QLottieRenderer &renderer) const': takes a "
-        "type Python has no way to hand over yet.")

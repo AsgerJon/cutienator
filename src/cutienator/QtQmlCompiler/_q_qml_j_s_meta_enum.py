@@ -52,7 +52,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedPointer<const QQmlJSScope> QQmlJSMetaEnum::type() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQmlJSMetaEnum::setType(const QSharedPointer<const
-    QQmlJSScope> &type)': takes a type Python has no way to hand over yet.
+    QQmlJSScope> &type)': names 'QSharedPointer<const QQmlJSScope>', which
+    has no cute class yet.
   - Qt's 'QQmlJSMetaEnum::~QQmlJSMetaEnum()': the destructor: Python removes
     its C++ QQmlJSMetaEnum by it, and has no other use for it.
 
@@ -535,12 +536,14 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   def setType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaEnum::setType(const QSharedPointer<const
-    QQmlJSScope> &type)': takes a type Python has no way to hand over yet.
+    QQmlJSScope> &type)': names 'QSharedPointer<const QQmlJSScope>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaEnum.setType' has no cute function yet. Qt's 'void "
         "QQmlJSMetaEnum::setType(const QSharedPointer<const QQmlJSScope> "
-        "&type)': takes a type Python has no way to hand over yet.")
+        "&type)': names 'QSharedPointer<const QQmlJSScope>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def type(*__, **_) -> Never:

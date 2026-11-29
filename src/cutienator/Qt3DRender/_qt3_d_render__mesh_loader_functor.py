@@ -50,17 +50,11 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   -----------
 
   Every function of Qt's Qt3DRender::MeshLoaderFunctor that has a ritual and
-  that Python can call so far, 12 names in all: 'setNodeManagers',
+  that Python can call so far, 13 names in all: 'setNodeManagers',
   'nodeManagers', 'setDownloaderService', 'downloaderService',
   'setSourceData', 'sourceData', 'sourcePath', 'mesh', 'meshName', 'status',
-  '__call__', 'id'. It can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool Qt3DRender::MeshLoaderFunctor::equals(const
-    Qt3DCore::QGeometryFactory &other) const': takes a type Python has no way
-    to hand over yet.
+  '__call__', 'equals', 'id'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What to expect
   --------------
@@ -86,6 +80,13 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::MeshLoaderFunctor'
+
+  #  What C++ makes a Qt3DRender::MeshLoaderFunctor of, unasked, where a
+  #  Qt3DRender::MeshLoaderFunctor is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::MeshLoaderFunctor is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.QMesh',)
 
   #  Fallback Variables
 
@@ -242,6 +243,30 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
     return Qt3DRender.QMesh.Status(self.uglySide.call(
         'ritual_ZNK10Qt3DRender17MeshLoaderFunctor6statusEv',
     ))
+
+  @overload(Qt3DCore.QGeometryFactory)
+  def equals(self, other: Qt3DCore.QGeometryFactory) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::MeshLoaderFunctor::equals(const
+    Qt3DCore::QGeometryFactory &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-meshloaderfunctor.html#equals
+
+    Parameters
+    ----------
+
+    other : Qt3DCore.QGeometryFactory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DRender::MeshLoaderFunctor::equals(const
+    #      Qt3DCore::QGeometryFactory &other) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender17MeshLoaderFunctor6equalsERKN8Qt3DCore16QGe'
+        'ometryFactoryE',
+        self._addressOf(other),
+    )
 
   def id(self) -> int:
     """

@@ -76,14 +76,14 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     bindingWrapper)': takes a type Python has no way to hand over yet.
   - Qt's 'bool
     QPropertyBindingPrivate::evaluateRecursive(PendingBindingObserverList
-    &bindingObservers, QBindingStatus *status)': takes a type Python has no
-    way to hand over yet.
+    &bindingObservers, QBindingStatus *status)': names
+    'PendingBindingObserverList', which has no cute class yet.
   - Qt's 'bool QPropertyBindingPrivate::evaluateRecursive_inline(
     PendingBindingObserverList &bindingObservers, QBindingStatus *status)':
-    takes a type Python has no way to hand over yet.
+    names 'PendingBindingObserverList', which has no cute class yet.
   - Qt's 'void QPropertyBindingPrivate::notifyNonRecursive(const
-    PendingBindingObserverList &bindingObservers)': takes a type Python has
-    no way to hand over yet.
+    PendingBindingObserverList &bindingObservers)': names
+    'PendingBindingObserverList', which has no cute class yet.
   - Qt's 'void QPropertyBindingPrivate::setError(QPropertyBindingError &&e)':
     takes a type Python has no way to hand over yet.
 
@@ -713,29 +713,29 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     """
     Qt's 'bool
     QPropertyBindingPrivate::evaluateRecursive(PendingBindingObserverList
-    &bindingObservers, QBindingStatus *status)': takes a type Python has no
-    way to hand over yet.
+    &bindingObservers, QBindingStatus *status)': names
+    'PendingBindingObserverList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPropertyBindingPrivate.evaluateRecursive' has no cute function "
         "yet. Qt's 'bool "
         "QPropertyBindingPrivate::evaluateRecursive(PendingBindingObserverLi"
-        "st &bindingObservers, QBindingStatus *status)': takes a type "
-        "Python has no way to hand over yet.")
+        "st &bindingObservers, QBindingStatus *status)': names "
+        "'PendingBindingObserverList', which has no cute class yet.")
 
   @staticmethod
   def evaluateRecursive_inline(*__, **_) -> Never:
     """
     Qt's 'bool QPropertyBindingPrivate::evaluateRecursive_inline(
     PendingBindingObserverList &bindingObservers, QBindingStatus *status)':
-    takes a type Python has no way to hand over yet.
+    names 'PendingBindingObserverList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPropertyBindingPrivate.evaluateRecursive_inline' has no cute "
         "function yet. Qt's 'bool "
         "QPropertyBindingPrivate::evaluateRecursive_inline(PendingBindingObs"
-        "erverList &bindingObservers, QBindingStatus *status)': takes a "
-        "type Python has no way to hand over yet.")
+        "erverList &bindingObservers, QBindingStatus *status)': names "
+        "'PendingBindingObserverList', which has no cute class yet.")
 
   @staticmethod
   def setError(*__, **_) -> Never:

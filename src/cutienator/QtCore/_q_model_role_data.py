@@ -15,7 +15,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QVariant
 
@@ -39,8 +39,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVariant &QModelRoleData::data()': gives a type Python has no way
-    to take yet.
+  - Qt's 'const QVariant &QModelRoleData::data() const': takes in Python what
+    'QVariant &QModelRoleData::data()' takes.
   - Qt's 'QModelRoleData::~QModelRoleData()': the destructor: Python removes
     its C++ QModelRoleData by it, and has no other use for it.
 
@@ -104,23 +104,6 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     #  int QModelRoleData::role() const
     return self.uglySide.call('ritual_ZNK14QModelRoleData4roleEv')
 
-  def data(self) -> QVariant:
-    """
-    Calls Qt's 'const QVariant &QModelRoleData::data() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#data
-
-    Returns
-    -------
-
-    QVariant
-      A new cute QVariant around the copy Qt gave back. Python owns it.
-    """
-    #  const QVariant &QModelRoleData::data() const
-    address = self.uglySide.call('ritual_ZNK14QModelRoleData4dataEv')
-    from . import QVariant
-    return QVariant._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +158,24 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def data(self) -> Optional[QVariant]:
+    """
+    Calls Qt's 'QVariant &QModelRoleData::data()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#data
+
+    Returns
+    -------
+
+    Optional[QVariant]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QVariant &QModelRoleData::data()
+    address = self.uglySide.call('ritual_ZN14QModelRoleData4dataEv')
+    from . import QVariant
+    return QVariant._cuteAt(address)
 
   def clearData(self) -> None:
     """

@@ -12,6 +12,7 @@ QListModeViewBase binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,10 +23,10 @@ from ..QtCore import Qt, QList
 from . import QAbstractItemView, QCommonListViewBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
-  from ..QtGui import QDragMoveEvent
+  from ..QtGui import QDragMoveEvent, QDropEvent
   from . import QListView, QListViewItem, QListViewLayoutInfo
   from . import QListViewPrivate
 else:
@@ -33,6 +34,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDragMoveEvent = WAIT['QDragMoveEvent']
+  QDropEvent = WAIT['QDropEvent']
   QListView = WAIT['QListView']
   QListViewItem = WAIT['QListViewItem']
   QListViewLayoutInfo = WAIT['QListViewLayoutInfo']
@@ -62,11 +64,11 @@ class QListModeViewBase(QCommonListViewBase):
   -----------
 
   Every function of Qt's QListModeViewBase that has a ritual and that Python
-  can call so far, 19 names in all: 'itemIndex', 'indexToListViewItem',
+  can call so far, 20 names in all: 'itemIndex', 'indexToListViewItem',
   'doBatchedItemLayout', 'clear', 'setRowCount', 'intersectingSet',
   'dataChanged', 'scrollContentsBy', 'mapToViewport', 'horizontalOffset',
   'verticalOffset', 'viewportSize', 'updateHorizontalScrollBar',
-  'updateVerticalScrollBar', 'dragMoveEvent', 'initStaticLayout',
+  'updateVerticalScrollBar', 'dragMoveEvent', 'dropOn', 'initStaticLayout',
   'doStaticLayout', 'perItemScrollToValue', 'perItemScrollingPageSteps'. It
   can be made from Python, in 1 way; see '__init__'.
 
@@ -86,8 +88,6 @@ class QListModeViewBase(QCommonListViewBase):
     QModelIndex &idx) const': gives the enum
     'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
     here.
-  - Qt's 'bool QListModeViewBase::dropOn(QDropEvent *event, int *row, int
-    *col, QModelIndex *index)': takes a number to change where it is.
   - Qt's 'QListModeViewBase::~QListModeViewBase()': the destructor: Python
     removes its C++ QListModeViewBase by it, and has no other use for it.
 
@@ -104,8 +104,8 @@ class QListModeViewBase(QCommonListViewBase):
   - A function giving a QListModeViewBase back gives a copy the ritual made
     for Python, in a new cute QListModeViewBase.
   - Each name of Qt's QListModeViewBase that has no cute function yet,
-    'dropOn', 'position', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'position', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,6 +658,50 @@ class QListModeViewBase(QCommonListViewBase):
         self._addressOf(e),
     )
 
+  @overload(QDropEvent, QModelIndex)
+  @overload(QDropEvent, NoneType)
+  @overload(NoneType, QModelIndex)
+  @overload(NoneType, NoneType)
+  def dropOn(
+      self,
+      event: Optional[QDropEvent],
+      index: Optional[QModelIndex],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QListModeViewBase::dropOn(QDropEvent *event, int *row,
+    int *col, QModelIndex *index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistmodeviewbase.html#dropOn
+
+    Parameters
+    ----------
+
+    event : Optional[QDropEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : Optional[QModelIndex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'row' and 'col'.
+    """
+    #  bool QListModeViewBase::dropOn(QDropEvent *event, int *row, int *col,
+    #      QModelIndex *index)
+    row = ctypes.c_int()
+    col = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN17QListModeViewBase6dropOnEP10QDropEventPiS2_P11QModelInd'
+        'ex',
+        self._addressOf(event), ctypes.addressof(row), ctypes.addressof(col),
+        self._addressOf(index),
+    )
+    return given, row.value, col.value
+
   @overload(QListViewLayoutInfo)
   def initStaticLayout(self, info: QListViewLayoutInfo) -> QPoint:
     """
@@ -713,17 +757,6 @@ class QListModeViewBase(QCommonListViewBase):
         'fo',
         self._valueOf(info),
     )
-
-  @staticmethod
-  def dropOn(*__, **_) -> Never:
-    """
-    Qt's 'bool QListModeViewBase::dropOn(QDropEvent *event, int *row, int
-    *col, QModelIndex *index)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QListModeViewBase.dropOn' has no cute function yet. Qt's 'bool "
-        "QListModeViewBase::dropOn(QDropEvent *event, int *row, int *col, "
-        "QModelIndex *index)': takes a number to change where it is.")
 
   @staticmethod
   def position(*__, **_) -> Never:

@@ -55,14 +55,11 @@ class QMutableSinglePointEvent(QSinglePointEvent):
 
   Every function of Qt's QMutableSinglePointEvent that has a ritual and that
   Python can call so far, 3 names in all: 'setSource', 'isDoubleClick',
-  'setDoubleClick'. It can be made from Python, in 1 way; see '__init__'.
+  'setDoubleClick'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMutableSinglePointEvent::QMutableSinglePointEvent(const
-    QSinglePointEvent &other)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QMutableSinglePointEvent::~QMutableSinglePointEvent()': the
     destructor: Python removes its C++ QMutableSinglePointEvent by it, and
     has no other use for it.
@@ -92,6 +89,12 @@ class QMutableSinglePointEvent(QSinglePointEvent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMutableSinglePointEvent'
+
+  #  What C++ makes a QMutableSinglePointEvent of, unasked, where a
+  #  QMutableSinglePointEvent is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QMutableSinglePointEvent is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSinglePointEvent',)
 
   #  A C++ QMutableSinglePointEvent Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -201,6 +204,30 @@ class QMutableSinglePointEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSinglePointEvent)
+  def __init__(self, other: QSinglePointEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMutableSinglePointEvent::QMutableSinglePointEvent(const
+    QSinglePointEvent &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmutablesinglepointevent.html
+
+    Parameters
+    ----------
+
+    other : QSinglePointEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QMutableSinglePointEvent::QMutableSinglePointEvent(const
+    #      QSinglePointEvent &other)
+    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
+        'ritual_ZN24QMutableSinglePointEventC1ERK17QSinglePointEvent',
+        self._addressOf(other),
+    ))
 
   @overload(QEvent.Type, QPointingDevice, QEventPoint)
   @overload(QEvent.Type, NoneType, QEventPoint)

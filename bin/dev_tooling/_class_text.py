@@ -162,9 +162,11 @@ class ClassText:
     viewer = self.getViewer()
     needed = viewer._getNeeds()
     className = viewer.getClassName()
-    lines = ['from __future__ import annotations', '']
-    lines.extend(('from typing import TYPE_CHECKING', ''))
     top = needed['top']
+    lines = ['from __future__ import annotations', '']
+    if 'ctypes' in top:
+      lines.append('import ctypes')
+    lines.extend(('from typing import TYPE_CHECKING', ''))
     worktoy = []
     if 'THIS' in top:
       worktoy.append('from worktoy.core.sentinels import THIS')
@@ -533,6 +535,7 @@ class ClassText:
               plan['baseName'], plan['ritualName'])
         lines.append(line)
       lines.append('  }')
+    lines.extend(self._writeImplicit())
     lines.extend(self._writeTakingOver())
     deleteRitual = viewer.getDeleteRitual()
     if deleteRitual is not None:
@@ -550,6 +553,69 @@ class ClassText:
         '', '  #  Fallback Variables', '', '  #  Private Variables',
         '', '  #  Public Variables', '', '  #  Virtual Variables',
     ))
+    return lines
+
+  def _writeImplicit(self) -> List[str]:
+    """
+    Gives the lines naming what C++ makes an object of the class of,
+    unasked, where the class is taken and that is given: the first
+    argument of each constructor that can be called with one argument
+    and that Qt does not declare 'explicit'. Each is named as Python
+    knows it at run time: a class by the name Qt has for it, an enum by
+    its name with dots, a number or text by its Python type. The copy
+    constructor is left out: an object of the class is taken already.
+    """
+    viewer = self.getViewer()
+    className = viewer.getClassName()
+    sources = []  # type: List[str]
+    for function in viewer.getFunctions():
+      if function['kind'] != 'constructor':
+        continue
+      if function['plan'].get('explicit', True) is not False:
+        continue
+      taken = [p for p in function['parameters'] if not p.get('hidden')]
+      if not taken or any(p['default'] is None for p in taken[1:]):
+        continue
+      first = taken[0]
+      kind = first['kind']
+      if kind in ('number', 'text'):
+        source = first['annotation']
+      elif kind in ('enum', 'flags'):
+        argument = first['argument']
+        if kind == 'flags':
+          source = argument['passing']['className'][len('QFlags<'):-1]
+        else:
+          source = argument['plain']
+        source = source.replace('const ', '').strip(' &').replace('::', '.')
+      elif kind in ('value', 'address'):
+        source = first.get('className', '').replace('::', '.')
+      else:
+        continue
+      if not re.fullmatch(r'[A-Za-z_][\w.]*', source or ''):
+        continue
+      if source == className.replace('::', '.'):
+        continue
+      if source not in sources:
+        sources.append(source)
+    if not sources:
+      return []
+    infoSpec = """What C++ makes a %s of, unasked, where a %s is taken:
+    the one argument of each constructor Qt does not declare 'explicit'.
+    A call given one of these where a %s is taken makes one of it; see
+    'CuteSpace'."""
+    lines = ['']
+    lines.extend(self._wrapWords(
+        infoSpec % (className, className, className), '  #  '))
+    whole = '  __implicit_from__ = (%s,)' % ', '.join(
+        "'%s'" % source for source in sources)
+    if len(whole) <= _width():
+      return [*lines, whole]
+    lines.append('  __implicit_from__ = (')
+    lines.extend(textwrap.wrap(
+        ', '.join("'%s'" % source for source in sources) + ',',
+        _width(), initial_indent='      ', subsequent_indent='      ',
+        break_long_words=False))
+    lines.append('  )')
     return lines
 
   def _writeCall(
@@ -665,6 +731,8 @@ class ClassText:
     shown = [] if static else ['self']
     stacked = len(function['signatures']) > 1
     for parameter in function['parameters']:
+      if parameter.get('hidden'):
+        continue
       annotation = parameter['annotation']
       default = parameter['default'] if stacked else None
       if parameter['nullable'] or (default and 'made' in default):
@@ -673,11 +741,7 @@ class ClassText:
       if default is not None:
         text = '%s = %s' % (text, default['text'])
       shown.append(text)
-    gives = function['gives']
-    annotation = 'None' if gives is None else gives['annotation']
-    if function.get('inPlace'):
-      #  'a += b' gives 'a' itself back, in C++ and in Python.
-      annotation = viewer.getLocalName()
+    annotation = self._findGivenAnnotation(function)
     whole = '  def %s(%s) -> %s:' % (
         function['pythonName'], ', '.join(shown), annotation)
     if len(whole) <= _width():
@@ -730,7 +794,7 @@ class ClassText:
         link = link.partition('#')[0]
       lines.extend(("    Qt's own words:", '    %s' % link))
     stacked = len(function['signatures']) > 1
-    parameters = function['parameters']
+    parameters = [p for p in function['parameters'] if not p.get('hidden')]
     if parameters:
       lines.extend(('', '    Parameters', '    ----------'))
       for parameter in parameters:
@@ -760,7 +824,19 @@ class ClassText:
         lines.append('    %s : %s' % (parameter['name'], annotation))
         lines.extend(self._wrapWords(words, '      '))
     gives = function['gives']
-    if gives is not None and gives['words']:
+    changed = self._findChanged(function)
+    if changed:
+      names = ["'%s'" % p['name'] for p in changed]
+      named = names[0] if len(names) == 1 else '%s and %s' % (
+          ', '.join(names[:-1]), names[-1])
+      words = 'What Qt left in %s, in that order.' % named
+      if gives is not None and gives['kind'] != 'nothing':
+        first = gives['words'] or 'What Qt gave back.'
+        words = '%s Then what Qt left in %s.' % (first, named)
+      lines.extend(('', '    Returns', '    -------', ''))
+      lines.append('    %s' % self._findGivenAnnotation(function))
+      lines.extend(self._wrapWords(words, '      '))
+    elif gives is not None and gives['words']:
       lines.extend(('', '    Returns', '    -------', ''))
       lines.append('    %s' % gives['annotation'])
       lines.extend(self._wrapWords(gives['words'], '      '))
@@ -793,6 +869,15 @@ class ClassText:
           lines.append(self._writeBringing(otherName, '      '))
         lines.append('      %s = %s' % (name, default['made']))
       passed.append(parameter['passed'])
+    changed = self._findChanged(function)
+    for parameter in changed:
+      name = parameter['name']
+      if parameter['kind'] == 'held':
+        lines.append('    %s = Rituals.holdText(%s)' % (name, name))
+      elif parameter.get('hidden'):
+        lines.append('    %s = %s()' % (name, parameter['maker']))
+      else:
+        lines.append('    %s = %s(%s)' % (name, parameter['maker'], name))
     ritualName = plan['ritualName']
     if kind == 'constructor':
       opening = '    self._noteCreation(%s, lambda: ' % className
@@ -844,21 +929,32 @@ class ClassText:
         if indent == '    ':
           lines.append('    if self.uglySide.isOurs():')
     givenKind = gives['kind']
+    #  What the function gives back is bound to 'given' first when Qt
+    #  also left numbers or texts to give back after it.
+    giving = '    given = ' if changed else '    return '
     if givenKind == 'nothing':
       lines.extend(self._writeCall(
           '    ', called, ritualName, passed, ')', leading, named))
     elif givenKind in ('number', 'text'):
       lines.extend(self._writeCall(
-          '    return ', called, ritualName, passed, ')', leading, named))
+          giving, called, ritualName, passed, ')', leading, named))
     elif givenKind == 'chars':
+      #  The ritual gives the address of the letters, which are read up
+      #  to their end here; see 'Rituals.__sigil_words__'.
       lines.extend(self._writeCall(
           '    chars = ', called, ritualName, passed, ')', leading, named))
-      lines.append('    return None if chars is None else chars.decode()')
+      lines.append(
+          '%sNone if not chars else ctypes.string_at(chars).decode()' % (
+              giving,))
     elif givenKind in ('enum', 'flags'):
       lines.extend(self._writeCall(
-          '    return %s(' % gives['maker'], called, ritualName, passed,
+          '%s%s(' % (giving, gives['maker']), called, ritualName, passed,
           '))', leading, named,
       ))
+    elif givenKind == 'text reference':
+      lines.extend(self._writeCall(
+          '    address = ', called, ritualName, passed, ')', leading, named))
+      lines.append('%sRituals.takeText(address)' % giving)
     else:
       lines.extend(self._writeCall(
           '    address = ', called, ritualName, passed, ')', leading, named))
@@ -868,10 +964,62 @@ class ClassText:
         #  brought in here, at the first call.
         lines.append(self._writeBringing(gives['bring'], '    '))
       maker = '_cuteAt' if givenKind == 'address' else '_cuteOwning'
-      lines.append('    return %s.%s(address)' % (holder, maker))
-    if function.get('inPlace'):
+      lines.append('%s%s.%s(address)' % (giving, holder, maker))
+    if changed:
+      left = []
+      if function.get('inPlace'):
+        left.append('self')
+      elif givenKind != 'nothing':
+        left.append('given')
+      for parameter in changed:
+        if parameter['kind'] == 'held':
+          left.append('Rituals.releaseText(%s)' % parameter['name'])
+        else:
+          left.append('%s.value' % parameter['name'])
+      lines.extend(self._writeReturn(left))
+    elif function.get('inPlace'):
       lines.append('    return self')
     return lines
+
+  @staticmethod
+  def _writeReturn(left: List[str]) -> List[str]:
+    """Gives the lines that give back what is listed, one thing, or
+    several in a tuple, kept to 77 letters."""
+    whole = '    return %s' % ', '.join(left)
+    if len(whole) <= _width():
+      return [whole]
+    lines = ['    return (']
+    lines.extend(textwrap.wrap(
+        ', '.join(left), _width(), initial_indent='        ',
+        subsequent_indent='        ', break_long_words=False,
+    ))
+    lines.append('    )')
+    return lines
+
+  @staticmethod
+  def _findChanged(function: Record) -> List[Record]:
+    """Gives the parameters whose number or text Qt may change, which
+    the function gives back after its result, in order."""
+    return [p for p in function['parameters']
+            if p['kind'] in ('changed', 'held')]
+
+  def _findGivenAnnotation(self, function: Record) -> str:
+    """Gives the annotation of what a function gives back: its result,
+    then each number or text Qt left, in a tuple when more than one."""
+    gives = function['gives']
+    annotation = 'None' if gives is None else gives['annotation']
+    if function.get('inPlace'):
+      #  'a += b' gives 'a' itself back, in C++ and in Python.
+      annotation = self.getViewer().getLocalName()
+    changed = self._findChanged(function)
+    if not changed:
+      return annotation
+    shown = [p['annotation'] for p in changed]
+    if annotation != 'None':
+      shown.insert(0, annotation)
+    if len(shown) == 1:
+      return shown[0]
+    return 'Tuple[%s]' % ', '.join(shown)
 
   @staticmethod
   def _writeFallback(pythonName: str) -> List[str]:

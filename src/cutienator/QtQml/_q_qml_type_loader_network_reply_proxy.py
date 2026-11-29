@@ -198,7 +198,7 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
     )
 
   @overload(int, int)
-  def downloadProgress(self, a0: int, a1: int) -> None:
+  def downloadProgress(self, bytesReceived: int, bytesTotal: int) -> None:
     """
     Calls Qt's 'void QQmlTypeLoaderNetworkReplyProxy::downloadProgress(qint64
     a0, qint64 a1)'.
@@ -209,22 +209,22 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
     Parameters
     ----------
 
-    a0 : int
+    bytesReceived : int
       Passed on as it is.
 
-    a1 : int
+    bytesTotal : int
       Passed on as it is.
     """
     #  void QQmlTypeLoaderNetworkReplyProxy::downloadProgress(qint64 a0,
     #      qint64 a1)
     self.uglySide.call(
         'ritual_ZN31QQmlTypeLoaderNetworkReplyProxy16downloadProgressExx',
-        a0, a1,
+        bytesReceived, bytesTotal,
     )
 
   @overload(QNetworkReply)
   @overload(NoneType)
-  def manualFinished(self, a0: Optional[QNetworkReply]) -> None:
+  def manualFinished(self, reply: Optional[QNetworkReply]) -> None:
     """
     Calls Qt's 'void
     QQmlTypeLoaderNetworkReplyProxy::manualFinished(QNetworkReply *a0)'.
@@ -235,7 +235,7 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QNetworkReply]
+    reply : Optional[QNetworkReply]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -244,5 +244,5 @@ class QQmlTypeLoaderNetworkReplyProxy(QObject):
     self.uglySide.call(
         'ritual_ZN31QQmlTypeLoaderNetworkReplyProxy14manualFinishedEP13QNet'
         'workReply',
-        self._addressOf(a0),
+        self._addressOf(reply),
     )

@@ -62,14 +62,15 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'SphereGeometry::~SphereGeometry()': the destructor: Python never
     removes a C++ SphereGeometry.
   - Qt's 'void SphereGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'SphereGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'SphereGeometry::GeometryData
     SphereGeometry::generateSphereGeometry(float radius, int rings, int
     segments)': gives a type Python has no way to take yet.
   - Qt's 'void
     SphereGeometry::generateSphereGeometryAsync(QPromise<SphereGeometry::
-    GeometryData> &promise, float radius, int rings, int segments)': takes a
-    type Python has no way to hand over yet.
+    GeometryData> &promise, float radius, int rings, int segments)': names
+    'QPromise<SphereGeometry::GeometryData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -477,23 +478,26 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     SphereGeometry::generateSphereGeometryAsync(QPromise<SphereGeometry::
-    GeometryData> &promise, float radius, int rings, int segments)': takes a
-    type Python has no way to hand over yet.
+    GeometryData> &promise, float radius, int rings, int segments)': names
+    'QPromise<SphereGeometry::GeometryData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SphereGeometry.generateSphereGeometryAsync' has no cute function "
         "yet. Qt's 'void "
         "SphereGeometry::generateSphereGeometryAsync(QPromise<SphereGeometry"
         "::GeometryData> &promise, float radius, int rings, int segments)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QPromise<SphereGeometry::GeometryData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void SphereGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'SphereGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'SphereGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void SphereGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'SphereGeometry::GeometryData', which has "
+        "no cute class yet.")

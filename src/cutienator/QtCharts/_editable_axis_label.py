@@ -140,6 +140,12 @@ class EditableAxisLabel(QGraphicsTextItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'EditableAxisLabel'
 
+  #  What C++ makes a EditableAxisLabel of, unasked, where a
+  #  EditableAxisLabel is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  EditableAxisLabel is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem',)
+
   #  A C++ EditableAxisLabel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

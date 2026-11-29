@@ -95,6 +95,13 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineCookieStorePrivate'
 
+  #  What C++ makes a QWebEngineCookieStorePrivate of, unasked, where a
+  #  QWebEngineCookieStorePrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QWebEngineCookieStorePrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWebEngineCookieStore',)
+
   #  Qt's '~QWebEngineCookieStorePrivate()'. Naming it makes this a value
   #  class: Python owns every C++ QWebEngineCookieStorePrivate behind a cute
   #  one, and removes it by this ritual.

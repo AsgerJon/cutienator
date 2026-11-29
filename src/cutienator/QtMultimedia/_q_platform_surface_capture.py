@@ -72,7 +72,8 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   - Qt's 'std::optional<qreal> QPlatformSurfaceCapture::frameRate() const':
     gives a type Python has no way to take yet.
   - Qt's 'bool QPlatformSurfaceCapture::checkScreenWithError(ScreenSource
-    &screen)': takes a type Python has no way to hand over yet.
+    &screen)': names 'QPlatformSurfaceCapture::ScreenSource', which has no
+    cute class yet.
   - Qt's 'void QPlatformSurfaceCapture::sourceChanged(ScreenSource a0)':
     takes a type Python has no way to hand over yet.
   - Qt's 'void QPlatformSurfaceCapture::frameRateChanged(std::optional<qreal>
@@ -323,7 +324,7 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     self.uglySide.call(ritual, active)
 
   @overload(bool)
-  def setIgnoreCursor(self, a0: bool) -> None:
+  def setIgnoreCursor(self, ignore: bool) -> None:
     """
     Calls Qt's 'void QPlatformSurfaceCapture::setIgnoreCursor(bool a0)'.
 
@@ -333,16 +334,16 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     Parameters
     ----------
 
-    a0 : bool
+    ignore : bool
       Passed on as it is.
     """
     #  void QPlatformSurfaceCapture::setIgnoreCursor(bool a0)
     self.uglySide.call(
-        'ritual_ZN23QPlatformSurfaceCapture15setIgnoreCursorEb', a0,
+        'ritual_ZN23QPlatformSurfaceCapture15setIgnoreCursorEb', ignore,
     )
 
   @overload(bool)
-  def setIgnoreDropShadow(self, a0: bool) -> None:
+  def setIgnoreDropShadow(self, ignore: bool) -> None:
     """
     Calls Qt's 'void QPlatformSurfaceCapture::setIgnoreDropShadow(bool a0)'.
 
@@ -352,16 +353,16 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     Parameters
     ----------
 
-    a0 : bool
+    ignore : bool
       Passed on as it is.
     """
     #  void QPlatformSurfaceCapture::setIgnoreDropShadow(bool a0)
     self.uglySide.call(
-        'ritual_ZN23QPlatformSurfaceCapture19setIgnoreDropShadowEb', a0,
+        'ritual_ZN23QPlatformSurfaceCapture19setIgnoreDropShadowEb', ignore,
     )
 
   @overload(bool)
-  def setActiveInternal(self, a0: bool) -> bool:
+  def setActiveInternal(self, active: bool) -> bool:
     """
     Calls Qt's 'bool QPlatformSurfaceCapture::setActiveInternal(bool a0)'.
 
@@ -371,12 +372,12 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     Parameters
     ----------
 
-    a0 : bool
+    active : bool
       Passed on as it is.
     """
     #  bool QPlatformSurfaceCapture::setActiveInternal(bool a0)
     return self.uglySide.call(
-        'ritual_ZN23QPlatformSurfaceCapture17setActiveInternalEb', a0,
+        'ritual_ZN23QPlatformSurfaceCapture17setActiveInternalEb', active,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,13 +505,15 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   def checkScreenWithError(*__, **_) -> Never:
     """
     Qt's 'bool QPlatformSurfaceCapture::checkScreenWithError(ScreenSource
-    &screen)': takes a type Python has no way to hand over yet.
+    &screen)': names 'QPlatformSurfaceCapture::ScreenSource', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSurfaceCapture.checkScreenWithError' has no cute "
         "function yet. Qt's 'bool "
         "QPlatformSurfaceCapture::checkScreenWithError(ScreenSource "
-        "&screen)': takes a type Python has no way to hand over yet.")
+        "&screen)': names 'QPlatformSurfaceCapture::ScreenSource', which "
+        "has no cute class yet.")
 
   @staticmethod
   def frameRate(*__, **_) -> Never:

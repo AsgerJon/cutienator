@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -50,13 +51,11 @@ class QSinglePointEvent(QPointerEvent):
   can call so far, 11 names in all: 'clone', 'button', 'buttons', 'position',
   'scenePosition', 'globalPosition', 'isBeginEvent', 'isUpdateEvent',
   'isEndEvent', 'exclusivePointGrabber', 'setExclusivePointGrabber'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSinglePointEvent::QSinglePointEvent(const QSinglePointEvent &a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSinglePointEvent &QSinglePointEvent::operator=(const
     QSinglePointEvent &other)': assignment: Python binds a name and has no
     operator for it.
@@ -324,6 +323,28 @@ class QSinglePointEvent(QPointerEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QSinglePointEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSinglePointEvent::QSinglePointEvent(const QSinglePointEvent &a0)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsinglepointevent.html#QSinglePointEvent
+
+    Parameters
+    ----------
+
+    a0 : QSinglePointEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSinglePointEvent::QSinglePointEvent(const QSinglePointEvent &a0)
+    self._noteCreation(QSinglePointEvent, lambda: Rituals.call(
+        'ritual_ZN17QSinglePointEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QEvent.Type, QPointingDevice, QEventPoint, Qt.MouseButton,

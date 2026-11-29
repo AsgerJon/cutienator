@@ -86,7 +86,7 @@ class QCustom3DVolume(QCustom3DItem):
   - Qt's 'QCustom3DVolume::~QCustom3DVolume()': the destructor: Python never
     removes a C++ QCustom3DVolume.
   - Qt's 'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QRgb>', which has no cute class yet.
   - Qt's 'QList<QRgb> QCustom3DVolume::colorTable() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)': names
@@ -1300,12 +1300,12 @@ class QCustom3DVolume(QCustom3DItem):
   def setColorTable(*__, **_) -> Never:
     """
     Qt's 'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QRgb>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCustom3DVolume.setColorTable' has no cute function yet. Qt's "
         "'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<QRgb>', which has no cute class yet.")
 
   @staticmethod
   def setTextureData(*__, **_) -> Never:

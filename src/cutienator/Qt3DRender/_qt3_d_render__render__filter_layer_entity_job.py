@@ -53,35 +53,35 @@ class FilterLayerEntityJob(Qt3DCore.QAspectJob):
 
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::setLayerFilters(const
-    Qt3DCore::QNodeIdVector &layerIds)': takes a type Python has no way to
-    hand over yet.
+    Qt3DCore::QNodeIdVector &layerIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
   - Qt's 'std::vector<Entity *>
-    &Qt3DRender::Render::FilterLayerEntityJob::filteredEntities()': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::FilterLayerEntityJob::filteredEntities()': gives
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
   - Qt's 'Qt3DCore::QNodeIdVector
     Qt3DRender::Render::FilterLayerEntityJob::layerFilters() const': gives a
     type Python has no way to take yet.
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterEntityAgainstLayers(
     Entity *entity, const Qt3DCore::QNodeIdVector &layerIds, const
-    QLayerFilter::FilterMode filterMode)': takes a type Python has no way to
-    hand over yet.
+    QLayerFilter::FilterMode filterMode)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAnyMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAllMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAnyMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAllMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
 
   What to expect
   --------------
@@ -265,60 +265,60 @@ class FilterLayerEntityJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAllMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filterAcceptAllMatchingLaye"
         "rs' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAllMatchingLa"
         "yers(Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def filterAcceptAnyMatchingLayers(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAnyMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filterAcceptAnyMatchingLaye"
         "rs' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::filterAcceptAnyMatchingLa"
         "yers(Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def filterDiscardAllMatchingLayers(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAllMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filterDiscardAllMatchingLay"
         "ers' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAllMatchingL"
         "ayers(Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def filterDiscardAnyMatchingLayers(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAnyMatchingLayers(
-    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': takes a type
-    Python has no way to hand over yet.
+    Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filterDiscardAnyMatchingLay"
         "ers' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::filterDiscardAnyMatchingL"
         "ayers(Entity *entity, const Qt3DCore::QNodeIdVector &layerIds)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def filterEntityAgainstLayers(*__, **_) -> Never:
@@ -326,29 +326,30 @@ class FilterLayerEntityJob(Qt3DCore.QAspectJob):
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::filterEntityAgainstLayers(
     Entity *entity, const Qt3DCore::QNodeIdVector &layerIds, const
-    QLayerFilter::FilterMode filterMode)': takes a type Python has no way to
-    hand over yet.
+    QLayerFilter::FilterMode filterMode)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filterEntityAgainstLayers' "
         "has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::filterEntityAgainstLayers"
         "(Entity *entity, const Qt3DCore::QNodeIdVector &layerIds, const "
-        "QLayerFilter::FilterMode filterMode)': takes a type Python has no "
-        "way to hand over yet.")
+        "QLayerFilter::FilterMode filterMode)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def filteredEntities(*__, **_) -> Never:
     """
     Qt's 'std::vector<Entity *>
-    &Qt3DRender::Render::FilterLayerEntityJob::filteredEntities()': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::FilterLayerEntityJob::filteredEntities()': gives
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.filteredEntities' has no "
         "cute function yet. Qt's 'std::vector<Entity *> "
         "&Qt3DRender::Render::FilterLayerEntityJob::filteredEntities()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'std::vector<Qt3DRender::Render::Entity *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def layerFilters(*__, **_) -> Never:
@@ -368,12 +369,12 @@ class FilterLayerEntityJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void
     Qt3DRender::Render::FilterLayerEntityJob::setLayerFilters(const
-    Qt3DCore::QNodeIdVector &layerIds)': takes a type Python has no way to
-    hand over yet.
+    Qt3DCore::QNodeIdVector &layerIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterLayerEntityJob.setLayerFilters' has no "
         "cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterLayerEntityJob::setLayerFilters(const "
-        "Qt3DCore::QNodeIdVector &layerIds)': takes a type Python has no "
-        "way to hand over yet.")
+        "Qt3DCore::QNodeIdVector &layerIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

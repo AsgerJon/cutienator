@@ -185,7 +185,7 @@ class Method(CuteMixin, metaclass=MetaCute):
       ))
 
     @overload(THIS)
-    def __init__(self, a0: Method.Methods) -> None:
+    def __init__(self, other: Method.Methods) -> None:
       """
       Notes what was given, for Qt's 'QQmlSA::Method::Methods::Methods(const
       Methods &a0)', which is called at the first use.
@@ -196,13 +196,13 @@ class Method(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Method.Methods
+      other : Method.Methods
         Passed on as a value: Qt reads the C++ QQmlSA::Method::Methods, which
         stays Python's own.
       """
       #  QQmlSA::Method::Methods::Methods(const Methods &a0)
       self._noteCreation(Method.Methods, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA6Method7MethodsC1ERKS1_', self._valueOf(a0),
+          'ritual_ZN6QQmlSA6Method7MethodsC1ERKS1_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +468,7 @@ class Method(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: Method) -> None:
+  def __init__(self, other: Method) -> None:
     """
     Notes what was given, for Qt's 'QQmlSA::Method::Method(const Method
     &a0)', which is called at the first use.
@@ -478,13 +478,13 @@ class Method(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Method
+    other : Method
       Passed on as a value: Qt reads the C++ QQmlSA::Method, which stays
       Python's own.
     """
     #  QQmlSA::Method::Method(const Method &a0)
     self._noteCreation(Method, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA6MethodC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA6MethodC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

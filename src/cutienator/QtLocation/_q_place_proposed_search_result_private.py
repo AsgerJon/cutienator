@@ -54,7 +54,8 @@ class QPlaceProposedSearchResultPrivate(QPlaceSearchResultPrivate):
 
   - Qt's 'void QPlaceProposedSearchResultPrivate::copyIfPossible(
     QSharedDataPointer<QPlaceSearchResultPrivate> &d_ptr, const
-    QPlaceSearchResult &other)': takes a type Python has no way to hand over
+    QPlaceSearchResult &other)': names
+    'QSharedDataPointer<QPlaceSearchResultPrivate>', which has no cute class
     yet.
   - Qt's
     'QPlaceProposedSearchResultPrivate::~QPlaceProposedSearchResultPrivate(

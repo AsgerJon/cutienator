@@ -125,6 +125,12 @@ class QQuickVector2DValueType(QVector2D):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVector2DValueType'
 
+  #  What C++ makes a QQuickVector2DValueType of, unasked, where a
+  #  QQuickVector2DValueType is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickVector2DValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVector2D',)
+
   #  Qt's '~QQuickVector2DValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickVector2DValueType behind a cute one, and
   #  removes it by this ritual.
@@ -432,7 +438,7 @@ class QQuickVector2DValueType(QVector2D):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQuickVector2DValueType::setX(qreal a0)'.
 
@@ -441,14 +447,14 @@ class QQuickVector2DValueType(QVector2D):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQuickVector2DValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector2DValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector2DValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQuickVector2DValueType::setY(qreal a0)'.
 
@@ -457,11 +463,11 @@ class QQuickVector2DValueType(QVector2D):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQuickVector2DValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector2DValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector2DValueType4setYEd', y)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

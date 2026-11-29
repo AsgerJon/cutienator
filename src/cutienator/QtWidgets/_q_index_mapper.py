@@ -40,8 +40,8 @@ class QIndexMapper(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QIndexMapper::QIndexMapper(const QList<int> &vec)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QIndexMapper::QIndexMapper(const QList<int> &vec)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QIndexMapper::~QIndexMapper()': the destructor: Python removes its
     C++ QIndexMapper by it, and has no other use for it.
 

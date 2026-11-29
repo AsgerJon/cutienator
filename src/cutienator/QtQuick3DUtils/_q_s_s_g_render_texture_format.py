@@ -12,6 +12,7 @@ QSSGRenderTextureFormat binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -50,7 +51,8 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
     byteOfs, float *outPtr) const': names 'void', which has no cute class
     yet.
   - Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, void
-    *outPtr, qint32 byteOfs) const': takes a number to change where it is.
+    *outPtr, qint32 byteOfs) const': names 'void', which has no cute class
+    yet.
   - Qt's 'QSSGRenderTextureFormat::~QSSGRenderTextureFormat()': the
     destructor: Python removes its C++ QSSGRenderTextureFormat by it, and has
     no other use for it.
@@ -187,6 +189,12 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRenderTextureFormat'
 
+  #  What C++ makes a QSSGRenderTextureFormat of, unasked, where a
+  #  QSSGRenderTextureFormat is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSSGRenderTextureFormat is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderTextureFormat.Format',)
+
   #  Qt's '~QSSGRenderTextureFormat()'. Naming it makes this a value class:
   #  Python owns every C++ QSSGRenderTextureFormat behind a cute one, and
   #  removes it by this ritual.
@@ -259,7 +267,7 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call(
         'ritual_ZNK23QSSGRenderTextureFormat8toStringEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def getSizeofFormat(self) -> int:
     """
@@ -422,10 +430,11 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   def encodeToPixel(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, void
-    *outPtr, qint32 byteOfs) const': takes a number to change where it is.
+    *outPtr, qint32 byteOfs) const': names 'void', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderTextureFormat.encodeToPixel' has no cute function yet. "
         "Qt's 'void QSSGRenderTextureFormat::encodeToPixel(float *inPtr, "
-        "void *outPtr, qint32 byteOfs) const': takes a number to change "
-        "where it is.")
+        "void *outPtr, qint32 byteOfs) const': names 'void', which has no "
+        "cute class yet.")

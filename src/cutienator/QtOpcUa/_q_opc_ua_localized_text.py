@@ -270,7 +270,7 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaLocalizedText) -> None:
+  def __init__(self, rhs: QOpcUaLocalizedText) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaLocalizedText::QOpcUaLocalizedText(const QOpcUaLocalizedText
@@ -282,14 +282,14 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaLocalizedText
+    rhs : QOpcUaLocalizedText
       Passed on as a value: Qt reads the C++ QOpcUaLocalizedText, which stays
       Python's own.
     """
     #  QOpcUaLocalizedText::QOpcUaLocalizedText(const QOpcUaLocalizedText
     #      &a0)
     self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaLocalizedTextC1ERKS_', self._valueOf(a0),
+        'ritual_ZN19QOpcUaLocalizedTextC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(str, str)

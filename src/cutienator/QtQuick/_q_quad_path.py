@@ -12,6 +12,7 @@ QQuadPath binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDebug, QRectF
   from ..QtGui import QPainterPath, QVector2D
@@ -48,26 +49,24 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuadPath that has a ritual and that Python can call
-  so far, 30 names in all: 'moveTo', 'lineTo', 'quadTo', 'elementAt',
+  so far, 31 names in all: 'moveTo', 'lineTo', 'quadTo', 'elementAt',
   'indexOfChildAt', 'controlPointRect', 'fillRule', 'setFillRule', 'reserve',
   'elementCount', 'isEmpty', 'elementCountRecursive', 'lineCount',
-  'fromPainterPath', 'toPainterPath', 'asSvgString', 'addCurvatureData',
-  'flattened', 'splitElementAt', 'contains', 'closestPointOnLine',
-  'isPointOnLeft', 'isPointOnLine', 'isPointNearLine', 'testHint', 'setHint',
-  'pathHints', 'setPathHints', 'addElement', '__rlshift__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'fromPainterPath', 'toPainterPath', 'asSvgString', 'subPathsClosed',
+  'addCurvatureData', 'flattened', 'splitElementAt', 'contains',
+  'closestPointOnLine', 'isPointOnLeft', 'isPointOnLine', 'isPointNearLine',
+  'testHint', 'setHint', 'pathHints', 'setPathHints', 'addElement',
+  '__rlshift__'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Element &QQuadPath::elementAt(int i)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QQuadPath QQuadPath::subPathsClosed(bool *didClose) const': takes a
-    number to change where it is.
+  - Qt's 'const Element &QQuadPath::elementAt(int i) const': takes in Python
+    what 'Element &QQuadPath::elementAt(int i)' takes.
   - Qt's 'QQuadPath QQuadPath::dashed(qreal lineWidth, const QList<qreal>
-    &dashPattern, qreal dashOffset) const': takes a type Python has no way to
-    hand over yet.
+    &dashPattern, qreal dashOffset) const': names 'QList<qreal>', which has
+    no cute class yet.
   - Qt's 'Element::FillSide QQuadPath::fillSideOf(int elementIdx, float
     elementT) const': gives the enum 'QQuadPath::Element::FillSide', whose
     class cannot be named here.
@@ -95,8 +94,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QQuadPath.
   - Each name of Qt's QQuadPath that has no cute function yet,
     'coordinateOrderOfElement', 'dashed', 'fillSideOf', 'iterateChildrenOf',
-    'iterateElements', 'subPathsClosed', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'iterateElements', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuadPath, each a class in here as in C++,
@@ -133,19 +132,17 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQuadPath::Element that has a ritual and that
-    Python can call so far, 22 names in all: 'isSubpathStart',
+    Python can call so far, 23 names in all: 'isSubpathStart',
     'isSubpathEnd', 'isLine', 'isConvex', 'startPoint', 'controlPoint',
     'endPoint', 'midPoint', 'referencePoint', 'segmentFromTo', 'reversed',
     'childCount', 'indexOfChild', 'pointAtFraction', 'tangentAtFraction',
     'normalAtFraction', 'extent', 'setAsConvex', 'setFillOnRight',
-    'isFillOnRight', 'isControlPointOnLeft', '__rlshift__'. It can be made
-    from Python, in 3 ways; see '__init__'.
+    'isFillOnRight', 'isControlPointOnLeft', 'intersectionsAtY',
+    '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'int QQuadPath::Element::intersectionsAtY(float y, float
-      *fractions, bool swapXY) const': takes a number to change where it is.
     - Qt's 'QQuadPath::Element::~Element()': the destructor: Python removes
       its C++ QQuadPath::Element by it, and has no other use for it.
 
@@ -161,9 +158,6 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QQuadPath::Element back gives a copy the ritual
       made for Python, in a new cute QQuadPath::Element.
-    - Each name of Qt's QQuadPath::Element that has no cute function yet,
-      'intersectionsAtY', holds a function that raises 'NotImplementedError',
-      and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -557,6 +551,44 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
           'ritual_ZNK9QQuadPath7Element20isControlPointOnLeftEv',
       )
 
+    @overload(float)
+    @overload(float, bool)
+    def intersectionsAtY(
+        self,
+        y: float,
+        swapXY: bool = False,
+    ) -> Tuple[int, float]:
+      """
+      Calls Qt's 'int QQuadPath::Element::intersectionsAtY(float y, float
+      *fractions, bool swapXY) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquadpath-element.html#intersectionsAtY
+
+      Parameters
+      ----------
+
+      y : float
+        Passed on as it is.
+
+      swapXY : bool
+        Passed on as it is. May be left out, as in Qt: it is then False.
+
+      Returns
+      -------
+
+      Tuple[int, float]
+        What Qt gave back. Then what Qt left in 'fractions'.
+      """
+      #  int QQuadPath::Element::intersectionsAtY(float y, float *fractions,
+      #      bool swapXY) const
+      fractions = ctypes.c_float()
+      given = self.uglySide.call(
+          'ritual_ZNK9QQuadPath7Element16intersectionsAtYEfPfb',
+          y, ctypes.addressof(fractions), swapXY,
+      )
+      return given, fractions.value
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,18 +769,6 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-    @staticmethod
-    def intersectionsAtY(*__, **_) -> Never:
-      """
-      Qt's 'int QQuadPath::Element::intersectionsAtY(float y, float
-      *fractions, bool swapXY) const': takes a number to change where it is.
-      """
-      raise NotImplementedError(
-          "'QQuadPath.Element.intersectionsAtY' has no cute function yet. "
-          "Qt's 'int QQuadPath::Element::intersectionsAtY(float y, float "
-          "*fractions, bool swapXY) const': takes a number to change where "
-          "it is.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -957,30 +977,6 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(int)
-  def elementAt(self, i: int) -> Element:
-    """
-    Calls Qt's 'const Element &QQuadPath::elementAt(int i) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#elementAt
-
-    Parameters
-    ----------
-
-    i : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    Element
-      A new cute QQuadPath::Element around the copy Qt gave back. Python owns
-      it.
-    """
-    #  const Element &QQuadPath::elementAt(int i) const
-    address = self.uglySide.call('ritual_ZNK9QQuadPath9elementAtEi', i)
-    return QQuadPath.Element._cuteOwning(address)
-
   @overload(int, int)
   def indexOfChildAt(self, i: int, childNumber: int) -> int:
     """
@@ -1106,6 +1102,28 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuadPath::asSvgString() const
     return self.uglySide.call('ritual_ZNK9QQuadPath11asSvgStringEv')
+
+  def subPathsClosed(self) -> Tuple[QQuadPath, bool]:
+    """
+    Calls Qt's 'QQuadPath QQuadPath::subPathsClosed(bool *didClose) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#subPathsClosed
+
+    Returns
+    -------
+
+    Tuple[QQuadPath, bool]
+      A new cute QQuadPath around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'didClose'.
+    """
+    #  QQuadPath QQuadPath::subPathsClosed(bool *didClose) const
+    didClose = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK9QQuadPath14subPathsClosedEPb',
+        ctypes.addressof(didClose),
+    )
+    given = QQuadPath._cuteOwning(address)
+    return given, didClose.value
 
   def flattened(self) -> QQuadPath:
     """
@@ -1401,6 +1419,30 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
+  def elementAt(self, i: int) -> Optional[Element]:
+    """
+    Calls Qt's 'Element &QQuadPath::elementAt(int i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#elementAt
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[Element]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  Element &QQuadPath::elementAt(int i)
+    address = self.uglySide.call('ritual_ZN9QQuadPath9elementAtEi', i)
+    return QQuadPath.Element._cuteAt(address)
+
+  @overload(int)
   def reserve(self, size: int) -> None:
     """
     Calls Qt's 'void QQuadPath::reserve(int size)'.
@@ -1512,14 +1554,14 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   def dashed(*__, **_) -> Never:
     """
     Qt's 'QQuadPath QQuadPath::dashed(qreal lineWidth, const QList<qreal>
-    &dashPattern, qreal dashOffset) const': takes a type Python has no way to
-    hand over yet.
+    &dashPattern, qreal dashOffset) const': names 'QList<qreal>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQuadPath.dashed' has no cute function yet. Qt's 'QQuadPath "
         "QQuadPath::dashed(qreal lineWidth, const QList<qreal> "
-        "&dashPattern, qreal dashOffset) const': takes a type Python has no "
-        "way to hand over yet.")
+        "&dashPattern, qreal dashOffset) const': names 'QList<qreal>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def fillSideOf(*__, **_) -> Never:
@@ -1555,14 +1597,3 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
         "'QQuadPath.iterateElements' has no cute function yet. Qt's "
         "'QQuadPath::iterateElements': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def subPathsClosed(*__, **_) -> Never:
-    """
-    Qt's 'QQuadPath QQuadPath::subPathsClosed(bool *didClose) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuadPath.subPathsClosed' has no cute function yet. Qt's "
-        "'QQuadPath QQuadPath::subPathsClosed(bool *didClose) const': takes "
-        "a number to change where it is.")

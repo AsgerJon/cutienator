@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QCoapMessagePrivate = WAIT['QCoapMessagePrivate']
 
 
 class QCoapMessage(CuteMixin, metaclass=MetaCute):
@@ -43,27 +44,24 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapMessage that has a ritual and that Python can
-  call so far, 20 names in all: 'version', 'type', 'token', 'tokenLength',
-  'messageId', 'payload', 'setVersion', 'setToken', 'setMessageId',
-  'setPayload', 'setOptions', 'optionAt', 'option', 'hasOption', 'options',
-  'optionCount', 'addOption', 'removeOption', 'clearOptions', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  call so far, 21 names in all: 'swap', 'version', 'type', 'token',
+  'tokenLength', 'messageId', 'payload', 'setVersion', 'setToken',
+  'setMessageId', 'setPayload', 'setOptions', 'optionAt', 'option',
+  'hasOption', 'options', 'optionCount', 'addOption', 'removeOption',
+  'clearOptions', 'd_func'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCoapMessage::~QCoapMessage()': the destructor: Python removes its
     C++ QCoapMessage by it, and has no other use for it.
-  - Qt's 'void QCoapMessage::swap(QCoapMessage &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QCoapMessage &QCoapMessage::operator=(const QCoapMessage &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapMessage &QCoapMessage::operator=(QCoapMessage &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCoapMessage::setType(const Type &type)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'void QCoapMessage::setType(const Type &type)': names
+    'QCoapMessage::Type', which has no cute class yet.
   - Qt's 'const QCoapMessagePrivate *QCoapMessage::d_func() const': takes in
     Python what 'QCoapMessagePrivate *QCoapMessage::d_func()' takes.
 
@@ -80,8 +78,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   - A function giving a QCoapMessage back gives a copy the ritual made for
     Python, in a new cute QCoapMessage.
   - Each name of Qt's QCoapMessage that has no cute function yet, 'setType',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QCoapMessage, each a class in here as in C++,
@@ -373,7 +371,7 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def setMessageId(self, a0: int) -> None:
+  def setMessageId(self, id: int) -> None:
     """
     Calls Qt's 'void QCoapMessage::setMessageId(quint16 a0)'.
 
@@ -382,11 +380,11 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QCoapMessage::setMessageId(quint16 a0)
-    self.uglySide.call('ritual_ZN12QCoapMessage12setMessageIdEt', a0)
+    self.uglySide.call('ritual_ZN12QCoapMessage12setMessageIdEt', id)
 
   @overload(QByteArray)
   def setPayload(self, payload: QByteArray) -> None:
@@ -475,6 +473,28 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QCoapMessagePrivate)
+  def __init__(self, dd: QCoapMessagePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#QCoapMessage
+
+    Parameters
+    ----------
+
+    dd : QCoapMessagePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)
+    self._noteCreation(QCoapMessage, lambda: Rituals.call(
+        'ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,6 +514,25 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCoapMessage) -> None:
+    """
+    Calls Qt's 'void QCoapMessage::swap(QCoapMessage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapmessage.html#swap
+
+    Parameters
+    ----------
+
+    other : QCoapMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCoapMessage::swap(QCoapMessage &other)
+    self.uglySide.call(
+        'ritual_ZN12QCoapMessage4swapERS_', self._addressOf(other),
+    )
 
   @overload(QCoapOption.OptionName)
   @overload(QCoapOption.OptionName, QByteArray)
@@ -619,21 +658,10 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def setType(*__, **_) -> Never:
     """
-    Qt's 'void QCoapMessage::setType(const Type &type)': takes a type Python
-    has no way to hand over yet.
+    Qt's 'void QCoapMessage::setType(const Type &type)': names
+    'QCoapMessage::Type', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCoapMessage.setType' has no cute function yet. Qt's 'void "
-        "QCoapMessage::setType(const Type &type)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCoapMessage::swap(QCoapMessage &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCoapMessage.swap' has no cute function yet. Qt's 'void "
-        "QCoapMessage::swap(QCoapMessage &other)': takes a type Python has "
-        "no way to hand over yet.")
+        "QCoapMessage::setType(const Type &type)': names "
+        "'QCoapMessage::Type', which has no cute class yet.")

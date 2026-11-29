@@ -215,9 +215,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
   @overload(int, QModelIndex, NoneType)
   def filterAcceptsRowInternal(
       self,
-      a0: int,
-      a1: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      row: int,
+      sourceParent: QModelIndex,
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlFilterCompositor::filterAcceptsRowInternal(int a0,
@@ -229,14 +229,14 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Parameters
     ----------
 
-    a0 : int
+    row : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -250,16 +250,17 @@ class QQmlFilterCompositor(QQmlFilterBase):
           'ritual_own_ZNK20QQmlFilterCompositor24filterAcceptsRowInternalEi'
           'RK11QModelIndexPK24QQmlSortFilterProxyModel')
     return self.uglySide.call(
-        ritual, a0, self._valueOf(a1), self._addressOf(a2),
+        ritual,
+        row, self._valueOf(sourceParent), self._addressOf(proxyModel),
     )
 
   @overload(int, QModelIndex, QQmlSortFilterProxyModel)
   @overload(int, QModelIndex, NoneType)
   def filterAcceptsColumnInternal(
       self,
-      a0: int,
-      a1: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      column: int,
+      sourceParent: QModelIndex,
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlFilterCompositor::filterAcceptsColumnInternal(int
@@ -271,14 +272,14 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Parameters
     ----------
 
-    a0 : int
+    column : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -292,7 +293,8 @@ class QQmlFilterCompositor(QQmlFilterBase):
           'ritual_own_ZNK20QQmlFilterCompositor27filterAcceptsColumnInterna'
           'lEiRK11QModelIndexPK24QQmlSortFilterProxyModel')
     return self.uglySide.call(
-        ritual, a0, self._valueOf(a1), self._addressOf(a2),
+        ritual,
+        column, self._valueOf(sourceParent), self._addressOf(proxyModel),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,7 +421,7 @@ class QQmlFilterCompositor(QQmlFilterBase):
 
   @overload(QQmlFilterBase)
   @overload(NoneType)
-  def append(self, a0: Optional[QQmlFilterBase]) -> None:
+  def append(self, filter: Optional[QQmlFilterBase]) -> None:
     """
     Calls Qt's 'void QQmlFilterCompositor::append(QQmlFilterBase *a0)'.
 
@@ -428,14 +430,14 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Parameters
     ----------
 
-    a0 : Optional[QQmlFilterBase]
+    filter : Optional[QQmlFilterBase]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlFilterCompositor::append(QQmlFilterBase *a0)
     self.uglySide.call(
         'ritual_ZN20QQmlFilterCompositor6appendEP14QQmlFilterBase',
-        self._addressOf(a0),
+        self._addressOf(filter),
     )
 
   def count(self) -> int:
@@ -448,7 +450,7 @@ class QQmlFilterCompositor(QQmlFilterBase):
     return self.uglySide.call('ritual_ZN20QQmlFilterCompositor5countEv')
 
   @overload(int)
-  def at(self, a0: int) -> Optional[QQmlFilterBase]:
+  def at(self, index: int) -> Optional[QQmlFilterBase]:
     """
     Calls Qt's 'QQmlFilterBase *QQmlFilterCompositor::at(qsizetype a0)'.
 
@@ -457,7 +459,7 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -468,7 +470,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
       no object.
     """
     #  QQmlFilterBase *QQmlFilterCompositor::at(qsizetype a0)
-    address = self.uglySide.call('ritual_ZN20QQmlFilterCompositor2atEx', a0)
+    address = self.uglySide.call(
+        'ritual_ZN20QQmlFilterCompositor2atEx', index,
+    )
     return QQmlFilterBase._cuteAt(address)
 
   def clear(self) -> None:

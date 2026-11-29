@@ -8,20 +8,24 @@ QPlatformOpenGLContext binding of the Qt C++
 #  here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
+  from ..QtCore import QByteArray
   from . import QOpenGLContext, QPlatformSurface, QSurfaceFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QOpenGLContext = WAIT['QOpenGLContext']
   QPlatformSurface = WAIT['QPlatformSurface']
 
@@ -39,11 +43,11 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformOpenGLContext that has a ritual and that
-  Python can call so far, 12 names in all: 'initialize', 'format',
+  Python can call so far, 13 names in all: 'initialize', 'format',
   'swapBuffers', 'defaultFramebufferObject', 'makeCurrent', 'doneCurrent',
-  'beginFrame', 'endFrame', 'isSharing', 'isValid', 'context', 'setContext'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'beginFrame', 'endFrame', 'isSharing', 'isValid', 'context',
+  'parseOpenGLVersion', 'setContext'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +61,6 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QPlatformOpenGLContext.
   - Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
     *procName)': gives a type Python has no way to take yet.
-  - Qt's 'bool QPlatformOpenGLContext::parseOpenGLVersion(const QByteArray
-    &versionString, int &major, int &minor)': takes a number to change where
-    it is.
 
   What has no ritual
   ------------------
@@ -80,13 +81,60 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformOpenGLContext.
   - Each name of Qt's QPlatformOpenGLContext that has no cute function yet,
-    '__init__', 'd_func', 'getProcAddress', 'parseOpenGLVersion', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'd_func', 'getProcAddress', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QByteArray, int, int)
+  def parseOpenGLVersion(
+      versionString: QByteArray,
+      major: int,
+      minor: int,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QPlatformOpenGLContext::parseOpenGLVersion(const
+    QByteArray &versionString, int &major, int &minor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformopenglcontext.html#parseOpenGLVersion
+
+    Parameters
+    ----------
+
+    versionString : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    major : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    minor : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'major' and 'minor'.
+    """
+    #  bool QPlatformOpenGLContext::parseOpenGLVersion(const QByteArray
+    #      &versionString, int &major, int &minor)
+    major = ctypes.c_int(major)
+    minor = ctypes.c_int(minor)
+    given = Rituals.call(
+        'ritual_ZN22QPlatformOpenGLContext18parseOpenGLVersionERK10QByteArr'
+        'ayRiS3_',
+        CuteMixin._valueOf(versionString), ctypes.addressof(major),
+        ctypes.addressof(minor),
+    )
+    return given, major.value, minor.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,16 +530,3 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
         "Qt's 'QFunctionPointer "
         "QPlatformOpenGLContext::getProcAddress(const char *procName)': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def parseOpenGLVersion(*__, **_) -> Never:
-    """
-    Qt's 'bool QPlatformOpenGLContext::parseOpenGLVersion(const QByteArray
-    &versionString, int &major, int &minor)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QPlatformOpenGLContext.parseOpenGLVersion' has no cute function "
-        "yet. Qt's 'bool QPlatformOpenGLContext::parseOpenGLVersion(const "
-        "QByteArray &versionString, int &major, int &minor)': takes a "
-        "number to change where it is.")

@@ -147,7 +147,7 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def index(self, a0: int) -> int:
+  def index(self, index: int) -> int:
     """
     Calls Qt's 'int QWebEngineHistoryModelPrivate::index(int a0) const'.
 
@@ -157,17 +157,17 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  int QWebEngineHistoryModelPrivate::index(int a0) const
     ritual = 'ritual_ZNK29QWebEngineHistoryModelPrivate5indexEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK29QWebEngineHistoryModelPrivate5indexEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, index)
 
   @overload(int)
-  def offsetForIndex(self, a0: int) -> int:
+  def offsetForIndex(self, index: int) -> int:
     """
     Calls Qt's 'int QWebEngineHistoryModelPrivate::offsetForIndex(int a0)
     const'.
@@ -178,12 +178,12 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  int QWebEngineHistoryModelPrivate::offsetForIndex(int a0) const
     return self.uglySide.call(
-        'ritual_ZNK29QWebEngineHistoryModelPrivate14offsetForIndexEi', a0,
+        'ritual_ZNK29QWebEngineHistoryModelPrivate14offsetForIndexEi', index,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

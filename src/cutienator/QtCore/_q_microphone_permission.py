@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
   """
@@ -31,7 +28,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QMicrophonePermission yet. It can be made from Python,
+  Every function of Qt's QMicrophonePermission that has a ritual and that
+  Python can call so far, 1 name in all: 'swap'. It can be made from Python,
   in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -48,8 +46,6 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMicrophonePermission
     &QMicrophonePermission::operator=(QMicrophonePermission &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMicrophonePermission::swap(QMicrophonePermission &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -63,9 +59,6 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMicrophonePermission back gives a copy the ritual
     made for Python, in a new cute QMicrophonePermission.
-  - Each name of Qt's QMicrophonePermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,13 +164,22 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QMicrophonePermission) -> None:
     """
-    Qt's 'void QMicrophonePermission::swap(QMicrophonePermission &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QMicrophonePermission::swap(QMicrophonePermission
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmicrophonepermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QMicrophonePermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QMicrophonePermission.swap' has no cute function yet. Qt's 'void "
-        "QMicrophonePermission::swap(QMicrophonePermission &other)': takes "
-        "a type Python has no way to hand over yet.")
+    #  void QMicrophonePermission::swap(QMicrophonePermission &other)
+    self.uglySide.call(
+        'ritual_ZN21QMicrophonePermission4swapERS_', self._addressOf(other),
+    )

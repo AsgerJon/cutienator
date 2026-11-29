@@ -376,7 +376,7 @@ class QResourceFileEngine(QAbstractFileEngine):
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def seek(self, a0: int) -> bool:
+  def seek(self, pos: int) -> bool:
     """
     Calls Qt's 'bool QResourceFileEngine::seek(qint64 a0)'.
 
@@ -385,14 +385,14 @@ class QResourceFileEngine(QAbstractFileEngine):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  bool QResourceFileEngine::seek(qint64 a0)
     ritual = 'ritual_ZN19QResourceFileEngine4seekEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QResourceFileEngine4seekEx'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, pos)
 
   @overload(QAbstractFileEngine.Extension)
   @overload(

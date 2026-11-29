@@ -50,7 +50,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonObject that has a ritual and that Python can
-  call so far, 33 names in all: 'fromVariantMap', 'toVariantMap',
+  call so far, 34 names in all: 'swap', 'fromVariantMap', 'toVariantMap',
   'fromVariantHash', 'toVariantHash', 'keys', 'size', 'count', 'length',
   'isEmpty', 'value', '__getitem__', 'remove', 'take', 'contains', 'begin',
   'cbegin', 'constBegin', 'end', 'cend', 'constEnd', 'erase', 'find',
@@ -71,8 +71,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QJsonObject &QJsonObject::operator=(QJsonObject &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QJsonObject::swap(QJsonObject &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QJsonValueRef QJsonObject::operator[](const QString &key)': takes
     in Python what 'QJsonValue QJsonObject::operator[](const QString &key)
     const' takes.
@@ -164,9 +162,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QJsonObject that has no cute function yet,
     'asKeyValueRange', 'atImpl', 'constFindImpl', 'constKeyValueBegin',
     'constKeyValueEnd', 'containsImpl', 'findImpl', 'insertAt', 'insertImpl',
-    'keyValueBegin', 'keyValueEnd', 'removeImpl', 'swap', 'takeImpl',
-    'valueImpl', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'keyValueBegin', 'keyValueEnd', 'removeImpl', 'takeImpl', 'valueImpl',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QJsonObject, each a class in here as in
@@ -1660,6 +1658,12 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonObject'
 
+  #  What C++ makes a QJsonObject of, unasked, where a QJsonObject is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QJsonObject is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QCborContainerPrivate',)
+
   #  Qt's '~QJsonObject()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonObject behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QJsonObjectD1Ev'
@@ -2382,6 +2386,25 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QJsonObject) -> None:
+    """
+    Calls Qt's 'void QJsonObject::swap(QJsonObject &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonobject.html#swap
+
+    Parameters
+    ----------
+
+    other : QJsonObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QJsonObject::swap(QJsonObject &other)
+    self.uglySide.call(
+        'ritual_ZN11QJsonObject4swapERS_', self._addressOf(other),
+    )
+
   @overload(str)
   def remove(self, key: str) -> None:
     """
@@ -2829,17 +2852,6 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "'QJsonObject.removeImpl' has no cute function yet. Qt's "
         "'QJsonObject::removeImpl': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QJsonObject::swap(QJsonObject &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QJsonObject.swap' has no cute function yet. Qt's 'void "
-        "QJsonObject::swap(QJsonObject &other)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def takeImpl(*__, **_) -> Never:

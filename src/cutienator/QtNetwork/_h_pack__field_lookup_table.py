@@ -55,19 +55,20 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'const std::vector<HeaderField>
-    &HPack::FieldLookupTable::staticPart()': gives a type Python has no way
-    to take yet.
+    &HPack::FieldLookupTable::staticPart()': gives
+    'std::vector<HPack::HeaderField>', which has no cute class yet.
   - Qt's 'SearchEntry HPack::FieldLookupTable::frontKey() const': gives a
     type Python has no way to take yet.
   - Qt's 'SearchEntry HPack::FieldLookupTable::backKey() const': gives a type
     Python has no way to take yet.
-  - Qt's 'HeaderField &HPack::FieldLookupTable::front()': gives a type Python
-    has no way to take yet.
+  - Qt's 'HeaderField &HPack::FieldLookupTable::front()': takes in Python
+    what 'const HeaderField &HPack::FieldLookupTable::front() const' takes.
   - Qt's 'quint32 HPack::FieldLookupTable::indexOfChunk(const Chunk *chunk)
     const': names 'HPack::FieldLookupTable::Chunk', which has no cute class
     yet.
   - Qt's 'quint32 HPack::FieldLookupTable::keyToIndex(const SearchEntry &key)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'HPack::FieldLookupTable::SearchEntry', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -555,12 +556,14 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   def keyToIndex(*__, **_) -> Never:
     """
     Qt's 'quint32 HPack::FieldLookupTable::keyToIndex(const SearchEntry &key)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'HPack::FieldLookupTable::SearchEntry', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'HPack.FieldLookupTable.keyToIndex' has no cute function yet. Qt's "
         "'quint32 HPack::FieldLookupTable::keyToIndex(const SearchEntry "
-        "&key) const': takes a type Python has no way to hand over yet.")
+        "&key) const': names 'HPack::FieldLookupTable::SearchEntry', which "
+        "has no cute class yet.")
 
   @staticmethod
   def prependField(*__, **_) -> Never:
@@ -582,14 +585,14 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   def staticPart(*__, **_) -> Never:
     """
     Qt's 'const std::vector<HeaderField>
-    &HPack::FieldLookupTable::staticPart()': gives a type Python has no way
-    to take yet.
+    &HPack::FieldLookupTable::staticPart()': gives
+    'std::vector<HPack::HeaderField>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'HPack.FieldLookupTable.staticPart' has no cute function yet. Qt's "
         "'const std::vector<HeaderField> "
-        "&HPack::FieldLookupTable::staticPart()': gives a type Python has "
-        "no way to take yet.")
+        "&HPack::FieldLookupTable::staticPart()': gives "
+        "'std::vector<HPack::HeaderField>', which has no cute class yet.")
 
   @staticmethod
   def updateDynamicTableSize(*__, **_) -> Never:

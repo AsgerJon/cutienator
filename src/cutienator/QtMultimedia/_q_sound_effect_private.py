@@ -22,15 +22,17 @@ from ..QtCore import QObjectPrivate
 from . import QSoundEffect
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
-  from . import QAudioDevice
+  from . import QAudioDevice, QSampleCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioDevice = WAIT['QAudioDevice']
+  QSampleCache = WAIT['QSampleCache']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,19 +51,11 @@ class QSoundEffectPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QSoundEffectPrivate that has a ritual and that
-  Python can call so far, 15 names in all: 'setAudioDevice', 'audioDevice',
-  'url', 'status', 'loopCount', 'setLoopCount', 'loopsRemaining', 'volume',
-  'setVolume', 'muted', 'setMuted', 'play', 'stop', 'playing', 'get'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QSoundEffectPrivate::resolveAndSetSource(const QUrl &a0,
-    QSampleCache &a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)':
-    takes a type Python has no way to hand over yet.
+  Python can call so far, 17 names in all: 'setAudioDevice', 'audioDevice',
+  'resolveAndSetSource', 'url', 'status', 'loopCount', 'setLoopCount',
+  'loopsRemaining', 'volume', 'setVolume', 'muted', 'setMuted', 'play',
+  'stop', 'playing', 'get', 'setSource'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What to expect
   --------------
@@ -74,9 +68,6 @@ class QSoundEffectPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSoundEffectPrivate.
-  - Each name of Qt's QSoundEffectPrivate that has no cute function yet,
-    'resolveAndSetSource', 'setSource', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,7 +77,7 @@ class QSoundEffectPrivate(QObjectPrivate):
   @staticmethod
   @overload(QSoundEffect)
   @overload(NoneType)
-  def get(a0: Optional[QSoundEffect]) -> Optional[QSoundEffectPrivate]:
+  def get(sfx: Optional[QSoundEffect]) -> Optional[QSoundEffectPrivate]:
     """
     Calls Qt's 'QSoundEffectPrivate *QSoundEffectPrivate::get(QSoundEffect
     *a0)'.
@@ -96,7 +87,7 @@ class QSoundEffectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSoundEffect]
+    sfx : Optional[QSoundEffect]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -110,7 +101,7 @@ class QSoundEffectPrivate(QObjectPrivate):
     #  QSoundEffectPrivate *QSoundEffectPrivate::get(QSoundEffect *a0)
     address = Rituals.call(
         'ritual_ZN19QSoundEffectPrivate3getEP12QSoundEffect',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(sfx),
     )
     return QSoundEffectPrivate._cuteAt(address)
 
@@ -368,7 +359,7 @@ class QSoundEffectPrivate(QObjectPrivate):
     )
 
   @overload(int)
-  def setLoopCount(self, a0: int) -> bool:
+  def setLoopCount(self, loopCount: int) -> bool:
     """
     Calls Qt's 'bool QSoundEffectPrivate::setLoopCount(int a0)'.
 
@@ -378,14 +369,14 @@ class QSoundEffectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    loopCount : int
       Passed on as it is.
     """
     #  bool QSoundEffectPrivate::setLoopCount(int a0)
     return self._callAs(
         'QSoundEffectPrivate',
         'ritual_ZN19QSoundEffectPrivate12setLoopCountEi',
-        a0,
+        loopCount,
     )
 
   @overload(float)
@@ -408,7 +399,7 @@ class QSoundEffectPrivate(QObjectPrivate):
     )
 
   @overload(bool)
-  def setMuted(self, a0: bool) -> bool:
+  def setMuted(self, muted: bool) -> bool:
     """
     Calls Qt's 'bool QSoundEffectPrivate::setMuted(bool a0)'.
 
@@ -417,13 +408,38 @@ class QSoundEffectPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    muted : bool
       Passed on as it is.
     """
     #  bool QSoundEffectPrivate::setMuted(bool a0)
     return self._callAs(
         'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate8setMutedEb',
-        a0,
+        muted,
+    )
+
+  @overload(QUrl, QSampleCache)
+  def setSource(self, url: QUrl, sampleCache: QSampleCache) -> None:
+    """
+    Calls Qt's 'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsoundeffectprivate.html#setSource
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    sampleCache : QSampleCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)
+    self._callAs(
+        'QSoundEffectPrivate',
+        'ritual_ZN19QSoundEffectPrivate9setSourceE4QUrlR12QSampleCache',
+        self._valueOf(url), self._addressOf(sampleCache),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,6 +474,34 @@ class QSoundEffectPrivate(QObjectPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QUrl, QSampleCache)
+  def resolveAndSetSource(self, url: QUrl, cache: QSampleCache) -> None:
+    """
+    Calls Qt's 'void QSoundEffectPrivate::resolveAndSetSource(const QUrl &a0,
+    QSampleCache &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsoundeffectprivate.html#resolveAndSetSource
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    cache : QSampleCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSoundEffectPrivate::resolveAndSetSource(const QUrl &a0,
+    #      QSampleCache &a1)
+    self._callAs(
+        'QSoundEffectPrivate',
+        'ritual_ZN19QSoundEffectPrivate19resolveAndSetSourceERK4QUrlR12QSam'
+        'pleCache',
+        self._valueOf(url), self._addressOf(cache),
+    )
+
   def play(self) -> None:
     """
     Calls Qt's 'void QSoundEffectPrivate::play()'.
@@ -479,26 +523,3 @@ class QSoundEffectPrivate(QObjectPrivate):
     self._callAs(
         'QSoundEffectPrivate', 'ritual_ZN19QSoundEffectPrivate4stopEv',
     )
-
-  @staticmethod
-  def resolveAndSetSource(*__, **_) -> Never:
-    """
-    Qt's 'void QSoundEffectPrivate::resolveAndSetSource(const QUrl &a0,
-    QSampleCache &a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSoundEffectPrivate.resolveAndSetSource' has no cute function "
-        "yet. Qt's 'void QSoundEffectPrivate::resolveAndSetSource(const "
-        "QUrl &a0, QSampleCache &a1)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def setSource(*__, **_) -> Never:
-    """
-    Qt's 'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSoundEffectPrivate.setSource' has no cute function yet. Qt's "
-        "'void QSoundEffectPrivate::setSource(QUrl a0, QSampleCache &a1)': "
-        "takes a type Python has no way to hand over yet.")

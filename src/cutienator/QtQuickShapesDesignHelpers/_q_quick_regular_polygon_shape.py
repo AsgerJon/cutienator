@@ -74,7 +74,7 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<qreal> QQuickRegularPolygonShape::dashPattern() const': gives
     a type Python has no way to take yet.
   - Qt's 'void QQuickRegularPolygonShape::setDashPattern(const QList<qreal>
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickRegularPolygonShapePrivate
     *QQuickRegularPolygonShape::d_func() const': takes in Python what
     'QQuickRegularPolygonShapePrivate *QQuickRegularPolygonShape::d_func()'
@@ -159,6 +159,12 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRegularPolygonShape'
+
+  #  What C++ makes a QQuickRegularPolygonShape of, unasked, where a
+  #  QQuickRegularPolygonShape is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickRegularPolygonShape is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickRegularPolygonShape Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -418,7 +424,7 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(float)
-  def setCornerRadius(self, a0: float) -> None:
+  def setCornerRadius(self, radius: float) -> None:
     """
     Calls Qt's 'void QQuickRegularPolygonShape::setCornerRadius(qreal a0)'.
 
@@ -428,16 +434,16 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    radius : float
       Passed on as it is.
     """
     #  void QQuickRegularPolygonShape::setCornerRadius(qreal a0)
     self.uglySide.call(
-        'ritual_ZN25QQuickRegularPolygonShape15setCornerRadiusEd', a0,
+        'ritual_ZN25QQuickRegularPolygonShape15setCornerRadiusEd', radius,
     )
 
   @overload(int)
-  def setSideCount(self, a0: int) -> None:
+  def setSideCount(self, sideCount: int) -> None:
     """
     Calls Qt's 'void QQuickRegularPolygonShape::setSideCount(int a0)'.
 
@@ -447,12 +453,12 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    sideCount : int
       Passed on as it is.
     """
     #  void QQuickRegularPolygonShape::setSideCount(int a0)
     self.uglySide.call(
-        'ritual_ZN25QQuickRegularPolygonShape12setSideCountEi', a0,
+        'ritual_ZN25QQuickRegularPolygonShape12setSideCountEi', sideCount,
     )
 
   @overload(float)
@@ -927,10 +933,10 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   def setDashPattern(*__, **_) -> Never:
     """
     Qt's 'void QQuickRegularPolygonShape::setDashPattern(const QList<qreal>
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickRegularPolygonShape.setDashPattern' has no cute function "
         "yet. Qt's 'void QQuickRegularPolygonShape::setDashPattern(const "
-        "QList<qreal> &array)': takes a type Python has no way to hand over "
-        "yet.")
+        "QList<qreal> &array)': names 'QList<qreal>', which has no cute "
+        "class yet.")

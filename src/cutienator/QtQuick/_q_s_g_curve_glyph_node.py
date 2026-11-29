@@ -88,6 +88,12 @@ class QSGCurveGlyphNode(QSGGlyphNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGCurveGlyphNode'
 
+  #  What C++ makes a QSGCurveGlyphNode of, unasked, where a
+  #  QSGCurveGlyphNode is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSGCurveGlyphNode is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGRenderContext',)
+
   #  A C++ QSGCurveGlyphNode Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -162,7 +168,7 @@ class QSGCurveGlyphNode(QSGGlyphNode):
   @overload(QSGGlyphNode.AntialiasingMode)
   def setPreferredAntialiasingMode(
       self,
-      a0: QSGGlyphNode.AntialiasingMode,
+      mode: QSGGlyphNode.AntialiasingMode,
   ) -> None:
     """
     Calls Qt's 'void
@@ -174,7 +180,7 @@ class QSGCurveGlyphNode(QSGGlyphNode):
     Parameters
     ----------
 
-    a0 : QSGGlyphNode.AntialiasingMode
+    mode : QSGGlyphNode.AntialiasingMode
       Passed on as its number.
     """
     #  void QSGCurveGlyphNode::setPreferredAntialiasingMode(AntialiasingMode
@@ -186,7 +192,7 @@ class QSGCurveGlyphNode(QSGGlyphNode):
       ritual = (
           'ritual_own_ZN17QSGCurveGlyphNode28setPreferredAntialiasingModeEN'
           '12QSGGlyphNode16AntialiasingModeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, mode.value)
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

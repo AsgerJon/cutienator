@@ -13,11 +13,18 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from . import QSGNodePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGNodePrivate = WAIT['QSGNodePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,15 +46,13 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   'childCount', 'childAtIndex', 'firstChild', 'lastChild', 'nextSibling',
   'previousSibling', 'type', 'clearDirty', 'markDirty', 'dirtyState',
   'isSubtreeBlocked', 'flags', 'setFlag', 'setFlags', 'preprocess', 'init',
-  'destroy'. It can be made from Python, in 2 ways; see '__init__'.
+  'destroy'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGNode::~QSGNode()': the destructor: Python never removes a C++
     QSGNode.
-  - Qt's 'QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -122,6 +127,12 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGNode'
+
+  #  What C++ makes a QSGNode of, unasked, where a QSGNode is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSGNode is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGNode.NodeType',)
 
   #  A C++ QSGNode Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -349,7 +360,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
 
   @overload(Flag)
   @overload(Flag, bool)
-  def setFlag(self, a0: Flag, a1: bool = True) -> None:
+  def setFlag(self, f: Flag, enabled: bool = True) -> None:
     """
     Calls Qt's 'void QSGNode::setFlag(Flag a0, bool a1)'.
 
@@ -358,20 +369,20 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Flag
+    f : Flag
       Passed on as its number.
 
-    a1 : bool
+    enabled : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QSGNode::setFlag(Flag a0, bool a1)
     self._callAs(
-        'QSGNode', 'ritual_ZN7QSGNode7setFlagENS_4FlagEb', a0.value, a1,
+        'QSGNode', 'ritual_ZN7QSGNode7setFlagENS_4FlagEb', f.value, enabled,
     )
 
   @overload(Flags)
   @overload(Flags, bool)
-  def setFlags(self, a0: Flags, a1: bool = True) -> None:
+  def setFlags(self, f: Flags, enabled: bool = True) -> None:
     """
     Calls Qt's 'void QSGNode::setFlags(Flags a0, bool a1)'.
 
@@ -380,16 +391,16 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Flags
+    f : Flags
       Passed on as its number.
 
-    a1 : bool
+    enabled : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QSGNode::setFlags(Flags a0, bool a1)
     self._callAs(
         'QSGNode', 'ritual_ZN7QSGNode8setFlagsE6QFlagsINS_4FlagEEb',
-        a0.value, a1,
+        f.value, enabled,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,6 +445,30 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     #  QSGNode::QSGNode(NodeType type)
     self._noteCreation(QSGNode, lambda: Rituals.call(
         'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value,
+    ))
+
+  @overload(QSGNodePrivate, NodeType)
+  def __init__(self, dd: QSGNodePrivate, type: NodeType) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNode::QSGNode(QSGNodePrivate &dd,
+    NodeType type)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgnode.html#QSGNode
+
+    Parameters
+    ----------
+
+    dd : QSGNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : NodeType
+      Passed on as its number.
+    """
+    #  QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)
+    self._noteCreation(QSGNode, lambda: Rituals.call(
+        'ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE',
+        self._addressOf(dd), type.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

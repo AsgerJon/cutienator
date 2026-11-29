@@ -12,6 +12,7 @@ QV4::Compiler::Context binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from . import QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,16 +40,14 @@ class Context(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Compiler::Context that has a ritual and that
-  Python can call so far, 8 names in all: 'hasArgument', 'findMember',
-  'requiresImplicitReturnValue', 'addUsedVariable', 'addLocalVar',
-  'resolveName', 'canHaveTailCalls', 'isCaseBlock'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'hasArgument', 'findArgument',
+  'findMember', 'requiresImplicitReturnValue', 'addUsedVariable',
+  'addLocalVar', 'resolveName', 'canHaveTailCalls', 'isCaseBlock'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QV4::Compiler::Context::findArgument(const QString &name, bool
-    *isInjected) const': takes a number to change where it is.
   - Qt's 'bool QV4::Compiler::Context::memberInfo(const QString &name, const
     Member **m) const': takes a type Python has no way to hand over yet.
 
@@ -69,7 +68,7 @@ class Context(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::Compiler::Context.
   - Each name of Qt's QV4::Compiler::Context that has no cute function yet,
-    'emitBlockFooter', 'emitBlockHeader', 'findArgument', 'memberInfo',
+    'emitBlockFooter', 'emitBlockHeader', 'memberInfo',
     'setupFunctionIndices', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -968,6 +967,36 @@ class Context(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str)
+  def findArgument(self, name: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QV4::Compiler::Context::findArgument(const QString &name,
+    bool *isInjected) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-context.html#findArgument
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'isInjected'.
+    """
+    #  int QV4::Compiler::Context::findArgument(const QString &name, bool
+    #      *isInjected) const
+    isInjected = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV48Compiler7Context12findArgumentERK7QStringPb',
+        name, ctypes.addressof(isInjected),
+    )
+    return given, isInjected.value
+
+  @overload(str)
   def findMember(self, name: str) -> Member:
     """
     Calls Qt's 'Member QV4::Compiler::Context::findMember(const QString
@@ -1261,17 +1290,6 @@ class Context(CuteMixin, metaclass=MetaCute):
         "'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def findArgument(*__, **_) -> Never:
-    """
-    Qt's 'int QV4::Compiler::Context::findArgument(const QString &name, bool
-    *isInjected) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.Compiler.Context.findArgument' has no cute function yet. Qt's "
-        "'int QV4::Compiler::Context::findArgument(const QString &name, "
-        "bool *isInjected) const': takes a number to change where it is.")
 
   @staticmethod
   def memberInfo(*__, **_) -> Never:

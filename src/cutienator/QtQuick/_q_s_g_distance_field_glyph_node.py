@@ -60,7 +60,7 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   - Qt's 'QSGDistanceFieldGlyphNode::~QSGDistanceFieldGlyphNode()': the
     destructor: Python never removes a C++ QSGDistanceFieldGlyphNode.
   - Qt's 'void QSGDistanceFieldGlyphNode::invalidateGlyphs(const
-    QList<quint32> &glyphs)': takes a type Python has no way to hand over
+    QList<quint32> &glyphs)': names 'QList<quint32>', which has no cute class
     yet.
   - Qt's 'void
     QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeType

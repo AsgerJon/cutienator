@@ -74,7 +74,7 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
     QSurface3DSeries::Shading shading)': takes a type Python has no way to
     hand over yet.
   - Qt's 'void QSurface3DSeriesPrivate::setDataArray(const QSurfaceDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
 
   What to expect
   --------------
@@ -504,13 +504,13 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   def setDataArray(*__, **_) -> Never:
     """
     Qt's 'void QSurface3DSeriesPrivate::setDataArray(const QSurfaceDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSurface3DSeriesPrivate.setDataArray' has no cute function yet. "
         "Qt's 'void QSurface3DSeriesPrivate::setDataArray(const "
-        "QSurfaceDataArray &newDataArray)': takes a type Python has no way "
-        "to hand over yet.")
+        "QSurfaceDataArray &newDataArray)': names 'QSurfaceDataArray', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setShading(*__, **_) -> Never:

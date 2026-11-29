@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF
-  from ..QtGui import QColor
+  from ..QtGui import QColor, QVector2D, QVector4D
   from ..QtQuick import QQuickItem
   from . import QQuickMultiEffect
 else:
@@ -32,6 +32,8 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QQuickItem = WAIT['QQuickItem']
+  QVector2D = WAIT['QVector2D']
+  QVector4D = WAIT['QVector4D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,7 +55,7 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickMultiEffectPrivate that has a ritual and that
-  Python can call so far, 60 names in all: 'q_func', 'source',
+  Python can call so far, 61 names in all: 'q_func', 'source',
   'autoPaddingEnabled', 'paddingRect', 'brightness', 'setBrightness',
   'contrast', 'setContrast', 'saturation', 'setSaturation', 'colorization',
   'setColorization', 'colorizationColor', 'setColorizationColor',
@@ -68,8 +70,8 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
   'maskInverted', 'setMaskInverted', 'itemRect', 'fragmentShader',
   'vertexShader', 'hasProxySource', 'updateMaskThresholdSpread',
   'updateCenterOffset', 'updateShadowOffset', 'updateColorizationColor',
-  'updateShadowColor', 'calculateLod', 'blurWeight', 'updateBlurWeights',
-  'updateShadowBlurWeights', 'updateBlurItemsAmount',
+  'updateShadowColor', 'calculateLod', 'blurWeight', 'getBlurWeights',
+  'updateBlurWeights', 'updateShadowBlurWeights', 'updateBlurItemsAmount',
   'updateProxyActiveCheck'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -81,9 +83,6 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
     *QQuickMultiEffectPrivate::q_func()' takes.
   - Qt's 'QQuickMultiEffectPrivate::~QQuickMultiEffectPrivate()': the
     destructor: Python never removes a C++ QQuickMultiEffectPrivate.
-  - Qt's 'void QQuickMultiEffectPrivate::getBlurWeights(float blurLod,
-    QVector4D &blurWeight1, QVector2D &blurWeight2)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -104,11 +103,10 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickMultiEffectPrivate.
   - Each name of Qt's QQuickMultiEffectPrivate that has no cute function yet,
-    '__init__', 'getBlurWeights', 'handleGeometryChange', 'handleItemChange',
-    'initialize', 'itemDestroyed', 'proxyOutputChanged',
-    'setAutoPaddingEnabled', 'setBlurEnabled', 'setBlurMax',
-    'setBlurMultiplier', 'setMaskEnabled', 'setPaddingRect',
-    'setShadowEnabled', 'setSource', 'updateBlurItemSizes',
+    '__init__', 'handleGeometryChange', 'handleItemChange', 'initialize',
+    'itemDestroyed', 'proxyOutputChanged', 'setAutoPaddingEnabled',
+    'setBlurEnabled', 'setBlurMax', 'setBlurMultiplier', 'setMaskEnabled',
+    'setPaddingRect', 'setShadowEnabled', 'setSource', 'updateBlurItemSizes',
     'updateBlurLevel', 'updateEffectShaders', 'updateSourcePadding', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -1104,6 +1102,42 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
         'ritual_ZN24QQuickMultiEffectPrivate10blurWeightEf', v,
     )
 
+  @overload(float, QVector4D, QVector2D)
+  def getBlurWeights(
+      self,
+      blurLod: float,
+      blurWeight1: QVector4D,
+      blurWeight2: QVector2D,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickMultiEffectPrivate::getBlurWeights(float blurLod,
+    QVector4D &blurWeight1, QVector2D &blurWeight2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultieffectprivate.html#getBlurWeights
+
+    Parameters
+    ----------
+
+    blurLod : float
+      Passed on as it is.
+
+    blurWeight1 : QVector4D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    blurWeight2 : QVector2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickMultiEffectPrivate::getBlurWeights(float blurLod, QVector4D
+    #      &blurWeight1, QVector2D &blurWeight2)
+    self.uglySide.call(
+        'ritual_ZN24QQuickMultiEffectPrivate14getBlurWeightsEfR9QVector4DR9'
+        'QVector2D',
+        blurLod, self._addressOf(blurWeight1), self._addressOf(blurWeight2),
+    )
+
   def updateBlurWeights(self) -> None:
     """
     Calls Qt's 'void QQuickMultiEffectPrivate::updateBlurWeights()'.
@@ -1160,19 +1194,6 @@ class QQuickMultiEffectPrivate(QQuickItemPrivate):
     self.uglySide.call(
         'ritual_ZN24QQuickMultiEffectPrivate22updateProxyActiveCheckEv',
     )
-
-  @staticmethod
-  def getBlurWeights(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickMultiEffectPrivate::getBlurWeights(float blurLod,
-    QVector4D &blurWeight1, QVector2D &blurWeight2)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiEffectPrivate.getBlurWeights' has no cute function "
-        "yet. Qt's 'void QQuickMultiEffectPrivate::getBlurWeights(float "
-        "blurLod, QVector4D &blurWeight1, QVector2D &blurWeight2)': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def handleGeometryChange(*__, **_) -> Never:

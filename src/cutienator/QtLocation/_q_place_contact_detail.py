@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,9 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContactDetail that has a ritual and that
-  Python can call so far, 8 names in all: '__eq__', '__ne__', 'label',
-  'setLabel', 'value', 'setValue', 'clear', 'isEqual'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'swap', '__eq__', '__ne__',
+  'label', 'setLabel', 'value', 'setValue', 'clear', 'isEqual'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +48,6 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceContactDetail
     &QPlaceContactDetail::operator=(QPlaceContactDetail &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceContactDetail::swap(QPlaceContactDetail &other)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -71,9 +66,6 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceContactDetail back gives a copy the ritual made
     for Python, in a new cute QPlaceContactDetail.
-  - Each name of Qt's QPlaceContactDetail that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,6 +322,25 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaceContactDetail) -> None:
+    """
+    Calls Qt's 'void QPlaceContactDetail::swap(QPlaceContactDetail &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacecontactdetail.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceContactDetail
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaceContactDetail::swap(QPlaceContactDetail &other)
+    self.uglySide.call(
+        'ritual_ZN19QPlaceContactDetail4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QPlaceContactDetail::clear()'.
@@ -338,17 +349,6 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceContactDetail::clear()
     self.uglySide.call('ritual_ZN19QPlaceContactDetail5clearEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaceContactDetail::swap(QPlaceContactDetail &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceContactDetail.swap' has no cute function yet. Qt's 'void "
-        "QPlaceContactDetail::swap(QPlaceContactDetail &other)': takes a "
-        "type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QPlaceContactDetail>': the list of QPlaceContactDetail, which

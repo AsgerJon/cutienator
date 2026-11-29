@@ -7,6 +7,7 @@ QBluetoothUuid binding of the Qt C++
 #  QtBluetooth/qbluetoothuuid.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QSysInfo, QUuid
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
   from ..QtCore import QDebug
   from . import quint128
@@ -45,10 +46,10 @@ class QBluetoothUuid(QUuid):
   -----------
 
   Every function of Qt's QBluetoothUuid that has a ritual and that Python can
-  call so far, 9 names in all: '__eq__', '__ne__', '__rlshift__',
-  'minimumSize', 'toUInt128', 'serviceClassToString', 'protocolToString',
-  'characteristicToString', 'descriptorToString'. It can be made from Python,
-  in 8 ways; see '__init__'.
+  call so far, 11 names in all: '__eq__', '__ne__', '__rlshift__',
+  'minimumSize', 'toUInt16', 'toUInt32', 'toUInt128', 'serviceClassToString',
+  'protocolToString', 'characteristicToString', 'descriptorToString'. It can
+  be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +60,6 @@ class QBluetoothUuid(QUuid):
     its C++ QBluetoothUuid by it, and has no other use for it.
   - Qt's 'QBluetoothUuid &QBluetoothUuid::operator=(const QBluetoothUuid
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'quint16 QBluetoothUuid::toUInt16(bool *ok) const': takes a number
-    to change where it is.
-  - Qt's 'quint32 QBluetoothUuid::toUInt32(bool *ok) const': takes a number
-    to change where it is.
 
   What has no ritual
   ------------------
@@ -81,9 +78,6 @@ class QBluetoothUuid(QUuid):
     is as in C++.
   - A function giving a QBluetoothUuid back gives a copy the ritual made for
     Python, in a new cute QBluetoothUuid.
-  - Each name of Qt's QBluetoothUuid that has no cute function yet,
-    'toUInt16', 'toUInt32', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QBluetoothUuid, each a class in here as in
@@ -513,6 +507,15 @@ class QBluetoothUuid(QUuid):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBluetoothUuid'
 
+  #  What C++ makes a QBluetoothUuid of, unasked, where a QBluetoothUuid is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBluetoothUuid is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = (
+      'QBluetoothUuid.ProtocolUuid', 'QBluetoothUuid.ServiceClassUuid',
+      'QBluetoothUuid.CharacteristicType', 'QBluetoothUuid.DescriptorType',
+  )
+
   #  Qt's '~QBluetoothUuid()'. Naming it makes this a value class: Python
   #  owns every C++ QBluetoothUuid behind a cute one, and removes it by this
   #  ritual.
@@ -538,6 +541,44 @@ class QBluetoothUuid(QUuid):
     """
     #  int QBluetoothUuid::minimumSize() const
     return self.uglySide.call('ritual_ZNK14QBluetoothUuid11minimumSizeEv')
+
+  def toUInt16(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'quint16 QBluetoothUuid::toUInt16(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbluetoothuuid.html#toUInt16
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  quint16 QBluetoothUuid::toUInt16(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QBluetoothUuid8toUInt16EPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toUInt32(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'quint32 QBluetoothUuid::toUInt32(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbluetoothuuid.html#toUInt32
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  quint32 QBluetoothUuid::toUInt32(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QBluetoothUuid8toUInt32EPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload()
   @overload(QSysInfo.Endian)
@@ -855,28 +896,6 @@ class QBluetoothUuid(QUuid):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def toUInt16(*__, **_) -> Never:
-    """
-    Qt's 'quint16 QBluetoothUuid::toUInt16(bool *ok) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBluetoothUuid.toUInt16' has no cute function yet. Qt's 'quint16 "
-        "QBluetoothUuid::toUInt16(bool *ok) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toUInt32(*__, **_) -> Never:
-    """
-    Qt's 'quint32 QBluetoothUuid::toUInt32(bool *ok) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBluetoothUuid.toUInt32' has no cute function yet. Qt's 'quint32 "
-        "QBluetoothUuid::toUInt32(bool *ok) const': takes a number to "
-        "change where it is.")
 
 
 #  Qt's 'QList<QBluetoothUuid>': the list of QBluetoothUuid, which

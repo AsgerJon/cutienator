@@ -44,7 +44,7 @@ class QCanvasLinearGradient(QCanvasGradient):
   -----------
 
   Every function of Qt's QCanvasLinearGradient that has a ritual and that
-  Python can call so far, 4 names in all: 'startPosition',
+  Python can call so far, 5 names in all: 'swap', 'startPosition',
   'setStartPosition', 'endPosition', 'setEndPosition'. It can be made from
   Python, in 5 ways; see '__init__'.
 
@@ -62,8 +62,6 @@ class QCanvasLinearGradient(QCanvasGradient):
   - Qt's 'QCanvasLinearGradient::~QCanvasLinearGradient()': the destructor:
     Python removes its C++ QCanvasLinearGradient by it, and has no other use
     for it.
-  - Qt's 'void QCanvasLinearGradient::swap(QCanvasLinearGradient &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -399,3 +397,23 @@ class QCanvasLinearGradient(QCanvasGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCanvasLinearGradient) -> None:
+    """
+    Calls Qt's 'void QCanvasLinearGradient::swap(QCanvasLinearGradient
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvaslineargradient.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasLinearGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasLinearGradient::swap(QCanvasLinearGradient &other)
+    self.uglySide.call(
+        'ritual_ZN21QCanvasLinearGradient4swapERS_', self._addressOf(other),
+    )

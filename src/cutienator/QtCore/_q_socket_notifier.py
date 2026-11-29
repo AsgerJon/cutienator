@@ -251,7 +251,7 @@ class QSocketNotifier(QObject):
     self.uglySide.call('ritual_ZN15QSocketNotifier9setSocketEx', socket)
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, enable: bool) -> None:
     """
     Calls Qt's 'void QSocketNotifier::setEnabled(bool a0)'.
 
@@ -260,11 +260,11 @@ class QSocketNotifier(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QSocketNotifier::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN15QSocketNotifier10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN15QSocketNotifier10setEnabledEb', enable)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +281,7 @@ class QSocketNotifier(QObject):
   @overload(Type)
   @overload(Type, QObject)
   @overload(Type, NoneType)
-  def __init__(self, a0: Type, parent: Optional[QObject] = None) -> None:
+  def __init__(self, type: Type, parent: Optional[QObject] = None) -> None:
     """
     Notes what was given, for Qt's 'QSocketNotifier::QSocketNotifier(Type a0,
     QObject *parent)', which is called at the first use.
@@ -292,7 +292,7 @@ class QSocketNotifier(QObject):
     Parameters
     ----------
 
-    a0 : Type
+    type : Type
       Passed on as its number.
 
     parent : Optional[QObject]
@@ -302,7 +302,7 @@ class QSocketNotifier(QObject):
     #  QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.call(
         'ritual_ZN15QSocketNotifierC1ENS_4TypeEP7QObject',
-        a0.value, self._addressOf(parent, 'QObject'),
+        type.value, self._addressOf(parent, 'QObject'),
     ))
 
   @overload(int, Type)
@@ -311,7 +311,7 @@ class QSocketNotifier(QObject):
   def __init__(
       self,
       socket: int,
-      a1: Type,
+      type: Type,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -327,7 +327,7 @@ class QSocketNotifier(QObject):
     socket : int
       Passed on as it is.
 
-    a1 : Type
+    type : Type
       Passed on as its number.
 
     parent : Optional[QObject]
@@ -338,7 +338,7 @@ class QSocketNotifier(QObject):
     #      *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.call(
         'ritual_ZN15QSocketNotifierC1ExNS_4TypeEP7QObject',
-        socket, a1.value, self._addressOf(parent, 'QObject'),
+        socket, type.value, self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,7 +393,7 @@ class QSocketNotifier(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSocketNotifier::event(QEvent *a0)'.
 
@@ -402,7 +402,7 @@ class QSocketNotifier(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -410,4 +410,4 @@ class QSocketNotifier(QObject):
     ritual = 'ritual_ZN15QSocketNotifier5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSocketNotifier5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))

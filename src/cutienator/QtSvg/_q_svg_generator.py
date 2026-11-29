@@ -528,7 +528,7 @@ class QSvgGenerator(QPaintDevice):
 
   @overload(QPainter)
   @overload(NoneType)
-  def initPainter(self, a0: Optional[QPainter]) -> None:
+  def initPainter(self, painter: Optional[QPainter]) -> None:
     """
     Calls Qt's 'void QSvgGenerator::initPainter(QPainter *a0) const'.
 
@@ -537,7 +537,7 @@ class QSvgGenerator(QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -545,7 +545,7 @@ class QSvgGenerator(QPaintDevice):
     ritual = 'ritual_ZNK13QSvgGenerator11initPainterEP8QPainter'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QSvgGenerator11initPainterEP8QPainter'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(painter))
 
   @staticmethod
   def d_func(*__, **_) -> Never:

@@ -46,8 +46,8 @@ class AppInputPanel(QtVirtualKeyboard.AbstractInputPanel):
 
   Every function of Qt's QtVirtualKeyboard::AppInputPanel that has a ritual
   and that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'd_func', 'show', 'hide', 'isVisible'. It can be made from Python, in 1
-  way; see '__init__'.
+  'd_func', 'show', 'hide', 'isVisible'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class AppInputPanel(QtVirtualKeyboard.AbstractInputPanel):
   - Qt's 'const AppInputPanelPrivate
     *QtVirtualKeyboard::AppInputPanel::d_func() const': takes in Python what
     'AppInputPanelPrivate *QtVirtualKeyboard::AppInputPanel::d_func()' takes.
-  - Qt's
-    'QtVirtualKeyboard::AppInputPanel::AppInputPanel(AppInputPanelPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QtVirtualKeyboard::AppInputPanel::~AppInputPanel()': the
     destructor: Python never removes a C++ QtVirtualKeyboard::AppInputPanel.
 
@@ -143,6 +140,13 @@ class AppInputPanel(QtVirtualKeyboard.AbstractInputPanel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::AppInputPanel'
 
+  #  What C++ makes a QtVirtualKeyboard::AppInputPanel of, unasked, where a
+  #  QtVirtualKeyboard::AppInputPanel is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QtVirtualKeyboard::AppInputPanel is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QtVirtualKeyboard.AppInputPanelPrivate',)
+
   #  A C++ QtVirtualKeyboard::AppInputPanel Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -211,6 +215,41 @@ class AppInputPanel(QtVirtualKeyboard.AbstractInputPanel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QtVirtualKeyboard.AppInputPanelPrivate'])
+  @overload(WAIT['QtVirtualKeyboard.AppInputPanelPrivate'], QObject)
+  @overload(WAIT['QtVirtualKeyboard.AppInputPanelPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: QtVirtualKeyboard.AppInputPanelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtVirtualKeyboard::AppInputPanel::AppInputPanel(AppInputPanelPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-appinputpanel.html#AppInputPanel
+
+    Parameters
+    ----------
+
+    dd : QtVirtualKeyboard.AppInputPanelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QtVirtualKeyboard::AppInputPanel::AppInputPanel(AppInputPanelPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(AppInputPanel, lambda: Rituals.call(
+        'ritual_ZN17QtVirtualKeyboard13AppInputPanelC1ERNS_20AppInputPanelP'
+        'rivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)

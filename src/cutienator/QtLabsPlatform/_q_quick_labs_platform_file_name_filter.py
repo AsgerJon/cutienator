@@ -53,8 +53,8 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
     QQuickLabsPlatformFileNameFilter::options() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -377,14 +377,14 @@ class QQuickLabsPlatformFileNameFilter(CuteMixin, metaclass=MetaCute):
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickLabsPlatformFileNameFilter.setOptions' has no cute function "
         "yet. Qt's 'void QQuickLabsPlatformFileNameFilter::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QFileDialogOptions> &options)': names "
+        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")
 
   @staticmethod
   def update(*__, **_) -> Never:

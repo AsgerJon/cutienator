@@ -143,6 +143,12 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleGravity'
 
+  #  What C++ makes a QQuick3DParticleGravity of, unasked, where a
+  #  QQuick3DParticleGravity is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuick3DParticleGravity is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  Fallback Variables
 
   #  Private Variables

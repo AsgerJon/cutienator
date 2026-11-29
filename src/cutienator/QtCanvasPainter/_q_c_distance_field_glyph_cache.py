@@ -58,11 +58,12 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCDistanceFieldGlyphCache::~QCDistanceFieldGlyphCache()': the
     destructor: Python never removes a C++ QCDistanceFieldGlyphCache.
   - Qt's 'const QCRhiDistanceFieldGlyphCache::VertexList
-    &QCDistanceFieldGlyphCache::colorVertices() const': gives a type Python
-    has no way to take yet.
+    &QCDistanceFieldGlyphCache::colorVertices() const': gives
+    'QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D>', which
+    has no cute class yet.
   - Qt's 'const QCRhiDistanceFieldGlyphCache::IndexList
-    &QCDistanceFieldGlyphCache::colorIndices() const': gives a type Python
-    has no way to take yet.
+    &QCDistanceFieldGlyphCache::colorIndices() const': gives
+    'QVarLengthArray<unsigned int, 384>', which has no cute class yet.
   - Qt's 'bool operator==(const FontKey &f1, const FontKey &f2)': an operator
     between other classes, written inside this one.
 
@@ -149,6 +150,13 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCDistanceFieldGlyphCache::FontKey'
+
+    #  What C++ makes a QCDistanceFieldGlyphCache::FontKey of, unasked, where
+    #  a QCDistanceFieldGlyphCache::FontKey is taken: the one argument of
+    #  each constructor Qt does not declare 'explicit'. A call given one of
+    #  these where a QCDistanceFieldGlyphCache::FontKey is taken makes one of
+    #  it; see 'CuteSpace'.
+    __implicit_from__ = ('QRawFont',)
 
     #  Qt's '~QCDistanceFieldGlyphCache::FontKey()'. Naming it makes this a
     #  value class: Python owns every C++ QCDistanceFieldGlyphCache::FontKey
@@ -904,27 +912,29 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def colorIndices(*__, **_) -> Never:
     """
     Qt's 'const QCRhiDistanceFieldGlyphCache::IndexList
-    &QCDistanceFieldGlyphCache::colorIndices() const': gives a type Python
-    has no way to take yet.
+    &QCDistanceFieldGlyphCache::colorIndices() const': gives
+    'QVarLengthArray<unsigned int, 384>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCDistanceFieldGlyphCache.colorIndices' has no cute function yet. "
         "Qt's 'const QCRhiDistanceFieldGlyphCache::IndexList "
-        "&QCDistanceFieldGlyphCache::colorIndices() const': gives a type "
-        "Python has no way to take yet.")
+        "&QCDistanceFieldGlyphCache::colorIndices() const': gives "
+        "'QVarLengthArray<unsigned int, 384>', which has no cute class yet.")
 
   @staticmethod
   def colorVertices(*__, **_) -> Never:
     """
     Qt's 'const QCRhiDistanceFieldGlyphCache::VertexList
-    &QCDistanceFieldGlyphCache::colorVertices() const': gives a type Python
-    has no way to take yet.
+    &QCDistanceFieldGlyphCache::colorVertices() const': gives
+    'QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QCDistanceFieldGlyphCache.colorVertices' has no cute function "
         "yet. Qt's 'const QCRhiDistanceFieldGlyphCache::VertexList "
-        "&QCDistanceFieldGlyphCache::colorVertices() const': gives a type "
-        "Python has no way to take yet.")
+        "&QCDistanceFieldGlyphCache::colorVertices() const': gives "
+        "'QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def generate(*__, **_) -> Never:

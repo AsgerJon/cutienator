@@ -57,7 +57,7 @@ class QFileDialogPrivate(QDialogPrivate):
   -----------
 
   Every function of Qt's QFileDialogPrivate that has a ritual and that Python
-  can call so far, 79 names in all: 'q_func', 'platformFileDialogHelper',
+  can call so far, 80 names in all: 'q_func', 'platformFileDialogHelper',
   'createToolButtons', 'createMenuActions', 'createWidgets', 'init',
   'itemViewKeyboardEvent', 'getEnvironmentVariable', 'typedFiles',
   'userSelectedFiles', 'addDefaultSuffixToFiles', 'addDefaultSuffixToUrls',
@@ -68,7 +68,7 @@ class QFileDialogPrivate(QDialogPrivate):
   'toInternal', 'saveSettings', 'restoreFromSettings',
   'setLastVisitedDirectory', 'retranslateWindowTitle', 'retranslateStrings',
   'emitFilesSelected', 'saveHistorySelection', 'goHome', 'pathChanged',
-  'navigateBackward', 'navigateForward', 'navigateToParent',
+  'navigate', 'navigateBackward', 'navigateForward', 'navigateToParent',
   'createDirectory', 'showListView', 'showDetailsView', 'showContextMenu',
   'renameCurrent', 'deleteCurrent', 'showHidden', 'showHeader',
   'updateOkButton', 'currentChanged', 'enterDirectory', 'emitUrlSelected',
@@ -88,9 +88,7 @@ class QFileDialogPrivate(QDialogPrivate):
   - Qt's 'const QFileDialog *QFileDialogPrivate::q_func() const': takes in
     Python what 'QFileDialog *QFileDialogPrivate::q_func()' takes.
   - Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList &history,
-    int splitterPosition)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QFileDialogPrivate::navigate(HistoryItem &a0)': takes a type
-    Python has no way to hand over yet.
+    int splitterPosition)': names 'QStringList', which has no cute class yet.
   - Qt's 'QFileDialogPrivate::~QFileDialogPrivate()': the destructor: Python
     never removes a C++ QFileDialogPrivate.
 
@@ -112,9 +110,8 @@ class QFileDialogPrivate(QDialogPrivate):
     is as in C++.
   - Python never removes the C++ QFileDialogPrivate.
   - Each name of Qt's QFileDialogPrivate that has no cute function yet,
-    'navigate', 'restoreWidgetState', 'rootIndex', 'select', 'setRootIndex',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'restoreWidgetState', 'rootIndex', 'select', 'setRootIndex', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QFileDialogPrivate, each a class in here as
@@ -1146,7 +1143,7 @@ class QFileDialogPrivate(QDialogPrivate):
     self.uglySide.call('ritual_ZN18QFileDialogPrivate6goHomeEv')
 
   @overload(str)
-  def pathChanged(self, a0: str) -> None:
+  def pathChanged(self, newPath: str) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::pathChanged(const QString &a0)'.
 
@@ -1156,12 +1153,32 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : str
+    newPath : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogPrivate::pathChanged(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QFileDialogPrivate11pathChangedERK7QString', a0,
+        'ritual_ZN18QFileDialogPrivate11pathChangedERK7QString', newPath,
+    )
+
+  @overload(HistoryItem)
+  def navigate(self, historyItem: HistoryItem) -> None:
+    """
+    Calls Qt's 'void QFileDialogPrivate::navigate(HistoryItem &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledialogprivate.html#navigate
+
+    Parameters
+    ----------
+
+    historyItem : HistoryItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFileDialogPrivate::navigate(HistoryItem &a0)
+    self.uglySide.call(
+        'ritual_ZN18QFileDialogPrivate8navigateERNS_11HistoryItemE',
+        self._addressOf(historyItem),
     )
 
   def navigateBackward(self) -> None:
@@ -1277,7 +1294,7 @@ class QFileDialogPrivate(QDialogPrivate):
 
   @overload(QAction)
   @overload(NoneType)
-  def showHeader(self, a0: Optional[QAction]) -> None:
+  def showHeader(self, action: Optional[QAction]) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::showHeader(QAction *a0)'.
 
@@ -1286,14 +1303,14 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QFileDialogPrivate::showHeader(QAction *a0)
     self.uglySide.call(
         'ritual_ZN18QFileDialogPrivate10showHeaderEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(action),
     )
 
   def updateOkButton(self) -> None:
@@ -1436,7 +1453,7 @@ class QFileDialogPrivate(QDialogPrivate):
     )
 
   @overload(str)
-  def goToDirectory(self, a0: str) -> None:
+  def goToDirectory(self, path: str) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::goToDirectory(const QString &a0)'.
 
@@ -1446,12 +1463,12 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : str
+    path : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogPrivate::goToDirectory(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QFileDialogPrivate13goToDirectoryERK7QString', a0,
+        'ritual_ZN18QFileDialogPrivate13goToDirectoryERK7QString', path,
     )
 
   @overload(int)
@@ -1502,7 +1519,7 @@ class QFileDialogPrivate(QDialogPrivate):
     )
 
   @overload(str)
-  def autoCompleteFileName(self, a0: str) -> None:
+  def autoCompleteFileName(self, text: str) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::autoCompleteFileName(const QString
     &a0)'.
@@ -1513,12 +1530,13 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogPrivate::autoCompleteFileName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QFileDialogPrivate20autoCompleteFileNameERK7QString', a0,
+        'ritual_ZN18QFileDialogPrivate20autoCompleteFileNameERK7QString',
+        text,
     )
 
   @overload(QModelIndex)
@@ -1637,7 +1655,7 @@ class QFileDialogPrivate(QDialogPrivate):
 
   @overload(QPlatformDialogHelper)
   @overload(NoneType)
-  def initHelper(self, a0: Optional[QPlatformDialogHelper]) -> None:
+  def initHelper(self, h: Optional[QPlatformDialogHelper]) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::initHelper(QPlatformDialogHelper
     *a0)'.
@@ -1647,7 +1665,7 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformDialogHelper]
+    h : Optional[QPlatformDialogHelper]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1658,7 +1676,7 @@ class QFileDialogPrivate(QDialogPrivate):
       ritual = (
           'ritual_own_ZN18QFileDialogPrivate10initHelperEP21QPlatformDialog'
           'Helper')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(h))
 
   @overload(QPlatformDialogHelper)
   @overload(NoneType)
@@ -1691,7 +1709,7 @@ class QFileDialogPrivate(QDialogPrivate):
   @overload(QDialog.DialogCode, NoneType)
   def helperDone(
       self,
-      a0: QDialog.DialogCode,
+      code: QDialog.DialogCode,
       a1: Optional[QPlatformDialogHelper],
   ) -> None:
     """
@@ -1703,7 +1721,7 @@ class QFileDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : QDialog.DialogCode
+    code : QDialog.DialogCode
       Passed on as its number.
 
     a1 : Optional[QPlatformDialogHelper]
@@ -1719,7 +1737,7 @@ class QFileDialogPrivate(QDialogPrivate):
       ritual = (
           'ritual_own_ZN18QFileDialogPrivate10helperDoneEN7QDialog10DialogC'
           'odeEP21QPlatformDialogHelper')
-    self.uglySide.call(ritual, a0.value, self._addressOf(a1))
+    self.uglySide.call(ritual, code.value, self._addressOf(a1))
 
   @overload(str, QFileDialog.FileMode)
   def itemNotFound(self, fileName: str, mode: QFileDialog.FileMode) -> None:
@@ -1769,27 +1787,16 @@ class QFileDialogPrivate(QDialogPrivate):
     )
 
   @staticmethod
-  def navigate(*__, **_) -> Never:
-    """
-    Qt's 'void QFileDialogPrivate::navigate(HistoryItem &a0)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFileDialogPrivate.navigate' has no cute function yet. Qt's 'void "
-        "QFileDialogPrivate::navigate(HistoryItem &a0)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
   def restoreWidgetState(*__, **_) -> Never:
     """
     Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList &history,
-    int splitterPosition)': takes a type Python has no way to hand over yet.
+    int splitterPosition)': names 'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileDialogPrivate.restoreWidgetState' has no cute function yet. "
         "Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList "
-        "&history, int splitterPosition)': takes a type Python has no way "
-        "to hand over yet.")
+        "&history, int splitterPosition)': names 'QStringList', which has "
+        "no cute class yet.")
 
   @staticmethod
   def rootIndex(*__, **_) -> Never:

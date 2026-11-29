@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
@@ -44,9 +45,9 @@ class Q3DObject(QObject):
   -----------
 
   Every function of Qt's Q3DObject that has a ritual and that Python can call
-  so far, 8 names in all: 'metaObject', 'tr', 'parentScene', 'position',
-  'setPosition', 'positionChanged', 'setDirty', 'isDirty'. It can be made
-  from Python, in 1 way; see '__init__'.
+  so far, 9 names in all: 'metaObject', 'tr', 'copyValuesFrom',
+  'parentScene', 'position', 'setPosition', 'positionChanged', 'setDirty',
+  'isDirty'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,6 @@ class Q3DObject(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DObject::~Q3DObject()': the destructor: Python never removes a
     C++ Q3DObject.
-  - Qt's 'void Q3DObject::copyValuesFrom(const Q3DObject &source)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -78,9 +77,6 @@ class Q3DObject(QObject):
   - Qt tells when it has removed the C++ Q3DObject. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's Q3DObject that has no cute function yet,
-    'copyValuesFrom', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,6 +299,25 @@ class Q3DObject(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def copyValuesFrom(self, source: Q3DObject) -> None:
+    """
+    Calls Qt's 'void Q3DObject::copyValuesFrom(const Q3DObject &source)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dobject.html#copyValuesFrom
+
+    Parameters
+    ----------
+
+    source : Q3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Q3DObject::copyValuesFrom(const Q3DObject &source)
+    self.uglySide.call(
+        'ritual_ZN9Q3DObject14copyValuesFromERKS_', self._addressOf(source),
+    )
+
   def parentScene(self) -> Optional[Q3DScene]:
     """
     Calls Qt's 'Q3DScene *Q3DObject::parentScene()'.
@@ -340,14 +355,3 @@ class Q3DObject(QObject):
         'ritual_ZN9Q3DObject15positionChangedERK9QVector3D',
         self._valueOf(position),
     )
-
-  @staticmethod
-  def copyValuesFrom(*__, **_) -> Never:
-    """
-    Qt's 'void Q3DObject::copyValuesFrom(const Q3DObject &source)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Q3DObject.copyValuesFrom' has no cute function yet. Qt's 'void "
-        "Q3DObject::copyValuesFrom(const Q3DObject &source)': takes a type "
-        "Python has no way to hand over yet.")

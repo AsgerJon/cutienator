@@ -84,6 +84,12 @@ class QDomComment(QDomCharacterData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomComment'
 
+  #  What C++ makes a QDomComment of, unasked, where a QDomComment is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QDomComment is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QDomCommentPrivate',)
+
   #  Qt's '~QDomComment()'. Naming it makes this a value class: Python owns
   #  every C++ QDomComment behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QDomCommentD1Ev'

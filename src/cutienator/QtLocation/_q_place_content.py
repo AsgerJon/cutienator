@@ -44,7 +44,7 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContent that has a ritual and that Python can
-  call so far, 13 names in all: 'detach', '__eq__', '__ne__', 'type',
+  call so far, 14 names in all: 'swap', 'detach', '__eq__', '__ne__', 'type',
   'value', 'setValue', 'supplier', 'setSupplier', 'user', 'setUser',
   'attribution', 'setAttribution', 'd_func'. It can be made from Python, in 2
   ways; see '__init__'.
@@ -60,8 +60,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QPlaceContent &QPlaceContent::operator=(QPlaceContent &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceContent::swap(QPlaceContent &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QList<DataTag> QPlaceContent::dataTags() const': gives a type
     Python has no way to take yet.
   - Qt's 'const QPlaceContentPrivate *QPlaceContent::d_func() const': takes
@@ -80,8 +78,8 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlaceContent back gives a copy the ritual made for
     Python, in a new cute QPlaceContent.
   - Each name of Qt's QPlaceContent that has no cute function yet,
-    'dataTags', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'dataTags', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QPlaceContent, each a class in here as in
@@ -132,6 +130,12 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlaceContent'
+
+  #  What C++ makes a QPlaceContent of, unasked, where a QPlaceContent is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPlaceContent is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPlaceContent.Type',)
 
   #  Qt's '~QPlaceContent()'. Naming it makes this a value class: Python owns
   #  every C++ QPlaceContent behind a cute one, and removes it by this
@@ -248,7 +252,7 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(DataTag, QVariant)
-  def setValue(self, tag: DataTag, a1: QVariant) -> None:
+  def setValue(self, tag: DataTag, value: QVariant) -> None:
     """
     Calls Qt's 'void QPlaceContent::setValue(DataTag tag, const QVariant
     &a1)'.
@@ -261,14 +265,14 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     tag : DataTag
       Passed on as its number.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QPlaceContent::setValue(DataTag tag, const QVariant &a1)
     self.uglySide.call(
         'ritual_ZN13QPlaceContent8setValueENS_7DataTagERK8QVariant',
-        tag.value, self._valueOf(a1),
+        tag.value, self._valueOf(value),
     )
 
   @overload(QPlaceSupplier)
@@ -462,6 +466,25 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaceContent) -> None:
+    """
+    Calls Qt's 'void QPlaceContent::swap(QPlaceContent &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacecontent.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceContent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaceContent::swap(QPlaceContent &other)
+    self.uglySide.call(
+        'ritual_ZN13QPlaceContent4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QPlaceContent::detach()'.
@@ -499,17 +522,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
         "'QPlaceContent.dataTags' has no cute function yet. Qt's "
         "'QList<DataTag> QPlaceContent::dataTags() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaceContent::swap(QPlaceContent &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceContent.swap' has no cute function yet. Qt's 'void "
-        "QPlaceContent::swap(QPlaceContent &other)': takes a type Python "
-        "has no way to hand over yet.")
 
 
 #  Qt's 'QMap<int, QPlaceContent>': the QMap from a number to QPlaceContent,

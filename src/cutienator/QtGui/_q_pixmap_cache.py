@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QPixmap
 else:
@@ -83,8 +83,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPixmapCache::Key that has a ritual and that
-    Python can call so far, 4 names in all: '__eq__', '__ne__', 'isValid',
-    'hash'. It can be made from Python, in 2 ways; see '__init__'.
+    Python can call so far, 5 names in all: '__eq__', '__ne__', 'swap',
+    'isValid', 'hash'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -97,8 +97,6 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       C++ QPixmapCache::Key by it, and has no other use for it.
     - Qt's 'Key &QPixmapCache::Key::operator=(const Key &other)': assignment:
       Python binds a name and has no operator for it.
-    - Qt's 'void QPixmapCache::Key::swap(Key &other)': takes a type Python
-      has no way to hand over yet.
 
     What to expect
     --------------
@@ -112,9 +110,6 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QPixmapCache::Key back gives a copy the ritual made
       for Python, in a new cute QPixmapCache::Key.
-    - Each name of Qt's QPixmapCache::Key that has no cute function yet,
-      'swap', holds a function that raises 'NotImplementedError', and its
-      docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,16 +291,24 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def swap(*__, **_) -> Never:
+    @overload(THIS)
+    def swap(self, other: QPixmapCache.Key) -> None:
       """
-      Qt's 'void QPixmapCache::Key::swap(Key &other)': takes a type Python
-      has no way to hand over yet.
+      Calls Qt's 'void QPixmapCache::Key::swap(Key &other)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qpixmapcache-key.html#swap
+
+      Parameters
+      ----------
+
+      other : QPixmapCache.Key
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      raise NotImplementedError(
-          "'QPixmapCache.Key.swap' has no cute function yet. Qt's 'void "
-          "QPixmapCache::Key::swap(Key &other)': takes a type Python has no "
-          "way to hand over yet.")
+      #  void QPixmapCache::Key::swap(Key &other)
+      self.uglySide.call(
+          'ritual_ZN12QPixmapCache3Key4swapERS0_', self._addressOf(other),
+      )
 
   class KeyData(CuteMixin, metaclass=MetaCute):
     """
@@ -459,7 +462,7 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(int)
-  def setCacheLimit(a0: int) -> None:
+  def setCacheLimit(n: int) -> None:
     """
     Calls Qt's 'void QPixmapCache::setCacheLimit(int a0)'.
 
@@ -468,11 +471,11 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    n : int
       Passed on as it is.
     """
     #  void QPixmapCache::setCacheLimit(int a0)
-    Rituals.call('ritual_ZN12QPixmapCache13setCacheLimitEi', a0)
+    Rituals.call('ritual_ZN12QPixmapCache13setCacheLimitEi', n)
 
   @staticmethod
   @overload(str, QPixmap)

@@ -114,7 +114,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     way to hand over yet.
   - Qt's 'void QQuickDeliveryAgentPrivate::deliverToPassiveGrabbers(const
     QList<QPointer<QObject>> &passiveGrabbers, QPointerEvent *pointerEvent)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QPointer<QObject>>', which has no cute class yet.
   - Qt's 'QList<QQuickItem *>
     QQuickDeliveryAgentPrivate::eventTargets(QQuickItem *a0, const QEvent
     *event, int pointId, QPointF localPos, QPointF scenePos,
@@ -857,6 +857,13 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDeliveryAgentPrivate'
 
+  #  What C++ makes a QQuickDeliveryAgentPrivate of, unasked, where a
+  #  QQuickDeliveryAgentPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickDeliveryAgentPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -932,7 +939,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   @overload(NoneType, NoneType, QEventPoint, bool, bool)
   def pointerTargets(
       self,
-      a0: Optional[QQuickItem],
+      item: Optional[QQuickItem],
       event: Optional[QPointerEvent],
       point: QEventPoint,
       checkMouseButtons: bool,
@@ -950,7 +957,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -981,7 +988,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZNK26QQuickDeliveryAgentPrivate14pointerTargetsEP10QQuickIt'
         'emPK13QPointerEventRK11QEventPointbb',
-        self._addressOf(a0), self._addressOf(event), self._valueOf(point),
+        self._addressOf(item), self._addressOf(event), self._valueOf(point),
         checkMouseButtons, checkAcceptsTouch,
     )
     from . import QQuickItem
@@ -1094,7 +1101,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
       scope: Optional[QQuickItem],
       item: Optional[QQuickItem],
       reason: Qt.FocusReason,
-      a3: FocusOptions = FocusOptions(),
+      options: FocusOptions = FocusOptions(),
   ) -> None:
     """
     Calls Qt's 'void QQuickDeliveryAgentPrivate::setFocusInScope(QQuickItem
@@ -1117,7 +1124,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     reason : Qt.FocusReason
       Passed on as its number.
 
-    a3 : FocusOptions
+    options : FocusOptions
       Passed on as its number. May be left out, as in Qt: it is then
       FocusOptions().
     """
@@ -1127,7 +1134,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'ritual_ZN26QQuickDeliveryAgentPrivate15setFocusInScopeEP10QQuickIt'
         'emS1_N2Qt11FocusReasonE6QFlagsINS_11FocusOptionEE',
         self._addressOf(scope), self._addressOf(item), reason.value,
-        a3.value,
+        options.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1244,7 +1251,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
       scope: Optional[QQuickItem],
       item: Optional[QQuickItem],
       reason: Qt.FocusReason,
-      a3: FocusOptions = FocusOptions(),
+      options: FocusOptions = FocusOptions(),
   ) -> None:
     """
     Calls Qt's 'void QQuickDeliveryAgentPrivate::clearFocusInScope(QQuickItem
@@ -1267,7 +1274,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     reason : Qt.FocusReason
       Passed on as its number.
 
-    a3 : FocusOptions
+    options : FocusOptions
       Passed on as its number. May be left out, as in Qt: it is then
       FocusOptions().
     """
@@ -1277,7 +1284,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'ritual_ZN26QQuickDeliveryAgentPrivate17clearFocusInScopeEP10QQuick'
         'ItemS1_N2Qt11FocusReasonE6QFlagsINS_11FocusOptionEE',
         self._addressOf(scope), self._addressOf(item), reason.value,
-        a3.value,
+        options.value,
     )
 
   def clearFocusObject(self) -> None:
@@ -1703,7 +1710,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   @overload(NoneType)
   def deliverSinglePointEventUntilAccepted(
       self,
-      a0: Optional[QPointerEvent],
+      event: Optional[QPointerEvent],
   ) -> bool:
     """
     Calls Qt's 'bool
@@ -1716,7 +1723,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1725,12 +1732,12 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate36deliverSinglePointEventUnti'
         'lAcceptedEP13QPointerEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QTouchEvent)
   @overload(NoneType)
-  def handleTouchEvent(self, a0: Optional[QTouchEvent]) -> None:
+  def handleTouchEvent(self, event: Optional[QTouchEvent]) -> None:
     """
     Calls Qt's 'void QQuickDeliveryAgentPrivate::handleTouchEvent(QTouchEvent
     *a0)'.
@@ -1741,7 +1748,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QTouchEvent]
+    event : Optional[QTouchEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1749,12 +1756,12 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate16handleTouchEventEP11QTouchE'
         'vent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def handleMouseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def handleMouseEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickDeliveryAgentPrivate::handleMouseEvent(QMouseEvent
     *a0)'.
@@ -1765,7 +1772,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1773,12 +1780,12 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate16handleMouseEventEP11QMouseE'
         'vent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QTouchEvent)
   @overload(NoneType)
-  def compressTouchEvent(self, a0: Optional[QTouchEvent]) -> bool:
+  def compressTouchEvent(self, event: Optional[QTouchEvent]) -> bool:
     """
     Calls Qt's 'bool
     QQuickDeliveryAgentPrivate::compressTouchEvent(QTouchEvent *a0)'.
@@ -1789,7 +1796,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QTouchEvent]
+    event : Optional[QTouchEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1797,7 +1804,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate18compressTouchEventEP11QTouc'
         'hEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QQuickWindow)
@@ -2021,7 +2028,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
 
   @overload(QPointerEvent)
   @overload(NoneType)
-  def deliverPointerEvent(self, a0: Optional[QPointerEvent]) -> None:
+  def deliverPointerEvent(self, event: Optional[QPointerEvent]) -> None:
     """
     Calls Qt's 'void
     QQuickDeliveryAgentPrivate::deliverPointerEvent(QPointerEvent *a0)'.
@@ -2032,7 +2039,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2041,12 +2048,12 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate19deliverPointerEventEP13QPoi'
         'nterEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QTouchEvent)
   @overload(NoneType)
-  def deliverTouchCancelEvent(self, a0: Optional[QTouchEvent]) -> bool:
+  def deliverTouchCancelEvent(self, event: Optional[QTouchEvent]) -> bool:
     """
     Calls Qt's 'bool
     QQuickDeliveryAgentPrivate::deliverTouchCancelEvent(QTouchEvent *a0)'.
@@ -2057,7 +2064,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QTouchEvent]
+    event : Optional[QTouchEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2066,7 +2073,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate23deliverTouchCancelEventEP11'
         'QTouchEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QPointerEvent)
@@ -2075,7 +2082,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   @overload(NoneType, bool)
   def deliverPressOrReleaseEvent(
       self,
-      a0: Optional[QPointerEvent],
+      event: Optional[QPointerEvent],
       handlersOnly: bool = False,
   ) -> bool:
     """
@@ -2089,7 +2096,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2101,7 +2108,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate26deliverPressOrReleaseEventE'
         'P13QPointerEventb',
-        self._addressOf(a0), handlersOnly,
+        self._addressOf(event), handlersOnly,
     )
 
   @overload(QPointerEvent)
@@ -2233,7 +2240,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   )
   def deliverHoverEventRecursive(
       self,
-      a0: Optional[QQuickItem],
+      item: Optional[QQuickItem],
       localPos: QPointF,
       scenePos: QPointF,
       lastScenePos: QPointF,
@@ -2254,7 +2261,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2287,7 +2294,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate26deliverHoverEventRecursiveE'
         'P10QQuickItemRK7QPointFS4_S4_S4_6QFlagsIN2Qt16KeyboardModifierEEm',
-        self._addressOf(a0), self._valueOf(localPos, 'QPointF'),
+        self._addressOf(item), self._valueOf(localPos, 'QPointF'),
         self._valueOf(scenePos, 'QPointF'), self._valueOf(lastScenePos,
         'QPointF'), self._valueOf(globalPos, 'QPointF'), modifiers.value,
         timestamp,
@@ -2379,8 +2386,8 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   )
   def sendHoverEvent(
       self,
-      a0: QEvent.Type,
-      a1: Optional[QQuickItem],
+      type: QEvent.Type,
+      item: Optional[QQuickItem],
       localPos: QPointF,
       scenePos: QPointF,
       lastScenePos: QPointF,
@@ -2400,10 +2407,10 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QEvent.Type
+    type : QEvent.Type
       Passed on as its number.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2437,10 +2444,10 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'ritual_ZN26QQuickDeliveryAgentPrivate14sendHoverEventEN6QEvent4Typ'
         'eEP10QQuickItemRK7QPointFS6_S6_S6_6QFlagsIN2Qt16KeyboardModifierEE'
         'm',
-        a0.value, self._addressOf(a1), self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'), self._valueOf(lastScenePos,
-        'QPointF'), self._valueOf(globalPos, 'QPointF'), modifiers.value,
-        timestamp,
+        type.value, self._addressOf(item), self._valueOf(localPos,
+        'QPointF'), self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(lastScenePos, 'QPointF'), self._valueOf(globalPos,
+        'QPointF'), modifiers.value, timestamp,
     )
 
   @overload()
@@ -2470,8 +2477,8 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   @overload(NoneType, NoneType)
   def deliverDragEvent(
       self,
-      a0: Optional[QQuickDragGrabber],
-      a1: Optional[QEvent],
+      grabber: Optional[QQuickDragGrabber],
+      event: Optional[QEvent],
   ) -> None:
     """
     Calls Qt's 'void
@@ -2484,11 +2491,11 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickDragGrabber]
+    grabber : Optional[QQuickDragGrabber]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2497,7 +2504,7 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate16deliverDragEventEP17QQuickD'
         'ragGrabberP6QEvent',
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(grabber), self._addressOf(event),
     )
 
   @overload(QContextMenuEvent)
@@ -2549,14 +2556,15 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     """
     Qt's 'void QQuickDeliveryAgentPrivate::deliverToPassiveGrabbers(const
     QList<QPointer<QObject>> &passiveGrabbers, QPointerEvent *pointerEvent)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QPointer<QObject>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickDeliveryAgentPrivate.deliverToPassiveGrabbers' has no cute "
         "function yet. Qt's 'void "
         "QQuickDeliveryAgentPrivate::deliverToPassiveGrabbers(const "
         "QList<QPointer<QObject>> &passiveGrabbers, QPointerEvent "
-        "*pointerEvent)': takes a type Python has no way to hand over yet.")
+        "*pointerEvent)': names 'QList<QPointer<QObject>>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def eventTargets(*__, **_) -> Never:

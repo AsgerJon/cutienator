@@ -15,10 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QVideoFrameTexturesHandles
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtGui import QRhi
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhi = WAIT['QRhi']
 
 
 class DmaBufTextureHandles(QVideoFrameTexturesHandles):
@@ -39,9 +49,10 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::DmaBufTextureHandles yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Every function of Qt's QtMultimediaPrivate::DmaBufTextureHandles that has a
+  ritual and that Python can call so far, 1 name in all: 'textureHandle'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +67,6 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
     destructor: Python removes its C++
     QtMultimediaPrivate::DmaBufTextureHandles by it, and has no other use for
     it.
-  - Qt's 'quint64
-    QtMultimediaPrivate::DmaBufTextureHandles::textureHandle(QRhi &a0, int
-    plane)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -162,3 +170,31 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QRhi, int)
+  def textureHandle(self, a0: QRhi, plane: int) -> int:
+    """
+    Calls Qt's 'quint64
+    QtMultimediaPrivate::DmaBufTextureHandles::textureHandle(QRhi &a0, int
+    plane)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-dmabuftexturehandles.html
+
+    Parameters
+    ----------
+
+    a0 : QRhi
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    plane : int
+      Passed on as it is.
+    """
+    #  quint64 QtMultimediaPrivate::DmaBufTextureHandles::textureHandle(QRhi
+    #      &a0, int plane)
+    return self.uglySide.call(
+        'ritual_ZN19QtMultimediaPrivate20DmaBufTextureHandles13textureHandl'
+        'eER4QRhii',
+        self._addressOf(a0), plane,
+    )

@@ -15,11 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import WAIT
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QGeometryFactory(Qt3DCore.QAbstractFunctor):
@@ -35,17 +38,15 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   -----------
 
   Every function of Qt's Qt3DCore::QGeometryFactory that has a ritual and
-  that Python can call so far, 1 name in all: '__call__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 2 names in all: '__call__', 'equals'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QGeometryFactory::~QGeometryFactory()': the destructor:
     Python never removes a C++ Qt3DCore::QGeometryFactory.
-  - Qt's 'bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'bool operator==(const QGeometryFactory &lhs, const QGeometryFactory
     &rhs)': an operator between other classes, written inside this one.
 
@@ -60,9 +61,6 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QGeometryFactory.
-  - Each name of Qt's Qt3DCore::QGeometryFactory that has no cute function
-    yet, 'equals', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +103,29 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def equals(self, other: QGeometryFactory) -> bool:
+    """
+    Calls Qt's 'bool Qt3DCore::QGeometryFactory::equals(const
+    QGeometryFactory &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qgeometryfactory.html#equals
+
+    Parameters
+    ----------
+
+    other : QGeometryFactory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK8Qt3DCore16QGeometryFactory6equalsERKS0_',
+        self._addressOf(other),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,14 +180,3 @@ class QGeometryFactory(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory
-    &other) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QGeometryFactory.equals' has no cute function yet. Qt's "
-        "'bool Qt3DCore::QGeometryFactory::equals(const QGeometryFactory "
-        "&other) const': takes a type Python has no way to hand over yet.")

@@ -45,15 +45,16 @@ class Q3DCamera(Q3DObject):
   -----------
 
   Every function of Qt's Q3DCamera that has a ritual and that Python can call
-  so far, 30 names in all: 'metaObject', 'tr', 'xRotation', 'setXRotation',
+  so far, 31 names in all: 'metaObject', 'tr', 'xRotation', 'setXRotation',
   'yRotation', 'setYRotation', 'wrapXRotation', 'setWrapXRotation',
-  'wrapYRotation', 'setWrapYRotation', 'cameraPreset', 'setCameraPreset',
-  'zoomLevel', 'setZoomLevel', 'minZoomLevel', 'setMinZoomLevel',
-  'maxZoomLevel', 'setMaxZoomLevel', 'setCameraPosition', 'target',
-  'setTarget', 'xRotationChanged', 'yRotationChanged', 'zoomLevelChanged',
-  'cameraPresetChanged', 'wrapXRotationChanged', 'wrapYRotationChanged',
-  'targetChanged', 'minZoomLevelChanged', 'maxZoomLevelChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'wrapYRotation', 'setWrapYRotation', 'copyValuesFrom', 'cameraPreset',
+  'setCameraPreset', 'zoomLevel', 'setZoomLevel', 'minZoomLevel',
+  'setMinZoomLevel', 'maxZoomLevel', 'setMaxZoomLevel', 'setCameraPosition',
+  'target', 'setTarget', 'xRotationChanged', 'yRotationChanged',
+  'zoomLevelChanged', 'cameraPresetChanged', 'wrapXRotationChanged',
+  'wrapYRotationChanged', 'targetChanged', 'minZoomLevelChanged',
+  'maxZoomLevelChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class Q3DCamera(Q3DObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DCamera::~Q3DCamera()': the destructor: Python never removes a
     C++ Q3DCamera.
-  - Qt's 'void Q3DCamera::copyValuesFrom(const Q3DObject &source)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -551,6 +550,26 @@ class Q3DCamera(Q3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(Q3DObject)
+  def copyValuesFrom(self, source: Q3DObject) -> None:
+    """
+    Calls Qt's 'void Q3DCamera::copyValuesFrom(const Q3DObject &source)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dcamera.html#copyValuesFrom
+
+    Parameters
+    ----------
+
+    source : Q3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Q3DCamera::copyValuesFrom(const Q3DObject &source)
+    self.uglySide.call(
+        'ritual_ZN9Q3DCamera14copyValuesFromERK9Q3DObject',
+        self._addressOf(source),
+    )
 
   @overload(float)
   def xRotationChanged(self, rotation: float) -> None:

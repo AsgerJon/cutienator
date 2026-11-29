@@ -67,48 +67,48 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSortFilterProxyModelHelper::~QSortFilterProxyModelHelper()': the
     destructor: Python never removes a C++ QSortFilterProxyModelHelper.
   - Qt's 'QSet<int> QSortFilterProxyModelHelper::qListToSet(const QList<int>
-    &vector)': takes a type Python has no way to hand over yet.
+    &vector)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void
     QSortFilterProxyModelHelper::build_source_to_proxy_mapping(QList<int>
-    &proxy_to_source, QList<int> &source_to_proxy, int start) const': takes a
-    type Python has no way to hand over yet.
+    &proxy_to_source, QList<int> &source_to_proxy, int start) const': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'void QSortFilterProxyModelHelper::proxy_item_range(const QList<int>
     &source_to_proxy, const QList<int> &source_items, int &proxy_low, int
-    &proxy_high) const': takes a type Python has no way to hand over yet.
+    &proxy_high) const': names 'QList<int>', which has no cute class yet.
   - Qt's 'QModelIndexPairList
     QSortFilterProxyModelHelper::store_persistent_indexes() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QSortFilterProxyModelHelper::update_persistent_indexes(const
-    QModelIndexPairList &source_indexes)': takes a type Python has no way to
-    hand over yet.
+    QModelIndexPairList &source_indexes)': names 'QModelIndexPairList', which
+    has no cute class yet.
   - Qt's 'QSet<int>
     QSortFilterProxyModelHelper::handle_filter_changed(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QModelIndex
-    &source_parent, Direction direction)': takes a type Python has no way to
-    hand over yet.
+    &source_parent, Direction direction)': names 'QList<int>', which has no
+    cute class yet.
   - Qt's 'void QSortFilterProxyModelHelper::insert_source_items(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QList<int>
     &source_items, const QModelIndex &source_parent, Direction direction,
-    bool emit_signal)': takes a type Python has no way to hand over yet.
+    bool emit_signal)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QSortFilterProxyModelHelper::remove_source_items(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QList<int>
     &source_items, const QModelIndex &source_parent, Direction direction,
-    bool emit_signal)': takes a type Python has no way to hand over yet.
+    bool emit_signal)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QSortFilterProxyModelHelper::remove_proxy_interval(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, int proxy_start, int
     proxy_end, const QModelIndex &proxy_parent, Direction direction, bool
-    emit_signal)': takes a type Python has no way to hand over yet.
+    emit_signal)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QList<std::pair<int, int>>
     QSortFilterProxyModelHelper::proxy_intervals_for_source_items(const
     QList<int> &source_to_proxy, const QList<int> &source_items) const':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'QList<std::pair<int, QList<int>>>
     QSortFilterProxyModelHelper::proxy_intervals_for_source_items_to_add(
     const QList<int> &a0, const QList<int> &a1, const QModelIndex &a2,
-    Direction a3) const': takes a type Python has no way to hand over yet.
+    Direction a3) const': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QSortFilterProxyModelHelper::sort_source_rows(QList<int> &a0,
-    const QModelIndex &a1) const': takes a type Python has no way to hand
-    over yet.
+    const QModelIndex &a1) const': names 'QList<int>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -682,7 +682,11 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     return QAbstractProxyModel._cuteAt(address)
 
   @overload(int, QModelIndex)
-  def filterAcceptsRowInternal(self, a0: int, a1: QModelIndex) -> bool:
+  def filterAcceptsRowInternal(
+      self,
+      row: int,
+      sourceIndex: QModelIndex,
+  ) -> bool:
     """
     Calls Qt's 'bool
     QSortFilterProxyModelHelper::filterAcceptsRowInternal(int a0, const
@@ -694,10 +698,10 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    row : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceIndex : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -711,7 +715,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZNK27QSortFilterProxyModelHelper24filterAcceptsRowInt'
           'ernalEiRK11QModelIndex')
     return self._callAs(
-        'QSortFilterProxyModelHelper', ritual, a0, self._valueOf(a1),
+        'QSortFilterProxyModelHelper', ritual,
+        row, self._valueOf(sourceIndex),
     )
 
   @overload(int, QModelIndex)
@@ -747,7 +752,11 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, QModelIndex)
-  def filterAcceptsColumnInternal(self, a0: int, a1: QModelIndex) -> bool:
+  def filterAcceptsColumnInternal(
+      self,
+      row: int,
+      sourceIndex: QModelIndex,
+  ) -> bool:
     """
     Calls Qt's 'bool
     QSortFilterProxyModelHelper::filterAcceptsColumnInternal(int a0, const
@@ -759,10 +768,10 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    row : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceIndex : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -776,7 +785,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZNK27QSortFilterProxyModelHelper27filterAcceptsColumn'
           'InternalEiRK11QModelIndex')
     return self._callAs(
-        'QSortFilterProxyModelHelper', ritual, a0, self._valueOf(a1),
+        'QSortFilterProxyModelHelper', ritual,
+        row, self._valueOf(sourceIndex),
     )
 
   @overload(int, QModelIndex)
@@ -1188,7 +1198,12 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     self._callAs('QSortFilterProxyModelHelper', ritual)
 
   @overload(QModelIndex, int, int)
-  def beginInsertRows(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def beginInsertRows(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
     """
     Calls Qt's 'void QSortFilterProxyModelHelper::beginInsertRows(const
     QModelIndex &a0, int a1, int a2)'.
@@ -1199,14 +1214,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    first : int
       Passed on as it is.
 
-    a2 : int
+    last : int
       Passed on as it is.
     """
     #  void QSortFilterProxyModelHelper::beginInsertRows(const QModelIndex
@@ -1219,11 +1234,17 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN27QSortFilterProxyModelHelper15beginInsertRowsERK11'
           'QModelIndexii')
     self._callAs(
-        'QSortFilterProxyModelHelper', ritual, self._valueOf(a0), a1, a2,
+        'QSortFilterProxyModelHelper', ritual,
+        self._valueOf(parent), first, last,
     )
 
   @overload(QModelIndex, int, int)
-  def beginInsertColumns(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def beginInsertColumns(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
     """
     Calls Qt's 'void QSortFilterProxyModelHelper::beginInsertColumns(const
     QModelIndex &a0, int a1, int a2)'.
@@ -1234,14 +1255,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    first : int
       Passed on as it is.
 
-    a2 : int
+    last : int
       Passed on as it is.
     """
     #  void QSortFilterProxyModelHelper::beginInsertColumns(const QModelIndex
@@ -1254,7 +1275,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN27QSortFilterProxyModelHelper18beginInsertColumnsER'
           'K11QModelIndexii')
     self._callAs(
-        'QSortFilterProxyModelHelper', ritual, self._valueOf(a0), a1, a2,
+        'QSortFilterProxyModelHelper', ritual,
+        self._valueOf(parent), first, last,
     )
 
   def endInsertRows(self) -> None:
@@ -1285,7 +1307,12 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     self._callAs('QSortFilterProxyModelHelper', ritual)
 
   @overload(QModelIndex, int, int)
-  def beginRemoveRows(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def beginRemoveRows(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
     """
     Calls Qt's 'void QSortFilterProxyModelHelper::beginRemoveRows(const
     QModelIndex &a0, int a1, int a2)'.
@@ -1296,14 +1323,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    first : int
       Passed on as it is.
 
-    a2 : int
+    last : int
       Passed on as it is.
     """
     #  void QSortFilterProxyModelHelper::beginRemoveRows(const QModelIndex
@@ -1316,11 +1343,17 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN27QSortFilterProxyModelHelper15beginRemoveRowsERK11'
           'QModelIndexii')
     self._callAs(
-        'QSortFilterProxyModelHelper', ritual, self._valueOf(a0), a1, a2,
+        'QSortFilterProxyModelHelper', ritual,
+        self._valueOf(parent), first, last,
     )
 
   @overload(QModelIndex, int, int)
-  def beginRemoveColumns(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def beginRemoveColumns(
+      self,
+      parent: QModelIndex,
+      first: int,
+      last: int,
+  ) -> None:
     """
     Calls Qt's 'void QSortFilterProxyModelHelper::beginRemoveColumns(const
     QModelIndex &a0, int a1, int a2)'.
@@ -1331,14 +1364,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    first : int
       Passed on as it is.
 
-    a2 : int
+    last : int
       Passed on as it is.
     """
     #  void QSortFilterProxyModelHelper::beginRemoveColumns(const QModelIndex
@@ -1351,7 +1384,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN27QSortFilterProxyModelHelper18beginRemoveColumnsER'
           'K11QModelIndexii')
     self._callAs(
-        'QSortFilterProxyModelHelper', ritual, self._valueOf(a0), a1, a2,
+        'QSortFilterProxyModelHelper', ritual,
+        self._valueOf(parent), first, last,
     )
 
   def endRemoveRows(self) -> None:
@@ -1411,8 +1445,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
   @overload(QList[QModelIndex], QList[QModelIndex])
   def changePersistentIndexList(
       self,
-      a0: QList[QModelIndex],
-      a1: QList[QModelIndex],
+      from_: QList[QModelIndex],
+      to: QList[QModelIndex],
   ) -> None:
     """
     Calls Qt's 'void
@@ -1425,12 +1459,12 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QList[QModelIndex]
+    from_ : QList[QModelIndex]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
 
-    a1 : QList[QModelIndex]
+    to : QList[QModelIndex]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -1441,7 +1475,7 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
         'QSortFilterProxyModelHelper',
         'ritual_ZN27QSortFilterProxyModelHelper25changePersistentIndexListE'
         'RK5QListI11QModelIndexES4_',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(from_), self._valueOf(to),
     )
 
   @staticmethod
@@ -1449,15 +1483,15 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     QSortFilterProxyModelHelper::build_source_to_proxy_mapping(QList<int>
-    &proxy_to_source, QList<int> &source_to_proxy, int start) const': takes a
-    type Python has no way to hand over yet.
+    &proxy_to_source, QList<int> &source_to_proxy, int start) const': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.build_source_to_proxy_mapping' has no "
         "cute function yet. Qt's 'void "
         "QSortFilterProxyModelHelper::build_source_to_proxy_mapping(QList<in"
         "t> &proxy_to_source, QList<int> &source_to_proxy, int start) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def createIndex(*__, **_) -> Never:
@@ -1517,16 +1551,16 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'QSet<int>
     QSortFilterProxyModelHelper::handle_filter_changed(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QModelIndex
-    &source_parent, Direction direction)': takes a type Python has no way to
-    hand over yet.
+    &source_parent, Direction direction)': names 'QList<int>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.handle_filter_changed' has no cute "
         "function yet. Qt's 'QSet<int> "
         "QSortFilterProxyModelHelper::handle_filter_changed(QList<int> "
         "&source_to_proxy, QList<int> &proxy_to_source, const QModelIndex "
-        "&source_parent, Direction direction)': takes a type Python has no "
-        "way to hand over yet.")
+        "&source_parent, Direction direction)': names 'QList<int>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def index_to_iterator(*__, **_) -> Never:
@@ -1551,7 +1585,7 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSortFilterProxyModelHelper::insert_source_items(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QList<int>
     &source_items, const QModelIndex &source_parent, Direction direction,
-    bool emit_signal)': takes a type Python has no way to hand over yet.
+    bool emit_signal)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.insert_source_items' has no cute "
@@ -1559,8 +1593,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
         "QSortFilterProxyModelHelper::insert_source_items(QList<int> "
         "&source_to_proxy, QList<int> &proxy_to_source, const QList<int> "
         "&source_items, const QModelIndex &source_parent, Direction "
-        "direction, bool emit_signal)': takes a type Python has no way to "
-        "hand over yet.")
+        "direction, bool emit_signal)': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def proxy_intervals_for_source_items(*__, **_) -> Never:
@@ -1568,14 +1602,14 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<std::pair<int, int>>
     QSortFilterProxyModelHelper::proxy_intervals_for_source_items(const
     QList<int> &source_to_proxy, const QList<int> &source_items) const':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.proxy_intervals_for_source_items' has "
         "no cute function yet. Qt's 'QList<std::pair<int, int>> "
         "QSortFilterProxyModelHelper::proxy_intervals_for_source_items(const"
         " QList<int> &source_to_proxy, const QList<int> &source_items) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def proxy_intervals_for_source_items_to_add(*__, **_) -> Never:
@@ -1583,7 +1617,7 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<std::pair<int, QList<int>>>
     QSortFilterProxyModelHelper::proxy_intervals_for_source_items_to_add(
     const QList<int> &a0, const QList<int> &a1, const QModelIndex &a2,
-    Direction a3) const': takes a type Python has no way to hand over yet.
+    Direction a3) const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.proxy_intervals_for_source_items_to_ad"
@@ -1591,34 +1625,34 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
         "QList<int>>> "
         "QSortFilterProxyModelHelper::proxy_intervals_for_source_items_to_ad"
         "d(const QList<int> &a0, const QList<int> &a1, const QModelIndex "
-        "&a2, Direction a3) const': takes a type Python has no way to hand "
-        "over yet.")
+        "&a2, Direction a3) const': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def proxy_item_range(*__, **_) -> Never:
     """
     Qt's 'void QSortFilterProxyModelHelper::proxy_item_range(const QList<int>
     &source_to_proxy, const QList<int> &source_items, int &proxy_low, int
-    &proxy_high) const': takes a type Python has no way to hand over yet.
+    &proxy_high) const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.proxy_item_range' has no cute "
         "function yet. Qt's 'void "
         "QSortFilterProxyModelHelper::proxy_item_range(const QList<int> "
         "&source_to_proxy, const QList<int> &source_items, int &proxy_low, "
-        "int &proxy_high) const': takes a type Python has no way to hand "
-        "over yet.")
+        "int &proxy_high) const': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def qListToSet(*__, **_) -> Never:
     """
     Qt's 'QSet<int> QSortFilterProxyModelHelper::qListToSet(const QList<int>
-    &vector)': takes a type Python has no way to hand over yet.
+    &vector)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.qListToSet' has no cute function yet. "
         "Qt's 'QSet<int> QSortFilterProxyModelHelper::qListToSet(const "
-        "QList<int> &vector)': takes a type Python has no way to hand over "
+        "QList<int> &vector)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
@@ -1627,7 +1661,7 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSortFilterProxyModelHelper::remove_proxy_interval(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, int proxy_start, int
     proxy_end, const QModelIndex &proxy_parent, Direction direction, bool
-    emit_signal)': takes a type Python has no way to hand over yet.
+    emit_signal)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.remove_proxy_interval' has no cute "
@@ -1635,8 +1669,8 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
         "QSortFilterProxyModelHelper::remove_proxy_interval(QList<int> "
         "&source_to_proxy, QList<int> &proxy_to_source, int proxy_start, "
         "int proxy_end, const QModelIndex &proxy_parent, Direction "
-        "direction, bool emit_signal)': takes a type Python has no way to "
-        "hand over yet.")
+        "direction, bool emit_signal)': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def remove_source_items(*__, **_) -> Never:
@@ -1644,7 +1678,7 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSortFilterProxyModelHelper::remove_source_items(QList<int>
     &source_to_proxy, QList<int> &proxy_to_source, const QList<int>
     &source_items, const QModelIndex &source_parent, Direction direction,
-    bool emit_signal)': takes a type Python has no way to hand over yet.
+    bool emit_signal)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.remove_source_items' has no cute "
@@ -1652,22 +1686,22 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
         "QSortFilterProxyModelHelper::remove_source_items(QList<int> "
         "&source_to_proxy, QList<int> &proxy_to_source, const QList<int> "
         "&source_items, const QModelIndex &source_parent, Direction "
-        "direction, bool emit_signal)': takes a type Python has no way to "
-        "hand over yet.")
+        "direction, bool emit_signal)': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def sort_source_rows(*__, **_) -> Never:
     """
     Qt's 'void QSortFilterProxyModelHelper::sort_source_rows(QList<int> &a0,
-    const QModelIndex &a1) const': takes a type Python has no way to hand
-    over yet.
+    const QModelIndex &a1) const': names 'QList<int>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.sort_source_rows' has no cute "
         "function yet. Qt's 'void "
         "QSortFilterProxyModelHelper::sort_source_rows(QList<int> &a0, "
-        "const QModelIndex &a1) const': takes a type Python has no way to "
-        "hand over yet.")
+        "const QModelIndex &a1) const': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def store_persistent_indexes(*__, **_) -> Never:
@@ -1686,12 +1720,12 @@ class QSortFilterProxyModelHelper(CuteMixin, metaclass=MetaCute):
   def update_persistent_indexes(*__, **_) -> Never:
     """
     Qt's 'void QSortFilterProxyModelHelper::update_persistent_indexes(const
-    QModelIndexPairList &source_indexes)': takes a type Python has no way to
-    hand over yet.
+    QModelIndexPairList &source_indexes)': names 'QModelIndexPairList', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QSortFilterProxyModelHelper.update_persistent_indexes' has no "
         "cute function yet. Qt's 'void "
         "QSortFilterProxyModelHelper::update_persistent_indexes(const "
-        "QModelIndexPairList &source_indexes)': takes a type Python has no "
-        "way to hand over yet.")
+        "QModelIndexPairList &source_indexes)': names "
+        "'QModelIndexPairList', which has no cute class yet.")

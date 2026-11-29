@@ -12,6 +12,7 @@ QFontEngineMulti binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QStringList
 from . import QFontEngine, QTextItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QChar, QLatin1String
   from . import QFixed, QFixedPoint, QFontVariableAxis, QGlyphLayout, QImage
@@ -55,12 +56,13 @@ class QFontEngineMulti(QFontEngine):
   -----------
 
   Every function of Qt's QFontEngineMulti that has a ritual and that Python
-  can call so far, 34 names in all: 'glyphCount', 'glyphIndex',
-  'boundingBox', 'recalcAdvances', 'doKerning', 'addOutlineToPath',
-  'emSquareSize', 'ascent', 'capHeight', 'descent', 'leading', 'xHeight',
-  'averageCharWidth', 'alphaMapForGlyph', 'alphaRGBMapForGlyph',
-  'lineThickness', 'underlinePosition', 'maxCharWidth', 'minLeftBearing',
-  'minRightBearing', 'variableAxes', 'canRender', 'glyphName', 'findGlyph',
+  can call so far, 36 names in all: 'glyphCount', 'glyphIndex',
+  'stringToCMap', 'boundingBox', 'recalcAdvances', 'doKerning',
+  'addOutlineToPath', 'getGlyphBearings', 'emSquareSize', 'ascent',
+  'capHeight', 'descent', 'leading', 'xHeight', 'averageCharWidth',
+  'alphaMapForGlyph', 'alphaRGBMapForGlyph', 'lineThickness',
+  'underlinePosition', 'maxCharWidth', 'minLeftBearing', 'minRightBearing',
+  'variableAxes', 'canRender', 'glyphName', 'findGlyph',
   'fallbackFamilyCount', 'fallbackFamilyAt', 'setFallbackFamiliesList',
   'highByte', 'engine', 'ensureEngineAt', 'createMultiFontEngine',
   'ensureFallbackFamiliesQueried', 'shouldLoadFontEngineForCharacter',
@@ -71,12 +73,6 @@ class QFontEngineMulti(QFontEngine):
 
   - Qt's 'QFontEngineMulti::~QFontEngineMulti()': the destructor: Python
     never removes a C++ QFontEngineMulti.
-  - Qt's 'int QFontEngineMulti::stringToCMap(const QChar *str, int len,
-    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const': takes a
-    number to change where it is.
-  - Qt's 'void QFontEngineMulti::getGlyphBearings(glyph_t glyph, qreal
-    *leftBearing, qreal *rightBearing)': takes a number to change where it
-    is.
 
   What to expect
   --------------
@@ -233,6 +229,57 @@ class QFontEngineMulti(QFontEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QFontEngineMulti10glyphIndexEj'
     return self.uglySide.call(ritual, ucs4)
+
+  @overload(QChar, int, QGlyphLayout, QFontEngine.ShaperFlags)
+  @overload(QChar, int, NoneType, QFontEngine.ShaperFlags)
+  @overload(NoneType, int, QGlyphLayout, QFontEngine.ShaperFlags)
+  @overload(NoneType, int, NoneType, QFontEngine.ShaperFlags)
+  def stringToCMap(
+      self,
+      str: Optional[QChar],
+      len: int,
+      glyphs: Optional[QGlyphLayout],
+      flags: QFontEngine.ShaperFlags,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QFontEngineMulti::stringToCMap(const QChar *str, int len,
+    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontenginemulti.html#stringToCMap
+
+    Parameters
+    ----------
+
+    str : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    glyphs : Optional[QGlyphLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : QFontEngine.ShaperFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'nglyphs'.
+    """
+    #  int QFontEngineMulti::stringToCMap(const QChar *str, int len,
+    #      QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const
+    nglyphs = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK16QFontEngineMulti12stringToCMapEPK5QChariP12QGlyphLayou'
+        'tPi6QFlagsIN11QFontEngine10ShaperFlagEE',
+        self._addressOf(str), len, self._addressOf(glyphs, 'QGlyphLayout'),
+        ctypes.addressof(nglyphs), flags.value,
+    )
+    return given, nglyphs.value
 
   def emSquareSize(self) -> QFixed:
     """
@@ -801,8 +848,8 @@ class QFontEngineMulti(QFontEngine):
   @overload(NoneType, QFontEngine.ShaperFlags)
   def recalcAdvances(
       self,
-      a0: Optional[QGlyphLayout],
-      a1: QFontEngine.ShaperFlags,
+      glyphs: Optional[QGlyphLayout],
+      flags: QFontEngine.ShaperFlags,
   ) -> None:
     """
     Calls Qt's 'void QFontEngineMulti::recalcAdvances(QGlyphLayout *a0,
@@ -814,11 +861,11 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : Optional[QGlyphLayout]
+    glyphs : Optional[QGlyphLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QFontEngine.ShaperFlags
+    flags : QFontEngine.ShaperFlags
       Passed on as its number.
     """
     #  void QFontEngineMulti::recalcAdvances(QGlyphLayout *a0, ShaperFlags
@@ -830,14 +877,16 @@ class QFontEngineMulti(QFontEngine):
       ritual = (
           'ritual_own_ZNK16QFontEngineMulti14recalcAdvancesEP12QGlyphLayout'
           '6QFlagsIN11QFontEngine10ShaperFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QGlyphLayout'), a1.value)
+    self.uglySide.call(
+        ritual, self._addressOf(glyphs, 'QGlyphLayout'), flags.value,
+    )
 
   @overload(QGlyphLayout, QFontEngine.ShaperFlags)
   @overload(NoneType, QFontEngine.ShaperFlags)
   def doKerning(
       self,
-      a0: Optional[QGlyphLayout],
-      a1: QFontEngine.ShaperFlags,
+      glyphs: Optional[QGlyphLayout],
+      flags: QFontEngine.ShaperFlags,
   ) -> None:
     """
     Calls Qt's 'void QFontEngineMulti::doKerning(QGlyphLayout *a0,
@@ -848,11 +897,11 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : Optional[QGlyphLayout]
+    glyphs : Optional[QGlyphLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QFontEngine.ShaperFlags
+    flags : QFontEngine.ShaperFlags
       Passed on as its number.
     """
     #  void QFontEngineMulti::doKerning(QGlyphLayout *a0, ShaperFlags a1)
@@ -864,16 +913,18 @@ class QFontEngineMulti(QFontEngine):
       ritual = (
           'ritual_own_ZNK16QFontEngineMulti9doKerningEP12QGlyphLayout6QFlag'
           'sIN11QFontEngine10ShaperFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QGlyphLayout'), a1.value)
+    self.uglySide.call(
+        ritual, self._addressOf(glyphs, 'QGlyphLayout'), flags.value,
+    )
 
   @overload(float, float, QGlyphLayout, QPainterPath, QTextItem.RenderFlags)
   @overload(float, float, QGlyphLayout, NoneType, QTextItem.RenderFlags)
   def addOutlineToPath(
       self,
-      a0: float,
-      a1: float,
-      a2: QGlyphLayout,
-      a3: Optional[QPainterPath],
+      x: float,
+      y: float,
+      glyphs: QGlyphLayout,
+      path: Optional[QPainterPath],
       flags: QTextItem.RenderFlags,
   ) -> None:
     """
@@ -886,17 +937,17 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
 
-    a1 : float
+    y : float
       Passed on as it is.
 
-    a2 : QGlyphLayout
+    glyphs : QGlyphLayout
       Passed on as a value: Qt reads the C++ QGlyphLayout, which stays
       Python's own.
 
-    a3 : Optional[QPainterPath]
+    path : Optional[QPainterPath]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -914,12 +965,43 @@ class QFontEngineMulti(QFontEngine):
           'youtP12QPainterPath6QFlagsIN9QTextItem10RenderFlagEE')
     self.uglySide.call(
         ritual,
-        a0, a1, self._valueOf(a2, 'QGlyphLayout'), self._addressOf(a3),
+        x, y, self._valueOf(glyphs, 'QGlyphLayout'), self._addressOf(path),
         flags.value,
     )
 
   @overload(int)
-  def alphaMapForGlyph(self, a0: int) -> QImage:
+  def getGlyphBearings(self, glyph: int) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QFontEngineMulti::getGlyphBearings(glyph_t glyph, qreal
+    *leftBearing, qreal *rightBearing)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontenginemulti.html#getGlyphBearings
+
+    Parameters
+    ----------
+
+    glyph : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'leftBearing' and 'rightBearing', in that order.
+    """
+    #  void QFontEngineMulti::getGlyphBearings(glyph_t glyph, qreal
+    #      *leftBearing, qreal *rightBearing)
+    leftBearing = ctypes.c_double()
+    rightBearing = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN16QFontEngineMulti16getGlyphBearingsEjPdS0_',
+        glyph, ctypes.addressof(leftBearing), ctypes.addressof(rightBearing),
+    )
+    return leftBearing.value, rightBearing.value
+
+  @overload(int)
+  def alphaMapForGlyph(self, glyph: int) -> QImage:
     """
     Calls Qt's 'QImage QFontEngineMulti::alphaMapForGlyph(glyph_t a0)'.
 
@@ -929,7 +1011,7 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     Returns
@@ -942,7 +1024,7 @@ class QFontEngineMulti(QFontEngine):
     ritual = 'ritual_ZN16QFontEngineMulti16alphaMapForGlyphEj'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QFontEngineMulti16alphaMapForGlyphEj'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, glyph)
     from . import QImage
     return QImage._cuteOwning(address)
 
@@ -989,7 +1071,7 @@ class QFontEngineMulti(QFontEngine):
     return QImage._cuteOwning(address)
 
   @overload(int, QTransform)
-  def alphaMapForGlyph(self, a0: int, t: QTransform) -> QImage:
+  def alphaMapForGlyph(self, glyph: int, t: QTransform) -> QImage:
     """
     Calls Qt's 'QImage QFontEngineMulti::alphaMapForGlyph(glyph_t a0, const
     QTransform &t)'.
@@ -1000,7 +1082,7 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     t : QTransform
@@ -1020,14 +1102,14 @@ class QFontEngineMulti(QFontEngine):
       ritual = (
           'ritual_own_ZN16QFontEngineMulti16alphaMapForGlyphEjRK10QTransfor'
           'm')
-    address = self.uglySide.call(ritual, a0, self._valueOf(t))
+    address = self.uglySide.call(ritual, glyph, self._valueOf(t))
     from . import QImage
     return QImage._cuteOwning(address)
 
   @overload(int, QFixedPoint, QTransform)
   def alphaMapForGlyph(
       self,
-      a0: int,
+      glyph: int,
       subPixelPosition: QFixedPoint,
       t: QTransform,
   ) -> QImage:
@@ -1041,7 +1123,7 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     subPixelPosition : QFixedPoint
@@ -1068,7 +1150,7 @@ class QFontEngineMulti(QFontEngine):
           'ritual_own_ZN16QFontEngineMulti16alphaMapForGlyphEjRK11QFixedPoi'
           'ntRK10QTransform')
     address = self.uglySide.call(
-        ritual, a0, self._valueOf(subPixelPosition), self._valueOf(t),
+        ritual, glyph, self._valueOf(subPixelPosition), self._valueOf(t),
     )
     from . import QImage
     return QImage._cuteOwning(address)
@@ -1076,7 +1158,7 @@ class QFontEngineMulti(QFontEngine):
   @overload(int, QFixedPoint, QTransform)
   def alphaRGBMapForGlyph(
       self,
-      a0: int,
+      glyph: int,
       subPixelPosition: QFixedPoint,
       t: QTransform,
   ) -> QImage:
@@ -1090,7 +1172,7 @@ class QFontEngineMulti(QFontEngine):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     subPixelPosition : QFixedPoint
@@ -1117,7 +1199,7 @@ class QFontEngineMulti(QFontEngine):
           'ritual_own_ZN16QFontEngineMulti19alphaRGBMapForGlyphEjRK11QFixed'
           'PointRK10QTransform')
     address = self.uglySide.call(
-        ritual, a0, self._valueOf(subPixelPosition), self._valueOf(t),
+        ritual, glyph, self._valueOf(subPixelPosition), self._valueOf(t),
     )
     from . import QImage
     return QImage._cuteOwning(address)

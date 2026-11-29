@@ -22,14 +22,16 @@ from ..occult import Rituals
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QTextStream
   from . import QDomDocumentPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
+  QTextStream = WAIT['QTextStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,27 +51,21 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomNodePrivate that has a ritual and that Python
-  can call so far, 32 names in all: 'nodeName', 'nodeValue', 'setNodeValue',
+  can call so far, 35 names in all: 'nodeName', 'nodeValue', 'setNodeValue',
   'ownerDocument', 'setOwnerDocument', 'insertBefore', 'insertAfter',
   'replaceChild', 'removeChild', 'appendChild', 'namedItem', 'cloneNode',
   'normalize', 'clear', 'parent', 'setParent', 'setNoParent', 'isAttr',
   'isCDATASection', 'isDocumentFragment', 'isDocument', 'isDocumentType',
   'isElement', 'isEntityReference', 'isText', 'isEntity', 'isNotation',
   'isProcessingInstruction', 'isCharacterData', 'isComment', 'nodeType',
-  'setLocation'. It can be made from Python, in 2 ways; see '__init__'.
+  'saveSubTree', 'save', 'afterSave', 'setLocation'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDomNodePrivate::~QDomNodePrivate()': the destructor: Python
     removes its C++ QDomNodePrivate by it, and has no other use for it.
-  - Qt's 'void QDomNodePrivate::saveSubTree(const QDomNodePrivate *n,
-    QTextStream &s, int depth, int indent) const': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -83,9 +79,6 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDomNodePrivate back gives a copy the ritual made for
     Python, in a new cute QDomNodePrivate.
-  - Each name of Qt's QDomNodePrivate that has no cute function yet,
-    'afterSave', 'save', 'saveSubTree', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +92,12 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNodePrivate'
+
+  #  What C++ makes a QDomNodePrivate of, unasked, where a QDomNodePrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDomNodePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomDocumentPrivate',)
 
   #  A C++ QDomNodePrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -903,37 +902,95 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN15QDomNodePrivate5clearEv'
     self.uglySide.call(ritual)
 
-  @staticmethod
-  def afterSave(*__, **_) -> Never:
+  @overload(THIS, QTextStream, int, int)
+  @overload(NoneType, QTextStream, int, int)
+  def saveSubTree(
+      self,
+      n: Optional[QDomNodePrivate],
+      s: QTextStream,
+      depth: int,
+      indent: int,
+  ) -> None:
     """
-    Qt's 'void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDomNodePrivate.afterSave' has no cute function yet. Qt's 'void "
-        "QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2) "
-        "const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QDomNodePrivate::saveSubTree(const QDomNodePrivate *n,
+    QTextStream &s, int depth, int indent) const'.
 
-  @staticmethod
-  def save(*__, **_) -> Never:
-    """
-    Qt's 'void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDomNodePrivate.save' has no cute function yet. Qt's 'void "
-        "QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const': "
-        "takes a type Python has no way to hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodeprivate.html#saveSubTree
 
-  @staticmethod
-  def saveSubTree(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    n : Optional[QDomNodePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    depth : int
+      Passed on as it is.
+
+    indent : int
+      Passed on as it is.
     """
-    Qt's 'void QDomNodePrivate::saveSubTree(const QDomNodePrivate *n,
-    QTextStream &s, int depth, int indent) const': takes a type Python has no
-    way to hand over yet.
+    #  void QDomNodePrivate::saveSubTree(const QDomNodePrivate *n,
+    #      QTextStream &s, int depth, int indent) const
+    self.uglySide.call(
+        'ritual_ZNK15QDomNodePrivate11saveSubTreeEPKS_R11QTextStreamii',
+        self._addressOf(n), self._addressOf(s), depth, indent,
+    )
+
+  @overload(QTextStream, int, int)
+  def save(self, a0: QTextStream, a1: int, a2: int) -> None:
     """
-    raise NotImplementedError(
-        "'QDomNodePrivate.saveSubTree' has no cute function yet. Qt's 'void "
-        "QDomNodePrivate::saveSubTree(const QDomNodePrivate *n, QTextStream "
-        "&s, int depth, int indent) const': takes a type Python has no way "
-        "to hand over yet.")
+    Calls Qt's 'void QDomNodePrivate::save(QTextStream &a0, int a1, int a2)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodeprivate.html#save
+
+    Parameters
+    ----------
+
+    a0 : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : int
+      Passed on as it is.
+
+    a2 : int
+      Passed on as it is.
+    """
+    #  void QDomNodePrivate::save(QTextStream &a0, int a1, int a2) const
+    self.uglySide.call(
+        'ritual_ZNK15QDomNodePrivate4saveER11QTextStreamii',
+        self._addressOf(a0), a1, a2,
+    )
+
+  @overload(QTextStream, int, int)
+  def afterSave(self, s: QTextStream, depth: int, indent: int) -> None:
+    """
+    Calls Qt's 'void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int
+    a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnodeprivate.html#afterSave
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    depth : int
+      Passed on as it is.
+
+    indent : int
+      Passed on as it is.
+    """
+    #  void QDomNodePrivate::afterSave(QTextStream &a0, int a1, int a2) const
+    self.uglySide.call(
+        'ritual_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii',
+        self._addressOf(s), depth, indent,
+    )

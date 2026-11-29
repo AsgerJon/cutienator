@@ -127,6 +127,12 @@ class QQuickQuaternionValueType(QQuaternion):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickQuaternionValueType'
 
+  #  What C++ makes a QQuickQuaternionValueType of, unasked, where a
+  #  QQuickQuaternionValueType is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickQuaternionValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuaternion',)
+
   #  Qt's '~QQuickQuaternionValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickQuaternionValueType behind a cute one, and
   #  removes it by this ritual.
@@ -535,7 +541,7 @@ class QQuickQuaternionValueType(QQuaternion):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setScalar(self, a0: float) -> None:
+  def setScalar(self, scalar: float) -> None:
     """
     Calls Qt's 'void QQuickQuaternionValueType::setScalar(qreal a0)'.
 
@@ -545,16 +551,16 @@ class QQuickQuaternionValueType(QQuaternion):
     Parameters
     ----------
 
-    a0 : float
+    scalar : float
       Passed on as it is.
     """
     #  void QQuickQuaternionValueType::setScalar(qreal a0)
     self.uglySide.call(
-        'ritual_ZN25QQuickQuaternionValueType9setScalarEd', a0,
+        'ritual_ZN25QQuickQuaternionValueType9setScalarEd', scalar,
     )
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQuickQuaternionValueType::setX(qreal a0)'.
 
@@ -564,14 +570,14 @@ class QQuickQuaternionValueType(QQuaternion):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQuickQuaternionValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQuickQuaternionValueType::setY(qreal a0)'.
 
@@ -581,14 +587,14 @@ class QQuickQuaternionValueType(QQuaternion):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQuickQuaternionValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setYEd', y)
 
   @overload(float)
-  def setZ(self, a0: float) -> None:
+  def setZ(self, z: float) -> None:
     """
     Calls Qt's 'void QQuickQuaternionValueType::setZ(qreal a0)'.
 
@@ -598,11 +604,11 @@ class QQuickQuaternionValueType(QQuaternion):
     Parameters
     ----------
 
-    a0 : float
+    z : float
       Passed on as it is.
     """
     #  void QQuickQuaternionValueType::setZ(qreal a0)
-    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setZEd', a0)
+    self.uglySide.call('ritual_ZN25QQuickQuaternionValueType4setZEd', z)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

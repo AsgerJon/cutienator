@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -33,14 +34,11 @@ class QPlatformSurfaceEvent(QEvent):
 
   Every function of Qt's QPlatformSurfaceEvent that has a ritual and that
   Python can call so far, 2 names in all: 'clone', 'surfaceEventType'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
-    QPlatformSurfaceEvent &a0)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QPlatformSurfaceEvent &QPlatformSurfaceEvent::operator=(const
     QPlatformSurfaceEvent &other)': assignment: Python binds a name and has
     no operator for it.
@@ -162,6 +160,30 @@ class QPlatformSurfaceEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, surfaceEventType: QPlatformSurfaceEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformSurfaceEvent::QPlatformSurfaceEvent(const QPlatformSurfaceEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsurfaceevent.html#QPlatformSurfaceEvent
+
+    Parameters
+    ----------
+
+    surfaceEventType : QPlatformSurfaceEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
+    #      QPlatformSurfaceEvent &a0)
+    self._noteCreation(QPlatformSurfaceEvent, lambda: Rituals.call(
+        'ritual_ZN21QPlatformSurfaceEventC1ERKS_',
+        self._addressOf(surfaceEventType),
+    ))
 
   @overload(SurfaceEventType)
   def __init__(self, surfaceEventType: SurfaceEventType) -> None:

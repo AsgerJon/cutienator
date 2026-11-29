@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoSatelliteInfo = WAIT['QGeoSatelliteInfo']
+  QGeoSatelliteInfoSourcePrivate = WAIT['QGeoSatelliteInfoSourcePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +52,7 @@ class QGeoSatelliteInfoSource(QObject):
   'setUpdateInterval', 'updateInterval', 'minimumUpdateInterval', 'error',
   'setBackendProperty', 'backendProperty', 'startUpdates', 'stopUpdates',
   'requestUpdate', 'satellitesInViewUpdated', 'satellitesInUseUpdated',
-  'errorOccurred', 'd_func'. It can be made from Python, in 1 way; see
+  'errorOccurred', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -65,9 +66,6 @@ class QGeoSatelliteInfoSource(QObject):
     destructor: Python never removes a C++ QGeoSatelliteInfoSource.
   - Qt's 'QBindable<int> QGeoSatelliteInfoSource::bindableUpdateInterval()':
     gives a type Python has no way to take yet.
-  - Qt's 'QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
-    QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QGeoSatelliteInfoSourcePrivate
     *QGeoSatelliteInfoSource::d_func() const': takes in Python what
     'QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()'
@@ -635,6 +633,41 @@ class QGeoSatelliteInfoSource(QObject):
     self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.call(
         'ritual_ZN23QGeoSatelliteInfoSourceC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QGeoSatelliteInfoSourcePrivate, QObject)
+  @overload(QGeoSatelliteInfoSourcePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGeoSatelliteInfoSourcePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
+    QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfosource.html
+
+    Parameters
+    ----------
+
+    dd : QGeoSatelliteInfoSourcePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGeoSatelliteInfoSource::QGeoSatelliteInfoSource(
+    #      QGeoSatelliteInfoSourcePrivate &dd, QObject *parent)
+    self._noteCreation(QGeoSatelliteInfoSource, lambda: Rituals.call(
+        'ritual_ZN23QGeoSatelliteInfoSourceC1ER30QGeoSatelliteInfoSourcePri'
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

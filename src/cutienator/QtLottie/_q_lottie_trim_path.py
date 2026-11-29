@@ -24,6 +24,7 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QPainterPath
 else:
@@ -31,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
   QPainterPath = WAIT['QPainterPath']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,15 +56,14 @@ class QLottieTrimPath(QLottieShape):
   -----------
 
   Every function of Qt's QLottieTrimPath that has a ritual and that Python
-  can call so far, 10 names in all: 'clone', 'parse', 'updateProperties',
-  'acceptsTrim', 'applyTrim', 'start', 'end', 'offset', 'isParallel', 'trim'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 11 names in all: 'clone', 'parse', 'updateProperties',
+  'render', 'acceptsTrim', 'applyTrim', 'start', 'end', 'offset',
+  'isParallel', 'trim'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieTrimPath::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieProperty<qreal> QLottieTrimPath::startProperty() const':
     gives a type Python has no way to take yet.
   - Qt's 'QLottieProperty<qreal> QLottieTrimPath::endProperty() const': gives
@@ -106,6 +107,12 @@ class QLottieTrimPath(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieTrimPath'
+
+  #  What C++ makes a QLottieTrimPath of, unasked, where a QLottieTrimPath is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieTrimPath is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieTrimPath Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -347,6 +354,27 @@ class QLottieTrimPath(QLottieShape):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QLottieTrimPath16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieTrimPath::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottietrimpath.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieTrimPath::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK15QLottieTrimPath6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @overload(THIS)
   def applyTrim(self, trimmer: QLottieTrimPath) -> None:

@@ -41,8 +41,8 @@ class QRenderPass(Qt3DCore.QNode):
   Python can call so far, 12 names in all: 'metaObject', 'tr',
   'shaderProgram', 'addFilterKey', 'removeFilterKey', 'addRenderState',
   'removeRenderState', 'addParameter', 'removeParameter', 'setShaderProgram',
-  'shaderProgramChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'shaderProgramChanged', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QRenderPass(Qt3DCore.QNode):
     const': gives a type Python has no way to take yet.
   - Qt's 'QList<QParameter *> Qt3DRender::QRenderPass::parameters() const':
     gives a type Python has no way to take yet.
-  - Qt's 'Qt3DRender::QRenderPass::QRenderPass(QRenderPassPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QRenderPassPrivate *Qt3DRender::QRenderPass::d_func() const':
     takes in Python what 'QRenderPassPrivate
     *Qt3DRender::QRenderPass::d_func()' takes.
@@ -273,6 +270,41 @@ class QRenderPass(Qt3DCore.QNode):
     self._noteCreation(QRenderPass, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender11QRenderPassC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QRenderPassPrivate'])
+  @overload(WAIT['Qt3DRender.QRenderPassPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QRenderPassPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QRenderPassPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderPass::QRenderPass(QRenderPassPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpass.html#QRenderPass
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QRenderPassPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QRenderPass::QRenderPass(QRenderPassPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QRenderPass, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QRenderPassC1ERNS_18QRenderPassPrivateEPN8Q'
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

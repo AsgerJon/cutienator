@@ -82,8 +82,9 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     QtVirtualKeyboard::InputMethod::patternRecognitionModes() const': gives a
     type Python has no way to take yet.
   - Qt's 'bool QtVirtualKeyboard::InputMethod::reselect(int cursorPosition,
-    const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)': takes
-    a type Python has no way to hand over yet.
+    const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)': names
+    'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
+    yet.
 
   What has no ritual
   ------------------

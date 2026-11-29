@@ -40,7 +40,8 @@ class IconTiler(QMdi.Rearranger):
   ------------------------------------------
 
   - Qt's 'void QMdi::IconTiler::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': takes a type Python has no way to hand over yet.
+    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
+    yet.
   - Qt's 'QMdi::IconTiler::~IconTiler()': the destructor: Python removes its
     C++ QMdi::IconTiler by it, and has no other use for it.
 

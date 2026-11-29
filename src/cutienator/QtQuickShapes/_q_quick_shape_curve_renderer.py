@@ -12,6 +12,7 @@ QQuickShapeCurveRenderer binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -65,14 +66,15 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeCurveRenderer that has a ritual and that
-  Python can call so far, 24 names in all: 'setPath', 'setStrokeColor',
-  'setStrokeWidth', 'setCosmeticStroke', 'setFillColor', 'setFillRule',
-  'setJoinStyle', 'setCapStyle', 'setFillGradient', 'setStrokeGradient',
-  'setFillTextureProvider', 'setFillTransform', 'endSync', 'flags',
-  'handleSceneChange', 'updateNode', 'setRootNode', 'clearNodeReferences',
-  'debugVisualization', 'setDebugVisualization', 'maybeUpdateAsyncItem',
-  'addFillNodes', 'addTriangulatingStrokerNodes', 'addCurveStrokeNodes'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 25 names in all: 'beginSync', 'setPath',
+  'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
+  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setFillGradient',
+  'setStrokeGradient', 'setFillTextureProvider', 'setFillTransform',
+  'endSync', 'flags', 'handleSceneChange', 'updateNode', 'setRootNode',
+  'clearNodeReferences', 'debugVisualization', 'setDebugVisualization',
+  'maybeUpdateAsyncItem', 'addFillNodes', 'addTriangulatingStrokerNodes',
+  'addCurveStrokeNodes'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +82,10 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeCurveRenderer::~QQuickShapeCurveRenderer()': the
     destructor: Python removes its C++ QQuickShapeCurveRenderer by it, and
     has no other use for it.
-  - Qt's 'void QQuickShapeCurveRenderer::beginSync(int totalCount, bool
-    *countChanged)': takes a number to change where it is.
   - Qt's 'void QQuickShapeCurveRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
+    class yet.
   - Qt's 'void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void *)
     a0, void *a1)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData *pathData)':
@@ -291,6 +291,12 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeCurveRenderer'
+
+  #  What C++ makes a QQuickShapeCurveRenderer of, unasked, where a
+  #  QQuickShapeCurveRenderer is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickShapeCurveRenderer is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickShapeCurveRenderer Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -796,6 +802,36 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def beginSync(self, totalCount: int) -> bool:
+    """
+    Calls Qt's 'void QQuickShapeCurveRenderer::beginSync(int totalCount, bool
+    *countChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#beginSync
+
+    Parameters
+    ----------
+
+    totalCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'countChanged', in that order.
+    """
+    #  void QQuickShapeCurveRenderer::beginSync(int totalCount, bool
+    #      *countChanged)
+    countChanged = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN24QQuickShapeCurveRenderer9beginSyncEiPb',
+        totalCount, ctypes.addressof(countChanged),
+    )
+    return countChanged.value
 
   @overload(bool)
   def endSync(self, async_: bool) -> None:

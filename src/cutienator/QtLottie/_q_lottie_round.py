@@ -24,12 +24,14 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,15 +54,13 @@ class QLottieRound(QLottieShape):
   -----------
 
   Every function of Qt's QLottieRound that has a ritual and that Python can
-  call so far, 6 names in all: 'clone', 'parse', 'updateProperties',
-  'acceptsTrim', 'position', 'radius'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 7 names in all: 'clone', 'parse', 'updateProperties',
+  'render', 'acceptsTrim', 'position', 'radius'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieRound::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QLottieRound::~QLottieRound()': the destructor: Python removes its
     C++ QLottieRound by it, and has no other use for it.
 
@@ -89,6 +89,12 @@ class QLottieRound(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieRound'
+
+  #  What C++ makes a QLottieRound of, unasked, where a QLottieRound is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieRound is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieRound Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -285,3 +291,23 @@ class QLottieRound(QLottieShape):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLottieRound16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieRound::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottieround.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieRound::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieRound6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )

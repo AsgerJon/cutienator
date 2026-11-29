@@ -45,7 +45,7 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   - Qt's 'QSvgAnimatedPropertyFloat::~QSvgAnimatedPropertyFloat()': the
     destructor: Python never removes a C++ QSvgAnimatedPropertyFloat.
   - Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal>
-    &values)': takes a type Python has no way to hand over yet.
+    &values)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> QSvgAnimatedPropertyFloat::values() const': gives a
     type Python has no way to take yet.
 
@@ -76,6 +76,12 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgAnimatedPropertyFloat'
+
+  #  What C++ makes a QSvgAnimatedPropertyFloat of, unasked, where a
+  #  QSvgAnimatedPropertyFloat is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSvgAnimatedPropertyFloat is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  A C++ QSvgAnimatedPropertyFloat Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -200,12 +206,12 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   def setValues(*__, **_) -> Never:
     """
     Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal>
-    &values)': takes a type Python has no way to hand over yet.
+    &values)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgAnimatedPropertyFloat.setValues' has no cute function yet. "
         "Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal> "
-        "&values)': takes a type Python has no way to hand over yet.")
+        "&values)': names 'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def values(*__, **_) -> Never:

@@ -156,11 +156,11 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   - Qt's 'void QQuickGraphsSurface::addSliceModel(SurfaceModel *model)':
     names 'QQuickGraphsSurface::SurfaceModel', which has no cute class yet.
   - Qt's 'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
-    QSurfaceDataArray &array)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
+    class yet.
   - Qt's 'QVector3D QQuickGraphsSurface::triangleIntersection(QVector3D
-    origin, QVector3D dir, const std::array<QVector3D, 3> &triangle)': takes
-    a type Python has no way to hand over yet.
+    origin, QVector3D dir, const std::array<QVector3D, 3> &triangle)': names
+    'std::array<QVector3D, 3>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -2821,28 +2821,28 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   def removeNaNRows(*__, **_) -> Never:
     """
     Qt's 'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
-    QSurfaceDataArray &array)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsSurface.removeNaNRows' has no cute function yet. Qt's "
         "'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const "
-        "QSurfaceDataArray &array)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has "
+        "no cute class yet.")
 
   @staticmethod
   def triangleIntersection(*__, **_) -> Never:
     """
     Qt's 'QVector3D QQuickGraphsSurface::triangleIntersection(QVector3D
-    origin, QVector3D dir, const std::array<QVector3D, 3> &triangle)': takes
-    a type Python has no way to hand over yet.
+    origin, QVector3D dir, const std::array<QVector3D, 3> &triangle)': names
+    'std::array<QVector3D, 3>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsSurface.triangleIntersection' has no cute function "
         "yet. Qt's 'QVector3D "
         "QQuickGraphsSurface::triangleIntersection(QVector3D origin, "
-        "QVector3D dir, const std::array<QVector3D, 3> &triangle)': takes a "
-        "type Python has no way to hand over yet.")
+        "QVector3D dir, const std::array<QVector3D, 3> &triangle)': names "
+        "'std::array<QVector3D, 3>', which has no cute class yet.")
 
   @staticmethod
   def updateFill(*__, **_) -> Never:

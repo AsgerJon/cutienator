@@ -142,17 +142,17 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     const QString &type) const': takes a type Python has no way to hand over
     yet.
   - Qt's 'bool QQmlJSTypePropagator::canConvertFromTo(QQmlJSRegisterContent
-    from, const QQmlJSScope::ConstPtr &to)': takes a type Python has no way
-    to hand over yet.
+    from, const QQmlJSScope::ConstPtr &to)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSMetaMethod QQmlJSTypePropagator::bestMatchForCall(const
     QList<QQmlJSMetaMethod> &methods, int argc, int argv, QStringList
     *errors)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QQmlJSTypePropagator::addReadRegister(int index, const
-    QQmlJSScope::ConstPtr &convertTo)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &convertTo)': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'void QQmlJSTypePropagator::addReadAccumulator(const
-    QQmlJSScope::ConstPtr &convertTo)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &convertTo)': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
 
   What to expect
   --------------

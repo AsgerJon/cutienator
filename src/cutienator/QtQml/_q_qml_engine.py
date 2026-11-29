@@ -31,6 +31,7 @@ else:
   QEvent = WAIT['QEvent']
   QMetaProperty = WAIT['QMetaProperty']
   QQmlContext = WAIT['QQmlContext']
+  QQmlEnginePrivate = WAIT['QQmlEnginePrivate']
   QQmlError = WAIT['QQmlError']
   QQmlImageProviderBase = WAIT['QQmlImageProviderBase']
   QQmlIncubationController = WAIT['QQmlIncubationController']
@@ -69,7 +70,8 @@ class QQmlEngine(QJSEngine):
   'markCurrentFunctionAsTranslationBinding', 'setExternalSingletonInstance',
   'captureProperty', 'retranslate', 'offlineStoragePathChanged',
   'contextForObject', 'setContextForObject', 'event', 'quit', 'exit',
-  'warnings', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'warnings', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,8 +85,6 @@ class QQmlEngine(QJSEngine):
   - Qt's 'bool QQmlEngine::importPlugin(const QString &filePath, const
     QString &uri, QList<QQmlError> *errors)': names 'QList<QQmlError>', which
     has no cute class yet.
-  - Qt's 'QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QQmlEnginePrivate *QQmlEngine::d_func() const': takes in
     Python what 'QQmlEnginePrivate *QQmlEngine::d_func()' takes.
 
@@ -160,7 +160,7 @@ class QQmlEngine(QJSEngine):
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def contextForObject(a0: Optional[QObject]) -> Optional[QQmlContext]:
+  def contextForObject(object: Optional[QObject]) -> Optional[QQmlContext]:
     """
     Calls Qt's 'QQmlContext *QQmlEngine::contextForObject(const QObject
     *a0)'.
@@ -170,7 +170,7 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -184,7 +184,7 @@ class QQmlEngine(QJSEngine):
     #  QQmlContext *QQmlEngine::contextForObject(const QObject *a0)
     address = Rituals.call(
         'ritual_ZN10QQmlEngine16contextForObjectEPK7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(object, 'QObject'),
     )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
@@ -195,8 +195,8 @@ class QQmlEngine(QJSEngine):
   @overload(NoneType, QQmlContext)
   @overload(NoneType, NoneType)
   def setContextForObject(
-      a0: Optional[QObject],
-      a1: Optional[QQmlContext],
+      object: Optional[QObject],
+      context: Optional[QQmlContext],
   ) -> None:
     """
     Calls Qt's 'void QQmlEngine::setContextForObject(QObject *a0, QQmlContext
@@ -208,18 +208,19 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQmlContext]
+    context : Optional[QQmlContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlEngine::setContextForObject(QObject *a0, QQmlContext *a1)
     Rituals.call(
         'ritual_ZN10QQmlEngine19setContextForObjectEP7QObjectP11QQmlContext',
-        CuteMixin._addressOf(a0, 'QObject'), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(context),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -610,7 +611,7 @@ class QQmlEngine(QJSEngine):
   @overload(NoneType)
   def setNetworkAccessManagerFactory(
       self,
-      a0: Optional[QQmlNetworkAccessManagerFactory],
+      factory: Optional[QQmlNetworkAccessManagerFactory],
   ) -> None:
     """
     Calls Qt's 'void QQmlEngine::setNetworkAccessManagerFactory(
@@ -622,7 +623,7 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : Optional[QQmlNetworkAccessManagerFactory]
+    factory : Optional[QQmlNetworkAccessManagerFactory]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -631,7 +632,7 @@ class QQmlEngine(QJSEngine):
     self.uglySide.call(
         'ritual_ZN10QQmlEngine30setNetworkAccessManagerFactoryEP31QQmlNetwo'
         'rkAccessManagerFactory',
-        self._addressOf(a0),
+        self._addressOf(factory),
     )
 
   @overload(QQmlAbstractUrlInterceptor)
@@ -665,7 +666,7 @@ class QQmlEngine(QJSEngine):
   @overload(NoneType)
   def setIncubationController(
       self,
-      a0: Optional[QQmlIncubationController],
+      controller: Optional[QQmlIncubationController],
   ) -> None:
     """
     Calls Qt's 'void
@@ -677,7 +678,7 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : Optional[QQmlIncubationController]
+    controller : Optional[QQmlIncubationController]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -685,7 +686,7 @@ class QQmlEngine(QJSEngine):
     self.uglySide.call(
         'ritual_ZN10QQmlEngine23setIncubationControllerEP24QQmlIncubationCo'
         'ntroller',
-        self._addressOf(a0),
+        self._addressOf(controller),
     )
 
   @overload(str)
@@ -708,7 +709,7 @@ class QQmlEngine(QJSEngine):
     )
 
   @overload(QUrl)
-  def setBaseUrl(self, a0: QUrl) -> None:
+  def setBaseUrl(self, url: QUrl) -> None:
     """
     Calls Qt's 'void QQmlEngine::setBaseUrl(const QUrl &a0)'.
 
@@ -717,16 +718,16 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlEngine::setBaseUrl(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN10QQmlEngine10setBaseUrlERK4QUrl', self._valueOf(a0),
+        'ritual_ZN10QQmlEngine10setBaseUrlERK4QUrl', self._valueOf(url),
     )
 
   @overload(bool)
-  def setOutputWarningsToStandardError(self, a0: bool) -> None:
+  def setOutputWarningsToStandardError(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QQmlEngine::setOutputWarningsToStandardError(bool a0)'.
 
@@ -736,12 +737,12 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QQmlEngine::setOutputWarningsToStandardError(bool a0)
     self.uglySide.call(
-        'ritual_ZN10QQmlEngine32setOutputWarningsToStandardErrorEb', a0,
+        'ritual_ZN10QQmlEngine32setOutputWarningsToStandardErrorEb', enabled,
     )
 
   @overload(str, str, QObject)
@@ -812,6 +813,32 @@ class QQmlEngine(QJSEngine):
     #  QQmlEngine::QQmlEngine(QObject *p)
     self._noteCreation(QQmlEngine, lambda: Rituals.call(
         'ritual_ZN10QQmlEngineC1EP7QObject', self._addressOf(p, 'QObject'),
+    ))
+
+  @overload(QQmlEnginePrivate, QObject)
+  @overload(QQmlEnginePrivate, NoneType)
+  def __init__(self, dd: QQmlEnginePrivate, p: Optional[QObject]) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlEngine::QQmlEngine(QQmlEnginePrivate
+    &dd, QObject *p)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlengine.html#QQmlEngine
+
+    Parameters
+    ----------
+
+    dd : QQmlEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    p : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)
+    self._noteCreation(QQmlEngine, lambda: Rituals.call(
+        'ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(p, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -981,7 +1008,7 @@ class QQmlEngine(QJSEngine):
   def addImageProvider(
       self,
       id: str,
-      a1: Optional[QQmlImageProviderBase],
+      provider: Optional[QQmlImageProviderBase],
   ) -> None:
     """
     Calls Qt's 'void QQmlEngine::addImageProvider(const QString &id,
@@ -995,7 +1022,7 @@ class QQmlEngine(QJSEngine):
     id : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QQmlImageProviderBase]
+    provider : Optional[QQmlImageProviderBase]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1004,7 +1031,7 @@ class QQmlEngine(QJSEngine):
     self.uglySide.call(
         'ritual_ZN10QQmlEngine16addImageProviderERK7QStringP21QQmlImageProv'
         'iderBase',
-        id, self._addressOf(a1),
+        id, self._addressOf(provider),
     )
 
   @overload(str)
@@ -1090,7 +1117,7 @@ class QQmlEngine(QJSEngine):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQmlEngine::event(QEvent *a0)'.
 
@@ -1099,7 +1126,7 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1107,7 +1134,7 @@ class QQmlEngine(QJSEngine):
     ritual = 'ritual_ZN10QQmlEngine5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQmlEngine5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   def quit(self) -> None:
     """

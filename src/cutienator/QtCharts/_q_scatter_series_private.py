@@ -23,6 +23,7 @@ from . import QChart, QXYSeriesPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QEasingCurve
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QScatterSeries
 else:
@@ -30,6 +31,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   ChartTheme = WAIT['ChartTheme']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QScatterSeries = WAIT['QtCharts:QScatterSeries']
 
@@ -50,17 +52,13 @@ class QScatterSeriesPrivate(QXYSeriesPrivate):
   -----------
 
   Every function of Qt's QScatterSeriesPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'initializeGraphics',
-  'initializeTheme', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 4 names in all: 'initializeGraphics',
+  'initializeTheme', 'initializeAnimations', 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QScatterSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QScatterSeries *QScatterSeriesPrivate::q_func() const': takes
     in Python what 'QScatterSeries *QScatterSeriesPrivate::q_func()' takes.
 
@@ -91,6 +89,12 @@ class QScatterSeriesPrivate(QXYSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScatterSeriesPrivate'
+
+  #  What C++ makes a QScatterSeriesPrivate of, unasked, where a
+  #  QScatterSeriesPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QScatterSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QScatterSeries',)
 
   #  Fallback Variables
 
@@ -230,6 +234,42 @@ class QScatterSeriesPrivate(QXYSeriesPrivate):
           'ritual_own_ZN21QScatterSeriesPrivate15initializeThemeEiP10ChartT'
           'hemeb')
     self.uglySide.call(ritual, index, self._addressOf(theme), forced)
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QScatterSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatterseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QScatterSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN21QScatterSeriesPrivate20initializeAnimationsE6QFlagsIN6Q'
+        'Chart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   def q_func(self) -> Optional[QScatterSeries]:
     """

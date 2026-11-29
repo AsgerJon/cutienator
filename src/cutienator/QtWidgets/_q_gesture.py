@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGesturePrivate = WAIT['QGesturePrivate']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,7 +48,7 @@ class QGesture(QObject):
   so far, 11 names in all: 'metaObject', 'tr', 'd_func', 'gestureType',
   'state', 'hotSpot', 'setHotSpot', 'hasHotSpot', 'unsetHotSpot',
   'setGestureCancelPolicy', 'gestureCancelPolicy'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QGesture(QObject):
     what 'QGesturePrivate *QGesture::d_func()' takes.
   - Qt's 'QGesture::~QGesture()': the destructor: Python never removes a C++
     QGesture.
-  - Qt's 'QGesture::QGesture(QGesturePrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -343,6 +342,32 @@ class QGesture(QObject):
     #  QGesture::QGesture(QObject *parent)
     self._noteCreation(QGesture, lambda: Rituals.call(
         'ritual_ZN8QGestureC1EP7QObject', self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QGesturePrivate, QObject)
+  @overload(QGesturePrivate, NoneType)
+  def __init__(self, dd: QGesturePrivate, parent: Optional[QObject]) -> None:
+    """
+    Notes what was given, for Qt's 'QGesture::QGesture(QGesturePrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgesture.html#QGesture
+
+    Parameters
+    ----------
+
+    dd : QGesturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGesture::QGesture(QGesturePrivate &dd, QObject *parent)
+    self._noteCreation(QGesture, lambda: Rituals.call(
+        'ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

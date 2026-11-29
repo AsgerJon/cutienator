@@ -175,6 +175,12 @@ class QQuickGrid(QQuickBasePositioner):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGrid'
 
+  #  What C++ makes a QQuickGrid of, unasked, where a QQuickGrid is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickGrid is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -393,7 +399,7 @@ class QQuickGrid(QQuickBasePositioner):
     self.uglySide.call('ritual_ZN10QQuickGrid10setColumnsEi', columns)
 
   @overload(float)
-  def setRowSpacing(self, a0: float) -> None:
+  def setRowSpacing(self, rowSpacing: float) -> None:
     """
     Calls Qt's 'void QQuickGrid::setRowSpacing(qreal a0)'.
 
@@ -402,14 +408,14 @@ class QQuickGrid(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : float
+    rowSpacing : float
       Passed on as it is.
     """
     #  void QQuickGrid::setRowSpacing(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickGrid13setRowSpacingEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickGrid13setRowSpacingEd', rowSpacing)
 
   @overload(float)
-  def setColumnSpacing(self, a0: float) -> None:
+  def setColumnSpacing(self, columnSpacing: float) -> None:
     """
     Calls Qt's 'void QQuickGrid::setColumnSpacing(qreal a0)'.
 
@@ -418,14 +424,16 @@ class QQuickGrid(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : float
+    columnSpacing : float
       Passed on as it is.
     """
     #  void QQuickGrid::setColumnSpacing(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickGrid16setColumnSpacingEd', a0)
+    self.uglySide.call(
+        'ritual_ZN10QQuickGrid16setColumnSpacingEd', columnSpacing,
+    )
 
   @overload(Flow)
-  def setFlow(self, a0: Flow) -> None:
+  def setFlow(self, flow: Flow) -> None:
     """
     Calls Qt's 'void QQuickGrid::setFlow(Flow a0)'.
 
@@ -434,14 +442,14 @@ class QQuickGrid(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : Flow
+    flow : Flow
       Passed on as its number.
     """
     #  void QQuickGrid::setFlow(Flow a0)
-    self.uglySide.call('ritual_ZN10QQuickGrid7setFlowENS_4FlowE', a0.value)
+    self.uglySide.call('ritual_ZN10QQuickGrid7setFlowENS_4FlowE', flow.value)
 
   @overload(Qt.LayoutDirection)
-  def setLayoutDirection(self, a0: Qt.LayoutDirection) -> None:
+  def setLayoutDirection(self, layoutDirection: Qt.LayoutDirection) -> None:
     """
     Calls Qt's 'void QQuickGrid::setLayoutDirection(Qt::LayoutDirection a0)'.
 
@@ -450,13 +458,13 @@ class QQuickGrid(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    layoutDirection : Qt.LayoutDirection
       Passed on as its number.
     """
     #  void QQuickGrid::setLayoutDirection(Qt::LayoutDirection a0)
     self.uglySide.call(
         'ritual_ZN10QQuickGrid18setLayoutDirectionEN2Qt15LayoutDirectionE',
-        a0.value,
+        layoutDirection.value,
     )
 
   @overload(HAlignment)

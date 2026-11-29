@@ -36,7 +36,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     QGrpcTrailingMetadataInterceptor.
   - Qt's 'void QGrpcTrailingMetadataInterceptor::onTrailingMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': takes a type Python has no way to hand over yet.
+    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -132,11 +133,13 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QGrpcTrailingMetadataInterceptor::onTrailingMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': takes a type Python has no way to hand over yet.
+    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcTrailingMetadataInterceptor.onTrailingMetadata' has no cute "
         "function yet. Qt's 'void "
         "QGrpcTrailingMetadataInterceptor::onTrailingMetadata(QGrpcIntercept"
         "ionContext &context, QMultiHash<QByteArray, QByteArray> "
-        "&metadata)': takes a type Python has no way to hand over yet.")
+        "&metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has "
+        "no cute class yet.")

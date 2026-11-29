@@ -12,12 +12,22 @@ QSSGCommand binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QDebug
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QSSGCommand(CuteMixin, metaclass=MetaCute):
@@ -33,9 +43,9 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCommand that has a ritual and that Python can
-  call so far, 2 names in all: 'typeAsString', 'debugString'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 3 names in all: 'typeAsString', 'debugString', 'addDebug'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,8 +54,6 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     'CommandType', whose class cannot be named here.
   - Qt's 'QSSGCommand::~QSSGCommand()': the destructor: Python removes its
     C++ QSSGCommand by it, and has no other use for it.
-  - Qt's 'void QSSGCommand::addDebug(QDebug &stream) const': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -60,8 +68,8 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGCommand back gives a copy the ritual made for
     Python, in a new cute QSSGCommand.
   - Each name of Qt's QSSGCommand that has no cute function yet, '__init__',
-    'addDebug', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,7 +114,7 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGCommand::typeAsString() const
     chars = self.uglySide.call('ritual_ZNK11QSSGCommand12typeAsStringEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def debugString(self) -> str:
     """
@@ -170,13 +178,21 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addDebug(*__, **_) -> Never:
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
     """
-    Qt's 'void QSSGCommand::addDebug(QDebug &stream) const': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QSSGCommand::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgcommand.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGCommand.addDebug' has no cute function yet. Qt's 'void "
-        "QSSGCommand::addDebug(QDebug &stream) const': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QSSGCommand::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK11QSSGCommand8addDebugER6QDebug', self._addressOf(stream),
+    )

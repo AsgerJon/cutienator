@@ -7,6 +7,7 @@ QString binding of the Qt C++
 #  QtCore/qstring.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import Qt, QArrayData, QChar, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -49,24 +50,30 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 89 names in all: 'maxSize', 'size', 'count', 'length', 'isEmpty',
-  'resize', 'resizeForOverwrite', 'truncate', 'chop', 'capacity', 'reserve',
-  'squeeze', 'unicode', 'data', 'constData', 'detach', 'isDetached',
-  'isSharedWith', 'clear', 'at', '__getitem__', 'front', 'back', 'arg_impl',
-  'indexOf', 'lastIndexOf', 'contains', 'section', 'left', 'right', 'mid',
-  'first', 'last', 'sliced', 'chopped', 'startsWith', 'endsWith', 'isUpper',
-  'isLower', 'leftJustified', 'rightJustified', 'toLower', 'toUpper',
-  'toCaseFolded', 'trimmed', 'simplified', 'toHtmlEscaped', '__iadd__',
-  'split', 'normalized', 'repeated', 'nullTerminated', 'toLatin1', 'toUtf8',
-  'toLocal8Bit', 'fromLatin1', 'fromUtf8', 'fromLocal8Bit', 'fromRawData',
-  'compare', 'localeAwareCompare', 'number', 'begin', 'cbegin', 'constBegin',
-  'end', 'cend', 'constEnd', 'push_back', 'push_front', 'shrink_to_fit',
-  'erase', 'max_size', 'isNull', 'isRightToLeft', 'isValidUtf16',
-  'reallocData', 'reallocGrowData', 'compare_helper',
-  'localeAwareCompare_helper', 'toLower_helper', 'toUpper_helper',
-  'toCaseFolded_helper', 'trimmed_helper', 'simplified_helper',
-  'toLatin1_helper', 'toUtf8_helper', 'toLocal8Bit_helper', 'verify'. It can
-  be made from Python, in 7 ways; see '__init__'.
+  so far, 118 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
+  'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
+  'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
+  'front', 'back', 'arg_impl', 'indexOf', 'lastIndexOf', 'contains',
+  'section', 'left', 'right', 'mid', 'first', 'last', 'sliced', 'chopped',
+  'startsWith', 'endsWith', 'isUpper', 'isLower', 'leftJustified',
+  'rightJustified', 'toLower', 'toUpper', 'toCaseFolded', 'trimmed',
+  'simplified', 'toHtmlEscaped', 'insert', 'append', 'prepend', 'assign',
+  '__iadd__', 'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace',
+  'split', 'normalized', 'repeated', 'nullTerminated', 'nullTerminate',
+  'toLatin1', 'toUtf8', 'toLocal8Bit', 'fromLatin1', 'fromUtf8',
+  'fromLocal8Bit', 'fromRawData', 'setRawData', 'setUnicode', 'compare',
+  'localeAwareCompare', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
+  'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'setNum',
+  'number', 'begin', 'cbegin', 'constBegin', 'end', 'cend', 'constEnd',
+  'push_back', 'push_front', 'shrink_to_fit', 'erase', 'max_size', 'isNull',
+  'isRightToLeft', 'isValidUtf16', 'reallocData', 'reallocGrowData',
+  'compare_helper', 'localeAwareCompare_helper', 'sliced_helper',
+  'toLower_helper', 'toUpper_helper', 'toCaseFolded_helper',
+  'trimmed_helper', 'simplified_helper', 'toLatin1_helper',
+  'toLatin1_helper_inplace', 'toUtf8_helper', 'toLocal8Bit_helper',
+  'toIntegral_helper', 'verify'. It can be made from Python, in 7 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,22 +94,14 @@ class QString(CuteMixin, metaclass=MetaCute):
     to hand over yet.
   - Qt's 'QString &QString::operator=(QString &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QString::swap(QString &other)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QString &QString::fill(QChar c, qsizetype size)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::slice(qsizetype pos)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QString &QString::slice(qsizetype pos, qsizetype n)': gives a type
-    Python has no way to take yet.
   - Qt's 'const QChar *QString::data() const': takes in Python what 'QChar
     *QString::data()' takes.
-  - Qt's 'QChar &QString::operator[](qsizetype i)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QChar &QString::front()': gives a type Python has no way to take
-    yet.
-  - Qt's 'QChar &QString::back()': gives a type Python has no way to take
-    yet.
+  - Qt's 'QChar &QString::operator[](qsizetype i)': takes in Python what
+    'const QChar QString::operator[](qsizetype i) const' takes.
+  - Qt's 'QChar &QString::front()': takes in Python what 'QChar
+    QString::front() const' takes.
+  - Qt's 'QChar &QString::back()': takes in Python what 'QChar
+    QString::back() const' takes.
   - Qt's 'QString QString::arg_impl(qulonglong a, int fieldwidth, int base,
     QChar fillChar) const': takes in Python what 'QString
     QString::arg_impl(qlonglong a, int fieldwidth, int base, QChar fillChar)
@@ -134,99 +133,25 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QString::endsWith(QStringView s, Qt::CaseSensitivity cs)
     const': takes in Python what 'bool QString::endsWith(const QString &s,
     Qt::CaseSensitivity cs) const' takes.
-  - Qt's 'QString &QString::insert(qsizetype i, QChar c)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, const QChar *uc, qsizetype
-    len)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, const QString &s)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, QStringView v)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, QLatin1StringView s)': gives
-    a type Python has no way to take yet.
+  - Qt's 'QString &QString::insert(qsizetype i, QStringView v)': takes in
+    Python what 'QString &QString::insert(qsizetype i, const QString &s)'
+    takes.
   - Qt's 'QString &QString::insert(qsizetype i, QUtf8StringView s)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QString &QString::append(QChar c)': gives a type Python has no way
-    to take yet.
-  - Qt's 'QString &QString::append(const QChar *uc, qsizetype len)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QString &QString::append(const QString &s)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::append(QStringView v)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString &QString::append(QLatin1StringView s)': gives a type Python
-    has no way to take yet.
+  - Qt's 'QString &QString::append(QStringView v)': takes in Python what
+    'QString &QString::append(const QString &s)' takes.
   - Qt's 'QString &QString::append(QUtf8StringView s)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QString &QString::prepend(QChar c)': gives a type Python has no way
-    to take yet.
-  - Qt's 'QString &QString::prepend(const QChar *uc, qsizetype len)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QString &QString::prepend(const QString &s)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::prepend(QStringView v)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString &QString::prepend(QLatin1StringView s)': gives a type
-    Python has no way to take yet.
+  - Qt's 'QString &QString::prepend(QStringView v)': takes in Python what
+    'QString &QString::prepend(const QString &s)' takes.
   - Qt's 'QString &QString::prepend(QUtf8StringView s)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QString &QString::assign(QAnyStringView s)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::assign(qsizetype n, QChar c)': gives a type
-    Python has no way to take yet.
   - Qt's 'QString &QString::operator+=(QStringView v)': takes in Python what
     'QString &QString::operator+=(const QString &s)' takes.
   - Qt's 'QString &QString::operator+=(QUtf8StringView s)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QString &QString::remove(qsizetype i, qsizetype len)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::remove(QChar c, Qt::CaseSensitivity cs)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QString &QString::remove(QLatin1StringView s, Qt::CaseSensitivity
-    cs)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::remove(const QString &s, Qt::CaseSensitivity
-    cs)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::removeAt(qsizetype pos)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString &QString::removeFirst()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QString &QString::removeLast()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, QChar
-    after)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const QChar
-    *s, qsizetype slen)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const QString
-    &after)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(QChar before, QChar after,
-    Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(const QChar *before, qsizetype blen,
-    const QChar *after, qsizetype alen, Qt::CaseSensitivity cs)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(QLatin1StringView before,
-    QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::replace(QLatin1StringView before, const QString
-    &after, Qt::CaseSensitivity cs)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QString &QString::replace(const QString &before, QLatin1StringView
-    after, Qt::CaseSensitivity cs)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QString &QString::replace(const QString &before, const QString
-    &after, Qt::CaseSensitivity cs)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QString &QString::replace(QChar c, const QString &after,
-    Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(QChar c, QLatin1StringView after,
-    Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::replace(const QRegularExpression &re, const
-    QString &after)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::remove(const QRegularExpression &re)': gives a
-    type Python has no way to take yet.
   - Qt's 'const ushort *QString::utf16() const': gives 'unsigned short',
     which has no cute class yet.
-  - Qt's 'QString &QString::nullTerminate()': gives a type Python has no way
-    to take yet.
   - Qt's 'QList<uint> QString::toUcs4() const': gives a type Python has no
     way to take yet.
   - Qt's 'QString QString::fromUtf16(const char16_t *a0, qsizetype size)':
@@ -243,10 +168,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     'wchar_t', which has no cute class yet.
   - Qt's 'QString QString::fromWCharArray(const wchar_t *string, qsizetype
     size)': names 'wchar_t', which has no cute class yet.
-  - Qt's 'QString &QString::setRawData(const QChar *unicode, qsizetype
-    size)': gives a type Python has no way to take yet.
-  - Qt's 'QString &QString::setUnicode(const QChar *unicode, qsizetype
-    size)': gives a type Python has no way to take yet.
   - Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype size)':
     names 'char16_t', which has no cute class yet.
   - Qt's 'int QString::compare(QStringView s, Qt::CaseSensitivity cs) const':
@@ -266,42 +187,20 @@ class QString(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QString::localeAwareCompare(QStringView s1, QStringView s2)':
     takes in Python what 'int QString::localeAwareCompare(const QString &s1,
     const QString &s2)' takes.
-  - Qt's 'short QString::toShort(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'ushort QString::toUShort(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'int QString::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-  - Qt's 'uint QString::toUInt(bool *ok, int base) const': takes a number to
-    change where it is.
-  - Qt's 'long QString::toLong(bool *ok, int base) const': takes a number to
-    change where it is.
-  - Qt's 'ulong QString::toULong(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'qlonglong QString::toLongLong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qulonglong QString::toULongLong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'float QString::toFloat(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'double QString::toDouble(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'QString &QString::setNum(short a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(ushort a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(int a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(uint a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(long a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(ulong a0, int base)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::setNum(qlonglong a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::setNum(qulonglong a0, int base)': gives a type
-    Python has no way to take yet.
+  - Qt's 'QString &QString::setNum(ushort a0, int base)': takes in Python
+    what 'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(int a0, int base)': takes in Python what
+    'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(uint a0, int base)': takes in Python what
+    'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(long a0, int base)': takes in Python what
+    'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(ulong a0, int base)': takes in Python what
+    'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(qlonglong a0, int base)': takes in Python
+    what 'QString &QString::setNum(short a0, int base)' takes.
+  - Qt's 'QString &QString::setNum(qulonglong a0, int base)': takes in Python
+    what 'QString &QString::setNum(short a0, int base)' takes.
   - Qt's 'QString &QString::setNum(float a0, char format, int precision)':
     takes a single letter as C has it.
   - Qt's 'QString &QString::setNum(double a0, char format, int precision)':
@@ -432,18 +331,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QString &QString::operator=(const QByteArray &a)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QString &QString::prepend(const char *s)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString &QString::prepend(const QByteArray &s)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::append(const char *s)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QString &QString::append(const QByteArray &s)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, const char *s)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &QString::insert(qsizetype i, const QByteArray &s)': gives
-    a type Python has no way to take yet.
   - Qt's 'bool operator==(const QString &lhs, const QByteArrayView &rhs)': an
     operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QString &lhs, const QByteArrayView &rhs)': an
@@ -532,20 +419,20 @@ class QString(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'const_reverse_iterator QString::crend() const': gives a type Python
     has no way to take yet.
-  - Qt's 'QString QString::fromStdString(const std::string &s)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QString QString::fromStdString(const std::string &s)': names
+    'std::string', which has no cute class yet.
   - Qt's 'std::string QString::toStdString() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QString QString::fromStdWString(const std::wstring &s)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QString QString::fromStdWString(const std::wstring &s)': names
+    'std::wstring', which has no cute class yet.
   - Qt's 'std::wstring QString::toStdWString() const': gives a type Python
     has no way to take yet.
-  - Qt's 'QString QString::fromStdU16String(const std::u16string &s)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QString QString::fromStdU16String(const std::u16string &s)': names
+    'std::u16string', which has no cute class yet.
   - Qt's 'std::u16string QString::toStdU16String() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QString QString::fromStdU32String(const std::u32string &s)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QString QString::fromStdU32String(const std::u32string &s)': names
+    'std::u32string', which has no cute class yet.
   - Qt's 'std::u32string QString::toStdU32String() const': gives a type
     Python has no way to take yet.
   - Qt's 'std::u16string_view QString::operator basic_string_view() const':
@@ -554,30 +441,27 @@ class QString(CuteMixin, metaclass=MetaCute):
     to hand over yet.
   - Qt's 'QString &QString::assign_helper(const char32_t *data, qsizetype
     len)': names 'char32_t', which has no cute class yet.
-  - Qt's 'QString QString::sliced_helper(QString &str, qsizetype pos,
-    qsizetype n)': takes a type Python has no way to hand over yet.
-  - Qt's 'QString QString::toLower_helper(QString &str)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QString QString::toUpper_helper(QString &str)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QString QString::toCaseFolded_helper(QString &str)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QString QString::trimmed_helper(QString &str)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QString QString::simplified_helper(QString &str)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QByteArray QString::toLatin1_helper_inplace(QString &a0)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QString QString::toLower_helper(QString &str)': takes in Python
+    what 'QString QString::toLower_helper(const QString &str)' takes.
+  - Qt's 'QString QString::toUpper_helper(QString &str)': takes in Python
+    what 'QString QString::toUpper_helper(const QString &str)' takes.
+  - Qt's 'QString QString::toCaseFolded_helper(QString &str)': takes in
+    Python what 'QString QString::toCaseFolded_helper(const QString &str)'
+    takes.
+  - Qt's 'QString QString::trimmed_helper(QString &str)': takes in Python
+    what 'QString QString::trimmed_helper(const QString &str)' takes.
+  - Qt's 'QString QString::simplified_helper(QString &str)': takes in Python
+    what 'QString QString::simplified_helper(const QString &str)' takes.
   - Qt's 'qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype
     length, char32_t *out)': names 'char16_t', which has no cute class yet.
-  - Qt's 'qlonglong QString::toIntegral_helper(QStringView string, bool *ok,
-    int base)': takes a number to change where it is.
   - Qt's 'qulonglong QString::toIntegral_helper(QStringView string, bool *ok,
-    uint base)': takes a number to change where it is.
-  - Qt's 'DataPointer &QString::data_ptr()': gives a type Python has no way
-    to take yet.
-  - Qt's 'const DataPointer &QString::data_ptr() const': gives a type Python
-    has no way to take yet.
+    uint base)': takes in Python what 'qlonglong
+    QString::toIntegral_helper(QStringView string, bool *ok, int base)'
+    takes.
+  - Qt's 'DataPointer &QString::data_ptr()': gives
+    'QArrayDataPointer<char16_t>', which has no cute class yet.
+  - Qt's 'const DataPointer &QString::data_ptr() const': gives
+    'QArrayDataPointer<char16_t>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -596,20 +480,14 @@ class QString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QString back gives a copy the ritual made for Python,
     in a new cute QString.
-  - Each name of Qt's QString that has no cute function yet, 'append', 'arg',
-    'asprintf', 'assign', 'assign_helper', 'assign_helper_char8', 'crbegin',
-    'crend', 'data_ptr', 'fill', 'fromStdString', 'fromStdU16String',
-    'fromStdU32String', 'fromStdWString', 'fromUcs4', 'fromUtf16',
-    'fromWCharArray', 'insert', 'nullTerminate', 'prepend', 'rbegin',
-    'remove', 'removeAt', 'removeFirst', 'removeIf', 'removeIf_helper',
-    'removeLast', 'rend', 'replace', 'setNum', 'setRawData', 'setUnicode',
-    'setUtf16', 'slice', 'sliced_helper', 'swap', 'toDouble', 'toFloat',
-    'toInt', 'toIntegral_helper', 'toLatin1_helper_inplace', 'toLong',
-    'toLongLong', 'toShort', 'toStdString', 'toStdU16String',
-    'toStdU32String', 'toStdWString', 'toUInt', 'toULong', 'toULongLong',
-    'toUShort', 'toUcs4', 'toUcs4_helper', 'toWCharArray', 'tokenize',
-    'utf16', 'vasprintf', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Each name of Qt's QString that has no cute function yet, 'arg',
+    'asprintf', 'assign_helper', 'assign_helper_char8', 'crbegin', 'crend',
+    'data_ptr', 'fromStdString', 'fromStdU16String', 'fromStdU32String',
+    'fromStdWString', 'fromUcs4', 'fromUtf16', 'fromWCharArray', 'rbegin',
+    'removeIf', 'removeIf_helper', 'rend', 'setUtf16', 'toStdString',
+    'toStdU16String', 'toStdU32String', 'toStdWString', 'toUcs4',
+    'toUcs4_helper', 'toWCharArray', 'tokenize', 'utf16', 'vasprintf', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QString, each a class in here as in C++, and
@@ -860,7 +738,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(int)
   @overload(int, int)
-  def number(a0: int, base: int = 10) -> str:
+  def number(n: int, base: int = 10) -> str:
     """
     Calls Qt's 'QString QString::number(int a0, int base)'.
 
@@ -869,7 +747,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    n : int
       Passed on as it is.
 
     base : int
@@ -882,7 +760,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::number(int a0, int base)
-    return Rituals.call('ritual_ZN7QString6numberEii', a0, base)
+    return Rituals.call('ritual_ZN7QString6numberEii', n, base)
 
   @staticmethod
   @overload(QChar, int, QChar, int)
@@ -1027,6 +905,42 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(str, int, int)
+  def sliced_helper(str: str, pos: int, n: int) -> Tuple[str, str]:
+    """
+    Calls Qt's 'QString QString::sliced_helper(QString &str, qsizetype pos,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#sliced_helper
+
+    Parameters
+    ----------
+
+    str : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      The text Qt gave back. Then what Qt left in 'str'.
+    """
+    #  QString QString::sliced_helper(QString &str, qsizetype pos, qsizetype
+    #      n)
+    str = Rituals.holdText(str)
+    given = Rituals.call(
+        'ritual_ZN7QString13sliced_helperERS_xx', str, pos, n,
+    )
+    return given, Rituals.releaseText(str)
+
+  @staticmethod
   @overload(str)
   def toLower_helper(str: str) -> str:
     """
@@ -1143,7 +1057,7 @@ class QString(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def toLatin1_helper(a0: str) -> QByteArray:
+  def toLatin1_helper(string: str) -> QByteArray:
     """
     Calls Qt's 'QByteArray QString::toLatin1_helper(const QString &a0)'.
 
@@ -1152,7 +1066,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    string : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -1162,13 +1076,45 @@ class QString(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QString::toLatin1_helper(const QString &a0)
-    address = Rituals.call('ritual_ZN7QString15toLatin1_helperERKS_', a0)
+    address = Rituals.call('ritual_ZN7QString15toLatin1_helperERKS_', string)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
   @staticmethod
   @overload(str)
-  def toUtf8_helper(a0: str) -> QByteArray:
+  def toLatin1_helper_inplace(s: str) -> Tuple[QByteArray, str]:
+    """
+    Calls Qt's 'QByteArray QString::toLatin1_helper_inplace(QString &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstring.html#toLatin1_helper_inplace
+
+    Parameters
+    ----------
+
+    s : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[QByteArray, str]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 's'.
+    """
+    #  QByteArray QString::toLatin1_helper_inplace(QString &a0)
+    s = Rituals.holdText(s)
+    address = Rituals.call(
+        'ritual_ZN7QString23toLatin1_helper_inplaceERS_', s,
+    )
+    from . import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, Rituals.releaseText(s)
+
+  @staticmethod
+  @overload(str)
+  def toUtf8_helper(str: str) -> QByteArray:
     """
     Calls Qt's 'QByteArray QString::toUtf8_helper(const QString &a0)'.
 
@@ -1177,7 +1123,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    str : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -1187,7 +1133,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QString::toUtf8_helper(const QString &a0)
-    address = Rituals.call('ritual_ZN7QString13toUtf8_helperERKS_', a0)
+    address = Rituals.call('ritual_ZN7QString13toUtf8_helperERKS_', str)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -1226,6 +1172,39 @@ class QString(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @staticmethod
+  @overload(str, int)
+  def toIntegral_helper(string: str, base: int) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QString::toIntegral_helper(QStringView string, bool
+    *ok, int base)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toIntegral_helper
+
+    Parameters
+    ----------
+
+    string : str
+      Passed on as it is: a QString is made of it for the call.
+
+    base : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QString::toIntegral_helper(QStringView string, bool *ok, int
+    #      base)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN7QString17toIntegral_helperE11QStringViewPbi',
+        string, ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1233,6 +1212,12 @@ class QString(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QString'
+
+  #  What C++ makes a QString of, unasked, where a QString is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QString is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QLatin1String', 'QByteArray',)
 
   #  Qt's '~QString()'. Naming it makes this a value class: Python owns every
   #  C++ QString behind a cute one, and removes it by this ritual.
@@ -3235,6 +3220,260 @@ class QString(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QString18localeAwareCompareERKS_S1_', s1, s2,
     )
 
+  @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QString::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QString::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QString::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QString::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString8toUShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QString::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QString::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QString::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QString::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QString::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QString::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QString::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QString::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QString::toLongLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QString::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString10toLongLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QString::toULongLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QString::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString11toULongLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QString::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QString::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QString::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QString::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QString8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   def cbegin(self) -> Optional[QChar]:
     """
     Calls Qt's 'const_iterator QString::cbegin() const'.
@@ -3342,6 +3581,97 @@ class QString(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def setRawData(self, unicode: Optional[QChar], size: int) -> str:
+    """
+    Calls Qt's 'QString &QString::setRawData(const QChar *unicode, qsizetype
+    size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#setRawData
+
+    Parameters
+    ----------
+
+    unicode : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::setRawData(const QChar *unicode, qsizetype size)
+    address = self.uglySide.call(
+        'ritual_ZN7QString10setRawDataEPK5QCharx',
+        self._addressOf(unicode), size,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def setUnicode(self, unicode: Optional[QChar], size: int) -> str:
+    """
+    Calls Qt's 'QString &QString::setUnicode(const QChar *unicode, qsizetype
+    size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#setUnicode
+
+    Parameters
+    ----------
+
+    unicode : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::setUnicode(const QChar *unicode, qsizetype size)
+    address = self.uglySide.call(
+        'ritual_ZN7QString10setUnicodeEPK5QCharx',
+        self._addressOf(unicode), size,
+    )
+    return Rituals.takeText(address)
+
+  @overload(int)
+  @overload(int, int)
+  def setNum(self, n: int, base: int = 10) -> str:
+    """
+    Calls Qt's 'QString &QString::setNum(short a0, int base)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#setNum
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::setNum(short a0, int base)
+    address = self.uglySide.call('ritual_ZN7QString6setNumEsi', n, base)
+    return Rituals.takeText(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3640,6 +3970,31 @@ class QString(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def swap(self, other: str) -> str:
+    """
+    Calls Qt's 'void QString::swap(QString &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#swap
+
+    Parameters
+    ----------
+
+    other : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'other', in that order.
+    """
+    #  void QString::swap(QString &other)
+    other = Rituals.holdText(other)
+    self.uglySide.call('ritual_ZN7QString4swapERS_', other)
+    return Rituals.releaseText(other)
+
   @overload(int)
   def resize(self, size: int) -> None:
     """
@@ -3693,6 +4048,35 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  void QString::resizeForOverwrite(qsizetype size)
     self.uglySide.call('ritual_ZN7QString18resizeForOverwriteEx', size)
 
+  @overload(QChar)
+  @overload(QChar, int)
+  def fill(self, c: QChar, size: int = -1) -> str:
+    """
+    Calls Qt's 'QString &QString::fill(QChar c, qsizetype size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fill
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::fill(QChar c, qsizetype size)
+    address = self.uglySide.call(
+        'ritual_ZN7QString4fillE5QCharx', self._valueOf(c), size,
+    )
+    return Rituals.takeText(address)
+
   @overload(int)
   def truncate(self, pos: int) -> None:
     """
@@ -3724,6 +4108,55 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  void QString::chop(qsizetype n)
     self.uglySide.call('ritual_ZN7QString4chopEx', n)
+
+  @overload(int)
+  def slice(self, pos: int) -> str:
+    """
+    Calls Qt's 'QString &QString::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN7QString5sliceEx', pos)
+    return Rituals.takeText(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> str:
+    """
+    Calls Qt's 'QString &QString::slice(qsizetype pos, qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call('ritual_ZN7QString5sliceExx', pos, n)
+    return Rituals.takeText(address)
 
   @overload(int)
   def reserve(self, size: int) -> None:
@@ -3784,6 +4217,1262 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  void QString::clear()
     self.uglySide.call('ritual_ZN7QString5clearEv')
+
+  @overload(int, QChar)
+  def insert(self, i: int, c: QChar) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, QChar c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, QChar c)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6insertEx5QChar', i, self._valueOf(c),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, QChar, int)
+  @overload(int, NoneType, int)
+  def insert(self, i: int, uc: Optional[QChar], len: int) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, const QChar *uc,
+    qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, const QChar *uc, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6insertExPK5QCharx', i, self._addressOf(uc), len,
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, str)
+  def insert(self, i: int, s: str) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, const QString &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, const QString &s)
+    address = self.uglySide.call('ritual_ZN7QString6insertExRKS_', i, s)
+    return Rituals.takeText(address)
+
+  @overload(int, QLatin1String)
+  def insert(self, i: int, s: QLatin1String) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, QLatin1StringView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, QLatin1StringView s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6insertEx13QLatin1String', i, self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, NoneType)
+  def insert(self, i: int, s: Optional[str]) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6insertExPKc', i, self._bytesOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, QByteArray)
+  def insert(self, i: int, s: QByteArray) -> str:
+    """
+    Calls Qt's 'QString &QString::insert(qsizetype i, const QByteArray &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::insert(qsizetype i, const QByteArray &s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6insertExRK10QByteArray', i, self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar)
+  def append(self, c: QChar) -> str:
+    """
+    Calls Qt's 'QString &QString::append(QChar c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(QChar c)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6appendE5QChar', self._valueOf(c),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def append(self, uc: Optional[QChar], len: int) -> str:
+    """
+    Calls Qt's 'QString &QString::append(const QChar *uc, qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(const QChar *uc, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6appendEPK5QCharx', self._addressOf(uc), len,
+    )
+    return Rituals.takeText(address)
+
+  @overload(str)
+  def append(self, s: str) -> str:
+    """
+    Calls Qt's 'QString &QString::append(const QString &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(const QString &s)
+    address = self.uglySide.call('ritual_ZN7QString6appendERKS_', s)
+    return Rituals.takeText(address)
+
+  @overload(QLatin1String)
+  def append(self, s: QLatin1String) -> str:
+    """
+    Calls Qt's 'QString &QString::append(QLatin1StringView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    s : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(QLatin1StringView s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6appendE13QLatin1String', self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(NoneType)
+  def append(self, s: Optional[str]) -> str:
+    """
+    Calls Qt's 'QString &QString::append(const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6appendEPKc', self._bytesOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QByteArray)
+  def append(self, s: QByteArray) -> str:
+    """
+    Calls Qt's 'QString &QString::append(const QByteArray &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#append
+
+    Parameters
+    ----------
+
+    s : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::append(const QByteArray &s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6appendERK10QByteArray', self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar)
+  def prepend(self, c: QChar) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(QChar c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(QChar c)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7prependE5QChar', self._valueOf(c),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def prepend(self, uc: Optional[QChar], len: int) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(const QChar *uc, qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    uc : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(const QChar *uc, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7prependEPK5QCharx', self._addressOf(uc), len,
+    )
+    return Rituals.takeText(address)
+
+  @overload(str)
+  def prepend(self, s: str) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(const QString &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(const QString &s)
+    address = self.uglySide.call('ritual_ZN7QString7prependERKS_', s)
+    return Rituals.takeText(address)
+
+  @overload(QLatin1String)
+  def prepend(self, s: QLatin1String) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(QLatin1StringView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    s : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(QLatin1StringView s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7prependE13QLatin1String', self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(NoneType)
+  def prepend(self, s: Optional[str]) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7prependEPKc', self._bytesOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(QByteArray)
+  def prepend(self, s: QByteArray) -> str:
+    """
+    Calls Qt's 'QString &QString::prepend(const QByteArray &s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#prepend
+
+    Parameters
+    ----------
+
+    s : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::prepend(const QByteArray &s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7prependERK10QByteArray', self._valueOf(s),
+    )
+    return Rituals.takeText(address)
+
+  @overload(str)
+  def assign(self, s: str) -> str:
+    """
+    Calls Qt's 'QString &QString::assign(QAnyStringView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#assign
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::assign(QAnyStringView s)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6assignE14QAnyStringView', s,
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, QChar)
+  def assign(self, n: int, c: QChar) -> str:
+    """
+    Calls Qt's 'QString &QString::assign(qsizetype n, QChar c)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#assign
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::assign(qsizetype n, QChar c)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6assignEx5QChar', n, self._valueOf(c),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, int)
+  def remove(self, i: int, len: int) -> str:
+    """
+    Calls Qt's 'QString &QString::remove(qsizetype i, qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#remove
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::remove(qsizetype i, qsizetype len)
+    address = self.uglySide.call('ritual_ZN7QString6removeExx', i, len)
+    return Rituals.takeText(address)
+
+  @overload(QChar)
+  @overload(QChar, Qt.CaseSensitivity)
+  def remove(
+      self,
+      c: QChar,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::remove(QChar c, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#remove
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::remove(QChar c, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6removeE5QCharN2Qt15CaseSensitivityE',
+        self._valueOf(c), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QLatin1String)
+  @overload(QLatin1String, Qt.CaseSensitivity)
+  def remove(
+      self,
+      s: QLatin1String,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::remove(QLatin1StringView s,
+    Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#remove
+
+    Parameters
+    ----------
+
+    s : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::remove(QLatin1StringView s, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6removeE13QLatin1StringN2Qt15CaseSensitivityE',
+        self._valueOf(s), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(str)
+  @overload(str, Qt.CaseSensitivity)
+  def remove(
+      self,
+      s: str,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::remove(const QString &s,
+    Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#remove
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::remove(const QString &s, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6removeERKS_N2Qt15CaseSensitivityE', s, cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QRegularExpression)
+  def remove(self, re: QRegularExpression) -> str:
+    """
+    Calls Qt's 'QString &QString::remove(const QRegularExpression &re)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#remove
+
+    Parameters
+    ----------
+
+    re : QRegularExpression
+      Passed on as a value: Qt reads the C++ QRegularExpression, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::remove(const QRegularExpression &re)
+    address = self.uglySide.call(
+        'ritual_ZN7QString6removeERK18QRegularExpression', self._valueOf(re),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int)
+  def removeAt(self, pos: int) -> str:
+    """
+    Calls Qt's 'QString &QString::removeAt(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#removeAt
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::removeAt(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN7QString8removeAtEx', pos)
+    return Rituals.takeText(address)
+
+  def removeFirst(self) -> str:
+    """
+    Calls Qt's 'QString &QString::removeFirst()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#removeFirst
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::removeFirst()
+    address = self.uglySide.call('ritual_ZN7QString11removeFirstEv')
+    return Rituals.takeText(address)
+
+  def removeLast(self) -> str:
+    """
+    Calls Qt's 'QString &QString::removeLast()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#removeLast
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::removeLast()
+    address = self.uglySide.call('ritual_ZN7QString10removeLastEv')
+    return Rituals.takeText(address)
+
+  @overload(int, int, QChar)
+  def replace(self, i: int, len: int, after: QChar) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(qsizetype i, qsizetype len, QChar
+    after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    after : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(qsizetype i, qsizetype len, QChar after)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceExx5QChar', i, len, self._valueOf(after),
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, int, QChar, int)
+  @overload(int, int, NoneType, int)
+  def replace(self, i: int, len: int, s: Optional[QChar], slen: int) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const
+    QChar *s, qsizetype slen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    s : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slen : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(qsizetype i, qsizetype len, const QChar *s,
+    #      qsizetype slen)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceExxPK5QCharx',
+        i, len, self._addressOf(s), slen,
+    )
+    return Rituals.takeText(address)
+
+  @overload(int, int, str)
+  def replace(self, i: int, len: int, after: str) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const
+    QString &after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    after : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(qsizetype i, qsizetype len, const QString
+    #      &after)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceExxRKS_', i, len, after,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, QChar)
+  @overload(QChar, QChar, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: QChar,
+      after: QChar,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(QChar before, QChar after,
+    Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    after : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(QChar before, QChar after,
+    #      Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceE5QCharS0_N2Qt15CaseSensitivityE',
+        self._valueOf(before), self._valueOf(after), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, int, QChar, int)
+  @overload(QChar, int, NoneType, int)
+  @overload(NoneType, int, QChar, int)
+  @overload(NoneType, int, NoneType, int)
+  @overload(QChar, int, QChar, int, Qt.CaseSensitivity)
+  @overload(QChar, int, NoneType, int, Qt.CaseSensitivity)
+  @overload(NoneType, int, QChar, int, Qt.CaseSensitivity)
+  @overload(NoneType, int, NoneType, int, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: Optional[QChar],
+      blen: int,
+      after: Optional[QChar],
+      alen: int,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(const QChar *before, qsizetype
+    blen, const QChar *after, qsizetype alen, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    blen : int
+      Passed on as it is.
+
+    after : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    alen : int
+      Passed on as it is.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(const QChar *before, qsizetype blen, const
+    #      QChar *after, qsizetype alen, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceEPK5QCharxS2_xN2Qt15CaseSensitivityE',
+        self._addressOf(before), blen, self._addressOf(after), alen,
+        cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QLatin1String, QLatin1String)
+  @overload(QLatin1String, QLatin1String, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: QLatin1String,
+      after: QLatin1String,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(QLatin1StringView before,
+    QLatin1StringView after, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    after : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(QLatin1StringView before, QLatin1StringView
+    #      after, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceE13QLatin1StringS0_N2Qt15CaseSensitivityE',
+        self._valueOf(before), self._valueOf(after), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QLatin1String, str)
+  @overload(QLatin1String, str, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: QLatin1String,
+      after: str,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(QLatin1StringView before, const
+    QString &after, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    after : str
+      Passed on as it is: a QString is made of it for the call.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(QLatin1StringView before, const QString
+    #      &after, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceE13QLatin1StringRKS_N2Qt15CaseSensitivity'
+        'E',
+        self._valueOf(before), after, cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(str, QLatin1String)
+  @overload(str, QLatin1String, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: str,
+      after: QLatin1String,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(const QString &before,
+    QLatin1StringView after, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : str
+      Passed on as it is: a QString is made of it for the call.
+
+    after : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(const QString &before, QLatin1StringView
+    #      after, Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceERKS_13QLatin1StringN2Qt15CaseSensitivity'
+        'E',
+        before, self._valueOf(after), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(str, str)
+  @overload(str, str, Qt.CaseSensitivity)
+  def replace(
+      self,
+      before: str,
+      after: str,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(const QString &before, const
+    QString &after, Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    before : str
+      Passed on as it is: a QString is made of it for the call.
+
+    after : str
+      Passed on as it is: a QString is made of it for the call.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(const QString &before, const QString &after,
+    #      Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceERKS_S1_N2Qt15CaseSensitivityE',
+        before, after, cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, str)
+  @overload(QChar, str, Qt.CaseSensitivity)
+  def replace(
+      self,
+      c: QChar,
+      after: str,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(QChar c, const QString &after,
+    Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    after : str
+      Passed on as it is: a QString is made of it for the call.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(QChar c, const QString &after,
+    #      Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceE5QCharRKS_N2Qt15CaseSensitivityE',
+        self._valueOf(c), after, cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QChar, QLatin1String)
+  @overload(QChar, QLatin1String, Qt.CaseSensitivity)
+  def replace(
+      self,
+      c: QChar,
+      after: QLatin1String,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+  ) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(QChar c, QLatin1StringView after,
+    Qt::CaseSensitivity cs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    after : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    cs : Qt.CaseSensitivity
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.CaseSensitivity.CaseSensitive.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(QChar c, QLatin1StringView after,
+    #      Qt::CaseSensitivity cs)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceE5QChar13QLatin1StringN2Qt15CaseSensitivi'
+        'tyE',
+        self._valueOf(c), self._valueOf(after), cs.value,
+    )
+    return Rituals.takeText(address)
+
+  @overload(QRegularExpression, str)
+  def replace(self, re: QRegularExpression, after: str) -> str:
+    """
+    Calls Qt's 'QString &QString::replace(const QRegularExpression &re, const
+    QString &after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#replace
+
+    Parameters
+    ----------
+
+    re : QRegularExpression
+      Passed on as a value: Qt reads the C++ QRegularExpression, which stays
+      Python's own.
+
+    after : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::replace(const QRegularExpression &re, const QString
+    #      &after)
+    address = self.uglySide.call(
+        'ritual_ZN7QString7replaceERK18QRegularExpressionRKS_',
+        self._valueOf(re), after,
+    )
+    return Rituals.takeText(address)
+
+  def nullTerminate(self) -> str:
+    """
+    Calls Qt's 'QString &QString::nullTerminate()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#nullTerminate
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::nullTerminate()
+    address = self.uglySide.call('ritual_ZN7QString13nullTerminateEv')
+    return Rituals.takeText(address)
 
   def begin(self) -> Optional[QChar]:
     """
@@ -4030,41 +5719,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK7QString6verifyExx', pos, n)
 
   @staticmethod
-  def append(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::append(QChar c)': gives a type Python has no
-      way to take yet.
-    - Qt's 'QString &QString::append(const QChar *uc, qsizetype len)': gives
-      a type Python has no way to take yet.
-    - Qt's 'QString &QString::append(const QString &s)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::append(QStringView v)': gives a type Python has
-      no way to take yet.
-    - Qt's 'QString &QString::append(QLatin1StringView s)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::append(QUtf8StringView s)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QString &QString::append(const char *s)': gives a type Python has
-      no way to take yet.
-    - Qt's 'QString &QString::append(const QByteArray &s)': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.append' has no cute function yet. Qt's 'QString "
-        "&QString::append(QChar c)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::append(const QChar *uc, qsizetype "
-        "len)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::append(const QString &s)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::append(QStringView v)': "
-        "gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::append(QLatin1StringView s)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::append(QUtf8StringView "
-        "s)': takes a type Python has no way to hand over yet. Qt's "
-        "'QString &QString::append(const char *s)': gives a type Python has "
-        "no way to take yet. Qt's 'QString &QString::append(const "
-        "QByteArray &s)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def arg(*__, **_) -> Never:
     """Qt's 'QString::arg': a template: a pattern and no single function."""
     raise NotImplementedError(
@@ -4081,22 +5735,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'QString.asprintf' has no cute function yet. Qt's 'QString "
         "QString::asprintf(const char *format)': takes any number of "
         "arguments.")
-
-  @staticmethod
-  def assign(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::assign(QAnyStringView s)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::assign(qsizetype n, QChar c)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString::assign': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QString.assign' has no cute function yet. Qt's 'QString "
-        "&QString::assign(QAnyStringView s)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::assign(qsizetype n, QChar "
-        "c)': gives a type Python has no way to take yet. Qt's "
-        "'QString::assign': a template: a pattern and no single function.")
 
   @staticmethod
   def assign_helper(*__, **_) -> Never:
@@ -4145,71 +5783,61 @@ class QString(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    - Qt's 'DataPointer &QString::data_ptr()': gives a type Python has no way
-      to take yet.
-    - Qt's 'const DataPointer &QString::data_ptr() const': gives a type
-      Python has no way to take yet.
+    - Qt's 'DataPointer &QString::data_ptr()': gives
+      'QArrayDataPointer<char16_t>', which has no cute class yet.
+    - Qt's 'const DataPointer &QString::data_ptr() const': gives
+      'QArrayDataPointer<char16_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QString.data_ptr' has no cute function yet. Qt's 'DataPointer "
-        "&QString::data_ptr()': gives a type Python has no way to take yet. "
-        "Qt's 'const DataPointer &QString::data_ptr() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def fill(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::fill(QChar c, qsizetype size)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.fill' has no cute function yet. Qt's 'QString "
-        "&QString::fill(QChar c, qsizetype size)': gives a type Python has "
-        "no way to take yet.")
+        "&QString::data_ptr()': gives 'QArrayDataPointer<char16_t>', which "
+        "has no cute class yet. Qt's 'const DataPointer "
+        "&QString::data_ptr() const': gives 'QArrayDataPointer<char16_t>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def fromStdString(*__, **_) -> Never:
     """
-    Qt's 'QString QString::fromStdString(const std::string &s)': takes a type
-    Python has no way to hand over yet.
+    Qt's 'QString QString::fromStdString(const std::string &s)': names
+    'std::string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QString.fromStdString' has no cute function yet. Qt's 'QString "
-        "QString::fromStdString(const std::string &s)': takes a type Python "
-        "has no way to hand over yet.")
+        "QString::fromStdString(const std::string &s)': names "
+        "'std::string', which has no cute class yet.")
 
   @staticmethod
   def fromStdU16String(*__, **_) -> Never:
     """
-    Qt's 'QString QString::fromStdU16String(const std::u16string &s)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'QString QString::fromStdU16String(const std::u16string &s)': names
+    'std::u16string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QString.fromStdU16String' has no cute function yet. Qt's 'QString "
-        "QString::fromStdU16String(const std::u16string &s)': takes a type "
-        "Python has no way to hand over yet.")
+        "QString::fromStdU16String(const std::u16string &s)': names "
+        "'std::u16string', which has no cute class yet.")
 
   @staticmethod
   def fromStdU32String(*__, **_) -> Never:
     """
-    Qt's 'QString QString::fromStdU32String(const std::u32string &s)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'QString QString::fromStdU32String(const std::u32string &s)': names
+    'std::u32string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QString.fromStdU32String' has no cute function yet. Qt's 'QString "
-        "QString::fromStdU32String(const std::u32string &s)': takes a type "
-        "Python has no way to hand over yet.")
+        "QString::fromStdU32String(const std::u32string &s)': names "
+        "'std::u32string', which has no cute class yet.")
 
   @staticmethod
   def fromStdWString(*__, **_) -> Never:
     """
-    Qt's 'QString QString::fromStdWString(const std::wstring &s)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'QString QString::fromStdWString(const std::wstring &s)': names
+    'std::wstring', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QString.fromStdWString' has no cute function yet. Qt's 'QString "
-        "QString::fromStdWString(const std::wstring &s)': takes a type "
-        "Python has no way to hand over yet.")
+        "QString::fromStdWString(const std::wstring &s)': names "
+        "'std::wstring', which has no cute class yet.")
 
   @staticmethod
   def fromUcs4(*__, **_) -> Never:
@@ -4253,91 +5881,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "names 'wchar_t', which has no cute class yet.")
 
   @staticmethod
-  def insert(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::insert(qsizetype i, QChar c)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, const QChar *uc, qsizetype
-      len)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, const QString &s)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, QStringView v)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, QLatin1StringView s)':
-      gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, QUtf8StringView s)': takes
-      a type Python has no way to hand over yet.
-    - Qt's 'QString &QString::insert(qsizetype i, const char *s)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QString &QString::insert(qsizetype i, const QByteArray &s)':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.insert' has no cute function yet. Qt's 'QString "
-        "&QString::insert(qsizetype i, QChar c)': gives a type Python has "
-        "no way to take yet. Qt's 'QString &QString::insert(qsizetype i, "
-        "const QChar *uc, qsizetype len)': gives a type Python has no way "
-        "to take yet. Qt's 'QString &QString::insert(qsizetype i, const "
-        "QString &s)': gives a type Python has no way to take yet. Qt's "
-        "'QString &QString::insert(qsizetype i, QStringView v)': gives a "
-        "type Python has no way to take yet. Qt's 'QString "
-        "&QString::insert(qsizetype i, QLatin1StringView s)': gives a type "
-        "Python has no way to take yet. Qt's 'QString "
-        "&QString::insert(qsizetype i, QUtf8StringView s)': takes a type "
-        "Python has no way to hand over yet. Qt's 'QString "
-        "&QString::insert(qsizetype i, const char *s)': gives a type Python "
-        "has no way to take yet. Qt's 'QString &QString::insert(qsizetype "
-        "i, const QByteArray &s)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def nullTerminate(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::nullTerminate()': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.nullTerminate' has no cute function yet. Qt's 'QString "
-        "&QString::nullTerminate()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def prepend(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::prepend(QChar c)': gives a type Python has no
-      way to take yet.
-    - Qt's 'QString &QString::prepend(const QChar *uc, qsizetype len)': gives
-      a type Python has no way to take yet.
-    - Qt's 'QString &QString::prepend(const QString &s)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::prepend(QStringView v)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::prepend(QLatin1StringView s)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::prepend(QUtf8StringView s)': takes a type
-      Python has no way to hand over yet.
-    - Qt's 'QString &QString::prepend(const char *s)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::prepend(const QByteArray &s)': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.prepend' has no cute function yet. Qt's 'QString "
-        "&QString::prepend(QChar c)': gives a type Python has no way to "
-        "take yet. Qt's 'QString &QString::prepend(const QChar *uc, "
-        "qsizetype len)': gives a type Python has no way to take yet. Qt's "
-        "'QString &QString::prepend(const QString &s)': gives a type Python "
-        "has no way to take yet. Qt's 'QString "
-        "&QString::prepend(QStringView v)': gives a type Python has no way "
-        "to take yet. Qt's 'QString &QString::prepend(QLatin1StringView "
-        "s)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::prepend(QUtf8StringView s)': takes a type Python has no "
-        "way to hand over yet. Qt's 'QString &QString::prepend(const char "
-        "*s)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::prepend(const QByteArray &s)': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
   def rbegin(*__, **_) -> Never:
     """
     - Qt's 'reverse_iterator QString::rbegin()': gives a type Python has no
@@ -4350,54 +5893,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "QString::rbegin()': gives a type Python has no way to take yet. "
         "Qt's 'const_reverse_iterator QString::rbegin() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def remove(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::remove(qsizetype i, qsizetype len)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QString &QString::remove(QChar c, Qt::CaseSensitivity cs)': gives
-      a type Python has no way to take yet.
-    - Qt's 'QString &QString::remove(QLatin1StringView s, Qt::CaseSensitivity
-      cs)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::remove(const QString &s, Qt::CaseSensitivity
-      cs)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::remove(const QRegularExpression &re)': gives a
-      type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.remove' has no cute function yet. Qt's 'QString "
-        "&QString::remove(qsizetype i, qsizetype len)': gives a type Python "
-        "has no way to take yet. Qt's 'QString &QString::remove(QChar c, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::remove(QLatin1StringView s, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::remove(const QString &s, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::remove(const QRegularExpression "
-        "&re)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def removeAt(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::removeAt(qsizetype pos)': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.removeAt' has no cute function yet. Qt's 'QString "
-        "&QString::removeAt(qsizetype pos)': gives a type Python has no way "
-        "to take yet.")
-
-  @staticmethod
-  def removeFirst(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::removeFirst()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QString.removeFirst' has no cute function yet. Qt's 'QString "
-        "&QString::removeFirst()': gives a type Python has no way to take "
-        "yet.")
 
   @staticmethod
   def removeIf(*__, **_) -> Never:
@@ -4420,17 +5915,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def removeLast(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::removeLast()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QString.removeLast' has no cute function yet. Qt's 'QString "
-        "&QString::removeLast()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
   def rend(*__, **_) -> Never:
     """
     - Qt's 'reverse_iterator QString::rend()': gives a type Python has no way
@@ -4445,138 +5929,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def replace(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, QChar
-      after)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const QChar
-      *s, qsizetype slen)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(qsizetype i, qsizetype len, const
-      QString &after)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(QChar before, QChar after,
-      Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(const QChar *before, qsizetype blen,
-      const QChar *after, qsizetype alen, Qt::CaseSensitivity cs)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(QLatin1StringView before,
-      QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::replace(QLatin1StringView before, const QString
-      &after, Qt::CaseSensitivity cs)': gives a type Python has no way to
-      take yet.
-    - Qt's 'QString &QString::replace(const QString &before,
-      QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::replace(const QString &before, const QString
-      &after, Qt::CaseSensitivity cs)': gives a type Python has no way to
-      take yet.
-    - Qt's 'QString &QString::replace(QChar c, const QString &after,
-      Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(QChar c, QLatin1StringView after,
-      Qt::CaseSensitivity cs)': gives a type Python has no way to take yet.
-    - Qt's 'QString &QString::replace(const QRegularExpression &re, const
-      QString &after)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.replace' has no cute function yet. Qt's 'QString "
-        "&QString::replace(qsizetype i, qsizetype len, QChar after)': gives "
-        "a type Python has no way to take yet. Qt's 'QString "
-        "&QString::replace(qsizetype i, qsizetype len, const QChar *s, "
-        "qsizetype slen)': gives a type Python has no way to take yet. Qt's "
-        "'QString &QString::replace(qsizetype i, qsizetype len, const "
-        "QString &after)': gives a type Python has no way to take yet. Qt's "
-        "'QString &QString::replace(QChar before, QChar after, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::replace(const QChar *before, "
-        "qsizetype blen, const QChar *after, qsizetype alen, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::replace(QLatin1StringView before, "
-        "QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type "
-        "Python has no way to take yet. Qt's 'QString "
-        "&QString::replace(QLatin1StringView before, const QString &after, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::replace(const QString &before, "
-        "QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type "
-        "Python has no way to take yet. Qt's 'QString "
-        "&QString::replace(const QString &before, const QString &after, "
-        "Qt::CaseSensitivity cs)': gives a type Python has no way to take "
-        "yet. Qt's 'QString &QString::replace(QChar c, const QString "
-        "&after, Qt::CaseSensitivity cs)': gives a type Python has no way "
-        "to take yet. Qt's 'QString &QString::replace(QChar c, "
-        "QLatin1StringView after, Qt::CaseSensitivity cs)': gives a type "
-        "Python has no way to take yet. Qt's 'QString "
-        "&QString::replace(const QRegularExpression &re, const QString "
-        "&after)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setNum(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::setNum(short a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::setNum(ushort a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::setNum(int a0, int base)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::setNum(uint a0, int base)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::setNum(long a0, int base)': gives a type Python
-      has no way to take yet.
-    - Qt's 'QString &QString::setNum(ulong a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::setNum(qlonglong a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::setNum(qulonglong a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QString &QString::setNum(float a0, char format, int precision)':
-      takes a single letter as C has it.
-    - Qt's 'QString &QString::setNum(double a0, char format, int precision)':
-      takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QString.setNum' has no cute function yet. Qt's 'QString "
-        "&QString::setNum(short a0, int base)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::setNum(ushort a0, int "
-        "base)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::setNum(int a0, int base)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::setNum(uint a0, int "
-        "base)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::setNum(long a0, int base)': gives a type Python has no "
-        "way to take yet. Qt's 'QString &QString::setNum(ulong a0, int "
-        "base)': gives a type Python has no way to take yet. Qt's 'QString "
-        "&QString::setNum(qlonglong a0, int base)': gives a type Python has "
-        "no way to take yet. Qt's 'QString &QString::setNum(qulonglong a0, "
-        "int base)': gives a type Python has no way to take yet. Qt's "
-        "'QString &QString::setNum(float a0, char format, int precision)': "
-        "takes a single letter as C has it. Qt's 'QString "
-        "&QString::setNum(double a0, char format, int precision)': takes a "
-        "single letter as C has it.")
-
-  @staticmethod
-  def setRawData(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::setRawData(const QChar *unicode, qsizetype
-    size)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.setRawData' has no cute function yet. Qt's 'QString "
-        "&QString::setRawData(const QChar *unicode, qsizetype size)': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def setUnicode(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::setUnicode(const QChar *unicode, qsizetype
-      size)': gives a type Python has no way to take yet.
-    - Qt's 'QString::setUnicode': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QString.setUnicode' has no cute function yet. Qt's 'QString "
-        "&QString::setUnicode(const QChar *unicode, qsizetype size)': gives "
-        "a type Python has no way to take yet. Qt's 'QString::setUnicode': "
-        "a template: a pattern and no single function.")
-
-  @staticmethod
   def setUtf16(*__, **_) -> Never:
     """
     - Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype
@@ -4588,138 +5940,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "&QString::setUtf16(const char16_t *utf16, qsizetype size)': names "
         "'char16_t', which has no cute class yet. Qt's 'QString::setUtf16': "
         "a template: a pattern and no single function.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::slice(qsizetype pos)': gives a type Python has
-      no way to take yet.
-    - Qt's 'QString &QString::slice(qsizetype pos, qsizetype n)': gives a
-      type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.slice' has no cute function yet. Qt's 'QString "
-        "&QString::slice(qsizetype pos)': gives a type Python has no way to "
-        "take yet. Qt's 'QString &QString::slice(qsizetype pos, qsizetype "
-        "n)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def sliced_helper(*__, **_) -> Never:
-    """
-    Qt's 'QString QString::sliced_helper(QString &str, qsizetype pos,
-    qsizetype n)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QString.sliced_helper' has no cute function yet. Qt's 'QString "
-        "QString::sliced_helper(QString &str, qsizetype pos, qsizetype n)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QString::swap(QString &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QString.swap' has no cute function yet. Qt's 'void "
-        "QString::swap(QString &other)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QString::toDouble(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toDouble' has no cute function yet. Qt's 'double "
-        "QString::toDouble(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QString::toFloat(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toFloat' has no cute function yet. Qt's 'float "
-        "QString::toFloat(bool *ok) const': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QString::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toInt' has no cute function yet. Qt's 'int "
-        "QString::toInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toIntegral_helper(*__, **_) -> Never:
-    """
-    - Qt's 'qlonglong QString::toIntegral_helper(QStringView string, bool
-      *ok, int base)': takes a number to change where it is.
-    - Qt's 'qulonglong QString::toIntegral_helper(QStringView string, bool
-      *ok, uint base)': takes a number to change where it is.
-    - Qt's 'QString::toIntegral_helper': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QString.toIntegral_helper' has no cute function yet. Qt's "
-        "'qlonglong QString::toIntegral_helper(QStringView string, bool "
-        "*ok, int base)': takes a number to change where it is. Qt's "
-        "'qulonglong QString::toIntegral_helper(QStringView string, bool "
-        "*ok, uint base)': takes a number to change where it is. Qt's "
-        "'QString::toIntegral_helper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
-  def toLatin1_helper_inplace(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QString::toLatin1_helper_inplace(QString &a0)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QString.toLatin1_helper_inplace' has no cute function yet. Qt's "
-        "'QByteArray QString::toLatin1_helper_inplace(QString &a0)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QString::toLong(bool *ok, int base) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toLong' has no cute function yet. Qt's 'long "
-        "QString::toLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QString::toLongLong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QString::toLongLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QString::toShort(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toShort' has no cute function yet. Qt's 'short "
-        "QString::toShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def toStdString(*__, **_) -> Never:
@@ -4764,50 +5984,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'QString.toStdWString' has no cute function yet. Qt's "
         "'std::wstring QString::toStdWString() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QString::toUInt(bool *ok, int base) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toUInt' has no cute function yet. Qt's 'uint "
-        "QString::toUInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QString::toULong(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toULong' has no cute function yet. Qt's 'ulong "
-        "QString::toULong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QString::toULongLong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toULongLong' has no cute function yet. Qt's 'qulonglong "
-        "QString::toULongLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QString::toUShort(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QString.toUShort' has no cute function yet. Qt's 'ushort "
-        "QString::toUShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def toUcs4(*__, **_) -> Never:

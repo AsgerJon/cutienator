@@ -51,10 +51,10 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlObjectCreator that has a ritual and that Python
-  can call so far, 29 names in all: 'tr', 'create',
+  can call so far, 30 names in all: 'tr', 'create',
   'populateDeferredProperties', 'populateDeferredBinding',
-  'populateDeferredInstance', 'finalizePopulateDeferred', 'clear',
-  'requiredProperties', 'componentHadTopLevelRequiredProperties',
+  'populateDeferredInstance', 'finalizePopulateDeferred', 'finalize',
+  'clear', 'requiredProperties', 'componentHadTopLevelRequiredProperties',
   'removePendingBinding', 'initializeDData', 'initializePropertyCache',
   'initializeParent', 'populateInstanceAndAliasBindings', 'createInstance',
   'initializeComponent', 'initializeComposite', 'initializeNonComposite',
@@ -71,18 +71,17 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QQmlContextData> &parentContext, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
     QQmlRefPointer<QQmlContextData> &creationContext, const QString
-    &inlineComponentName, QQmlIncubatorPrivate *incubator)': takes a type
-    Python has no way to hand over yet.
+    &inlineComponentName, QQmlIncubatorPrivate *incubator)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlObjectCreator::~QQmlObjectCreator()': the destructor: Python
     never removes a C++ QQmlObjectCreator.
   - Qt's 'void QQmlObjectCreator::beginPopulateDeferred(const
-    QQmlRefPointer<QQmlContextData> &context)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QQmlObjectCreator::finalize(QQmlInstantiationInterrupt
-    &interrupt)': takes a type Python has no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QObject *QQmlObjectCreator::createObjectInContext(int objectIndex,
     QObject *parent, const QQmlRefPointer<QQmlContextData>
-    &existingContext)': takes a type Python has no way to hand over yet.
+    &existingContext)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData> QQmlObjectCreator::rootContext()
     const': gives a type Python has no way to take yet.
   - Qt's 'QQmlComponentAttached **QQmlObjectCreator::componentAttachment()':
@@ -91,23 +90,25 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     QQmlObjectCreator::parentContextData() const': gives a type Python has no
     way to take yet.
   - Qt's 'std::vector<QQmlGuard<QObject>>
-    &QQmlObjectCreator::allCreatedObjects()': gives a type Python has no way
-    to take yet.
+    &QQmlObjectCreator::allCreatedObjects()': gives
+    'std::vector<QQmlGuard<QObject>>', which has no cute class yet.
   - Qt's 'QQmlComponent *QQmlObjectCreator::createComponent(QQmlEngine
     *engine, QV4::ExecutableCompilationUnit *compilationUnit, int index,
-    QObject *parent, const QQmlRefPointer<QQmlContextData> &context)': takes
-    a type Python has no way to hand over yet.
+    QObject *parent, const QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlObjectCreator::repopulateBindings(int index, QObject
     *instance, const QQmlRefPointer<QQmlContextData> &instanceContext,
-    InitFlags flags)': takes a type Python has no way to hand over yet.
+    InitFlags flags)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
   - Qt's 'QQmlObjectCreator::QQmlObjectCreator(const
     QQmlRefPointer<QQmlContextData> &contextData, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
     QString inlineComponentName, QQmlObjectCreatorSharedState
-    *inheritedSharedState, bool isContextObject)': takes a type Python has no
-    way to hand over yet.
+    *inheritedSharedState, bool isContextObject)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlObjectCreator::init(const QQmlRefPointer<QQmlContextData>
-    &parentContext)': takes a type Python has no way to hand over yet.
+    &parentContext)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
   - Qt's 'void QQmlObjectCreator::setupBindings(BindingSetupFlags mode)':
     names the enum 'QQmlObjectCreator::BindingMode', whose class cannot be
     named here.
@@ -131,9 +132,9 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QQmlObjectCreator that has no cute function yet,
     '__init__', 'allCreatedObjects', 'beginPopulateDeferred',
     'componentAttachment', 'createComponent', 'createObjectInContext',
-    'doPopulateDeferred', 'finalize', 'init', 'parentContextData',
-    'repopulateBindings', 'rootContext', 'setupBindings', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'doPopulateDeferred', 'init', 'parentContextData', 'repopulateBindings',
+    'rootContext', 'setupBindings', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlObjectCreator, each a class in here as in
@@ -396,14 +397,14 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
       QQmlRefPointer<QQmlContextData> &parentContext, const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
       QQmlRefPointer<QQmlContextData> &creationContext, const QString
-      &inlineComponentName, QQmlIncubatorPrivate *incubator)': takes a type
-      Python has no way to hand over yet.
+      &inlineComponentName, QQmlIncubatorPrivate *incubator)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     - Qt's 'QQmlObjectCreator::QQmlObjectCreator(const
       QQmlRefPointer<QQmlContextData> &contextData, const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
       QString inlineComponentName, QQmlObjectCreatorSharedState
-      *inheritedSharedState, bool isContextObject)': takes a type Python has
-      no way to hand over yet.
+      *inheritedSharedState, bool isContextObject)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.__init__' has no cute function yet. Qt's "
@@ -412,13 +413,13 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
         "const QQmlRefPointer<QQmlContextData> &creationContext, const "
         "QString &inlineComponentName, QQmlIncubatorPrivate *incubator)': "
-        "takes a type Python has no way to hand over yet. Qt's "
-        "'QQmlObjectCreator::QQmlObjectCreator(const "
+        "names 'QQmlRefPointer<QQmlContextData>', which has no cute class "
+        "yet. Qt's 'QQmlObjectCreator::QQmlObjectCreator(const "
         "QQmlRefPointer<QQmlContextData> &contextData, const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
         "const QString inlineComponentName, QQmlObjectCreatorSharedState "
-        "*inheritedSharedState, bool isContextObject)': takes a type Python "
-        "has no way to hand over yet.")
+        "*inheritedSharedState, bool isContextObject)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,6 +750,29 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     #  void QQmlObjectCreator::finalizePopulateDeferred()
     self.uglySide.call(
         'ritual_ZN17QQmlObjectCreator24finalizePopulateDeferredEv',
+    )
+
+  @overload(QQmlInstantiationInterrupt)
+  def finalize(self, interrupt: QQmlInstantiationInterrupt) -> bool:
+    """
+    Calls Qt's 'bool QQmlObjectCreator::finalize(QQmlInstantiationInterrupt
+    &interrupt)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlobjectcreator.html#finalize
+
+    Parameters
+    ----------
+
+    interrupt : QQmlInstantiationInterrupt
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQmlObjectCreator::finalize(QQmlInstantiationInterrupt
+    #      &interrupt)
+    return self.uglySide.call(
+        'ritual_ZN17QQmlObjectCreator8finalizeER26QQmlInstantiationInterrup'
+        't',
+        self._addressOf(interrupt),
     )
 
   def clear(self) -> None:
@@ -1617,27 +1641,27 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
   def allCreatedObjects(*__, **_) -> Never:
     """
     Qt's 'std::vector<QQmlGuard<QObject>>
-    &QQmlObjectCreator::allCreatedObjects()': gives a type Python has no way
-    to take yet.
+    &QQmlObjectCreator::allCreatedObjects()': gives
+    'std::vector<QQmlGuard<QObject>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.allCreatedObjects' has no cute function yet. "
         "Qt's 'std::vector<QQmlGuard<QObject>> "
-        "&QQmlObjectCreator::allCreatedObjects()': gives a type Python has "
-        "no way to take yet.")
+        "&QQmlObjectCreator::allCreatedObjects()': gives "
+        "'std::vector<QQmlGuard<QObject>>', which has no cute class yet.")
 
   @staticmethod
   def beginPopulateDeferred(*__, **_) -> Never:
     """
     Qt's 'void QQmlObjectCreator::beginPopulateDeferred(const
-    QQmlRefPointer<QQmlContextData> &context)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.beginPopulateDeferred' has no cute function "
         "yet. Qt's 'void QQmlObjectCreator::beginPopulateDeferred(const "
-        "QQmlRefPointer<QQmlContextData> &context)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &context)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def componentAttachment(*__, **_) -> Never:
@@ -1656,29 +1680,31 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlComponent *QQmlObjectCreator::createComponent(QQmlEngine
     *engine, QV4::ExecutableCompilationUnit *compilationUnit, int index,
-    QObject *parent, const QQmlRefPointer<QQmlContextData> &context)': takes
-    a type Python has no way to hand over yet.
+    QObject *parent, const QQmlRefPointer<QQmlContextData> &context)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.createComponent' has no cute function yet. Qt's "
         "'QQmlComponent *QQmlObjectCreator::createComponent(QQmlEngine "
         "*engine, QV4::ExecutableCompilationUnit *compilationUnit, int "
         "index, QObject *parent, const QQmlRefPointer<QQmlContextData> "
-        "&context)': takes a type Python has no way to hand over yet.")
+        "&context)': names 'QQmlRefPointer<QQmlContextData>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createObjectInContext(*__, **_) -> Never:
     """
     Qt's 'QObject *QQmlObjectCreator::createObjectInContext(int objectIndex,
     QObject *parent, const QQmlRefPointer<QQmlContextData>
-    &existingContext)': takes a type Python has no way to hand over yet.
+    &existingContext)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.createObjectInContext' has no cute function "
         "yet. Qt's 'QObject *QQmlObjectCreator::createObjectInContext(int "
         "objectIndex, QObject *parent, const "
-        "QQmlRefPointer<QQmlContextData> &existingContext)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &existingContext)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def doPopulateDeferred(*__, **_) -> Never:
@@ -1692,26 +1718,17 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
         "pattern and no single function.")
 
   @staticmethod
-  def finalize(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlObjectCreator::finalize(QQmlInstantiationInterrupt
-    &interrupt)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlObjectCreator.finalize' has no cute function yet. Qt's 'bool "
-        "QQmlObjectCreator::finalize(QQmlInstantiationInterrupt "
-        "&interrupt)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def init(*__, **_) -> Never:
     """
     Qt's 'void QQmlObjectCreator::init(const QQmlRefPointer<QQmlContextData>
-    &parentContext)': takes a type Python has no way to hand over yet.
+    &parentContext)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.init' has no cute function yet. Qt's 'void "
         "QQmlObjectCreator::init(const QQmlRefPointer<QQmlContextData> "
-        "&parentContext)': takes a type Python has no way to hand over yet.")
+        "&parentContext)': names 'QQmlRefPointer<QQmlContextData>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def parentContextData(*__, **_) -> Never:
@@ -1731,14 +1748,15 @@ class QQmlObjectCreator(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlObjectCreator::repopulateBindings(int index, QObject
     *instance, const QQmlRefPointer<QQmlContextData> &instanceContext,
-    InitFlags flags)': takes a type Python has no way to hand over yet.
+    InitFlags flags)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlObjectCreator.repopulateBindings' has no cute function yet. "
         "Qt's 'void QQmlObjectCreator::repopulateBindings(int index, "
         "QObject *instance, const QQmlRefPointer<QQmlContextData> "
-        "&instanceContext, InitFlags flags)': takes a type Python has no "
-        "way to hand over yet.")
+        "&instanceContext, InitFlags flags)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def rootContext(*__, **_) -> Never:

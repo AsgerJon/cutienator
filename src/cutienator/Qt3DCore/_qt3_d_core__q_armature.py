@@ -39,7 +39,7 @@ class QArmature(Qt3DCore.QComponent):
   Every function of Qt's Qt3DCore::QArmature that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'skeleton',
   'setSkeleton', 'skeletonChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,9 +50,6 @@ class QArmature(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QArmature::~QArmature()': the destructor: Python never
     removes a C++ Qt3DCore::QArmature.
-  - Qt's 'Qt3DCore::QArmature::QArmature(QArmaturePrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QArmaturePrivate *Qt3DCore::QArmature::d_func() const': takes
     in Python what 'QArmaturePrivate *Qt3DCore::QArmature::d_func()' takes.
 
@@ -131,6 +128,12 @@ class QArmature(Qt3DCore.QComponent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QArmature'
+
+  #  What C++ makes a Qt3DCore::QArmature of, unasked, where a
+  #  Qt3DCore::QArmature is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  Qt3DCore::QArmature is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QArmaturePrivate',)
 
   #  A C++ Qt3DCore::QArmature Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -251,6 +254,39 @@ class QArmature(Qt3DCore.QComponent):
     self._noteCreation(QArmature, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore9QArmatureC1EPNS_5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QArmaturePrivate'])
+  @overload(WAIT['Qt3DCore.QArmaturePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QArmaturePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QArmaturePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QArmature::QArmature(QArmaturePrivate &dd, Qt3DCore::QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qarmature.html#QArmature
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QArmaturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QArmature::QArmature(QArmaturePrivate &dd, Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(QArmature, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore9QArmatureC1ERNS_16QArmaturePrivateEPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

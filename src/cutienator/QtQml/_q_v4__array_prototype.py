@@ -138,7 +138,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_toString(
-      a0: Optional[QV4.FunctionObject],
+      builtin: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -154,7 +154,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    builtin : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -175,7 +175,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype15method_toStringEPKNS_14FunctionObje'
         'ctEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(builtin), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -189,7 +189,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_toLocaleString(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -205,7 +205,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -226,7 +226,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype21method_toLocaleStringEPKNS_14Functi'
         'onObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -240,7 +240,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_concat(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -256,7 +256,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -276,7 +276,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype13method_concatEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -290,7 +290,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_copyWithin(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -306,7 +306,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -327,7 +327,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype17method_copyWithinEPKNS_14FunctionOb'
         'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -341,7 +341,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_find(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -357,7 +357,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -377,7 +377,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype11method_findEPKNS_14FunctionObjectEP'
         'KNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -391,7 +391,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_findIndex(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -407,7 +407,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -428,7 +428,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype16method_findIndexEPKNS_14FunctionObj'
         'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -442,7 +442,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_pop(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -457,7 +457,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -477,7 +477,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype10method_popEPKNS_14FunctionObjectEPK'
         'NS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -491,7 +491,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_push(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -507,7 +507,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -527,7 +527,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype11method_pushEPKNS_14FunctionObjectEP'
         'KNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -541,7 +541,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reverse(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -557,7 +557,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -577,7 +577,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype14method_reverseEPKNS_14FunctionObjec'
         'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -591,7 +591,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_shift(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -607,7 +607,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -627,7 +627,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype12method_shiftEPKNS_14FunctionObjectE'
         'PKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -641,7 +641,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_slice(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -657,7 +657,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -677,7 +677,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype12method_sliceEPKNS_14FunctionObjectE'
         'PKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -691,7 +691,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_splice(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -707,7 +707,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -727,7 +727,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype13method_spliceEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -741,7 +741,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_unshift(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -757,7 +757,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -777,7 +777,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype14method_unshiftEPKNS_14FunctionObjec'
         'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -791,7 +791,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_includes(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -807,7 +807,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -828,7 +828,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype15method_includesEPKNS_14FunctionObje'
         'ctEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -842,7 +842,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_lastIndexOf(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -858,7 +858,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -879,7 +879,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype18method_lastIndexOfEPKNS_14FunctionO'
         'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -893,7 +893,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_every(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -909,7 +909,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -929,7 +929,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype12method_everyEPKNS_14FunctionObjectE'
         'PKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -943,7 +943,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_fill(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -959,7 +959,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -979,7 +979,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype11method_fillEPKNS_14FunctionObjectEP'
         'KNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -993,7 +993,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_some(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1009,7 +1009,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1029,7 +1029,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype11method_someEPKNS_14FunctionObjectEP'
         'KNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1043,7 +1043,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_forEach(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1059,7 +1059,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1079,7 +1079,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype14method_forEachEPKNS_14FunctionObjec'
         'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1093,7 +1093,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_map(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1108,7 +1108,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1128,7 +1128,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype10method_mapEPKNS_14FunctionObjectEPK'
         'NS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1142,7 +1142,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_filter(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1158,7 +1158,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1178,7 +1178,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype13method_filterEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1192,7 +1192,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reduce(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1208,7 +1208,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1228,7 +1228,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype13method_reduceEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1242,7 +1242,7 @@ class ArrayPrototype(QV4.ArrayObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_reduceRight(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -1258,7 +1258,7 @@ class ArrayPrototype(QV4.ArrayObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1279,7 +1279,7 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.call(
         'ritual_ZN3QV414ArrayPrototype18method_reduceRightEPKNS_14FunctionO'
         'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

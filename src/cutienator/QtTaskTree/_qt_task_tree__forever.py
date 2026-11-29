@@ -37,8 +37,8 @@ class Forever(QtTaskTree.ExecutableItem):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names
+    'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'Group QtTaskTree::Forever::operator Group() const': an operator
@@ -111,15 +111,15 @@ class Forever(QtTaskTree.ExecutableItem):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': takes
-      a type Python has no way to hand over yet.
+    - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names
+      'QtTaskTree::GroupItems', which has no cute class yet.
     - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
       children)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.Forever.__init__' has no cute function yet. Qt's "
-        "'QtTaskTree::Forever::Forever(const GroupItems &children)': takes "
-        "a type Python has no way to hand over yet. Qt's "
+        "'QtTaskTree::Forever::Forever(const GroupItems &children)': names "
+        "'QtTaskTree::GroupItems', which has no cute class yet. Qt's "
         "'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem> "
         "children)': takes a type Python has no way to hand over yet.")
 

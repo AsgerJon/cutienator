@@ -24,6 +24,14 @@ from . import QBinaryJsonPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QBinaryJsonArray, QBinaryJsonObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QBinaryJsonArray = WAIT['QBinaryJsonArray']
+  QBinaryJsonObject = WAIT['QBinaryJsonObject']
+
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -39,15 +47,11 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonValue that has a ritual and that Python
   can call so far, 4 names in all: 'type', 'toBool', 'toDouble', 'toString'.
-  It can be made from Python, in 5 ways; see '__init__'.
+  It can be made from Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonArray &a)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonObject &o)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QBinaryJsonValue::~QBinaryJsonValue()': the destructor: Python
     never removes a C++ QBinaryJsonValue.
   - Qt's 'QBinaryJsonValue::QBinaryJsonValue(QBinaryJsonValue &&other)':
@@ -89,6 +93,12 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBinaryJsonValue'
+
+  #  What C++ makes a QBinaryJsonValue of, unasked, where a QBinaryJsonValue
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBinaryJsonValue is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBinaryJsonArray', 'QBinaryJsonObject',)
 
   #  Fallback Variables
 
@@ -250,6 +260,50 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
     #  QBinaryJsonValue::QBinaryJsonValue(QString s)
     self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
         'ritual_ZN16QBinaryJsonValueC1E7QString', s,
+    ))
+
+  @overload(QBinaryJsonArray)
+  def __init__(self, a: QBinaryJsonArray) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonValue::QBinaryJsonValue(const
+    QBinaryJsonArray &a)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonvalue.html#QBinaryJsonValue
+
+    Parameters
+    ----------
+
+    a : QBinaryJsonArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonArray &a)
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
+        'ritual_ZN16QBinaryJsonValueC1ERK16QBinaryJsonArray',
+        self._addressOf(a),
+    ))
+
+  @overload(QBinaryJsonObject)
+  def __init__(self, o: QBinaryJsonObject) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonValue::QBinaryJsonValue(const
+    QBinaryJsonObject &o)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonvalue.html#QBinaryJsonValue
+
+    Parameters
+    ----------
+
+    o : QBinaryJsonObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QBinaryJsonValue::QBinaryJsonValue(const QBinaryJsonObject &o)
+    self._noteCreation(QBinaryJsonValue, lambda: Rituals.call(
+        'ritual_ZN16QBinaryJsonValueC1ERK17QBinaryJsonObject',
+        self._addressOf(o),
     ))
 
   @overload(

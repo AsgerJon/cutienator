@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QOpenGLPaintDevicePrivate = WAIT['QOpenGLPaintDevicePrivate']
   QSize = WAIT['QSize']
 
 
@@ -44,7 +45,7 @@ class QOpenGLPaintDevice(QPaintDevice):
   'context', 'size', 'setSize', 'setDevicePixelRatio', 'dotsPerMeterX',
   'dotsPerMeterY', 'setDotsPerMeterX', 'setDotsPerMeterY', 'setPaintFlipped',
   'paintFlipped', 'ensureActiveTarget', 'metric'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +55,6 @@ class QOpenGLPaintDevice(QPaintDevice):
     *QOpenGLPaintDevice::d_func()' takes.
   - Qt's 'QOpenGLPaintDevice::~QOpenGLPaintDevice()': the destructor: Python
     never removes a C++ QOpenGLPaintDevice.
-  - Qt's 'QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate
-    &dd)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,6 +85,12 @@ class QOpenGLPaintDevice(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLPaintDevice'
+
+  #  What C++ makes a QOpenGLPaintDevice of, unasked, where a
+  #  QOpenGLPaintDevice is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QOpenGLPaintDevice is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QOpenGLPaintDevicePrivate',)
 
   #  A C++ QOpenGLPaintDevice Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -292,7 +297,7 @@ class QOpenGLPaintDevice(QPaintDevice):
     )
 
   @overload(float)
-  def setDotsPerMeterX(self, a0: float) -> None:
+  def setDotsPerMeterX(self, dpmx: float) -> None:
     """
     Calls Qt's 'void QOpenGLPaintDevice::setDotsPerMeterX(qreal a0)'.
 
@@ -302,16 +307,16 @@ class QOpenGLPaintDevice(QPaintDevice):
     Parameters
     ----------
 
-    a0 : float
+    dpmx : float
       Passed on as it is.
     """
     #  void QOpenGLPaintDevice::setDotsPerMeterX(qreal a0)
     self.uglySide.call(
-        'ritual_ZN18QOpenGLPaintDevice16setDotsPerMeterXEd', a0,
+        'ritual_ZN18QOpenGLPaintDevice16setDotsPerMeterXEd', dpmx,
     )
 
   @overload(float)
-  def setDotsPerMeterY(self, a0: float) -> None:
+  def setDotsPerMeterY(self, dpmy: float) -> None:
     """
     Calls Qt's 'void QOpenGLPaintDevice::setDotsPerMeterY(qreal a0)'.
 
@@ -321,12 +326,12 @@ class QOpenGLPaintDevice(QPaintDevice):
     Parameters
     ----------
 
-    a0 : float
+    dpmy : float
       Passed on as it is.
     """
     #  void QOpenGLPaintDevice::setDotsPerMeterY(qreal a0)
     self.uglySide.call(
-        'ritual_ZN18QOpenGLPaintDevice16setDotsPerMeterYEd', a0,
+        'ritual_ZN18QOpenGLPaintDevice16setDotsPerMeterYEd', dpmy,
     )
 
   @overload(bool)
@@ -418,6 +423,29 @@ class QOpenGLPaintDevice(QPaintDevice):
     #  QOpenGLPaintDevice::QOpenGLPaintDevice(int width, int height)
     self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
         'ritual_ZN18QOpenGLPaintDeviceC1Eii', width, height,
+    ))
+
+  @overload(QOpenGLPaintDevicePrivate)
+  def __init__(self, dd: QOpenGLPaintDevicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglpaintdevice.html#QOpenGLPaintDevice
+
+    Parameters
+    ----------
+
+    dd : QOpenGLPaintDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QOpenGLPaintDevice::QOpenGLPaintDevice(QOpenGLPaintDevicePrivate &dd)
+    self._noteCreation(QOpenGLPaintDevice, lambda: Rituals.call(
+        'ritual_ZN18QOpenGLPaintDeviceC1ER25QOpenGLPaintDevicePrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

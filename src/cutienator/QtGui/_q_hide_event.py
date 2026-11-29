@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -30,14 +31,12 @@ class QHideEvent(QEvent):
   -----------
 
   Every function of Qt's QHideEvent that has a ritual and that Python can
-  call so far, 1 name in all: 'clone'. It can be made from Python, in 1 way;
+  call so far, 1 name in all: 'clone'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHideEvent::QHideEvent(const QHideEvent &a0)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QHideEvent &QHideEvent::operator=(const QHideEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHideEvent::~QHideEvent()': the destructor: Python never removes a
@@ -124,6 +123,26 @@ class QHideEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QHideEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QHideEvent::QHideEvent(const QHideEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhideevent.html#QHideEvent
+
+    Parameters
+    ----------
+
+    a0 : QHideEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QHideEvent::QHideEvent(const QHideEvent &a0)
+    self._noteCreation(QHideEvent, lambda: Rituals.call(
+        'ritual_ZN10QHideEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:

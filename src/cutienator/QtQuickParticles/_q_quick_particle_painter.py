@@ -69,8 +69,8 @@ class QQuickParticlePainter(QQuickItem):
     Qt's own inner workings.
   - Qt's 'QQuickParticlePainter::~QQuickParticlePainter()': the destructor:
     Python never removes a C++ QQuickParticlePainter.
-  - Qt's 'const GroupIDs &QQuickParticlePainter::groupIds() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'const GroupIDs &QQuickParticlePainter::groupIds() const': gives
+    'QQuickParticleVarLengthArray<int, 4>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -396,7 +396,7 @@ class QQuickParticlePainter(QQuickItem):
 
   @overload(QQuickParticleData)
   @overload(NoneType)
-  def load(self, a0: Optional[QQuickParticleData]) -> None:
+  def load(self, d: Optional[QQuickParticleData]) -> None:
     """
     Calls Qt's 'void QQuickParticlePainter::load(QQuickParticleData *a0)'.
 
@@ -405,19 +405,19 @@ class QQuickParticlePainter(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickParticleData]
+    d : Optional[QQuickParticleData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParticlePainter::load(QQuickParticleData *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickParticlePainter4loadEP18QQuickParticleData',
-        self._addressOf(a0),
+        self._addressOf(d),
     )
 
   @overload(QQuickParticleData)
   @overload(NoneType)
-  def reload(self, a0: Optional[QQuickParticleData]) -> None:
+  def reload(self, d: Optional[QQuickParticleData]) -> None:
     """
     Calls Qt's 'void QQuickParticlePainter::reload(QQuickParticleData *a0)'.
 
@@ -426,14 +426,14 @@ class QQuickParticlePainter(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickParticleData]
+    d : Optional[QQuickParticleData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickParticlePainter::reload(QQuickParticleData *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickParticlePainter6reloadEP18QQuickParticleData',
-        self._addressOf(a0),
+        self._addressOf(d),
     )
 
   def performPendingCommits(self) -> None:
@@ -451,8 +451,8 @@ class QQuickParticlePainter(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      data: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickParticlePainter::itemChange(ItemChange a0, const
@@ -464,10 +464,10 @@ class QQuickParticlePainter(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    data : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -480,7 +480,7 @@ class QQuickParticlePainter(QQuickItem):
       ritual = (
           'ritual_own_ZN21QQuickParticlePainter10itemChangeEN10QQuickItem10'
           'ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(data))
 
   def countChanged(self) -> None:
     """
@@ -659,10 +659,11 @@ class QQuickParticlePainter(QQuickItem):
   @staticmethod
   def groupIds(*__, **_) -> Never:
     """
-    Qt's 'const GroupIDs &QQuickParticlePainter::groupIds() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const GroupIDs &QQuickParticlePainter::groupIds() const': gives
+    'QQuickParticleVarLengthArray<int, 4>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickParticlePainter.groupIds' has no cute function yet. Qt's "
-        "'const GroupIDs &QQuickParticlePainter::groupIds() const': gives a "
-        "type Python has no way to take yet.")
+        "'const GroupIDs &QQuickParticlePainter::groupIds() const': gives "
+        "'QQuickParticleVarLengthArray<int, 4>', which has no cute class "
+        "yet.")

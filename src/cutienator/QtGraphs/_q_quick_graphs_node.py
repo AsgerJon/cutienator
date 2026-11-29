@@ -88,8 +88,8 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlListProperty<QCustom3DItem> QQuickGraphsNode::customItemList()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQuickGraphsNode::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1335,11 +1335,11 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
   def setGridLineType(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsNode::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsNode.setGridLineType' has no cute function yet. Qt's "
         "'void QQuickGraphsNode::setGridLineType(const "
-        "QtGraphs3D::GridLineType &gridLineType)': takes a type Python has "
-        "no way to hand over yet.")
+        "QtGraphs3D::GridLineType &gridLineType)': names "
+        "'QtGraphs3D::GridLineType', which has no cute class yet.")

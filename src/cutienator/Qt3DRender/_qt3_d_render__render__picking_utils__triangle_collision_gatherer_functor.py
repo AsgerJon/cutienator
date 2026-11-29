@@ -55,8 +55,8 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::
     computeHits(const std::vector<Entity *> &entities,
-    Qt3DRender::QPickingSettings::PickResultMode mode)': takes a type Python
-    has no way to hand over yet.
+    Qt3DRender::QPickingSettings::PickResultMode mode)': names
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::pick(
     const Entity *entity) const': gives a type Python has no way to take yet.

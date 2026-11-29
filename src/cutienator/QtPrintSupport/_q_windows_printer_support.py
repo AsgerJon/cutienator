@@ -252,7 +252,7 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
   def createPaintEngine(
       self,
       printEngine: Optional[QPrintEngine],
-      a1: QPrinter.PrinterMode,
+      printerMode: QPrinter.PrinterMode,
   ) -> Optional[QPaintEngine]:
     """
     Calls Qt's 'QPaintEngine
@@ -269,7 +269,7 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPrinter.PrinterMode
+    printerMode : QPrinter.PrinterMode
       Passed on as its number.
 
     Returns
@@ -289,7 +289,8 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
           'ritual_own_ZN22QWindowsPrinterSupport17createPaintEngineEP12QPri'
           'ntEngineN8QPrinter11PrinterModeE')
     address = self.uglySide.call(
-        ritual, self._addressOf(printEngine, 'QPrintEngine'), a1.value,
+        ritual,
+        self._addressOf(printEngine, 'QPrintEngine'), printerMode.value,
     )
     from ..QtGui import QPaintEngine
     return QPaintEngine._cuteAt(address)

@@ -927,7 +927,7 @@ class QHttp2Connection(QObject):
   def createStreamInternal_impl(
       self,
       streamID: int,
-      a1: QHttp2Stream.Configuration,
+      conf: QHttp2Stream.Configuration,
   ) -> Optional[QHttp2Stream]:
     """
     Calls Qt's 'QHttp2Stream
@@ -943,7 +943,7 @@ class QHttp2Connection(QObject):
     streamID : int
       Passed on as it is.
 
-    a1 : QHttp2Stream.Configuration
+    conf : QHttp2Stream.Configuration
       Passed on as a value: Qt reads the C++ QHttp2Stream::Configuration,
       which stays Python's own.
 
@@ -959,7 +959,7 @@ class QHttp2Connection(QObject):
     address = self.uglySide.call(
         'ritual_ZN16QHttp2Connection25createStreamInternal_implEjN12QHttp2S'
         'tream13ConfigurationE',
-        streamID, self._valueOf(a1),
+        streamID, self._valueOf(conf),
     )
     return QHttp2Stream._cuteAt(address)
 

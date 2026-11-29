@@ -295,7 +295,7 @@ class QTabBarPrivate(QWidgetPrivate):
       def updateState(
           self,
           newState: QAbstractAnimation.State,
-          a1: QAbstractAnimation.State,
+          State: QAbstractAnimation.State,
       ) -> None:
         """
         Calls Qt's 'void
@@ -311,7 +311,7 @@ class QTabBarPrivate(QWidgetPrivate):
         newState : QAbstractAnimation.State
           Passed on as its number.
 
-        a1 : QAbstractAnimation.State
+        State : QAbstractAnimation.State
           Passed on as its number.
         """
         #  void QTabBarPrivate::Tab::TabBarAnimation::updateState(State
@@ -323,7 +323,7 @@ class QTabBarPrivate(QWidgetPrivate):
           ritual = (
               'ritual_own_ZN14QTabBarPrivate3Tab15TabBarAnimation11updateSt'
               'ateEN18QAbstractAnimation5StateES3_')
-        self.uglySide.call(ritual, newState.value, a1.value)
+        self.uglySide.call(ritual, newState.value, State.value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

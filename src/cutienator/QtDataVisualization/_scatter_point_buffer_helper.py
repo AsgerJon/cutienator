@@ -64,8 +64,8 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
     has no other use for it.
   - Qt's 'void
     ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRenderCache
-    *cache, QList<QVector2D> &buffered_uvs)': takes a type Python has no way
-    to hand over yet.
+    *cache, QList<QVector2D> &buffered_uvs)': names 'QList<QVector2D>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -246,15 +246,15 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
     """
     Qt's 'void
     ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRenderCache
-    *cache, QList<QVector2D> &buffered_uvs)': takes a type Python has no way
-    to hand over yet.
+    *cache, QList<QVector2D> &buffered_uvs)': names 'QList<QVector2D>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterPointBufferHelper.createRangeGradientUVs' has no cute "
         "function yet. Qt's 'void "
         "ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRende"
-        "rCache *cache, QList<QVector2D> &buffered_uvs)': takes a type "
-        "Python has no way to hand over yet.")
+        "rCache *cache, QList<QVector2D> &buffered_uvs)': names "
+        "'QList<QVector2D>', which has no cute class yet.")
 
   @staticmethod
   def load(*__, **_) -> Never:

@@ -113,6 +113,13 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaGenericStructHandlerPrivate'
 
+  #  What C++ makes a QOpcUaGenericStructHandlerPrivate of, unasked, where a
+  #  QOpcUaGenericStructHandlerPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpcUaGenericStructHandlerPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QOpcUaClient',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -18,14 +18,15 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QPointF, QRectF
+  from ..QtCore import QDataStream, QPointF, QRectF
   from . import QFont, QPainterPathPrivate, QPolygonF, QRegion, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QFont = WAIT['QFont']
   QPointF = WAIT['QPointF']
   QPolygonF = WAIT['QPolygonF']
@@ -47,7 +48,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPath that has a ritual and that Python can
-  call so far, 63 names in all: 'clear', 'reserve', 'capacity',
+  call so far, 65 names in all: 'swap', 'clear', 'reserve', 'capacity',
   'closeSubpath', 'moveTo', 'lineTo', 'arcMoveTo', 'arcTo', 'cubicTo',
   'quadTo', 'currentPosition', 'addRect', 'addEllipse', 'addPolygon',
   'addText', 'addPath', 'addRegion', 'addRoundedRect', 'connectPath',
@@ -60,8 +61,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   'subtracted', 'simplified', '__eq__', '__ne__', '__and__', '__or__',
   '__add__', '__sub__', '__iand__', '__ior__', '__iadd__', '__isub__',
   'ensureData', 'ensureData_helper', 'setDirty', 'computeBoundingRect',
-  'computeControlPointRect', 'd_func'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'computeControlPointRect', 'd_func', '__rlshift__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +75,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPainterPath::~QPainterPath()': the destructor: Python removes its
     C++ QPainterPath by it, and has no other use for it.
-  - Qt's 'void QPainterPath::swap(QPainterPath &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPainterPath &a1)': an
     operator between other classes, written inside this one.
 
@@ -93,9 +90,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPainterPath back gives a copy the ritual made for
     Python, in a new cute QPainterPath.
-  - Each name of Qt's QPainterPath that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QPainterPath, each a class in here as in C++,
@@ -1069,7 +1063,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(bool)
-  def setDirty(self, a0: bool) -> None:
+  def setDirty(self, dirty: bool) -> None:
     """
     Calls Qt's 'void QPainterPath::setDirty(bool a0)'.
 
@@ -1078,11 +1072,11 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    dirty : bool
       Passed on as it is.
     """
     #  void QPainterPath::setDirty(bool a0)
-    self.uglySide.call('ritual_ZN12QPainterPath8setDirtyEb', a0)
+    self.uglySide.call('ritual_ZN12QPainterPath8setDirtyEb', dirty)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1414,6 +1408,45 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QPainterPath
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK12QPainterPath',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1491,6 +1524,25 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QPainterPath) -> None:
+    """
+    Calls Qt's 'void QPainterPath::swap(QPainterPath &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpainterpath.html#swap
+
+    Parameters
+    ----------
+
+    other : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPainterPath::swap(QPainterPath &other)
+    self.uglySide.call(
+        'ritual_ZN12QPainterPath4swapERS_', self._addressOf(other),
+    )
 
   def clear(self) -> None:
     """
@@ -2302,17 +2354,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterPath::computeControlPointRect() const
     self.uglySide.call('ritual_ZNK12QPainterPath23computeControlPointRectEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPainterPath::swap(QPainterPath &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPainterPath.swap' has no cute function yet. Qt's 'void "
-        "QPainterPath::swap(QPainterPath &other)': takes a type Python has "
-        "no way to hand over yet.")
 
 
 #  Qt's 'QList<QPainterPath>': the list of QPainterPath, which

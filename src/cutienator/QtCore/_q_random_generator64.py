@@ -43,8 +43,8 @@ class QRandomGenerator64(QRandomGenerator):
 
   - Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
     qsizetype len)': names 'quint32', which has no cute class yet.
-  - Qt's 'QRandomGenerator64::QRandomGenerator64(std::seed_seq &sseq)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QRandomGenerator64::QRandomGenerator64(std::seed_seq &sseq)': names
+    'std::seed_seq', which has no cute class yet.
   - Qt's 'QRandomGenerator64::QRandomGenerator64(const quint32 *begin, const
     quint32 *end)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator64::~QRandomGenerator64()': the destructor: Python
@@ -156,6 +156,12 @@ class QRandomGenerator64(QRandomGenerator):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRandomGenerator64'
+
+  #  What C++ makes a QRandomGenerator64 of, unasked, where a
+  #  QRandomGenerator64 is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QRandomGenerator64 is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int', 'QRandomGenerator',)
 
   #  Qt's '~QRandomGenerator64()'. Naming it makes this a value class: Python
   #  owns every C++ QRandomGenerator64 behind a cute one, and removes it by

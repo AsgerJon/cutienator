@@ -142,6 +142,12 @@ class ChartColorAxisX(HorizontalAxis):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartColorAxisX'
 
+  #  What C++ makes a ChartColorAxisX of, unasked, where a ChartColorAxisX is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a ChartColorAxisX is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QColorAxis',)
+
   #  A C++ ChartColorAxisX Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

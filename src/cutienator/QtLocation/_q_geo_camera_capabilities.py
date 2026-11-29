@@ -20,9 +20,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
   """
@@ -37,8 +34,8 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoCameraCapabilities that has a ritual and that
-  Python can call so far, 28 names in all: '__eq__', '__ne__', 'setTileSize',
-  'tileSize', 'setMinimumZoomLevel', 'minimumZoomLevel',
+  Python can call so far, 29 names in all: 'swap', '__eq__', '__ne__',
+  'setTileSize', 'tileSize', 'setMinimumZoomLevel', 'minimumZoomLevel',
   'minimumZoomLevelAt256', 'setMaximumZoomLevel', 'maximumZoomLevel',
   'maximumZoomLevelAt256', 'setSupportsBearing', 'supportsBearing',
   'setSupportsRolling', 'supportsRolling', 'setSupportsTilting',
@@ -63,8 +60,6 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoCameraCapabilities
     &QGeoCameraCapabilities::operator=(QGeoCameraCapabilities &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoCameraCapabilities::swap(QGeoCameraCapabilities &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,9 +78,6 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoCameraCapabilities back gives a copy the ritual
     made for Python, in a new cute QGeoCameraCapabilities.
-  - Each name of Qt's QGeoCameraCapabilities that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,13 +669,22 @@ class QGeoCameraCapabilities(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGeoCameraCapabilities) -> None:
     """
-    Qt's 'void QGeoCameraCapabilities::swap(QGeoCameraCapabilities &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QGeoCameraCapabilities::swap(QGeoCameraCapabilities
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeocameracapabilities.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoCameraCapabilities
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGeoCameraCapabilities.swap' has no cute function yet. Qt's 'void "
-        "QGeoCameraCapabilities::swap(QGeoCameraCapabilities &other)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void QGeoCameraCapabilities::swap(QGeoCameraCapabilities &other)
+    self.uglySide.call(
+        'ritual_ZN22QGeoCameraCapabilities4swapERS_', self._addressOf(other),
+    )

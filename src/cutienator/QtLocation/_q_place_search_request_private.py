@@ -58,8 +58,10 @@ class QPlaceSearchRequestPrivate(QSharedData):
   ------------------------------------------
 
   - Qt's 'QPlaceSearchRequestPrivate
-    *QPlaceSearchRequestPrivate::get(QPlaceSearchRequest &request)': takes a
-    type Python has no way to hand over yet.
+    *QPlaceSearchRequestPrivate::get(QPlaceSearchRequest &request)': takes in
+    Python what 'const QPlaceSearchRequestPrivate
+    *QPlaceSearchRequestPrivate::get(const QPlaceSearchRequest &request)'
+    takes.
   - Qt's 'QPlaceSearchRequestPrivate::~QPlaceSearchRequestPrivate()': the
     destructor: Python removes its C++ QPlaceSearchRequestPrivate by it, and
     has no other use for it.

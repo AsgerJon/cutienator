@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,9 +39,9 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslKeyingMaterial that has a ritual and that Python
-  can call so far, 9 names in all: 'isValid', 'label', 'context', 'value',
-  'requestedSize', 'clone', '__eq__', '__ne__', '__rlshift__'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  can call so far, 10 names in all: 'isValid', 'label', 'context', 'value',
+  'requestedSize', 'clone', 'swap', '__eq__', '__ne__', '__rlshift__'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +56,6 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSslKeyingMaterial::~QSslKeyingMaterial()': the destructor: Python
     removes its C++ QSslKeyingMaterial by it, and has no other use for it.
-  - Qt's 'void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -73,9 +69,6 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslKeyingMaterial back gives a copy the ritual made
     for Python, in a new cute QSslKeyingMaterial.
-  - Each name of Qt's QSslKeyingMaterial that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,16 +427,24 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslKeyingMaterial) -> None:
     """
-    Qt's 'void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslkeyingmaterial.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslKeyingMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslKeyingMaterial.swap' has no cute function yet. Qt's 'void "
-        "QSslKeyingMaterial::swap(QSslKeyingMaterial &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)
+    self.uglySide.call(
+        'ritual_ZN18QSslKeyingMaterial4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QSslKeyingMaterial>': the list of QSslKeyingMaterial, which

@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QIconEngine, QProxyIconEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class QThemeIconEngine(QProxyIconEngine):
@@ -32,17 +42,9 @@ class QThemeIconEngine(QProxyIconEngine):
   -----------
 
   Every function of Qt's QThemeIconEngine that has a ritual and that Python
-  can call so far, 3 names in all: 'clone', 'proxiedEngine', 'key'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QThemeIconEngine::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'bool QThemeIconEngine::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
+  can call so far, 5 names in all: 'clone', 'read', 'write', 'proxiedEngine',
+  'key'. None can be made from Python: one comes out of a function of another
+  class that gives one back.
 
   What has no ritual
   ------------------
@@ -105,6 +107,26 @@ class QThemeIconEngine(QProxyIconEngine):
     #  QIconEngine *QThemeIconEngine::clone() const
     address = self.uglySide.call('ritual_ZNK16QThemeIconEngine5cloneEv')
     return QIconEngine._cuteAt(address)
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QThemeIconEngine::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthemeiconengine.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QThemeIconEngine::write(QDataStream &out) const
+    return self.uglySide.call(
+        'ritual_ZNK16QThemeIconEngine5writeER11QDataStream',
+        self._addressOf(out),
+    )
 
   def proxiedEngine(self) -> Optional[QIconEngine]:
     """
@@ -202,3 +224,23 @@ class QThemeIconEngine(QProxyIconEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QThemeIconEngine::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthemeiconengine.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QThemeIconEngine::read(QDataStream &in)
+    return self.uglySide.call(
+        'ritual_ZN16QThemeIconEngine4readER11QDataStream',
+        self._addressOf(in_),
+    )

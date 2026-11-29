@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDeadlineTimer
   from . import QHostAddress
 else:
@@ -43,7 +41,7 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkAddressEntry that has a ritual and that
-  Python can call so far, 19 names in all: '__eq__', '__ne__',
+  Python can call so far, 20 names in all: 'swap', '__eq__', '__ne__',
   'dnsEligibility', 'setDnsEligibility', 'ip', 'setIp', 'netmask',
   'setNetmask', 'prefixLength', 'setPrefixLength', 'broadcast',
   'setBroadcast', 'isLifetimeKnown', 'preferredLifetime', 'validityLifetime',
@@ -62,8 +60,6 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkAddressEntry::~QNetworkAddressEntry()': the destructor:
     Python removes its C++ QNetworkAddressEntry by it, and has no other use
     for it.
-  - Qt's 'void QNetworkAddressEntry::swap(QNetworkAddressEntry &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -77,9 +73,6 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkAddressEntry back gives a copy the ritual
     made for Python, in a new cute QNetworkAddressEntry.
-  - Each name of Qt's QNetworkAddressEntry that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkAddressEntry, each a class in here as
@@ -566,6 +559,26 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QNetworkAddressEntry) -> None:
+    """
+    Calls Qt's 'void QNetworkAddressEntry::swap(QNetworkAddressEntry
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkaddressentry.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkAddressEntry
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkAddressEntry::swap(QNetworkAddressEntry &other)
+    self.uglySide.call(
+        'ritual_ZN20QNetworkAddressEntry4swapERS_', self._addressOf(other),
+    )
+
   def clearAddressLifetime(self) -> None:
     """
     Calls Qt's 'void QNetworkAddressEntry::clearAddressLifetime()'.
@@ -577,17 +590,6 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QNetworkAddressEntry20clearAddressLifetimeEv',
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkAddressEntry::swap(QNetworkAddressEntry &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkAddressEntry.swap' has no cute function yet. Qt's 'void "
-        "QNetworkAddressEntry::swap(QNetworkAddressEntry &other)': takes a "
-        "type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QNetworkAddressEntry>': the list of QNetworkAddressEntry,

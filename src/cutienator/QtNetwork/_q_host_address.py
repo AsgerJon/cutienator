@@ -7,6 +7,7 @@ QHostAddress binding of the Qt C++
 #  QtNetwork/qhostaddress.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,7 +20,7 @@ from ..QtCore import QList
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from . import QIPv6Address
 else:
@@ -42,11 +43,12 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostAddress that has a ritual and that Python can
-  call so far, 20 names in all: 'setAddress', 'protocol', 'toIPv6Address',
-  'toString', 'scopeId', 'setScopeId', 'isEqual', '__eq__', '__ne__',
-  'isNull', 'clear', 'isInSubnet', 'isLoopback', 'isGlobal', 'isLinkLocal',
-  'isSiteLocal', 'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast',
-  'isPrivateUse'. It can be made from Python, in 6 ways; see '__init__'.
+  call so far, 22 names in all: 'swap', 'setAddress', 'protocol',
+  'toIPv4Address', 'toIPv6Address', 'toString', 'scopeId', 'setScopeId',
+  'isEqual', '__eq__', '__ne__', 'isNull', 'clear', 'isInSubnet',
+  'isLoopback', 'isGlobal', 'isLinkLocal', 'isSiteLocal',
+  'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast', 'isPrivateUse'. It
+  can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,16 +67,13 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHostAddress &QHostAddress::operator=(SpecialAddress address)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHostAddress::swap(QHostAddress &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void QHostAddress::setAddress(const quint8 *ip6Addr)': names
     'quint8', which has no cute class yet.
   - Qt's 'void QHostAddress::setAddress(const sockaddr *address)': names
     'sockaddr', which has no cute class yet.
-  - Qt's 'quint32 QHostAddress::toIPv4Address(bool *ok) const': takes a
-    number to change where it is.
   - Qt's 'bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
-    &subnet) const': takes a type Python has no way to hand over yet.
+    &subnet) const': names 'std::pair<QHostAddress, int>', which has no cute
+    class yet.
   - Qt's 'std::pair<QHostAddress, int> QHostAddress::parseSubnet(const
     QString &subnet)': gives a type Python has no way to take yet.
   - Qt's 'bool operator==(QHostAddress::SpecialAddress lhs, const
@@ -102,8 +101,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   - A function giving a QHostAddress back gives a copy the ritual made for
     Python, in a new cute QHostAddress.
   - Each name of Qt's QHostAddress that has no cute function yet,
-    'parseSubnet', 'swap', 'toIPv4Address', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'parseSubnet', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QHostAddress, each a class in here as in C++,
@@ -151,6 +150,12 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHostAddress'
 
+  #  What C++ makes a QHostAddress of, unasked, where a QHostAddress is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QHostAddress is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHostAddress.SpecialAddress',)
+
   #  Qt's '~QHostAddress()'. Naming it makes this a value class: Python owns
   #  every C++ QHostAddress behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12QHostAddressD1Ev'
@@ -185,6 +190,25 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     return QAbstractSocket.NetworkLayerProtocol(self.uglySide.call(
         'ritual_ZNK12QHostAddress8protocolEv',
     ))
+
+  def toIPv4Address(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'quint32 QHostAddress::toIPv4Address(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#toIPv4Address
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  quint32 QHostAddress::toIPv4Address(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK12QHostAddress13toIPv4AddressEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   def toIPv6Address(self) -> QIPv6Address:
     """
@@ -703,6 +727,25 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QHostAddress) -> None:
+    """
+    Calls Qt's 'void QHostAddress::swap(QHostAddress &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#swap
+
+    Parameters
+    ----------
+
+    other : QHostAddress
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHostAddress::swap(QHostAddress &other)
+    self.uglySide.call(
+        'ritual_ZN12QHostAddress4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QHostAddress::clear()'.
@@ -722,28 +765,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
         "'QHostAddress.parseSubnet' has no cute function yet. Qt's "
         "'std::pair<QHostAddress, int> QHostAddress::parseSubnet(const "
         "QString &subnet)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHostAddress::swap(QHostAddress &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHostAddress.swap' has no cute function yet. Qt's 'void "
-        "QHostAddress::swap(QHostAddress &other)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def toIPv4Address(*__, **_) -> Never:
-    """
-    Qt's 'quint32 QHostAddress::toIPv4Address(bool *ok) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QHostAddress.toIPv4Address' has no cute function yet. Qt's "
-        "'quint32 QHostAddress::toIPv4Address(bool *ok) const': takes a "
-        "number to change where it is.")
 
 
 #  Qt's 'QList<QHostAddress>': the list of QHostAddress, which

@@ -60,8 +60,8 @@ class QWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineLoadingInfo::QWebEngineLoadingInfo(const QUrl &url,
     LoadStatus status, bool isErrorPage, const QString &errorString, int
     errorCode, ErrorDomain errorDomain, const QMultiMap<QByteArray,
-    QByteArray> &responseHeaders, bool isDownload)': takes a type Python has
-    no way to hand over yet.
+    QByteArray> &responseHeaders, bool isDownload)': names
+    'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
 
   What has no ritual
   ------------------

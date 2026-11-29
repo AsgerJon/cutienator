@@ -7,6 +7,7 @@ QScxmlDataModel binding of the Qt C++
 #  QtScxml/qscxmldatamodel.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QVariant
   from . import QScxmlDataModelPrivate, QScxmlEvent, QScxmlStateMachine
@@ -45,11 +46,13 @@ class QScxmlDataModel(QObject):
   -----------
 
   Every function of Qt's QScxmlDataModel that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
   'createScxmlDataModel', 'setStateMachine', 'stateMachine', 'setup',
-  'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty', 'setScxmlProperty',
-  'stateMachineChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
+  'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization',
+  'evaluateForeach', 'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
+  'setScxmlProperty', 'stateMachineChanged'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,27 +67,6 @@ class QScxmlDataModel(QObject):
   - Qt's 'QBindable<QScxmlStateMachine *>
     QScxmlDataModel::bindableStateMachine()': gives a type Python has no way
     to take yet.
-  - Qt's 'QString
-    QScxmlDataModel::evaluateToString(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-  - Qt's 'bool
-    QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)': takes a number to change where it is.
-  - Qt's 'QVariant
-    QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
-    EvaluatorId id, bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok, ForeachLoopBody *body)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -108,10 +90,8 @@ class QScxmlDataModel(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QScxmlDataModel that has no cute function yet,
-    '__init__', 'bindableStateMachine', 'evaluateAssignment',
-    'evaluateForeach', 'evaluateInitialization', 'evaluateToBool',
-    'evaluateToString', 'evaluateToVariant', 'evaluateToVoid', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'bindableStateMachine', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QScxmlDataModel, each a class in here as in
@@ -125,9 +105,10 @@ class QScxmlDataModel(QObject):
     What exists
     -----------
 
-    No function of Qt's QScxmlDataModel::ForeachLoopBody yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    Every function of Qt's QScxmlDataModel::ForeachLoopBody that has a ritual
+    and that Python can call so far, 1 name in all: 'run'. None can be made
+    from Python: one comes out of a function of another class that gives one
+    back.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,8 +116,6 @@ class QScxmlDataModel(QObject):
     - Qt's 'QScxmlDataModel::ForeachLoopBody::~ForeachLoopBody()': the
       destructor: Python never removes a C++
       QScxmlDataModel::ForeachLoopBody.
-    - Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)': takes a
-      number to change where it is.
 
     What has no ritual
     ------------------
@@ -157,7 +136,7 @@ class QScxmlDataModel(QObject):
       there is as in C++.
     - Python never removes the C++ QScxmlDataModel::ForeachLoopBody.
     - Each name of Qt's QScxmlDataModel::ForeachLoopBody that has no cute
-      function yet, '__init__', 'run', holds a function that raises
+      function yet, '__init__', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -245,16 +224,26 @@ class QScxmlDataModel(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def run(*__, **_) -> Never:
+    def run(self) -> bool:
       """
-      Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)': takes a
-      number to change where it is.
+      Calls Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmldatamodel-foreachloopbody.html#run
+
+      Returns
+      -------
+
+      bool
+        What Qt left in 'ok', in that order.
       """
-      raise NotImplementedError(
-          "'QScxmlDataModel.ForeachLoopBody.run' has no cute function yet. "
-          "Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)': "
-          "takes a number to change where it is.")
+      #  void QScxmlDataModel::ForeachLoopBody::run(bool *ok)
+      ok = ctypes.c_bool()
+      self.uglySide.call(
+          'ritual_ZN15QScxmlDataModel15ForeachLoopBody3runEPb',
+          ctypes.addressof(ok),
+      )
+      return ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,6 +694,236 @@ class QScxmlDataModel(QObject):
         self._valueOf(initialDataValues),
     )
 
+  @overload(int)
+  def evaluateToString(self, id: int) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString
+    QScxmlDataModel::evaluateToString(QScxmlExecutableContent::EvaluatorId
+    id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToString
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QScxmlDataModel::evaluateToString(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel16evaluateToStringEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(int)
+  def evaluateToBool(self, id: int) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorId id,
+    bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToBool
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  bool QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel14evaluateToBoolEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(int)
+  def evaluateToVariant(self, id: int) -> Tuple[QVariant, bool]:
+    """
+    Calls Qt's 'QVariant
+    QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::EvaluatorId
+    id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVariant
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[QVariant, bool]
+      A new cute QVariant around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QVariant QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel17evaluateToVariantEiPb',
+        id, ctypes.addressof(ok),
+    )
+    from ..QtCore import QVariant
+    given = QVariant._cuteOwning(address)
+    return given, ok.value
+
+  @overload(int)
+  def evaluateToVoid(self, id: int) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorId id,
+    bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVoid
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel14evaluateToVoidEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
+
+  @overload(int)
+  def evaluateAssignment(self, id: int) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::EvaluatorId
+    id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateAssignment
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel18evaluateAssignmentEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
+
+  @overload(int)
+  def evaluateInitialization(self, id: int) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
+    EvaluatorId id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateInitialization
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel22evaluateInitializationEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
+
+  @overload(int, ForeachLoopBody)
+  @overload(int, NoneType)
+  def evaluateForeach(
+      self,
+      id: int,
+      body: Optional[ForeachLoopBody],
+  ) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId id,
+    bool *ok, ForeachLoopBody *body)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateForeach
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    body : Optional[ForeachLoopBody]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN15QScxmlDataModel15evaluateForeachEiPbPNS_15ForeachLoopBo'
+        'dyE',
+        id, ctypes.addressof(ok), self._addressOf(body),
+    )
+    return ok.value
+
   @overload(QScxmlStateMachine)
   @overload(NoneType)
   def stateMachineChanged(
@@ -745,95 +964,3 @@ class QScxmlDataModel(QObject):
         "Qt's 'QBindable<QScxmlStateMachine *> "
         "QScxmlDataModel::bindableStateMachine()': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def evaluateAssignment(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateAssignment' has no cute function yet. "
-        "Qt's 'void "
-        "QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::Evalua"
-        "torId id, bool *ok)': takes a number to change where it is.")
-
-  @staticmethod
-  def evaluateForeach(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok, ForeachLoopBody *body)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateForeach' has no cute function yet. Qt's "
-        "'void "
-        "QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::Evaluator"
-        "Id id, bool *ok, ForeachLoopBody *body)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def evaluateInitialization(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
-    EvaluatorId id, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateInitialization' has no cute function yet. "
-        "Qt's 'void "
-        "QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::Ev"
-        "aluatorId id, bool *ok)': takes a number to change where it is.")
-
-  @staticmethod
-  def evaluateToBool(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateToBool' has no cute function yet. Qt's "
-        "'bool "
-        "QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorI"
-        "d id, bool *ok)': takes a number to change where it is.")
-
-  @staticmethod
-  def evaluateToString(*__, **_) -> Never:
-    """
-    Qt's 'QString
-    QScxmlDataModel::evaluateToString(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateToString' has no cute function yet. Qt's "
-        "'QString "
-        "QScxmlDataModel::evaluateToString(QScxmlExecutableContent::Evaluato"
-        "rId id, bool *ok)': takes a number to change where it is.")
-
-  @staticmethod
-  def evaluateToVariant(*__, **_) -> Never:
-    """
-    Qt's 'QVariant
-    QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateToVariant' has no cute function yet. Qt's "
-        "'QVariant "
-        "QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::Evaluat"
-        "orId id, bool *ok)': takes a number to change where it is.")
-
-  @staticmethod
-  def evaluateToVoid(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlDataModel.evaluateToVoid' has no cute function yet. Qt's "
-        "'void "
-        "QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorI"
-        "d id, bool *ok)': takes a number to change where it is.")

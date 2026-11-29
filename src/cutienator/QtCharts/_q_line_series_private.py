@@ -87,6 +87,12 @@ class QLineSeriesPrivate(QXYSeriesPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLineSeriesPrivate'
 
+  #  What C++ makes a QLineSeriesPrivate of, unasked, where a
+  #  QLineSeriesPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QLineSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLineSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

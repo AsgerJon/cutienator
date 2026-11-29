@@ -18,18 +18,26 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QPointF, QVariant
+  from ..QtCore import QEasingCurve, QPointF, QVariant
+  from . import ChartAxisElement
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  ChartAxisElement = WAIT['ChartAxisElement']
+  QEasingCurve = WAIT['QEasingCurve']
   QPointF = WAIT['QPointF']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class AxisAnimation(ChartAnimation):
@@ -45,18 +53,16 @@ class AxisAnimation(ChartAnimation):
 
   Every function of Qt's AxisAnimation that has a ritual and that Python can
   call so far, 4 names in all: 'setAnimationType', 'setAnimationPoint',
-  'interpolated', 'updateCurrentValue'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'interpolated', 'updateCurrentValue'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'AxisAnimation::AxisAnimation(ChartAxisElement *axis, int duration,
-    QEasingCurve &curve)': takes a type Python has no way to hand over yet.
   - Qt's 'AxisAnimation::~AxisAnimation()': the destructor: Python never
     removes a C++ AxisAnimation.
   - Qt's 'void AxisAnimation::setValues(QList<qreal> &oldLayout, const
-    QList<qreal> &newLayout)': takes a type Python has no way to hand over
+    QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute class
     yet.
 
   What to expect
@@ -74,8 +80,8 @@ class AxisAnimation(ChartAnimation):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's AxisAnimation that has no cute function yet,
-    '__init__', 'setValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setValues', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside AxisAnimation, each a class in here as in
@@ -223,17 +229,41 @@ class AxisAnimation(ChartAnimation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(ChartAxisElement, int, QEasingCurve)
+  @overload(NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      axis: Optional[ChartAxisElement],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'AxisAnimation::AxisAnimation(ChartAxisElement *axis, int duration,
-    QEasingCurve &curve)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'AxisAnimation::AxisAnimation(ChartAxisElement *axis, int duration,
+    QEasingCurve &curve)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/axisanimation.html#AxisAnimation
+
+    Parameters
+    ----------
+
+    axis : Optional[ChartAxisElement]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'AxisAnimation.__init__' has no cute function yet. Qt's "
-        "'AxisAnimation::AxisAnimation(ChartAxisElement *axis, int "
-        "duration, QEasingCurve &curve)': takes a type Python has no way to "
-        "hand over yet.")
+    #  AxisAnimation::AxisAnimation(ChartAxisElement *axis, int duration,
+    #      QEasingCurve &curve)
+    self._noteCreation(AxisAnimation, lambda: Rituals.call(
+        'ritual_ZN13AxisAnimationC1EP16ChartAxisElementiR12QEasingCurve',
+        self._addressOf(axis), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,11 +311,11 @@ class AxisAnimation(ChartAnimation):
   def setValues(*__, **_) -> Never:
     """
     Qt's 'void AxisAnimation::setValues(QList<qreal> &oldLayout, const
-    QList<qreal> &newLayout)': takes a type Python has no way to hand over
+    QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'AxisAnimation.setValues' has no cute function yet. Qt's 'void "
         "AxisAnimation::setValues(QList<qreal> &oldLayout, const "
-        "QList<qreal> &newLayout)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute "
+        "class yet.")

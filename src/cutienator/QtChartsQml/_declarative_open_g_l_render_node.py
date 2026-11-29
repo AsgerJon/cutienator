@@ -76,11 +76,11 @@ class DeclarativeOpenGLRenderNode(QObject, DeclarativeAbstractRenderNode, QOpenG
   - Qt's 'DeclarativeOpenGLRenderNode::~DeclarativeOpenGLRenderNode()': the
     destructor: Python never removes a C++ DeclarativeOpenGLRenderNode.
   - Qt's 'void DeclarativeOpenGLRenderNode::setSeriesData(bool mapDirty,
-    const GLXYDataMap &dataMap)': takes a type Python has no way to hand over
-    yet.
+    const GLXYDataMap &dataMap)': names 'GLXYDataMap', which has no cute
+    class yet.
   - Qt's 'void DeclarativeOpenGLRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': takes a type Python has no way to
-    hand over yet.
+    QList<MouseEventResponse> &responses)': names
+    'QList<MouseEventResponse>', which has no cute class yet.
 
   What has no ritual
   ------------------

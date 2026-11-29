@@ -22,12 +22,14 @@ from . import QDomNode, QDomNodePrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QTextStream
   from . import QDomAttrPrivate, QDomNamedNodeMapPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDomAttrPrivate = WAIT['QDomAttrPrivate']
+  QTextStream = WAIT['QTextStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,22 +52,18 @@ class QDomElementPrivate(QDomNodePrivate):
   -----------
 
   Every function of Qt's QDomElementPrivate that has a ritual and that Python
-  can call so far, 15 names in all: 'attribute', 'attributeNS',
+  can call so far, 17 names in all: 'attribute', 'attributeNS',
   'removeAttribute', 'attributeNode', 'attributeNodeNS', 'setAttributeNode',
   'setAttributeNodeNS', 'removeAttributeNode', 'hasAttribute',
   'hasAttributeNS', 'text', 'attributes', 'hasAttributes', 'nodeType',
-  'cloneNode'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'cloneNode', 'save', 'afterSave'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDomElementPrivate::~QDomElementPrivate()': the destructor: Python
     removes its C++ QDomElementPrivate by it, and has no other use for it.
-  - Qt's 'void QDomElementPrivate::save(QTextStream &s, int a1, int a2)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QDomElementPrivate::afterSave(QTextStream &s, int a1, int a2)
-    const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -599,6 +597,61 @@ class QDomElementPrivate(QDomNodePrivate):
         'ritual_ZN18QDomElementPrivate9cloneNodeEb', deep,
     )
     return QDomNodePrivate._cuteAt(address)
+
+  @overload(QTextStream, int, int)
+  def save(self, s: QTextStream, depth: int, indent: int) -> None:
+    """
+    Calls Qt's 'void QDomElementPrivate::save(QTextStream &s, int a1, int a2)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomelementprivate.html#save
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    depth : int
+      Passed on as it is.
+
+    indent : int
+      Passed on as it is.
+    """
+    #  void QDomElementPrivate::save(QTextStream &s, int a1, int a2) const
+    self.uglySide.call(
+        'ritual_ZNK18QDomElementPrivate4saveER11QTextStreamii',
+        self._addressOf(s), depth, indent,
+    )
+
+  @overload(QTextStream, int, int)
+  def afterSave(self, s: QTextStream, depth: int, indent: int) -> None:
+    """
+    Calls Qt's 'void QDomElementPrivate::afterSave(QTextStream &s, int a1,
+    int a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomelementprivate.html#afterSave
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    depth : int
+      Passed on as it is.
+
+    indent : int
+      Passed on as it is.
+    """
+    #  void QDomElementPrivate::afterSave(QTextStream &s, int a1, int a2)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii',
+        self._addressOf(s), depth, indent,
+    )
 
   @staticmethod
   def setAttribute(*__, **_) -> Never:

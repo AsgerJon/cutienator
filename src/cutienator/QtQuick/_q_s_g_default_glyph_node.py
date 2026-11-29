@@ -185,7 +185,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     self.uglySide.call(ritual, self._valueOf(color))
 
   @overload(QQuickText.TextStyle)
-  def setStyle(self, a0: QQuickText.TextStyle) -> None:
+  def setStyle(self, style: QQuickText.TextStyle) -> None:
     """
     Calls Qt's 'void QSGDefaultGlyphNode::setStyle(QQuickText::TextStyle
     a0)'.
@@ -195,7 +195,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     Parameters
     ----------
 
-    a0 : QQuickText.TextStyle
+    style : QQuickText.TextStyle
       Passed on as its number.
     """
     #  void QSGDefaultGlyphNode::setStyle(QQuickText::TextStyle a0)
@@ -205,10 +205,10 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
       ritual = (
           'ritual_own_ZN19QSGDefaultGlyphNode8setStyleEN10QQuickText9TextSt'
           'yleE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, style.value)
 
   @overload(QColor)
-  def setStyleColor(self, a0: QColor) -> None:
+  def setStyleColor(self, color: QColor) -> None:
     """
     Calls Qt's 'void QSGDefaultGlyphNode::setStyleColor(const QColor &a0)'.
 
@@ -218,7 +218,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     Parameters
     ----------
 
-    a0 : QColor
+    color : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
@@ -226,12 +226,12 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     ritual = 'ritual_ZN19QSGDefaultGlyphNode13setStyleColorERK6QColor'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QSGDefaultGlyphNode13setStyleColorERK6QColor'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(color))
 
   @overload(QSGGlyphNode.AntialiasingMode)
   def setPreferredAntialiasingMode(
       self,
-      a0: QSGGlyphNode.AntialiasingMode,
+      mode: QSGGlyphNode.AntialiasingMode,
   ) -> None:
     """
     Calls Qt's 'void
@@ -243,7 +243,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
     Parameters
     ----------
 
-    a0 : QSGGlyphNode.AntialiasingMode
+    mode : QSGGlyphNode.AntialiasingMode
       Passed on as its number.
     """
     #  void
@@ -256,7 +256,7 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
       ritual = (
           'ritual_own_ZN19QSGDefaultGlyphNode28setPreferredAntialiasingMode'
           'EN12QSGGlyphNode16AntialiasingModeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, mode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -828,8 +828,8 @@ class ActionEditor(QDesignerActionEditorInterface):
   @overload(NoneType, NoneType)
   def slotContextMenuRequested(
       self,
-      a0: Optional[QContextMenuEvent],
-      a1: Optional[QAction],
+      e: Optional[QContextMenuEvent],
+      item: Optional[QAction],
   ) -> None:
     """
     Calls Qt's 'void
@@ -842,11 +842,11 @@ class ActionEditor(QDesignerActionEditorInterface):
     Parameters
     ----------
 
-    a0 : Optional[QContextMenuEvent]
+    e : Optional[QContextMenuEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QAction]
+    item : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -855,7 +855,7 @@ class ActionEditor(QDesignerActionEditorInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal12ActionEditor24slotContextMenuReques'
         'tedEP17QContextMenuEventP7QAction',
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(e), self._addressOf(item),
     )
 
   @overload(QAction)
@@ -1013,7 +1013,7 @@ class ActionEditor(QDesignerActionEditorInterface):
   def deleteActions(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
-      a1: QList[QAction],
+      actions: QList[QAction],
   ) -> None:
     """
     Calls Qt's 'void qdesigner_internal::ActionEditor::deleteActions(
@@ -1029,7 +1029,7 @@ class ActionEditor(QDesignerActionEditorInterface):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QList[QAction]
+    actions : QList[QAction]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -1039,7 +1039,7 @@ class ActionEditor(QDesignerActionEditorInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal12ActionEditor13deleteActionsEP28QDes'
         'ignerFormWindowInterfaceRK5QListIP7QActionE',
-        self._addressOf(formWindow), self._valueOf(a1),
+        self._addressOf(formWindow), self._valueOf(actions),
     )
 
   @overload(QDesignerFormWindowInterface, QList[QAction])
@@ -1047,7 +1047,7 @@ class ActionEditor(QDesignerActionEditorInterface):
   def copyActions(
       self,
       formWindow: Optional[QDesignerFormWindowInterface],
-      a1: QList[QAction],
+      actions: QList[QAction],
   ) -> None:
     """
     Calls Qt's 'void qdesigner_internal::ActionEditor::copyActions(
@@ -1063,7 +1063,7 @@ class ActionEditor(QDesignerActionEditorInterface):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QList[QAction]
+    actions : QList[QAction]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -1073,7 +1073,7 @@ class ActionEditor(QDesignerActionEditorInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal12ActionEditor11copyActionsEP28QDesig'
         'nerFormWindowInterfaceRK5QListIP7QActionE',
-        self._addressOf(formWindow), self._valueOf(a1),
+        self._addressOf(formWindow), self._valueOf(actions),
     )
 
   def restoreSettings(self) -> None:

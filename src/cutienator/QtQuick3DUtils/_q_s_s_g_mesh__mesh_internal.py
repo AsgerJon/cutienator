@@ -12,6 +12,7 @@ QSSGMesh::MeshInternal binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -338,6 +339,14 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QSSGMesh::MeshInternal::MeshOffsetTracker'
+
+    #  What C++ makes a QSSGMesh::MeshInternal::MeshOffsetTracker of,
+    #  unasked, where a QSSGMesh::MeshInternal::MeshOffsetTracker is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QSSGMesh::MeshInternal::MeshOffsetTracker is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('int',)
 
     #  Qt's '~QSSGMesh::MeshInternal::MeshOffsetTracker()'. Naming it makes
     #  this a value class: Python owns every C++
@@ -946,7 +955,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal19getPositionAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getNormalAttrName() -> Optional[str]:
@@ -966,7 +975,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal17getNormalAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getUV0AttrName() -> Optional[str]:
@@ -986,7 +995,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal14getUV0AttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getUV1AttrName() -> Optional[str]:
@@ -1006,7 +1015,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal14getUV1AttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getLightmapUVAttrName() -> Optional[str]:
@@ -1026,7 +1035,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal21getLightmapUVAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getTexTanAttrName() -> Optional[str]:
@@ -1046,7 +1055,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal17getTexTanAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getTexBinormalAttrName() -> Optional[str]:
@@ -1067,7 +1076,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal22getTexBinormalAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getColorAttrName() -> Optional[str]:
@@ -1087,7 +1096,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal16getColorAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getJointAttrName() -> Optional[str]:
@@ -1107,7 +1116,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal16getJointAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def getWeightAttrName() -> Optional[str]:
@@ -1127,7 +1136,7 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN8QSSGMesh12MeshInternal17getWeightAttrNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

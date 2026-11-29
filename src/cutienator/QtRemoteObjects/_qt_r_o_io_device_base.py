@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QtROIoDeviceBasePrivate = WAIT['QtROIoDeviceBasePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +48,7 @@ class QtROIoDeviceBase(QObject):
   can call so far, 16 names in all: 'metaObject', 'tr', 'write', 'isOpen',
   'close', 'bytesAvailable', 'connection', 'initializeDataStream',
   'isClosing', 'addSource', 'removeSource', 'readyRead', 'disconnected',
-  'deviceType', 'doClose', 'd_func'. It can be made from Python, in 1 way;
+  'deviceType', 'doClose', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,11 +62,10 @@ class QtROIoDeviceBase(QObject):
     never removes a C++ QtROIoDeviceBase.
   - Qt's 'bool
     QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
-    QString &a1)': takes a type Python has no way to hand over yet.
+    QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
+    which has no cute class yet.
   - Qt's 'QSet<QString> QtROIoDeviceBase::remoteObjects() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func() const':
     takes in Python what 'QtROIoDeviceBasePrivate
     *QtROIoDeviceBase::d_func()' takes.
@@ -346,6 +346,39 @@ class QtROIoDeviceBase(QObject):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QtROIoDeviceBasePrivate, QObject)
+  @overload(QtROIoDeviceBasePrivate, NoneType)
+  def __init__(
+      self,
+      dptr: QtROIoDeviceBasePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroiodevicebase.html#QtROIoDeviceBase
+
+    Parameters
+    ----------
+
+    dptr : QtROIoDeviceBasePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QtROIoDeviceBase::QtROIoDeviceBase(QtROIoDeviceBasePrivate &a0,
+    #      QObject *parent)
+    self._noteCreation(QtROIoDeviceBase, lambda: Rituals.call(
+        'ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject',
+        self._addressOf(dptr), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +420,7 @@ class QtROIoDeviceBase(QObject):
     self.uglySide.call(ritual, self._valueOf(data))
 
   @overload(QByteArray, int)
-  def write(self, data: QByteArray, a1: int) -> None:
+  def write(self, data: QByteArray, size: int) -> None:
     """
     Calls Qt's 'void QtROIoDeviceBase::write(const QByteArray &data, qint64
     a1)'.
@@ -401,14 +434,14 @@ class QtROIoDeviceBase(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    a1 : int
+    size : int
       Passed on as it is.
     """
     #  void QtROIoDeviceBase::write(const QByteArray &data, qint64 a1)
     ritual = 'ritual_ZN16QtROIoDeviceBase5writeERK10QByteArrayx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QtROIoDeviceBase5writeERK10QByteArrayx'
-    self.uglySide.call(ritual, self._valueOf(data), a1)
+    self.uglySide.call(ritual, self._valueOf(data), size)
 
   def close(self) -> None:
     """
@@ -433,7 +466,7 @@ class QtROIoDeviceBase(QObject):
     self.uglySide.call('ritual_ZN16QtROIoDeviceBase20initializeDataStreamEv')
 
   @overload(str)
-  def addSource(self, a0: str) -> None:
+  def addSource(self, name: str) -> None:
     """
     Calls Qt's 'void QtROIoDeviceBase::addSource(const QString &a0)'.
 
@@ -442,16 +475,16 @@ class QtROIoDeviceBase(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QtROIoDeviceBase::addSource(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QtROIoDeviceBase9addSourceERK7QString', a0,
+        'ritual_ZN16QtROIoDeviceBase9addSourceERK7QString', name,
     )
 
   @overload(str)
-  def removeSource(self, a0: str) -> None:
+  def removeSource(self, name: str) -> None:
     """
     Calls Qt's 'void QtROIoDeviceBase::removeSource(const QString &a0)'.
 
@@ -460,12 +493,12 @@ class QtROIoDeviceBase(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QtROIoDeviceBase::removeSource(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QtROIoDeviceBase12removeSourceERK7QString', a0,
+        'ritual_ZN16QtROIoDeviceBase12removeSourceERK7QString', name,
     )
 
   def readyRead(self) -> None:
@@ -518,13 +551,15 @@ class QtROIoDeviceBase(QObject):
     """
     Qt's 'bool
     QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
-    QString &a1)': takes a type Python has no way to hand over yet.
+    QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtROIoDeviceBase.read' has no cute function yet. Qt's 'bool "
         "QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum"
-        " &a0, QString &a1)': takes a type Python has no way to hand over "
-        "yet.")
+        " &a0, QString &a1)': names "
+        "'QtRemoteObjects::QRemoteObjectPacketTypeEnum', which has no cute "
+        "class yet.")
 
   @staticmethod
   def remoteObjects(*__, **_) -> Never:

@@ -17,15 +17,25 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSSGRenderDefaultMaterial, QSSGShaderCache
 from . import QSSGShaderMaterialAdapter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray
   from ..QtGui import QVector3D, QVector4D
-  from . import QSSGRenderImage
+  from . import QSSGRenderCustomMaterial, QSSGRenderImage
+  from . import QSSGShaderLibraryManager
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
+  QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
 
 
 class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
@@ -46,7 +56,7 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   -----------
 
   Every function of Qt's QSSGShaderCustomMaterialAdapter that has a ritual
-  and that Python can call so far, 57 names in all: 'isPrincipled',
+  and that Python can call so far, 59 names in all: 'isPrincipled',
   'isSpecularGlossy', 'isMetalnessEnabled', 'isSpecularEnabled',
   'isVertexColorsEnabled', 'isVertexColorsMaskEnabled',
   'isInvertOpacityMapValue', 'isBaseColorSingleChannelEnabled',
@@ -64,24 +74,12 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   'clearcoatAmount', 'clearcoatRoughnessAmount', 'clearcoatNormalStrength',
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
   'attenuationColor', 'isUnshaded', 'hasCustomShaderSnippet',
-  'usesSharedVariables'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'customShaderSnippet', 'hasCustomShaderFunction', 'usesSharedVariables'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
-    QSSGRenderCustomMaterial &material)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QByteArray
-    QSSGShaderCustomMaterialAdapter::customShaderSnippet(QSSGShaderCache::
-    ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager, bool
-    multiViewCompatible)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSSGShaderCustomMaterialAdapter::hasCustomShaderFunction(
-    QSSGShaderCache::ShaderType shaderType, const QByteArray &funcName,
-    QSSGShaderLibraryManager &shaderLibraryManager)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'void
     QSSGShaderCustomMaterialAdapter::setCustomPropertyUniforms(char
     *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
@@ -100,8 +98,9 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     bool multiViewCompatible, const StringPairList &baseUniforms, const
     StringPairList &baseInputs, const StringPairList &baseOutputs, const
     StringPairList &multiViewDependentSamplers, const StringPairList
-    &multiViewDependentUniforms)': takes a type Python has no way to hand
-    over yet.
+    &multiViewDependentUniforms)': names
+    'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which has no
+    cute class yet.
   - Qt's
     'QSSGShaderCustomMaterialAdapter::~QSSGShaderCustomMaterialAdapter()':
     the destructor: Python removes its C++ QSSGShaderCustomMaterialAdapter by
@@ -120,9 +119,9 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   - A function giving a QSSGShaderCustomMaterialAdapter back gives a copy the
     ritual made for Python, in a new cute QSSGShaderCustomMaterialAdapter.
   - Each name of Qt's QSSGShaderCustomMaterialAdapter that has no cute
-    function yet, '__init__', 'beginPrepareCustomShader',
-    'finishPrepareCustomShader', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'beginPrepareCustomShader', 'finishPrepareCustomShader',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QSSGShaderCustomMaterialAdapter, each a
@@ -253,6 +252,13 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGShaderCustomMaterialAdapter'
 
+  #  What C++ makes a QSSGShaderCustomMaterialAdapter of, unasked, where a
+  #  QSSGShaderCustomMaterialAdapter is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSSGShaderCustomMaterialAdapter is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderCustomMaterial',)
+
   #  Qt's '~QSSGShaderCustomMaterialAdapter()'. Naming it makes this a value
   #  class: Python owns every C++ QSSGShaderCustomMaterialAdapter behind a
   #  cute one, and removes it by this ritual.
@@ -286,20 +292,30 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderCustomMaterial)
+  def __init__(self, material: QSSGRenderCustomMaterial) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
-    QSSGRenderCustomMaterial &material)': takes a type Python has no way to
-    hand over yet.
+    QSSGRenderCustomMaterial &material)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    material : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGShaderCustomMaterialAdapter.__init__' has no cute function "
-        "yet. Qt's "
-        "'QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(c"
-        "onst QSSGRenderCustomMaterial &material)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QSSGShaderCustomMaterialAdapter::QSSGShaderCustomMaterialAdapter(const
+    #      QSSGRenderCustomMaterial &material)
+    self._noteCreation(QSSGShaderCustomMaterialAdapter, lambda: Rituals.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERK24QSSGRenderCustomM'
+        'aterial',
+        self._addressOf(material),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1139,6 +1155,94 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
         type.value,
     )
 
+  @overload(QSSGShaderCache.ShaderType, QSSGShaderLibraryManager, bool)
+  def customShaderSnippet(
+      self,
+      type: QSSGShaderCache.ShaderType,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+      multiViewCompatible: bool,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    QSSGShaderCustomMaterialAdapter::customShaderSnippet(QSSGShaderCache::
+    ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager, bool
+    multiViewCompatible)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    type : QSSGShaderCache.ShaderType
+      Passed on as its number.
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    multiViewCompatible : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSSGShaderCustomMaterialAdapter::customShaderSnippet(
+    #      QSSGShaderCache::ShaderType type, QSSGShaderLibraryManager
+    #      &shaderLibraryManager, bool multiViewCompatible)
+    address = self.uglySide.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapter19customShaderSnippetEN1'
+        '5QSSGShaderCache10ShaderTypeER24QSSGShaderLibraryManagerb',
+        type.value, self._addressOf(shaderLibraryManager),
+        multiViewCompatible,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(QSSGShaderCache.ShaderType, QByteArray, QSSGShaderLibraryManager)
+  def hasCustomShaderFunction(
+      self,
+      shaderType: QSSGShaderCache.ShaderType,
+      funcName: QByteArray,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSSGShaderCustomMaterialAdapter::hasCustomShaderFunction(
+    QSSGShaderCache::ShaderType shaderType, const QByteArray &funcName,
+    QSSGShaderLibraryManager &shaderLibraryManager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadercustommaterialadapter.html
+
+    Parameters
+    ----------
+
+    shaderType : QSSGShaderCache.ShaderType
+      Passed on as its number.
+
+    funcName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGShaderCustomMaterialAdapter::hasCustomShaderFunction(
+    #      QSSGShaderCache::ShaderType shaderType, const QByteArray
+    #      &funcName, QSSGShaderLibraryManager &shaderLibraryManager)
+    return self.uglySide.call(
+        'ritual_ZN31QSSGShaderCustomMaterialAdapter23hasCustomShaderFunctio'
+        'nEN15QSSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibrar'
+        'yManager',
+        shaderType.value, self._valueOf(funcName),
+        self._addressOf(shaderLibraryManager),
+    )
+
   def usesSharedVariables(self) -> bool:
     """
     Calls Qt's 'bool QSSGShaderCustomMaterialAdapter::usesSharedVariables()'.
@@ -1181,8 +1285,9 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     bool multiViewCompatible, const StringPairList &baseUniforms, const
     StringPairList &baseInputs, const StringPairList &baseOutputs, const
     StringPairList &multiViewDependentSamplers, const StringPairList
-    &multiViewDependentUniforms)': takes a type Python has no way to hand
-    over yet.
+    &multiViewDependentUniforms)': names
+    'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSSGShaderCustomMaterialAdapter.finishPrepareCustomShader' has no "
@@ -1194,5 +1299,6 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
         "StringPairList &baseUniforms, const StringPairList &baseInputs, "
         "const StringPairList &baseOutputs, const StringPairList "
         "&multiViewDependentSamplers, const StringPairList "
-        "&multiViewDependentUniforms)': takes a type Python has no way to "
-        "hand over yet.")
+        "&multiViewDependentUniforms)': names "
+        "'QSSGShaderCustomMaterialAdapter::ShaderCodeAndMetaData', which "
+        "has no cute class yet.")

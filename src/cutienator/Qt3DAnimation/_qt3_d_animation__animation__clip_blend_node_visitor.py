@@ -52,22 +52,24 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::traverse(Qt3DCore::
-    QNodeId rootId, const VisitFunction &visitFunction) const': takes a type
-    Python has no way to hand over yet.
+    QNodeId rootId, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
   - Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPreOrderAllNodes(
-    ClipBlendNode *node, const VisitFunction &visitFunction) const': takes a
-    type Python has no way to hand over yet.
+    ClipBlendNode *node, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
   - Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPostOrderAllNodes(
-    ClipBlendNode *node, const VisitFunction &visitFunction) const': takes a
-    type Python has no way to hand over yet.
+    ClipBlendNode *node, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
   - Qt's 'void Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     visitPreOrderDependencyNodes(ClipBlendNode *node, const VisitFunction
-    &visitFunction) const': takes a type Python has no way to hand over yet.
+    &visitFunction) const': names 'Qt3DAnimation::Animation::VisitFunction',
+    which has no cute class yet.
   - Qt's 'void Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     visitPostOrderDependencyNodes(ClipBlendNode *node, const VisitFunction
-    &visitFunction) const': takes a type Python has no way to hand over yet.
+    &visitFunction) const': names 'Qt3DAnimation::Animation::VisitFunction',
+    which has no cute class yet.
   - Qt's
     'Qt3DAnimation::Animation::ClipBlendNodeVisitor::~ClipBlendNodeVisitor(
     )': the destructor: Python removes its C++
@@ -238,71 +240,78 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::traverse(Qt3DCore::
-    QNodeId rootId, const VisitFunction &visitFunction) const': takes a type
-    Python has no way to hand over yet.
+    QNodeId rootId, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNodeVisitor.traverse' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNodeVisitor::traverse(Qt3DCore::"
-        "QNodeId rootId, const VisitFunction &visitFunction) const': takes "
-        "a type Python has no way to hand over yet.")
+        "QNodeId rootId, const VisitFunction &visitFunction) const': names "
+        "'Qt3DAnimation::Animation::VisitFunction', which has no cute class "
+        "yet.")
 
   @staticmethod
   def visitPostOrderAllNodes(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPostOrderAllNodes(
-    ClipBlendNode *node, const VisitFunction &visitFunction) const': takes a
-    type Python has no way to hand over yet.
+    ClipBlendNode *node, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNodeVisitor.visitPostOrderAllNode"
         "s' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPostOrderAllNo"
         "des(ClipBlendNode *node, const VisitFunction &visitFunction) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'Qt3DAnimation::Animation::VisitFunction', which has "
+        "no cute class yet.")
 
   @staticmethod
   def visitPostOrderDependencyNodes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     visitPostOrderDependencyNodes(ClipBlendNode *node, const VisitFunction
-    &visitFunction) const': takes a type Python has no way to hand over yet.
+    &visitFunction) const': names 'Qt3DAnimation::Animation::VisitFunction',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNodeVisitor.visitPostOrderDepende"
         "ncyNodes' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPostOrderDepen"
         "dencyNodes(ClipBlendNode *node, const VisitFunction "
-        "&visitFunction) const': takes a type Python has no way to hand "
-        "over yet.")
+        "&visitFunction) const': names "
+        "'Qt3DAnimation::Animation::VisitFunction', which has no cute class "
+        "yet.")
 
   @staticmethod
   def visitPreOrderAllNodes(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPreOrderAllNodes(
-    ClipBlendNode *node, const VisitFunction &visitFunction) const': takes a
-    type Python has no way to hand over yet.
+    ClipBlendNode *node, const VisitFunction &visitFunction) const': names
+    'Qt3DAnimation::Animation::VisitFunction', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNodeVisitor.visitPreOrderAllNodes"
         "' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPreOrderAllNod"
         "es(ClipBlendNode *node, const VisitFunction &visitFunction) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'Qt3DAnimation::Animation::VisitFunction', which has "
+        "no cute class yet.")
 
   @staticmethod
   def visitPreOrderDependencyNodes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::Animation::ClipBlendNodeVisitor::
     visitPreOrderDependencyNodes(ClipBlendNode *node, const VisitFunction
-    &visitFunction) const': takes a type Python has no way to hand over yet.
+    &visitFunction) const': names 'Qt3DAnimation::Animation::VisitFunction',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNodeVisitor.visitPreOrderDependen"
         "cyNodes' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNodeVisitor::visitPreOrderDepend"
         "encyNodes(ClipBlendNode *node, const VisitFunction &visitFunction) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'Qt3DAnimation::Animation::VisitFunction', which has "
+        "no cute class yet.")

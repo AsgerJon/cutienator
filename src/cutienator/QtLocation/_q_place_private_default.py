@@ -69,14 +69,14 @@ class QPlacePrivateDefault(QPlacePrivate):
     Python removes its C++ QPlacePrivateDefault by it, and has no other use
     for it.
   - Qt's 'QMap<QString, QPlaceAttribute>
-    &QPlacePrivateDefault::extendedAttributes()': gives a type Python has no
-    way to take yet.
+    &QPlacePrivateDefault::extendedAttributes()': gives 'QMap<QString,
+    QPlaceAttribute>', which has no cute class yet.
   - Qt's 'QMap<QString, QList<QPlaceContactDetail>>
     QPlacePrivateDefault::contacts() const': gives a type Python has no way
     to take yet.
   - Qt's 'QMap<QString, QList<QPlaceContactDetail>>
-    &QPlacePrivateDefault::contacts()': gives a type Python has no way to
-    take yet.
+    &QPlacePrivateDefault::contacts()': gives 'QMap<QString,
+    QList<QPlaceContactDetail>>', which has no cute class yet.
 
   What to expect
   --------------

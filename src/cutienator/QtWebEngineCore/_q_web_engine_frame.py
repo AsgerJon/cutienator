@@ -57,8 +57,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineFrame::~QWebEngineFrame()': the destructor: Python
     removes its C++ QWebEngineFrame by it, and has no other use for it.
   - Qt's 'void QWebEngineFrame::printToPdf(const std::function<void (const
-    QByteArray &)> &callback)': takes a type Python has no way to hand over
-    yet.
+    QByteArray &)> &callback)': names 'std::function<void (const QByteArray
+    &)>', which has no cute class yet.
   - Qt's 'void QWebEngineFrame::runJavaScriptImpl(const QString
     &scriptSource, quint32 worldId, QtPrivate::QSlotObjectBase *callback)':
     names 'QtPrivate::QSlotObjectBase', which has no cute class yet.

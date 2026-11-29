@@ -48,7 +48,8 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   - Qt's 'Qt3DInput::QMouseHandlerPrivate::~QMouseHandlerPrivate()': the
     destructor: Python never removes a C++ Qt3DInput::QMouseHandlerPrivate.
   - Qt's 'void Qt3DInput::QMouseHandlerPrivate::mouseEvent(const
-    QMouseEventPtr &event)': takes a type Python has no way to hand over yet.
+    QMouseEventPtr &event)': names 'Qt3DInput::QMouseEventPtr', which has no
+    cute class yet.
   - Qt's 'const QMouseHandler *Qt3DInput::QMouseHandlerPrivate::q_func()
     const': takes in Python what 'QMouseHandler
     *Qt3DInput::QMouseHandlerPrivate::q_func()' takes.
@@ -183,10 +184,11 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   def mouseEvent(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QMouseHandlerPrivate::mouseEvent(const
-    QMouseEventPtr &event)': takes a type Python has no way to hand over yet.
+    QMouseEventPtr &event)': names 'Qt3DInput::QMouseEventPtr', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QMouseHandlerPrivate.mouseEvent' has no cute function "
         "yet. Qt's 'void Qt3DInput::QMouseHandlerPrivate::mouseEvent(const "
-        "QMouseEventPtr &event)': takes a type Python has no way to hand "
-        "over yet.")
+        "QMouseEventPtr &event)': names 'Qt3DInput::QMouseEventPtr', which "
+        "has no cute class yet.")

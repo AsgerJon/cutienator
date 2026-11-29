@@ -47,8 +47,8 @@ class QSSGRenderRoot(QSSGRenderNode):
   - Qt's 'QSSGRenderRoot::~QSSGRenderRoot()': the destructor: Python never
     removes a C++ QSSGRenderRoot.
   - Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
-    &QSSGRenderRoot::globalNodeData() const': gives a type Python has no way
-    to take yet.
+    &QSSGRenderRoot::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
   - Qt's 'QSSGRenderRoot *QSSGRenderRoot::get(QSSGRenderRoot **ref)': takes a
     type Python has no way to hand over yet.
 
@@ -262,11 +262,12 @@ class QSSGRenderRoot(QSSGRenderNode):
   def globalNodeData(*__, **_) -> Never:
     """
     Qt's 'const std::shared_ptr<QSSGGlobalRenderNodeData>
-    &QSSGRenderRoot::globalNodeData() const': gives a type Python has no way
-    to take yet.
+    &QSSGRenderRoot::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderRoot.globalNodeData' has no cute function yet. Qt's "
         "'const std::shared_ptr<QSSGGlobalRenderNodeData> "
-        "&QSSGRenderRoot::globalNodeData() const': gives a type Python has "
-        "no way to take yet.")
+        "&QSSGRenderRoot::globalNodeData() const': gives "
+        "'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute "
+        "class yet.")

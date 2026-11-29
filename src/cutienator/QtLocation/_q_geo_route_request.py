@@ -43,8 +43,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRouteRequest that has a ritual and that Python
-  can call so far, 21 names in all: '__eq__', '__ne__', 'setWaypoints',
-  'waypoints', 'setExcludeAreas', 'excludeAreas',
+  can call so far, 22 names in all: 'swap', '__eq__', '__ne__',
+  'setWaypoints', 'waypoints', 'setExcludeAreas', 'excludeAreas',
   'setNumberAlternativeRoutes', 'numberAlternativeRoutes', 'setTravelModes',
   'travelModes', 'setFeatureWeight', 'featureWeight', 'setRouteOptimization',
   'routeOptimization', 'setSegmentDetail', 'segmentDetail',
@@ -63,8 +63,6 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoRouteRequest &QGeoRouteRequest::operator=(QGeoRouteRequest
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoRouteRequest::swap(QGeoRouteRequest &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QList<FeatureType> QGeoRouteRequest::featureTypes() const': gives a
     type Python has no way to take yet.
 
@@ -81,8 +79,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   - A function giving a QGeoRouteRequest back gives a copy the ritual made
     for Python, in a new cute QGeoRouteRequest.
   - Each name of Qt's QGeoRouteRequest that has no cute function yet,
-    'featureTypes', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'featureTypes', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoRouteRequest, each a class in here as in
@@ -786,6 +784,25 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QGeoRouteRequest) -> None:
+    """
+    Calls Qt's 'void QGeoRouteRequest::swap(QGeoRouteRequest &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouterequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoRouteRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGeoRouteRequest::swap(QGeoRouteRequest &other)
+    self.uglySide.call(
+        'ritual_ZN16QGeoRouteRequest4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def featureTypes(*__, **_) -> Never:
     """
@@ -796,14 +813,3 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
         "'QGeoRouteRequest.featureTypes' has no cute function yet. Qt's "
         "'QList<FeatureType> QGeoRouteRequest::featureTypes() const': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoRouteRequest::swap(QGeoRouteRequest &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteRequest.swap' has no cute function yet. Qt's 'void "
-        "QGeoRouteRequest::swap(QGeoRouteRequest &other)': takes a type "
-        "Python has no way to hand over yet.")

@@ -7,6 +7,7 @@ QFontDialog binding of the Qt C++
 #  QtWidgets/qfontdialog.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QObject
 from . import QDialog, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QFont
@@ -46,11 +47,11 @@ class QFontDialog(QDialog):
   -----------
 
   Every function of Qt's QFontDialog that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
   'setCurrentFont', 'currentFont', 'selectedFont', 'setOption', 'testOption',
-  'setOptions', 'options', 'open', 'setVisible', 'currentFontChanged',
-  'fontSelected', 'changeEvent', 'done', 'eventFilter'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'setOptions', 'options', 'open', 'setVisible', 'getFont',
+  'currentFontChanged', 'fontSelected', 'changeEvent', 'done', 'eventFilter'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +64,6 @@ class QFontDialog(QDialog):
     Python what 'QFontDialogPrivate *QFontDialog::d_func()' takes.
   - Qt's 'QFontDialog::~QFontDialog()': the destructor: Python never removes
     a C++ QFontDialog.
-  - Qt's 'QFont QFontDialog::getFont(bool *ok, QWidget *parent)': takes a
-    number to change where it is.
-  - Qt's 'QFont QFontDialog::getFont(bool *ok, const QFont &initial, QWidget
-    *parent, const QString &title, FontDialogOptions options)': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -88,9 +84,6 @@ class QFontDialog(QDialog):
   - Qt tells when it has removed the C++ QFontDialog. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFontDialog that has no cute function yet, 'getFont',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QFontDialog, each a class in here as in C++,
@@ -158,6 +151,98 @@ class QFontDialog(QDialog):
         'ritual_ZN11QFontDialog2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  def getFont(parent: Optional[QWidget] = None) -> Tuple[QFont, bool]:
+    """
+    Calls Qt's 'QFont QFontDialog::getFont(bool *ok, QWidget *parent)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdialog.html#getFont
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[QFont, bool]
+      A new cute QFont around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QFont QFontDialog::getFont(bool *ok, QWidget *parent)
+    ok = ctypes.c_bool()
+    address = Rituals.call(
+        'ritual_ZN11QFontDialog7getFontEPbP7QWidget',
+        ctypes.addressof(ok), CuteMixin._addressOf(parent),
+    )
+    from ..QtGui import QFont
+    given = QFont._cuteOwning(address)
+    return given, ok.value
+
+  @staticmethod
+  @overload(QFont)
+  @overload(QFont, QWidget)
+  @overload(QFont, NoneType)
+  @overload(QFont, QWidget, str)
+  @overload(QFont, NoneType, str)
+  @overload(QFont, QWidget, str, FontDialogOptions)
+  @overload(QFont, NoneType, str, FontDialogOptions)
+  def getFont(
+      initial: QFont,
+      parent: Optional[QWidget] = None,
+      title: str = '',
+      options: FontDialogOptions = FontDialogOptions(),
+  ) -> Tuple[QFont, bool]:
+    """
+    Calls Qt's 'QFont QFontDialog::getFont(bool *ok, const QFont &initial,
+    QWidget *parent, const QString &title, FontDialogOptions options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdialog.html#getFont
+
+    Parameters
+    ----------
+
+    initial : QFont
+      Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    options : FontDialogOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      FontDialogOptions().
+
+    Returns
+    -------
+
+    Tuple[QFont, bool]
+      A new cute QFont around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QFont QFontDialog::getFont(bool *ok, const QFont &initial, QWidget
+    #      *parent, const QString &title, FontDialogOptions options)
+    ok = ctypes.c_bool()
+    address = Rituals.call(
+        'ritual_ZN11QFontDialog7getFontEPbRK5QFontP7QWidgetRK7QString6QFlag'
+        'sINS_16FontDialogOptionEE',
+        ctypes.addressof(ok), CuteMixin._valueOf(initial),
+        CuteMixin._addressOf(parent), title, options.value,
+    )
+    from ..QtGui import QFont
+    given = QFont._cuteOwning(address)
+    return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,19 +682,3 @@ class QFontDialog(QDialog):
     return self.uglySide.call(
         ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )
-
-  @staticmethod
-  def getFont(*__, **_) -> Never:
-    """
-    - Qt's 'QFont QFontDialog::getFont(bool *ok, QWidget *parent)': takes a
-      number to change where it is.
-    - Qt's 'QFont QFontDialog::getFont(bool *ok, const QFont &initial,
-      QWidget *parent, const QString &title, FontDialogOptions options)':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontDialog.getFont' has no cute function yet. Qt's 'QFont "
-        "QFontDialog::getFont(bool *ok, QWidget *parent)': takes a number "
-        "to change where it is. Qt's 'QFont QFontDialog::getFont(bool *ok, "
-        "const QFont &initial, QWidget *parent, const QString &title, "
-        "FontDialogOptions options)': takes a number to change where it is.")

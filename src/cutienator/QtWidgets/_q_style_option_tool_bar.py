@@ -114,6 +114,12 @@ class QStyleOptionToolBar(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionToolBar'
 
+  #  What C++ makes a QStyleOptionToolBar of, unasked, where a
+  #  QStyleOptionToolBar is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionToolBar is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionToolBar()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionToolBar behind a cute one, and removes
   #  it by this ritual.

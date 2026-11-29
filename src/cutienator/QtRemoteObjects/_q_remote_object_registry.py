@@ -64,17 +64,17 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     QRemoteObjectRegistry::bindableSourceLocations() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
   - Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
   - Qt's 'void QRemoteObjectRegistry::addSource(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
   - Qt's 'void QRemoteObjectRegistry::removeSource(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
   - Qt's 'QRemoteObjectRegistryPrivate *QRemoteObjectRegistry::d_func()':
     gives 'QRemoteObjectRegistryPrivate', which has no cute class yet.
   - Qt's 'const QRemoteObjectRegistryPrivate *QRemoteObjectRegistry::d_func()
@@ -377,14 +377,14 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   def addSource(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectRegistry::addSource(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectRegistry.addSource' has no cute function yet. Qt's "
         "'void QRemoteObjectRegistry::addSource(const "
-        "QRemoteObjectSourceLocation &entry)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRemoteObjectSourceLocation &entry)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def bindableSourceLocations(*__, **_) -> Never:
@@ -403,37 +403,37 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   def remoteObjectAdded(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectRegistry.remoteObjectAdded' has no cute function "
         "yet. Qt's 'void QRemoteObjectRegistry::remoteObjectAdded(const "
-        "QRemoteObjectSourceLocation &entry)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRemoteObjectSourceLocation &entry)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def remoteObjectRemoved(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectRegistry.remoteObjectRemoved' has no cute function "
         "yet. Qt's 'void QRemoteObjectRegistry::remoteObjectRemoved(const "
-        "QRemoteObjectSourceLocation &entry)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRemoteObjectSourceLocation &entry)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def removeSource(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectRegistry::removeSource(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectRegistry.removeSource' has no cute function yet. "
         "Qt's 'void QRemoteObjectRegistry::removeSource(const "
-        "QRemoteObjectSourceLocation &entry)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRemoteObjectSourceLocation &entry)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")

@@ -12,12 +12,16 @@ QMilankovicCalendar binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
 from . import QCalendar, QRomanCalendar, QStringList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Tuple
 
 
 class QMilankovicCalendar(QRomanCalendar):
@@ -32,15 +36,9 @@ class QMilankovicCalendar(QRomanCalendar):
   -----------
 
   Every function of Qt's QMilankovicCalendar that has a ritual and that
-  Python can call so far, 4 names in all: 'name', 'nameList', 'isLeapYear',
-  'julianDayToDate'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QMilankovicCalendar::dateToJulianDay(int year, int month, int
-    day, qint64 *jd) const': takes a number to change where it is.
+  Python can call so far, 5 names in all: 'name', 'nameList', 'isLeapYear',
+  'dateToJulianDay', 'julianDayToDate'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What to expect
   --------------
@@ -138,6 +136,47 @@ class QMilankovicCalendar(QRomanCalendar):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QMilankovicCalendar10isLeapYearEi'
     return self.uglySide.call(ritual, year)
+
+  @overload(int, int, int)
+  def dateToJulianDay(
+      self,
+      year: int,
+      month: int,
+      day: int,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QMilankovicCalendar::dateToJulianDay(int year, int
+    month, int day, qint64 *jd) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmilankoviccalendar.html#dateToJulianDay
+
+    Parameters
+    ----------
+
+    year : int
+      Passed on as it is.
+
+    month : int
+      Passed on as it is.
+
+    day : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'jd'.
+    """
+    #  bool QMilankovicCalendar::dateToJulianDay(int year, int month, int
+    #      day, qint64 *jd) const
+    jd = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZNK19QMilankovicCalendar15dateToJulianDayEiiiPx',
+        year, month, day, ctypes.addressof(jd),
+    )
+    return given, jd.value
 
   @overload(int)
   def julianDayToDate(self, jd: int) -> QCalendar.YearMonthDay:

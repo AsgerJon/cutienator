@@ -30,6 +30,7 @@ else:
   QTextDocument = WAIT['QTextDocument']
   QTextFrameFormat = WAIT['QTextFrameFormat']
   QTextFrameLayoutData = WAIT['QTextFrameLayoutData']
+  QTextFramePrivate = WAIT['QTextFramePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,7 +53,7 @@ class QTextFrame(QTextObject):
   'frameFormat', 'firstCursorPosition', 'lastCursorPosition',
   'firstPosition', 'lastPosition', 'layoutData', 'setLayoutData',
   'childFrames', 'parentFrame', 'begin', 'end', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +64,6 @@ class QTextFrame(QTextObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextFrame::~QTextFrame()': the destructor: Python never removes a
     C++ QTextFrame.
-  - Qt's 'QTextFrame::QTextFrame(QTextFramePrivate &p, QTextDocument *doc)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QTextFramePrivate *QTextFrame::d_func() const': takes in
     Python what 'QTextFramePrivate *QTextFrame::d_func()' takes.
 
@@ -716,6 +715,36 @@ class QTextFrame(QTextObject):
     #  QTextFrame::QTextFrame(QTextDocument *doc)
     self._noteCreation(QTextFrame, lambda: Rituals.call(
         'ritual_ZN10QTextFrameC1EP13QTextDocument', self._addressOf(doc),
+    ))
+
+  @overload(QTextFramePrivate, QTextDocument)
+  @overload(QTextFramePrivate, NoneType)
+  def __init__(
+      self,
+      p: QTextFramePrivate,
+      doc: Optional[QTextDocument],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTextFrame::QTextFrame(QTextFramePrivate
+    &p, QTextDocument *doc)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextframe.html#QTextFrame
+
+    Parameters
+    ----------
+
+    p : QTextFramePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    doc : Optional[QTextDocument]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTextFrame::QTextFrame(QTextFramePrivate &p, QTextDocument *doc)
+    self._noteCreation(QTextFrame, lambda: Rituals.call(
+        'ritual_ZN10QTextFrameC1ER17QTextFramePrivateP13QTextDocument',
+        self._addressOf(p), self._addressOf(doc),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,9 +20,10 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QItemSelectionRange, QModelIndex
+  from ..QtCore import QPersistentModelIndex
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -45,10 +46,11 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlItemSelectionRangeValueType that has a ritual
-  and that Python can call so far, 14 names in all: 'toString', 'contains',
+  and that Python can call so far, 16 names in all: 'toString', 'contains',
   'intersects', 'intersected', 'top', 'left', 'bottom', 'right', 'width',
-  'height', 'parent', 'model', 'isValid', 'isEmpty'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'height', 'topLeft', 'bottomRight', 'parent', 'model', 'isValid',
+  'isEmpty'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +61,6 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'void QQmlItemSelectionRangeValueType::qt_qmlMarker_foreign()': one
     of Qt's own inner workings.
-  - Qt's 'QPersistentModelIndex &QQmlItemSelectionRangeValueType::topLeft()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QPersistentModelIndex
-    &QQmlItemSelectionRangeValueType::bottomRight() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QItemSelectionRange QQmlItemSelectionRangeValueType::operator
     QItemSelectionRange() const': an operator Python has no name for.
   - Qt's
@@ -88,9 +85,6 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlItemSelectionRangeValueType back gives a copy the
     ritual made for Python, in a new cute QQmlItemSelectionRangeValueType.
-  - Each name of Qt's QQmlItemSelectionRangeValueType that has no cute
-    function yet, 'bottomRight', 'topLeft', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,6 +323,52 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK31QQmlItemSelectionRangeValueType6heightEv',
     )
 
+  def topLeft(self) -> Optional[QPersistentModelIndex]:
+    """
+    Calls Qt's 'QPersistentModelIndex
+    &QQmlItemSelectionRangeValueType::topLeft() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlitemselectionrangevaluetype.html#topLeft
+
+    Returns
+    -------
+
+    Optional[QPersistentModelIndex]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QPersistentModelIndex &QQmlItemSelectionRangeValueType::topLeft()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK31QQmlItemSelectionRangeValueType7topLeftEv',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteAt(address)
+
+  def bottomRight(self) -> Optional[QPersistentModelIndex]:
+    """
+    Calls Qt's 'QPersistentModelIndex
+    &QQmlItemSelectionRangeValueType::bottomRight() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlitemselectionrangevaluetype.html#bottomRight
+
+    Returns
+    -------
+
+    Optional[QPersistentModelIndex]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QPersistentModelIndex &QQmlItemSelectionRangeValueType::bottomRight()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK31QQmlItemSelectionRangeValueType11bottomRightEv',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteAt(address)
+
   def parent(self) -> QModelIndex:
     """
     Calls Qt's 'QModelIndex QQmlItemSelectionRangeValueType::parent() const'.
@@ -430,28 +470,3 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def bottomRight(*__, **_) -> Never:
-    """
-    Qt's 'QPersistentModelIndex
-    &QQmlItemSelectionRangeValueType::bottomRight() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlItemSelectionRangeValueType.bottomRight' has no cute function "
-        "yet. Qt's 'QPersistentModelIndex "
-        "&QQmlItemSelectionRangeValueType::bottomRight() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def topLeft(*__, **_) -> Never:
-    """
-    Qt's 'QPersistentModelIndex &QQmlItemSelectionRangeValueType::topLeft()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlItemSelectionRangeValueType.topLeft' has no cute function "
-        "yet. Qt's 'QPersistentModelIndex "
-        "&QQmlItemSelectionRangeValueType::topLeft() const': gives a type "
-        "Python has no way to take yet.")

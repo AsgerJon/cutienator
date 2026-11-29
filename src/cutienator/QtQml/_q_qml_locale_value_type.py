@@ -71,8 +71,8 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlLocaleValueType::qt_qmlMarker_extended()': one of Qt's own
     inner workings.
   - Qt's 'void QQmlLocaleValueType::setNumberOptions(const
-    QLocale::NumberOptions &numberOptions)': takes a type Python has no way
-    to hand over yet.
+    QLocale::NumberOptions &numberOptions)': names 'QLocale::NumberOptions',
+    which has no cute class yet.
   - Qt's 'QQmlLocaleValueType::~QQmlLocaleValueType()': the destructor:
     Python removes its C++ QQmlLocaleValueType by it, and has no other use
     for it.
@@ -111,6 +111,12 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlLocaleValueType'
+
+  #  What C++ makes a QQmlLocaleValueType of, unasked, where a
+  #  QQmlLocaleValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlLocaleValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QQmlLocaleValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlLocaleValueType behind a cute one, and removes
@@ -1063,14 +1069,14 @@ class QQmlLocaleValueType(CuteMixin, metaclass=MetaCute):
   def setNumberOptions(*__, **_) -> Never:
     """
     Qt's 'void QQmlLocaleValueType::setNumberOptions(const
-    QLocale::NumberOptions &numberOptions)': takes a type Python has no way
-    to hand over yet.
+    QLocale::NumberOptions &numberOptions)': names 'QLocale::NumberOptions',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlLocaleValueType.setNumberOptions' has no cute function yet. "
         "Qt's 'void QQmlLocaleValueType::setNumberOptions(const "
-        "QLocale::NumberOptions &numberOptions)': takes a type Python has "
-        "no way to hand over yet.")
+        "QLocale::NumberOptions &numberOptions)': names "
+        "'QLocale::NumberOptions', which has no cute class yet.")
 
   @staticmethod
   def weekDays(*__, **_) -> Never:

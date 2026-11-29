@@ -43,6 +43,7 @@ else:
   QVariant = WAIT['QVariant']
   QWaylandDrag = WAIT['QWaylandDrag']
   QWaylandOutput = WAIT['QWaylandOutput']
+  QWaylandQuickItemPrivate = WAIT['QWaylandQuickItemPrivate']
   QWaylandSeat = WAIT['QWaylandSeat']
   QWheelEvent = WAIT['QWheelEvent']
 
@@ -83,7 +84,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   'surfaceDestroyed', 'inputEventsEnabledChanged', 'focusOnClickChanged',
   'mouseMove', 'mouseRelease', 'subsurfaceHandlerChanged', 'outputChanged',
   'bufferLockedChanged', 'allowDiscardFrontBufferChanged', 'updatePaintNode'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,8 +98,6 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     *QWaylandQuickItem::d_func()' takes.
   - Qt's 'QWaylandQuickItem::~QWaylandQuickItem()': the destructor: Python
     never removes a C++ QWaylandQuickItem.
-  - Qt's 'QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -175,6 +174,12 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickItem'
+
+  #  What C++ makes a QWaylandQuickItem of, unasked, where a
+  #  QWaylandQuickItem is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QWaylandQuickItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem', 'QWaylandQuickItemPrivate',)
 
   #  A C++ QWaylandQuickItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -699,7 +704,7 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  def setSubsurfaceHandler(self, a0: Optional[QObject]) -> None:
+  def setSubsurfaceHandler(self, handler: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QWaylandQuickItem::setSubsurfaceHandler(QObject *a0)'.
 
@@ -709,14 +714,14 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    handler : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWaylandQuickItem::setSubsurfaceHandler(QObject *a0)
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem20setSubsurfaceHandlerEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(handler, 'QObject'),
     )
 
   @overload(QWaylandOutput)
@@ -843,6 +848,41 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandQuickItem, lambda: Rituals.call(
         'ritual_ZN17QWaylandQuickItemC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QWaylandQuickItemPrivate)
+  @overload(QWaylandQuickItemPrivate, QQuickItem)
+  @overload(QWaylandQuickItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QWaylandQuickItemPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
+    QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickitem.html#QWaylandQuickItem
+
+    Parameters
+    ----------
+
+    dd : QWaylandQuickItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QWaylandQuickItem::QWaylandQuickItem(QWaylandQuickItemPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QWaylandQuickItem, lambda: Rituals.call(
+        'ritual_ZN17QWaylandQuickItemC1ER24QWaylandQuickItemPrivateP10QQuic'
+        'kItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

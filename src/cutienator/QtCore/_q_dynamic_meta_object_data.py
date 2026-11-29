@@ -171,7 +171,7 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  def objectDestroyed(self, a0: Optional[QObject]) -> None:
+  def objectDestroyed(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QDynamicMetaObjectData::objectDestroyed(QObject *a0)'.
 
@@ -181,7 +181,7 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -191,7 +191,7 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject')
     self._callAs(
-        'QDynamicMetaObjectData', ritual, self._addressOf(a0, 'QObject'),
+        'QDynamicMetaObjectData', ritual, self._addressOf(object, 'QObject'),
     )
 
   @overload(QObject)

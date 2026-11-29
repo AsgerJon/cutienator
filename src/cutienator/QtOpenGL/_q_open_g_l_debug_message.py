@@ -16,9 +16,6 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,10 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLDebugMessage that has a ritual and that
-  Python can call so far, 9 names in all: 'source', 'type', 'severity', 'id',
-  'message', 'createApplicationMessage', 'createThirdPartyMessage', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 10 names in all: 'swap', 'source', 'type',
+  'severity', 'id', 'message', 'createApplicationMessage',
+  'createThirdPartyMessage', '__eq__', '__ne__'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +47,6 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLDebugMessage::~QOpenGLDebugMessage()': the destructor:
     Python removes its C++ QOpenGLDebugMessage by it, and has no other use
     for it.
-  - Qt's 'void QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)': takes
-    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -64,9 +60,6 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLDebugMessage back gives a copy the ritual made
     for Python, in a new cute QOpenGLDebugMessage.
-  - Each name of Qt's QOpenGLDebugMessage that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLDebugMessage, each a class in here as
@@ -480,16 +473,24 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QOpenGLDebugMessage) -> None:
     """
-    Qt's 'void QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopengldebugmessage.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpenGLDebugMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QOpenGLDebugMessage.swap' has no cute function yet. Qt's 'void "
-        "QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)
+    self.uglySide.call(
+        'ritual_ZN19QOpenGLDebugMessage4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QOpenGLDebugMessage>': the list of QOpenGLDebugMessage, which

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
@@ -24,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QInputDevicePrivate = WAIT['QInputDevicePrivate']
   QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -43,11 +45,11 @@ class QInputDevice(QObject):
   -----------
 
   Every function of Qt's QInputDevice that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'd_func', 'name', 'type',
+  call so far, 15 names in all: 'metaObject', 'tr', 'd_func', 'name', 'type',
   'capabilities', 'hasCapability', 'systemId', 'seatName',
-  'availableVirtualGeometry', 'seatNames', 'primaryKeyboard',
+  'availableVirtualGeometry', 'seatNames', 'primaryKeyboard', '__eq__',
   'availableVirtualGeometryChanged', 'capabilitiesChanged'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +64,6 @@ class QInputDevice(QObject):
     removes a C++ QInputDevice.
   - Qt's 'QList<const QInputDevice *> QInputDevice::devices()': gives a type
     Python has no way to take yet.
-  - Qt's 'bool QInputDevice::operator==(const QInputDevice &other) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -244,6 +242,12 @@ class QInputDevice(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputDevice'
 
+  #  What C++ makes a QInputDevice of, unasked, where a QInputDevice is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QInputDevice is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QInputDevice Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -405,6 +409,35 @@ class QInputDevice(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __eq__(self, other: QInputDevice) -> bool:
+    """
+    Calls Qt's 'bool QInputDevice::operator==(const QInputDevice &other)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#operator==
+
+    Parameters
+    ----------
+
+    other : QInputDevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QInputDevice::operator==(const QInputDevice &other) const
+    return self.uglySide.call(
+        'ritual_ZNK12QInputDeviceeqERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,6 +510,37 @@ class QInputDevice(QObject):
         'ritual_ZN12QInputDeviceC1ERK7QStringxNS_10DeviceTypeES2_P7QObject',
         name, systemId, type.value, seatName, self._addressOf(parent,
         'QObject'),
+    ))
+
+  @overload(QInputDevicePrivate, QObject)
+  @overload(QInputDevicePrivate, NoneType)
+  def __init__(
+      self,
+      d: QInputDevicePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdevice.html#QInputDevice
+
+    Parameters
+    ----------
+
+    d : QInputDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)
+    self._noteCreation(QInputDevice, lambda: Rituals.call(
+        'ritual_ZN12QInputDeviceC1ER19QInputDevicePrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

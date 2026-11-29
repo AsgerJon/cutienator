@@ -13,6 +13,7 @@ QRhiPipelineCacheDataReader binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
 else:
@@ -49,14 +50,12 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiPipelineCacheDataReader that has a ritual and
-  that Python can call so far, 1 name in all: 'readByteArray'. It can be made
-  from Python, in 1 way; see '__init__'.
+  that Python can call so far, 2 names in all: 'readUInt32', 'readByteArray'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QRhiPipelineCacheDataReader::readUInt32(quint32 *dst)': takes
-    a number to change where it is.
   - Qt's 'QRhiPipelineCacheDataReader::~QRhiPipelineCacheDataReader()': the
     destructor: Python removes its C++ QRhiPipelineCacheDataReader by it, and
     has no other use for it.
@@ -73,9 +72,6 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRhiPipelineCacheDataReader back gives a copy the
     ritual made for Python, in a new cute QRhiPipelineCacheDataReader.
-  - Each name of Qt's QRhiPipelineCacheDataReader that has no cute function
-    yet, 'readUInt32', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +166,27 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def readUInt32(self) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QRhiPipelineCacheDataReader::readUInt32(quint32 *dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhipipelinecachedatareader.html#readUInt32
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'dst'.
+    """
+    #  bool QRhiPipelineCacheDataReader::readUInt32(quint32 *dst)
+    dst = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZN27QRhiPipelineCacheDataReader10readUInt32EPj',
+        ctypes.addressof(dst),
+    )
+    return given, dst.value
+
   @overload(QByteArray)
   @overload(NoneType)
   def readByteArray(self, dst: Optional[QByteArray]) -> bool:
@@ -193,14 +210,3 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
         'y',
         self._addressOf(dst),
     )
-
-  @staticmethod
-  def readUInt32(*__, **_) -> Never:
-    """
-    Qt's 'bool QRhiPipelineCacheDataReader::readUInt32(quint32 *dst)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRhiPipelineCacheDataReader.readUInt32' has no cute function yet. "
-        "Qt's 'bool QRhiPipelineCacheDataReader::readUInt32(quint32 *dst)': "
-        "takes a number to change where it is.")

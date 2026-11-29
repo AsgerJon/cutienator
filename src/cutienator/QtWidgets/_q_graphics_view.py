@@ -42,6 +42,7 @@ else:
   QEvent = WAIT['QEvent']
   QFocusEvent = WAIT['QFocusEvent']
   QGraphicsItem = WAIT['QGraphicsItem']
+  QGraphicsViewPrivate = WAIT['QGraphicsViewPrivate']
   QInputMethodEvent = WAIT['QInputMethodEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
@@ -97,7 +98,7 @@ class QGraphicsView(QAbstractScrollArea):
   'mouseMoveEvent', 'mouseReleaseEvent', 'wheelEvent', 'paintEvent',
   'resizeEvent', 'scrollContentsBy', 'showEvent', 'inputMethodEvent',
   'drawBackground', 'drawForeground', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,8 +109,6 @@ class QGraphicsView(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsView::~QGraphicsView()': the destructor: Python never
     removes a C++ QGraphicsView.
-  - Qt's 'QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'void QGraphicsView::drawItems(QPainter *painter, int numItems,
     QGraphicsItem **items, const QStyleOptionGraphicsItem *options)': takes a
     type Python has no way to hand over yet.
@@ -254,6 +253,12 @@ class QGraphicsView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsView'
+
+  #  What C++ makes a QGraphicsView of, unasked, where a QGraphicsView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGraphicsView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWidget', 'QGraphicsScene', 'QGraphicsViewPrivate',)
 
   #  A C++ QGraphicsView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1824,6 +1829,39 @@ class QGraphicsView(QAbstractScrollArea):
     self._noteCreation(QGraphicsView, lambda: Rituals.call(
         'ritual_ZN13QGraphicsViewC1EP14QGraphicsSceneP7QWidget',
         self._addressOf(scene), self._addressOf(parent),
+    ))
+
+  @overload(QGraphicsViewPrivate)
+  @overload(QGraphicsViewPrivate, QWidget)
+  @overload(QGraphicsViewPrivate, NoneType)
+  def __init__(
+      self,
+      a0: QGraphicsViewPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsview.html#QGraphicsView
+
+    Parameters
+    ----------
+
+    a0 : QGraphicsViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QGraphicsView::QGraphicsView(QGraphicsViewPrivate &a0, QWidget
+    #      *parent)
+    self._noteCreation(QGraphicsView, lambda: Rituals.call(
+        'ritual_ZN13QGraphicsViewC1ER20QGraphicsViewPrivateP7QWidget',
+        self._addressOf(a0), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

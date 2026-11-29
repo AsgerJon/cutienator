@@ -41,10 +41,11 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontVariableAxis that has a ritual and that Python
-  can call so far, 13 names in all: 'tag', 'setTag', 'name', 'setName',
-  'minimumValue', 'setMinimumValue', 'maximumValue', 'setMaximumValue',
-  'defaultValue', 'setDefaultValue', 'tagString', 'detach', '__rlshift__'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 14 names in all: 'swap', 'tag', 'setTag', 'name',
+  'setName', 'minimumValue', 'setMinimumValue', 'maximumValue',
+  'setMaximumValue', 'defaultValue', 'setDefaultValue', 'tagString',
+  'detach', '__rlshift__'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +60,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     removes its C++ QFontVariableAxis by it, and has no other use for it.
   - Qt's 'QFontVariableAxis &QFontVariableAxis::operator=(QFontVariableAxis
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QFontVariableAxis::swap(QFontVariableAxis &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QFontVariableAxis &QFontVariableAxis::operator=(const
     QFontVariableAxis &axis)': assignment: Python binds a name and has no
     operator for it.
@@ -83,8 +82,8 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   - A function giving a QFontVariableAxis back gives a copy the ritual made
     for Python, in a new cute QFontVariableAxis.
   - Each name of Qt's QFontVariableAxis that has no cute function yet,
-    'd_func', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'd_func', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,6 +404,25 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QFontVariableAxis) -> None:
+    """
+    Calls Qt's 'void QFontVariableAxis::swap(QFontVariableAxis &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontvariableaxis.html#swap
+
+    Parameters
+    ----------
+
+    other : QFontVariableAxis
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFontVariableAxis::swap(QFontVariableAxis &other)
+    self.uglySide.call(
+        'ritual_ZN17QFontVariableAxis4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QFontVariableAxis::detach()'.
@@ -429,17 +447,6 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
         "'const QFontVariableAxisPrivate *QFontVariableAxis::d_func() "
         "const': gives 'QFontVariableAxisPrivate', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QFontVariableAxis::swap(QFontVariableAxis &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFontVariableAxis.swap' has no cute function yet. Qt's 'void "
-        "QFontVariableAxis::swap(QFontVariableAxis &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QFontVariableAxis>': the list of QFontVariableAxis, which

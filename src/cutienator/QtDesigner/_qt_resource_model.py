@@ -12,6 +12,7 @@ QtResourceModel binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,12 +24,13 @@ from ..QtCore import QList, QObject, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QString
   from . import QtResourceSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QString = WAIT['QString']
   QtResourceSet = WAIT['QtResourceSet']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,11 +50,12 @@ class QtResourceModel(QObject):
   -----------
 
   Every function of Qt's QtResourceModel that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
   'isModified', 'setModified', 'resourceSets', 'currentResourceSet',
-  'addResourceSet', 'removeResourceSet', 'qrcPath', 'setWatcherEnabled',
-  'isWatcherEnabled', 'resourceSetActivated', 'qrcFileModifiedExternally'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'setCurrentResourceSet', 'addResourceSet', 'removeResourceSet', 'reload',
+  'qrcPath', 'setWatcherEnabled', 'isWatcherEnabled', 'resourceSetActivated',
+  'qrcFileModifiedExternally'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +66,6 @@ class QtResourceModel(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QtResourceModel::~QtResourceModel()': the destructor: Python never
     removes a C++ QtResourceModel.
-  - Qt's 'void QtResourceModel::setCurrentResourceSet(QtResourceSet
-    *resourceSet, int *errorCount, QString *errorMessages)': takes a number
-    to change where it is.
-  - Qt's 'void QtResourceModel::reload(const QString &path, int *errorCount,
-    QString *errorMessages)': takes a number to change where it is.
-  - Qt's 'void QtResourceModel::reload(int *errorCount, QString
-    *errorMessages)': takes a number to change where it is.
   - Qt's 'QMap<QString, QString> QtResourceModel::contents() const': gives a
     type Python has no way to take yet.
   - Qt's 'QtResourceModelPrivate *QtResourceModel::d_func()': gives
@@ -97,8 +93,8 @@ class QtResourceModel(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtResourceModel that has no cute function yet,
-    'contents', 'reload', 'setCurrentResourceSet', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'contents', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +151,12 @@ class QtResourceModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtResourceModel'
+
+  #  What C++ makes a QtResourceModel of, unasked, where a QtResourceModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QtResourceModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QtResourceModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -347,6 +349,52 @@ class QtResourceModel(QObject):
         'ritual_ZN15QtResourceModel11setModifiedERK7QString', path,
     )
 
+  @overload(QtResourceSet)
+  @overload(NoneType)
+  @overload(QtResourceSet, QString)
+  @overload(QtResourceSet, NoneType)
+  @overload(NoneType, QString)
+  @overload(NoneType, NoneType)
+  def setCurrentResourceSet(
+      self,
+      resourceSet: Optional[QtResourceSet],
+      errorMessages: Optional[QString] = None,
+  ) -> int:
+    """
+    Calls Qt's 'void QtResourceModel::setCurrentResourceSet(QtResourceSet
+    *resourceSet, int *errorCount, QString *errorMessages)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtresourcemodel.html#setCurrentResourceSet
+
+    Parameters
+    ----------
+
+    resourceSet : Optional[QtResourceSet]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errorMessages : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'errorCount', in that order.
+    """
+    #  void QtResourceModel::setCurrentResourceSet(QtResourceSet
+    #      *resourceSet, int *errorCount, QString *errorMessages)
+    errorCount = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN15QtResourceModel21setCurrentResourceSetEP13QtResourceSet'
+        'PiP7QString',
+        self._addressOf(resourceSet), ctypes.addressof(errorCount),
+        self._addressOf(errorMessages),
+    )
+    return errorCount.value
+
   @overload(bool)
   def setWatcherEnabled(self, enable: bool) -> None:
     """
@@ -503,6 +551,76 @@ class QtResourceModel(QObject):
         self._addressOf(resourceSet),
     )
 
+  @overload(str)
+  @overload(str, QString)
+  @overload(str, NoneType)
+  def reload(
+      self,
+      path: str,
+      errorMessages: Optional[QString] = None,
+  ) -> int:
+    """
+    Calls Qt's 'void QtResourceModel::reload(const QString &path, int
+    *errorCount, QString *errorMessages)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourcemodel.html#reload
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    errorMessages : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'errorCount', in that order.
+    """
+    #  void QtResourceModel::reload(const QString &path, int *errorCount,
+    #      QString *errorMessages)
+    errorCount = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN15QtResourceModel6reloadERK7QStringPiPS0_',
+        path, ctypes.addressof(errorCount), self._addressOf(errorMessages),
+    )
+    return errorCount.value
+
+  @overload()
+  @overload(QString)
+  @overload(NoneType)
+  def reload(self, errorMessages: Optional[QString] = None) -> int:
+    """
+    Calls Qt's 'void QtResourceModel::reload(int *errorCount, QString
+    *errorMessages)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourcemodel.html#reload
+
+    Parameters
+    ----------
+
+    errorMessages : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'errorCount', in that order.
+    """
+    #  void QtResourceModel::reload(int *errorCount, QString *errorMessages)
+    errorCount = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN15QtResourceModel6reloadEPiP7QString',
+        ctypes.addressof(errorCount), self._addressOf(errorMessages),
+    )
+    return errorCount.value
+
   @overload(QtResourceSet, bool)
   @overload(NoneType, bool)
   def resourceSetActivated(
@@ -565,32 +683,3 @@ class QtResourceModel(QObject):
         "'QtResourceModel.contents' has no cute function yet. Qt's "
         "'QMap<QString, QString> QtResourceModel::contents() const': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def reload(*__, **_) -> Never:
-    """
-    - Qt's 'void QtResourceModel::reload(const QString &path, int
-      *errorCount, QString *errorMessages)': takes a number to change where
-      it is.
-    - Qt's 'void QtResourceModel::reload(int *errorCount, QString
-      *errorMessages)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QtResourceModel.reload' has no cute function yet. Qt's 'void "
-        "QtResourceModel::reload(const QString &path, int *errorCount, "
-        "QString *errorMessages)': takes a number to change where it is. "
-        "Qt's 'void QtResourceModel::reload(int *errorCount, QString "
-        "*errorMessages)': takes a number to change where it is.")
-
-  @staticmethod
-  def setCurrentResourceSet(*__, **_) -> Never:
-    """
-    Qt's 'void QtResourceModel::setCurrentResourceSet(QtResourceSet
-    *resourceSet, int *errorCount, QString *errorMessages)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QtResourceModel.setCurrentResourceSet' has no cute function yet. "
-        "Qt's 'void QtResourceModel::setCurrentResourceSet(QtResourceSet "
-        "*resourceSet, int *errorCount, QString *errorMessages)': takes a "
-        "number to change where it is.")

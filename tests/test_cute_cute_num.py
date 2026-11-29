@@ -54,6 +54,23 @@ class TestCuteCuteNum(BaseTest):
     self.assertEqual(hash(_Direction.Backward), hash(1))
     self.assertIn(1, {_Direction.Backward})
 
+  def test_bits_of_members_and_values(self) -> None:
+    """'|', '&' and '^' of a member with a member of any enum, or a
+    value of flags, give a plain number, as C++ does."""
+    for other in (_Direction.Backward, _Rotation.Clockwise, _Option.Wide):
+      with self.subTest(other=other):
+        self.assertIs(type(_Direction.Forward | other), int)
+        self.assertEqual(_Direction.Forward | other, 1)
+        self.assertEqual(_Direction.Backward & other, 1)
+        self.assertEqual(_Direction.Backward ^ other, 0)
+
+  def test_bits_with_a_bare_number(self) -> None:
+    """Bits of a member with a bare number are refused."""
+    for operate in (lambda a, b: a | b, lambda a, b: a & b,
+                    lambda a, b: a ^ b):
+      with self.assertRaises(TypeError):
+        operate(_Direction.Backward, 1)
+
   def test_a_member_adds_as_its_number(self) -> None:
     """A member plus a number, either way round, is a plain number."""
     self.assertEqual(_Direction.Backward + 2, 3)

@@ -24,6 +24,7 @@ from . import QLottieBase
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QColor
 else:
@@ -31,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 
 class QLottieFillEffect(QLottieBase):
@@ -49,14 +51,13 @@ class QLottieFillEffect(QLottieBase):
   -----------
 
   Every function of Qt's QLottieFillEffect that has a ritual and that Python
-  can call so far, 5 names in all: 'clone', 'construct', 'updateProperties',
-  'color', 'opacity'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 6 names in all: 'clone', 'construct', 'updateProperties',
+  'render', 'color', 'opacity'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieFillEffect::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieFillEffect::~QLottieFillEffect()': the destructor: Python
     removes its C++ QLottieFillEffect by it, and has no other use for it.
 
@@ -266,3 +267,24 @@ class QLottieFillEffect(QLottieBase):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QLottieFillEffect16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieFillEffect::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiefilleffect.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieFillEffect::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK17QLottieFillEffect6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )

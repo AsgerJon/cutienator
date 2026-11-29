@@ -4,9 +4,12 @@ QAudioBuffer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qaudiobuffer.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qaudiobuffer.h, Qt 6.12.0. Changes made here are lost,
+#  save 'data', written by hand on 2026-11-28 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -41,9 +44,9 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAudioBuffer that has a ritual and that Python can
-  call so far, 8 names in all: 'isValid', 'detach', 'format', 'frameCount',
-  'sampleCount', 'byteCount', 'duration', 'startTime'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  call so far, 9 names in all: 'swap', 'isValid', 'detach', 'format',
+  'frameCount', 'sampleCount', 'byteCount', 'duration', 'startTime'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +59,6 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QAudioBuffer &QAudioBuffer::operator=(QAudioBuffer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QAudioBuffer::swap(QAudioBuffer &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const void *QAudioBuffer::constData() const': gives 'void', which
     has no cute class yet.
   - Qt's 'const void *QAudioBuffer::data() const': gives 'void', which has no
@@ -83,8 +84,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
   - A function giving a QAudioBuffer back gives a copy the ritual made for
     Python, in a new cute QAudioBuffer.
   - Each name of Qt's QAudioBuffer that has no cute function yet,
-    'constData', 'data', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'constData', 'data', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,6 +327,25 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QAudioBuffer) -> None:
+    """
+    Calls Qt's 'void QAudioBuffer::swap(QAudioBuffer &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#swap
+
+    Parameters
+    ----------
+
+    other : QAudioBuffer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAudioBuffer::swap(QAudioBuffer &other)
+    self.uglySide.call(
+        'ritual_ZN12QAudioBuffer4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QAudioBuffer::detach()'.
@@ -349,30 +369,43 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
         "cute class yet. Qt's 'QAudioBuffer::constData': a template: a "
         "pattern and no single function.")
 
-  @staticmethod
-  def data(*__, **_) -> Never:
+  def data(self) -> memoryview:
     """
-    - Qt's 'const void *QAudioBuffer::data() const': gives 'void', which has
-      no cute class yet.
-    - Qt's 'void *QAudioBuffer::data()': gives 'void', which has no cute
-      class yet.
-    - Qt's 'QAudioBuffer::data': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QAudioBuffer.data' has no cute function yet. Qt's 'const void "
-        "*QAudioBuffer::data() const': gives 'void', which has no cute "
-        "class yet. Qt's 'void *QAudioBuffer::data()': gives 'void', which "
-        "has no cute class yet. Qt's 'QAudioBuffer::data': a template: a "
-        "pattern and no single function.")
+    Calls Qt's 'void *QAudioBuffer::data()', and gives the bytes of the
+    sound it points at as a 'memoryview', which Python can read and
+    write.
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#data
+
+    Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
+    writes no function that gives 'void *'; see
+    'bin/dev_tooling/by_hand.txt'.
+
+    It is Qt's 'data()', not 'data() const': as in C++ on a buffer that
+    is not const, the buffer first gets bytes of its own, where it shares
+    them with another QAudioBuffer, so what is written into the view
+    changes this buffer alone.
+
+    The view is 'byteCount' long: 'frameCount' frames, each of
+    'channelCount' samples of the 'sampleFormat' of its 'format', one
+    after the other. The view holds the buffer, so the buffer lives at
+    least as long as the view. As Qt's pointer, it shows the bytes the
+    buffer has at the call: once the buffer shares them again, as when
+    it is handed to Qt, take a new view before writing into it.
+
+    Returns
+    -------
+
+    memoryview
+      The bytes of the sound, of the format 'B'. Empty for a buffer that
+      is not valid, which has no bytes and for which Qt gives no pointer.
     """
-    Qt's 'void QAudioBuffer::swap(QAudioBuffer &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAudioBuffer.swap' has no cute function yet. Qt's 'void "
-        "QAudioBuffer::swap(QAudioBuffer &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void *QAudioBuffer::data()
+    address = self.uglySide.call('ritual_ZN12QAudioBuffer4dataEv')
+    size = self.byteCount()
+    if not address or not size:
+      return memoryview(bytearray())
+    sound = (ctypes.c_ubyte * size).from_address(address)
+    #  The array over Qt's bytes holds the buffer, and the view the array.
+    sound.buffer = self
+    return memoryview(sound).cast('B')

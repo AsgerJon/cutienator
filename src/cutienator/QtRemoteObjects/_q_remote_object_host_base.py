@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QIODevice = WAIT['QIODevice']
+  QRemoteObjectHostBasePrivate = WAIT['QRemoteObjectHostBasePrivate']
   QUrl = WAIT['QUrl']
   SourceApiMap = WAIT['SourceApiMap']
 
@@ -50,8 +51,8 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   Every function of Qt's QRemoteObjectHostBase that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'setName',
   'enableRemoting', 'disableRemoting', 'addHostSideConnection', 'hostUrl',
-  'setHostUrl', 'd_func'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'setHostUrl', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     no way to hand over yet.
   - Qt's 'bool QRemoteObjectHostBase::reverseProxy(RemoteObjectNameFilter
     filter)': takes a type Python has no way to hand over yet.
-  - Qt's 'QRemoteObjectHostBase::QRemoteObjectHostBase(
-    QRemoteObjectHostBasePrivate &a0, QObject *a1)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func()
     const': takes in Python what 'QRemoteObjectHostBasePrivate
     *QRemoteObjectHostBase::d_func()' takes.
@@ -97,7 +95,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectHostBase that has no cute function yet,
-    '__init__', 'proxy', 'reverseProxy', holds a function that raises
+    'proxy', 'reverseProxy', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -321,18 +319,40 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QRemoteObjectHostBasePrivate, QObject)
+  @overload(QRemoteObjectHostBasePrivate, NoneType)
+  def __init__(
+      self,
+      d: QRemoteObjectHostBasePrivate,
+      parent: Optional[QObject],
+  ) -> None:
     """
-    Qt's 'QRemoteObjectHostBase::QRemoteObjectHostBase(
-    QRemoteObjectHostBasePrivate &a0, QObject *a1)': takes a type Python has
-    no way to hand over yet.
+    Notes what was given, for Qt's
+    'QRemoteObjectHostBase::QRemoteObjectHostBase(
+    QRemoteObjectHostBasePrivate &a0, QObject *a1)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjecthostbase.html#QRemoteObjectHostBase
+
+    Parameters
+    ----------
+
+    d : QRemoteObjectHostBasePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectHostBase.__init__' has no cute function yet. Qt's "
-        "'QRemoteObjectHostBase::QRemoteObjectHostBase(QRemoteObjectHostBase"
-        "Private &a0, QObject *a1)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QRemoteObjectHostBase::QRemoteObjectHostBase(
+    #      QRemoteObjectHostBasePrivate &a0, QObject *a1)
+    self._noteCreation(QRemoteObjectHostBase, lambda: Rituals.call(
+        'ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivate'
+        'P7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +424,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   def enableRemoting(
       self,
       object: Optional[QObject],
-      a1: Optional[SourceApiMap],
+      api: Optional[SourceApiMap],
       adapter: Optional[QObject] = None,
   ) -> bool:
     """
@@ -421,7 +441,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[SourceApiMap]
+    api : Optional[SourceApiMap]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -434,7 +454,7 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     return self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectPK12Sour'
         'ceApiMapS1_',
-        self._addressOf(object, 'QObject'), self._addressOf(a1),
+        self._addressOf(object, 'QObject'), self._addressOf(api),
         self._addressOf(adapter, 'QObject'),
     )
 

@@ -68,8 +68,8 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   - Qt's 'int QQmlProfiler::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQmlProfiler::dataReady(const QList<QQmlProfilerData> &a0,
-    const QQmlProfiler::LocationHash &a1)': takes a type Python has no way to
-    hand over yet.
+    const QQmlProfiler::LocationHash &a1)': names
+    'QQmlProfiler::LocationHash', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -152,6 +152,12 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlProfiler::Location'
+
+    #  What C++ makes a QQmlProfiler::Location of, unasked, where a
+    #  QQmlProfiler::Location is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QQmlProfiler::Location is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQmlSourceLocation',)
 
     #  Qt's '~QQmlProfiler::Location()'. Naming it makes this a value class:
     #  Python owns every C++ QQmlProfiler::Location behind a cute one, and
@@ -308,6 +314,15 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlProfiler::RefLocation'
+
+    #  What C++ makes a QQmlProfiler::RefLocation of, unasked, where a
+    #  QQmlProfiler::RefLocation is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQmlProfiler::RefLocation is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = (
+        'QV4.Function', 'QQmlBoundSignalExpression', 'QQmlDataBlob',
+    )
 
     #  Qt's '~QQmlProfiler::RefLocation()'. Naming it makes this a value
     #  class: Python owns every C++ QQmlProfiler::RefLocation behind a cute
@@ -914,14 +929,14 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   def dataReady(*__, **_) -> Never:
     """
     Qt's 'void QQmlProfiler::dataReady(const QList<QQmlProfilerData> &a0,
-    const QQmlProfiler::LocationHash &a1)': takes a type Python has no way to
-    hand over yet.
+    const QQmlProfiler::LocationHash &a1)': names
+    'QQmlProfiler::LocationHash', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlProfiler.dataReady' has no cute function yet. Qt's 'void "
         "QQmlProfiler::dataReady(const QList<QQmlProfilerData> &a0, const "
-        "QQmlProfiler::LocationHash &a1)': takes a type Python has no way "
-        "to hand over yet.")
+        "QQmlProfiler::LocationHash &a1)': names "
+        "'QQmlProfiler::LocationHash', which has no cute class yet.")
 
   @staticmethod
   def endRange(*__, **_) -> Never:

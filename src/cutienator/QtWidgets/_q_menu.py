@@ -37,6 +37,7 @@ else:
   QIcon = WAIT['QIcon']
   QKeyEvent = WAIT['QKeyEvent']
   QKeySequence = WAIT['QKeySequence']
+  QMenuPrivate = WAIT['QMenuPrivate']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
   QPlatformMenu = WAIT['QPlatformMenu']
@@ -76,7 +77,7 @@ class QMenu(QWidget):
   'mousePressEvent', 'mouseMoveEvent', 'wheelEvent', 'enterEvent',
   'leaveEvent', 'hideEvent', 'paintEvent', 'actionEvent', 'timerEvent',
   'event', 'focusNextPrevChild', 'initStyleOption', 'internalDelayedPopup'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,8 +89,6 @@ class QMenu(QWidget):
   - Qt's 'const QMenuPrivate *QMenu::d_func() const': takes in Python what
     'QMenuPrivate *QMenu::d_func()' takes.
   - Qt's 'QMenu::~QMenu()': the destructor: Python never removes a C++ QMenu.
-  - Qt's 'QMenu::QMenu(QMenuPrivate &dd, QWidget *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -194,6 +193,12 @@ class QMenu(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMenu'
+
+  #  What C++ makes a QMenu of, unasked, where a QMenu is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QMenu is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QMenuPrivate',)
 
   #  A C++ QMenu Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -330,7 +335,7 @@ class QMenu(QWidget):
 
   @overload(QAction)
   @overload(NoneType)
-  def actionGeometry(self, a0: Optional[QAction]) -> QRect:
+  def actionGeometry(self, act: Optional[QAction]) -> QRect:
     """
     Calls Qt's 'QRect QMenu::actionGeometry(QAction *a0) const'.
 
@@ -339,7 +344,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -351,13 +356,13 @@ class QMenu(QWidget):
     """
     #  QRect QMenu::actionGeometry(QAction *a0) const
     address = self.uglySide.call(
-        'ritual_ZNK5QMenu14actionGeometryEP7QAction', self._addressOf(a0),
+        'ritual_ZNK5QMenu14actionGeometryEP7QAction', self._addressOf(act),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
   @overload(QPoint)
-  def actionAt(self, a0: QPoint) -> Optional[QAction]:
+  def actionAt(self, pt: QPoint) -> Optional[QAction]:
     """
     Calls Qt's 'QAction *QMenu::actionAt(const QPoint &a0) const'.
 
@@ -366,7 +371,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : QPoint
+    pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -379,7 +384,7 @@ class QMenu(QWidget):
     """
     #  QAction *QMenu::actionAt(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK5QMenu8actionAtERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK5QMenu8actionAtERK6QPoint', self._valueOf(pt),
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
@@ -466,7 +471,7 @@ class QMenu(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setTearOffEnabled(self, a0: bool) -> None:
+  def setTearOffEnabled(self, b: bool) -> None:
     """
     Calls Qt's 'void QMenu::setTearOffEnabled(bool a0)'.
 
@@ -475,15 +480,15 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QMenu::setTearOffEnabled(bool a0)
-    self.uglySide.call('ritual_ZN5QMenu17setTearOffEnabledEb', a0)
+    self.uglySide.call('ritual_ZN5QMenu17setTearOffEnabledEb', b)
 
   @overload(QAction)
   @overload(NoneType)
-  def setDefaultAction(self, a0: Optional[QAction]) -> None:
+  def setDefaultAction(self, act: Optional[QAction]) -> None:
     """
     Calls Qt's 'void QMenu::setDefaultAction(QAction *a0)'.
 
@@ -492,13 +497,13 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QMenu::setDefaultAction(QAction *a0)
     self.uglySide.call(
-        'ritual_ZN5QMenu16setDefaultActionEP7QAction', self._addressOf(a0),
+        'ritual_ZN5QMenu16setDefaultActionEP7QAction', self._addressOf(act),
     )
 
   @overload(QAction)
@@ -689,6 +694,37 @@ class QMenu(QWidget):
     self._noteCreation(QMenu, lambda: Rituals.call(
         'ritual_ZN5QMenuC1ERK7QStringP7QWidget',
         title, self._addressOf(parent),
+    ))
+
+  @overload(QMenuPrivate)
+  @overload(QMenuPrivate, QWidget)
+  @overload(QMenuPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QMenuPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QMenu::QMenu(QMenuPrivate &dd, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmenu.html#QMenu
+
+    Parameters
+    ----------
+
+    dd : QMenuPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QMenu::QMenu(QMenuPrivate &dd, QWidget *parent)
+    self._noteCreation(QMenu, lambda: Rituals.call(
+        'ritual_ZN5QMenuC1ER12QMenuPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1416,7 +1452,7 @@ class QMenu(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QMenu::changeEvent(QEvent *a0)'.
 
@@ -1425,7 +1461,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1433,11 +1469,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QMenu::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1446,7 +1482,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1454,11 +1490,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenu::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -1467,7 +1503,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1475,11 +1511,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu17mouseReleaseEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu17mouseReleaseEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenu::mousePressEvent(QMouseEvent *a0)'.
 
@@ -1488,7 +1524,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1496,11 +1532,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenu::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -1509,7 +1545,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1517,11 +1553,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
   @overload(NoneType)
-  def wheelEvent(self, a0: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
     """
     Calls Qt's 'void QMenu::wheelEvent(QWheelEvent *a0)'.
 
@@ -1530,7 +1566,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QWheelEvent]
+    e : Optional[QWheelEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1538,7 +1574,7 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu10wheelEventEP11QWheelEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu10wheelEventEP11QWheelEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEnterEvent)
   @overload(NoneType)
@@ -1605,7 +1641,7 @@ class QMenu(QWidget):
 
   @overload(QPaintEvent)
   @overload(NoneType)
-  def paintEvent(self, a0: Optional[QPaintEvent]) -> None:
+  def paintEvent(self, e: Optional[QPaintEvent]) -> None:
     """
     Calls Qt's 'void QMenu::paintEvent(QPaintEvent *a0)'.
 
@@ -1614,7 +1650,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPaintEvent]
+    e : Optional[QPaintEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1622,11 +1658,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu10paintEventEP11QPaintEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QActionEvent)
   @overload(NoneType)
-  def actionEvent(self, a0: Optional[QActionEvent]) -> None:
+  def actionEvent(self, e: Optional[QActionEvent]) -> None:
     """
     Calls Qt's 'void QMenu::actionEvent(QActionEvent *a0)'.
 
@@ -1635,7 +1671,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QActionEvent]
+    e : Optional[QActionEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1643,11 +1679,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu11actionEventEP12QActionEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu11actionEventEP12QActionEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QMenu::timerEvent(QTimerEvent *a0)'.
 
@@ -1656,7 +1692,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1664,11 +1700,11 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QMenu::event(QEvent *a0)'.
 
@@ -1677,7 +1713,7 @@ class QMenu(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1685,7 +1721,7 @@ class QMenu(QWidget):
     ritual = 'ritual_ZN5QMenu5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(bool)
   def focusNextPrevChild(self, next: bool) -> bool:

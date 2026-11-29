@@ -12,15 +12,20 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QAbstractDataProxyPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAbstractDataProxyPrivate = WAIT['QtGraphs:QAbstractDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +44,8 @@ class QAbstractDataProxy(QObject):
   -----------
 
   Every function of Qt's QAbstractDataProxy that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'd_func', 'type'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 4 names in all: 'metaObject', 'tr', 'd_func', 'type'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +59,6 @@ class QAbstractDataProxy(QObject):
     *QAbstractDataProxy::d_func()' takes.
   - Qt's 'void QAbstractDataProxy::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
-  - Qt's 'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate
-    &d, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QAbstractDataProxy::~QAbstractDataProxy()': the destructor: Python
     never removes a C++ QAbstractDataProxy.
 
@@ -79,9 +81,6 @@ class QAbstractDataProxy(QObject):
   - Qt tells when it has removed the C++ QAbstractDataProxy. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractDataProxy that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractDataProxy, each a class in here as
@@ -228,17 +227,40 @@ class QAbstractDataProxy(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractDataProxyPrivate)
+  @overload(QAbstractDataProxyPrivate, QObject)
+  @overload(QAbstractDataProxyPrivate, NoneType)
+  def __init__(
+      self,
+      d: QAbstractDataProxyPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate
-    &d, QObject *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate &d,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractdataproxy.html#QAbstractDataProxy
+
+    Parameters
+    ----------
+
+    d : QAbstractDataProxyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractDataProxy.__init__' has no cute function yet. Qt's "
-        "'QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate "
-        "&d, QObject *parent)': takes a type Python has no way to hand over "
-        "yet.")
+    #  QAbstractDataProxy::QAbstractDataProxy(QAbstractDataProxyPrivate &d,
+    #      QObject *parent)
+    self._noteCreation(QAbstractDataProxy, lambda: Rituals.call(
+        'ritual_ZN18QAbstractDataProxyC1ER25QAbstractDataProxyPrivateP7QObj'
+        'ect',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

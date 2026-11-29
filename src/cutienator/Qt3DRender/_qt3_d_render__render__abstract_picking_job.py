@@ -60,14 +60,7 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   ritual and that Python can call so far, 9 names in all: 'setRoot',
   'setFrameGraphRoot', 'setRenderSettings', 'setManagers', 'runHelper',
   'intersectionRay', 'run', 'windowViewport', 'rayForViewportAndCamera'. It
-  can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's
-    'Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob(Qt3DCore::
-    QAspectJobPrivate &dd)': takes a type Python has no way to hand over yet.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What to expect
   --------------
@@ -147,6 +140,13 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::AbstractPickingJob'
+
+  #  What C++ makes a Qt3DRender::Render::AbstractPickingJob of, unasked,
+  #  where a Qt3DRender::Render::AbstractPickingJob is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DRender::Render::AbstractPickingJob is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QAspectJobPrivate',)
 
   #  A C++ Qt3DRender::Render::AbstractPickingJob Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -413,6 +413,31 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob()
     self._noteCreation(AbstractPickingJob, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev',
+    ))
+
+  @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
+  def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob(Qt3DCore::
+    QAspectJobPrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-abstractpickingjob.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAspectJobPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob(
+    #      Qt3DCore::QAspectJobPrivate &dd)
+    self._noteCreation(AbstractPickingJob, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1ERN8Qt3DCore17QA'
+        'spectJobPrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

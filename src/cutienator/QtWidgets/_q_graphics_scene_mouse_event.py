@@ -733,7 +733,7 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     )
 
   @overload(Qt.MouseEventFlags)
-  def setFlags(self, a0: Qt.MouseEventFlags) -> None:
+  def setFlags(self, flags: Qt.MouseEventFlags) -> None:
     """
     Calls Qt's 'void QGraphicsSceneMouseEvent::setFlags(Qt::MouseEventFlags
     a0)'.
@@ -744,14 +744,14 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     Parameters
     ----------
 
-    a0 : Qt.MouseEventFlags
+    flags : Qt.MouseEventFlags
       Passed on as its number.
     """
     #  void QGraphicsSceneMouseEvent::setFlags(Qt::MouseEventFlags a0)
     self.uglySide.call(
         'ritual_ZN24QGraphicsSceneMouseEvent8setFlagsE6QFlagsIN2Qt14MouseEv'
         'entFlagEE',
-        a0.value,
+        flags.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

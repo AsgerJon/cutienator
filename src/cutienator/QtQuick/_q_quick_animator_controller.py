@@ -61,17 +61,17 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   - Qt's 'QQuickAnimatorController::~QQuickAnimatorController()': the
     destructor: Python never removes a C++ QQuickAnimatorController.
   - Qt's 'void QQuickAnimatorController::start(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
   - Qt's 'void QQuickAnimatorController::cancel(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
   - Qt's 'void QQuickAnimatorController::pause(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
   - Qt's 'bool QQuickAnimatorController::isPendingStart(const
-    QSharedPointer<QAbstractAnimationJob> &job) const': takes a type Python
-    has no way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job) const': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -405,53 +405,57 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   def cancel(*__, **_) -> Never:
     """
     Qt's 'void QQuickAnimatorController::cancel(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorController.cancel' has no cute function yet. Qt's "
         "'void QQuickAnimatorController::cancel(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QAbstractAnimationJob> &job)': names "
+        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def isPendingStart(*__, **_) -> Never:
     """
     Qt's 'bool QQuickAnimatorController::isPendingStart(const
-    QSharedPointer<QAbstractAnimationJob> &job) const': takes a type Python
-    has no way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job) const': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorController.isPendingStart' has no cute function "
         "yet. Qt's 'bool QQuickAnimatorController::isPendingStart(const "
-        "QSharedPointer<QAbstractAnimationJob> &job) const': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<QAbstractAnimationJob> &job) const': names "
+        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def pause(*__, **_) -> Never:
     """
     Qt's 'void QQuickAnimatorController::pause(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorController.pause' has no cute function yet. Qt's "
         "'void QQuickAnimatorController::pause(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QAbstractAnimationJob> &job)': names "
+        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def start(*__, **_) -> Never:
     """
     Qt's 'void QQuickAnimatorController::start(const
-    QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QAbstractAnimationJob> &job)': names
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorController.start' has no cute function yet. Qt's "
         "'void QQuickAnimatorController::start(const "
-        "QSharedPointer<QAbstractAnimationJob> &job)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QAbstractAnimationJob> &job)': names "
+        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def windowNodesDestroyed(*__, **_) -> Never:

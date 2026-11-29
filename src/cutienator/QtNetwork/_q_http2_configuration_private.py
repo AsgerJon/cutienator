@@ -55,9 +55,10 @@ class QHttp2ConfigurationPrivate(QSharedData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHttp2ConfigurationPrivate
-    *QHttp2ConfigurationPrivate::get(QHttp2Configuration &config)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'const QHttp2ConfigurationPrivate
+    *QHttp2ConfigurationPrivate::get(const QHttp2Configuration &config)':
+    takes in Python what 'QHttp2ConfigurationPrivate
+    *QHttp2ConfigurationPrivate::get(QHttp2Configuration &config)' takes.
   - Qt's 'QHttp2ConfigurationPrivate::~QHttp2ConfigurationPrivate()': the
     destructor: Python removes its C++ QHttp2ConfigurationPrivate by it, and
     has no other use for it.
@@ -86,8 +87,8 @@ class QHttp2ConfigurationPrivate(QSharedData):
       config: QHttp2Configuration,
   ) -> Optional[QHttp2ConfigurationPrivate]:
     """
-    Calls Qt's 'const QHttp2ConfigurationPrivate
-    *QHttp2ConfigurationPrivate::get(const QHttp2Configuration &config)'.
+    Calls Qt's 'QHttp2ConfigurationPrivate
+    *QHttp2ConfigurationPrivate::get(QHttp2Configuration &config)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qhttp2configurationprivate.html#get
@@ -96,8 +97,8 @@ class QHttp2ConfigurationPrivate(QSharedData):
     ----------
 
     config : QHttp2Configuration
-      Passed on as a value: Qt reads the C++ QHttp2Configuration, which stays
-      Python's own.
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
     Returns
     -------
@@ -106,12 +107,11 @@ class QHttp2ConfigurationPrivate(QSharedData):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QHttp2ConfigurationPrivate
-    #      *QHttp2ConfigurationPrivate::get(const QHttp2Configuration
-    #      &config)
+    #  QHttp2ConfigurationPrivate
+    #      *QHttp2ConfigurationPrivate::get(QHttp2Configuration &config)
     address = Rituals.call(
-        'ritual_ZN26QHttp2ConfigurationPrivate3getERK19QHttp2Configuration',
-        CuteMixin._valueOf(config),
+        'ritual_ZN26QHttp2ConfigurationPrivate3getER19QHttp2Configuration',
+        CuteMixin._addressOf(config),
     )
     return QHttp2ConfigurationPrivate._cuteAt(address)
 

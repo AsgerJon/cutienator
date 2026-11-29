@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QUuid
+  from ..QtGui import QVector2D, QVector3D
   from . import QQuick3DXrSpatialAnchor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +33,8 @@ else:
   #  see 'WAIT'.
   QQuick3DXrSpatialAnchor = WAIT['QQuick3DXrSpatialAnchor']
   QUuid = WAIT['QUuid']
+  QVector2D = WAIT['QVector2D']
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,9 +53,10 @@ class QQuick3DXrAnchorManager(QObject):
   -----------
 
   Every function of Qt's QQuick3DXrAnchorManager that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'instance',
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'instance',
   'getCurrentSpaceId', 'requestSceneCapture', 'queryAllAnchors', 'teardown',
-  'anchors', 'anchorCount', 'anchorAdded', 'anchorRemoved', 'anchorUpdated',
+  'anchors', 'anchorCount', 'getBoundingBox3D', 'getBoundingBox2D',
+  'setupSpatialAnchor', 'anchorAdded', 'anchorRemoved', 'anchorUpdated',
   'sceneCaptureCompleted'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -63,18 +67,6 @@ class QQuick3DXrAnchorManager(QObject):
     Qt's own inner workings.
   - Qt's 'int QQuick3DXrAnchorManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'bool
-    QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId space,
-    QVector3D &offset, QVector3D &extent)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'bool
-    QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId space,
-    QVector2D &offset, QVector2D &extent)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'bool
-    QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId space,
-    QQuick3DXrSpatialAnchor &anchor)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQuick3DXrAnchorManager::~QQuick3DXrAnchorManager()': the
     destructor: Python never removes a C++ QQuick3DXrAnchorManager.
 
@@ -99,9 +91,8 @@ class QQuick3DXrAnchorManager(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DXrAnchorManager that has no cute function yet,
-    '__init__', 'addAnchor', 'getBoundingBox2D', 'getBoundingBox3D',
-    'initAnchorManager', 'planeUpdateHandler', 'populateAnchorsList',
-    'prepareAnchorManager', 'removeAnchor', 'setupSpatialAnchor',
+    '__init__', 'addAnchor', 'initAnchorManager', 'planeUpdateHandler',
+    'populateAnchorsList', 'prepareAnchorManager', 'removeAnchor',
     'updateAnchor', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -364,6 +355,113 @@ class QQuick3DXrAnchorManager(QObject):
     #  void QQuick3DXrAnchorManager::teardown()
     self.uglySide.call('ritual_ZN23QQuick3DXrAnchorManager8teardownEv')
 
+  @overload(QtQuick3DXr.XrSpaceId, QVector3D, QVector3D)
+  def getBoundingBox3D(
+      self,
+      space: QtQuick3DXr.XrSpaceId,
+      offset: QVector3D,
+      extent: QVector3D,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId space,
+    QVector3D &offset, QVector3D &extent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxranchormanager.html#getBoundingBox3D
+
+    Parameters
+    ----------
+
+    space : QtQuick3DXr.XrSpaceId
+      Passed on as its number.
+
+    offset : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    extent : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId
+    #      space, QVector3D &offset, QVector3D &extent)
+    return self.uglySide.call(
+        'ritual_ZN23QQuick3DXrAnchorManager16getBoundingBox3DEN11QtQuick3DX'
+        'r9XrSpaceIdER9QVector3DS3_',
+        space.value, self._addressOf(offset), self._addressOf(extent),
+    )
+
+  @overload(QtQuick3DXr.XrSpaceId, QVector2D, QVector2D)
+  def getBoundingBox2D(
+      self,
+      space: QtQuick3DXr.XrSpaceId,
+      offset: QVector2D,
+      extent: QVector2D,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId space,
+    QVector2D &offset, QVector2D &extent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxranchormanager.html#getBoundingBox2D
+
+    Parameters
+    ----------
+
+    space : QtQuick3DXr.XrSpaceId
+      Passed on as its number.
+
+    offset : QVector2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    extent : QVector2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId
+    #      space, QVector2D &offset, QVector2D &extent)
+    return self.uglySide.call(
+        'ritual_ZN23QQuick3DXrAnchorManager16getBoundingBox2DEN11QtQuick3DX'
+        'r9XrSpaceIdER9QVector2DS3_',
+        space.value, self._addressOf(offset), self._addressOf(extent),
+    )
+
+  @overload(QtQuick3DXr.XrSpaceId, QQuick3DXrSpatialAnchor)
+  def setupSpatialAnchor(
+      self,
+      space: QtQuick3DXr.XrSpaceId,
+      anchor: QQuick3DXrSpatialAnchor,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId space,
+    QQuick3DXrSpatialAnchor &anchor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxranchormanager.html#setupSpatialAnchor
+
+    Parameters
+    ----------
+
+    space : QtQuick3DXr.XrSpaceId
+      Passed on as its number.
+
+    anchor : QQuick3DXrSpatialAnchor
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool
+    #      QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId
+    #      space, QQuick3DXrSpatialAnchor &anchor)
+    return self.uglySide.call(
+        'ritual_ZN23QQuick3DXrAnchorManager18setupSpatialAnchorEN11QtQuick3'
+        'DXr9XrSpaceIdER23QQuick3DXrSpatialAnchor',
+        space.value, self._addressOf(anchor),
+    )
+
   @overload(QQuick3DXrSpatialAnchor)
   @overload(NoneType)
   def anchorAdded(self, anchor: Optional[QQuick3DXrSpatialAnchor]) -> None:
@@ -467,36 +565,6 @@ class QQuick3DXrAnchorManager(QObject):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def getBoundingBox2D(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId space,
-    QVector2D &offset, QVector2D &extent)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrAnchorManager.getBoundingBox2D' has no cute function "
-        "yet. Qt's 'bool "
-        "QQuick3DXrAnchorManager::getBoundingBox2D(QtQuick3DXr::XrSpaceId "
-        "space, QVector2D &offset, QVector2D &extent)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def getBoundingBox3D(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId space,
-    QVector3D &offset, QVector3D &extent)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrAnchorManager.getBoundingBox3D' has no cute function "
-        "yet. Qt's 'bool "
-        "QQuick3DXrAnchorManager::getBoundingBox3D(QtQuick3DXr::XrSpaceId "
-        "space, QVector3D &offset, QVector3D &extent)': takes a type Python "
-        "has no way to hand over yet.")
 
   @staticmethod
   def initAnchorManager(*__, **_) -> Never:
@@ -608,21 +676,6 @@ class QQuick3DXrAnchorManager(QObject):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def setupSpatialAnchor(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId space,
-    QQuick3DXrSpatialAnchor &anchor)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrAnchorManager.setupSpatialAnchor' has no cute function "
-        "yet. Qt's 'bool "
-        "QQuick3DXrAnchorManager::setupSpatialAnchor(QtQuick3DXr::XrSpaceId "
-        "space, QQuick3DXrSpatialAnchor &anchor)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def updateAnchor(*__, **_) -> Never:

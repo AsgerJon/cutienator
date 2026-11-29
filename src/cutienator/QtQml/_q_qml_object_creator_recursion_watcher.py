@@ -87,6 +87,13 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlObjectCreatorRecursionWatcher'
 
+  #  What C++ makes a QQmlObjectCreatorRecursionWatcher of, unasked, where a
+  #  QQmlObjectCreatorRecursionWatcher is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQmlObjectCreatorRecursionWatcher is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlObjectCreator',)
+
   #  Qt's '~QQmlObjectCreatorRecursionWatcher()'. Naming it makes this a
   #  value class: Python owns every C++ QQmlObjectCreatorRecursionWatcher
   #  behind a cute one, and removes it by this ritual.

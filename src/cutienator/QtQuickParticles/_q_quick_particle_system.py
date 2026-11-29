@@ -691,7 +691,7 @@ class QQuickParticleSystem(QQuickItem):
 
   @overload(QQuickParticleData)
   @overload(NoneType)
-  def finishNewDatum(self, a0: Optional[QQuickParticleData]) -> None:
+  def finishNewDatum(self, pd: Optional[QQuickParticleData]) -> None:
     """
     Calls Qt's 'void QQuickParticleSystem::finishNewDatum(QQuickParticleData
     *a0)'.
@@ -702,7 +702,7 @@ class QQuickParticleSystem(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickParticleData]
+    pd : Optional[QQuickParticleData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -710,7 +710,7 @@ class QQuickParticleSystem(QQuickItem):
     self.uglySide.call(
         'ritual_ZN20QQuickParticleSystem14finishNewDatumEP18QQuickParticleD'
         'ata',
-        self._addressOf(a0),
+        self._addressOf(pd),
     )
 
   @overload(QQuickParticleData, int)

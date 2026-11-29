@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QColor, QRgba64
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,8 +38,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorTransform that has a ritual and that Python
-  can call so far, 5 names in all: 'isIdentity', 'map', '__eq__', '__ne__',
-  'compare'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 6 names in all: 'swap', 'isIdentity', 'map', '__eq__',
+  '__ne__', 'compare'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +52,6 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QColorTransform &QColorTransform::operator=(QColorTransform
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QColorTransform::swap(QColorTransform &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QRgbaFloat16 QColorTransform::map(QRgbaFloat16 rgbafp16) const':
     takes a type Python has no way to hand over yet.
   - Qt's 'QRgbaFloat32 QColorTransform::map(QRgbaFloat32 rgbafp32) const':
@@ -73,9 +69,6 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QColorTransform back gives a copy the ritual made for
     Python, in a new cute QColorTransform.
-  - Each name of Qt's QColorTransform that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,13 +333,21 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QColorTransform) -> None:
     """
-    Qt's 'void QColorTransform::swap(QColorTransform &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QColorTransform::swap(QColorTransform &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortransform.html#swap
+
+    Parameters
+    ----------
+
+    other : QColorTransform
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QColorTransform.swap' has no cute function yet. Qt's 'void "
-        "QColorTransform::swap(QColorTransform &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QColorTransform::swap(QColorTransform &other)
+    self.uglySide.call(
+        'ritual_ZN15QColorTransform4swapERS_', self._addressOf(other),
+    )

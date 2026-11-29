@@ -55,11 +55,12 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   -----------
 
   Every function of Qt's QRasterPlatformPixmap that has a ritual and that
-  Python can call so far, 16 names in all: 'createCompatiblePlatformPixmap',
-  'resize', 'fromImage', 'fromImageReader', 'copy', 'scroll', 'fill',
-  'hasAlphaChannel', 'toImage', 'paintEngine', 'buffer', 'devicePixelRatio',
-  'setDevicePixelRatio', 'metric', 'createPixmapForImage',
-  'systemNativeFormat'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 17 names in all: 'createCompatiblePlatformPixmap',
+  'resize', 'fromImage', 'fromImageInPlace', 'fromImageReader', 'copy',
+  'scroll', 'fill', 'hasAlphaChannel', 'toImage', 'paintEngine', 'buffer',
+  'devicePixelRatio', 'setDevicePixelRatio', 'metric',
+  'createPixmapForImage', 'systemNativeFormat'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,6 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   - Qt's 'bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len,
     const char *format, Qt::ImageConversionFlags flags)': names 'uchar',
     which has no cute class yet.
-  - Qt's 'void QRasterPlatformPixmap::fromImageInPlace(QImage &image,
-    Qt::ImageConversionFlags flags)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -129,6 +127,12 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRasterPlatformPixmap'
+
+  #  What C++ makes a QRasterPlatformPixmap of, unasked, where a
+  #  QRasterPlatformPixmap is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QRasterPlatformPixmap is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPlatformPixmap.PixelType',)
 
   #  A C++ QRasterPlatformPixmap Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -430,6 +434,37 @@ class QRasterPlatformPixmap(QPlatformPixmap):
           'ritual_own_ZN21QRasterPlatformPixmap9fromImageERK6QImage6QFlagsI'
           'N2Qt19ImageConversionFlagEE')
     self.uglySide.call(ritual, self._valueOf(image), flags.value)
+
+  @overload(QImage, Qt.ImageConversionFlags)
+  def fromImageInPlace(
+      self,
+      image: QImage,
+      flags: Qt.ImageConversionFlags,
+  ) -> None:
+    """
+    Calls Qt's 'void QRasterPlatformPixmap::fromImageInPlace(QImage &image,
+    Qt::ImageConversionFlags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterplatformpixmap.html#fromImageInPlace
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number.
+    """
+    #  void QRasterPlatformPixmap::fromImageInPlace(QImage &image,
+    #      Qt::ImageConversionFlags flags)
+    self.uglySide.call(
+        'ritual_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6QFlags'
+        'IN2Qt19ImageConversionFlagEE',
+        self._addressOf(image), flags.value,
+    )
 
   @overload(QImageReader, Qt.ImageConversionFlags)
   @overload(NoneType, Qt.ImageConversionFlags)

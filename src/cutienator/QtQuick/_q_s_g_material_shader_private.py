@@ -140,6 +140,14 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QSGMaterialShaderPrivate::ShaderStageData'
 
+    #  What C++ makes a QSGMaterialShaderPrivate::ShaderStageData of,
+    #  unasked, where a QSGMaterialShaderPrivate::ShaderStageData is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QSGMaterialShaderPrivate::ShaderStageData is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('QShader',)
+
     #  Qt's '~QSGMaterialShaderPrivate::ShaderStageData()'. Naming it makes
     #  this a value class: Python owns every C++
     #  QSGMaterialShaderPrivate::ShaderStageData behind a cute one, and
@@ -311,6 +319,12 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGMaterialShaderPrivate'
+
+  #  What C++ makes a QSGMaterialShaderPrivate of, unasked, where a
+  #  QSGMaterialShaderPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSGMaterialShaderPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGMaterialShader',)
 
   #  Qt's '~QSGMaterialShaderPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QSGMaterialShaderPrivate behind a cute one, and

@@ -24,6 +24,7 @@ from . import QLottieBase, QLottieLayer
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QColor
 else:
@@ -31,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 
 class QLottieSolidLayer(QLottieLayer):
@@ -49,14 +51,12 @@ class QLottieSolidLayer(QLottieLayer):
   -----------
 
   Every function of Qt's QLottieSolidLayer that has a ritual and that Python
-  can call so far, 3 names in all: 'clone', 'parse', 'color'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'clone', 'render', 'parse', 'color'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieSolidLayer::render(QLottieRenderer &render) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieSolidLayer::~QLottieSolidLayer()': the destructor: Python
     removes its C++ QLottieSolidLayer by it, and has no other use for it.
 
@@ -211,6 +211,27 @@ class QLottieSolidLayer(QLottieLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QLottieRenderer)
+  def render(self, render: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieSolidLayer::render(QLottieRenderer &render)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiesolidlayer.html#render
+
+    Parameters
+    ----------
+
+    render : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieSolidLayer::render(QLottieRenderer &render) const
+    self.uglySide.call(
+        'ritual_ZNK17QLottieSolidLayer6renderER15QLottieRenderer',
+        self._addressOf(render),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

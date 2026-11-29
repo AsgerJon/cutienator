@@ -43,7 +43,7 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
   that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'runMode', 'filterMode', 'addLayer', 'removeLayer', 'setRunMode',
   'setFilterMode', 'runModeChanged', 'filterModeChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +59,8 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
   - Qt's 'QList<QLayer *> Qt3DRender::QAbstractRayCaster::layers() const':
     gives a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::QAbstractRayCaster::hitsChanged(const
-    Qt3DRender::QAbstractRayCaster::Hits &hits)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(
-    QAbstractRayCasterPrivate &dd, QNode *parent)': takes a type Python has
-    no way to hand over yet.
+    Qt3DRender::QAbstractRayCaster::Hits &hits)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
   - Qt's 'const QAbstractRayCasterPrivate
     *Qt3DRender::QAbstractRayCaster::d_func() const': takes in Python what
     'QAbstractRayCasterPrivate *Qt3DRender::QAbstractRayCaster::d_func()'
@@ -339,6 +336,42 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
+  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
+  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QAbstractRayCasterPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(
+    QAbstractRayCasterPrivate &dd, QNode *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstractraycaster.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QAbstractRayCasterPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(
+    #      QAbstractRayCasterPrivate &dd, QNode *parent)
+    self._noteCreation(QAbstractRayCaster, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QAbstractRayCasterC1ERNS_25QAbstractRayCast'
+        'erPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,14 +523,15 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
   def hitsChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QAbstractRayCaster::hitsChanged(const
-    Qt3DRender::QAbstractRayCaster::Hits &hits)': takes a type Python has no
-    way to hand over yet.
+    Qt3DRender::QAbstractRayCaster::Hits &hits)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAbstractRayCaster.hitsChanged' has no cute function "
         "yet. Qt's 'void Qt3DRender::QAbstractRayCaster::hitsChanged(const "
-        "Qt3DRender::QAbstractRayCaster::Hits &hits)': takes a type Python "
-        "has no way to hand over yet.")
+        "Qt3DRender::QAbstractRayCaster::Hits &hits)': names "
+        "'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class "
+        "yet.")
 
   @staticmethod
   def layers(*__, **_) -> Never:

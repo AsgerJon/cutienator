@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
@@ -25,6 +25,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQmlApplicationPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlApplicationPrivate = WAIT['QQmlApplicationPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +52,7 @@ class QQmlApplication(QObject):
   'version', 'organization', 'domain', 'setName', 'setVersion',
   'setOrganization', 'setDomain', 'aboutToQuit', 'nameChanged',
   'versionChanged', 'organizationChanged', 'domainChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +63,6 @@ class QQmlApplication(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQmlApplication::qt_qmlMarker_anonymous()': one of Qt's own
     inner workings.
-  - Qt's 'QQmlApplication::QQmlApplication(QQmlApplicationPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQmlApplicationPrivate *QQmlApplication::d_func() const':
     takes in Python what 'QQmlApplicationPrivate *QQmlApplication::d_func()'
     takes.
@@ -139,6 +142,12 @@ class QQmlApplication(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlApplication'
+
+  #  What C++ makes a QQmlApplication of, unasked, where a QQmlApplication is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlApplication is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QQmlApplicationPrivate',)
 
   #  Fallback Variables
 
@@ -339,6 +348,40 @@ class QQmlApplication(QObject):
     self._noteCreation(QQmlApplication, lambda: Rituals.call(
         'ritual_ZN15QQmlApplicationC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQmlApplicationPrivate)
+  @overload(QQmlApplicationPrivate, QObject)
+  @overload(QQmlApplicationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQmlApplicationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlApplication::QQmlApplication(QQmlApplicationPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlapplication.html#QQmlApplication
+
+    Parameters
+    ----------
+
+    dd : QQmlApplicationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQmlApplication::QQmlApplication(QQmlApplicationPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QQmlApplication, lambda: Rituals.call(
+        'ritual_ZN15QQmlApplicationC1ER22QQmlApplicationPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

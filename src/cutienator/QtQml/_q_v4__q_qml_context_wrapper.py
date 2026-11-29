@@ -12,8 +12,10 @@ QV4::QQmlContextWrapper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -21,7 +23,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QObject
 
@@ -42,8 +44,9 @@ class QQmlContextWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QQmlContextWrapper that has a ritual and that
-  Python can call so far, 21 names in all: '__dataTest', 'd_unchecked', 'd',
-  'virtualDestroy', 'defaultInternalClass', 'getScopeObject', 'virtualPut',
+  Python can call so far, 23 names in all: '__dataTest', 'd_unchecked', 'd',
+  'virtualDestroy', 'defaultInternalClass', 'getScopeObject',
+  'getPropertyAndBase', 'virtualGet', 'virtualPut',
   'resolveQmlContextPropertyLookupGetter', 'lookupScript', 'lookupSingleton',
   'lookupValueSingleton', 'lookupIdObject', 'lookupIdObjectInParentContext',
   'lookupScopeObjectProperty', 'lookupScopeObjectMethod',
@@ -60,13 +63,6 @@ class QQmlContextWrapper(QV4.Object):
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QV4::QQmlContextWrapper::getContext() const': gives a type Python has no
     way to take yet.
-  - Qt's 'ReturnedValue QV4::QQmlContextWrapper::getPropertyAndBase(const
-    QQmlContextWrapper *resource, PropertyKey id, const Value *receiver, bool
-    *hasProperty, Value *base, Lookup *lookup)': takes a number to change
-    where it is.
-  - Qt's 'ReturnedValue QV4::QQmlContextWrapper::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -85,8 +81,8 @@ class QQmlContextWrapper(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::QQmlContextWrapper.
   - Each name of Qt's QV4::QQmlContextWrapper that has no cute function yet,
-    'getContext', 'getPropertyAndBase', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getContext', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +148,161 @@ class QQmlContextWrapper(QV4.Object):
         CuteMixin._addressOf(e),
     )
     return QV4.Heap.InternalClass._cuteAt(address)
+
+  @staticmethod
+  @overload(THIS, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
+  @overload(THIS, WAIT['QV4.PropertyKey'], QV4.Value, NoneType)
+  @overload(THIS, WAIT['QV4.PropertyKey'], NoneType, QV4.Value)
+  @overload(THIS, WAIT['QV4.PropertyKey'], NoneType, NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value, NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType, QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType, NoneType)
+  @overload(
+      THIS, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value,
+      WAIT['QV4.Lookup'],
+  )
+  @overload(THIS, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value, NoneType)
+  @overload(
+      THIS, WAIT['QV4.PropertyKey'], QV4.Value, NoneType, WAIT['QV4.Lookup'],
+  )
+  @overload(THIS, WAIT['QV4.PropertyKey'], QV4.Value, NoneType, NoneType)
+  @overload(
+      THIS, WAIT['QV4.PropertyKey'], NoneType, QV4.Value, WAIT['QV4.Lookup'],
+  )
+  @overload(THIS, WAIT['QV4.PropertyKey'], NoneType, QV4.Value, NoneType)
+  @overload(
+      THIS, WAIT['QV4.PropertyKey'], NoneType, NoneType, WAIT['QV4.Lookup'],
+  )
+  @overload(THIS, WAIT['QV4.PropertyKey'], NoneType, NoneType, NoneType)
+  @overload(
+      NoneType, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value,
+      WAIT['QV4.Lookup'],
+  )
+  @overload(
+      NoneType, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value, NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QV4.PropertyKey'], QV4.Value, NoneType,
+      WAIT['QV4.Lookup'],
+  )
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value, NoneType, NoneType)
+  @overload(
+      NoneType, WAIT['QV4.PropertyKey'], NoneType, QV4.Value,
+      WAIT['QV4.Lookup'],
+  )
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType, QV4.Value, NoneType)
+  @overload(
+      NoneType, WAIT['QV4.PropertyKey'], NoneType, NoneType,
+      WAIT['QV4.Lookup'],
+  )
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType, NoneType, NoneType)
+  def getPropertyAndBase(
+      resource: Optional[QQmlContextWrapper],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+      base: Optional[QV4.Value],
+      lookup: Optional[QV4.Lookup] = None,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue
+    QV4::QQmlContextWrapper::getPropertyAndBase(const QQmlContextWrapper
+    *resource, PropertyKey id, const Value *receiver, bool *hasProperty,
+    Value *base, Lookup *lookup)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlcontextwrapper.html#getPropertyAndBase
+
+    Parameters
+    ----------
+
+    resource : Optional[QQmlContextWrapper]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    base : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    lookup : Optional[QV4.Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::QQmlContextWrapper::getPropertyAndBase(const
+    #      QQmlContextWrapper *resource, PropertyKey id, const Value
+    #      *receiver, bool *hasProperty, Value *base, Lookup *lookup)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV418QQmlContextWrapper18getPropertyAndBaseEPKS0_NS_11Pr'
+        'opertyKeyEPKNS_5ValueEPbPS4_PNS_6LookupE',
+        CuteMixin._addressOf(resource), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+        CuteMixin._addressOf(base), CuteMixin._addressOf(lookup),
+    )
+    return given, hasProperty.value
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::QQmlContextWrapper::virtualGet(const
+    Managed *m, PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmlcontextwrapper.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::QQmlContextWrapper::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV418QQmlContextWrapper10virtualGetEPKNS_7ManagedENS_11P'
+        'ropertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -985,19 +1136,3 @@ class QQmlContextWrapper(QV4.Object):
         "'QQmlRefPointer<QQmlContextData> "
         "QV4::QQmlContextWrapper::getContext() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def getPropertyAndBase(*__, **_) -> Never:
-    """
-    Qt's 'ReturnedValue QV4::QQmlContextWrapper::getPropertyAndBase(const
-    QQmlContextWrapper *resource, PropertyKey id, const Value *receiver, bool
-    *hasProperty, Value *base, Lookup *lookup)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.QQmlContextWrapper.getPropertyAndBase' has no cute function "
-        "yet. Qt's 'ReturnedValue "
-        "QV4::QQmlContextWrapper::getPropertyAndBase(const "
-        "QQmlContextWrapper *resource, PropertyKey id, const Value "
-        "*receiver, bool *hasProperty, Value *base, Lookup *lookup)': takes "
-        "a number to change where it is.")

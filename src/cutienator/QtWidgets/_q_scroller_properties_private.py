@@ -113,7 +113,7 @@ class QScrollerPropertiesPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QScrollerPropertiesPrivate) -> bool:
+  def __eq__(self, p: QScrollerPropertiesPrivate) -> bool:
     """
     Calls Qt's 'bool QScrollerPropertiesPrivate::operator==(const
     QScrollerPropertiesPrivate &a0) const'.
@@ -124,14 +124,14 @@ class QScrollerPropertiesPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QScrollerPropertiesPrivate
+    p : QScrollerPropertiesPrivate
       Passed on as a value: Qt reads the C++ QScrollerPropertiesPrivate,
       which stays Python's own.
     """
     #  bool QScrollerPropertiesPrivate::operator==(const
     #      QScrollerPropertiesPrivate &a0) const
     return self.uglySide.call(
-        'ritual_ZNK26QScrollerPropertiesPrivateeqERKS_', self._valueOf(a0),
+        'ritual_ZNK26QScrollerPropertiesPrivateeqERKS_', self._valueOf(p),
     )
 
   @overload.fallback

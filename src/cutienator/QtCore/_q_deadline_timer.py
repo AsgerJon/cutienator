@@ -34,19 +34,17 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDeadlineTimer that has a ritual and that Python can
-  call so far, 26 names in all: 'isForever', 'hasExpired', 'timerType',
-  'setTimerType', 'remainingTime', 'remainingTimeNSecs', 'setRemainingTime',
-  'setPreciseRemainingTime', 'deadline', 'deadlineNSecs', 'setDeadline',
-  'setPreciseDeadline', 'addNSecs', 'current', '__add__', '__radd__',
-  '__sub__', '__iadd__', '__isub__', '__eq__', '__ne__', '__lt__', '__gt__',
-  '__le__', '__ge__', 'rawRemainingTimeNSecs'. It can be made from Python, in
-  4 ways; see '__init__'.
+  call so far, 27 names in all: 'swap', 'isForever', 'hasExpired',
+  'timerType', 'setTimerType', 'remainingTime', 'remainingTimeNSecs',
+  'setRemainingTime', 'setPreciseRemainingTime', 'deadline', 'deadlineNSecs',
+  'setDeadline', 'setPreciseDeadline', 'addNSecs', 'current', '__add__',
+  '__radd__', '__sub__', '__iadd__', '__isub__', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__', 'rawRemainingTimeNSecs'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDeadlineTimer::swap(QDeadlineTimer &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration()
     const': gives a type Python has no way to take yet.
   - Qt's 'QDeadlineTimer::~QDeadlineTimer()': the destructor: Python removes
@@ -70,7 +68,7 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   - A function giving a QDeadlineTimer back gives a copy the ritual made for
     Python, in a new cute QDeadlineTimer.
   - Each name of Qt's QDeadlineTimer that has no cute function yet,
-    'remainingTimeAsDuration', 'swap', holds a function that raises
+    'remainingTimeAsDuration', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -161,6 +159,12 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeadlineTimer'
+
+  #  What C++ makes a QDeadlineTimer of, unasked, where a QDeadlineTimer is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDeadlineTimer is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDeadlineTimer.ForeverConstant',)
 
   #  Qt's '~QDeadlineTimer()'. Naming it makes this a value class: Python
   #  owns every C++ QDeadlineTimer behind a cute one, and removes it by this
@@ -827,7 +831,7 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   @overload(ForeverConstant, Qt.TimerType)
   def __init__(
       self,
-      a0: ForeverConstant,
+      msecs: ForeverConstant,
       type_: Qt.TimerType = Qt.TimerType.CoarseTimer,
   ) -> None:
     """
@@ -840,7 +844,7 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : ForeverConstant
+    msecs : ForeverConstant
       Passed on as its number.
 
     type_ : Qt.TimerType
@@ -851,7 +855,7 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     #      type_)
     self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
         'ritual_ZN14QDeadlineTimerC1ENS_15ForeverConstantEN2Qt9TimerTypeE',
-        a0.value, type_.value,
+        msecs.value, type_.value,
     ))
 
   @overload(int)
@@ -902,6 +906,25 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDeadlineTimer) -> None:
+    """
+    Calls Qt's 'void QDeadlineTimer::swap(QDeadlineTimer &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdeadlinetimer.html#swap
+
+    Parameters
+    ----------
+
+    other : QDeadlineTimer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDeadlineTimer::swap(QDeadlineTimer &other)
+    self.uglySide.call(
+        'ritual_ZN14QDeadlineTimer4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def remainingTimeAsDuration(*__, **_) -> Never:
     """
@@ -913,14 +936,3 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
         "Qt's 'std::chrono::nanoseconds "
         "QDeadlineTimer::remainingTimeAsDuration() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDeadlineTimer::swap(QDeadlineTimer &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDeadlineTimer.swap' has no cute function yet. Qt's 'void "
-        "QDeadlineTimer::swap(QDeadlineTimer &other)': takes a type Python "
-        "has no way to hand over yet.")

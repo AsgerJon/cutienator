@@ -22,15 +22,16 @@ from ..occult import Rituals
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
-  from . import QQuick3DSceneManager, QQuick3DTexture
+  from . import QQuick3DObjectPrivate, QQuick3DSceneManager, QQuick3DTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
   QQuick3DSceneManager = WAIT['QQuick3DSceneManager']
   QQuick3DTexture = WAIT['QQuick3DTexture']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
@@ -56,8 +57,7 @@ class QQuick3DMaterial(QQuick3DObject):
   'cullMode', 'depthDrawMode', 'setLightProbe', 'setCullMode',
   'setDepthDrawMode', 'lightProbeChanged', 'cullModeChanged',
   'depthDrawModeChanged', 'updateSpatialNode', 'itemChange',
-  'updateSceneManager'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'updateSceneManager'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,6 @@ class QQuick3DMaterial(QQuick3DObject):
     inner workings.
   - Qt's 'QQuick3DMaterial::~QQuick3DMaterial()': the destructor: Python
     never removes a C++ QQuick3DMaterial.
-  - Qt's 'QQuick3DMaterial::QQuick3DMaterial(QQuick3DObjectPrivate &dd,
-    QQuick3DObject *parent)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -93,9 +90,6 @@ class QQuick3DMaterial(QQuick3DObject):
   - Qt tells when it has removed the C++ QQuick3DMaterial. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DMaterial that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DMaterial, each a class in here as in
@@ -389,18 +383,40 @@ class QQuick3DMaterial(QQuick3DObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuick3DObjectPrivate)
+  @overload(QQuick3DObjectPrivate, QQuick3DObject)
+  @overload(QQuick3DObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DObjectPrivate,
+      parent: Optional[QQuick3DObject] = None,
+  ) -> None:
     """
-    Qt's 'QQuick3DMaterial::QQuick3DMaterial(QQuick3DObjectPrivate &dd,
-    QQuick3DObject *parent)': takes a type Python has no way to hand over
-    yet.
+    Notes what was given, for Qt's
+    'QQuick3DMaterial::QQuick3DMaterial(QQuick3DObjectPrivate &dd,
+    QQuick3DObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dmaterial.html#QQuick3DMaterial
+
+    Parameters
+    ----------
+
+    dd : QQuick3DObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuick3DMaterial.__init__' has no cute function yet. Qt's "
-        "'QQuick3DMaterial::QQuick3DMaterial(QQuick3DObjectPrivate &dd, "
-        "QQuick3DObject *parent)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QQuick3DMaterial::QQuick3DMaterial(QQuick3DObjectPrivate &dd,
+    #      QQuick3DObject *parent)
+    self._noteCreation(QQuick3DMaterial, lambda: Rituals.call(
+        'ritual_ZN16QQuick3DMaterialC1ER21QQuick3DObjectPrivateP14QQuick3DO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,8 +550,8 @@ class QQuick3DMaterial(QQuick3DObject):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DMaterial::itemChange(ItemChange a0, const
@@ -546,10 +562,10 @@ class QQuick3DMaterial(QQuick3DObject):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -562,7 +578,7 @@ class QQuick3DMaterial(QQuick3DObject):
       ritual = (
           'ritual_own_ZN16QQuick3DMaterial10itemChangeEN14QQuick3DObject10I'
           'temChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QQuick3DSceneManager)
   @overload(NoneType)

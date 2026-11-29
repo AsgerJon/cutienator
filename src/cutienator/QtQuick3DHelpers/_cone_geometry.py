@@ -64,15 +64,16 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'ConeGeometry::~ConeGeometry()': the destructor: Python never
     removes a C++ ConeGeometry.
   - Qt's 'void ConeGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'ConeGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'ConeGeometry::GeometryData ConeGeometry::generateConeGeometry(float
     topRadius, float bottomRadius, float length, int rings, int slices)':
     gives a type Python has no way to take yet.
   - Qt's 'void
     ConeGeometry::generateConeGeometryAsync(QPromise<ConeGeometry::
     GeometryData> &promise, float topRadius, float bottomRadius, float
-    length, int rings, int segments)': takes a type Python has no way to hand
-    over yet.
+    length, int rings, int segments)': names
+    'QPromise<ConeGeometry::GeometryData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -548,24 +549,26 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     ConeGeometry::generateConeGeometryAsync(QPromise<ConeGeometry::
     GeometryData> &promise, float topRadius, float bottomRadius, float
-    length, int rings, int segments)': takes a type Python has no way to hand
-    over yet.
+    length, int rings, int segments)': names
+    'QPromise<ConeGeometry::GeometryData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ConeGeometry.generateConeGeometryAsync' has no cute function yet. "
         "Qt's 'void "
         "ConeGeometry::generateConeGeometryAsync(QPromise<ConeGeometry::Geom"
         "etryData> &promise, float topRadius, float bottomRadius, float "
-        "length, int rings, int segments)': takes a type Python has no way "
-        "to hand over yet.")
+        "length, int rings, int segments)': names "
+        "'QPromise<ConeGeometry::GeometryData>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void ConeGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'ConeGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'ConeGeometry.updateGeometry' has no cute function yet. Qt's 'void "
         "ConeGeometry::updateGeometry(const GeometryData &geometryData)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'ConeGeometry::GeometryData', which has no cute class yet.")

@@ -841,8 +841,8 @@ class QQuick3DReflectionProbe(QQuick3DNode):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DReflectionProbe::itemChange(ItemChange a0, const
@@ -854,10 +854,10 @@ class QQuick3DReflectionProbe(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -870,7 +870,7 @@ class QQuick3DReflectionProbe(QQuick3DNode):
       ritual = (
           'ritual_own_ZN23QQuick3DReflectionProbe10itemChangeEN14QQuick3DOb'
           'ject10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(ReflectionQuality)
   def mapToReflectionResolution(self, quality: ReflectionQuality) -> int:

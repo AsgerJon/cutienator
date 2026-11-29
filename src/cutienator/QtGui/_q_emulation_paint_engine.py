@@ -24,20 +24,23 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPointF, QRectF
-  from . import QImage, QPaintDevice, QPainterState, QPixmap, QStaticTextItem
-  from . import QTextItem
+  from . import QBrush, QImage, QPaintDevice, QPainterState, QPen, QPixmap
+  from . import QStaticTextItem, QTextItem, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBrush = WAIT['QBrush']
   QImage = WAIT['QImage']
   QPaintDevice = WAIT['QPaintDevice']
   QPainterState = WAIT['QPainterState']
+  QPen = WAIT['QPen']
   QPixmap = WAIT['QPixmap']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
   QStaticTextItem = WAIT['QStaticTextItem']
   QTextItem = WAIT['QTextItem']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,10 +59,10 @@ class QEmulationPaintEngine(QPaintEngineEx):
   -----------
 
   Every function of Qt's QEmulationPaintEngine that has a ritual and that
-  Python can call so far, 23 names in all: 'begin', 'end', 'type',
-  'createState', 'drawPixmap', 'drawTextItem', 'drawStaticTextItem',
-  'drawTiledPixmap', 'drawImage', 'clipEnabledChanged', 'penChanged',
-  'brushChanged', 'brushOriginChanged', 'opacityChanged',
+  Python can call so far, 26 names in all: 'begin', 'end', 'type',
+  'createState', 'fill', 'stroke', 'clip', 'drawPixmap', 'drawTextItem',
+  'drawStaticTextItem', 'drawTiledPixmap', 'drawImage', 'clipEnabledChanged',
+  'penChanged', 'brushChanged', 'brushOriginChanged', 'opacityChanged',
   'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
   'setState', 'beginNativePainting', 'endNativePainting', 'flags', 'state',
   'fillBGRect'. None can be made from Python: one comes out of a function of
@@ -68,12 +71,6 @@ class QEmulationPaintEngine(QPaintEngineEx):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QEmulationPaintEngine::fill(const QVectorPath &path, const
-    QBrush &brush)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QEmulationPaintEngine::stroke(const QVectorPath &path, const
-    QPen &pen)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QEmulationPaintEngine::clip(const QVectorPath &path,
-    Qt::ClipOperation op)': takes a type Python has no way to hand over yet.
   - Qt's 'const QPainterState *QEmulationPaintEngine::state() const': takes
     in Python what 'QPainterState *QEmulationPaintEngine::state()' takes.
 
@@ -299,6 +296,83 @@ class QEmulationPaintEngine(QPaintEngineEx):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QEmulationPaintEngine3endEv'
     return self.uglySide.call(ritual)
+
+  @overload(QVectorPath, QBrush)
+  def fill(self, path: QVectorPath, brush: QBrush) -> None:
+    """
+    Calls Qt's 'void QEmulationPaintEngine::fill(const QVectorPath &path,
+    const QBrush &brush)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qemulationpaintengine.html#fill
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    brush : QBrush
+      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
+      own.
+    """
+    #  void QEmulationPaintEngine::fill(const QVectorPath &path, const QBrush
+    #      &brush)
+    self.uglySide.call(
+        'ritual_ZN21QEmulationPaintEngine4fillERK11QVectorPathRK6QBrush',
+        self._addressOf(path), self._valueOf(brush),
+    )
+
+  @overload(QVectorPath, QPen)
+  def stroke(self, path: QVectorPath, pen: QPen) -> None:
+    """
+    Calls Qt's 'void QEmulationPaintEngine::stroke(const QVectorPath &path,
+    const QPen &pen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qemulationpaintengine.html#stroke
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+    """
+    #  void QEmulationPaintEngine::stroke(const QVectorPath &path, const QPen
+    #      &pen)
+    self.uglySide.call(
+        'ritual_ZN21QEmulationPaintEngine6strokeERK11QVectorPathRK4QPen',
+        self._addressOf(path), self._valueOf(pen),
+    )
+
+  @overload(QVectorPath, Qt.ClipOperation)
+  def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
+    """
+    Calls Qt's 'void QEmulationPaintEngine::clip(const QVectorPath &path,
+    Qt::ClipOperation op)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qemulationpaintengine.html#clip
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    op : Qt.ClipOperation
+      Passed on as its number.
+    """
+    #  void QEmulationPaintEngine::clip(const QVectorPath &path,
+    #      Qt::ClipOperation op)
+    self.uglySide.call(
+        'ritual_ZN21QEmulationPaintEngine4clipERK11QVectorPathN2Qt13ClipOpe'
+        'rationE',
+        self._addressOf(path), op.value,
+    )
 
   @overload(QRectF, QPixmap, QRectF)
   def drawPixmap(self, r: QRectF, pm: QPixmap, sr: QRectF) -> None:

@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,19 +38,9 @@ class Property(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Property that has a ritual and that Python can
-  call so far, 8 names in all: 'fullyPopulated', 'completed', 'isSubset',
-  'getter', 'setter', 'setGetter', 'setSetter', 'copy'. It can be made from
-  Python, in 2 ways; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QV4::Property::merge(PropertyAttributes &attrs, const Property
-    *other, PropertyAttributes otherAttrs)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'bool QV4::Property::isCompatible(PropertyAttributes &attrs, const
-    Property *other, PropertyAttributes otherAttrs) const': takes a type
-    Python has no way to hand over yet.
+  call so far, 10 names in all: 'fullyPopulated', 'completed', 'isSubset',
+  'merge', 'getter', 'setter', 'setGetter', 'setSetter', 'copy',
+  'isCompatible'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has no ritual
   ------------------
@@ -68,9 +58,6 @@ class Property(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Property.
-  - Each name of Qt's QV4::Property that has no cute function yet,
-    'isCompatible', 'merge', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +160,49 @@ class Property(CuteMixin, metaclass=MetaCute):
     #  Heap::FunctionObject *QV4::Property::setter() const
     address = self.uglySide.call('ritual_ZNK3QV48Property6setterEv')
     return QV4.Heap.FunctionObject._cuteAt(address)
+
+  @overload(
+      WAIT['QV4.PropertyAttributes'], THIS, WAIT['QV4.PropertyAttributes'],
+  )
+  @overload(
+      WAIT['QV4.PropertyAttributes'], NoneType,
+      WAIT['QV4.PropertyAttributes'],
+  )
+  def isCompatible(
+      self,
+      attrs: QV4.PropertyAttributes,
+      other: Optional[Property],
+      otherAttrs: QV4.PropertyAttributes,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Property::isCompatible(PropertyAttributes &attrs,
+    const Property *other, PropertyAttributes otherAttrs) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-property.html#isCompatible
+
+    Parameters
+    ----------
+
+    attrs : QV4.PropertyAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    other : Optional[Property]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    otherAttrs : QV4.PropertyAttributes
+      Passed on as a value: Qt reads the C++ QV4::PropertyAttributes, which
+      stays Python's own.
+    """
+    #  bool QV4::Property::isCompatible(PropertyAttributes &attrs, const
+    #      Property *other, PropertyAttributes otherAttrs) const
+    return self.uglySide.call(
+        'ritual_ZNK3QV48Property12isCompatibleERNS_18PropertyAttributesEPKS'
+        '0_S1_',
+        self._addressOf(attrs), self._addressOf(other),
+        self._valueOf(otherAttrs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +372,48 @@ class Property(CuteMixin, metaclass=MetaCute):
         self._addressOf(attrs),
     )
 
+  @overload(
+      WAIT['QV4.PropertyAttributes'], THIS, WAIT['QV4.PropertyAttributes'],
+  )
+  @overload(
+      WAIT['QV4.PropertyAttributes'], NoneType,
+      WAIT['QV4.PropertyAttributes'],
+  )
+  def merge(
+      self,
+      attrs: QV4.PropertyAttributes,
+      other: Optional[Property],
+      otherAttrs: QV4.PropertyAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QV4::Property::merge(PropertyAttributes &attrs, const
+    Property *other, PropertyAttributes otherAttrs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-property.html#merge
+
+    Parameters
+    ----------
+
+    attrs : QV4.PropertyAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    other : Optional[Property]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    otherAttrs : QV4.PropertyAttributes
+      Passed on as a value: Qt reads the C++ QV4::PropertyAttributes, which
+      stays Python's own.
+    """
+    #  void QV4::Property::merge(PropertyAttributes &attrs, const Property
+    #      *other, PropertyAttributes otherAttrs)
+    self.uglySide.call(
+        'ritual_ZN3QV48Property5mergeERNS_18PropertyAttributesEPKS0_S1_',
+        self._addressOf(attrs), self._addressOf(other),
+        self._valueOf(otherAttrs),
+    )
+
   @overload(THIS, WAIT['QV4.PropertyAttributes'])
   @overload(NoneType, WAIT['QV4.PropertyAttributes'])
   def copy(
@@ -372,29 +444,3 @@ class Property(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV48Property4copyEPKS0_NS_18PropertyAttributesE',
         self._addressOf(other), self._valueOf(attrs),
     )
-
-  @staticmethod
-  def isCompatible(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Property::isCompatible(PropertyAttributes &attrs, const
-    Property *other, PropertyAttributes otherAttrs) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Property.isCompatible' has no cute function yet. Qt's 'bool "
-        "QV4::Property::isCompatible(PropertyAttributes &attrs, const "
-        "Property *other, PropertyAttributes otherAttrs) const': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def merge(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::Property::merge(PropertyAttributes &attrs, const Property
-    *other, PropertyAttributes otherAttrs)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Property.merge' has no cute function yet. Qt's 'void "
-        "QV4::Property::merge(PropertyAttributes &attrs, const Property "
-        "*other, PropertyAttributes otherAttrs)': takes a type Python has "
-        "no way to hand over yet.")

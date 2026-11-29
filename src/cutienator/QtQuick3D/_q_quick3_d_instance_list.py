@@ -12,6 +12,7 @@ QQuick3DInstanceList binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,9 +23,9 @@ from ..QtCore import QObject
 from . import QQuick3DInstancing, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,10 +44,10 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   -----------
 
   Every function of Qt's QQuick3DInstanceList that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'instanceCount', 'instanceCountChanged', 'handleInstanceChange',
-  'onInstanceDestroyed', 'generateInstanceData'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  'getInstanceBuffer', 'instanceCount', 'instanceCountChanged',
+  'handleInstanceChange', 'onInstanceDestroyed', 'generateInstanceData'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,6 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DInstanceList::~QQuick3DInstanceList()': the destructor:
     Python never removes a C++ QQuick3DInstanceList.
-  - Qt's 'QByteArray QQuick3DInstanceList::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
   - Qt's 'QQmlListProperty<QQuick3DInstanceListEntry>
     QQuick3DInstanceList::instances()': gives a type Python has no way to
     take yet.
@@ -271,6 +270,31 @@ class QQuick3DInstanceList(QQuick3DInstancing):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray QQuick3DInstanceList::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancelist.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray QQuick3DInstanceList::getInstanceBuffer(int *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN20QQuick3DInstanceList17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
 
   def instanceCountChanged(self) -> None:
     """

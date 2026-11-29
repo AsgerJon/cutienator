@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QQuickRhiItemPrivate = WAIT['QQuickRhiItemPrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
 
@@ -59,7 +60,7 @@ class QQuickRhiItem(QQuickItem):
   'fixedColorBufferHeightChanged', 'effectiveColorBufferSizeChanged',
   'createRenderer', 'isAutoRenderTargetEnabled', 'setAutoRenderTarget',
   'updatePaintNode', 'event', 'geometryChange', 'releaseResources',
-  'invalidateSceneGraph'. It can be made from Python, in 1 way; see
+  'invalidateSceneGraph'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -73,8 +74,6 @@ class QQuickRhiItem(QQuickItem):
     in Python what 'QQuickRhiItemPrivate *QQuickRhiItem::d_func()' takes.
   - Qt's 'QQuickRhiItem::~QQuickRhiItem()': the destructor: Python never
     removes a C++ QQuickRhiItem.
-  - Qt's 'QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -524,6 +523,39 @@ class QQuickRhiItem(QQuickItem):
         'ritual_ZN13QQuickRhiItemC1EP10QQuickItem', self._addressOf(parent),
     ))
 
+  @overload(QQuickRhiItemPrivate)
+  @overload(QQuickRhiItemPrivate, QQuickItem)
+  @overload(QQuickRhiItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickRhiItemPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickrhiitem.html#QQuickRhiItem
+
+    Parameters
+    ----------
+
+    dd : QQuickRhiItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickRhiItem::QQuickRhiItem(QQuickRhiItemPrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickRhiItem, lambda: Rituals.call(
+        'ritual_ZN13QQuickRhiItemC1ER20QQuickRhiItemPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,7 +708,7 @@ class QQuickRhiItem(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -688,7 +720,7 @@ class QQuickRhiItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -713,14 +745,14 @@ class QQuickRhiItem(QQuickItem):
           'ritual_own_ZN13QQuickRhiItem15updatePaintNodeEP7QSGNodePN10QQuic'
           'kItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickRhiItem::event(QEvent *a0)'.
 
@@ -729,7 +761,7 @@ class QQuickRhiItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -737,7 +769,7 @@ class QQuickRhiItem(QQuickItem):
     ritual = 'ritual_ZN13QQuickRhiItem5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQuickRhiItem5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QRectF, QRectF)
   def geometryChange(self, newGeometry: QRectF, oldGeometry: QRectF) -> None:

@@ -18,18 +18,27 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSSGShaderKeyVertexAttribute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
-  from . import QSSGProgramGenerator
+  from . import QSSGProgramGenerator, QSSGShaderDefaultMaterialKeyProperties
+  from . import QSSGShaderMaterialAdapter, QSSGStageGeneratorBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QSSGProgramGenerator = WAIT['QSSGProgramGenerator']
+  QSSGShaderDefaultMaterialKeyProperties = WAIT['QSSGShaderDefaultMaterialKeyProperties']
+  QSSGShaderMaterialAdapter = WAIT['QSSGShaderMaterialAdapter']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
@@ -46,78 +55,66 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMaterialVertexPipeline that has a ritual and
-  that Python can call so far, 19 names in all: 'setCode', 'hasCode',
-  'programGenerator', 'generateObjectNormal', 'generateDepth', 'addIncoming',
-  'addOutgoing', 'addUniform', 'addUniformArray', 'addInclude',
-  'addFunction', 'addConstantBuffer', 'addConstantBufferParam',
-  'addDefinition', 'append', 'assignOutput', 'endFragmentGeneration',
-  'addInterpolationParameter', 'addFlatParameter'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 23 names in all: 'setCode', 'hasCode',
+  'programGenerator', 'vertex', 'fragment', 'generateObjectNormal',
+  'generateDepth', 'addIncoming', 'addOutgoing', 'addUniform',
+  'addUniformArray', 'addInclude', 'addFunction', 'addConstantBuffer',
+  'addConstantBufferParam', 'addDefinition', '__lshift__', 'append',
+  'assignOutput', 'endFragmentGeneration', 'activeStage',
+  'addInterpolationParameter', 'addFlatParameter'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(
-    QSSGProgramGenerator &inProgram, const
-    QSSGShaderDefaultMaterialKeyProperties &materialProperties,
-    QSSGShaderMaterialAdapter *materialAdapter)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QSSGMaterialVertexPipeline::~QSSGMaterialVertexPipeline()': the
     destructor: Python removes its C++ QSSGMaterialVertexPipeline by it, and
     has no other use for it.
-  - Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::vertex()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::fragment()':
-    gives a type Python has no way to take yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateUVCoords(quint32 inUVSet,
-    const QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no
-    way to hand over yet.
+    const QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateLightmapUVCoords(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateEnvMapReflection(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateViewVector(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateWorldNormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateWorldPosition(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateShadowWorldPosition(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void
     QSSGMaterialVertexPipeline::generateVarTangentAndBinormal(const
     QSSGShaderDefaultMaterialKey &inKey, bool &genTangent, bool
-    &genBinormal)': takes a type Python has no way to hand over yet.
+    &genBinormal)': names 'QSSGShaderDefaultMaterialKey', which has no cute
+    class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::generateVertexColor(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QSSGStageGeneratorBase
-    &QSSGMaterialVertexPipeline::operator<<(const QByteArray &data)': gives a
-    type Python has no way to take yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage()
     const': gives the enum 'QSSGShaderGeneratorStage', whose class cannot be
     named here.
-  - Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::activeStage()':
-    gives a type Python has no way to take yet.
   - Qt's 'void QSSGMaterialVertexPipeline::doGenerateWorldNormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::doGenerateVarTangent(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'void QSSGMaterialVertexPipeline::doGenerateVarBinormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
   - Qt's 'bool QSSGMaterialVertexPipeline::hasAttributeInKey(
     QSSGShaderKeyVertexAttribute::VertexAttributeBits inAttr, const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -138,15 +135,14 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMaterialVertexPipeline back gives a copy the
     ritual made for Python, in a new cute QSSGMaterialVertexPipeline.
   - Each name of Qt's QSSGMaterialVertexPipeline that has no cute function
-    yet, '__init__', 'activeStage', 'beginFragmentGeneration',
-    'beginVertexGeneration', 'doGenerateVarBinormal', 'doGenerateVarTangent',
-    'doGenerateWorldNormal', 'endVertexGeneration', 'fragment',
-    'generateEnvMapReflection', 'generateLightmapUVCoords',
-    'generateShadowWorldPosition', 'generateUVCoords',
-    'generateVarTangentAndBinormal', 'generateVertexColor',
-    'generateViewVector', 'generateWorldNormal', 'generateWorldPosition',
-    'hasAttributeInKey', 'stage', 'vertex', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'beginFragmentGeneration', 'beginVertexGeneration',
+    'doGenerateVarBinormal', 'doGenerateVarTangent', 'doGenerateWorldNormal',
+    'endVertexGeneration', 'generateEnvMapReflection',
+    'generateLightmapUVCoords', 'generateShadowWorldPosition',
+    'generateUVCoords', 'generateVarTangentAndBinormal',
+    'generateVertexColor', 'generateViewVector', 'generateWorldNormal',
+    'generateWorldPosition', 'hasAttributeInKey', 'stage', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGMaterialVertexPipeline, each a class in
@@ -260,26 +256,101 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray)
+  def __lshift__(self, data: QByteArray) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGMaterialVertexPipeline::operator<<(const QByteArray &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html#operator<<
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::operator<<(const
+    #      QByteArray &data)
+    address = self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipelinelsERK10QByteArray',
+        self._valueOf(data),
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QSSGProgramGenerator, QSSGShaderDefaultMaterialKeyProperties,
+      QSSGShaderMaterialAdapter,
+  )
+  @overload(
+      QSSGProgramGenerator, QSSGShaderDefaultMaterialKeyProperties, NoneType,
+  )
+  def __init__(
+      self,
+      inProgram: QSSGProgramGenerator,
+      materialProperties: QSSGShaderDefaultMaterialKeyProperties,
+      materialAdapter: Optional[QSSGShaderMaterialAdapter],
+  ) -> None:
     """
-    Qt's 'QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(
+    Notes what was given, for Qt's
+    'QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(
     QSSGProgramGenerator &inProgram, const
     QSSGShaderDefaultMaterialKeyProperties &materialProperties,
-    QSSGShaderMaterialAdapter *materialAdapter)': takes a type Python has no
-    way to hand over yet.
+    QSSGShaderMaterialAdapter *materialAdapter)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html
+
+    Parameters
+    ----------
+
+    inProgram : QSSGProgramGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    materialProperties : QSSGShaderDefaultMaterialKeyProperties
+      Passed on as a value: Qt reads the C++
+      QSSGShaderDefaultMaterialKeyProperties, which stays Python's own.
+
+    materialAdapter : Optional[QSSGShaderMaterialAdapter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.__init__' has no cute function yet. "
-        "Qt's "
-        "'QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(QSSGProgram"
-        "Generator &inProgram, const QSSGShaderDefaultMaterialKeyProperties "
-        "&materialProperties, QSSGShaderMaterialAdapter *materialAdapter)': "
-        "takes a type Python has no way to hand over yet.")
+    #  QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(
+    #      QSSGProgramGenerator &inProgram, const
+    #      QSSGShaderDefaultMaterialKeyProperties &materialProperties,
+    #      QSSGShaderMaterialAdapter *materialAdapter)
+    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.call(
+        'ritual_ZN26QSSGMaterialVertexPipelineC1ER20QSSGProgramGeneratorRK3'
+        '8QSSGShaderDefaultMaterialKeyPropertiesP25QSSGShaderMaterialAdapte'
+        'r',
+        self._addressOf(inProgram), self._valueOf(materialProperties),
+        self._addressOf(materialAdapter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +392,50 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSSGMaterialVertexPipeline7hasCodeENS_14GenerationFlagE',
         inCode.value,
     )
+
+  def vertex(self) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGMaterialVertexPipeline::vertex()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html#vertex
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::vertex()
+    address = self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipeline6vertexEv',
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
+
+  def fragment(self) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGMaterialVertexPipeline::fragment()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html#fragment
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::fragment()
+    address = self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipeline8fragmentEv',
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
 
   def generateObjectNormal(self) -> None:
     """
@@ -680,6 +795,28 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSSGMaterialVertexPipeline21endFragmentGenerationEv',
     )
 
+  def activeStage(self) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGMaterialVertexPipeline::activeStage()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html#activeStage
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::activeStage()
+    address = self.uglySide.call(
+        'ritual_ZN26QSSGMaterialVertexPipeline11activeStageEv',
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
+
   @overload(QByteArray, QByteArray)
   def addInterpolationParameter(
       self,
@@ -746,18 +883,6 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def activeStage(*__, **_) -> Never:
-    """
-    Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::activeStage()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.activeStage' has no cute function yet. "
-        "Qt's 'QSSGStageGeneratorBase "
-        "&QSSGMaterialVertexPipeline::activeStage()': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
   def beginFragmentGeneration(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::beginFragmentGeneration(
@@ -801,43 +926,43 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   def doGenerateVarBinormal(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::doGenerateVarBinormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.doGenerateVarBinormal' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::doGenerateVarBinormal(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def doGenerateVarTangent(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::doGenerateVarTangent(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.doGenerateVarTangent' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::doGenerateVarTangent(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def doGenerateWorldNormal(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::doGenerateWorldNormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.doGenerateWorldNormal' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::doGenerateWorldNormal(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def endVertexGeneration(*__, **_) -> Never:
@@ -856,72 +981,60 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         "'customMainCallWithArguments'.")
 
   @staticmethod
-  def fragment(*__, **_) -> Never:
-    """
-    Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::fragment()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.fragment' has no cute function yet. "
-        "Qt's 'QSSGStageGeneratorBase "
-        "&QSSGMaterialVertexPipeline::fragment()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
   def generateEnvMapReflection(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateEnvMapReflection(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateEnvMapReflection' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateEnvMapReflection(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateLightmapUVCoords(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateLightmapUVCoords(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateLightmapUVCoords' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateLightmapUVCoords(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateShadowWorldPosition(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateShadowWorldPosition(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateShadowWorldPosition' has no "
         "cute function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateShadowWorldPosition(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateUVCoords(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateUVCoords(quint32 inUVSet,
-    const QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no
-    way to hand over yet.
+    const QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateUVCoords' has no cute function "
         "yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateUVCoords(quint32 inUVSet, "
-        "const QSSGShaderDefaultMaterialKey &inKey)': takes a type Python "
-        "has no way to hand over yet.")
+        "const QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateVarTangentAndBinormal(*__, **_) -> Never:
@@ -929,86 +1042,88 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     QSSGMaterialVertexPipeline::generateVarTangentAndBinormal(const
     QSSGShaderDefaultMaterialKey &inKey, bool &genTangent, bool
-    &genBinormal)': takes a type Python has no way to hand over yet.
+    &genBinormal)': names 'QSSGShaderDefaultMaterialKey', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateVarTangentAndBinormal' has no "
         "cute function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateVarTangentAndBinormal(const "
         "QSSGShaderDefaultMaterialKey &inKey, bool &genTangent, bool "
-        "&genBinormal)': takes a type Python has no way to hand over yet.")
+        "&genBinormal)': names 'QSSGShaderDefaultMaterialKey', which has no "
+        "cute class yet.")
 
   @staticmethod
   def generateVertexColor(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateVertexColor(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateVertexColor' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateVertexColor(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateViewVector(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateViewVector(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateViewVector' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateViewVector(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateWorldNormal(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateWorldNormal(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateWorldNormal' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateWorldNormal(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def generateWorldPosition(*__, **_) -> Never:
     """
     Qt's 'void QSSGMaterialVertexPipeline::generateWorldPosition(const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.generateWorldPosition' has no cute "
         "function yet. Qt's 'void "
         "QSSGMaterialVertexPipeline::generateWorldPosition(const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def hasAttributeInKey(*__, **_) -> Never:
     """
     Qt's 'bool QSSGMaterialVertexPipeline::hasAttributeInKey(
     QSSGShaderKeyVertexAttribute::VertexAttributeBits inAttr, const
-    QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no way to
-    hand over yet.
+    QSSGShaderDefaultMaterialKey &inKey)': names
+    'QSSGShaderDefaultMaterialKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialVertexPipeline.hasAttributeInKey' has no cute "
         "function yet. Qt's 'bool "
         "QSSGMaterialVertexPipeline::hasAttributeInKey(QSSGShaderKeyVertexAt"
         "tribute::VertexAttributeBits inAttr, const "
-        "QSSGShaderDefaultMaterialKey &inKey)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &inKey)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def stage(*__, **_) -> Never:
@@ -1022,14 +1137,3 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         "'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage() "
         "const': gives the enum 'QSSGShaderGeneratorStage', whose class "
         "cannot be named here.")
-
-  @staticmethod
-  def vertex(*__, **_) -> Never:
-    """
-    Qt's 'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::vertex()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.vertex' has no cute function yet. Qt's "
-        "'QSSGStageGeneratorBase &QSSGMaterialVertexPipeline::vertex()': "
-        "gives a type Python has no way to take yet.")

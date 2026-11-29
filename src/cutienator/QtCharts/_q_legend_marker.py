@@ -18,17 +18,18 @@ from ..QtCore import QList, QObject
 from . import QLegend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QFont, QPen
-  from . import QAbstractSeries
+  from . import QAbstractSeries, QLegendMarkerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
   QFont = WAIT['QFont']
+  QLegendMarkerPrivate = WAIT['QLegendMarkerPrivate']
   QPen = WAIT['QPen']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,8 +54,8 @@ class QLegendMarker(QObject):
   'setPen', 'brush', 'setBrush', 'isVisible', 'setVisible', 'shape',
   'setShape', 'series', 'clicked', 'hovered', 'labelChanged',
   'labelBrushChanged', 'fontChanged', 'penChanged', 'brushChanged',
-  'visibleChanged', 'shapeChanged'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'visibleChanged', 'shapeChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QLegendMarker(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QLegendMarker::~QLegendMarker()': the destructor: Python never
     removes a C++ QLegendMarker.
-  - Qt's 'QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,6 @@ class QLegendMarker(QObject):
   - Qt tells when it has removed the C++ QLegendMarker. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QLegendMarker that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QLegendMarker, each a class in here as in
@@ -468,16 +464,37 @@ class QLegendMarker(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QLegendMarkerPrivate)
+  @overload(QLegendMarkerPrivate, QObject)
+  @overload(QLegendMarkerPrivate, NoneType)
+  def __init__(
+      self,
+      d: QLegendMarkerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlegendmarker.html#QLegendMarker
+
+    Parameters
+    ----------
+
+    d : QLegendMarkerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QLegendMarker.__init__' has no cute function yet. Qt's "
-        "'QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject "
-        "*parent)': takes a type Python has no way to hand over yet.")
+    #  QLegendMarker::QLegendMarker(QLegendMarkerPrivate &d, QObject *parent)
+    self._noteCreation(QLegendMarker, lambda: Rituals.call(
+        'ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

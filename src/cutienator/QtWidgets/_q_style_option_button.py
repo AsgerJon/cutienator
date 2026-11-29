@@ -106,6 +106,12 @@ class QStyleOptionButton(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionButton'
 
+  #  What C++ makes a QStyleOptionButton of, unasked, where a
+  #  QStyleOptionButton is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionButton is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionButton()'. Naming it makes this a value class: Python
   #  owns every C++ QStyleOptionButton behind a cute one, and removes it by
   #  this ritual.

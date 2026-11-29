@@ -55,7 +55,7 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'void QFileSystemMetaData::fillFromDirEnt(const struct dirent
-    &statBuffer)': takes a type Python has no way to hand over yet.
+    &statBuffer)': names 'struct dirent', which has no cute class yet.
   - Qt's 'QFileSystemMetaData::~QFileSystemMetaData()': the destructor:
     Python removes its C++ QFileSystemMetaData by it, and has no other use
     for it.
@@ -634,12 +634,12 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   def fillFromDirEnt(*__, **_) -> Never:
     """
     Qt's 'void QFileSystemMetaData::fillFromDirEnt(const struct dirent
-    &statBuffer)': takes a type Python has no way to hand over yet.
+    &statBuffer)': names 'struct dirent', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileSystemMetaData.fillFromDirEnt' has no cute function yet. "
         "Qt's 'void QFileSystemMetaData::fillFromDirEnt(const struct dirent "
-        "&statBuffer)': takes a type Python has no way to hand over yet.")
+        "&statBuffer)': names 'struct dirent', which has no cute class yet.")
 
   @staticmethod
   def fillFromStatBuf(*__, **_) -> Never:

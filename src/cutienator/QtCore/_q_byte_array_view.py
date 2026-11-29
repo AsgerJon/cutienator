@@ -7,6 +7,7 @@ QByteArrayView binding of the Qt C++
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QChar
 else:
@@ -44,13 +45,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArrayView that has a ritual and that Python can
-  call so far, 34 names in all: 'lengthHelperCharArray', 'toByteArray',
-  'maxSize', 'size', 'first', 'last', 'sliced', 'chopped', 'left', 'right',
-  'mid', 'truncate', 'chop', 'trimmed', 'startsWith', 'endsWith', 'indexOf',
-  'contains', 'lastIndexOf', 'count', 'compare', 'isValidUtf8', 'empty',
-  'max_size', 'isNull', 'isEmpty', 'length', 'verify', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 45 names in all: 'lengthHelperCharArray', 'toByteArray',
+  'maxSize', 'size', 'first', 'last', 'sliced', 'slice', 'chopped', 'left',
+  'right', 'mid', 'truncate', 'chop', 'trimmed', 'toShort', 'toUShort',
+  'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong',
+  'toFloat', 'toDouble', 'startsWith', 'endsWith', 'indexOf', 'contains',
+  'lastIndexOf', 'count', 'compare', 'isValidUtf8', 'empty', 'max_size',
+  'isNull', 'isEmpty', 'length', 'verify', '__eq__', '__ne__', '__lt__',
+  '__gt__', '__le__', '__ge__'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,30 +71,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     letter as C has it.
   - Qt's 'char QByteArrayView::at(qsizetype n) const': gives a single letter
     as C has it.
-  - Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos, qsizetype n)':
-    gives a type Python has no way to take yet.
-  - Qt's 'short QByteArrayView::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QByteArrayView::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'int QByteArrayView::toInt(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'uint QByteArrayView::toUInt(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'long QByteArrayView::toLong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ulong QByteArrayView::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QByteArrayView::toLongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'qulonglong QByteArrayView::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'float QByteArrayView::toFloat(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'double QByteArrayView::toDouble(bool *ok) const': takes a number to
-    change where it is.
   - Qt's 'bool QByteArrayView::startsWith(char c) const': takes a single
     letter as C has it.
   - Qt's 'bool QByteArrayView::endsWith(char c) const': takes a single letter
@@ -213,10 +192,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QByteArrayView that has no cute function yet, 'at',
     'back', 'begin', 'castHelper', 'cbegin', 'cend', 'constData', 'crbegin',
     'crend', 'data', 'end', 'fromArray', 'front', 'lengthHelperContainer',
-    'rbegin', 'rend', 'slice', 'toDouble', 'toFloat', 'toInt', 'toLong',
-    'toLongLong', 'toShort', 'toUInt', 'toULong', 'toULongLong', 'toUShort',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,6 +499,265 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  QByteArrayView QByteArrayView::trimmed() const
     address = self.uglySide.call('ritual_ZNK14QByteArrayView7trimmedEv')
     return QByteArrayView._cuteOwning(address)
+
+  @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QByteArrayView::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QByteArrayView::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QByteArrayView::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QByteArrayView::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView8toUShortEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QByteArrayView::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QByteArrayView::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QByteArrayView::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QByteArrayView::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QByteArrayView::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QByteArrayView::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QByteArrayView::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QByteArrayView::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QByteArrayView::toLongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QByteArrayView::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView10toLongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QByteArrayView::toULongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QByteArrayView::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView11toULongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QByteArrayView::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QByteArrayView::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QByteArrayView::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QByteArrayView::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK14QByteArrayView8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(THIS)
   def startsWith(self, other: QByteArrayView) -> bool:
@@ -1229,6 +1465,60 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  def slice(self, pos: int) -> Optional[QByteArrayView]:
+    """
+    Calls Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArrayView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArrayView &QByteArrayView::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN14QByteArrayView5sliceEx', pos)
+    return QByteArrayView._cuteAt(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> Optional[QByteArrayView]:
+    """
+    Calls Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArrayView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArrayView &QByteArrayView::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call(
+        'ritual_ZN14QByteArrayView5sliceExx', pos, n,
+    )
+    return QByteArrayView._cuteAt(address)
+
+  @overload(int)
   def truncate(self, n: int) -> None:
     """
     Calls Qt's 'void QByteArrayView::truncate(qsizetype n)'.
@@ -1460,131 +1750,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         "'QByteArrayView.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QByteArrayView::rend() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArrayView &QByteArrayView::slice(qsizetype pos, qsizetype
-      n)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.slice' has no cute function yet. Qt's "
-        "'QByteArrayView &QByteArrayView::slice(qsizetype pos)': gives a "
-        "type Python has no way to take yet. Qt's 'QByteArrayView "
-        "&QByteArrayView::slice(qsizetype pos, qsizetype n)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QByteArrayView::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toDouble' has no cute function yet. Qt's 'double "
-        "QByteArrayView::toDouble(bool *ok) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QByteArrayView::toFloat(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toFloat' has no cute function yet. Qt's 'float "
-        "QByteArrayView::toFloat(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QByteArrayView::toInt(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toInt' has no cute function yet. Qt's 'int "
-        "QByteArrayView::toInt(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QByteArrayView::toLong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toLong' has no cute function yet. Qt's 'long "
-        "QByteArrayView::toLong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QByteArrayView::toLongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toLongLong' has no cute function yet. Qt's "
-        "'qlonglong QByteArrayView::toLongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QByteArrayView::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toShort' has no cute function yet. Qt's 'short "
-        "QByteArrayView::toShort(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QByteArrayView::toUInt(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toUInt' has no cute function yet. Qt's 'uint "
-        "QByteArrayView::toUInt(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QByteArrayView::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toULong' has no cute function yet. Qt's 'ulong "
-        "QByteArrayView::toULong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QByteArrayView::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QByteArrayView::toULongLong(bool *ok, int base) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QByteArrayView::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.toUShort' has no cute function yet. Qt's 'ushort "
-        "QByteArrayView::toUShort(bool *ok, int base) const': takes a "
-        "number to change where it is.")
 
 
 #  Qt's 'QList<QByteArrayView>': the list of QByteArrayView, which

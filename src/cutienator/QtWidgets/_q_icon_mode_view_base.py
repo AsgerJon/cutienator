@@ -78,8 +78,8 @@ class QIconModeViewBase(QCommonListViewBase):
   ------------------------------------------
 
   - Qt's 'void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect
-    &area, uint visited, QBspTree::Data data)': takes a type Python has no
-    way to hand over yet.
+    &area, uint visited, QBspTree::Data data)': names 'QList<int>', which has
+    no cute class yet.
   - Qt's 'QIconModeViewBase::~QIconModeViewBase()': the destructor: Python
     removes its C++ QIconModeViewBase by it, and has no other use for it.
 
@@ -595,7 +595,7 @@ class QIconModeViewBase(QCommonListViewBase):
 
   @overload(QDragMoveEvent)
   @overload(NoneType)
-  def filterDragMoveEvent(self, a0: Optional[QDragMoveEvent]) -> bool:
+  def filterDragMoveEvent(self, e: Optional[QDragMoveEvent]) -> bool:
     """
     Calls Qt's 'bool QIconModeViewBase::filterDragMoveEvent(QDragMoveEvent
     *a0)'.
@@ -606,7 +606,7 @@ class QIconModeViewBase(QCommonListViewBase):
     Parameters
     ----------
 
-    a0 : Optional[QDragMoveEvent]
+    e : Optional[QDragMoveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -618,11 +618,11 @@ class QIconModeViewBase(QCommonListViewBase):
       ritual = (
           'ritual_own_ZN17QIconModeViewBase19filterDragMoveEventEP14QDragMo'
           'veEvent')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
   @overload(NoneType)
-  def filterDragLeaveEvent(self, a0: Optional[QDragLeaveEvent]) -> bool:
+  def filterDragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> bool:
     """
     Calls Qt's 'bool QIconModeViewBase::filterDragLeaveEvent(QDragLeaveEvent
     *a0)'.
@@ -633,7 +633,7 @@ class QIconModeViewBase(QCommonListViewBase):
     Parameters
     ----------
 
-    a0 : Optional[QDragLeaveEvent]
+    e : Optional[QDragLeaveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -645,7 +645,7 @@ class QIconModeViewBase(QCommonListViewBase):
       ritual = (
           'ritual_own_ZN17QIconModeViewBase20filterDragLeaveEventEP15QDragL'
           'eaveEvent')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
   @overload(NoneType)
@@ -671,7 +671,7 @@ class QIconModeViewBase(QCommonListViewBase):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(Qt.DropActions)
-  def filterStartDrag(self, a0: Qt.DropActions) -> bool:
+  def filterStartDrag(self, supportedActions: Qt.DropActions) -> bool:
     """
     Calls Qt's 'bool QIconModeViewBase::filterStartDrag(Qt::DropActions a0)'.
 
@@ -681,7 +681,7 @@ class QIconModeViewBase(QCommonListViewBase):
     Parameters
     ----------
 
-    a0 : Qt.DropActions
+    supportedActions : Qt.DropActions
       Passed on as its number.
     """
     #  bool QIconModeViewBase::filterStartDrag(Qt::DropActions a0)
@@ -692,7 +692,7 @@ class QIconModeViewBase(QCommonListViewBase):
       ritual = (
           'ritual_own_ZN17QIconModeViewBase15filterStartDragE6QFlagsIN2Qt10'
           'DropActionEE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, supportedActions.value)
 
   @overload(QSize)
   def initBspTree(self, contents: QSize) -> None:
@@ -807,11 +807,11 @@ class QIconModeViewBase(QCommonListViewBase):
   def addLeaf(*__, **_) -> Never:
     """
     Qt's 'void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect
-    &area, uint visited, QBspTree::Data data)': takes a type Python has no
-    way to hand over yet.
+    &area, uint visited, QBspTree::Data data)': names 'QList<int>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QIconModeViewBase.addLeaf' has no cute function yet. Qt's 'void "
         "QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect &area, "
-        "uint visited, QBspTree::Data data)': takes a type Python has no "
-        "way to hand over yet.")
+        "uint visited, QBspTree::Data data)': names 'QList<int>', which has "
+        "no cute class yet.")

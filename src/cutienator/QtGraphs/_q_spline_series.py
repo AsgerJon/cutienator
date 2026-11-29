@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QAbstractSeries, QXYSeries
@@ -21,6 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtCharts import QSplineSeriesPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSplineSeriesPrivate = WAIT['QSplineSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,7 +47,7 @@ class QSplineSeries(QXYSeries):
   call so far, 14 names in all: 'metaObject', 'tr', 'type', 'width',
   'setWidth', 'capStyle', 'setCapStyle', 'isOptimized', 'setOptimized',
   'widthChanged', 'capStyleChanged', 'optimizedChanged', 'componentComplete',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +58,8 @@ class QSplineSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplineSeries::~QSplineSeries()': the destructor: Python never
     removes a C++ QSplineSeries.
-  - Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QSplineSeries::QSplineSeries(QSplineSeriesPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+  - Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives
+    'QList<QPointF>', which has no cute class yet.
   - Qt's 'const QSplineSeriesPrivate *QSplineSeries::d_func() const': takes
     in Python what 'QSplineSeriesPrivate *QSplineSeries::d_func()' takes.
 
@@ -140,6 +143,12 @@ class QSplineSeries(QXYSeries):
   __qt_class__ = 'QSplineSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QSplineSeries of, unasked, where a QSplineSeries is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSplineSeries is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSplineSeriesPrivate',)
 
   #  A C++ QSplineSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -301,6 +310,39 @@ class QSplineSeries(QXYSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSplineSeriesPrivate)
+  @overload(QSplineSeriesPrivate, QObject)
+  @overload(QSplineSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QSplineSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSplineSeries::QSplineSeries(QSplineSeriesPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplineseries.html#QSplineSeries
+
+    Parameters
+    ----------
+
+    dd : QSplineSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSplineSeries::QSplineSeries(QSplineSeriesPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QSplineSeries, lambda: Rituals.call(
+        'ritual_ZN13QSplineSeriesC1ER20QSplineSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -415,10 +457,10 @@ class QSplineSeries(QXYSeries):
   @staticmethod
   def getControlPoints(*__, **_) -> Never:
     """
-    Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives a type
-    Python has no way to take yet.
+    Qt's 'QList<QPointF> &QSplineSeries::getControlPoints()': gives
+    'QList<QPointF>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSplineSeries.getControlPoints' has no cute function yet. Qt's "
-        "'QList<QPointF> &QSplineSeries::getControlPoints()': gives a type "
-        "Python has no way to take yet.")
+        "'QList<QPointF> &QSplineSeries::getControlPoints()': gives "
+        "'QList<QPointF>', which has no cute class yet.")

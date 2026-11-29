@@ -15,10 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QMetaType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QCborStreamReader, QCborStreamWriter, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QCborStreamReader = WAIT['QCborStreamReader']
+  QCborStreamWriter = WAIT['QCborStreamWriter']
+  QVariant = WAIT['QVariant']
 
 
 class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
@@ -34,30 +45,15 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuick3DParticleShapeDataUtils yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Every function of Qt's QQuick3DParticleShapeDataUtils that has a ritual and
+  that Python can call so far, 6 names in all: 'readValue', 'readString',
+  'readReal', 'readShapeHeader', 'writeShapeHeader', 'writeValue'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVariant
-    QQuick3DParticleShapeDataUtils::readValue(QCborStreamReader &reader,
-    QMetaType::Type type)': takes a type Python has no way to hand over yet.
-  - Qt's 'QString
-    QQuick3DParticleShapeDataUtils::readString(QCborStreamReader &reader)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'double QQuick3DParticleShapeDataUtils::readReal(QCborStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
-  - Qt's 'int
-    QQuick3DParticleShapeDataUtils::readShapeHeader(QCborStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QQuick3DParticleShapeDataUtils::writeShapeHeader(QCborStreamWriter
-    &writer, int version)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuick3DParticleShapeDataUtils::writeValue(QCborStreamWriter
-    &writer, const QVariant &value)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQuick3DParticleShapeDataUtils::~QQuick3DParticleShapeDataUtils()':
     the destructor: Python removes its C++ QQuick3DParticleShapeDataUtils by
     it, and has no other use for it.
@@ -74,15 +70,191 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuick3DParticleShapeDataUtils back gives a copy the
     ritual made for Python, in a new cute QQuick3DParticleShapeDataUtils.
-  - Each name of Qt's QQuick3DParticleShapeDataUtils that has no cute
-    function yet, 'readReal', 'readShapeHeader', 'readString', 'readValue',
-    'writeShapeHeader', 'writeValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QCborStreamReader, QMetaType.Type)
+  def readValue(reader: QCborStreamReader, type: QMetaType.Type) -> QVariant:
+    """
+    Calls Qt's 'QVariant
+    QQuick3DParticleShapeDataUtils::readValue(QCborStreamReader &reader,
+    QMetaType::Type type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html#readValue
+
+    Parameters
+    ----------
+
+    reader : QCborStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QMetaType.Type
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QQuick3DParticleShapeDataUtils::readValue(QCborStreamReader
+    #      &reader, QMetaType::Type type)
+    address = Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils9readValueER17QCborStream'
+        'ReaderN9QMetaType4TypeE',
+        CuteMixin._addressOf(reader), type.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(QCborStreamReader)
+  def readString(reader: QCborStreamReader) -> str:
+    """
+    Calls Qt's 'QString
+    QQuick3DParticleShapeDataUtils::readString(QCborStreamReader &reader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html#readString
+
+    Parameters
+    ----------
+
+    reader : QCborStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QQuick3DParticleShapeDataUtils::readString(QCborStreamReader
+    #      &reader)
+    return Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils10readStringER17QCborStre'
+        'amReader',
+        CuteMixin._addressOf(reader),
+    )
+
+  @staticmethod
+  @overload(QCborStreamReader)
+  def readReal(reader: QCborStreamReader) -> float:
+    """
+    Calls Qt's 'double
+    QQuick3DParticleShapeDataUtils::readReal(QCborStreamReader &reader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html#readReal
+
+    Parameters
+    ----------
+
+    reader : QCborStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  double QQuick3DParticleShapeDataUtils::readReal(QCborStreamReader
+    #      &reader)
+    return Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils8readRealER17QCborStreamR'
+        'eader',
+        CuteMixin._addressOf(reader),
+    )
+
+  @staticmethod
+  @overload(QCborStreamReader)
+  def readShapeHeader(reader: QCborStreamReader) -> int:
+    """
+    Calls Qt's 'int
+    QQuick3DParticleShapeDataUtils::readShapeHeader(QCborStreamReader
+    &reader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html
+
+    Parameters
+    ----------
+
+    reader : QCborStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int QQuick3DParticleShapeDataUtils::readShapeHeader(QCborStreamReader
+    #      &reader)
+    return Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils15readShapeHeaderER17QCbo'
+        'rStreamReader',
+        CuteMixin._addressOf(reader),
+    )
+
+  @staticmethod
+  @overload(QCborStreamWriter)
+  @overload(QCborStreamWriter, int)
+  def writeShapeHeader(writer: QCborStreamWriter, version: int = 1) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DParticleShapeDataUtils::writeShapeHeader(QCborStreamWriter
+    &writer, int version)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html
+
+    Parameters
+    ----------
+
+    writer : QCborStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    version : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+    """
+    #  void
+    #      QQuick3DParticleShapeDataUtils::writeShapeHeader(QCborStreamWriter
+    #      &writer, int version)
+    Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils16writeShapeHeaderER17QCb'
+        'orStreamWriteri',
+        CuteMixin._addressOf(writer), version,
+    )
+
+  @staticmethod
+  @overload(QCborStreamWriter, QVariant)
+  def writeValue(writer: QCborStreamWriter, value: QVariant) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DParticleShapeDataUtils::writeValue(QCborStreamWriter &writer,
+    const QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html#writeValue
+
+    Parameters
+    ----------
+
+    writer : QCborStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QQuick3DParticleShapeDataUtils::writeValue(QCborStreamWriter
+    #      &writer, const QVariant &value)
+    Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtils10writeValueER17QCborStre'
+        'amWriterRK8QVariant',
+        CuteMixin._addressOf(writer), CuteMixin._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,83 +316,3 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def readReal(*__, **_) -> Never:
-    """
-    Qt's 'double QQuick3DParticleShapeDataUtils::readReal(QCborStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.readReal' has no cute function "
-        "yet. Qt's 'double "
-        "QQuick3DParticleShapeDataUtils::readReal(QCborStreamReader "
-        "&reader)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readShapeHeader(*__, **_) -> Never:
-    """
-    Qt's 'int
-    QQuick3DParticleShapeDataUtils::readShapeHeader(QCborStreamReader
-    &reader)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.readShapeHeader' has no cute "
-        "function yet. Qt's 'int "
-        "QQuick3DParticleShapeDataUtils::readShapeHeader(QCborStreamReader "
-        "&reader)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readString(*__, **_) -> Never:
-    """
-    Qt's 'QString
-    QQuick3DParticleShapeDataUtils::readString(QCborStreamReader &reader)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.readString' has no cute function "
-        "yet. Qt's 'QString "
-        "QQuick3DParticleShapeDataUtils::readString(QCborStreamReader "
-        "&reader)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readValue(*__, **_) -> Never:
-    """
-    Qt's 'QVariant
-    QQuick3DParticleShapeDataUtils::readValue(QCborStreamReader &reader,
-    QMetaType::Type type)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.readValue' has no cute function "
-        "yet. Qt's 'QVariant "
-        "QQuick3DParticleShapeDataUtils::readValue(QCborStreamReader "
-        "&reader, QMetaType::Type type)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def writeShapeHeader(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DParticleShapeDataUtils::writeShapeHeader(QCborStreamWriter
-    &writer, int version)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.writeShapeHeader' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleShapeDataUtils::writeShapeHeader(QCborStreamWriter "
-        "&writer, int version)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def writeValue(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleShapeDataUtils::writeValue(QCborStreamWriter
-    &writer, const QVariant &value)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleShapeDataUtils.writeValue' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DParticleShapeDataUtils::writeValue(QCborStreamWriter "
-        "&writer, const QVariant &value)': takes a type Python has no way "
-        "to hand over yet.")

@@ -16,12 +16,22 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QPainterPath
+from . import QPainter, QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QRectF
+  from . import QPen, QVectorPath
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPen = WAIT['QPen']
+  QRectF = WAIT['QRectF']
+  QVectorPath = WAIT['QVectorPath']
 
 
 class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
@@ -33,15 +43,13 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDashedStrokeProcessor that has a ritual and that
-  Python can call so far, 3 names in all: 'addElement', 'elementCount',
-  'setInvScale'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'process', 'addElement',
+  'elementCount', 'setInvScale'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDashedStrokeProcessor::process(const QVectorPath &path, const
-    QPen &pen, const QRectF &clip, QPainter::RenderHints hints)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QPainterPath::ElementType *QDashedStrokeProcessor::elementTypes()
     const': gives 'QPainterPath::ElementType', which has no cute class yet.
 
@@ -63,7 +71,7 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDashedStrokeProcessor.
   - Each name of Qt's QDashedStrokeProcessor that has no cute function yet,
-    'elementTypes', 'points', 'process', holds a function that raises
+    'elementTypes', 'points', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -173,6 +181,47 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QVectorPath, QPen, QRectF, QPainter.RenderHints)
+  def process(
+      self,
+      path: QVectorPath,
+      pen: QPen,
+      clip: QRectF,
+      hints: QPainter.RenderHints,
+  ) -> None:
+    """
+    Calls Qt's 'void QDashedStrokeProcessor::process(const QVectorPath &path,
+    const QPen &pen, const QRectF &clip, QPainter::RenderHints hints)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdashedstrokeprocessor.html#process
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+
+    clip : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    hints : QPainter.RenderHints
+      Passed on as its number.
+    """
+    #  void QDashedStrokeProcessor::process(const QVectorPath &path, const
+    #      QPen &pen, const QRectF &clip, QPainter::RenderHints hints)
+    self.uglySide.call(
+        'ritual_ZN22QDashedStrokeProcessor7processERK11QVectorPathRK4QPenRK'
+        '6QRectF6QFlagsIN8QPainter10RenderHintEE',
+        self._addressOf(path), self._valueOf(pen), self._valueOf(clip),
+        hints.value,
+    )
+
   @overload(QPainterPath.ElementType, float, float)
   def addElement(
       self,
@@ -230,16 +279,3 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
         "'QDashedStrokeProcessor.points' has no cute function yet. Qt's "
         "'qreal *QDashedStrokeProcessor::points() const': takes or gives a "
         "type that cannot be passed yet: qreal *.")
-
-  @staticmethod
-  def process(*__, **_) -> Never:
-    """
-    Qt's 'void QDashedStrokeProcessor::process(const QVectorPath &path, const
-    QPen &pen, const QRectF &clip, QPainter::RenderHints hints)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDashedStrokeProcessor.process' has no cute function yet. Qt's "
-        "'void QDashedStrokeProcessor::process(const QVectorPath &path, "
-        "const QPen &pen, const QRectF &clip, QPainter::RenderHints "
-        "hints)': takes a type Python has no way to hand over yet.")

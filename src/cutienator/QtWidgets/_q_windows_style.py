@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QRect, QSize
-  from ..QtGui import QIcon, QPainter, QPixmap
+  from ..QtGui import QIcon, QPainter, QPalette, QPixmap
   from . import QApplication, QStyleHintReturn, QStyleOption
   from . import QStyleOptionComplex, QWidget, QWindowsStylePrivate
 else:
@@ -35,11 +35,13 @@ else:
   QApplication = WAIT['QApplication']
   QEvent = WAIT['QEvent']
   QPainter = WAIT['QPainter']
+  QPalette = WAIT['QPalette']
   QSize = WAIT['QSize']
   QStyleHintReturn = WAIT['QStyleHintReturn']
   QStyleOption = WAIT['QStyleOption']
   QStyleOptionComplex = WAIT['QStyleOptionComplex']
   QWidget = WAIT['QWidget']
+  QWindowsStylePrivate = WAIT['QWindowsStylePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -61,8 +63,8 @@ class QWindowsStyle(QCommonStyle):
   call so far, 15 names in all: 'metaObject', 'tr', 'polish', 'unpolish',
   'drawPrimitive', 'drawControl', 'subElementRect', 'drawComplexControl',
   'sizeFromContents', 'pixelMetric', 'styleHint', 'standardPixmap',
-  'standardIcon', 'eventFilter', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'standardIcon', 'eventFilter', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +75,6 @@ class QWindowsStyle(QCommonStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWindowsStyle::~QWindowsStyle()': the destructor: Python never
     removes a C++ QWindowsStyle.
-  - Qt's 'void QWindowsStyle::polish(QPalette &a0)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QWindowsStylePrivate *QWindowsStyle::d_func() const': takes
     in Python what 'QWindowsStylePrivate *QWindowsStyle::d_func()' takes.
 
@@ -155,6 +153,12 @@ class QWindowsStyle(QCommonStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowsStyle'
+
+  #  What C++ makes a QWindowsStyle of, unasked, where a QWindowsStyle is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWindowsStyle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWindowsStylePrivate',)
 
   #  A C++ QWindowsStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -552,6 +556,28 @@ class QWindowsStyle(QCommonStyle):
         'ritual_ZN13QWindowsStyleC1Ev',
     ))
 
+  @overload(QWindowsStylePrivate)
+  def __init__(self, dd: QWindowsStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowsstyle.html#QWindowsStyle
+
+    Parameters
+    ----------
+
+    dd : QWindowsStylePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)
+    self._noteCreation(QWindowsStyle, lambda: Rituals.call(
+        'ritual_ZN13QWindowsStyleC1ER20QWindowsStylePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,6 +638,25 @@ class QWindowsStyle(QCommonStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QWindowsStyle6polishEP7QWidget'
     self.uglySide.call(ritual, self._addressOf(a0))
+
+  @overload(QPalette)
+  def polish(self, a0: QPalette) -> None:
+    """
+    Calls Qt's 'void QWindowsStyle::polish(QPalette &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowsstyle.html#polish
+
+    Parameters
+    ----------
+
+    a0 : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWindowsStyle::polish(QPalette &a0)
+    self.uglySide.call(
+        'ritual_ZN13QWindowsStyle6polishER8QPalette', self._addressOf(a0),
+    )
 
   @overload(QApplication)
   @overload(NoneType)

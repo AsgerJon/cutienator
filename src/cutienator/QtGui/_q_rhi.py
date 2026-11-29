@@ -7,6 +7,7 @@ QRhi binding of the Qt C++
 #  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -76,7 +77,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QRhi::~QRhi()': the destructor: Python never removes a C++ QRhi.
   - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
-    takes a type Python has no way to hand over yet.
+    names 'QRhi::CleanupCallback', which has no cute class yet.
   - Qt's 'void QRhi::addCleanupCallback(const void *key, const
     CleanupCallback &callback)': names 'void', which has no cute class yet.
   - Qt's 'void QRhi::removeCleanupCallback(const void *key)': names 'void',
@@ -582,7 +583,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QRhi::backendName() const
     chars = self.uglySide.call('ritual_ZNK4QRhi11backendNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(Implementation)
@@ -608,7 +609,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN4QRhi11backendNameENS_14ImplementationE', impl.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def driverInfo(self) -> QRhiDriverInfo:
     """
@@ -1582,14 +1583,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   def addCleanupCallback(*__, **_) -> Never:
     """
     - Qt's 'void QRhi::addCleanupCallback(const CleanupCallback &callback)':
-      takes a type Python has no way to hand over yet.
+      names 'QRhi::CleanupCallback', which has no cute class yet.
     - Qt's 'void QRhi::addCleanupCallback(const void *key, const
       CleanupCallback &callback)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRhi.addCleanupCallback' has no cute function yet. Qt's 'void "
-        "QRhi::addCleanupCallback(const CleanupCallback &callback)': takes "
-        "a type Python has no way to hand over yet. Qt's 'void "
+        "QRhi::addCleanupCallback(const CleanupCallback &callback)': names "
+        "'QRhi::CleanupCallback', which has no cute class yet. Qt's 'void "
         "QRhi::addCleanupCallback(const void *key, const CleanupCallback "
         "&callback)': names 'void', which has no cute class yet.")
 

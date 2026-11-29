@@ -18,12 +18,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaType
-  from . import QAbstractHttpServer, QHttpServerRouterPrivate
+  from . import QAbstractHttpServer, QHttpServerRequest, QHttpServerResponder
+  from . import QHttpServerRouterPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractHttpServer = WAIT['QAbstractHttpServer']
+  QHttpServerRequest = WAIT['QHttpServerRequest']
+  QHttpServerResponder = WAIT['QHttpServerResponder']
   QMetaType = WAIT['QMetaType']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -40,9 +43,9 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouter that has a ritual and that Python
-  can call so far, 4 names in all: 'd_func', 'addConverter',
-  'removeConverter', 'clearConverters'. It can be made from Python, in 1 way;
-  see '__init__'.
+  can call so far, 5 names in all: 'd_func', 'addConverter',
+  'removeConverter', 'clearConverters', 'handleRequest'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +56,7 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpServerRouter::~QHttpServerRouter()': the destructor: Python
     never removes a C++ QHttpServerRouter.
   - Qt's 'const QHash<QMetaType, QString> &QHttpServerRouter::converters()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'bool QHttpServerRouter::handleRequest(const QHttpServerRequest
-    &request, QHttpServerResponder &responder) const': takes a type Python
-    has no way to hand over yet.
+    const': gives 'QHash<QMetaType, QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -76,9 +76,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerRouter.
   - Each name of Qt's QHttpServerRouter that has no cute function yet,
-    'addRule', 'addRuleHelper', 'addRuleImpl', 'converters', 'handleRequest',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'addRule', 'addRuleHelper', 'addRuleImpl', 'converters', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +103,38 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def handleRequest(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QHttpServerRouter::handleRequest(const
+    QHttpServerRequest &request, QHttpServerResponder &responder) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrouter.html#handleRequest
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QHttpServerRouter::handleRequest(const QHttpServerRequest
+    #      &request, QHttpServerResponder &responder) const
+    return self.uglySide.call(
+        'ritual_ZNK17QHttpServerRouter13handleRequestERK18QHttpServerReques'
+        'tR20QHttpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,22 +315,10 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   def converters(*__, **_) -> Never:
     """
     Qt's 'const QHash<QMetaType, QString> &QHttpServerRouter::converters()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QHash<QMetaType, QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpServerRouter.converters' has no cute function yet. Qt's "
         "'const QHash<QMetaType, QString> &QHttpServerRouter::converters() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def handleRequest(*__, **_) -> Never:
-    """
-    Qt's 'bool QHttpServerRouter::handleRequest(const QHttpServerRequest
-    &request, QHttpServerResponder &responder) const': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerRouter.handleRequest' has no cute function yet. Qt's "
-        "'bool QHttpServerRouter::handleRequest(const QHttpServerRequest "
-        "&request, QHttpServerResponder &responder) const': takes a type "
-        "Python has no way to hand over yet.")
+        "const': gives 'QHash<QMetaType, QString>', which has no cute class "
+        "yet.")

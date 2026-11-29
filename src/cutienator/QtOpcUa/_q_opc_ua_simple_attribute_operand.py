@@ -61,8 +61,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ QOpcUaSimpleAttributeOperand by it,
     and has no other use for it.
   - Qt's 'QList<QOpcUaQualifiedName>
-    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives a type Python has
-    no way to take yet.
+    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives
+    'QList<QOpcUaQualifiedName>', which has no cute class yet.
 
   What to expect
   --------------
@@ -379,7 +379,7 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaSimpleAttributeOperand) -> None:
+  def __init__(self, rhs: QOpcUaSimpleAttributeOperand) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(const
@@ -391,14 +391,14 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaSimpleAttributeOperand
+    rhs : QOpcUaSimpleAttributeOperand
       Passed on as a value: Qt reads the C++ QOpcUaSimpleAttributeOperand,
       which stays Python's own.
     """
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(const
     #      QOpcUaSimpleAttributeOperand &a0)
     self._noteCreation(QOpcUaSimpleAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_', self._valueOf(a0),
+        'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(str, int, str)
@@ -496,14 +496,14 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
   def browsePathRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUaQualifiedName>
-    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives a type Python has
-    no way to take yet.
+    &QOpcUaSimpleAttributeOperand::browsePathRef()': gives
+    'QList<QOpcUaQualifiedName>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaSimpleAttributeOperand.browsePathRef' has no cute function "
         "yet. Qt's 'QList<QOpcUaQualifiedName> "
-        "&QOpcUaSimpleAttributeOperand::browsePathRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaSimpleAttributeOperand::browsePathRef()': gives "
+        "'QList<QOpcUaQualifiedName>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaSimpleAttributeOperand>': the list of

@@ -17,13 +17,14 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QDataStream, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
 
 
@@ -40,8 +41,9 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcStatus that has a ritual and that Python can
-  call so far, 6 names in all: 'code', 'isOk', 'message', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 7 names in all: 'swap', 'code', 'isOk', 'message', '__eq__',
+  '__ne__', '__rlshift__'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,18 +58,14 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcStatus::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'void QGrpcStatus::swap(QGrpcStatus &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'bool operator==(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
   - Qt's 'bool operator!=(const QGrpcStatus &lhs, const QtGrpc::StatusCode
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
   - Qt's 'bool operator==(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
   - Qt's 'bool operator!=(const QtGrpc::StatusCode &lhs, const QGrpcStatus
-    &rhs)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &out, const QGrpcStatus
-    &status)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QtGrpc::StatusCode', which has no cute class yet.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QGrpcStatus &status)': an
     operator between other classes, written inside this one.
 
@@ -88,9 +86,6 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGrpcStatus back gives a copy the ritual made for
     Python, in a new cute QGrpcStatus.
-  - Each name of Qt's QGrpcStatus that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +259,36 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, out: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &out, const QGrpcStatus
+    &status)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#operator<<
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &out, const QGrpcStatus &status)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK11QGrpcStatus',
+        CuteMixin._addressOf(out), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -344,13 +369,21 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGrpcStatus) -> None:
     """
-    Qt's 'void QGrpcStatus::swap(QGrpcStatus &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QGrpcStatus::swap(QGrpcStatus &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcstatus.html#swap
+
+    Parameters
+    ----------
+
+    other : QGrpcStatus
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcStatus.swap' has no cute function yet. Qt's 'void "
-        "QGrpcStatus::swap(QGrpcStatus &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QGrpcStatus::swap(QGrpcStatus &other)
+    self.uglySide.call(
+        'ritual_ZN11QGrpcStatus4swapERS_', self._addressOf(other),
+    )

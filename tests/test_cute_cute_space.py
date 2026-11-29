@@ -6,6 +6,8 @@ class runs in.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import sys
+import types
 from unittest import mock
 
 from worktoy.dispatch import TypeSig
@@ -22,6 +24,7 @@ from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteFlags, CuteNum, CuteOverload, CuteSpace
 from cutienator.cute import DoorNumber, MetaCute, WAIT, WaitingSignature
+from cutienator.occult import Rituals
 
 
 class _Mode(CuteNum):
@@ -37,6 +40,16 @@ class _Option(CuteFlags):
 def _take(self, later: object) -> str:
   """A function a waiting signature is written for."""
   return 'later'
+
+
+class _Shade:
+  """Stands for a class of Qt, 'QShade', of which a 'QPaint' is made
+  unasked."""
+  __qt_class__ = 'QShade'
+
+
+class _DeepShade(_Shade):
+  """A class built on '_Shade', which is made a 'QPaint' of as well."""
 
 
 class TestCuteCuteSpace(BaseTest):
@@ -604,6 +617,10 @@ class TestCuteCuteSpace(BaseTest):
       def __get__(self, instance: object, owner: type) -> object:
         return refuse
 
+      def _getDeclaredSigs(self) -> list:
+        """No signature, so nothing is made unasked."""
+        return []
+
     class Owner:
       """Stands in for the class the body became."""
       take = Dispatcher()
@@ -764,6 +781,177 @@ class TestCuteCuteSpace(BaseTest):
       space.nameLateClass('QLater', int)
     with self.assertRaises(TypeException):
       space.nameLateClass(WAIT['QLater'], 'int')
+
+
+class TestCuteImplicit(BaseTest):
+  """
+  Tests what a door makes of an argument no signature takes, as C++
+  converts it unasked: an object of the class a signature takes, made
+  of the argument when that class names it in '__implicit_from__'.
+  """
+
+  def setUp(self) -> None:
+    """A fresh record of the classes made and of the fields waiting."""
+    super().setUp()
+    for name in ('__made_classes__', '__waiting_fields__'):
+      patcher = mock.patch.object(MetaCute, name, dict())
+      patcher.start()
+      self.addCleanup(patcher.stop)
+
+  def _classes(self) -> tuple:
+    """A class made unasked of a shade, text, a mode or a number, one
+    made of nothing so, and a class whose methods take them."""
+
+    class QPaint(metaclass=MetaCute):
+      __implicit_from__ = ('QShade', 'str', '_Mode', 'float')
+
+      @overload(_Shade)
+      def __init__(self, shade: _Shade) -> None:
+        self.made = 'shade'
+
+      @overload(str)
+      def __init__(self, text: str) -> None:
+        self.made = 'text'
+
+      @overload(_Mode)
+      def __init__(self, mode: _Mode) -> None:
+        self.made = 'mode'
+
+      @overload(float)
+      def __init__(self, number: float) -> None:
+        self.made = 'number'
+
+    class QPlain(metaclass=MetaCute):
+      @overload(int)
+      def __init__(self, number: int) -> None:
+        self.made = 'plain'
+
+    class QPainter(metaclass=MetaCute):
+      @overload(QPaint)
+      def fill(self, paint: QPaint) -> str:
+        return paint.made
+
+      @overload(QPaint, float)
+      def place(self, paint: QPaint, x: float) -> str:
+        return '%s %s' % (paint.made, x)
+
+      @overload(QPaint, _Mode)
+      def tint(self, paint: QPaint, mode: _Mode) -> str:
+        return '%s %s' % (paint.made, mode.name)
+
+      @overload(QPlain)
+      def wipe(self, plain: QPlain) -> str:
+        return plain.made
+
+    return QPaint, QPlain, QPainter
+
+  def test_what_a_class_is_made_of_unasked(self) -> None:
+    """A class of Qt and one built on it, text, a member of an enum and
+    a whole number where a number with a fraction is named."""
+    _, _, QPainter = self._classes()
+    painter = QPainter()
+    for given, made in ((_Shade(), 'shade'), (_DeepShade(), 'shade'),
+                        ('red', 'text'), (_Mode.Fast, 'mode'),
+                        (3, 'number')):
+      with self.subTest(given=given):
+        self.assertEqual(painter.fill(given), made)
+
+  def test_the_other_arguments_fit_as_they_are(self) -> None:
+    """Beside the argument made anew, a whole number fits a number with
+    a fraction, and a number Qt named fits its enum."""
+    _, _, QPainter = self._classes()
+    painter = QPainter()
+    self.assertEqual(painter.place(_Shade(), 2), 'shade 2.0')
+    self.assertEqual(painter.tint(_Shade(), 1), 'shade Fast')
+
+  def test_what_is_made_of_nothing_unasked(self) -> None:
+    """Something no class names, a member of another enum, a class that
+    names nothing, a call of another length, and a number no member of
+    an enum has are refused."""
+    _, _, QPainter = self._classes()
+    painter = QPainter()
+    for call in (lambda: painter.fill(b'red'),
+                 lambda: painter.fill(_Option.Wide),
+                 lambda: painter.wipe(_Shade()),
+                 lambda: painter.place(_Shade()),
+                 lambda: painter.place(_Shade(), 'x'),
+                 lambda: painter.tint(_Shade(), 99)):
+      with self.subTest(call=call):
+        with self.assertRaises(DispatchException):
+          call()
+
+  def test_a_late_class_is_made_for_a_call(self) -> None:
+    """A call no signature takes, at a name whose signatures wait for a
+    late class, has the late class made by the first part of Qt that has
+    it, which builds the dispatchers again, of a class built on the
+    waiting one too; the call is then taken, here converted."""
+    made = []
+
+    def bring(name: str) -> type:
+      if name != 'QLateBrush':
+        raise AttributeError(name)
+
+      class QLateBrush(metaclass=MetaCute):
+        __implicit_from__ = ('str',)
+
+        @overload(str)
+        def __init__(self, text: str) -> None:
+          self.text = text
+
+      made.append(QLateBrush)
+      return QLateBrush
+
+    class QLateWidget(metaclass=MetaCute):
+      @overload(WAIT['QLateBrush'])
+      def setBrush(self, brush: object) -> str:
+        return brush.text
+
+      @overload(WAIT['QLateBrush'], int)
+      def setBrush(self, brush: object, width: int) -> str:
+        return '%s %d' % (brush.text, width)
+
+      @overload(WAIT['QLateBrush'])
+      def setFill(self, brush: object) -> str:
+        return brush.text
+
+    class Gutter(QLateWidget):
+      pass
+
+    bare = types.ModuleType('cutienator.QtBare')
+    fake = types.ModuleType('cutienator.QtFake')
+    fake.__getattr__ = bring
+    parts = {'cutienator.QtBare': bare, 'cutienator.QtFake': fake}
+    with mock.patch.object(Rituals, 'getComponents',
+                           return_value=('QtBare', 'QtFake')):
+      with mock.patch.dict(sys.modules, parts):
+        self.assertEqual(Gutter().setBrush('red'), 'red')
+    self.assertEqual(len(made), 1)
+    self.assertEqual(Gutter().setBrush(made[0]('blue'), 2), 'blue 2')
+    self.assertEqual(QLateWidget().setFill('green'), 'green')
+
+  def test_a_late_class_no_part_has(self) -> None:
+    """A late class no part of Qt has is not made, and the call is
+    refused."""
+
+    class QLonely(metaclass=MetaCute):
+      @overload(WAIT['QNowhere'])
+      def take(self, thing: object) -> None:
+        pass
+
+    bare = types.ModuleType('cutienator.QtBare')
+    with mock.patch.object(Rituals, 'getComponents',
+                           return_value=('QtBare',)):
+      with mock.patch.dict(sys.modules, {'cutienator.QtBare': bare}):
+        self.assertIs(CuteSpace.makeLateClasses(QLonely, 'take'), False)
+        with self.assertRaises(DispatchException):
+          QLonely().take('x')
+
+  def test_nothing_is_made_where_everything_fits(self) -> None:
+    """Where each argument fits a signature as it is, nothing is made
+    and nothing given."""
+    QPaint, _, QPainter = self._classes()
+    dispatcher = QPainter.__dict__['fill']
+    self.assertIsNone(CuteSpace.findImplicit(dispatcher, (QPaint('x'),)))
 
 
 def _said(caught: object) -> str:

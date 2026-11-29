@@ -69,7 +69,8 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     has no other use for it.
   - Qt's 'QList<QQmlJSDocumentEdit>
     QQmlSA::DocumentEditPrivate::documentEdits(const QList<DocumentEdit>
-    &edits)': takes a type Python has no way to hand over yet.
+    &edits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -267,7 +268,7 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, WAIT['QQmlSA.SourceLocation'], str)
   def __init__(
       self,
-      a0: Optional[QQmlSA.DocumentEdit],
+      iface: Optional[QQmlSA.DocumentEdit],
       filename: str,
       location: QQmlSA.SourceLocation,
       replacement: str,
@@ -284,7 +285,7 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.DocumentEdit]
+    iface : Optional[QQmlSA.DocumentEdit]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -304,15 +305,16 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentEditPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA19DocumentEditPrivateC1EPNS_12DocumentEditERK7QStr'
         'ingRKNS_14SourceLocationES5_',
-        self._addressOf(a0), filename, self._valueOf(location), replacement,
+        self._addressOf(iface), filename, self._valueOf(location),
+        replacement,
     ))
 
   @overload(WAIT['QQmlSA.DocumentEdit'], THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.DocumentEdit],
-      a1: DocumentEditPrivate,
+      iface: Optional[QQmlSA.DocumentEdit],
+      other: DocumentEditPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -325,11 +327,11 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.DocumentEdit]
+    iface : Optional[QQmlSA.DocumentEdit]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : DocumentEditPrivate
+    other : DocumentEditPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::DocumentEditPrivate,
       which stays Python's own.
     """
@@ -337,7 +339,7 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     #      const DocumentEditPrivate &a1)
     self._noteCreation(DocumentEditPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA19DocumentEditPrivateC1EPNS_12DocumentEditERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,11 +387,12 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QList<QQmlJSDocumentEdit>
     QQmlSA::DocumentEditPrivate::documentEdits(const QList<DocumentEdit>
-    &edits)': takes a type Python has no way to hand over yet.
+    &edits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlSA.DocumentEditPrivate.documentEdits' has no cute function "
         "yet. Qt's 'QList<QQmlJSDocumentEdit> "
         "QQmlSA::DocumentEditPrivate::documentEdits(const "
-        "QList<DocumentEdit> &edits)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<DocumentEdit> &edits)': names 'QList<QQmlSA::DocumentEdit>', "
+        "which has no cute class yet.")

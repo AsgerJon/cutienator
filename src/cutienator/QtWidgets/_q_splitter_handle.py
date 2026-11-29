@@ -351,7 +351,7 @@ class QSplitterHandle(QWidget):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QSplitterHandle::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -361,7 +361,7 @@ class QSplitterHandle(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -370,11 +370,11 @@ class QSplitterHandle(QWidget):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN15QSplitterHandle14mouseMoveEventEP11QMouseEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QSplitterHandle::mousePressEvent(QMouseEvent *a0)'.
 
@@ -384,7 +384,7 @@ class QSplitterHandle(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -393,11 +393,11 @@ class QSplitterHandle(QWidget):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN15QSplitterHandle15mousePressEventEP11QMouseEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QSplitterHandle::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -407,7 +407,7 @@ class QSplitterHandle(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -416,11 +416,11 @@ class QSplitterHandle(QWidget):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN15QSplitterHandle17mouseReleaseEventEP11QMouseEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, event: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QSplitterHandle::resizeEvent(QResizeEvent *a0)'.
 
@@ -429,7 +429,7 @@ class QSplitterHandle(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    event : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -437,11 +437,11 @@ class QSplitterHandle(QWidget):
     ritual = 'ritual_ZN15QSplitterHandle11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSplitterHandle11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSplitterHandle::event(QEvent *a0)'.
 
@@ -450,7 +450,7 @@ class QSplitterHandle(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -458,7 +458,7 @@ class QSplitterHandle(QWidget):
     ritual = 'ritual_ZN15QSplitterHandle5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSplitterHandle5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(int)
   def moveSplitter(self, p: int) -> None:

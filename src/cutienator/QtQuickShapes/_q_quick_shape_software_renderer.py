@@ -13,6 +13,7 @@ QQuickShapeSoftwareRenderer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -62,23 +63,21 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeSoftwareRenderer that has a ritual and
-  that Python can call so far, 17 names in all: 'setPath', 'setStrokeColor',
-  'setStrokeWidth', 'setCosmeticStroke', 'setFillColor', 'setFillRule',
-  'setJoinStyle', 'setCapStyle', 'setFillGradient', 'setStrokeGradient',
-  'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
-  'endSync', 'handleSceneChange', 'updateNode', 'setNode'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 18 names in all: 'beginSync', 'setPath',
+  'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
+  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setFillGradient',
+  'setStrokeGradient', 'setFillTextureProvider', 'setFillTransform',
+  'setTriangulationScale', 'endSync', 'handleSceneChange', 'updateNode',
+  'setNode'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQuickShapeSoftwareRenderer::beginSync(int totalCount, bool
-    *countChanged)': takes a number to change where it is.
   - Qt's 'void QQuickShapeSoftwareRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
+    class yet.
   - Qt's 'QQuickShapeSoftwareRenderer::~QQuickShapeSoftwareRenderer()': the
     destructor: Python removes its C++ QQuickShapeSoftwareRenderer by it, and
     has no other use for it.
@@ -612,6 +611,36 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def beginSync(self, totalCount: int) -> bool:
+    """
+    Calls Qt's 'void QQuickShapeSoftwareRenderer::beginSync(int totalCount,
+    bool *countChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesoftwarerenderer.html#beginSync
+
+    Parameters
+    ----------
+
+    totalCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'countChanged', in that order.
+    """
+    #  void QQuickShapeSoftwareRenderer::beginSync(int totalCount, bool
+    #      *countChanged)
+    countChanged = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN27QQuickShapeSoftwareRenderer9beginSyncEiPb',
+        totalCount, ctypes.addressof(countChanged),
+    )
+    return countChanged.value
 
   @overload(bool)
   def endSync(self, async_: bool) -> None:

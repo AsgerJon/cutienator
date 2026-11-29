@@ -91,7 +91,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     QQuick3DParticleModelBlendParticle.
   - Qt's 'PerEmitterData
     &QQuick3DParticleModelBlendParticle::perEmitterData(int emitterIndex)':
-    gives a type Python has no way to take yet.
+    gives 'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -197,6 +198,13 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleModelBlendParticle'
+
+  #  What C++ makes a QQuick3DParticleModelBlendParticle of, unasked, where a
+  #  QQuick3DParticleModelBlendParticle is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuick3DParticleModelBlendParticle is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
 
   #  A C++ QQuick3DParticleModelBlendParticle Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -832,8 +840,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void
@@ -846,10 +854,10 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -862,7 +870,7 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
       ritual = (
           'ritual_own_ZN34QQuick3DParticleModelBlendParticle10itemChangeEN1'
           '4QQuick3DObject10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def reset(self) -> None:
     """
@@ -1102,10 +1110,13 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     """
     Qt's 'PerEmitterData
     &QQuick3DParticleModelBlendParticle::perEmitterData(int emitterIndex)':
-    gives a type Python has no way to take yet.
+    gives 'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DParticleModelBlendParticle.perEmitterData' has no cute "
         "function yet. Qt's 'PerEmitterData "
         "&QQuick3DParticleModelBlendParticle::perEmitterData(int "
-        "emitterIndex)': gives a type Python has no way to take yet.")
+        "emitterIndex)': gives "
+        "'QQuick3DParticleModelBlendParticle::PerEmitterData', which has no "
+        "cute class yet.")

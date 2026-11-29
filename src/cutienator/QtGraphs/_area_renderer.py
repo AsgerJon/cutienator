@@ -12,6 +12,7 @@ AreaRenderer binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QAbstractSeries, QAreaSeries
@@ -48,10 +49,11 @@ class AreaRenderer(QQuickItem):
   -----------
 
   Every function of Qt's AreaRenderer that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'resetShapePathCount',
-  'synchronizeData', 'updateSeries', 'seriesAboutToBeRemoved'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 7 names in all: 'metaObject', 'resetShapePathCount',
+  'synchronizeData', 'updateSeries', 'seriesAboutToBeRemoved',
+  'calculateRenderCoordinates', 'calculateAxisCoordinates'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,17 +67,13 @@ class AreaRenderer(QQuickItem):
   - Qt's 'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type
     Python has no way to take yet.
   - Qt's 'void AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-    QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+    QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which has no
+    cute class yet.
   - Qt's 'void AreaRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
   - Qt's 'SeriesStyle AreaRenderer::getSeriesStyle(PointGroup *group)': names
     'AreaRenderer::PointGroup', which has no cute class yet.
-  - Qt's 'void AreaRenderer::calculateRenderCoordinates(QAreaSeries *series,
-    qreal origX, qreal origY, qreal *renderX, qreal *renderY) const': takes a
-    number to change where it is.
-  - Qt's 'void AreaRenderer::calculateAxisCoordinates(QAreaSeries *series,
-    qreal origX, qreal origY, qreal *axisX, qreal *axisY) const': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -99,8 +97,7 @@ class AreaRenderer(QQuickItem):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's AreaRenderer that has no cute function yet, '__init__',
-    'afterPolish', 'afterUpdate', 'calculateAxisCoordinates',
-    'calculateRenderCoordinates', 'getSeriesStyle', 'handleHoverMove',
+    'afterPolish', 'afterUpdate', 'getSeriesStyle', 'handleHoverMove',
     'handlePolish', 'onDoubleTapped', 'onPressedChanged', 'onSingleTapped',
     'paintSnapshot', 'pointInArea', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -377,6 +374,99 @@ class AreaRenderer(QQuickItem):
         self._addressOf(series),
     )
 
+  @overload(QAreaSeries, float, float)
+  @overload(NoneType, float, float)
+  def calculateRenderCoordinates(
+      self,
+      series: Optional[QAreaSeries],
+      origX: float,
+      origY: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void AreaRenderer::calculateRenderCoordinates(QAreaSeries
+    *series, qreal origX, qreal origY, qreal *renderX, qreal *renderY)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/arearenderer.html#calculateRenderCoordinates
+
+    Parameters
+    ----------
+
+    series : Optional[QAreaSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    origX : float
+      Passed on as it is.
+
+    origY : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'renderX' and 'renderY', in that order.
+    """
+    #  void AreaRenderer::calculateRenderCoordinates(QAreaSeries *series,
+    #      qreal origX, qreal origY, qreal *renderX, qreal *renderY) const
+    renderX = ctypes.c_double()
+    renderY = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK12AreaRenderer26calculateRenderCoordinatesEP11QAreaSerie'
+        'sddPdS2_',
+        self._addressOf(series), origX, origY, ctypes.addressof(renderX),
+        ctypes.addressof(renderY),
+    )
+    return renderX.value, renderY.value
+
+  @overload(QAreaSeries, float, float)
+  @overload(NoneType, float, float)
+  def calculateAxisCoordinates(
+      self,
+      series: Optional[QAreaSeries],
+      origX: float,
+      origY: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void AreaRenderer::calculateAxisCoordinates(QAreaSeries
+    *series, qreal origX, qreal origY, qreal *axisX, qreal *axisY) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/arearenderer.html#calculateAxisCoordinates
+
+    Parameters
+    ----------
+
+    series : Optional[QAreaSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    origX : float
+      Passed on as it is.
+
+    origY : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'axisX' and 'axisY', in that order.
+    """
+    #  void AreaRenderer::calculateAxisCoordinates(QAreaSeries *series, qreal
+    #      origX, qreal origY, qreal *axisX, qreal *axisY) const
+    axisX = ctypes.c_double()
+    axisY = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK12AreaRenderer24calculateAxisCoordinatesEP11QAreaSeriesd'
+        'dPdS2_',
+        self._addressOf(series), origX, origY, ctypes.addressof(axisX),
+        ctypes.addressof(axisY),
+    )
+    return axisX.value, axisY.value
+
   @staticmethod
   def afterPolish(*__, **_) -> Never:
     """
@@ -396,39 +486,14 @@ class AreaRenderer(QQuickItem):
   def afterUpdate(*__, **_) -> Never:
     """
     Qt's 'void AreaRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'AreaRenderer.afterUpdate' has no cute function yet. Qt's 'void "
         "AreaRenderer::afterUpdate(QList<QAbstractSeries *> "
-        "&cleanupSeries)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def calculateAxisCoordinates(*__, **_) -> Never:
-    """
-    Qt's 'void AreaRenderer::calculateAxisCoordinates(QAreaSeries *series,
-    qreal origX, qreal origY, qreal *axisX, qreal *axisY) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'AreaRenderer.calculateAxisCoordinates' has no cute function yet. "
-        "Qt's 'void AreaRenderer::calculateAxisCoordinates(QAreaSeries "
-        "*series, qreal origX, qreal origY, qreal *axisX, qreal *axisY) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
-  def calculateRenderCoordinates(*__, **_) -> Never:
-    """
-    Qt's 'void AreaRenderer::calculateRenderCoordinates(QAreaSeries *series,
-    qreal origX, qreal origY, qreal *renderX, qreal *renderY) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'AreaRenderer.calculateRenderCoordinates' has no cute function "
-        "yet. Qt's 'void "
-        "AreaRenderer::calculateRenderCoordinates(QAreaSeries *series, "
-        "qreal origX, qreal origY, qreal *renderX, qreal *renderY) const': "
-        "takes a number to change where it is.")
+        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def getSeriesStyle(*__, **_) -> Never:
@@ -524,15 +589,16 @@ class AreaRenderer(QQuickItem):
     - Qt's 'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type
       Python has no way to take yet.
     - Qt's 'void AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-      QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+      QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'AreaRenderer.paintSnapshot' has no cute function yet. Qt's "
         "'PaintSnapshot AreaRenderer::paintSnapshot() const': gives a type "
         "Python has no way to take yet. Qt's 'void "
         "AreaRenderer::paintSnapshot(const PaintSnapshot &snapshot, "
-        "QCanvasPainter *p)': takes a type Python has no way to hand over "
-        "yet.")
+        "QCanvasPainter *p)': names 'AreaRenderer::PaintSnapshot', which "
+        "has no cute class yet.")
 
   @staticmethod
   def pointInArea(*__, **_) -> Never:

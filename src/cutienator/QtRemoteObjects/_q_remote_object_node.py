@@ -33,6 +33,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QRemoteObjectAbstractPersistedStore = WAIT['QRemoteObjectAbstractPersistedStore']
+  QRemoteObjectNodePrivate = WAIT['QRemoteObjectNodePrivate']
   QRemoteObjectReplica = WAIT['QRemoteObjectReplica']
   QTimerEvent = WAIT['QTimerEvent']
   QUrl = WAIT['QUrl']
@@ -62,7 +63,7 @@ class QRemoteObjectNode(QObject):
   'setHeartbeatInterval', 'registryUrlChanged', 'persistedStoreChanged',
   'error', 'heartbeatIntervalChanged', 'timerEvent', 'initializeReplica',
   'persistProperties', 'retrieveProperties', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,18 +76,16 @@ class QRemoteObjectNode(QObject):
     never removes a C++ QRemoteObjectNode.
   - Qt's 'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
     QString &name, QtRemoteObjects::InitialAction action, const QList<int>
-    &rolesHint)': takes a type Python has no way to hand over yet.
+    &rolesHint)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QRemoteObjectNode::registerExternalSchema(const QString
     &schema, RemoteObjectSchemaHandler handler)': takes a type Python has no
     way to hand over yet.
   - Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
   - Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
-    QObject *parent)': takes a type Python has no way to hand over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
   - Qt's 'const QRemoteObjectNodePrivate *QRemoteObjectNode::d_func() const':
     takes in Python what 'QRemoteObjectNodePrivate
     *QRemoteObjectNode::d_func()' takes.
@@ -193,6 +192,12 @@ class QRemoteObjectNode(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectNode'
+
+  #  What C++ makes a QRemoteObjectNode of, unasked, where a
+  #  QRemoteObjectNode is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QRemoteObjectNode is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QUrl',)
 
   #  A C++ QRemoteObjectNode Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -529,6 +534,40 @@ class QRemoteObjectNode(QObject):
     self._noteCreation(QRemoteObjectNode, lambda: Rituals.call(
         'ritual_ZN17QRemoteObjectNodeC1ERK4QUrlP7QObject',
         self._valueOf(registryAddress), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QRemoteObjectNodePrivate, QObject)
+  @overload(QRemoteObjectNodePrivate, NoneType)
+  def __init__(
+      self,
+      a0: QRemoteObjectNodePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectnode.html#QRemoteObjectNode
+
+    Parameters
+    ----------
+
+    a0 : QRemoteObjectNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QRemoteObjectNode::QRemoteObjectNode(QRemoteObjectNodePrivate &a0,
+    #      QObject *parent)
+    self._noteCreation(QRemoteObjectNode, lambda: Rituals.call(
+        'ritual_ZN17QRemoteObjectNodeC1ER24QRemoteObjectNodePrivateP7QObjec'
+        't',
+        self._addressOf(a0), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,14 +943,14 @@ class QRemoteObjectNode(QObject):
     """
     Qt's 'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
     QString &name, QtRemoteObjects::InitialAction action, const QList<int>
-    &rolesHint)': takes a type Python has no way to hand over yet.
+    &rolesHint)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectNode.acquireModel' has no cute function yet. Qt's "
         "'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const "
         "QString &name, QtRemoteObjects::InitialAction action, const "
-        "QList<int> &rolesHint)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<int> &rolesHint)': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def registerExternalSchema(*__, **_) -> Never:
@@ -930,24 +969,24 @@ class QRemoteObjectNode(QObject):
   def remoteObjectAdded(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectNode::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectNode.remoteObjectAdded' has no cute function yet. "
         "Qt's 'void QRemoteObjectNode::remoteObjectAdded(const "
-        "QRemoteObjectSourceLocation &a0)': takes a type Python has no way "
-        "to hand over yet.")
+        "QRemoteObjectSourceLocation &a0)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def remoteObjectRemoved(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectNode.remoteObjectRemoved' has no cute function yet. "
         "Qt's 'void QRemoteObjectNode::remoteObjectRemoved(const "
-        "QRemoteObjectSourceLocation &a0)': takes a type Python has no way "
-        "to hand over yet.")
+        "QRemoteObjectSourceLocation &a0)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")

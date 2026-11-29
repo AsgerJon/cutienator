@@ -46,7 +46,8 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     *QQmlSA::FixSuggestion::d_func()' takes.
   - Qt's 'QQmlSA::FixSuggestion::FixSuggestion(const QString &description,
     const QQmlSA::SourceLocation &location, const QList<DocumentEdit>
-    &documentEdits)': takes a type Python has no way to hand over yet.
+    &documentEdits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute
+    class yet.
   - Qt's 'QQmlSA::FixSuggestion::FixSuggestion(FixSuggestion &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'FixSuggestion &QQmlSA::FixSuggestion::operator=(const FixSuggestion
@@ -176,7 +177,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFileName(self, a0: str) -> None:
+  def setFileName(self, fileName: str) -> None:
     """
     Calls Qt's 'void QQmlSA::FixSuggestion::setFileName(const QString &a0)'.
 
@@ -186,12 +187,12 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    fileName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlSA::FixSuggestion::setFileName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN6QQmlSA13FixSuggestion11setFileNameERK7QString', a0,
+        'ritual_ZN6QQmlSA13FixSuggestion11setFileNameERK7QString', fileName,
     )
 
   @overload()
@@ -330,7 +331,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: FixSuggestion) -> None:
+  def __init__(self, other: FixSuggestion) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::FixSuggestion::FixSuggestion(const FixSuggestion &a0)', which is
@@ -342,13 +343,13 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : FixSuggestion
+    other : FixSuggestion
       Passed on as a value: Qt reads the C++ QQmlSA::FixSuggestion, which
       stays Python's own.
     """
     #  QQmlSA::FixSuggestion::FixSuggestion(const FixSuggestion &a0)
     self._noteCreation(FixSuggestion, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA13FixSuggestionC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA13FixSuggestionC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +390,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     return QQmlSA.FixSuggestionPrivate._cuteAt(address)
 
   @overload(WAIT['QQmlSA.DocumentEdit'])
-  def addDocumentEdit(self, a0: QQmlSA.DocumentEdit) -> None:
+  def addDocumentEdit(self, edit: QQmlSA.DocumentEdit) -> None:
     """
     Calls Qt's 'void QQmlSA::FixSuggestion::addDocumentEdit(const
     DocumentEdit &a0)'.
@@ -400,7 +401,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.DocumentEdit
+    edit : QQmlSA.DocumentEdit
       Passed on as a value: Qt reads the C++ QQmlSA::DocumentEdit, which
       stays Python's own.
     """
@@ -408,7 +409,7 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN6QQmlSA13FixSuggestion15addDocumentEditERKNS_12DocumentEd'
         'itE',
-        self._valueOf(a0),
+        self._valueOf(edit),
     )
 
   @staticmethod

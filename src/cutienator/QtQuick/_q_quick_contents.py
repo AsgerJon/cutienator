@@ -87,6 +87,12 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickContents'
 
+  #  What C++ makes a QQuickContents of, unasked, where a QQuickContents is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickContents is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickContents Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -321,7 +327,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   def itemChildAdded(
       self,
       a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickContents::itemChildAdded(QQuickItem *a0,
@@ -336,7 +342,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -345,7 +351,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickContents14itemChildAddedEP10QQuickItemS1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(item))
 
   @overload(QQuickItem, QQuickItem)
   @overload(QQuickItem, NoneType)
@@ -354,7 +360,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
   def itemChildRemoved(
       self,
       a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickContents::itemChildRemoved(QQuickItem *a0,
@@ -370,7 +376,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -379,7 +385,7 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickContents16itemChildRemovedEP10QQuickItemS1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(item))
 
   @overload()
   @overload(QQuickItem)

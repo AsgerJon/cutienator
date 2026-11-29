@@ -95,7 +95,7 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
 
   @overload(QObject)
   @overload(NoneType)
-  def setInitialState(self, a0: Optional[QObject]) -> None:
+  def setInitialState(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuick3DLoaderIncubator::setInitialState(QObject *a0)'.
 
@@ -105,7 +105,7 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -115,7 +115,7 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
       ritual = (
           'ritual_own_ZN23QQuick3DLoaderIncubator15setInitialStateEP7QObjec'
           't')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QObject'))
+    self.uglySide.call(ritual, self._addressOf(o, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,7 +183,7 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlIncubator.Status)
-  def statusChanged(self, a0: QQmlIncubator.Status) -> None:
+  def statusChanged(self, status: QQmlIncubator.Status) -> None:
     """
     Calls Qt's 'void QQuick3DLoaderIncubator::statusChanged(Status a0)'.
 
@@ -193,7 +193,7 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
     Parameters
     ----------
 
-    a0 : QQmlIncubator.Status
+    status : QQmlIncubator.Status
       Passed on as its number.
     """
     #  void QQuick3DLoaderIncubator::statusChanged(Status a0)
@@ -204,4 +204,4 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
       ritual = (
           'ritual_own_ZN23QQuick3DLoaderIncubator13statusChangedEN13QQmlInc'
           'ubator6StatusE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, status.value)

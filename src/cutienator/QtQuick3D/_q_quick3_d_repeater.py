@@ -150,6 +150,12 @@ class QQuick3DRepeater(QQuick3DNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DRepeater'
 
+  #  What C++ makes a QQuick3DRepeater of, unasked, where a QQuick3DRepeater
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuick3DRepeater is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  A C++ QQuick3DRepeater Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -299,7 +305,7 @@ class QQuick3DRepeater(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setModel(self, a0: QVariant) -> None:
+  def setModel(self, m: QVariant) -> None:
     """
     Calls Qt's 'void QQuick3DRepeater::setModel(const QVariant &a0)'.
 
@@ -308,19 +314,18 @@ class QQuick3DRepeater(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : QVariant
+    m : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQuick3DRepeater::setModel(const QVariant &a0)
     self.uglySide.call(
-        'ritual_ZN16QQuick3DRepeater8setModelERK8QVariant',
-        self._valueOf(a0),
+        'ritual_ZN16QQuick3DRepeater8setModelERK8QVariant', self._valueOf(m),
     )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuick3DRepeater::setDelegate(QQmlComponent *a0)'.
 
@@ -329,14 +334,14 @@ class QQuick3DRepeater(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuick3DRepeater::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN16QQuick3DRepeater11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(QQmlDelegateModel.DelegateModelAccess)
@@ -641,7 +646,7 @@ class QQuick3DRepeater(QQuick3DNode):
 
   @overload(int, QObject)
   @overload(int, NoneType)
-  def initObject(self, a0: int, item: Optional[QObject]) -> None:
+  def initObject(self, index: int, item: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuick3DRepeater::initObject(int a0, QObject *item)'.
 
@@ -650,7 +655,7 @@ class QQuick3DRepeater(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     item : Optional[QObject]
@@ -660,7 +665,7 @@ class QQuick3DRepeater(QQuick3DNode):
     #  void QQuick3DRepeater::initObject(int a0, QObject *item)
     self.uglySide.call(
         'ritual_ZN16QQuick3DRepeater10initObjectEiP7QObject',
-        a0, self._addressOf(item, 'QObject'),
+        index, self._addressOf(item, 'QObject'),
     )
 
   @overload(QQmlChangeSet, bool)

@@ -12,20 +12,26 @@ QAbstractFileEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QDirListing, QFileDevice, QIODeviceBase, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QAbstractFileEnginePrivate, QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAbstractFileEnginePrivate = WAIT['QAbstractFileEnginePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,13 +47,13 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFileEngine that has a ritual and that
-  Python can call so far, 31 names in all: 'close', 'flush', 'syncToDisk',
+  Python can call so far, 32 names in all: 'close', 'flush', 'syncToDisk',
   'size', 'pos', 'seek', 'isSequential', 'remove', 'copy', 'rename',
   'renameOverwrite', 'link', 'rmdir', 'setSize', 'caseSensitive',
   'isRelativePath', 'fileFlags', 'setPermissions', 'id', 'fileName',
-  'ownerId', 'owner', 'setFileName', 'handle', 'cloneTo', 'atEnd', 'write',
-  'errorString', 'extension', 'supportsExtension', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'ownerId', 'owner', 'setFileName', 'handle', 'cloneTo', 'atEnd', 'unmap',
+  'write', 'errorString', 'extension', 'supportsExtension', 'd_func'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +70,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     QFile::FileTime time)': takes a type Python has no way to hand over yet.
   - Qt's 'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time)
     const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QAbstractFileEngine::unmap(uchar *ptr)': takes a number to
-    change where it is.
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::endEntryList()': gives a
     type Python has no way to take yet.
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
@@ -82,8 +86,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'void QAbstractFileEngine::setError(QFile::FileError error, const
     QString &str)': takes a type Python has no way to hand over yet.
-  - Qt's 'QAbstractFileEngine::QAbstractFileEngine(QAbstractFileEnginePrivate
-    &a0)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractFileEnginePrivate *QAbstractFileEngine::d_func()
     const': takes in Python what 'QAbstractFileEnginePrivate
     *QAbstractFileEngine::d_func()' takes.
@@ -107,9 +109,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QAbstractFileEngine.
   - Each name of Qt's QAbstractFileEngine that has no cute function yet,
     'beginEntryList', 'create', 'endEntryList', 'error', 'fileTime', 'map',
-    'mkdir', 'open', 'read', 'readLine', 'setError', 'setFileTime', 'unmap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'mkdir', 'open', 'read', 'readLine', 'setError', 'setFileTime', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractFileEngine, each a class in here as
@@ -666,7 +667,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
 
     - Qt's
       'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption(uchar
-      *p)': takes a number to change where it is.
+      *p)': takes a number or text to change, which a constructor cannot give
+      back.
 
     What has no ritual
     ------------------
@@ -734,13 +736,15 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       """
       Qt's
       'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption(uchar
-      *p)': takes a number to change where it is.
+      *p)': takes a number or text to change, which a constructor cannot give
+      back.
       """
       raise NotImplementedError(
           "'QAbstractFileEngine.UnMapExtensionOption.__init__' has no cute "
           "function yet. Qt's "
           "'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption("
-          "uchar *p)': takes a number to change where it is.")
+          "uchar *p)': takes a number or text to change, which a "
+          "constructor cannot give back.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,6 +777,12 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractFileEngine'
+
+  #  What C++ makes a QAbstractFileEngine of, unasked, where a
+  #  QAbstractFileEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractFileEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractFileEnginePrivate',)
 
   #  A C++ QAbstractFileEngine Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1177,7 +1187,7 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual, file.value)
 
   @overload(FileOwner)
-  def ownerId(self, a0: FileOwner) -> int:
+  def ownerId(self, owner: FileOwner) -> int:
     """
     Calls Qt's 'uint QAbstractFileEngine::ownerId(FileOwner a0) const'.
 
@@ -1186,17 +1196,17 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : FileOwner
+    owner : FileOwner
       Passed on as its number.
     """
     #  uint QAbstractFileEngine::ownerId(FileOwner a0) const
     ritual = 'ritual_ZNK19QAbstractFileEngine7ownerIdENS_9FileOwnerE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QAbstractFileEngine7ownerIdENS_9FileOwnerE'
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, owner.value)
 
   @overload(FileOwner)
-  def owner(self, a0: FileOwner) -> str:
+  def owner(self, owner: FileOwner) -> str:
     """
     Calls Qt's 'QString QAbstractFileEngine::owner(FileOwner a0) const'.
 
@@ -1205,7 +1215,7 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : FileOwner
+    owner : FileOwner
       Passed on as its number.
 
     Returns
@@ -1218,7 +1228,7 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK19QAbstractFileEngine5ownerENS_9FileOwnerE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QAbstractFileEngine5ownerENS_9FileOwnerE'
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, owner.value)
 
   def handle(self) -> int:
     """
@@ -1371,6 +1381,30 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     #  QAbstractFileEngine::QAbstractFileEngine()
     self._noteCreation(QAbstractFileEngine, lambda: Rituals.call(
         'ritual_ZN19QAbstractFileEngineC1Ev',
+    ))
+
+  @overload(QAbstractFileEnginePrivate)
+  def __init__(self, dd: QAbstractFileEnginePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractFileEngine::QAbstractFileEngine(QAbstractFileEnginePrivate
+    &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileengine.html#QAbstractFileEngine
+
+    Parameters
+    ----------
+
+    dd : QAbstractFileEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QAbstractFileEngine::QAbstractFileEngine(QAbstractFileEnginePrivate
+    #      &a0)
+    self._noteCreation(QAbstractFileEngine, lambda: Rituals.call(
+        'ritual_ZN19QAbstractFileEngineC1ER26QAbstractFileEnginePrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1572,6 +1606,25 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     return QAbstractFileEngine.TriStateResult(self.uglySide.call(
         ritual, self._addressOf(target),
     ))
+
+  def unmap(self) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QAbstractFileEngine::unmap(uchar *ptr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#unmap
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'ptr'.
+    """
+    #  bool QAbstractFileEngine::unmap(uchar *ptr)
+    ptr = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZN19QAbstractFileEngine5unmapEPh', ctypes.addressof(ptr),
+    )
+    return given, ptr.value
 
   @overload(str, int)
   @overload(NoneType, int)
@@ -1806,14 +1859,3 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
         "'bool QAbstractFileEngine::setFileTime(const QDateTime &newDate, "
         "QFile::FileTime time)': takes a type Python has no way to hand "
         "over yet.")
-
-  @staticmethod
-  def unmap(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractFileEngine::unmap(uchar *ptr)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.unmap' has no cute function yet. Qt's 'bool "
-        "QAbstractFileEngine::unmap(uchar *ptr)': takes a number to change "
-        "where it is.")

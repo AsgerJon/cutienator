@@ -47,14 +47,17 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'Qt3DRender::Render::AttachmentPack::AttachmentPack(const
     RenderTarget *target, AttachmentManager *attachmentManager, const
-    QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)': takes a type
-    Python has no way to hand over yet.
+    QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)': names
+    'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>', which has no
+    cute class yet.
   - Qt's 'const std::vector<Attachment>
-    &Qt3DRender::Render::AttachmentPack::attachments() const': gives a type
-    Python has no way to take yet.
+    &Qt3DRender::Render::AttachmentPack::attachments() const': gives
+    'std::vector<Qt3DRender::Render::Attachment>', which has no cute class
+    yet.
   - Qt's 'const std::vector<QRenderTargetOutput::AttachmentPoint>
-    &Qt3DRender::Render::AttachmentPack::getDrawBuffers() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::AttachmentPack::getDrawBuffers() const': gives
+    'std::vector<Qt3DRender::QRenderTargetOutput::AttachmentPoint>', which
+    has no cute class yet.
   - Qt's 'Qt3DRender::Render::AttachmentPack::~AttachmentPack()': the
     destructor: Python removes its C++ Qt3DRender::Render::AttachmentPack by
     it, and has no other use for it.
@@ -187,25 +190,30 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
   def attachments(*__, **_) -> Never:
     """
     Qt's 'const std::vector<Attachment>
-    &Qt3DRender::Render::AttachmentPack::attachments() const': gives a type
-    Python has no way to take yet.
+    &Qt3DRender::Render::AttachmentPack::attachments() const': gives
+    'std::vector<Qt3DRender::Render::Attachment>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.AttachmentPack.attachments' has no cute "
         "function yet. Qt's 'const std::vector<Attachment> "
-        "&Qt3DRender::Render::AttachmentPack::attachments() const': gives a "
-        "type Python has no way to take yet.")
+        "&Qt3DRender::Render::AttachmentPack::attachments() const': gives "
+        "'std::vector<Qt3DRender::Render::Attachment>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getDrawBuffers(*__, **_) -> Never:
     """
     Qt's 'const std::vector<QRenderTargetOutput::AttachmentPoint>
-    &Qt3DRender::Render::AttachmentPack::getDrawBuffers() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::AttachmentPack::getDrawBuffers() const': gives
+    'std::vector<Qt3DRender::QRenderTargetOutput::AttachmentPoint>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.AttachmentPack.getDrawBuffers' has no cute "
         "function yet. Qt's 'const "
         "std::vector<QRenderTargetOutput::AttachmentPoint> "
         "&Qt3DRender::Render::AttachmentPack::getDrawBuffers() const': "
-        "gives a type Python has no way to take yet.")
+        "gives "
+        "'std::vector<Qt3DRender::QRenderTargetOutput::AttachmentPoint>', "
+        "which has no cute class yet.")

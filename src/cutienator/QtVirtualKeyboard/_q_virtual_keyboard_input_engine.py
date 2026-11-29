@@ -86,8 +86,9 @@ class QVirtualKeyboardInputEngine(QObject):
   - Qt's 'QList<int> QVirtualKeyboardInputEngine::patternRecognitionModes()
     const': gives a type Python has no way to take yet.
   - Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
-    const ReselectFlags &reselectFlags)': takes a type Python has no way to
-    hand over yet.
+    const ReselectFlags &reselectFlags)': names
+    'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -1065,11 +1066,13 @@ class QVirtualKeyboardInputEngine(QObject):
   def reselect(*__, **_) -> Never:
     """
     Qt's 'bool QVirtualKeyboardInputEngine::reselect(int cursorPosition,
-    const ReselectFlags &reselectFlags)': takes a type Python has no way to
-    hand over yet.
+    const ReselectFlags &reselectFlags)': names
+    'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputEngine.reselect' has no cute function yet. "
         "Qt's 'bool QVirtualKeyboardInputEngine::reselect(int "
-        "cursorPosition, const ReselectFlags &reselectFlags)': takes a type "
-        "Python has no way to hand over yet.")
+        "cursorPosition, const ReselectFlags &reselectFlags)': names "
+        "'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute "
+        "class yet.")

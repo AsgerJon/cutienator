@@ -152,15 +152,17 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     QQmlJSTypeResolver::typeForConst(QV4::ReturnedValue rv) const': gives a
     type Python has no way to take yet.
   - Qt's 'const QHash<QString, QQmlJS::ContextualType>
-    &QQmlJSTypeResolver::importedTypes() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::importedTypes() const': gives 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
   - Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-    &QQmlJSTypeResolver::importedNames() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::importedNames() const': gives
+    'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+    yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::typeForName(const QString
     &name) const': gives a type Python has no way to take yet.
   - Qt's 'QString QQmlJSTypeResolver::nameForType(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopeForLocation(const
     QV4::CompiledData::Location &location) const': gives a type Python has no
     way to take yet.
@@ -169,112 +171,117 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::typeForId(const
     QQmlJSScope::ConstPtr &scope, const QString &name,
-    QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopedType(const
     QQmlJSScope::ConstPtr &scope, const QString &name,
-    QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    &QQmlJSTypeResolver::signalHandlers() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::signalHandlers() const': gives
+    'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which has no
+    cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::isPrimitive(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'bool QQmlJSTypeResolver::isNumeric(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'bool QQmlJSTypeResolver::isIntegral(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'bool QQmlJSTypeResolver::isSignedInteger(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::isUnsignedInteger(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::isNativeArrayIndex(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::canHold(const QQmlJSScope::ConstPtr
-    &container, const QQmlJSScope::ConstPtr &contained) const': takes a type
-    Python has no way to hand over yet.
+    &container, const QQmlJSScope::ConstPtr &contained) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::canPopulate(const QQmlJSScope::ConstPtr
     &type, const QQmlJSScope::ConstPtr &argument, bool *isExtension) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::canConvertFromTo(const
     QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::areEquivalentLists(const
-    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::isTriviallyCopyable(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::inherits(const QQmlJSScope::ConstPtr
-    &derived, const QQmlJSScope::ConstPtr &base) const': takes a type Python
-    has no way to hand over yet.
+    &derived, const QQmlJSScope::ConstPtr &base) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::genericType(const
     QQmlJSScope::ConstPtr &type, ComponentIsGeneric allowComponent) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::storedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr
     QQmlJSTypeResolver::originalContainedType(QQmlJSRegisterContent
     container) const': gives a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::merge(const
-    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSMetaMethod QQmlJSTypeResolver::selectConstructor(const
     QQmlJSScope::ConstPtr &type, const QQmlJSScope::ConstPtr &argument, bool
-    *isExtension) const': takes a type Python has no way to hand over yet.
+    *isExtension) const': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::literalType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::operationType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::namedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::syntheticType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const QString
     &name, int lookupIndex, QQmlJSScopesByIdOptions options) const': names
     the enum 'QQmlJSScopesByIdOption', whose class cannot be named here.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::returnType(const
     QQmlJSMetaMethod &method, const QQmlJSScope::ConstPtr &returnType,
-    QQmlJSRegisterContent scope) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSRegisterContent scope) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::extensionType(const
     QQmlJSScope::ConstPtr &extension, QQmlJSRegisterContent base) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::baseType(const
-    QQmlJSScope::ConstPtr &base, QQmlJSRegisterContent derived) const': takes
-    a type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, QQmlJSRegisterContent derived) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::parentScope(const
-    QQmlJSScope::ConstPtr &parent, QQmlJSRegisterContent child) const': takes
-    a type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &parent, QQmlJSRegisterContent child) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSTypeResolver::convert(QQmlJSRegisterContent from, const
-    QQmlJSScope::ConstPtr &to) const': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &to) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::adjustTrackedType(QQmlJSRegisterContent
-    tracked, const QQmlJSScope::ConstPtr &conversion) const': takes a type
-    Python has no way to hand over yet.
+    tracked, const QQmlJSScope::ConstPtr &conversion) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSTypeResolver::adjustOriginalType(QQmlJSRegisterContent
-    tracked, const QQmlJSScope::ConstPtr &conversion) const': takes a type
-    Python has no way to hand over yet.
+    tracked, const QQmlJSScope::ConstPtr &conversion) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::canPrimitivelyConvertFromTo(const
     QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr
     QQmlJSTypeResolver::containedTypeForName(const QString &name) const':
     gives a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr
     QQmlJSTypeResolver::resolveParentProperty(const QString &name, const
     QQmlJSScope::ConstPtr &base, const QQmlJSScope::ConstPtr &propType)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
 
   What to expect
   --------------
@@ -366,6 +373,12 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSTypeResolver'
+
+  #  What C++ makes a QQmlJSTypeResolver of, unasked, where a
+  #  QQmlJSTypeResolver is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlJSTypeResolver is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlJSImporter',)
 
   #  Fallback Variables
 
@@ -1527,28 +1540,28 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def adjustOriginalType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSTypeResolver::adjustOriginalType(QQmlJSRegisterContent
-    tracked, const QQmlJSScope::ConstPtr &conversion) const': takes a type
-    Python has no way to hand over yet.
+    tracked, const QQmlJSScope::ConstPtr &conversion) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.adjustOriginalType' has no cute function yet. "
         "Qt's 'void "
         "QQmlJSTypeResolver::adjustOriginalType(QQmlJSRegisterContent "
-        "tracked, const QQmlJSScope::ConstPtr &conversion) const': takes a "
-        "type Python has no way to hand over yet.")
+        "tracked, const QQmlJSScope::ConstPtr &conversion) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def areEquivalentLists(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::areEquivalentLists(const
-    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.areEquivalentLists' has no cute function yet. "
         "Qt's 'bool QQmlJSTypeResolver::areEquivalentLists(const "
         "QQmlJSScope::ConstPtr &a, const QQmlJSScope::ConstPtr &b) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def arrayPrototype(*__, **_) -> Never:
@@ -1565,14 +1578,15 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def baseType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::baseType(const
-    QQmlJSScope::ConstPtr &base, QQmlJSRegisterContent derived) const': takes
-    a type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, QQmlJSRegisterContent derived) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.baseType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::baseType(const "
         "QQmlJSScope::ConstPtr &base, QQmlJSRegisterContent derived) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def boolType(*__, **_) -> Never:
@@ -1600,41 +1614,43 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def canHold(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::canHold(const QQmlJSScope::ConstPtr
-    &container, const QQmlJSScope::ConstPtr &contained) const': takes a type
-    Python has no way to hand over yet.
+    &container, const QQmlJSScope::ConstPtr &contained) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.canHold' has no cute function yet. Qt's 'bool "
         "QQmlJSTypeResolver::canHold(const QQmlJSScope::ConstPtr "
-        "&container, const QQmlJSScope::ConstPtr &contained) const': takes "
-        "a type Python has no way to hand over yet.")
+        "&container, const QQmlJSScope::ConstPtr &contained) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def canPopulate(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::canPopulate(const QQmlJSScope::ConstPtr
     &type, const QQmlJSScope::ConstPtr &argument, bool *isExtension) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.canPopulate' has no cute function yet. Qt's "
         "'bool QQmlJSTypeResolver::canPopulate(const QQmlJSScope::ConstPtr "
         "&type, const QQmlJSScope::ConstPtr &argument, bool *isExtension) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def canPrimitivelyConvertFromTo(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::canPrimitivelyConvertFromTo(const
     QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.canPrimitivelyConvertFromTo' has no cute "
         "function yet. Qt's 'bool "
         "QQmlJSTypeResolver::canPrimitivelyConvertFromTo(const "
         "QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def consoleObject(*__, **_) -> Never:
@@ -1698,13 +1714,14 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::extensionType(const
     QQmlJSScope::ConstPtr &extension, QQmlJSRegisterContent base) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.extensionType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::extensionType(const "
         "QQmlJSScope::ConstPtr &extension, QQmlJSRegisterContent base) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def floatType(*__, **_) -> Never:
@@ -1755,52 +1772,55 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::genericType(const
     QQmlJSScope::ConstPtr &type, ComponentIsGeneric allowComponent) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.genericType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSTypeResolver::genericType(const "
         "QQmlJSScope::ConstPtr &type, ComponentIsGeneric allowComponent) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def importedNames(*__, **_) -> Never:
     """
     Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-    &QQmlJSTypeResolver::importedNames() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::importedNames() const': gives
+    'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.importedNames' has no cute function yet. Qt's "
         "'const QMultiHash<QQmlJSScope::ConstPtr, QString> "
-        "&QQmlJSTypeResolver::importedNames() const': gives a type Python "
-        "has no way to take yet.")
+        "&QQmlJSTypeResolver::importedNames() const': gives "
+        "'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def importedTypes(*__, **_) -> Never:
     """
     Qt's 'const QHash<QString, QQmlJS::ContextualType>
-    &QQmlJSTypeResolver::importedTypes() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::importedTypes() const': gives 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.importedTypes' has no cute function yet. Qt's "
         "'const QHash<QString, QQmlJS::ContextualType> "
-        "&QQmlJSTypeResolver::importedTypes() const': gives a type Python "
-        "has no way to take yet.")
+        "&QQmlJSTypeResolver::importedTypes() const': gives 'QHash<QString, "
+        "QQmlJS::ContextualType>', which has no cute class yet.")
 
   @staticmethod
   def inherits(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::inherits(const QQmlJSScope::ConstPtr
-    &derived, const QQmlJSScope::ConstPtr &base) const': takes a type Python
-    has no way to hand over yet.
+    &derived, const QQmlJSScope::ConstPtr &base) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.inherits' has no cute function yet. Qt's 'bool "
         "QQmlJSTypeResolver::inherits(const QQmlJSScope::ConstPtr &derived, "
-        "const QQmlJSScope::ConstPtr &base) const': takes a type Python has "
-        "no way to hand over yet.")
+        "const QQmlJSScope::ConstPtr &base) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def init(*__, **_) -> Never:
@@ -1863,53 +1883,53 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def isNativeArrayIndex(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::isNativeArrayIndex(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.isNativeArrayIndex' has no cute function yet. "
         "Qt's 'bool QQmlJSTypeResolver::isNativeArrayIndex(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def isSignedInteger(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::isSignedInteger(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.isSignedInteger' has no cute function yet. "
         "Qt's 'bool QQmlJSTypeResolver::isSignedInteger(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def isTriviallyCopyable(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::isTriviallyCopyable(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.isTriviallyCopyable' has no cute function yet. "
         "Qt's 'bool QQmlJSTypeResolver::isTriviallyCopyable(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def isUnsignedInteger(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSTypeResolver::isUnsignedInteger(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.isUnsignedInteger' has no cute function yet. "
         "Qt's 'bool QQmlJSTypeResolver::isUnsignedInteger(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def jsGlobalObject(*__, **_) -> Never:
@@ -1959,14 +1979,14 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def literalType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::literalType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.literalType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::literalType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def mathObject(*__, **_) -> Never:
@@ -1994,26 +2014,27 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def nameForType(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSTypeResolver::nameForType(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.nameForType' has no cute function yet. Qt's "
         "'QString QQmlJSTypeResolver::nameForType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def namedType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::namedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.namedType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::namedType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def nullType(*__, **_) -> Never:
@@ -2030,14 +2051,14 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def operationType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::operationType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.operationType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::operationType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def originalContainedType(*__, **_) -> Never:
@@ -2056,14 +2077,15 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def parentScope(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::parentScope(const
-    QQmlJSScope::ConstPtr &parent, QQmlJSRegisterContent child) const': takes
-    a type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &parent, QQmlJSRegisterContent child) const': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.parentScope' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::parentScope(const "
         "QQmlJSScope::ConstPtr &parent, QQmlJSRegisterContent child) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def qObjectListType(*__, **_) -> Never:
@@ -2139,30 +2161,30 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlJSScope::ConstPtr
     QQmlJSTypeResolver::resolveParentProperty(const QString &name, const
     QQmlJSScope::ConstPtr &base, const QQmlJSScope::ConstPtr &propType)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.resolveParentProperty' has no cute function "
         "yet. Qt's 'QQmlJSScope::ConstPtr "
         "QQmlJSTypeResolver::resolveParentProperty(const QString &name, "
         "const QQmlJSScope::ConstPtr &base, const QQmlJSScope::ConstPtr "
-        "&propType) const': takes a type Python has no way to hand over yet."
-    )
+        "&propType) const': names 'QQmlJSScope::ConstPtr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def returnType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::returnType(const
     QQmlJSMetaMethod &method, const QQmlJSScope::ConstPtr &returnType,
-    QQmlJSRegisterContent scope) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSRegisterContent scope) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.returnType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::returnType(const "
         "QQmlJSMetaMethod &method, const QQmlJSScope::ConstPtr &returnType, "
-        "QQmlJSRegisterContent scope) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSRegisterContent scope) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def scopeForLocation(*__, **_) -> Never:
@@ -2183,8 +2205,8 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopedType(const
       QQmlJSScope::ConstPtr &scope, const QString &name,
-      QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-      to hand over yet.
+      QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+      which has no cute class yet.
     - Qt's 'QQmlJSRegisterContent
       QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const
       QString &name, int lookupIndex, QQmlJSScopesByIdOptions options)
@@ -2195,8 +2217,9 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
         "'QQmlJSTypeResolver.scopedType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopedType(const "
         "QQmlJSScope::ConstPtr &scope, const QString &name, "
-        "QQmlJSScopesByIdOptions options) const': takes a type Python has "
-        "no way to hand over yet. Qt's 'QQmlJSRegisterContent "
+        "QQmlJSScopesByIdOptions options) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet. Qt's "
+        "'QQmlJSRegisterContent "
         "QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const "
         "QString &name, int lookupIndex, QQmlJSScopesByIdOptions options) "
         "const': names the enum 'QQmlJSScopesByIdOption', whose class "
@@ -2207,27 +2230,30 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlJSMetaMethod QQmlJSTypeResolver::selectConstructor(const
     QQmlJSScope::ConstPtr &type, const QQmlJSScope::ConstPtr &argument, bool
-    *isExtension) const': takes a type Python has no way to hand over yet.
+    *isExtension) const': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.selectConstructor' has no cute function yet. "
         "Qt's 'QQmlJSMetaMethod QQmlJSTypeResolver::selectConstructor(const "
         "QQmlJSScope::ConstPtr &type, const QQmlJSScope::ConstPtr "
-        "&argument, bool *isExtension) const': takes a type Python has no "
-        "way to hand over yet.")
+        "&argument, bool *isExtension) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def signalHandlers(*__, **_) -> Never:
     """
     Qt's 'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    &QQmlJSTypeResolver::signalHandlers() const': gives a type Python has no
-    way to take yet.
+    &QQmlJSTypeResolver::signalHandlers() const': gives
+    'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.signalHandlers' has no cute function yet. Qt's "
         "'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> "
-        "&QQmlJSTypeResolver::signalHandlers() const': gives a type Python "
-        "has no way to take yet.")
+        "&QQmlJSTypeResolver::signalHandlers() const': gives "
+        "'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def sizeType(*__, **_) -> Never:
@@ -2244,14 +2270,14 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def storedType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::storedType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.storedType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSTypeResolver::storedType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def stringListType(*__, **_) -> Never:
@@ -2279,14 +2305,14 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   def syntheticType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::syntheticType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.syntheticType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSTypeResolver::syntheticType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def timeType(*__, **_) -> Never:
@@ -2317,15 +2343,15 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::typeForId(const
     QQmlJSScope::ConstPtr &scope, const QString &name,
-    QQmlJSScopesByIdOptions options) const': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeResolver.typeForId' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSTypeResolver::typeForId(const "
         "QQmlJSScope::ConstPtr &scope, const QString &name, "
-        "QQmlJSScopesByIdOptions options) const': takes a type Python has "
-        "no way to hand over yet.")
+        "QQmlJSScopesByIdOptions options) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def typeForName(*__, **_) -> Never:

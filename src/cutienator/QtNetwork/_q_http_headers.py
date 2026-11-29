@@ -20,14 +20,15 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QByteArrayView, QDateTime, QDebug
-  from ..QtCore import QLatin1String
+  from ..QtCore import QByteArray, QByteArrayView, QDataStream, QDateTime
+  from ..QtCore import QDebug, QLatin1String
   from . import QHttpHeaderRangeSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
+  QDataStream = WAIT['QDataStream']
   QDateTime = WAIT['QDateTime']
   QDebug = WAIT['QDebug']
   QHttpHeaderRangeSet = WAIT['QHttpHeaderRangeSet']
@@ -46,7 +47,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaders that has a ritual and that Python can
-  call so far, 21 names in all: 'append', 'insert', 'replace',
+  call so far, 22 names in all: 'swap', 'append', 'insert', 'replace',
   'replaceOrAppend', 'contains', 'clear', 'removeAll', 'removeAt', 'value',
   'values', 'valueAt', 'nameAt', 'combinedValue', 'setDateTimeValue',
   'setRangeValues', 'size', 'reserve', 'isEmpty', 'wellKnownHeaderName',
@@ -64,8 +65,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHttpHeaders &QHttpHeaders::operator=(QHttpHeaders &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHttpHeaders::swap(QHttpHeaders &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name)
     const': gives a type Python has no way to take yet.
   - Qt's 'std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name)
@@ -93,13 +92,14 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues()
     const': gives a type Python has no way to take yet.
   - Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    QList<std::pair<QByteArray, QByteArray>> &headers)': takes a type Python
-    has no way to hand over yet.
+    QList<std::pair<QByteArray, QByteArray>> &headers)': names
+    'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
   - Qt's 'QHttpHeaders QHttpHeaders::fromMultiMap(const QMultiMap<QByteArray,
-    QByteArray> &headers)': takes a type Python has no way to hand over yet.
+    QByteArray> &headers)': names 'QMultiMap<QByteArray, QByteArray>', which
+    has no cute class yet.
   - Qt's 'QHttpHeaders QHttpHeaders::fromMultiHash(const
-    QMultiHash<QByteArray, QByteArray> &headers)': takes a type Python has no
-    way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &headers)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QList<std::pair<QByteArray, QByteArray>>
     QHttpHeaders::toListOfPairs() const': gives a type Python has no way to
     take yet.
@@ -107,8 +107,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     const': gives a type Python has no way to take yet.
   - Qt's 'QMultiHash<QByteArray, QByteArray> QHttpHeaders::toMultiHash()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const QHttpHeaders
-    &headers)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QHttpHeaders
     &headers)': an operator between other classes, written inside this one.
 
@@ -132,9 +130,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QHttpHeaders that has no cute function yet,
     'dateTimeValue', 'dateTimeValueAt', 'dateTimeValues', 'fromListOfPairs',
     'fromMultiHash', 'fromMultiMap', 'intValue', 'intValueAt', 'intValues',
-    'rangeValues', 'swap', 'toListOfPairs', 'toMultiHash', 'toMultiMap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'rangeValues', 'toListOfPairs', 'toMultiHash', 'toMultiMap', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpHeaders, each a class in here as in C++,
@@ -798,6 +795,37 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const
+    QHttpHeaders &headers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QHttpHeaders
+    #      &headers)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK12QHttpHeaders',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -863,6 +891,25 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QHttpHeaders) -> None:
+    """
+    Calls Qt's 'void QHttpHeaders::swap(QHttpHeaders &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpHeaders
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpHeaders::swap(QHttpHeaders &other)
+    self.uglySide.call(
+        'ritual_ZN12QHttpHeaders4swapERS_', self._addressOf(other),
+    )
 
   @overload(str, str)
   def append(self, name: str, value: str) -> bool:
@@ -1220,39 +1267,41 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   def fromListOfPairs(*__, **_) -> Never:
     """
     Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    QList<std::pair<QByteArray, QByteArray>> &headers)': takes a type Python
-    has no way to hand over yet.
+    QList<std::pair<QByteArray, QByteArray>> &headers)': names
+    'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpHeaders.fromListOfPairs' has no cute function yet. Qt's "
         "'QHttpHeaders QHttpHeaders::fromListOfPairs(const "
-        "QList<std::pair<QByteArray, QByteArray>> &headers)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<std::pair<QByteArray, QByteArray>> &headers)': names "
+        "'QList<std::pair<QByteArray, QByteArray>>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def fromMultiHash(*__, **_) -> Never:
     """
     Qt's 'QHttpHeaders QHttpHeaders::fromMultiHash(const
-    QMultiHash<QByteArray, QByteArray> &headers)': takes a type Python has no
-    way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &headers)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpHeaders.fromMultiHash' has no cute function yet. Qt's "
         "'QHttpHeaders QHttpHeaders::fromMultiHash(const "
-        "QMultiHash<QByteArray, QByteArray> &headers)': takes a type Python "
-        "has no way to hand over yet.")
+        "QMultiHash<QByteArray, QByteArray> &headers)': names "
+        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def fromMultiMap(*__, **_) -> Never:
     """
     Qt's 'QHttpHeaders QHttpHeaders::fromMultiMap(const QMultiMap<QByteArray,
-    QByteArray> &headers)': takes a type Python has no way to hand over yet.
+    QByteArray> &headers)': names 'QMultiMap<QByteArray, QByteArray>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpHeaders.fromMultiMap' has no cute function yet. Qt's "
         "'QHttpHeaders QHttpHeaders::fromMultiMap(const "
-        "QMultiMap<QByteArray, QByteArray> &headers)': takes a type Python "
-        "has no way to hand over yet.")
+        "QMultiMap<QByteArray, QByteArray> &headers)': names "
+        "'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def intValue(*__, **_) -> Never:
@@ -1308,17 +1357,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         "'QHttpHeaders.rangeValues' has no cute function yet. Qt's "
         "'std::optional<QHttpHeaderRangeSet> QHttpHeaders::rangeValues() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpHeaders::swap(QHttpHeaders &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.swap' has no cute function yet. Qt's 'void "
-        "QHttpHeaders::swap(QHttpHeaders &other)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def toListOfPairs(*__, **_) -> Never:

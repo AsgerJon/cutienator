@@ -88,6 +88,12 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtFontFamily'
 
+  #  What C++ makes a QtFontFamily of, unasked, where a QtFontFamily is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QtFontFamily is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QtFontFamily()'. Naming it makes this a value class: Python owns
   #  every C++ QtFontFamily behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12QtFontFamilyD1Ev'
@@ -181,7 +187,7 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(str, bool)
-  def foundry(self, f: str, a1: bool = False) -> Optional[QtFontFoundry]:
+  def foundry(self, f: str, create: bool = False) -> Optional[QtFontFoundry]:
     """
     Calls Qt's 'QtFontFoundry *QtFontFamily::foundry(const QString &f, bool
     a1)'.
@@ -194,7 +200,7 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
     f : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : bool
+    create : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
 
     Returns
@@ -206,7 +212,7 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontFoundry *QtFontFamily::foundry(const QString &f, bool a1)
     address = self.uglySide.call(
-        'ritual_ZN12QtFontFamily7foundryERK7QStringb', f, a1,
+        'ritual_ZN12QtFontFamily7foundryERK7QStringb', f, create,
     )
     from . import QtFontFoundry
     return QtFontFoundry._cuteAt(address)

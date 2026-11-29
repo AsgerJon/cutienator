@@ -29,12 +29,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QRectF, QUrl
   from ..QtQuick import QQuickGeometryChange, QQuickItem, QQuickWindow
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderImage
-  from . import QQuick3DRenderExtension, QQuick3DTextureData
-  from . import QQuick3DTextureInternalChange
+  from . import QQuick3DObjectPrivate, QQuick3DRenderExtension
+  from . import QQuick3DTextureData, QQuick3DTextureInternalChange
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
   QQuick3DRenderExtension = WAIT['QQuick3DRenderExtension']
   QQuick3DTextureData = WAIT['QQuick3DTextureData']
   QQuick3DTextureInternalChange = WAIT['QQuick3DTextureInternalChange']
@@ -43,6 +44,7 @@ else:
   QQuickWindow = WAIT['QQuickWindow']
   QRectF = WAIT['QRectF']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+  QSSGRenderImage = WAIT['QSSGRenderImage']
   QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -65,7 +67,7 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   -----------
 
   Every function of Qt's QQuick3DTexture that has a ritual and that Python
-  can call so far, 81 names in all: 'metaObject', 'tr', 'source',
+  can call so far, 82 names in all: 'metaObject', 'tr', 'source',
   'sourceItem', 'scaleU', 'scaleV', 'mappingMode', 'horizontalTiling',
   'verticalTiling', 'depthTiling', 'rotationUV', 'positionU', 'positionV',
   'pivotU', 'pivotV', 'flipU', 'flipV', 'indexUV', 'magFilter', 'minFilter',
@@ -86,7 +88,8 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   'autoOrientationChanged', 'textureProviderChanged',
   'textureInternalChange', 'updateSpatialNode', 'markAllDirty', 'itemChange',
   'itemGeometryChanged', 'sourceItemDestroyed', 'sourceItemWindowChanged',
-  'trySetSourceParent'. It can be made from Python, in 1 way; see '__init__'.
+  'trySetSourceParent', 'effectiveFlipV'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,14 +100,9 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DTexture::~QQuick3DTexture()': the destructor: Python never
     removes a C++ QQuick3DTexture.
-  - Qt's 'QQuick3DTexture::QQuick3DTexture(QQuick3DObjectPrivate &dd,
-    QQuick3DObject *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQuick3DTexture::markDirty(DirtyFlag type, bool
     requestSecondaryUpdate)': names the enum 'QQuick3DTexture::DirtyFlag',
     whose class cannot be named here.
-  - Qt's 'bool QQuick3DTexture::effectiveFlipV(const QSSGRenderImage
-    &imageNode) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -126,8 +124,8 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DTexture that has no cute function yet,
-    'effectiveFlipV', 'markDirty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'markDirty', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DTexture, each a class in here as in
@@ -593,6 +591,29 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     """
     #  bool QQuick3DTexture::hasSourceData() const
     return self.uglySide.call('ritual_ZNK15QQuick3DTexture13hasSourceDataEv')
+
+  @overload(QSSGRenderImage)
+  def effectiveFlipV(self, imageNode: QSSGRenderImage) -> bool:
+    """
+    Calls Qt's 'bool QQuick3DTexture::effectiveFlipV(const QSSGRenderImage
+    &imageNode) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dtexture.html#effectiveFlipV
+
+    Parameters
+    ----------
+
+    imageNode : QSSGRenderImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQuick3DTexture::effectiveFlipV(const QSSGRenderImage &imageNode)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK15QQuick3DTexture14effectiveFlipVERK15QSSGRenderImage',
+        self._addressOf(imageNode),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1088,6 +1109,41 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
         self._addressOf(parent),
     ))
 
+  @overload(QQuick3DObjectPrivate)
+  @overload(QQuick3DObjectPrivate, QQuick3DObject)
+  @overload(QQuick3DObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DObjectPrivate,
+      parent: Optional[QQuick3DObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DTexture::QQuick3DTexture(QQuick3DObjectPrivate &dd,
+    QQuick3DObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dtexture.html#QQuick3DTexture
+
+    Parameters
+    ----------
+
+    dd : QQuick3DObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DTexture::QQuick3DTexture(QQuick3DObjectPrivate &dd,
+    #      QQuick3DObject *parent)
+    self._noteCreation(QQuick3DTexture, lambda: Rituals.call(
+        'ritual_ZN15QQuick3DTextureC1ER21QQuick3DObjectPrivateP14QQuick3DOb'
+        'ject',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1570,18 +1626,6 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     """
     #  void QQuick3DTexture::trySetSourceParent()
     self.uglySide.call('ritual_ZN15QQuick3DTexture18trySetSourceParentEv')
-
-  @staticmethod
-  def effectiveFlipV(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuick3DTexture::effectiveFlipV(const QSSGRenderImage
-    &imageNode) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DTexture.effectiveFlipV' has no cute function yet. Qt's "
-        "'bool QQuick3DTexture::effectiveFlipV(const QSSGRenderImage "
-        "&imageNode) const': takes a type Python has no way to hand over "
-        "yet.")
 
   @staticmethod
   def markDirty(*__, **_) -> Never:

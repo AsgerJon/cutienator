@@ -424,7 +424,7 @@ class QQmlListModelWorkerAgent(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQmlListModelWorkerAgent::event(QEvent *a0)'.
 
@@ -434,14 +434,14 @@ class QQmlListModelWorkerAgent(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQmlListModelWorkerAgent::event(QEvent *a0)
     return self.uglySide.call(
         'ritual_ZN24QQmlListModelWorkerAgent5eventEP6QEvent',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @staticmethod

@@ -262,7 +262,7 @@ class QSGContextPlugin(QObject, QSGContextFactoryInterface):
   @overload(QImage)
   def createTextureFactoryFromImage(
       self,
-      a0: QImage,
+      image: QImage,
   ) -> Optional[QQuickTextureFactory]:
     """
     Calls Qt's 'QQuickTextureFactory
@@ -274,7 +274,7 @@ class QSGContextPlugin(QObject, QSGContextFactoryInterface):
     Parameters
     ----------
 
-    a0 : QImage
+    image : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
 
@@ -294,7 +294,7 @@ class QSGContextPlugin(QObject, QSGContextFactoryInterface):
       ritual = (
           'ritual_own_ZN16QSGContextPlugin29createTextureFactoryFromImageER'
           'K6QImage')
-    address = self.uglySide.call(ritual, self._valueOf(a0))
+    address = self.uglySide.call(ritual, self._valueOf(image))
     from . import QQuickTextureFactory
     return QQuickTextureFactory._cuteAt(address)
 

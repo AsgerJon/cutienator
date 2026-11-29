@@ -17,7 +17,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -40,9 +40,8 @@ class QAbstractAxisInput(Qt3DCore.QNode):
 
   Every function of Qt's Qt3DInput::QAbstractAxisInput that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'sourceDevice', 'setSourceDevice', 'sourceDeviceChanged', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'sourceDevice', 'setSourceDevice', 'sourceDeviceChanged', 'd_func'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +52,6 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAbstractAxisInput::~QAbstractAxisInput()': the
     destructor: Python never removes a C++ Qt3DInput::QAbstractAxisInput.
-  - Qt's 'Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
-    QAbstractAxisInputPrivate &dd, QNode *parent)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QAbstractAxisInputPrivate
     *Qt3DInput::QAbstractAxisInput::d_func() const': takes in Python what
     'QAbstractAxisInputPrivate *Qt3DInput::QAbstractAxisInput::d_func()'
@@ -80,9 +76,6 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DInput::QAbstractAxisInput. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QAbstractAxisInput that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +134,13 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAbstractAxisInput'
+
+  #  What C++ makes a Qt3DInput::QAbstractAxisInput of, unasked, where a
+  #  Qt3DInput::QAbstractAxisInput is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DInput::QAbstractAxisInput is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DInput.QAbstractAxisInputPrivate',)
 
   #  A C++ Qt3DInput::QAbstractAxisInput Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -248,19 +248,41 @@ class QAbstractAxisInput(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'])
+  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DInput.QAbstractAxisInputPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DInput.QAbstractAxisInputPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
-    QAbstractAxisInputPrivate &dd, QNode *parent)': takes a type Python has
-    no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
+    QAbstractAxisInputPrivate &dd, QNode *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinput.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QAbstractAxisInputPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DInput.QAbstractAxisInput.__init__' has no cute function yet. "
-        "Qt's "
-        "'Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(QAbstractAxisInp"
-        "utPrivate &dd, QNode *parent)': takes a type Python has no way to "
-        "hand over yet.")
+    #  Qt3DInput::QAbstractAxisInput::QAbstractAxisInput(
+    #      QAbstractAxisInputPrivate &dd, QNode *parent)
+    self._noteCreation(QAbstractAxisInput, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QAbstractAxisInputC1ERNS_25QAbstractAxisInput'
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

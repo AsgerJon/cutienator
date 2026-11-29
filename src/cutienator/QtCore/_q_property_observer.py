@@ -13,10 +13,10 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QPropertyObserverBase
+from . import QPropertyObserverBase, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QUntypedPropertyData
 else:
@@ -42,8 +42,8 @@ class QPropertyObserver(QPropertyObserverBase):
   -----------
 
   Every function of Qt's QPropertyObserver that has a ritual and that Python
-  can call so far, 1 name in all: 'aliasedProperty'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 2 names in all: 'setSource', 'aliasedProperty'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +54,6 @@ class QPropertyObserver(QPropertyObserverBase):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPropertyObserver::~QPropertyObserver()': the destructor: Python
     never removes a C++ QPropertyObserver.
-  - Qt's 'void QPropertyObserver::setSource(const
-    QtPrivate::QPropertyBindingData &property)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)':
     takes a type Python has no way to hand over yet.
 
@@ -76,9 +73,6 @@ class QPropertyObserver(QPropertyObserverBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPropertyObserver.
-  - Each name of Qt's QPropertyObserver that has no cute function yet,
-    'setSource', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +124,29 @@ class QPropertyObserver(QPropertyObserverBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QtPrivate.QPropertyBindingData'])
+  def setSource(self, property: QtPrivate.QPropertyBindingData) -> None:
+    """
+    Calls Qt's 'void QPropertyObserver::setSource(const
+    QtPrivate::QPropertyBindingData &property)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpropertyobserver.html#setSource
+
+    Parameters
+    ----------
+
+    property : QtPrivate.QPropertyBindingData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPropertyObserver::setSource(const
+    #      QtPrivate::QPropertyBindingData &property)
+    self.uglySide.call(
+        'ritual_ZN17QPropertyObserver9setSourceERKN9QtPrivate20QPropertyBin'
+        'dingDataE',
+        self._addressOf(property),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,19 +221,3 @@ class QPropertyObserver(QPropertyObserverBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setSource(*__, **_) -> Never:
-    """
-    - Qt's 'void QPropertyObserver::setSource(const
-      QtPrivate::QPropertyBindingData &property)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'QPropertyObserver::setSource': a template: a pattern and no
-      single function.
-    """
-    raise NotImplementedError(
-        "'QPropertyObserver.setSource' has no cute function yet. Qt's 'void "
-        "QPropertyObserver::setSource(const QtPrivate::QPropertyBindingData "
-        "&property)': takes a type Python has no way to hand over yet. Qt's "
-        "'QPropertyObserver::setSource': a template: a pattern and no "
-        "single function.")

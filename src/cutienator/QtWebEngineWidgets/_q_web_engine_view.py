@@ -95,11 +95,12 @@ class QWebEngineView(QWidget):
     removes a C++ QWebEngineView.
   - Qt's 'void QWebEngineView::findText(const QString &subString,
     QWebEnginePage::FindFlags options, const std::function<void (const
-    QWebEngineFindTextResult &)> &resultCallback)': takes a type Python has
-    no way to hand over yet.
+    QWebEngineFindTextResult &)> &resultCallback)': names 'std::function<void
+    (const QWebEngineFindTextResult &)>', which has no cute class yet.
   - Qt's 'void QWebEngineView::printToPdf(const std::function<void (const
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
-    QPageRanges &ranges)': takes a type Python has no way to hand over yet.
+    QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
+    which has no cute class yet.
   - Qt's 'QWebEngineViewPrivate *QWebEngineView::d_func()': gives
     'QWebEngineViewPrivate', which has no cute class yet.
   - Qt's 'const QWebEngineViewPrivate *QWebEngineView::d_func() const': gives
@@ -1197,7 +1198,7 @@ class QWebEngineView(QWidget):
 
   @overload(QContextMenuEvent)
   @overload(NoneType)
-  def contextMenuEvent(self, a0: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
     """
     Calls Qt's 'void QWebEngineView::contextMenuEvent(QContextMenuEvent
     *a0)'.
@@ -1208,7 +1209,7 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QContextMenuEvent]
+    event : Optional[QContextMenuEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1219,11 +1220,11 @@ class QWebEngineView(QWidget):
       ritual = (
           'ritual_own_ZN14QWebEngineView16contextMenuEventEP17QContextMenuE'
           'vent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, ev: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWebEngineView::event(QEvent *a0)'.
 
@@ -1232,7 +1233,7 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1240,11 +1241,11 @@ class QWebEngineView(QWidget):
     ritual = 'ritual_ZN14QWebEngineView5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QShowEvent)
   @overload(NoneType)
-  def showEvent(self, a0: Optional[QShowEvent]) -> None:
+  def showEvent(self, event: Optional[QShowEvent]) -> None:
     """
     Calls Qt's 'void QWebEngineView::showEvent(QShowEvent *a0)'.
 
@@ -1253,7 +1254,7 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QShowEvent]
+    event : Optional[QShowEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1261,11 +1262,11 @@ class QWebEngineView(QWidget):
     ritual = 'ritual_ZN14QWebEngineView9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView9showEventEP10QShowEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QHideEvent)
   @overload(NoneType)
-  def hideEvent(self, a0: Optional[QHideEvent]) -> None:
+  def hideEvent(self, event: Optional[QHideEvent]) -> None:
     """
     Calls Qt's 'void QWebEngineView::hideEvent(QHideEvent *a0)'.
 
@@ -1274,7 +1275,7 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QHideEvent]
+    event : Optional[QHideEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1282,11 +1283,11 @@ class QWebEngineView(QWidget):
     ritual = 'ritual_ZN14QWebEngineView9hideEventEP10QHideEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView9hideEventEP10QHideEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QCloseEvent)
   @overload(NoneType)
-  def closeEvent(self, a0: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
     """
     Calls Qt's 'void QWebEngineView::closeEvent(QCloseEvent *a0)'.
 
@@ -1295,7 +1296,7 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QCloseEvent]
+    event : Optional[QCloseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1303,7 +1304,7 @@ class QWebEngineView(QWidget):
     ritual = 'ritual_ZN14QWebEngineView10closeEventEP11QCloseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView10closeEventEP11QCloseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragEnterEvent)
   @overload(NoneType)
@@ -1397,12 +1398,13 @@ class QWebEngineView(QWidget):
     """
     Qt's 'void QWebEngineView::findText(const QString &subString,
     QWebEnginePage::FindFlags options, const std::function<void (const
-    QWebEngineFindTextResult &)> &resultCallback)': takes a type Python has
-    no way to hand over yet.
+    QWebEngineFindTextResult &)> &resultCallback)': names 'std::function<void
+    (const QWebEngineFindTextResult &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEngineView.findText' has no cute function yet. Qt's 'void "
         "QWebEngineView::findText(const QString &subString, "
         "QWebEnginePage::FindFlags options, const std::function<void (const "
-        "QWebEngineFindTextResult &)> &resultCallback)': takes a type "
-        "Python has no way to hand over yet.")
+        "QWebEngineFindTextResult &)> &resultCallback)': names "
+        "'std::function<void (const QWebEngineFindTextResult &)>', which "
+        "has no cute class yet.")

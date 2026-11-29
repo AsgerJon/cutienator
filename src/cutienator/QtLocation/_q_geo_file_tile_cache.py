@@ -267,6 +267,12 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoFileTileCache'
 
+  #  What C++ makes a QGeoFileTileCache of, unasked, where a
+  #  QGeoFileTileCache is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QGeoFileTileCache is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  A C++ QGeoFileTileCache Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

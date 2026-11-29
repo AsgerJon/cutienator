@@ -264,6 +264,12 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
           'ritual_cast_QDeclarativeGeoRouteQuery_QQmlParserStatus',
   }
 
+  #  What C++ makes a QDeclarativeGeoRouteQuery of, unasked, where a
+  #  QDeclarativeGeoRouteQuery is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QDeclarativeGeoRouteQuery is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoRouteRequest',)
+
   #  A C++ QDeclarativeGeoRouteQuery Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

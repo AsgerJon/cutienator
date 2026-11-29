@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QPointF, QRectF
   from . import QPolygon
 else:
@@ -43,7 +41,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPolygonF that has a ritual and that Python can call
-  so far, 10 names in all: 'translate', 'translated', 'toPolygon',
+  so far, 11 names in all: 'swap', 'translate', 'translated', 'toPolygon',
   'isClosed', 'boundingRect', 'containsPoint', 'united', 'intersected',
   'subtracted', 'intersects'. It can be made from Python, in 4 ways; see
   '__init__'.
@@ -53,8 +51,6 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QPolygonF::QPolygonF(QList<QPointF> &&v)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'void QPolygonF::swap(QPolygonF &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QVariant QPolygonF::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QPolygonF::~QPolygonF()': the destructor: Python removes its C++
@@ -71,8 +67,6 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPolygonF back gives a copy the ritual made for
     Python, in a new cute QPolygonF.
-  - Each name of Qt's QPolygonF that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,6 +428,25 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPolygonF) -> None:
+    """
+    Calls Qt's 'void QPolygonF::swap(QPolygonF &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#swap
+
+    Parameters
+    ----------
+
+    other : QPolygonF
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPolygonF::swap(QPolygonF &other)
+    self.uglySide.call(
+        'ritual_ZN9QPolygonF4swapERS_', self._addressOf(other),
+    )
+
   @overload(float, float)
   def translate(self, dx: float, dy: float) -> None:
     """
@@ -472,17 +485,6 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QPolygonF9translateERK7QPointF',
         self._valueOf(offset, 'QPointF'),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPolygonF::swap(QPolygonF &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPolygonF.swap' has no cute function yet. Qt's 'void "
-        "QPolygonF::swap(QPolygonF &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QPolygonF>': the list of QPolygonF, which 'QList[QPolygonF]'

@@ -140,6 +140,12 @@ class QQuickRow(QQuickBasePositioner):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRow'
 
+  #  What C++ makes a QQuickRow of, unasked, where a QQuickRow is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QQuickRow is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -215,7 +221,7 @@ class QQuickRow(QQuickBasePositioner):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.LayoutDirection)
-  def setLayoutDirection(self, a0: Qt.LayoutDirection) -> None:
+  def setLayoutDirection(self, layoutDirection: Qt.LayoutDirection) -> None:
     """
     Calls Qt's 'void QQuickRow::setLayoutDirection(Qt::LayoutDirection a0)'.
 
@@ -224,13 +230,13 @@ class QQuickRow(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    layoutDirection : Qt.LayoutDirection
       Passed on as its number.
     """
     #  void QQuickRow::setLayoutDirection(Qt::LayoutDirection a0)
     self.uglySide.call(
         'ritual_ZN9QQuickRow18setLayoutDirectionEN2Qt15LayoutDirectionE',
-        a0.value,
+        layoutDirection.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

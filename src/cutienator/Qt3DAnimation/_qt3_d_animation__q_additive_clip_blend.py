@@ -43,7 +43,7 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
   'additiveFactor', 'baseClip', 'additiveClip', 'setAdditiveFactor',
   'setBaseClip', 'setAdditiveClip', 'additiveFactorChanged',
   'baseClipChanged', 'additiveClipChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +55,6 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QAdditiveClipBlend::~QAdditiveClipBlend()': the
     destructor: Python never removes a C++ Qt3DAnimation::QAdditiveClipBlend.
-  - Qt's 'Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(
-    QAdditiveClipBlendPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QAdditiveClipBlendPrivate
     *Qt3DAnimation::QAdditiveClipBlend::d_func() const': takes in Python what
     'QAdditiveClipBlendPrivate *Qt3DAnimation::QAdditiveClipBlend::d_func()'
@@ -359,6 +356,42 @@ class QAdditiveClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QAdditiveClipBlend, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation18QAdditiveClipBlendC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DAnimation.QAdditiveClipBlendPrivate'])
+  @overload(WAIT['Qt3DAnimation.QAdditiveClipBlendPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DAnimation.QAdditiveClipBlendPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAdditiveClipBlendPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(
+    QAdditiveClipBlendPrivate &dd, Qt3DCore::QNode *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qadditiveclipblend.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAdditiveClipBlendPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(
+    #      QAdditiveClipBlendPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAdditiveClipBlend, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation18QAdditiveClipBlendC1ERNS_25QAdditiveClip'
+        'BlendPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

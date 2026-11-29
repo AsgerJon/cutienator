@@ -31,6 +31,7 @@ else:
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QByteArray = WAIT['QByteArray']
   QEvent = WAIT['QEvent']
+  QHeaderViewPrivate = WAIT['QHeaderViewPrivate']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
   QMouseEvent = WAIT['QMouseEvent']
@@ -91,7 +92,7 @@ class QHeaderView(QAbstractItemView):
   'updateGeometries', 'scrollContentsBy', 'rowsInserted', 'visualRect',
   'scrollTo', 'indexAt', 'isIndexHidden', 'setSelection',
   'visualRegionForSelection', 'initStyleOptionForIndex', 'initStyleOption',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +103,9 @@ class QHeaderView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHeaderView::~QHeaderView()': the destructor: Python never removes
     a C++ QHeaderView.
-  - Qt's 'QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
-    orientation, QWidget *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QHeaderView::dataChanged(const QModelIndex &topLeft, const
-    QModelIndex &bottomRight, const QList<int> &roles)': takes a type Python
-    has no way to hand over yet.
+    QModelIndex &bottomRight, const QList<int> &roles)': names 'QList<int>',
+    which has no cute class yet.
   - Qt's 'QModelIndex QHeaderView::moveCursor(CursorAction a0,
     Qt::KeyboardModifiers a1)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -1493,6 +1491,44 @@ class QHeaderView(QAbstractItemView):
     self._noteCreation(QHeaderView, lambda: Rituals.call(
         'ritual_ZN11QHeaderViewC1EN2Qt11OrientationEP7QWidget',
         orientation.value, self._addressOf(parent),
+    ))
+
+  @overload(QHeaderViewPrivate, Qt.Orientation)
+  @overload(QHeaderViewPrivate, Qt.Orientation, QWidget)
+  @overload(QHeaderViewPrivate, Qt.Orientation, NoneType)
+  def __init__(
+      self,
+      dd: QHeaderViewPrivate,
+      orientation: Qt.Orientation,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
+    orientation, QWidget *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qheaderview.html#QHeaderView
+
+    Parameters
+    ----------
+
+    dd : QHeaderViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QHeaderView::QHeaderView(QHeaderViewPrivate &dd, Qt::Orientation
+    #      orientation, QWidget *parent)
+    self._noteCreation(QHeaderView, lambda: Rituals.call(
+        'ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7'
+        'QWidget',
+        self._addressOf(dd), orientation.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

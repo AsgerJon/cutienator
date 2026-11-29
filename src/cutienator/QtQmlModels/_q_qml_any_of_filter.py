@@ -176,9 +176,9 @@ class QQmlAnyOfFilter(QQmlCompositeFilterBase):
   @overload(int, QModelIndex, NoneType)
   def filterAcceptsRowInternal(
       self,
-      a0: int,
-      a1: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      row: int,
+      sourceParent: QModelIndex,
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlAnyOfFilter::filterAcceptsRowInternal(int a0, const
@@ -190,14 +190,14 @@ class QQmlAnyOfFilter(QQmlCompositeFilterBase):
     Parameters
     ----------
 
-    a0 : int
+    row : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -211,16 +211,17 @@ class QQmlAnyOfFilter(QQmlCompositeFilterBase):
           'ritual_own_ZNK15QQmlAnyOfFilter24filterAcceptsRowInternalEiRK11Q'
           'ModelIndexPK24QQmlSortFilterProxyModel')
     return self.uglySide.call(
-        ritual, a0, self._valueOf(a1), self._addressOf(a2),
+        ritual,
+        row, self._valueOf(sourceParent), self._addressOf(proxyModel),
     )
 
   @overload(int, QModelIndex, QQmlSortFilterProxyModel)
   @overload(int, QModelIndex, NoneType)
   def filterAcceptsColumnInternal(
       self,
-      a0: int,
-      a1: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      column: int,
+      sourceParent: QModelIndex,
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlAnyOfFilter::filterAcceptsColumnInternal(int a0,
@@ -232,14 +233,14 @@ class QQmlAnyOfFilter(QQmlCompositeFilterBase):
     Parameters
     ----------
 
-    a0 : int
+    column : int
       Passed on as it is.
 
-    a1 : QModelIndex
+    sourceParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -253,7 +254,8 @@ class QQmlAnyOfFilter(QQmlCompositeFilterBase):
           'ritual_own_ZNK15QQmlAnyOfFilter27filterAcceptsColumnInternalEiRK'
           '11QModelIndexPK24QQmlSortFilterProxyModel')
     return self.uglySide.call(
-        ritual, a0, self._valueOf(a1), self._addressOf(a2),
+        ritual,
+        column, self._valueOf(sourceParent), self._addressOf(proxyModel),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@ QQmlPrivate::AOTCompiledContext binding of the Qt C++
 #  QtQml/qqmlprivate.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,9 +17,10 @@ from ..occult import Rituals
 from . import QQmlPrivate, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QDateTime, QMetaObject, QMetaType, QObject, QVariant
+  from ..QtCore import QDateTime, QLoggingCategory, QMetaObject, QMetaType
+  from ..QtCore import QObject, QVariant
   from . import QJSPrimitiveValue, QJSValue, QQmlEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,19 +51,20 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPrivate::AOTCompiledContext that has a ritual
-  and that Python can call so far, 34 names in all: 'thisObject',
+  and that Python can call so far, 35 names in all: 'thisObject',
   'qmlEngine', 'jsMetaType', 'setInstructionPointer', 'setLocals',
   'setReturnValueUndefined', 'mark', 'captureLookup',
   'captureQmlContextPropertyLookup', 'captureTranslation',
   'translationContext', 'lookupResultMetaType', 'javaScriptGlobalProperty',
-  'constructDateTime', 'initCallQmlContextPropertyLookup',
-  'initLoadContextIdLookup', 'initCallObjectPropertyLookup',
-  'initCallObjectPropertyLookupAsVariant', 'initLoadGlobalLookup',
-  'initLoadScopeObjectPropertyLookup', 'initLoadSingletonLookup',
-  'initLoadAttachedLookup', 'initLoadTypeLookup', 'initGetObjectLookup',
-  'initGetObjectLookupAsVariant', 'initGetValueLookup', 'initGetEnumLookup',
-  'initSetObjectLookup', 'initSetObjectLookupAsVariant',
-  'initSetValueLookup', 'initSetValueLookupAsVariant', 'initCallValueLookup',
+  'resolveLoggingCategory', 'constructDateTime',
+  'initCallQmlContextPropertyLookup', 'initLoadContextIdLookup',
+  'initCallObjectPropertyLookup', 'initCallObjectPropertyLookupAsVariant',
+  'initLoadGlobalLookup', 'initLoadScopeObjectPropertyLookup',
+  'initLoadSingletonLookup', 'initLoadAttachedLookup', 'initLoadTypeLookup',
+  'initGetObjectLookup', 'initGetObjectLookupAsVariant',
+  'initGetValueLookup', 'initGetEnumLookup', 'initSetObjectLookup',
+  'initSetObjectLookupAsVariant', 'initSetValueLookup',
+  'initSetValueLookupAsVariant', 'initCallValueLookup',
   'setObjectImplicitDestructible', 'setImplicitDestructible'. None can be
   made from Python: one comes out of a function of another class that gives
   one back.
@@ -72,9 +75,6 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlPrivate::AOTCompiledContext::storeNameSloppy(uint
     nameIndex, void *value, QMetaType type) const': names 'void', which has
     no cute class yet.
-  - Qt's 'const QLoggingCategory
-    *QQmlPrivate::AOTCompiledContext::resolveLoggingCategory(QObject
-    *wrapper, bool *ok) const': takes a number to change where it is.
   - Qt's 'void QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType
     type, const QString &message, const QLoggingCategory *loggingCategory)
     const': names the enum 'QtMsgType', whose class cannot be named here.
@@ -156,11 +156,10 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     'getObjectLookup', 'getValueLookup', 'loadAttachedLookup',
     'loadContextIdLookup', 'loadGlobalLookup',
     'loadScopeObjectPropertyLookup', 'loadSingletonLookup', 'loadTypeLookup',
-    'resolveLoggingCategory', 'setObjectLookup', 'setValueLookup',
-    'storeNameSloppy', 'writeBackObjectLookup',
-    'writeBackScopeObjectPropertyLookup', 'writeBackValueLookup',
-    'writeToConsole', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'setObjectLookup', 'setValueLookup', 'storeNameSloppy',
+    'writeBackObjectLookup', 'writeBackScopeObjectPropertyLookup',
+    'writeBackValueLookup', 'writeToConsole', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,6 +463,47 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     )
     from . import QJSValue
     return QJSValue._cuteOwning(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def resolveLoggingCategory(
+      self,
+      wrapper: Optional[QObject],
+  ) -> Tuple[Optional[QLoggingCategory], bool]:
+    """
+    Calls Qt's 'const QLoggingCategory
+    *QQmlPrivate::AOTCompiledContext::resolveLoggingCategory(QObject
+    *wrapper, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    wrapper : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[Optional[QLoggingCategory], bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'ok'.
+    """
+    #  const QLoggingCategory
+    #      *QQmlPrivate::AOTCompiledContext::resolveLoggingCategory(QObject
+    #      *wrapper, bool *ok) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext22resolveLoggingCategor'
+        'yEP7QObjectPb',
+        self._addressOf(wrapper, 'QObject'), ctypes.addressof(ok),
+    )
+    from ..QtCore import QLoggingCategory
+    given = QLoggingCategory._cuteAt(address)
+    return given, ok.value
 
   @overload(float)
   def constructDateTime(self, timestamp: float) -> QDateTime:
@@ -1584,19 +1624,6 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
         "function yet. Qt's 'bool "
         "QQmlPrivate::AOTCompiledContext::loadTypeLookup(uint index, void "
         "*target) const': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def resolveLoggingCategory(*__, **_) -> Never:
-    """
-    Qt's 'const QLoggingCategory
-    *QQmlPrivate::AOTCompiledContext::resolveLoggingCategory(QObject
-    *wrapper, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.resolveLoggingCategory' has no "
-        "cute function yet. Qt's 'const QLoggingCategory "
-        "*QQmlPrivate::AOTCompiledContext::resolveLoggingCategory(QObject "
-        "*wrapper, bool *ok) const': takes a number to change where it is.")
 
   @staticmethod
   def setObjectLookup(*__, **_) -> Never:

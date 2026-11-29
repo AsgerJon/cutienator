@@ -15,10 +15,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QJsonObject, QUrlQuery
+  from . import QGeoRouteSegment
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGeoRouteSegment = WAIT['QGeoRouteSegment']
+  QJsonObject = WAIT['QJsonObject']
+  QUrlQuery = WAIT['QUrlQuery']
 
 
 class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
@@ -29,9 +41,10 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGeoRouteParserOsrmV5Extension yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Every function of Qt's QGeoRouteParserOsrmV5Extension that has a ritual and
+  that Python can call so far, 2 names in all: 'updateQuery',
+  'updateSegment'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,11 +52,6 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoRouteParserOsrmV5Extension::~QGeoRouteParserOsrmV5Extension()':
     the destructor: Python never removes a C++
     QGeoRouteParserOsrmV5Extension.
-  - Qt's 'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment
-    &segment, const QJsonObject &step, const QJsonObject &maneuver) const':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -64,8 +72,8 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGeoRouteParserOsrmV5Extension.
   - Each name of Qt's QGeoRouteParserOsrmV5Extension that has no cute
-    function yet, '__init__', 'updateQuery', 'updateSegment', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,28 +167,66 @@ class QGeoRouteParserOsrmV5Extension(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def updateQuery(*__, **_) -> Never:
+  @overload(QUrlQuery)
+  def updateQuery(self, query: QUrlQuery) -> None:
     """
-    Qt's 'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteParserOsrmV5Extension.updateQuery' has no cute function "
-        "yet. Qt's 'void "
-        "QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query) "
-        "const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery
+    &query) const'.
 
-  @staticmethod
-  def updateSegment(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html#updateQuery
+
+    Parameters
+    ----------
+
+    query : QUrlQuery
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment
-    &segment, const QJsonObject &step, const QJsonObject &maneuver) const':
-    takes a type Python has no way to hand over yet.
+    #  void QGeoRouteParserOsrmV5Extension::updateQuery(QUrlQuery &query)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK30QGeoRouteParserOsrmV5Extension11updateQueryER9QUrlQuer'
+        'y',
+        self._addressOf(query),
+    )
+
+  @overload(QGeoRouteSegment, QJsonObject, QJsonObject)
+  def updateSegment(
+      self,
+      segment: QGeoRouteSegment,
+      step: QJsonObject,
+      maneuver: QJsonObject,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QGeoRouteParserOsrmV5Extension.updateSegment' has no cute "
-        "function yet. Qt's 'void "
-        "QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment "
-        "&segment, const QJsonObject &step, const QJsonObject &maneuver) "
-        "const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void
+    QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment &segment,
+    const QJsonObject &step, const QJsonObject &maneuver) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparserosrmv5extension.html#updateSegment
+
+    Parameters
+    ----------
+
+    segment : QGeoRouteSegment
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    step : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+
+    maneuver : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+    """
+    #  void QGeoRouteParserOsrmV5Extension::updateSegment(QGeoRouteSegment
+    #      &segment, const QJsonObject &step, const QJsonObject &maneuver)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK30QGeoRouteParserOsrmV5Extension13updateSegmentER16QGeoR'
+        'outeSegmentRK11QJsonObjectS4_',
+        self._addressOf(segment), self._valueOf(step),
+        self._valueOf(maneuver),
+    )

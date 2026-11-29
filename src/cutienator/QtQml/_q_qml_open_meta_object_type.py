@@ -23,13 +23,14 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject
+  from ..QtCore import QByteArray, QMetaObject, QMetaPropertyBuilder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QMetaObject = WAIT['QMetaObject']
+  QMetaPropertyBuilder = WAIT['QMetaPropertyBuilder']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,9 +46,10 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlOpenMetaObjectType that has a ritual and that
-  Python can call so far, 6 names in all: 'createProperties',
+  Python can call so far, 7 names in all: 'createProperties',
   'createProperty', 'propertyOffset', 'signalOffset', 'propertyCount',
-  'propertyName'. It can be made from Python, in 1 way; see '__init__'.
+  'propertyName', 'propertyCreated'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +58,6 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QQmlOpenMetaObjectType.
   - Qt's 'QQmlPropertyCache::Ptr QQmlOpenMetaObjectType::cache() const':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQmlOpenMetaObjectType::propertyCreated(int a0,
-    QMetaPropertyBuilder &a1)': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -72,8 +71,8 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlOpenMetaObjectType.
   - Each name of Qt's QQmlOpenMetaObjectType that has no cute function yet,
-    'cache', 'propertyCreated', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'cache', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +86,12 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlOpenMetaObjectType'
+
+  #  What C++ makes a QQmlOpenMetaObjectType of, unasked, where a
+  #  QQmlOpenMetaObjectType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlOpenMetaObjectType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMetaObject',)
 
   #  Fallback Variables
 
@@ -137,7 +142,7 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def propertyName(self, a0: int) -> QByteArray:
+  def propertyName(self, idx: int) -> QByteArray:
     """
     Calls Qt's 'QByteArray QQmlOpenMetaObjectType::propertyName(int a0)
     const'.
@@ -148,7 +153,7 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
 
     Returns
@@ -159,7 +164,7 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QQmlOpenMetaObjectType::propertyName(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK22QQmlOpenMetaObjectType12propertyNameEi', a0,
+        'ritual_ZNK22QQmlOpenMetaObjectType12propertyNameEi', idx,
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
@@ -272,6 +277,33 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
         self._valueOf(name),
     )
 
+  @overload(int, QMetaPropertyBuilder)
+  def propertyCreated(self, id: int, builder: QMetaPropertyBuilder) -> None:
+    """
+    Calls Qt's 'void QQmlOpenMetaObjectType::propertyCreated(int a0,
+    QMetaPropertyBuilder &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlopenmetaobjecttype.html#propertyCreated
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    builder : QMetaPropertyBuilder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlOpenMetaObjectType::propertyCreated(int a0,
+    #      QMetaPropertyBuilder &a1)
+    self.uglySide.call(
+        'ritual_ZN22QQmlOpenMetaObjectType15propertyCreatedEiR20QMetaProper'
+        'tyBuilder',
+        id, self._addressOf(builder),
+    )
+
   @staticmethod
   def cache(*__, **_) -> Never:
     """
@@ -282,16 +314,3 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
         "'QQmlOpenMetaObjectType.cache' has no cute function yet. Qt's "
         "'QQmlPropertyCache::Ptr QQmlOpenMetaObjectType::cache() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def propertyCreated(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlOpenMetaObjectType::propertyCreated(int a0,
-    QMetaPropertyBuilder &a1)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlOpenMetaObjectType.propertyCreated' has no cute function yet. "
-        "Qt's 'void QQmlOpenMetaObjectType::propertyCreated(int a0, "
-        "QMetaPropertyBuilder &a1)': takes a type Python has no way to hand "
-        "over yet.")

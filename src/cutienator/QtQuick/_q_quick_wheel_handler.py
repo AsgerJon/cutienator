@@ -25,12 +25,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QTimerEvent
-  from ..QtGui import QPointerEvent
+  from ..QtGui import QEventPoint, QPointerEvent
   from . import QQuickItem, QQuickWheelEvent, QQuickWheelHandlerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEventPoint = WAIT['QEventPoint']
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
   QQuickWheelEvent = WAIT['QQuickWheelEvent']
@@ -54,7 +55,7 @@ class QQuickWheelHandler(QQuickSinglePointHandler):
   -----------
 
   Every function of Qt's QQuickWheelHandler that has a ritual and that Python
-  can call so far, 35 names in all: 'metaObject', 'tr', 'orientation',
+  can call so far, 36 names in all: 'metaObject', 'tr', 'orientation',
   'setOrientation', 'isInvertible', 'setInvertible', 'activeTimeout',
   'setActiveTimeout', 'rotation', 'setRotation', 'rotationScale',
   'setRotationScale', 'property', 'setProperty', 'targetScaleMultiplier',
@@ -63,9 +64,9 @@ class QQuickWheelHandler(QQuickSinglePointHandler):
   'orientationChanged', 'invertibleChanged', 'activeTimeoutChanged',
   'rotationChanged', 'rotationScaleChanged', 'propertyChanged',
   'targetScaleMultiplierChanged', 'targetTransformAroundCursorChanged',
-  'blockingChanged', 'wantsPointerEvent', 'onTargetChanged',
-  'onActiveChanged', 'timerEvent', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'blockingChanged', 'wantsPointerEvent', 'handleEventPoint',
+  'onTargetChanged', 'onActiveChanged', 'timerEvent', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +75,6 @@ class QQuickWheelHandler(QQuickSinglePointHandler):
     own inner workings.
   - Qt's 'int QQuickWheelHandler::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickWheelHandler::handleEventPoint(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickWheelHandlerPrivate *QQuickWheelHandler::d_func()
     const': takes in Python what 'QQuickWheelHandlerPrivate
     *QQuickWheelHandler::d_func()' takes.
@@ -693,6 +692,39 @@ class QQuickWheelHandler(QQuickSinglePointHandler):
           'ritual_own_ZN18QQuickWheelHandler17wantsPointerEventEP13QPointer'
           'Event')
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickWheelHandler::handleEventPoint(QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwheelhandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickWheelHandler::handleEventPoint(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN18QQuickWheelHandler16handleEventPointEP13QPointerEventR1'
+        '1QEventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)

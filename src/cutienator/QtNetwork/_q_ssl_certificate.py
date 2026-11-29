@@ -48,7 +48,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslCertificate that has a ritual and that Python
-  can call so far, 27 names in all: '__eq__', '__ne__', 'isNull',
+  can call so far, 28 names in all: 'swap', '__eq__', '__ne__', 'isNull',
   'isBlacklisted', 'isSelfSigned', 'clear', 'version', 'serialNumber',
   'digest', 'issuerInfo', 'subjectInfo', 'issuerDisplayName',
   'subjectDisplayName', 'subjectInfoAttributes', 'issuerInfoAttributes',
@@ -67,8 +67,6 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QSslCertificate &QSslCertificate::operator=(const QSslCertificate
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QSslCertificate::swap(QSslCertificate &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
     QSslCertificate::subjectAlternativeNames() const': gives a type Python
     has no way to take yet.
@@ -92,8 +90,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   - A function giving a QSslCertificate back gives a copy the ritual made for
     Python, in a new cute QSslCertificate.
   - Each name of Qt's QSslCertificate that has no cute function yet,
-    'handle', 'importPkcs12', 'subjectAlternativeNames', 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'handle', 'importPkcs12', 'subjectAlternativeNames', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSslCertificate, each a class in here as in
@@ -953,6 +951,25 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSslCertificate) -> None:
+    """
+    Calls Qt's 'void QSslCertificate::swap(QSslCertificate &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslcertificate.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslCertificate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSslCertificate::swap(QSslCertificate &other)
+    self.uglySide.call(
+        'ritual_ZN15QSslCertificate4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QSslCertificate::clear()'.
@@ -1000,17 +1017,6 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString> "
         "QSslCertificate::subjectAlternativeNames() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSslCertificate::swap(QSslCertificate &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSslCertificate.swap' has no cute function yet. Qt's 'void "
-        "QSslCertificate::swap(QSslCertificate &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QSslCertificate>': the list of QSslCertificate, which

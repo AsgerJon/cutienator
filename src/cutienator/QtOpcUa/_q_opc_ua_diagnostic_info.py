@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
@@ -33,14 +33,15 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaDiagnosticInfo that has a ritual and that
-  Python can call so far, 30 names in all: 'symbolicId', 'setSymbolicId',
-  'hasSymbolicId', 'setHasSymbolicId', 'namespaceUri', 'setNamespaceUri',
-  'hasNamespaceUri', 'setHasNamespaceUri', 'locale', 'setLocale',
-  'hasLocale', 'setHasLocale', 'localizedText', 'setLocalizedText',
-  'hasLocalizedText', 'setHasLocalizedText', 'additionalInfo',
-  'setAdditionalInfo', 'hasAdditionalInfo', 'setHasAdditionalInfo',
-  'innerStatusCode', 'setInnerStatusCode', 'hasInnerStatusCode',
-  'setHasInnerStatusCode', 'innerDiagnosticInfo', 'setInnerDiagnosticInfo',
+  Python can call so far, 32 names in all: 'swap', 'symbolicId',
+  'setSymbolicId', 'hasSymbolicId', 'setHasSymbolicId', 'namespaceUri',
+  'setNamespaceUri', 'hasNamespaceUri', 'setHasNamespaceUri', 'locale',
+  'setLocale', 'hasLocale', 'setHasLocale', 'localizedText',
+  'setLocalizedText', 'hasLocalizedText', 'setHasLocalizedText',
+  'additionalInfo', 'setAdditionalInfo', 'hasAdditionalInfo',
+  'setHasAdditionalInfo', 'innerStatusCode', 'setInnerStatusCode',
+  'hasInnerStatusCode', 'setHasInnerStatusCode', 'innerDiagnosticInfo',
+  'innerDiagnosticInfoRef', 'setInnerDiagnosticInfo',
   'hasInnerDiagnosticInfo', 'setHasInnerDiagnosticInfo', '__eq__', '__ne__'.
   It can be made from Python, in 2 ways; see '__init__'.
 
@@ -55,16 +56,11 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaDiagnosticInfo &QOpcUaDiagnosticInfo::operator=(const
     QOpcUaDiagnosticInfo &rhs)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'void QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaDiagnosticInfo
     &QOpcUaDiagnosticInfo::operator=(QOpcUaDiagnosticInfo &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QOpcUaDiagnosticInfo::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'QOpcUaDiagnosticInfo
-    &QOpcUaDiagnosticInfo::innerDiagnosticInfoRef()': gives a type Python has
-    no way to take yet.
 
   What to expect
   --------------
@@ -78,9 +74,6 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaDiagnosticInfo back gives a copy the ritual
     made for Python, in a new cute QOpcUaDiagnosticInfo.
-  - Each name of Qt's QOpcUaDiagnosticInfo that has no cute function yet,
-    'innerDiagnosticInfoRef', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,26 +738,43 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def innerDiagnosticInfoRef(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QOpcUaDiagnosticInfo) -> None:
     """
-    Qt's 'QOpcUaDiagnosticInfo
-    &QOpcUaDiagnosticInfo::innerDiagnosticInfoRef()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaDiagnosticInfo.innerDiagnosticInfoRef' has no cute function "
-        "yet. Qt's 'QOpcUaDiagnosticInfo "
-        "&QOpcUaDiagnosticInfo::innerDiagnosticInfoRef()': gives a type "
-        "Python has no way to take yet.")
+    Calls Qt's 'void QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo
+    &other)'.
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qopcuadiagnosticinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaDiagnosticInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo &other)':
-    takes a type Python has no way to hand over yet.
+    #  void QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo &other)
+    self.uglySide.call(
+        'ritual_ZN20QOpcUaDiagnosticInfo4swapERS_', self._addressOf(other),
+    )
+
+  def innerDiagnosticInfoRef(self) -> Optional[QOpcUaDiagnosticInfo]:
     """
-    raise NotImplementedError(
-        "'QOpcUaDiagnosticInfo.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo &other)': takes a "
-        "type Python has no way to hand over yet.")
+    Calls Qt's 'QOpcUaDiagnosticInfo
+    &QOpcUaDiagnosticInfo::innerDiagnosticInfoRef()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuadiagnosticinfo.html#innerDiagnosticInfoRef
+
+    Returns
+    -------
+
+    Optional[QOpcUaDiagnosticInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaDiagnosticInfo &QOpcUaDiagnosticInfo::innerDiagnosticInfoRef()
+    address = self.uglySide.call(
+        'ritual_ZN20QOpcUaDiagnosticInfo22innerDiagnosticInfoRefEv',
+    )
+    return QOpcUaDiagnosticInfo._cuteAt(address)

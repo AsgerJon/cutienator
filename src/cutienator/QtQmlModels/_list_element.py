@@ -106,6 +106,12 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ListElement'
 
+  #  What C++ makes a ListElement of, unasked, where a ListElement is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a ListElement is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~ListElement()'. Naming it makes this a value class: Python owns
   #  every C++ ListElement behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11ListElementD1Ev'

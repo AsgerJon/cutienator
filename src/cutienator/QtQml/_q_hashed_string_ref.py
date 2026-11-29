@@ -95,6 +95,12 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHashedStringRef'
 
+  #  What C++ makes a QHashedStringRef of, unasked, where a QHashedStringRef
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QHashedStringRef is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str', 'QHashedString',)
+
   #  Qt's '~QHashedStringRef()'. Naming it makes this a value class: Python
   #  owns every C++ QHashedStringRef behind a cute one, and removes it by
   #  this ritual.
@@ -164,7 +170,7 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     return QChar._cuteAt(address)
 
   @overload(str)
-  def startsWith(self, a0: str) -> bool:
+  def startsWith(self, s: str) -> bool:
     """
     Calls Qt's 'bool QHashedStringRef::startsWith(const QString &a0) const'.
 
@@ -173,16 +179,16 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QHashedStringRef::startsWith(const QString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK16QHashedStringRef10startsWithERK7QString', a0,
+        'ritual_ZNK16QHashedStringRef10startsWithERK7QString', s,
     )
 
   @overload(str)
-  def endsWith(self, a0: str) -> bool:
+  def endsWith(self, s: str) -> bool:
     """
     Calls Qt's 'bool QHashedStringRef::endsWith(const QString &a0) const'.
 
@@ -191,17 +197,17 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QHashedStringRef::endsWith(const QString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK16QHashedStringRef8endsWithERK7QString', a0,
+        'ritual_ZNK16QHashedStringRef8endsWithERK7QString', s,
     )
 
   @overload(QChar)
   @overload(QChar, int)
-  def indexOf(self, a0: QChar, from_: int = 0) -> int:
+  def indexOf(self, c: QChar, from_: int = 0) -> int:
     """
     Calls Qt's 'int QHashedStringRef::indexOf(const QChar &a0, int from)
     const'.
@@ -211,7 +217,7 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar
+    c : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
 
     from_ : int
@@ -220,11 +226,11 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     #  int QHashedStringRef::indexOf(const QChar &a0, int from) const
     return self.uglySide.call(
         'ritual_ZNK16QHashedStringRef7indexOfERK5QChari',
-        self._valueOf(a0), from_,
+        self._valueOf(c), from_,
     )
 
   @overload(int, int)
-  def mid(self, a0: int, a1: int) -> QHashedStringRef:
+  def mid(self, offset: int, length: int) -> QHashedStringRef:
     """
     Calls Qt's 'QHashedStringRef QHashedStringRef::mid(int a0, int a1)
     const'.
@@ -234,10 +240,10 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
 
-    a1 : int
+    length : int
       Passed on as it is.
 
     Returns
@@ -249,7 +255,7 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef QHashedStringRef::mid(int a0, int a1) const
     address = self.uglySide.call(
-        'ritual_ZNK16QHashedStringRef3midEii', a0, a1,
+        'ritual_ZNK16QHashedStringRef3midEii', offset, length,
     )
     return QHashedStringRef._cuteOwning(address)
 

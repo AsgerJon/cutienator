@@ -18,15 +18,21 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaType, QVariant
-  from . import QDBusArgumentPrivate
+  from ..QtCore import QByteArray, QMetaType, QVariant
+  from . import QDBusArgumentPrivate, QDBusObjectPath, QDBusSignature
+  from . import QDBusUnixFileDescriptor, QDBusVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QDBusArgumentPrivate = WAIT['QDBusArgumentPrivate']
+  QDBusObjectPath = WAIT['QDBusObjectPath']
+  QDBusSignature = WAIT['QDBusSignature']
+  QDBusUnixFileDescriptor = WAIT['QDBusUnixFileDescriptor']
+  QDBusVariant = WAIT['QDBusVariant']
   QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
 
@@ -48,10 +54,11 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusArgument that has a ritual and that Python can
-  call so far, 13 names in all: 'beginStructure', 'endStructure',
-  'beginArray', 'endArray', 'beginMap', 'endMap', 'beginMapEntry',
-  'endMapEntry', 'appendVariant', 'currentSignature', 'currentType', 'atEnd',
-  'asVariant'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 16 names in all: 'swap', '__lshift__', 'beginStructure',
+  'endStructure', 'beginArray', 'endArray', 'beginMap', 'endMap',
+  'beginMapEntry', 'endMapEntry', 'appendVariant', 'currentSignature',
+  'currentType', '__rshift__', 'atEnd', 'asVariant'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,74 +71,40 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusArgument::~QDBusArgument()': the destructor: Python removes
     its C++ QDBusArgument by it, and has no other use for it.
-  - Qt's 'void QDBusArgument::swap(QDBusArgument &other)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(uchar arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(bool arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(short arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(ushort arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(int arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(uint arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qlonglong arg)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qulonglong arg)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(double arg)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QString &arg)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QDBusVariant &arg)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QDBusObjectPath
-    &arg)': gives a type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QDBusSignature
-    &arg)': gives a type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const
-    QDBusUnixFileDescriptor &arg)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QStringList &arg)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QDBusArgument &QDBusArgument::operator<<(const QByteArray &arg)':
-    gives a type Python has no way to take yet.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(short arg)': takes in
+    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(ushort arg)': takes in
+    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(int arg)': takes in Python
+    what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(uint arg)': takes in
+    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qlonglong arg)': takes in
+    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
+  - Qt's 'QDBusArgument &QDBusArgument::operator<<(qulonglong arg)': takes in
+    Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uchar &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(bool &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(short &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(ushort &arg) const':
-    takes a number to change where it is.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(int &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
+  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(int &arg) const': an
+    operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uint &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qlonglong &arg)
-    const': takes a number to change where it is.
+    const': an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qulonglong &arg)
-    const': takes a number to change where it is.
+    const': an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(double &arg) const':
-    takes a number to change where it is.
+    an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QString &arg)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusVariant &arg)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusObjectPath
-    &arg) const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusSignature &arg)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QDBusArgument
-    &QDBusArgument::operator>>(QDBusUnixFileDescriptor &arg) const': takes a
-    type Python has no way to hand over yet.
+    const': an operator taking a number or text to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QStringList &arg)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QByteArray &arg)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QStringList', which has no cute class yet.
   - Qt's 'void QDBusArgument::beginStructure() const': takes in Python what
     'void QDBusArgument::beginStructure()' takes.
   - Qt's 'void QDBusArgument::endStructure() const': takes in Python what
@@ -157,9 +130,6 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusArgument back gives a copy the ritual made for
     Python, in a new cute QDBusArgument.
-  - Each name of Qt's QDBusArgument that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QDBusArgument, each a class in here as in
@@ -190,6 +160,12 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusArgument'
+
+  #  What C++ makes a QDBusArgument of, unasked, where a QDBusArgument is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDBusArgument is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDBusArgumentPrivate',)
 
   #  Qt's '~QDBusArgument()'. Naming it makes this a value class: Python owns
   #  every C++ QDBusArgument behind a cute one, and removes it by this
@@ -283,6 +259,439 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  def __lshift__(self, arg: int) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(uchar arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(uchar arg)
+    address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEh', arg)
+    return QDBusArgument._cuteAt(address)
+
+  @overload(bool)
+  def __lshift__(self, arg: bool) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(bool arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(bool arg)
+    address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEb', arg)
+    return QDBusArgument._cuteAt(address)
+
+  @overload(float)
+  def __lshift__(self, arg: float) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(double arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(double arg)
+    address = self.uglySide.call('ritual_ZN13QDBusArgumentlsEd', arg)
+    return QDBusArgument._cuteAt(address)
+
+  @overload(str)
+  def __lshift__(self, arg: str) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const QString
+    &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QString &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK7QString', arg,
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QDBusVariant)
+  def __lshift__(self, arg: QDBusVariant) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const QDBusVariant
+    &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QDBusVariant
+      Passed on as a value: Qt reads the C++ QDBusVariant, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QDBusVariant &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK12QDBusVariant', self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QDBusObjectPath)
+  def __lshift__(self, arg: QDBusObjectPath) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const
+    QDBusObjectPath &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QDBusObjectPath
+      Passed on as a value: Qt reads the C++ QDBusObjectPath, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QDBusObjectPath &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK15QDBusObjectPath', self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QDBusSignature)
+  def __lshift__(self, arg: QDBusSignature) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const QDBusSignature
+    &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QDBusSignature
+      Passed on as a value: Qt reads the C++ QDBusSignature, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QDBusSignature &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK14QDBusSignature', self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QDBusUnixFileDescriptor)
+  def __lshift__(
+      self,
+      arg: QDBusUnixFileDescriptor,
+  ) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const
+    QDBusUnixFileDescriptor &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QDBusUnixFileDescriptor
+      Passed on as a value: Qt reads the C++ QDBusUnixFileDescriptor, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QDBusUnixFileDescriptor
+    #      &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK23QDBusUnixFileDescriptor',
+        self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QStringList)
+  def __lshift__(self, arg: QStringList) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const QStringList
+    &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QStringList &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK5QListI7QStringE', self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload(QByteArray)
+  def __lshift__(self, arg: QByteArray) -> Optional[QDBusArgument]:
+    """
+    Calls Qt's 'QDBusArgument &QDBusArgument::operator<<(const QByteArray
+    &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QDBusArgument]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusArgument &QDBusArgument::operator<<(const QByteArray &arg)
+    address = self.uglySide.call(
+        'ritual_ZN13QDBusArgumentlsERK10QByteArray', self._valueOf(arg),
+    )
+    return QDBusArgument._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDBusVariant)
+  def __rshift__(self, arg: QDBusVariant) -> QDBusArgument:
+    """
+    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusVariant
+    &arg) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
+
+    Parameters
+    ----------
+
+    arg : QDBusVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDBusArgument
+      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+    """
+    #  const QDBusArgument &QDBusArgument::operator>>(QDBusVariant &arg)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13QDBusArgumentrsER12QDBusVariant', self._addressOf(arg),
+    )
+    return QDBusArgument._cuteOwning(address)
+
+  @overload(QDBusObjectPath)
+  def __rshift__(self, arg: QDBusObjectPath) -> QDBusArgument:
+    """
+    Calls Qt's 'const QDBusArgument
+    &QDBusArgument::operator>>(QDBusObjectPath &arg) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
+
+    Parameters
+    ----------
+
+    arg : QDBusObjectPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDBusArgument
+      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+    """
+    #  const QDBusArgument &QDBusArgument::operator>>(QDBusObjectPath &arg)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13QDBusArgumentrsER15QDBusObjectPath',
+        self._addressOf(arg),
+    )
+    return QDBusArgument._cuteOwning(address)
+
+  @overload(QDBusSignature)
+  def __rshift__(self, arg: QDBusSignature) -> QDBusArgument:
+    """
+    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QDBusSignature
+    &arg) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
+
+    Parameters
+    ----------
+
+    arg : QDBusSignature
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDBusArgument
+      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+    """
+    #  const QDBusArgument &QDBusArgument::operator>>(QDBusSignature &arg)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13QDBusArgumentrsER14QDBusSignature',
+        self._addressOf(arg),
+    )
+    return QDBusArgument._cuteOwning(address)
+
+  @overload(QDBusUnixFileDescriptor)
+  def __rshift__(self, arg: QDBusUnixFileDescriptor) -> QDBusArgument:
+    """
+    Calls Qt's 'const QDBusArgument
+    &QDBusArgument::operator>>(QDBusUnixFileDescriptor &arg) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
+
+    Parameters
+    ----------
+
+    arg : QDBusUnixFileDescriptor
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDBusArgument
+      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+    """
+    #  const QDBusArgument &QDBusArgument::operator>>(QDBusUnixFileDescriptor
+    #      &arg) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QDBusArgumentrsER23QDBusUnixFileDescriptor',
+        self._addressOf(arg),
+    )
+    return QDBusArgument._cuteOwning(address)
+
+  @overload(QByteArray)
+  def __rshift__(self, arg: QByteArray) -> QDBusArgument:
+    """
+    Calls Qt's 'const QDBusArgument &QDBusArgument::operator>>(QByteArray
+    &arg) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#operator>>
+
+    Parameters
+    ----------
+
+    arg : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDBusArgument
+      A new cute QDBusArgument around the copy Qt gave back. Python owns it.
+    """
+    #  const QDBusArgument &QDBusArgument::operator>>(QByteArray &arg) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QDBusArgumentrsER10QByteArray', self._addressOf(arg),
+    )
+    return QDBusArgument._cuteOwning(address)
+
+  @overload.fallback
+  def __rshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,6 +771,25 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QDBusArgument) -> None:
+    """
+    Calls Qt's 'void QDBusArgument::swap(QDBusArgument &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargument.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusArgument
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDBusArgument::swap(QDBusArgument &other)
+    self.uglySide.call(
+        'ritual_ZN13QDBusArgument4swapERS_', self._addressOf(other),
+    )
 
   def beginStructure(self) -> None:
     """
@@ -547,14 +975,3 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QDBusArgument13appendVariantERK8QVariant',
         self._valueOf(v),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusArgument::swap(QDBusArgument &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusArgument.swap' has no cute function yet. Qt's 'void "
-        "QDBusArgument::swap(QDBusArgument &other)': takes a type Python "
-        "has no way to hand over yet.")

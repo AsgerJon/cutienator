@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -46,16 +47,16 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSManagedValue that has a ritual and that Python
-  can call so far, 41 names in all: 'engine', 'type', 'isUndefined',
-  'isBoolean', 'isNumber', 'isString', 'isObject', 'isSymbol', 'isFunction',
-  'isInteger', 'isNull', 'isRegularExpression', 'isArray', 'isUrl',
-  'isVariant', 'isQObject', 'isQMetaObject', 'isDate', 'isError',
-  'isJsMetaType', 'toString', 'toNumber', 'toBoolean', 'toPrimitive',
-  'toJSValue', 'toVariant', 'toInteger', 'toRegularExpression', 'toUrl',
-  'toQObject', 'toQMetaObject', 'toDateTime', 'hasProperty',
-  'hasOwnProperty', 'property', 'setProperty', 'deleteProperty', 'call',
-  'callWithInstance', 'callAsConstructor', 'jsMetaMembers'. It can be made
-  from Python, in 6 ways; see '__init__'.
+  can call so far, 44 names in all: 'equals', 'strictlyEquals', 'engine',
+  'setPrototype', 'type', 'isUndefined', 'isBoolean', 'isNumber', 'isString',
+  'isObject', 'isSymbol', 'isFunction', 'isInteger', 'isNull',
+  'isRegularExpression', 'isArray', 'isUrl', 'isVariant', 'isQObject',
+  'isQMetaObject', 'isDate', 'isError', 'isJsMetaType', 'toString',
+  'toNumber', 'toBoolean', 'toPrimitive', 'toJSValue', 'toVariant',
+  'toInteger', 'toRegularExpression', 'toUrl', 'toQObject', 'toQMetaObject',
+  'toDateTime', 'hasProperty', 'hasOwnProperty', 'property', 'setProperty',
+  'deleteProperty', 'call', 'callWithInstance', 'callAsConstructor',
+  'jsMetaMembers'. It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,14 +67,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QJSManagedValue &QJSManagedValue::operator=(QJSManagedValue
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'bool QJSManagedValue::equals(const QJSManagedValue &other) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QJSManagedValue::strictlyEquals(const QJSManagedValue &other)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QJSManagedValue QJSManagedValue::prototype() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QJSManagedValue::setPrototype(const QJSManagedValue
-    &prototype)': takes a type Python has no way to hand over yet.
   - Qt's 'QJSManagedValue QJSManagedValue::jsMetaType() const': gives a type
     Python has no way to take yet.
   - Qt's 'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const
@@ -96,9 +91,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QJSManagedValue.
   - Each name of Qt's QJSManagedValue that has no cute function yet,
-    'equals', 'jsMetaInstantiate', 'jsMetaType', 'prototype', 'setPrototype',
-    'strictlyEquals', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'jsMetaInstantiate', 'jsMetaType', 'prototype', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QJSManagedValue, each a class in here as in
@@ -129,6 +123,12 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSManagedValue'
 
+  #  What C++ makes a QJSManagedValue of, unasked, where a QJSManagedValue is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QJSManagedValue is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.ExecutionEngine',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -140,6 +140,49 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def equals(self, other: QJSManagedValue) -> bool:
+    """
+    Calls Qt's 'bool QJSManagedValue::equals(const QJSManagedValue &other)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsmanagedvalue.html#equals
+
+    Parameters
+    ----------
+
+    other : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QJSManagedValue::equals(const QJSManagedValue &other) const
+    return self.uglySide.call(
+        'ritual_ZNK15QJSManagedValue6equalsERKS_', self._addressOf(other),
+    )
+
+  @overload(THIS)
+  def strictlyEquals(self, other: QJSManagedValue) -> bool:
+    """
+    Calls Qt's 'bool QJSManagedValue::strictlyEquals(const QJSManagedValue
+    &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsmanagedvalue.html#strictlyEquals
+
+    Parameters
+    ----------
+
+    other : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QJSManagedValue::strictlyEquals(const QJSManagedValue &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK15QJSManagedValue14strictlyEqualsERKS_',
+        self._addressOf(other),
+    )
 
   def engine(self) -> Optional[QJSEngine]:
     """
@@ -788,6 +831,27 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def setPrototype(self, prototype: QJSManagedValue) -> None:
+    """
+    Calls Qt's 'void QJSManagedValue::setPrototype(const QJSManagedValue
+    &prototype)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsmanagedvalue.html#setPrototype
+
+    Parameters
+    ----------
+
+    prototype : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QJSManagedValue::setPrototype(const QJSManagedValue &prototype)
+    self.uglySide.call(
+        'ritual_ZN15QJSManagedValue12setPrototypeERKS_',
+        self._addressOf(prototype),
+    )
+
   @overload(str, QJSValue)
   def setProperty(self, name: str, value: QJSValue) -> None:
     """
@@ -1062,17 +1126,6 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSManagedValue::equals(const QJSManagedValue &other) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QJSManagedValue.equals' has no cute function yet. Qt's 'bool "
-        "QJSManagedValue::equals(const QJSManagedValue &other) const': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def jsMetaInstantiate(*__, **_) -> Never:
     """
     Qt's 'QJSManagedValue QJSManagedValue::jsMetaInstantiate(const
@@ -1105,25 +1158,3 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         "'QJSManagedValue.prototype' has no cute function yet. Qt's "
         "'QJSManagedValue QJSManagedValue::prototype() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def setPrototype(*__, **_) -> Never:
-    """
-    Qt's 'void QJSManagedValue::setPrototype(const QJSManagedValue
-    &prototype)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QJSManagedValue.setPrototype' has no cute function yet. Qt's "
-        "'void QJSManagedValue::setPrototype(const QJSManagedValue "
-        "&prototype)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def strictlyEquals(*__, **_) -> Never:
-    """
-    Qt's 'bool QJSManagedValue::strictlyEquals(const QJSManagedValue &other)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QJSManagedValue.strictlyEquals' has no cute function yet. Qt's "
-        "'bool QJSManagedValue::strictlyEquals(const QJSManagedValue "
-        "&other) const': takes a type Python has no way to hand over yet.")

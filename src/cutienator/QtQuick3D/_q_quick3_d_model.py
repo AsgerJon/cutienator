@@ -1494,8 +1494,8 @@ class QQuick3DModel(QQuick3DNode):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DModel::itemChange(ItemChange a0, const
@@ -1506,10 +1506,10 @@ class QQuick3DModel(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -1522,7 +1522,7 @@ class QQuick3DModel(QQuick3DNode):
       ritual = (
           'ritual_own_ZN13QQuick3DModel10itemChangeEN14QQuick3DObject10Item'
           'ChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QObject)
   @overload(NoneType)

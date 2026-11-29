@@ -42,8 +42,8 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   Every function of Qt's Qt3DExtras::QAbstractSpriteSheet that has a ritual
   and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'texture', 'currentIndex', 'setTexture', 'setCurrentIndex',
-  'textureChanged', 'currentIndexChanged', 'd_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'textureChanged', 'currentIndexChanged', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +58,8 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     const': gives a type Python has no way to take yet.
   - Qt's 'void
     Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
-    QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
+    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
+    class yet.
   - Qt's 'const QAbstractSpriteSheetPrivate
     *Qt3DExtras::QAbstractSpriteSheet::d_func() const': takes in Python what
     'QAbstractSpriteSheetPrivate *Qt3DExtras::QAbstractSpriteSheet::d_func()'
@@ -88,9 +85,8 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DExtras::QAbstractSpriteSheet that has no cute
-    function yet, '__init__', 'textureTransform', 'textureTransformChanged',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'textureTransform', 'textureTransformChanged', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,19 +287,41 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'])
+  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DExtras.QAbstractSpriteSheetPrivate'], NoneType)
+  def __init__(
+      self,
+      d: Qt3DExtras.QAbstractSpriteSheetPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
-    QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
+    QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qabstractspritesheet.html
+
+    Parameters
+    ----------
+
+    d : Qt3DExtras.QAbstractSpriteSheetPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DExtras.QAbstractSpriteSheet.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(QAbstractSp"
-        "riteSheetPrivate &d, Qt3DCore::QNode *parent)': takes a type "
-        "Python has no way to hand over yet.")
+    #  Qt3DExtras::QAbstractSpriteSheet::QAbstractSpriteSheet(
+    #      QAbstractSpriteSheetPrivate &d, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractSpriteSheet, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras20QAbstractSpriteSheetC1ERNS_27QAbstractSprit'
+        'eSheetPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(d), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,12 +433,12 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     """
     Qt's 'void
     Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': takes a type Python has no way to hand
-    over yet.
+    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QAbstractSpriteSheet.textureTransformChanged' has no "
         "cute function yet. Qt's 'void "
         "Qt3DExtras::QAbstractSpriteSheet::textureTransformChanged(const "
-        "QMatrix3x3 &textureTransform)': takes a type Python has no way to "
-        "hand over yet.")
+        "QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no "
+        "cute class yet.")

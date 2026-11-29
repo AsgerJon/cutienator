@@ -301,7 +301,7 @@ class QTextBrowser(QTextEdit):
     )
 
   @overload(int)
-  def historyTitle(self, a0: int) -> str:
+  def historyTitle(self, i: int) -> str:
     """
     Calls Qt's 'QString QTextBrowser::historyTitle(int a0) const'.
 
@@ -310,7 +310,7 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
 
     Returns
@@ -320,10 +320,10 @@ class QTextBrowser(QTextEdit):
       The text Qt gave back.
     """
     #  QString QTextBrowser::historyTitle(int a0) const
-    return self.uglySide.call('ritual_ZNK12QTextBrowser12historyTitleEi', a0)
+    return self.uglySide.call('ritual_ZNK12QTextBrowser12historyTitleEi', i)
 
   @overload(int)
-  def historyUrl(self, a0: int) -> QUrl:
+  def historyUrl(self, i: int) -> QUrl:
     """
     Calls Qt's 'QUrl QTextBrowser::historyUrl(int a0) const'.
 
@@ -332,7 +332,7 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
 
     Returns
@@ -342,9 +342,7 @@ class QTextBrowser(QTextEdit):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
     #  QUrl QTextBrowser::historyUrl(int a0) const
-    address = self.uglySide.call(
-        'ritual_ZNK12QTextBrowser10historyUrlEi', a0,
-    )
+    address = self.uglySide.call('ritual_ZNK12QTextBrowser10historyUrlEi', i)
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -670,7 +668,7 @@ class QTextBrowser(QTextEdit):
     self.uglySide.call('ritual_ZN12QTextBrowser14historyChangedEv')
 
   @overload(QUrl)
-  def sourceChanged(self, a0: QUrl) -> None:
+  def sourceChanged(self, flags: QUrl) -> None:
     """
     Calls Qt's 'void QTextBrowser::sourceChanged(const QUrl &a0)'.
 
@@ -679,12 +677,13 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    a0 : QUrl
+    flags : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QTextBrowser::sourceChanged(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN12QTextBrowser13sourceChangedERK4QUrl', self._valueOf(a0),
+        'ritual_ZN12QTextBrowser13sourceChangedERK4QUrl',
+        self._valueOf(flags),
     )
 
   @overload(QUrl)

@@ -304,6 +304,12 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCalendar::YearMonthDay'
 
+    #  What C++ makes a QCalendar::YearMonthDay of, unasked, where a
+    #  QCalendar::YearMonthDay is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QCalendar::YearMonthDay is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('int',)
+
     #  Qt's '~QCalendar::YearMonthDay()'. Naming it makes this a value class:
     #  Python owns every C++ QCalendar::YearMonthDay behind a cute one, and
     #  removes it by this ritual.

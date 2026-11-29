@@ -31,6 +31,7 @@ else:
   QScxmlDataModel = WAIT['QScxmlDataModel']
   QScxmlEvent = WAIT['QScxmlEvent']
   QScxmlInvokableService = WAIT['QScxmlInvokableService']
+  QScxmlStateMachinePrivate = WAIT['QScxmlStateMachinePrivate']
   QScxmlTableData = WAIT['QScxmlTableData']
   QVariant = WAIT['QVariant']
 
@@ -61,7 +62,7 @@ class QScxmlStateMachine(QObject):
   'invokedServicesChanged', 'log', 'reachedStableState', 'finished',
   'dataModelChanged', 'initialValuesChanged', 'initializedChanged',
   'loaderChanged', 'tableDataChanged', 'start', 'stop', 'init'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QScxmlStateMachine(QObject):
     own inner workings.
   - Qt's 'int QScxmlStateMachine::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QBindable<bool> QScxmlStateMachine::bindableInitialized() const':
     gives a type Python has no way to take yet.
   - Qt's 'QBindable<QScxmlDataModel *>
@@ -259,6 +258,12 @@ class QScxmlStateMachine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachine'
+
+  #  What C++ makes a QScxmlStateMachine of, unasked, where a
+  #  QScxmlStateMachine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QScxmlStateMachine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QScxmlStateMachinePrivate',)
 
   #  Fallback Variables
 
@@ -727,6 +732,41 @@ class QScxmlStateMachine(QObject):
         'ritual_ZN18QScxmlStateMachineC1EPK11QMetaObjectP7QObject',
         self._addressOf(metaObject, 'QMetaObject'), self._addressOf(parent,
         'QObject'),
+    ))
+
+  @overload(QScxmlStateMachinePrivate)
+  @overload(QScxmlStateMachinePrivate, QObject)
+  @overload(QScxmlStateMachinePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QScxmlStateMachinePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachine.html#QScxmlStateMachine
+
+    Parameters
+    ----------
+
+    dd : QScxmlStateMachinePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScxmlStateMachine::QScxmlStateMachine(QScxmlStateMachinePrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QScxmlStateMachine, lambda: Rituals.call(
+        'ritual_ZN18QScxmlStateMachineC1ER25QScxmlStateMachinePrivateP7QObj'
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

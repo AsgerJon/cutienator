@@ -117,7 +117,7 @@ class QStroker(QStrokerOps):
 
   @staticmethod
   @overload(Qt.PenCapStyle)
-  def joinModeForCap(a0: Qt.PenCapStyle) -> LineJoinMode:
+  def joinModeForCap(style: Qt.PenCapStyle) -> LineJoinMode:
     """
     Calls Qt's 'LineJoinMode QStroker::joinModeForCap(Qt::PenCapStyle a0)'.
 
@@ -126,7 +126,7 @@ class QStroker(QStrokerOps):
     Parameters
     ----------
 
-    a0 : Qt.PenCapStyle
+    style : Qt.PenCapStyle
       Passed on as its number.
 
     Returns
@@ -139,7 +139,7 @@ class QStroker(QStrokerOps):
     """
     #  LineJoinMode QStroker::joinModeForCap(Qt::PenCapStyle a0)
     return QStroker.LineJoinMode(Rituals.call(
-        'ritual_ZN8QStroker14joinModeForCapEN2Qt11PenCapStyleE', a0.value,
+        'ritual_ZN8QStroker14joinModeForCapEN2Qt11PenCapStyleE', style.value,
     ))
 
   @staticmethod

@@ -175,7 +175,7 @@ class MultiplyWrappedQObjectMap(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  def removeDestroyedObject(self, a0: Optional[QObject]) -> None:
+  def removeDestroyedObject(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QV4::MultiplyWrappedQObjectMap::removeDestroyedObject(QObject *a0)'.
@@ -186,7 +186,7 @@ class MultiplyWrappedQObjectMap(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -195,7 +195,7 @@ class MultiplyWrappedQObjectMap(QObject):
     self.uglySide.call(
         'ritual_ZN3QV425MultiplyWrappedQObjectMap21removeDestroyedObjectEP7'
         'QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @staticmethod

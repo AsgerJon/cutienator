@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -44,17 +45,15 @@ class QGeoShapePrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoShapePrivate that has a ritual and that Python
-  can call so far, 7 names in all: 'isValid', 'isEmpty', 'contains',
-  'center', 'boundingGeoRectangle', 'clone', 'hash'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'isValid', 'isEmpty', 'contains',
+  'center', 'boundingGeoRectangle', 'clone', '__eq__', 'hash'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGeoShapePrivate::~QGeoShapePrivate()': the destructor: Python
     never removes a C++ QGeoShapePrivate.
-  - Qt's 'bool QGeoShapePrivate::operator==(const QGeoShapePrivate &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -266,6 +265,35 @@ class QGeoShapePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __eq__(self, other: QGeoShapePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoShapePrivate::operator==(const QGeoShapePrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoshapeprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoShapePrivate::operator==(const QGeoShapePrivate &other) const
+    return self.uglySide.call(
+        'ritual_ZNK16QGeoShapePrivateeqERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

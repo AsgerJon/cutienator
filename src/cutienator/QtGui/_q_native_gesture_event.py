@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -47,14 +48,12 @@ class QNativeGestureEvent(QSinglePointEvent):
   Every function of Qt's QNativeGestureEvent that has a ritual and that
   Python can call so far, 10 names in all: 'clone', 'gestureType',
   'fingerCount', 'value', 'delta', 'pos', 'globalPos', 'localPos',
-  'windowPos', 'screenPos'. It can be made from Python, in 2 ways; see
+  'windowPos', 'screenPos'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
-    &a0)': takes a type Python has no way to hand over yet.
   - Qt's 'QNativeGestureEvent &QNativeGestureEvent::operator=(const
     QNativeGestureEvent &other)': assignment: Python binds a name and has no
     operator for it.
@@ -295,6 +294,29 @@ class QNativeGestureEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QNativeGestureEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativegestureevent.html#QNativeGestureEvent
+
+    Parameters
+    ----------
+
+    a0 : QNativeGestureEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
+    #      &a0)
+    self._noteCreation(QNativeGestureEvent, lambda: Rituals.call(
+        'ritual_ZN19QNativeGestureEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       Qt.NativeGestureType, QPointingDevice, QPointF, QPointF, QPointF,

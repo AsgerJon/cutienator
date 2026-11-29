@@ -33,6 +33,7 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
   QPoint = WAIT['QPoint']
+  QPushButtonPrivate = WAIT['QPushButtonPrivate']
   QStyleOptionButton = WAIT['QStyleOptionButton']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -57,7 +58,7 @@ class QPushButton(QAbstractButton):
   'setDefault', 'setMenu', 'menu', 'setFlat', 'isFlat', 'showMenu', 'event',
   'paintEvent', 'keyPressEvent', 'focusInEvent', 'focusOutEvent',
   'mouseMoveEvent', 'initStyleOption', 'hitButton', 'd_func'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QPushButton(QAbstractButton):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPushButton::~QPushButton()': the destructor: Python never removes
     a C++ QPushButton.
-  - Qt's 'QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QPushButtonPrivate *QPushButton::d_func() const': takes in
     Python what 'QPushButtonPrivate *QPushButton::d_func()' takes.
 
@@ -148,6 +147,12 @@ class QPushButton(QAbstractButton):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPushButton'
+
+  #  What C++ makes a QPushButton of, unasked, where a QPushButton is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QPushButton is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QPushButtonPrivate',)
 
   #  A C++ QPushButton Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -308,7 +313,7 @@ class QPushButton(QAbstractButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setAutoDefault(self, a0: bool) -> None:
+  def setAutoDefault(self, enable: bool) -> None:
     """
     Calls Qt's 'void QPushButton::setAutoDefault(bool a0)'.
 
@@ -317,14 +322,14 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QPushButton::setAutoDefault(bool a0)
-    self.uglySide.call('ritual_ZN11QPushButton14setAutoDefaultEb', a0)
+    self.uglySide.call('ritual_ZN11QPushButton14setAutoDefaultEb', enable)
 
   @overload(bool)
-  def setDefault(self, a0: bool) -> None:
+  def setDefault(self, enable: bool) -> None:
     """
     Calls Qt's 'void QPushButton::setDefault(bool a0)'.
 
@@ -333,11 +338,11 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QPushButton::setDefault(bool a0)
-    self.uglySide.call('ritual_ZN11QPushButton10setDefaultEb', a0)
+    self.uglySide.call('ritual_ZN11QPushButton10setDefaultEb', enable)
 
   @overload(QMenu)
   @overload(NoneType)
@@ -360,7 +365,7 @@ class QPushButton(QAbstractButton):
     )
 
   @overload(bool)
-  def setFlat(self, a0: bool) -> None:
+  def setFlat(self, flat: bool) -> None:
     """
     Calls Qt's 'void QPushButton::setFlat(bool a0)'.
 
@@ -369,11 +374,11 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : bool
+    flat : bool
       Passed on as it is.
     """
     #  void QPushButton::setFlat(bool a0)
-    self.uglySide.call('ritual_ZN11QPushButton7setFlatEb', a0)
+    self.uglySide.call('ritual_ZN11QPushButton7setFlatEb', flat)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,6 +476,38 @@ class QPushButton(QAbstractButton):
         self._valueOf(icon), text, self._addressOf(parent),
     ))
 
+  @overload(QPushButtonPrivate)
+  @overload(QPushButtonPrivate, QWidget)
+  @overload(QPushButtonPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QPushButtonPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpushbutton.html#QPushButton
+
+    Parameters
+    ----------
+
+    dd : QPushButtonPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QPushButton::QPushButton(QPushButtonPrivate &dd, QWidget *parent)
+    self._noteCreation(QPushButton, lambda: Rituals.call(
+        'ritual_ZN11QPushButtonC1ER18QPushButtonPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,7 +581,7 @@ class QPushButton(QAbstractButton):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QPushButton::keyPressEvent(QKeyEvent *a0)'.
 
@@ -553,7 +590,7 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -561,11 +598,11 @@ class QPushButton(QAbstractButton):
     ritual = 'ritual_ZN11QPushButton13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusInEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusInEvent(self, e: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QPushButton::focusInEvent(QFocusEvent *a0)'.
 
@@ -574,7 +611,7 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    e : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -582,11 +619,11 @@ class QPushButton(QAbstractButton):
     ritual = 'ritual_ZN11QPushButton12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton12focusInEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusOutEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusOutEvent(self, e: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QPushButton::focusOutEvent(QFocusEvent *a0)'.
 
@@ -595,7 +632,7 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    e : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -603,11 +640,11 @@ class QPushButton(QAbstractButton):
     ritual = 'ritual_ZN11QPushButton13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton13focusOutEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QPushButton::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -616,7 +653,7 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -624,7 +661,7 @@ class QPushButton(QAbstractButton):
     ritual = 'ritual_ZN11QPushButton14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionButton)
   @overload(NoneType)

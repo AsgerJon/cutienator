@@ -56,7 +56,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'const RawHeadersList &QNetworkHeadersPrivate::allRawHeaders()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<std::pair<QByteArray, QByteArray>>', which has no
+    cute class yet.
   - Qt's 'std::optional<qint64> QNetworkHeadersPrivate::toInt(QByteArrayView
     value)': gives a type Python has no way to take yet.
   - Qt's 'std::optional<NetworkCookieList>
@@ -68,7 +69,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'RawHeadersList QNetworkHeadersPrivate::fromHttpToRaw(const
     QHttpHeaders &headers)': gives a type Python has no way to take yet.
   - Qt's 'QHttpHeaders QNetworkHeadersPrivate::fromRawToHttp(const
-    RawHeadersList &raw)': takes a type Python has no way to hand over yet.
+    RawHeadersList &raw)': names 'QNetworkHeadersPrivate::RawHeadersList',
+    which has no cute class yet.
   - Qt's 'QNetworkHeadersPrivate::~QNetworkHeadersPrivate()': the destructor:
     Python removes its C++ QNetworkHeadersPrivate by it, and has no other use
     for it.
@@ -364,13 +366,15 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   def allRawHeaders(*__, **_) -> Never:
     """
     Qt's 'const RawHeadersList &QNetworkHeadersPrivate::allRawHeaders()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<std::pair<QByteArray, QByteArray>>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkHeadersPrivate.allRawHeaders' has no cute function yet. "
         "Qt's 'const RawHeadersList "
-        "&QNetworkHeadersPrivate::allRawHeaders() const': gives a type "
-        "Python has no way to take yet.")
+        "&QNetworkHeadersPrivate::allRawHeaders() const': gives "
+        "'QList<std::pair<QByteArray, QByteArray>>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def fromHttpToRaw(*__, **_) -> Never:
@@ -388,12 +392,14 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   def fromRawToHttp(*__, **_) -> Never:
     """
     Qt's 'QHttpHeaders QNetworkHeadersPrivate::fromRawToHttp(const
-    RawHeadersList &raw)': takes a type Python has no way to hand over yet.
+    RawHeadersList &raw)': names 'QNetworkHeadersPrivate::RawHeadersList',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkHeadersPrivate.fromRawToHttp' has no cute function yet. "
         "Qt's 'QHttpHeaders QNetworkHeadersPrivate::fromRawToHttp(const "
-        "RawHeadersList &raw)': takes a type Python has no way to hand over "
+        "RawHeadersList &raw)': names "
+        "'QNetworkHeadersPrivate::RawHeadersList', which has no cute class "
         "yet.")
 
   @staticmethod

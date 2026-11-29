@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QDebug, QMetaType, QVariant
 else:
@@ -42,18 +42,16 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaMetaData that has a ritual and that Python can
-  call so far, 11 names in all: 'value', 'insert', 'remove', 'clear',
-  'isEmpty', 'stringValue', 'metaDataKeyToString', '__rlshift__', '__eq__',
-  '__ne__', 'keyType'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  call so far, 12 names in all: 'value', 'insert', 'remove', '__getitem__',
+  'clear', 'isEmpty', 'stringValue', 'metaDataKeyToString', '__rlshift__',
+  '__eq__', '__ne__', 'keyType'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QList<Key> QMediaMetaData::keys() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QVariant &QMediaMetaData::operator[](Key k)': gives a type Python
-    has no way to take yet.
   - Qt's 'QMediaMetaData::~QMediaMetaData()': the destructor: Python removes
     its C++ QMediaMetaData by it, and has no other use for it.
 
@@ -269,6 +267,33 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(Key)
+  def __getitem__(self, k: Key) -> Optional[QVariant]:
+    """
+    Calls Qt's 'QVariant &QMediaMetaData::operator[](Key k)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#operator[]
+
+    Parameters
+    ----------
+
+    k : Key
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QVariant]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QVariant &QMediaMetaData::operator[](Key k)
+    address = self.uglySide.call(
+        'ritual_ZN14QMediaMetaDataixENS_3KeyE', k.value,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteAt(address)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:

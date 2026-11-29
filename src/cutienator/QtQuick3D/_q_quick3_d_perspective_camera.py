@@ -26,10 +26,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from . import QQuick3DNodePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DNodePrivate = WAIT['QQuick3DNodePrivate']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,7 +56,7 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
   'setClipFar', 'setFieldOfView', 'setFieldOfViewOrientation',
   'clipNearChanged', 'clipFarChanged', 'fieldOfViewChanged',
   'fieldOfViewOrientationChanged', 'updateSpatialNode'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,6 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
     of Qt's own inner workings.
   - Qt's 'int QQuick3DPerspectiveCamera::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's
-    'QQuick3DPerspectiveCamera::QQuick3DPerspectiveCamera(QQuick3DNodePrivate
-    &dd, QQuick3DNode *parent)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -379,6 +377,41 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
     self._noteCreation(QQuick3DPerspectiveCamera, lambda: Rituals.call(
         'ritual_ZN25QQuick3DPerspectiveCameraC1EP12QQuick3DNode',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuick3DNodePrivate)
+  @overload(QQuick3DNodePrivate, QQuick3DNode)
+  @overload(QQuick3DNodePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DNodePrivate,
+      parent: Optional[QQuick3DNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DPerspectiveCamera::QQuick3DPerspectiveCamera(QQuick3DNodePrivate
+    &dd, QQuick3DNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dperspectivecamera.html
+
+    Parameters
+    ----------
+
+    dd : QQuick3DNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DPerspectiveCamera::QQuick3DPerspectiveCamera(
+    #      QQuick3DNodePrivate &dd, QQuick3DNode *parent)
+    self._noteCreation(QQuick3DPerspectiveCamera, lambda: Rituals.call(
+        'ritual_ZN25QQuick3DPerspectiveCameraC1ER19QQuick3DNodePrivateP12QQ'
+        'uick3DNode',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

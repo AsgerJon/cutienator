@@ -12,6 +12,7 @@ QQuickTextPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -56,14 +57,15 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   -----------
 
   Every function of Qt's QQuickTextPrivate that has a ritual and that Python
-  can call so far, 37 names in all: 'q_func', 'init', 'updateBaseline',
+  can call so far, 39 names in all: 'q_func', 'init', 'updateBaseline',
   'updateSize', 'signalSizeChange', 'updateLayout',
   'determineHorizontalAlignment', 'setHAlign', 'mirrorChange',
-  'isLineLaidOutConnected', 'lineHeightOffset', 'elidedText', 'clearFormats',
-  'processHoverEvent', 'transformChanged', 'getImplicitWidth',
-  'getImplicitHeight', 'availableWidth', 'availableHeight', 'padding',
-  'setTopPadding', 'setLeftPadding', 'setRightPadding', 'setBottomPadding',
-  'ensureDoc', 'updateDocumentText', 'isLinkActivatedConnected',
+  'isLineLaidOutConnected', 'setLineGeometry', 'lineHeightOffset',
+  'elidedText', 'clearFormats', 'processHoverEvent', 'transformChanged',
+  'getImplicitWidth', 'getImplicitHeight', 'availableWidth',
+  'availableHeight', 'padding', 'setTopPadding', 'setLeftPadding',
+  'setRightPadding', 'setBottomPadding', 'ensureDoc', 'updateDocumentText',
+  'setupCustomLineGeometry', 'isLinkActivatedConnected',
   'isLinkHoveredConnected', 'anchorAt', 'lineHeight', 'maximumLineCount',
   'renderTypeQuality', 'lineHeightMode', 'fontSizeMode', 'minimumPixelSize',
   'minimumPointSize', 'get'. It can be made from Python, in 1 way; see
@@ -76,20 +78,14 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     Python what 'QQuickText *QQuickTextPrivate::q_func()' takes.
   - Qt's 'QQuickTextPrivate::~QQuickTextPrivate()': the destructor: Python
     never removes a C++ QQuickTextPrivate.
-  - Qt's 'void QQuickTextPrivate::setLineGeometry(QTextLine &line, qreal
-    lineWidth, qreal &height)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQuickTextPrivate::positionInlineImages(const QTextLine &line,
-    const QList<QTextLayout::FormatRange> &formats)': takes a type Python has
-    no way to hand over yet.
+    const QList<QTextLayout::FormatRange> &formats)': names
+    'QList<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'void QQuickTextPrivate::elideFormats(int start, int length, int
     offset, QList<QTextLayout::FormatRange> *elidedFormats)': names
     'QList<QTextLayout::FormatRange>', which has no cute class yet.
   - Qt's 'QRectF QQuickTextPrivate::setupTextLayout(qreal *const baseline)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickTextPrivate::setupCustomLineGeometry(QTextLine &line,
-    qreal &height, int fullLayoutTextLength, int lineOffset)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QList<LinkDesc> QQuickTextPrivate::getLinks() const': gives a type
     Python has no way to take yet.
 
@@ -112,8 +108,8 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   - Python never removes the C++ QQuickTextPrivate.
   - Each name of Qt's QQuickTextPrivate that has no cute function yet,
     'elideFormats', 'getLinks', 'links', 'positionInlineImages',
-    'setLineGeometry', 'setupCustomLineGeometry', 'setupTextLayout', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setupTextLayout', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickTextPrivate, each a class in here as in
@@ -682,7 +678,7 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   @overload(QQuickText.HAlignment, bool)
   def setHAlign(
       self,
-      a0: QQuickText.HAlignment,
+      alignment: QQuickText.HAlignment,
       forceAlign: bool = False,
   ) -> bool:
     """
@@ -694,7 +690,7 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     Parameters
     ----------
 
-    a0 : QQuickText.HAlignment
+    alignment : QQuickText.HAlignment
       Passed on as its number.
 
     forceAlign : bool
@@ -704,8 +700,51 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     #      forceAlign)
     return self.uglySide.call(
         'ritual_ZN17QQuickTextPrivate9setHAlignEN10QQuickText10HAlignmentEb',
-        a0.value, forceAlign,
+        alignment.value, forceAlign,
     )
+
+  @overload(QTextLine, float, float)
+  def setLineGeometry(
+      self,
+      line: QTextLine,
+      lineWidth: float,
+      height: float,
+  ) -> float:
+    """
+    Calls Qt's 'void QQuickTextPrivate::setLineGeometry(QTextLine &line,
+    qreal lineWidth, qreal &height)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextprivate.html#setLineGeometry
+
+    Parameters
+    ----------
+
+    line : QTextLine
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    lineWidth : float
+      Passed on as it is.
+
+    height : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'height', in that order.
+    """
+    #  void QQuickTextPrivate::setLineGeometry(QTextLine &line, qreal
+    #      lineWidth, qreal &height)
+    height = ctypes.c_double(height)
+    self.uglySide.call(
+        'ritual_ZN17QQuickTextPrivate15setLineGeometryER9QTextLinedRd',
+        self._addressOf(line), lineWidth, ctypes.addressof(height),
+    )
+    return height.value
 
   @overload(float)
   @overload(float, bool)
@@ -1052,6 +1091,56 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
     #  void QQuickTextPrivate::updateDocumentText()
     self.uglySide.call('ritual_ZN17QQuickTextPrivate18updateDocumentTextEv')
 
+  @overload(QTextLine, float, int)
+  @overload(QTextLine, float, int, int)
+  def setupCustomLineGeometry(
+      self,
+      line: QTextLine,
+      height: float,
+      fullLayoutTextLength: int,
+      lineOffset: int = 0,
+  ) -> float:
+    """
+    Calls Qt's 'void QQuickTextPrivate::setupCustomLineGeometry(QTextLine
+    &line, qreal &height, int fullLayoutTextLength, int lineOffset)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextprivate.html#setupCustomLineGeometry
+
+    Parameters
+    ----------
+
+    line : QTextLine
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    height : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    fullLayoutTextLength : int
+      Passed on as it is.
+
+    lineOffset : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'height', in that order.
+    """
+    #  void QQuickTextPrivate::setupCustomLineGeometry(QTextLine &line, qreal
+    #      &height, int fullLayoutTextLength, int lineOffset)
+    height = ctypes.c_double(height)
+    self.uglySide.call(
+        'ritual_ZN17QQuickTextPrivate23setupCustomLineGeometryER9QTextLineR'
+        'dii',
+        self._addressOf(line), ctypes.addressof(height),
+        fullLayoutTextLength, lineOffset,
+    )
+    return height.value
+
   def isLinkActivatedConnected(self) -> bool:
     """
     Calls Qt's 'bool QQuickTextPrivate::isLinkActivatedConnected()'.
@@ -1124,41 +1213,14 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   def positionInlineImages(*__, **_) -> Never:
     """
     Qt's 'void QQuickTextPrivate::positionInlineImages(const QTextLine &line,
-    const QList<QTextLayout::FormatRange> &formats)': takes a type Python has
-    no way to hand over yet.
+    const QList<QTextLayout::FormatRange> &formats)': names
+    'QList<QTextLayout::FormatRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTextPrivate.positionInlineImages' has no cute function yet. "
         "Qt's 'void QQuickTextPrivate::positionInlineImages(const QTextLine "
-        "&line, const QList<QTextLayout::FormatRange> &formats)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setLineGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTextPrivate::setLineGeometry(QTextLine &line, qreal
-    lineWidth, qreal &height)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTextPrivate.setLineGeometry' has no cute function yet. Qt's "
-        "'void QQuickTextPrivate::setLineGeometry(QTextLine &line, qreal "
-        "lineWidth, qreal &height)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def setupCustomLineGeometry(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTextPrivate::setupCustomLineGeometry(QTextLine &line,
-    qreal &height, int fullLayoutTextLength, int lineOffset)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTextPrivate.setupCustomLineGeometry' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickTextPrivate::setupCustomLineGeometry(QTextLine &line, qreal "
-        "&height, int fullLayoutTextLength, int lineOffset)': takes a type "
-        "Python has no way to hand over yet.")
+        "&line, const QList<QTextLayout::FormatRange> &formats)': names "
+        "'QList<QTextLayout::FormatRange>', which has no cute class yet.")
 
   @staticmethod
   def setupTextLayout(*__, **_) -> Never:

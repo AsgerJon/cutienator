@@ -17,8 +17,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,7 +39,7 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslPreSharedKeyAuthenticator that has a ritual and
-  that Python can call so far, 10 names in all: 'identityHint',
+  that Python can call so far, 11 names in all: 'swap', 'identityHint',
   'setIdentity', 'identity', 'maximumIdentityLength', 'setPreSharedKey',
   'preSharedKey', 'maximumPreSharedKeyLength', 'isEqual', '__eq__', '__ne__'.
   It can be made from Python, in 2 ways; see '__init__'.
@@ -59,9 +57,6 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslPreSharedKeyAuthenticator
     &QSslPreSharedKeyAuthenticator::operator=(QSslPreSharedKeyAuthenticator
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void
-    QSslPreSharedKeyAuthenticator::swap(QSslPreSharedKeyAuthenticator
-    &other)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,9 +75,6 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslPreSharedKeyAuthenticator back gives a copy the
     ritual made for Python, in a new cute QSslPreSharedKeyAuthenticator.
-  - Each name of Qt's QSslPreSharedKeyAuthenticator that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,15 +406,26 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslPreSharedKeyAuthenticator) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QSslPreSharedKeyAuthenticator::swap(QSslPreSharedKeyAuthenticator
-    &other)': takes a type Python has no way to hand over yet.
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslpresharedkeyauthenticator.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslPreSharedKeyAuthenticator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslPreSharedKeyAuthenticator.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QSslPreSharedKeyAuthenticator::swap(QSslPreSharedKeyAuthenticator "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QSslPreSharedKeyAuthenticator::swap(QSslPreSharedKeyAuthenticator
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN29QSslPreSharedKeyAuthenticator4swapERS_',
+        self._addressOf(other),
+    )

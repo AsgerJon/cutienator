@@ -141,6 +141,12 @@ class QQuickWindowAttached(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowAttached'
 
+  #  What C++ makes a QQuickWindowAttached of, unasked, where a
+  #  QQuickWindowAttached is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWindowAttached is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -420,7 +426,7 @@ class QQuickWindowAttached(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def windowChange(self, a0: Optional[QQuickWindow]) -> None:
+  def windowChange(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QQuickWindowAttached::windowChange(QQuickWindow *a0)'.
 
@@ -430,12 +436,12 @@ class QQuickWindowAttached(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWindowAttached::windowChange(QQuickWindow *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickWindowAttached12windowChangeEP12QQuickWindow',
-        self._addressOf(a0),
+        self._addressOf(window),
     )

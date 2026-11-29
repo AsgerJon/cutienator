@@ -24,7 +24,7 @@ from . import QAbstractAxis, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import AbstractDomain, ChartItem, ChartPresenter, ChartTheme
   from . import QLegend, QLegendMarker
@@ -35,6 +35,7 @@ else:
   AbstractDomain = WAIT['AbstractDomain']
   ChartPresenter = WAIT['ChartPresenter']
   ChartTheme = WAIT['ChartTheme']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
 
@@ -55,13 +56,13 @@ class QAbstractSeriesPrivate(QObject):
   -----------
 
   Every function of Qt's QAbstractSeriesPrivate that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr',
+  Python can call so far, 18 names in all: 'metaObject', 'tr',
   'initializeDomain', 'initializeAxes', 'initializeTheme',
-  'initializeGraphics', 'createLegendMarkers', 'defaultAxisType',
-  'createDefaultAxis', 'chartItem', 'setDomain', 'domain', 'setPresenter',
-  'presenter', 'chart', 'setBlockOpenGL', 'countChanged'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'initializeGraphics', 'initializeAnimations', 'createLegendMarkers',
+  'defaultAxisType', 'createDefaultAxis', 'chartItem', 'setDomain', 'domain',
+  'setPresenter', 'presenter', 'chart', 'setBlockOpenGL', 'countChanged'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,10 +73,6 @@ class QAbstractSeriesPrivate(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSeriesPrivate::~QAbstractSeriesPrivate()': the destructor:
     Python never removes a C++ QAbstractSeriesPrivate.
-  - Qt's 'void
-    QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -99,8 +96,8 @@ class QAbstractSeriesPrivate(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractSeriesPrivate that has no cute function yet,
-    '__init__', 'initializeAnimations', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +276,10 @@ class QAbstractSeriesPrivate(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(Qt.Orientation)
-  def defaultAxisType(self, a0: Qt.Orientation) -> QAbstractAxis.AxisType:
+  def defaultAxisType(
+      self,
+      orientation: Qt.Orientation,
+  ) -> QAbstractAxis.AxisType:
     """
     Calls Qt's 'QAbstractAxis::AxisType
     QAbstractSeriesPrivate::defaultAxisType(Qt::Orientation a0) const'.
@@ -290,7 +290,7 @@ class QAbstractSeriesPrivate(QObject):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
     Returns
@@ -306,11 +306,14 @@ class QAbstractSeriesPrivate(QObject):
     return QAbstractAxis.AxisType(self.uglySide.call(
         'ritual_ZNK22QAbstractSeriesPrivate15defaultAxisTypeEN2Qt11Orientat'
         'ionE',
-        a0.value,
+        orientation.value,
     ))
 
   @overload(Qt.Orientation)
-  def createDefaultAxis(self, a0: Qt.Orientation) -> Optional[QAbstractAxis]:
+  def createDefaultAxis(
+      self,
+      orientation: Qt.Orientation,
+  ) -> Optional[QAbstractAxis]:
     """
     Calls Qt's 'QAbstractAxis
     *QAbstractSeriesPrivate::createDefaultAxis(Qt::Orientation a0) const'.
@@ -321,7 +324,7 @@ class QAbstractSeriesPrivate(QObject):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
     Returns
@@ -337,7 +340,7 @@ class QAbstractSeriesPrivate(QObject):
     address = self.uglySide.call(
         'ritual_ZNK22QAbstractSeriesPrivate17createDefaultAxisEN2Qt11Orient'
         'ationE',
-        a0.value,
+        orientation.value,
     )
     return QAbstractAxis._cuteAt(address)
 
@@ -564,6 +567,42 @@ class QAbstractSeriesPrivate(QObject):
         self._addressOf(parent, 'QGraphicsItem'),
     )
 
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAbstractSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN22QAbstractSeriesPrivate20initializeAnimationsE6QFlagsIN6'
+        'QChart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
+
   @overload(QLegend)
   @overload(NoneType)
   def createLegendMarkers(
@@ -666,18 +705,3 @@ class QAbstractSeriesPrivate(QObject):
     """
     #  void QAbstractSeriesPrivate::countChanged()
     self.uglySide.call('ritual_ZN22QAbstractSeriesPrivate12countChangedEv')
-
-  @staticmethod
-  def initializeAnimations(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractSeriesPrivate.initializeAnimations' has no cute function "
-        "yet. Qt's 'void "
-        "QAbstractSeriesPrivate::initializeAnimations(QChart::AnimationOptio"
-        "ns options, int duration, QEasingCurve &curve)': takes a type "
-        "Python has no way to hand over yet.")

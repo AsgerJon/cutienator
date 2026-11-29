@@ -24,12 +24,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
-  from . import QShortcut
+  from . import QShortcut, QShortcutMap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QObject = WAIT['QObject']
+  QShortcutMap = WAIT['QShortcutMap']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,9 +49,9 @@ class QShortcutPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QShortcutPrivate that has a ritual and that Python
-  can call so far, 3 names in all: 'q_func', 'handleWhatsThis',
-  'simpleContextMatcher'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 4 names in all: 'q_func', 'handleWhatsThis',
+  'simpleContextMatcher', 'redoGrab'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +60,6 @@ class QShortcutPrivate(QObjectPrivate):
     what 'QShortcut *QShortcutPrivate::q_func()' takes.
   - Qt's 'QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher()
     const': gives a type Python has no way to take yet.
-  - Qt's 'void QShortcutPrivate::redoGrab(QShortcutMap &map)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -74,8 +73,8 @@ class QShortcutPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QShortcutPrivate.
   - Each name of Qt's QShortcutPrivate that has no cute function yet,
-    'contextMatcher', 'redoGrab', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'contextMatcher', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,6 +242,26 @@ class QShortcutPrivate(QObjectPrivate):
       ritual = 'ritual_own_ZN16QShortcutPrivate15handleWhatsThisEv'
     return self.uglySide.call(ritual)
 
+  @overload(QShortcutMap)
+  def redoGrab(self, map: QShortcutMap) -> None:
+    """
+    Calls Qt's 'void QShortcutPrivate::redoGrab(QShortcutMap &map)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcutprivate.html#redoGrab
+
+    Parameters
+    ----------
+
+    map : QShortcutMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QShortcutPrivate::redoGrab(QShortcutMap &map)
+    self.uglySide.call(
+        'ritual_ZN16QShortcutPrivate8redoGrabER12QShortcutMap',
+        self._addressOf(map),
+    )
+
   @staticmethod
   def contextMatcher(*__, **_) -> Never:
     """
@@ -253,14 +272,3 @@ class QShortcutPrivate(QObjectPrivate):
         "'QShortcutPrivate.contextMatcher' has no cute function yet. Qt's "
         "'QShortcutMap::ContextMatcher QShortcutPrivate::contextMatcher() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def redoGrab(*__, **_) -> Never:
-    """
-    Qt's 'void QShortcutPrivate::redoGrab(QShortcutMap &map)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutPrivate.redoGrab' has no cute function yet. Qt's 'void "
-        "QShortcutPrivate::redoGrab(QShortcutMap &map)': takes a type "
-        "Python has no way to hand over yet.")

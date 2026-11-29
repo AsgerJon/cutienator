@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from ..QtGui import QImage, QPainter
-  from . import QSvgRectF
+  from . import QSvgExtraStates, QSvgRectF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,6 +33,7 @@ else:
   QImage = WAIT['QImage']
   QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgRectF = WAIT['QSvgRectF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,20 +53,16 @@ class QSvgFilterContainer(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgFilterContainer that has a ritual and that
-  Python can call so far, 8 names in all: 'type', 'applyFilter',
-  'setSupported', 'supported', 'filterRegion', 'rect', 'filterUnits',
-  'primitiveUnits'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 10 names in all: 'drawCommand', 'shouldDrawNode',
+  'type', 'applyFilter', 'setSupported', 'supported', 'filterRegion', 'rect',
+  'filterUnits', 'primitiveUnits'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgFilterContainer::~QSvgFilterContainer()': the destructor:
     Python never removes a C++ QSvgFilterContainer.
-  - Qt's 'void QSvgFilterContainer::drawCommand(QPainter *a0, QSvgExtraStates
-    &a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgFilterContainer::shouldDrawNode(QPainter *a0,
-    QSvgExtraStates &a1) const': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -108,6 +105,39 @@ class QSvgFilterContainer(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      a0: Optional[QPainter],
+      a1: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgFilterContainer::shouldDrawNode(QPainter *a0,
+    QSvgExtraStates &a1) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfiltercontainer.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgFilterContainer::shouldDrawNode(QPainter *a0, QSvgExtraStates
+    #      &a1) const
+    return self.uglySide.call(
+        'ritual_ZNK19QSvgFilterContainer14shouldDrawNodeEP8QPainterR15QSvgE'
+        'xtraStates',
+        self._addressOf(a0), self._addressOf(a1),
+    )
 
   def type(self) -> QSvgNode.Type:
     """
@@ -372,3 +402,36 @@ class QSvgFilterContainer(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgFilterContainer::drawCommand(QPainter *a0,
+    QSvgExtraStates &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfiltercontainer.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgFilterContainer::drawCommand(QPainter *a0, QSvgExtraStates
+    #      &a1)
+    self.uglySide.call(
+        'ritual_ZN19QSvgFilterContainer11drawCommandEP8QPainterR15QSvgExtra'
+        'States',
+        self._addressOf(p), self._addressOf(states),
+    )

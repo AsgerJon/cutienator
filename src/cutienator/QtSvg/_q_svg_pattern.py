@@ -23,14 +23,17 @@ from . import QtSvg, QSvgNode, QSvgStructureNode
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRectF
-  from ..QtGui import QTransform
-  from . import QSvgRectF
+  from ..QtCore import QRectF, QSize
+  from ..QtGui import QImage, QPainter, QTransform
+  from . import QSvgExtraStates, QSvgRectF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
+  QSize = WAIT['QSize']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgRectF = WAIT['QSvgRectF']
   QTransform = WAIT['QTransform']
 
@@ -51,27 +54,18 @@ class QSvgPattern(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgPattern that has a ritual and that Python can
-  call so far, 6 names in all: 'type', 'appliedTransform', 'transform',
-  'rect', 'viewBox', 'contentUnits'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 10 names in all: 'drawCommand', 'shouldDrawNode',
+  'patternImage', 'type', 'appliedTransform', 'transform', 'rect', 'viewBox',
+  'contentUnits', 'calculateAppliedTransform'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgPattern::~QSvgPattern()': the destructor: Python never removes
     a C++ QSvgPattern.
-  - Qt's 'void QSvgPattern::drawCommand(QPainter *a0, QSvgExtraStates &a1)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgPattern::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QImage QSvgPattern::patternImage(QPainter *p, QSvgExtraStates
-    &states, const QSvgNode *patternElement)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QImage QSvgPattern::renderPattern(QSize size, std::pair<qreal,
     qreal> contentScale, const QSvgExtraStates &states)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QSvgPattern::calculateAppliedTransform(QTransform
-    &worldTransform, QRectF peLocalBB, QSize imageSize)': takes a type Python
     has no way to hand over yet.
 
   What to expect
@@ -86,8 +80,8 @@ class QSvgPattern(QSvgStructureNode):
     is as in C++.
   - Python never removes the C++ QSvgPattern.
   - Each name of Qt's QSvgPattern that has no cute function yet,
-    'calculateAppliedTransform', 'patternImage', 'renderPattern', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'renderPattern', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +112,38 @@ class QSvgPattern(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      a0: Optional[QPainter],
+      a1: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgPattern::shouldDrawNode(QPainter *a0,
+    QSvgExtraStates &a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpattern.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgPattern::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK11QSvgPattern14shouldDrawNodeEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(a0), self._addressOf(a1),
+    )
 
   def type(self) -> QSvgNode.Type:
     """
@@ -312,31 +338,120 @@ class QSvgPattern(QSvgStructureNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def calculateAppliedTransform(*__, **_) -> Never:
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
     """
-    Qt's 'void QSvgPattern::calculateAppliedTransform(QTransform
-    &worldTransform, QRectF peLocalBB, QSize imageSize)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgPattern.calculateAppliedTransform' has no cute function yet. "
-        "Qt's 'void QSvgPattern::calculateAppliedTransform(QTransform "
-        "&worldTransform, QRectF peLocalBB, QSize imageSize)': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void QSvgPattern::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
 
-  @staticmethod
-  def patternImage(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpattern.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'QImage QSvgPattern::patternImage(QPainter *p, QSvgExtraStates
-    &states, const QSvgNode *patternElement)': takes a type Python has no way
-    to hand over yet.
+    #  void QSvgPattern::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN11QSvgPattern11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates, QSvgNode)
+  @overload(QPainter, QSvgExtraStates, NoneType)
+  @overload(NoneType, QSvgExtraStates, QSvgNode)
+  @overload(NoneType, QSvgExtraStates, NoneType)
+  def patternImage(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      patternElement: Optional[QSvgNode],
+  ) -> QImage:
     """
-    raise NotImplementedError(
-        "'QSvgPattern.patternImage' has no cute function yet. Qt's 'QImage "
-        "QSvgPattern::patternImage(QPainter *p, QSvgExtraStates &states, "
-        "const QSvgNode *patternElement)': takes a type Python has no way "
-        "to hand over yet.")
+    Calls Qt's 'QImage QSvgPattern::patternImage(QPainter *p, QSvgExtraStates
+    &states, const QSvgNode *patternElement)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpattern.html#patternImage
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    patternElement : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSvgPattern::patternImage(QPainter *p, QSvgExtraStates &states,
+    #      const QSvgNode *patternElement)
+    address = self.uglySide.call(
+        'ritual_ZN11QSvgPattern12patternImageEP8QPainterR15QSvgExtraStatesP'
+        'K8QSvgNode',
+        self._addressOf(p), self._addressOf(states),
+        self._addressOf(patternElement),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(QTransform, QRectF, QSize)
+  def calculateAppliedTransform(
+      self,
+      worldTransform: QTransform,
+      peLocalBB: QRectF,
+      imageSize: QSize,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgPattern::calculateAppliedTransform(QTransform
+    &worldTransform, QRectF peLocalBB, QSize imageSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgpattern.html#calculateAppliedTransform
+
+    Parameters
+    ----------
+
+    worldTransform : QTransform
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    peLocalBB : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    imageSize : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+    """
+    #  void QSvgPattern::calculateAppliedTransform(QTransform
+    #      &worldTransform, QRectF peLocalBB, QSize imageSize)
+    self.uglySide.call(
+        'ritual_ZN11QSvgPattern25calculateAppliedTransformER10QTransform6QR'
+        'ectF5QSize',
+        self._addressOf(worldTransform), self._valueOf(peLocalBB),
+        self._valueOf(imageSize),
+    )
 
   @staticmethod
   def renderPattern(*__, **_) -> Never:

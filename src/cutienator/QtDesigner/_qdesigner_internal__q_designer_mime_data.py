@@ -22,10 +22,10 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QMimeData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
-  from ..QtGui import QDrag, QDropEvent
+  from ..QtGui import QDrag, QDropEvent, QImage
   from ..QtWidgets import QWidget
   from . import QDesignerDnDItemInterface
 else:
@@ -35,6 +35,7 @@ else:
   QDesignerDnDItemInterface = WAIT['QDesignerDnDItemInterface']
   QDrag = WAIT['QDrag']
   QDropEvent = WAIT['QDropEvent']
+  QImage = WAIT['QImage']
   QPoint = WAIT['QPoint']
   QWidget = WAIT['QWidget']
 
@@ -56,10 +57,11 @@ class QDesignerMimeData(QMimeData):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerMimeData that has a
-  ritual and that Python can call so far, 10 names in all: 'metaObject',
+  ritual and that Python can call so far, 11 names in all: 'metaObject',
   'tr', 'items', 'execDrag', 'hotSpot', 'moveDecoration',
   'removeMovedWidgetsFromSourceForm', 'acceptEvent', 'acceptEventWithAction',
-  'proposedDropAction'. It can be made from Python, in 1 way; see '__init__'.
+  'proposedDropAction', 'setImageTransparency'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +74,6 @@ class QDesignerMimeData(QMimeData):
   - Qt's 'qdesigner_internal::QDesignerMimeData::~QDesignerMimeData()': the
     destructor: Python never removes a C++
     qdesigner_internal::QDesignerMimeData.
-  - Qt's 'void
-    qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage
-    &image, int alpha)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,9 +95,6 @@ class QDesignerMimeData(QMimeData):
     qdesigner_internal::QDesignerMimeData. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
-  - Each name of Qt's qdesigner_internal::QDesignerMimeData that has no cute
-    function yet, 'setImageTransparency', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,6 +249,36 @@ class QDesignerMimeData(QMimeData):
         'ritual_ZN18qdesigner_internal17QDesignerMimeData21acceptEventWithA'
         'ctionEN2Qt10DropActionEP10QDropEvent',
         desiredAction.value, CuteMixin._addressOf(e),
+    )
+
+  @staticmethod
+  @overload(QImage, int)
+  def setImageTransparency(image: QImage, alpha: int) -> None:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage
+    &image, int alpha)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignermimedata.html
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    alpha : int
+      Passed on as it is.
+    """
+    #  void
+    #      qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage
+    #      &image, int alpha)
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal17QDesignerMimeData20setImageTranspar'
+        'encyER6QImagei',
+        CuteMixin._addressOf(image), alpha,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,17 +516,3 @@ class QDesignerMimeData(QMimeData):
         'QDropEvent',
         self._addressOf(e),
     )
-
-  @staticmethod
-  def setImageTransparency(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage
-    &image, int alpha)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerMimeData.setImageTransparency' has no "
-        "cute function yet. Qt's 'void "
-        "qdesigner_internal::QDesignerMimeData::setImageTransparency(QImage "
-        "&image, int alpha)': takes a type Python has no way to hand over "
-        "yet.")

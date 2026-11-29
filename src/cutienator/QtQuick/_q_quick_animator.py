@@ -31,6 +31,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEasingCurve = WAIT['QEasingCurve']
+  QQuickAnimatorPrivate = WAIT['QQuickAnimatorPrivate']
   QQuickItem = WAIT['QQuickItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,7 +56,7 @@ class QQuickAnimator(QQuickAbstractAnimation):
   'setTargetItem', 'duration', 'setDuration', 'easing', 'setEasing', 'to',
   'setTo', 'from_', 'setFrom', 'threadingModel', 'createJob', 'propertyName',
   'targetItemChanged', 'durationChanged', 'easingChanged', 'toChanged',
-  'fromChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'fromChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +71,8 @@ class QQuickAnimator(QQuickAbstractAnimation):
     inner workings.
   - Qt's 'QAbstractAnimationJob
     *QQuickAnimator::transition(QQuickStateActions &actions, QQmlProperties
-    &modified, TransitionDirection a2, QObject *a3)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QQuickAnimator::QQuickAnimator(QQuickAnimatorPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    &modified, TransitionDirection a2, QObject *a3)': names
+    'QQuickStateActions', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -150,6 +149,12 @@ class QQuickAnimator(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimator'
+
+  #  What C++ makes a QQuickAnimator of, unasked, where a QQuickAnimator is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickAnimator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickAnimatorPrivate', 'QObject',)
 
   #  A C++ QQuickAnimator Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -422,6 +427,39 @@ class QQuickAnimator(QQuickAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQuickAnimatorPrivate)
+  @overload(QQuickAnimatorPrivate, QObject)
+  @overload(QQuickAnimatorPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickAnimatorPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickAnimator::QQuickAnimator(QQuickAnimatorPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanimator.html#QQuickAnimator
+
+    Parameters
+    ----------
+
+    dd : QQuickAnimatorPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickAnimator::QQuickAnimator(QQuickAnimatorPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QQuickAnimator, lambda: Rituals.call(
+        'ritual_ZN14QQuickAnimatorC1ER21QQuickAnimatorPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)

@@ -17,8 +17,6 @@ from ..occult import Rituals
 from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QMimeTypePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,7 +38,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeType that has a ritual and that Python can call
-  so far, 16 names in all: 'isValid', 'isDefault', 'name', 'comment',
+  so far, 17 names in all: 'swap', 'isValid', 'isDefault', 'name', 'comment',
   'genericIconName', 'iconName', 'globPatterns', 'parentMimeTypes',
   'allAncestors', 'aliases', 'suffixes', 'preferredSuffix', 'inherits',
   'filterString', '__eq__', '__ne__'. It can be made from Python, in 3 ways;
@@ -53,8 +51,6 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QMimeType &QMimeType::operator=(QMimeType &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QMimeType::swap(QMimeType &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QMimeType::~QMimeType()': the destructor: Python removes its C++
     QMimeType by it, and has no other use for it.
 
@@ -74,8 +70,6 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMimeType back gives a copy the ritual made for
     Python, in a new cute QMimeType.
-  - Each name of Qt's QMimeType that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,16 +453,24 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QMimeType) -> None:
     """
-    Qt's 'void QMimeType::swap(QMimeType &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QMimeType::swap(QMimeType &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimetype.html#swap
+
+    Parameters
+    ----------
+
+    other : QMimeType
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QMimeType.swap' has no cute function yet. Qt's 'void "
-        "QMimeType::swap(QMimeType &other)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QMimeType::swap(QMimeType &other)
+    self.uglySide.call(
+        'ritual_ZN9QMimeType4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QMimeType>': the list of QMimeType, which 'QList[QMimeType]'

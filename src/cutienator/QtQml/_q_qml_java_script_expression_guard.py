@@ -137,6 +137,13 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJavaScriptExpressionGuard'
 
+  #  What C++ makes a QQmlJavaScriptExpressionGuard of, unasked, where a
+  #  QQmlJavaScriptExpressionGuard is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQmlJavaScriptExpressionGuard is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlJavaScriptExpression',)
+
   #  Qt's '~QQmlJavaScriptExpressionGuard()'. Naming it makes this a value
   #  class: Python owns every C++ QQmlJavaScriptExpressionGuard behind a cute
   #  one, and removes it by this ritual.

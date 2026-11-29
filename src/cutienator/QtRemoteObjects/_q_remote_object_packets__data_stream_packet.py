@@ -72,6 +72,13 @@ class DataStreamPacket(QDataStream):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectPackets::DataStreamPacket'
 
+  #  What C++ makes a QRemoteObjectPackets::DataStreamPacket of, unasked,
+  #  where a QRemoteObjectPackets::DataStreamPacket is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QRemoteObjectPackets::DataStreamPacket is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Fallback Variables
 
   #  Private Variables

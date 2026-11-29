@@ -7,6 +7,7 @@ QQmlFile binding of the Qt C++
 #  QtQml/qqmlfile.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -160,7 +161,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def urlToLocalFileOrQrc(a0: str) -> str:
+  def urlToLocalFileOrQrc(url: str) -> str:
     """
     Calls Qt's 'QString QQmlFile::urlToLocalFileOrQrc(const QString &a0)'.
 
@@ -169,7 +170,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    url : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -180,12 +181,12 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlFile::urlToLocalFileOrQrc(const QString &a0)
     return Rituals.call(
-        'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', a0,
+        'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', url,
     )
 
   @staticmethod
   @overload(QUrl)
-  def urlToLocalFileOrQrc(a0: QUrl) -> str:
+  def urlToLocalFileOrQrc(url: QUrl) -> str:
     """
     Calls Qt's 'QString QQmlFile::urlToLocalFileOrQrc(const QUrl &a0)'.
 
@@ -194,7 +195,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -206,7 +207,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QString QQmlFile::urlToLocalFileOrQrc(const QUrl &a0)
     return Rituals.call(
         'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK4QUrl',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(url),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +339,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QQmlFile::data() const
     chars = self.uglySide.call('ritual_ZNK8QQmlFile4dataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def dataByteArray(self) -> QByteArray:
     """
@@ -458,7 +459,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
-  def load(self, a0: Optional[QQmlEngine], a1: QUrl) -> None:
+  def load(self, engine: Optional[QQmlEngine], url: QUrl) -> None:
     """
     Calls Qt's 'void QQmlFile::load(QQmlEngine *a0, const QUrl &a1)'.
 
@@ -467,22 +468,22 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlFile::load(QQmlEngine *a0, const QUrl &a1)
     self.uglySide.call(
         'ritual_ZN8QQmlFile4loadEP10QQmlEngineRK4QUrl',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(engine), self._valueOf(url),
     )
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
-  def load(self, a0: Optional[QQmlEngine], a1: str) -> None:
+  def load(self, engine: Optional[QQmlEngine], url: str) -> None:
     """
     Calls Qt's 'void QQmlFile::load(QQmlEngine *a0, const QString &a1)'.
 
@@ -491,17 +492,17 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    url : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlFile::load(QQmlEngine *a0, const QString &a1)
     self.uglySide.call(
         'ritual_ZN8QQmlFile4loadEP10QQmlEngineRK7QString',
-        self._addressOf(a0), a1,
+        self._addressOf(engine), url,
     )
 
   @overload()
@@ -541,8 +542,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def connectFinished(
       self,
-      a0: Optional[QObject],
-      a1: Optional[str],
+      object: Optional[QObject],
+      method: Optional[str],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlFile::connectFinished(QObject *a0, const char *a1)'.
@@ -552,22 +553,22 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    method : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  bool QQmlFile::connectFinished(QObject *a0, const char *a1)
     return self.uglySide.call(
         'ritual_ZN8QQmlFile15connectFinishedEP7QObjectPKc',
-        self._addressOf(a0, 'QObject'), self._bytesOf(a1),
+        self._addressOf(object, 'QObject'), self._bytesOf(method),
     )
 
   @overload(QObject, int)
   @overload(NoneType, int)
-  def connectFinished(self, a0: Optional[QObject], a1: int) -> bool:
+  def connectFinished(self, object: Optional[QObject], method: int) -> bool:
     """
     Calls Qt's 'bool QQmlFile::connectFinished(QObject *a0, int a1)'.
 
@@ -576,17 +577,17 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : int
+    method : int
       Passed on as it is.
     """
     #  bool QQmlFile::connectFinished(QObject *a0, int a1)
     return self.uglySide.call(
         'ritual_ZN8QQmlFile15connectFinishedEP7QObjecti',
-        self._addressOf(a0, 'QObject'), a1,
+        self._addressOf(object, 'QObject'), method,
     )
 
   @overload(QObject, str)
@@ -595,8 +596,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def connectDownloadProgress(
       self,
-      a0: Optional[QObject],
-      a1: Optional[str],
+      object: Optional[QObject],
+      method: Optional[str],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlFile::connectDownloadProgress(QObject *a0, const
@@ -608,22 +609,26 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    method : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  bool QQmlFile::connectDownloadProgress(QObject *a0, const char *a1)
     return self.uglySide.call(
         'ritual_ZN8QQmlFile23connectDownloadProgressEP7QObjectPKc',
-        self._addressOf(a0, 'QObject'), self._bytesOf(a1),
+        self._addressOf(object, 'QObject'), self._bytesOf(method),
     )
 
   @overload(QObject, int)
   @overload(NoneType, int)
-  def connectDownloadProgress(self, a0: Optional[QObject], a1: int) -> bool:
+  def connectDownloadProgress(
+      self,
+      object: Optional[QObject],
+      method: int,
+  ) -> bool:
     """
     Calls Qt's 'bool QQmlFile::connectDownloadProgress(QObject *a0, int a1)'.
 
@@ -633,15 +638,15 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : int
+    method : int
       Passed on as it is.
     """
     #  bool QQmlFile::connectDownloadProgress(QObject *a0, int a1)
     return self.uglySide.call(
         'ritual_ZN8QQmlFile23connectDownloadProgressEP7QObjecti',
-        self._addressOf(a0, 'QObject'), a1,
+        self._addressOf(object, 'QObject'), method,
     )

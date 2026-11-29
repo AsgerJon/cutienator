@@ -305,7 +305,7 @@ class QObjectMethod(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def virtualCall(
-      a0: Optional[QV4.FunctionObject],
+      m: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -320,7 +320,7 @@ class QObjectMethod(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    m : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -340,7 +340,7 @@ class QObjectMethod(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV413QObjectMethod11virtualCallEPKNS_14FunctionObjectEPK'
         'NS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(m), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

@@ -145,6 +145,12 @@ class Qt3DWindow(QWindow):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::Qt3DWindow'
 
+  #  What C++ makes a Qt3DExtras::Qt3DWindow of, unasked, where a
+  #  Qt3DExtras::Qt3DWindow is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  Qt3DExtras::Qt3DWindow is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QScreen',)
+
   #  A C++ Qt3DExtras::Qt3DWindow Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -346,7 +352,7 @@ class Qt3DWindow(QWindow):
   def __init__(
       self,
       screen: Optional[QScreen] = None,
-      a1: Qt3DRender.API = Qt3DRender.API.RHI,
+      api: Qt3DRender.API = Qt3DRender.API.RHI,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -363,7 +369,7 @@ class Qt3DWindow(QWindow):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    a1 : Qt3DRender.API
+    api : Qt3DRender.API
       Passed on as its number. May be left out, as in Qt: it is then
       Qt3DRender.API.RHI.
     """
@@ -371,7 +377,7 @@ class Qt3DWindow(QWindow):
     #      a1)
     self._noteCreation(Qt3DWindow, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras10Qt3DWindowC1EP7QScreenN10Qt3DRender3APIE',
-        self._addressOf(screen), a1.value,
+        self._addressOf(screen), api.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

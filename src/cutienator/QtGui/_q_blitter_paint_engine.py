@@ -26,8 +26,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPoint, QPointF, QRect, QRectF
   from . import QBlittablePlatformPixmap, QBrush, QColor, QImage
-  from . import QPaintDevice, QPainterPath, QPainterState, QPixmap, QSpanData
-  from . import QStaticTextItem, QTextItem
+  from . import QPaintDevice, QPainterPath, QPainterState, QPen, QPixmap
+  from . import QSpanData, QStaticTextItem, QTextItem, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,6 +39,7 @@ else:
   QPaintDevice = WAIT['QPaintDevice']
   QPainterPath = WAIT['QPainterPath']
   QPainterState = WAIT['QPainterState']
+  QPen = WAIT['QPen']
   QPixmap = WAIT['QPixmap']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
@@ -47,6 +48,7 @@ else:
   QSpanData = WAIT['QSpanData']
   QStaticTextItem = WAIT['QStaticTextItem']
   QTextItem = WAIT['QTextItem']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -65,13 +67,13 @@ class QBlitterPaintEngine(QRasterPaintEngine):
   -----------
 
   Every function of Qt's QBlitterPaintEngine that has a ritual and that
-  Python can call so far, 23 names in all: 'type', 'begin', 'end',
+  Python can call so far, 25 names in all: 'type', 'begin', 'end', 'fill',
   'fillRect', 'drawRects', 'drawPixmap', 'setState', 'clipEnabledChanged',
   'penChanged', 'brushChanged', 'opacityChanged', 'compositionModeChanged',
   'renderHintsChanged', 'transformChanged', 'drawPolygon', 'fillPath',
   'fillPolygon', 'drawEllipse', 'drawImage', 'drawTiledPixmap',
-  'drawTextItem', 'drawPoints', 'drawStaticTextItem'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'drawTextItem', 'drawPoints', 'stroke', 'drawStaticTextItem'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,10 +82,6 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     'QBlitterPaintEnginePrivate', which has no cute class yet.
   - Qt's 'const QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()
     const': gives 'QBlitterPaintEnginePrivate', which has no cute class yet.
-  - Qt's 'void QBlitterPaintEngine::fill(const QVectorPath &path, const
-    QBrush &brush)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QBlitterPaintEngine::stroke(const QVectorPath &path, const
-    QPen &pen)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QBlitterPaintEngine::drawCachedGlyphs(int numGlyphs, const
     glyph_t *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)':
     names 'glyph_t', which has no cute class yet.
@@ -112,6 +110,12 @@ class QBlitterPaintEngine(QRasterPaintEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBlitterPaintEngine'
+
+  #  What C++ makes a QBlitterPaintEngine of, unasked, where a
+  #  QBlitterPaintEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QBlitterPaintEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBlittablePlatformPixmap',)
 
   #  A C++ QBlitterPaintEngine Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -263,6 +267,32 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QBlitterPaintEngine3endEv'
     return self.uglySide.call(ritual)
+
+  @overload(QVectorPath, QBrush)
+  def fill(self, path: QVectorPath, brush: QBrush) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::fill(const QVectorPath &path, const
+    QBrush &brush)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblitterpaintengine.html#fill
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    brush : QBrush
+      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
+      own.
+    """
+    #  void QBlitterPaintEngine::fill(const QVectorPath &path, const QBrush
+    #      &brush)
+    self.uglySide.call(
+        'ritual_ZN19QBlitterPaintEngine4fillERK11QVectorPathRK6QBrush',
+        self._addressOf(path), self._valueOf(brush),
+    )
 
   @overload(QRectF, QBrush)
   def fillRect(self, rect: QRectF, brush: QBrush) -> None:
@@ -910,9 +940,34 @@ class QBlitterPaintEngine(QRasterPaintEngine):
       ritual = 'ritual_own_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi'
     self.uglySide.call(ritual, self._addressOf(points), pointCount)
 
+  @overload(QVectorPath, QPen)
+  def stroke(self, path: QVectorPath, pen: QPen) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::stroke(const QVectorPath &path,
+    const QPen &pen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblitterpaintengine.html#stroke
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+    """
+    #  void QBlitterPaintEngine::stroke(const QVectorPath &path, const QPen
+    #      &pen)
+    self.uglySide.call(
+        'ritual_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen',
+        self._addressOf(path), self._valueOf(pen),
+    )
+
   @overload(QStaticTextItem)
   @overload(NoneType)
-  def drawStaticTextItem(self, a0: Optional[QStaticTextItem]) -> None:
+  def drawStaticTextItem(self, sti: Optional[QStaticTextItem]) -> None:
     """
     Calls Qt's 'void QBlitterPaintEngine::drawStaticTextItem(QStaticTextItem
     *a0)'.
@@ -923,7 +978,7 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     Parameters
     ----------
 
-    a0 : Optional[QStaticTextItem]
+    sti : Optional[QStaticTextItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -935,4 +990,4 @@ class QBlitterPaintEngine(QRasterPaintEngine):
       ritual = (
           'ritual_own_ZN19QBlitterPaintEngine18drawStaticTextItemEP15QStati'
           'cTextItem')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(sti))

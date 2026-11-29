@@ -42,6 +42,7 @@ else:
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
   QQmlComponent = WAIT['QQmlComponent']
+  QQuickTextInputPrivate = WAIT['QQuickTextInputPrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
   QTimerEvent = WAIT['QTimerEvent']
@@ -117,7 +118,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
   'insert', 'remove', 'ensureVisible', 'clear', 'selectionChanged',
   'createCursor', 'updateCursorRectangle', 'q_canPasteChanged',
   'q_updateAlignment', 'triggerPreprocess', 'q_validatorChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,8 +129,6 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTextInput::~QQuickTextInput()': the destructor: Python never
     removes a C++ QQuickTextInput.
-  - Qt's 'QQuickTextInput::QQuickTextInput(QQuickTextInputPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickTextInputPrivate *QQuickTextInput::d_func() const':
     takes in Python what 'QQuickTextInputPrivate *QQuickTextInput::d_func()'
     takes.
@@ -292,6 +291,12 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
       'QQuickTextInterface':
           'ritual_cast_QQuickTextInput_QQuickTextInterface',
   }
+
+  #  What C++ makes a QQuickTextInput of, unasked, where a QQuickTextInput is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTextInput is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem', 'QQuickTextInputPrivate',)
 
   #  A C++ QQuickTextInput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1179,7 +1184,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(str)
-  def setText(self, a0: str) -> None:
+  def setText(self, s: str) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setText(const QString &a0)'.
 
@@ -1188,11 +1193,11 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickTextInput::setText(const QString &a0)
-    self.uglySide.call('ritual_ZN15QQuickTextInput7setTextERK7QString', a0)
+    self.uglySide.call('ritual_ZN15QQuickTextInput7setTextERK7QString', s)
 
   @overload(QFont)
   def setFont(self, font: QFont) -> None:
@@ -1328,7 +1333,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(bool)
-  def setReadOnly(self, a0: bool) -> None:
+  def setReadOnly(self, ro: bool) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setReadOnly(bool a0)'.
 
@@ -1337,11 +1342,11 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    ro : bool
       Passed on as it is.
     """
     #  void QQuickTextInput::setReadOnly(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickTextInput11setReadOnlyEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickTextInput11setReadOnlyEb', ro)
 
   @overload(bool)
   def setCursorVisible(self, on: bool) -> None:
@@ -1491,7 +1496,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setCursorDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setCursorDelegate(self, c: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setCursorDelegate(QQmlComponent *a0)'.
 
@@ -1501,14 +1506,14 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    c : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTextInput::setCursorDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN15QQuickTextInput17setCursorDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(c),
     )
 
   @overload(bool)
@@ -1531,7 +1536,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(bool)
-  def setFocusOnPress(self, a0: bool) -> None:
+  def setFocusOnPress(self, b: bool) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setFocusOnPress(bool a0)'.
 
@@ -1541,14 +1546,14 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QQuickTextInput::setFocusOnPress(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickTextInput15setFocusOnPressEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickTextInput15setFocusOnPressEb', b)
 
   @overload(bool)
-  def setAutoScroll(self, a0: bool) -> None:
+  def setAutoScroll(self, b: bool) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setAutoScroll(bool a0)'.
 
@@ -1557,14 +1562,14 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QQuickTextInput::setAutoScroll(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickTextInput13setAutoScrollEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickTextInput13setAutoScrollEb', b)
 
   @overload(bool)
-  def setSelectByMouse(self, a0: bool) -> None:
+  def setSelectByMouse(self, on: bool) -> None:
     """
     Calls Qt's 'void QQuickTextInput::setSelectByMouse(bool a0)'.
 
@@ -1574,11 +1579,11 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    on : bool
       Passed on as it is.
     """
     #  void QQuickTextInput::setSelectByMouse(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickTextInput16setSelectByMouseEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickTextInput16setSelectByMouseEb', on)
 
   @overload(SelectionMode)
   def setMouseSelectionMode(self, mode: SelectionMode) -> None:
@@ -1781,6 +1786,41 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     self._noteCreation(QQuickTextInput, lambda: Rituals.call(
         'ritual_ZN15QQuickTextInputC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickTextInputPrivate)
+  @overload(QQuickTextInputPrivate, QQuickItem)
+  @overload(QQuickTextInputPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTextInputPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextInput::QQuickTextInput(QQuickTextInputPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextinput.html#QQuickTextInput
+
+    Parameters
+    ----------
+
+    dd : QQuickTextInputPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickTextInput::QQuickTextInput(QQuickTextInputPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickTextInput, lambda: Rituals.call(
+        'ritual_ZN15QQuickTextInputC1ER22QQuickTextInputPrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2789,7 +2829,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, ev: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QQuickTextInput::inputMethodEvent(QInputMethodEvent
     *a0)'.
@@ -2800,7 +2840,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    ev : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2811,7 +2851,7 @@ class QQuickTextInput(QQuickImplicitSizeItem, QQuickTextInterface):
       ritual = (
           'ritual_own_ZN15QQuickTextInput16inputMethodEventEP17QInputMethod'
           'Event')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   def mouseUngrabEvent(self) -> None:
     """

@@ -257,8 +257,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
   def sendThroughObjectEventFilters(
-      a0: Optional[QObject],
-      a1: Optional[QEvent],
+      receiver: Optional[QObject],
+      event: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool
@@ -271,11 +271,11 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -284,7 +284,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return Rituals.call(
         'ritual_ZN23QCoreApplicationPrivate29sendThroughObjectEventFiltersE'
         'P7QObjectP6QEvent',
-        CuteMixin._addressOf(a0, 'QObject'), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event),
     )
 
   @staticmethod
@@ -292,7 +293,10 @@ class QCoreApplicationPrivate(QObjectPrivate):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def notify_helper(a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def notify_helper(
+      receiver: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QCoreApplicationPrivate::notify_helper(QObject *a0,
     QEvent *a1)'.
@@ -303,11 +307,11 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -315,7 +319,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return Rituals.call(
         'ritual_ZN23QCoreApplicationPrivate13notify_helperEP7QObjectP6QEven'
         't',
-        CuteMixin._addressOf(a0, 'QObject'), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event),
     )
 
   @staticmethod
@@ -349,7 +354,7 @@ class QCoreApplicationPrivate(QObjectPrivate):
   @staticmethod
   @overload(QEvent)
   @overload(NoneType)
-  def removePostedEvent(a0: Optional[QEvent]) -> None:
+  def removePostedEvent(event: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QCoreApplicationPrivate::removePostedEvent(QEvent *a0)'.
 
@@ -359,14 +364,14 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QCoreApplicationPrivate::removePostedEvent(QEvent *a0)
     Rituals.call(
         'ritual_ZN23QCoreApplicationPrivate17removePostedEventEP6QEvent',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(event),
     )
 
   @staticmethod
@@ -707,8 +712,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
   @overload(NoneType, NoneType)
   def sendThroughApplicationEventFilters(
       self,
-      a0: Optional[QObject],
-      a1: Optional[QEvent],
+      receiver: Optional[QObject],
+      event: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool
@@ -721,11 +726,11 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -734,7 +739,7 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN23QCoreApplicationPrivate34sendThroughApplicationEventFil'
         'tersEP7QObjectP6QEvent',
-        self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        self._addressOf(receiver, 'QObject'), self._addressOf(event),
     )
 
   def createEventDispatcher(self) -> None:

@@ -315,7 +315,7 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     return self._callAs('QLayoutItem', ritual, a0)
 
   @overload(int)
-  def minimumHeightForWidth(self, a0: int) -> int:
+  def minimumHeightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QLayoutItem::minimumHeightForWidth(int a0) const'.
 
@@ -325,14 +325,14 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QLayoutItem::minimumHeightForWidth(int a0) const
     ritual = 'ritual_ZNK11QLayoutItem21minimumHeightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QLayoutItem21minimumHeightForWidthEi'
-    return self._callAs('QLayoutItem', ritual, a0)
+    return self._callAs('QLayoutItem', ritual, w)
 
   def widget(self) -> Optional[QWidget]:
     """

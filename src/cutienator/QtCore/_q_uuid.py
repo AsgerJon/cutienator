@@ -245,7 +245,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QByteArrayView)
-  def fromRfc4122(a0: QByteArrayView) -> QUuid:
+  def fromRfc4122(bytes: QByteArrayView) -> QUuid:
     """
     Calls Qt's 'QUuid QUuid::fromRfc4122(QByteArrayView a0)'.
 
@@ -254,7 +254,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QByteArrayView
+    bytes : QByteArrayView
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
 
@@ -267,7 +267,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     #  QUuid QUuid::fromRfc4122(QByteArrayView a0)
     address = Rituals.call(
         'ritual_ZN5QUuid11fromRfc4122E14QByteArrayView',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(bytes),
     )
     return QUuid._cuteOwning(address)
 
@@ -428,6 +428,12 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUuid'
+
+  #  What C++ makes a QUuid of, unasked, where a QUuid is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QUuid is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt.Initialization',)
 
   #  Qt's '~QUuid()'. Naming it makes this a value class: Python owns every
   #  C++ QUuid behind a cute one, and removes it by this ritual.
@@ -806,7 +812,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.Initialization)
-  def __init__(self, a0: Qt.Initialization) -> None:
+  def __init__(self, text: Qt.Initialization) -> None:
     """
     Notes what was given, for Qt's 'QUuid::QUuid(Qt::Initialization a0)',
     which is called at the first use.
@@ -816,12 +822,12 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Initialization
+    text : Qt.Initialization
       Passed on as its number.
     """
     #  QUuid::QUuid(Qt::Initialization a0)
     self._noteCreation(QUuid, lambda: Rituals.call(
-        'ritual_ZN5QUuidC1EN2Qt14InitializationE', a0.value,
+        'ritual_ZN5QUuidC1EN2Qt14InitializationE', text.value,
     ))
 
   @overload()

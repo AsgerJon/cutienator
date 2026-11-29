@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QUrl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDateTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,9 +38,10 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHstsPolicy that has a ritual and that Python can
-  call so far, 10 names in all: 'setHost', 'host', 'setExpiry', 'expiry',
-  'setIncludesSubDomains', 'includesSubDomains', 'isExpired', 'isEqual',
-  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 11 names in all: 'swap', 'setHost', 'host', 'setExpiry',
+  'expiry', 'setIncludesSubDomains', 'includesSubDomains', 'isExpired',
+  'isEqual', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +52,6 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHstsPolicy::~QHstsPolicy()': the destructor: Python removes its
     C++ QHstsPolicy by it, and has no other use for it.
-  - Qt's 'void QHstsPolicy::swap(QHstsPolicy &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -68,9 +65,6 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHstsPolicy back gives a copy the ritual made for
     Python, in a new cute QHstsPolicy.
-  - Each name of Qt's QHstsPolicy that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QHstsPolicy, each a class in here as in C++,
@@ -443,16 +437,24 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QHstsPolicy) -> None:
     """
-    Qt's 'void QHstsPolicy::swap(QHstsPolicy &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QHstsPolicy::swap(QHstsPolicy &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhstspolicy.html#swap
+
+    Parameters
+    ----------
+
+    other : QHstsPolicy
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHstsPolicy.swap' has no cute function yet. Qt's 'void "
-        "QHstsPolicy::swap(QHstsPolicy &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QHstsPolicy::swap(QHstsPolicy &other)
+    self.uglySide.call(
+        'ritual_ZN11QHstsPolicy4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QHstsPolicy>': the list of QHstsPolicy, which

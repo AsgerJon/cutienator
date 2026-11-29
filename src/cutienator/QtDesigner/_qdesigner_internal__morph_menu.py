@@ -22,16 +22,17 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtWidgets import QWidget
+  from ..QtWidgets import QMenu, QWidget
   from . import QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
+  QMenu = WAIT['QMenu']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,9 +52,9 @@ class MorphMenu(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::MorphMenu that has a ritual and
-  that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'slotMorph', 'populateMenu'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'populate', 'slotMorph', 'populateMenu'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +64,8 @@ class MorphMenu(QObject):
   - Qt's 'int qdesigner_internal::MorphMenu::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &al)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, QMenu &m)': takes a type Python has no
-    way to hand over yet.
+    QDesignerFormWindowInterface *fw, ActionList &al)': names
+    'qdesigner_internal::MorphMenu::ActionList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -88,9 +86,6 @@ class MorphMenu(QObject):
   - Qt tells when it has removed the C++ qdesigner_internal::MorphMenu. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::MorphMenu that has no cute function
-    yet, 'populate', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +240,46 @@ class MorphMenu(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QWidget, QDesignerFormWindowInterface, QMenu)
+  @overload(QWidget, NoneType, QMenu)
+  @overload(NoneType, QDesignerFormWindowInterface, QMenu)
+  @overload(NoneType, NoneType, QMenu)
+  def populate(
+      self,
+      w: Optional[QWidget],
+      fw: Optional[QDesignerFormWindowInterface],
+      m: QMenu,
+  ) -> None:
+    """
+    Calls Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
+    QDesignerFormWindowInterface *fw, QMenu &m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-morphmenu.html#populate
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fw : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    m : QMenu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void qdesigner_internal::MorphMenu::populate(QWidget *w,
+    #      QDesignerFormWindowInterface *fw, QMenu &m)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal9MorphMenu8populateEP7QWidgetP28QDesi'
+        'gnerFormWindowInterfaceR5QMenu',
+        self._addressOf(w), self._addressOf(fw), self._addressOf(m),
+    )
+
   @overload(str)
   def slotMorph(self, newClassName: str) -> None:
     """
@@ -301,22 +336,3 @@ class MorphMenu(QObject):
         'QDesignerFormWindowInterface',
         self._addressOf(w), self._addressOf(fw),
     )
-
-  @staticmethod
-  def populate(*__, **_) -> Never:
-    """
-    - Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
-      QDesignerFormWindowInterface *fw, ActionList &al)': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
-      QDesignerFormWindowInterface *fw, QMenu &m)': takes a type Python has
-      no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.MorphMenu.populate' has no cute function yet. "
-        "Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w, "
-        "QDesignerFormWindowInterface *fw, ActionList &al)': takes a type "
-        "Python has no way to hand over yet. Qt's 'void "
-        "qdesigner_internal::MorphMenu::populate(QWidget *w, "
-        "QDesignerFormWindowInterface *fw, QMenu &m)': takes a type Python "
-        "has no way to hand over yet.")

@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject, QPoint, QPostEventList
   from . import QClipboard, QCursor, QFont, QGuiApplicationPrivate, QIcon
   from . import QInputMethod, QPalette, QPlatformNativeInterface, QScreen
-  from . import QStyleHints, QWindow
+  from . import QSessionManager, QStyleHints, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -29,11 +29,13 @@ else:
   QCursor = WAIT['QCursor']
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
+  QGuiApplicationPrivate = WAIT['QGuiApplicationPrivate']
   QIcon = WAIT['QIcon']
   QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
   QPostEventList = WAIT['QPostEventList']
   QScreen = WAIT['QScreen']
+  QSessionManager = WAIT['QSessionManager']
   QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +55,7 @@ class QGuiApplication(QCoreApplication):
   -----------
 
   Every function of Qt's QGuiApplication that has a ritual and that Python
-  can call so far, 68 names in all: 'metaObject', 'tr',
+  can call so far, 70 names in all: 'metaObject', 'tr',
   'setApplicationDisplayName', 'applicationDisplayName', 'setBadgeNumber',
   'setDesktopFileName', 'desktopFileName', 'allWindows', 'topLevelWindows',
   'topLevelAt', 'setWindowIcon', 'windowIcon', 'platformName', 'modalWindow',
@@ -71,9 +73,10 @@ class QGuiApplication(QCoreApplication):
   'isSavingSession', 'sync', 'fontDatabaseChanged', 'screenAdded',
   'screenRemoved', 'primaryScreenChanged', 'lastWindowClosed',
   'focusObjectChanged', 'focusWindowChanged', 'applicationStateChanged',
-  'layoutDirectionChanged', 'applicationDisplayNameChanged',
-  'paletteChanged', 'fontChanged', 'event', 'compressEvent', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'layoutDirectionChanged', 'commitDataRequest', 'saveStateRequest',
+  'applicationDisplayNameChanged', 'paletteChanged', 'fontChanged', 'event',
+  'compressEvent', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +91,6 @@ class QGuiApplication(QCoreApplication):
     &function)': gives a type Python has no way to take yet.
   - Qt's 'void *QGuiApplication::resolveInterface(const char *name, int
     revision) const': gives 'void', which has no cute class yet.
-  - Qt's 'void QGuiApplication::commitDataRequest(QSessionManager
-    &sessionManager)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QGuiApplication::saveStateRequest(QSessionManager
-    &sessionManager)': takes a type Python has no way to hand over yet.
-  - Qt's 'QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'const QGuiApplicationPrivate *QGuiApplication::d_func() const':
     takes in Python what 'QGuiApplicationPrivate *QGuiApplication::d_func()'
     takes.
@@ -118,8 +115,8 @@ class QGuiApplication(QCoreApplication):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGuiApplication that has no cute function yet,
-    'commitDataRequest', 'platformFunction', 'saveStateRequest', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'platformFunction', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,7 +511,7 @@ class QGuiApplication(QCoreApplication):
 
   @staticmethod
   @overload(QCursor)
-  def setOverrideCursor(a0: QCursor) -> None:
+  def setOverrideCursor(cursor: QCursor) -> None:
     """
     Calls Qt's 'void QGuiApplication::setOverrideCursor(const QCursor &a0)'.
 
@@ -524,19 +521,19 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : QCursor
+    cursor : QCursor
       Passed on as a value: Qt reads the C++ QCursor, which stays Python's
       own.
     """
     #  void QGuiApplication::setOverrideCursor(const QCursor &a0)
     Rituals.call(
         'ritual_ZN15QGuiApplication17setOverrideCursorERK7QCursor',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(cursor),
     )
 
   @staticmethod
   @overload(QCursor)
-  def changeOverrideCursor(a0: QCursor) -> None:
+  def changeOverrideCursor(cursor: QCursor) -> None:
     """
     Calls Qt's 'void QGuiApplication::changeOverrideCursor(const QCursor
     &a0)'.
@@ -547,14 +544,14 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : QCursor
+    cursor : QCursor
       Passed on as a value: Qt reads the C++ QCursor, which stays Python's
       own.
     """
     #  void QGuiApplication::changeOverrideCursor(const QCursor &a0)
     Rituals.call(
         'ritual_ZN15QGuiApplication20changeOverrideCursorERK7QCursor',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(cursor),
     )
 
   @staticmethod
@@ -588,7 +585,7 @@ class QGuiApplication(QCoreApplication):
 
   @staticmethod
   @overload(QFont)
-  def setFont(a0: QFont) -> None:
+  def setFont(font: QFont) -> None:
     """
     Calls Qt's 'void QGuiApplication::setFont(const QFont &a0)'.
 
@@ -597,13 +594,13 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : QFont
+    font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QGuiApplication::setFont(const QFont &a0)
     Rituals.call(
         'ritual_ZN15QGuiApplication7setFontERK5QFont',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(font),
     )
 
   @staticmethod
@@ -1009,6 +1006,12 @@ class QGuiApplication(QCoreApplication):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGuiApplication'
 
+  #  What C++ makes a QGuiApplication of, unasked, where a QGuiApplication is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGuiApplication is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGuiApplicationPrivate',)
+
   #  A C++ QGuiApplication Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -1172,6 +1175,30 @@ class QGuiApplication(QCoreApplication):
     ))
     self._getUglySide()
 
+  @overload(QGuiApplicationPrivate)
+  def __init__(self, p: QGuiApplicationPrivate) -> None:
+    """
+    Calls Qt's 'QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)'
+    at once: nearly every other object of Qt can only be made after the
+    application.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#QGuiApplication
+
+    Parameters
+    ----------
+
+    p : QGuiApplicationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QGuiApplication::QGuiApplication(QGuiApplicationPrivate &p)
+    self._noteCreation(QGuiApplication, lambda: Rituals.call(
+        'ritual_ZN15QGuiApplicationC1ER22QGuiApplicationPrivate',
+        self._addressOf(p),
+    ))
+    self._getUglySide()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1196,7 +1223,11 @@ class QGuiApplication(QCoreApplication):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def notify(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def notify(
+      self,
+      object: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QGuiApplication::notify(QObject *a0, QEvent *a1)'.
 
@@ -1205,11 +1236,11 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1218,7 +1249,7 @@ class QGuiApplication(QCoreApplication):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGuiApplication6notifyEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )
 
   def fontDatabaseChanged(self) -> None:
@@ -1397,6 +1428,52 @@ class QGuiApplication(QCoreApplication):
         direction.value,
     )
 
+  @overload(QSessionManager)
+  def commitDataRequest(self, sessionManager: QSessionManager) -> None:
+    """
+    Calls Qt's 'void QGuiApplication::commitDataRequest(QSessionManager
+    &sessionManager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#commitDataRequest
+
+    Parameters
+    ----------
+
+    sessionManager : QSessionManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGuiApplication::commitDataRequest(QSessionManager
+    #      &sessionManager)
+    self.uglySide.call(
+        'ritual_ZN15QGuiApplication17commitDataRequestER15QSessionManager',
+        self._addressOf(sessionManager),
+    )
+
+  @overload(QSessionManager)
+  def saveStateRequest(self, sessionManager: QSessionManager) -> None:
+    """
+    Calls Qt's 'void QGuiApplication::saveStateRequest(QSessionManager
+    &sessionManager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplication.html#saveStateRequest
+
+    Parameters
+    ----------
+
+    sessionManager : QSessionManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGuiApplication::saveStateRequest(QSessionManager
+    #      &sessionManager)
+    self.uglySide.call(
+        'ritual_ZN15QGuiApplication16saveStateRequestER15QSessionManager',
+        self._addressOf(sessionManager),
+    )
+
   def applicationDisplayNameChanged(self) -> None:
     """
     Calls Qt's 'void QGuiApplication::applicationDisplayNameChanged()'.
@@ -1451,7 +1528,7 @@ class QGuiApplication(QCoreApplication):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QGuiApplication::event(QEvent *a0)'.
 
@@ -1460,7 +1537,7 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1468,7 +1545,7 @@ class QGuiApplication(QCoreApplication):
     ritual = 'ritual_ZN15QGuiApplication5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGuiApplication5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent, QObject, QPostEventList)
   @overload(QEvent, QObject, NoneType)
@@ -1480,9 +1557,9 @@ class QGuiApplication(QCoreApplication):
   @overload(NoneType, NoneType, NoneType)
   def compressEvent(
       self,
-      a0: Optional[QEvent],
+      event: Optional[QEvent],
       receiver: Optional[QObject],
-      a2: Optional[QPostEventList],
+      postedEvents: Optional[QPostEventList],
   ) -> bool:
     """
     Calls Qt's 'bool QGuiApplication::compressEvent(QEvent *a0, QObject
@@ -1493,7 +1570,7 @@ class QGuiApplication(QCoreApplication):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1501,7 +1578,7 @@ class QGuiApplication(QCoreApplication):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QPostEventList]
+    postedEvents : Optional[QPostEventList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1516,8 +1593,8 @@ class QGuiApplication(QCoreApplication):
           '14QPostEventList')
     return self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._addressOf(receiver, 'QObject'),
-        self._addressOf(a2),
+        self._addressOf(event), self._addressOf(receiver, 'QObject'),
+        self._addressOf(postedEvents),
     )
 
   def d_func(self) -> Optional[QGuiApplicationPrivate]:
@@ -1539,18 +1616,6 @@ class QGuiApplication(QCoreApplication):
     return QGuiApplicationPrivate._cuteAt(address)
 
   @staticmethod
-  def commitDataRequest(*__, **_) -> Never:
-    """
-    Qt's 'void QGuiApplication::commitDataRequest(QSessionManager
-    &sessionManager)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplication.commitDataRequest' has no cute function yet. Qt's "
-        "'void QGuiApplication::commitDataRequest(QSessionManager "
-        "&sessionManager)': takes a type Python has no way to hand over yet."
-    )
-
-  @staticmethod
   def platformFunction(*__, **_) -> Never:
     """
     Qt's 'QFunctionPointer QGuiApplication::platformFunction(const QByteArray
@@ -1560,16 +1625,4 @@ class QGuiApplication(QCoreApplication):
         "'QGuiApplication.platformFunction' has no cute function yet. Qt's "
         "'QFunctionPointer QGuiApplication::platformFunction(const "
         "QByteArray &function)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def saveStateRequest(*__, **_) -> Never:
-    """
-    Qt's 'void QGuiApplication::saveStateRequest(QSessionManager
-    &sessionManager)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplication.saveStateRequest' has no cute function yet. Qt's "
-        "'void QGuiApplication::saveStateRequest(QSessionManager "
-        "&sessionManager)': takes a type Python has no way to hand over yet."
     )

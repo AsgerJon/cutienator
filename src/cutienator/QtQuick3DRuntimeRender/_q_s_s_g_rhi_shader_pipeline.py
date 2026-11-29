@@ -17,13 +17,16 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QRhiShaderStage, QRhiTexture
-  from . import QSSGRhiTexture
+  from . import QSSGRhiContext, QSSGRhiTexture
+  from . import QSSGShaderDirectionalLightsUniformData
+  from . import QSSGShaderLightsUniformData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,6 +34,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QRhiShaderStage = WAIT['QRhiShaderStage']
   QRhiTexture = WAIT['QRhiTexture']
+  QSSGRhiContext = WAIT['QSSGRhiContext']
   QSSGRhiTexture = WAIT['QSSGRhiTexture']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,7 +51,7 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiShaderPipeline that has a ritual and that
-  Python can call so far, 37 names in all: 'isNull', 'addStage',
+  Python can call so far, 40 names in all: 'context', 'isNull', 'addStage',
   'cbeginStages', 'cendStages', 'vertexStage', 'fragmentStage', 'ub0Size',
   'ub0LightDataOffset', 'ub0DirectionalLightDataOffset', 'bindingForTexture',
   'bindingForImage', 'setLightsEnabled', 'isLightingEnabled',
@@ -58,20 +62,17 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   'setShadowMapAtlasTexture', 'shadowMapAtlasTexture',
   'setShadowMapBlueNoiseTexture', 'shadowMapBlueNoiseTexture',
   'setOITImages', 'resetExtraTextures', 'addExtraTexture',
-  'extraTextureCount', 'extraTextureAt', 'instanceBufferLocations',
-  'offsetOfUniform'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'extraTextureCount', 'extraTextureAt', 'lightsUniformData',
+  'directionalLightsUniformData', 'instanceBufferLocations',
+  'offsetOfUniform'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiShaderPipeline::QSSGRhiShaderPipeline(QSSGRhiContext
-    &context)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSSGRhiContext &QSSGRhiShaderPipeline::context() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QHash<QSSGRhiInputAssemblerState::InputSemantic,
     QShaderDescription::InOutVariable> &QSSGRhiShaderPipeline::vertexInputs()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QHash<QSSGRhiInputAssemblerState::InputSemantic,
+    QShaderDescription::InOutVariable>', which has no cute class yet.
   - Qt's 'void QSSGRhiShaderPipeline::setUniformValue(char *ubufData, const
     char *name, const QVariant &value, QSSGRenderShaderValue::Type type)':
     names 'char', which has no cute class yet.
@@ -100,13 +101,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   - Qt's 'QRhiTexture **QSSGRhiShaderPipeline::oitImages()': gives a type
     Python has no way to take yet.
   - Qt's 'QSSGRhiTexture &QSSGRhiShaderPipeline::extraTextureAt(int index)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSSGShaderLightsUniformData
-    &QSSGRhiShaderPipeline::lightsUniformData()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QSSGShaderDirectionalLightsUniformData
-    &QSSGRhiShaderPipeline::directionalLightsUniformData()': gives a type
-    Python has no way to take yet.
+    takes in Python what 'const QSSGRhiTexture
+    &QSSGRhiShaderPipeline::extraTextureAt(int index) const' takes.
 
   What has no ritual
   ------------------
@@ -125,12 +121,10 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRhiShaderPipeline.
   - Each name of Qt's QSSGRhiShaderPipeline that has no cute function yet,
-    '__init__', 'context', 'directionalLightsUniformData',
     'ensureCombinedUniformBuffer', 'ensureUniformBuffer', 'lightProbeTiling',
-    'lightsUniformData', 'oitImages', 'setLightProbeTexture',
-    'setShaderResources', 'setUniform', 'setUniformArray', 'setUniformValue',
-    'vertexInputs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'oitImages', 'setLightProbeTexture', 'setShaderResources', 'setUniform',
+    'setUniformArray', 'setUniformValue', 'vertexInputs', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRhiShaderPipeline, each a class in here
@@ -519,6 +513,26 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def context(self) -> Optional[QSSGRhiContext]:
+    """
+    Calls Qt's 'QSSGRhiContext &QSSGRhiShaderPipeline::context() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#context
+
+    Returns
+    -------
+
+    Optional[QSSGRhiContext]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGRhiContext &QSSGRhiShaderPipeline::context() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QSSGRhiShaderPipeline7contextEv',
+    )
+    from . import QSSGRhiContext
+    return QSSGRhiContext._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -1194,16 +1208,28 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRhiContext)
+  def __init__(self, context: QSSGRhiContext) -> None:
     """
-    Qt's 'QSSGRhiShaderPipeline::QSSGRhiShaderPipeline(QSSGRhiContext
-    &context)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRhiShaderPipeline::QSSGRhiShaderPipeline(QSSGRhiContext &context)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#QSSGRhiShaderPipeline
+
+    Parameters
+    ----------
+
+    context : QSSGRhiContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.__init__' has no cute function yet. Qt's "
-        "'QSSGRhiShaderPipeline::QSSGRhiShaderPipeline(QSSGRhiContext "
-        "&context)': takes a type Python has no way to hand over yet.")
+    #  QSSGRhiShaderPipeline::QSSGRhiShaderPipeline(QSSGRhiContext &context)
+    self._noteCreation(QSSGRhiShaderPipeline, lambda: Rituals.call(
+        'ritual_ZN21QSSGRhiShaderPipelineC1ER14QSSGRhiContext',
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1343,6 +1369,54 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         self._valueOf(t),
     )
 
+  def lightsUniformData(self) -> Optional[QSSGShaderLightsUniformData]:
+    """
+    Calls Qt's 'QSSGShaderLightsUniformData
+    &QSSGRhiShaderPipeline::lightsUniformData()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#lightsUniformData
+
+    Returns
+    -------
+
+    Optional[QSSGShaderLightsUniformData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGShaderLightsUniformData
+    #      &QSSGRhiShaderPipeline::lightsUniformData()
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline17lightsUniformDataEv',
+    )
+    from . import QSSGShaderLightsUniformData
+    return QSSGShaderLightsUniformData._cuteAt(address)
+
+  def directionalLightsUniformData(
+      self,
+  ) -> Optional[QSSGShaderDirectionalLightsUniformData]:
+    """
+    Calls Qt's 'QSSGShaderDirectionalLightsUniformData
+    &QSSGRhiShaderPipeline::directionalLightsUniformData()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html
+
+    Returns
+    -------
+
+    Optional[QSSGShaderDirectionalLightsUniformData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGShaderDirectionalLightsUniformData
+    #      &QSSGRhiShaderPipeline::directionalLightsUniformData()
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline28directionalLightsUniformDataEv',
+    )
+    from . import QSSGShaderDirectionalLightsUniformData
+    return QSSGShaderDirectionalLightsUniformData._cuteAt(address)
+
   @overload(QByteArray)
   def offsetOfUniform(self, name: QByteArray) -> int:
     """
@@ -1364,30 +1438,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QSSGRhiShaderPipeline15offsetOfUniformERK10QByteArray',
         self._valueOf(name),
     )
-
-  @staticmethod
-  def context(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiContext &QSSGRhiShaderPipeline::context() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.context' has no cute function yet. Qt's "
-        "'QSSGRhiContext &QSSGRhiShaderPipeline::context() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def directionalLightsUniformData(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderDirectionalLightsUniformData
-    &QSSGRhiShaderPipeline::directionalLightsUniformData()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.directionalLightsUniformData' has no cute "
-        "function yet. Qt's 'QSSGShaderDirectionalLightsUniformData "
-        "&QSSGRhiShaderPipeline::directionalLightsUniformData()': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def ensureCombinedUniformBuffer(*__, **_) -> Never:
@@ -1425,19 +1475,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         "Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp> "
         "QSSGRhiShaderPipeline::lightProbeTiling() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def lightsUniformData(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderLightsUniformData
-    &QSSGRhiShaderPipeline::lightsUniformData()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.lightsUniformData' has no cute function "
-        "yet. Qt's 'QSSGShaderLightsUniformData "
-        "&QSSGRhiShaderPipeline::lightsUniformData()': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def oitImages(*__, **_) -> Never:
@@ -1529,11 +1566,13 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const QHash<QSSGRhiInputAssemblerState::InputSemantic,
     QShaderDescription::InOutVariable> &QSSGRhiShaderPipeline::vertexInputs()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QHash<QSSGRhiInputAssemblerState::InputSemantic,
+    QShaderDescription::InOutVariable>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiShaderPipeline.vertexInputs' has no cute function yet. "
         "Qt's 'const QHash<QSSGRhiInputAssemblerState::InputSemantic, "
         "QShaderDescription::InOutVariable> "
-        "&QSSGRhiShaderPipeline::vertexInputs() const': gives a type Python "
-        "has no way to take yet.")
+        "&QSSGRhiShaderPipeline::vertexInputs() const': gives "
+        "'QHash<QSSGRhiInputAssemblerState::InputSemantic, "
+        "QShaderDescription::InOutVariable>', which has no cute class yet.")

@@ -7,6 +7,7 @@ QPolygon binding of the Qt C++
 #  QtGui/qpolygon.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from ..QtCore import QPoint, QRect
   from . import QPolygonF
@@ -42,7 +43,7 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPolygon that has a ritual and that Python can call
-  so far, 12 names in all: 'translate', 'translated', 'boundingRect',
+  so far, 13 names in all: 'swap', 'translate', 'translated', 'boundingRect',
   'point', 'setPoint', 'putPoints', 'containsPoint', 'united', 'intersected',
   'subtracted', 'intersects', 'toPolygonF'. It can be made from Python, in 3
   ways; see '__init__'.
@@ -54,12 +55,10 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QPolygon::QPolygon(int nPoints, const int *points)': names 'int',
     which has no cute class yet.
-  - Qt's 'void QPolygon::swap(QPolygon &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QVariant QPolygon::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'void QPolygon::point(int i, int *x, int *y) const': takes a number
-    to change where it is.
+  - Qt's 'QPoint QPolygon::point(int i) const': takes in Python what 'void
+    QPolygon::point(int i, int *x, int *y) const' takes.
   - Qt's 'void QPolygon::setPoints(int nPoints, const int *points)': names
     'int', which has no cute class yet.
   - Qt's 'void QPolygon::putPoints(int index, int nPoints, const int
@@ -84,8 +83,8 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   - A function giving a QPolygon back gives a copy the ritual made for
     Python, in a new cute QPolygon.
   - Each name of Qt's QPolygon that has no cute function yet, 'setPoints',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,30 +185,6 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK8QPolygon12boundingRectEv')
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
-
-  @overload(int)
-  def point(self, i: int) -> QPoint:
-    """
-    Calls Qt's 'QPoint QPolygon::point(int i) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#point
-
-    Parameters
-    ----------
-
-    i : int
-      Passed on as it is.
-
-    Returns
-    -------
-
-    QPoint
-      A new cute QPoint around the copy Qt gave back. Python owns it.
-    """
-    #  QPoint QPolygon::point(int i) const
-    address = self.uglySide.call('ritual_ZNK8QPolygon5pointEi', i)
-    from ..QtCore import QPoint
-    return QPoint._cuteOwning(address)
 
   @overload(QPoint, Qt.FillRule)
   def containsPoint(self, pt: QPoint, fillRule: Qt.FillRule) -> bool:
@@ -487,6 +462,23 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPolygon) -> None:
+    """
+    Calls Qt's 'void QPolygon::swap(QPolygon &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#swap
+
+    Parameters
+    ----------
+
+    other : QPolygon
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPolygon::swap(QPolygon &other)
+    self.uglySide.call('ritual_ZN8QPolygon4swapERS_', self._addressOf(other))
+
   @overload(int, int)
   def translate(self, dx: int, dy: int) -> None:
     """
@@ -524,6 +516,34 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8QPolygon9translateERK6QPoint', self._valueOf(offset),
     )
+
+  @overload(int)
+  def point(self, i: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QPolygon::point(int i, int *x, int *y) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#point
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'x' and 'y', in that order.
+    """
+    #  void QPolygon::point(int i, int *x, int *y) const
+    x = ctypes.c_int()
+    y = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK8QPolygon5pointEiPiS0_',
+        i, ctypes.addressof(x), ctypes.addressof(y),
+    )
+    return x.value, y.value
 
   @overload(int, int, THIS)
   @overload(int, int, THIS, int)
@@ -576,14 +596,3 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         "QPolygon::setPoints(int nPoints, const int *points)': names 'int', "
         "which has no cute class yet. Qt's 'void QPolygon::setPoints(int "
         "nPoints, int firstx, int firsty)': takes any number of arguments.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPolygon::swap(QPolygon &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPolygon.swap' has no cute function yet. Qt's 'void "
-        "QPolygon::swap(QPolygon &other)': takes a type Python has no way "
-        "to hand over yet.")

@@ -46,7 +46,7 @@ class QAbstractAspect(QObject):
   Python can call so far, 13 names in all: 'metaObject', 'tr',
   'dependencies', 'rootEntityId', 'unregisterBackendType', 'executeCommand',
   'onRegistered', 'onUnregistered', 'onEngineStartup', 'onEngineShutdown',
-  'jobsDone', 'frameDone', 'd_func'. It can be made from Python, in 1 way;
+  'jobsDone', 'frameDone', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,13 +59,11 @@ class QAbstractAspect(QObject):
   - Qt's 'Qt3DCore::QAbstractAspect::~QAbstractAspect()': the destructor:
     Python never removes a C++ Qt3DCore::QAbstractAspect.
   - Qt's 'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-    Qt3DCore::QAspectJobPtr &job)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
+    Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', which
+    has no cute class yet.
   - Qt's 'void Qt3DCore::QAbstractAspect::registerBackendType(const
-    QMetaObject &obj, const QBackendNodeMapperPtr &functor)': takes a type
-    Python has no way to hand over yet.
+    QMetaObject &obj, const QBackendNodeMapperPtr &functor)': names
+    'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
   - Qt's 'std::vector<QAspectJobPtr>
     Qt3DCore::QAbstractAspect::jobsToExecute(qint64 time)': gives a type
     Python has no way to take yet.
@@ -329,6 +327,41 @@ class QAbstractAspect(QObject):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'])
+  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], QObject)
+  @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QAbstractAspectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspect.html#QAbstractAspect
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAbstractAspectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QAbstractAspect::QAbstractAspect(QAbstractAspectPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QAbstractAspect, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivate'
+        'EP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,7 +383,7 @@ class QAbstractAspect(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMetaObject)
-  def unregisterBackendType(self, a0: QMetaObject) -> None:
+  def unregisterBackendType(self, obj: QMetaObject) -> None:
     """
     Calls Qt's 'void Qt3DCore::QAbstractAspect::unregisterBackendType(const
     QMetaObject &a0)'.
@@ -361,7 +394,7 @@ class QAbstractAspect(QObject):
     Parameters
     ----------
 
-    a0 : QMetaObject
+    obj : QMetaObject
       Passed on as a value: Qt reads the C++ QMetaObject, which stays
       Python's own.
     """
@@ -370,7 +403,7 @@ class QAbstractAspect(QObject):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore15QAbstractAspect21unregisterBackendTypeERK11QMe'
         'taObject',
-        self._valueOf(a0, 'QMetaObject'),
+        self._valueOf(obj, 'QMetaObject'),
     )
 
   @overload(QStringList)
@@ -521,8 +554,8 @@ class QAbstractAspect(QObject):
   def registerBackendType(*__, **_) -> Never:
     """
     - Qt's 'void Qt3DCore::QAbstractAspect::registerBackendType(const
-      QMetaObject &obj, const QBackendNodeMapperPtr &functor)': takes a type
-      Python has no way to hand over yet.
+      QMetaObject &obj, const QBackendNodeMapperPtr &functor)': names
+      'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
     - Qt's 'Qt3DCore::QAbstractAspect::registerBackendType': a template: a
       pattern and no single function.
     """
@@ -530,21 +563,21 @@ class QAbstractAspect(QObject):
         "'Qt3DCore.QAbstractAspect.registerBackendType' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspect::registerBackendType(const QMetaObject "
-        "&obj, const QBackendNodeMapperPtr &functor)': takes a type Python "
-        "has no way to hand over yet. Qt's "
-        "'Qt3DCore::QAbstractAspect::registerBackendType': a template: a "
-        "pattern and no single function.")
+        "&obj, const QBackendNodeMapperPtr &functor)': names "
+        "'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet. "
+        "Qt's 'Qt3DCore::QAbstractAspect::registerBackendType': a template: "
+        "a pattern and no single function.")
 
   @staticmethod
   def scheduleSingleShotJob(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const
-    Qt3DCore::QAspectJobPtr &job)': takes a type Python has no way to hand
-    over yet.
+    Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspect.scheduleSingleShotJob' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const "
-        "Qt3DCore::QAspectJobPtr &job)': takes a type Python has no way to "
-        "hand over yet.")
+        "Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', "
+        "which has no cute class yet.")

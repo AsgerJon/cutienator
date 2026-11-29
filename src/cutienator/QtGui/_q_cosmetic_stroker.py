@@ -12,6 +12,7 @@ QCosmeticStroker binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QPointF
 else:
@@ -48,17 +49,15 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCosmeticStroker that has a ritual and that Python
-  can call so far, 3 names in all: 'drawPoints', 'renderCubic',
-  'renderCubicSubdivision'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  can call so far, 4 names in all: 'drawPoints', 'renderCubic',
+  'renderCubicSubdivision', 'clipLine'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCosmeticStroker::~QCosmeticStroker()': the destructor: Python
     removes its C++ QCosmeticStroker by it, and has no other use for it.
-  - Qt's 'bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2,
-    qreal &y2)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -80,9 +79,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
   - A function giving a QCosmeticStroker back gives a copy the ritual made
     for Python, in a new cute QCosmeticStroker.
   - Each name of Qt's QCosmeticStroker that has no cute function yet,
-    '__init__', 'calculateLastPoint', 'clipLine', 'drawLine', 'drawPath',
-    'setup', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'calculateLastPoint', 'drawLine', 'drawPath', 'setup', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCosmeticStroker, each a class in here as in
@@ -502,6 +500,58 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
         self._addressOf(points), level, caps,
     )
 
+  @overload(float, float, float, float)
+  def clipLine(
+      self,
+      x1: float,
+      y1: float,
+      x2: float,
+      y2: float,
+  ) -> Tuple[bool, float, float, float, float]:
+    """
+    Calls Qt's 'bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal
+    &x2, qreal &y2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcosmeticstroker.html#clipLine
+
+    Parameters
+    ----------
+
+    x1 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    y1 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    x2 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    y2 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, float, float, float, float]
+      What Qt gave back. Then what Qt left in 'x1', 'y1', 'x2' and 'y2'.
+    """
+    #  bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2, qreal
+    #      &y2)
+    x1 = ctypes.c_double(x1)
+    y1 = ctypes.c_double(y1)
+    x2 = ctypes.c_double(x2)
+    y2 = ctypes.c_double(y2)
+    given = self.uglySide.call(
+        'ritual_ZN16QCosmeticStroker8clipLineERdS0_S0_S0_',
+        ctypes.addressof(x1), ctypes.addressof(y1), ctypes.addressof(x2),
+        ctypes.addressof(y2),
+    )
+    return given, x1.value, y1.value, x2.value, y2.value
+
   @staticmethod
   def calculateLastPoint(*__, **_) -> Never:
     """
@@ -516,17 +566,6 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
         "ry1, qreal rx2, qreal ry2)': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
         "of undeclared identifier 'toF26Dot6'.")
-
-  @staticmethod
-  def clipLine(*__, **_) -> Never:
-    """
-    Qt's 'bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2,
-    qreal &y2)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCosmeticStroker.clipLine' has no cute function yet. Qt's 'bool "
-        "QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2, qreal "
-        "&y2)': takes a number to change where it is.")
 
   @staticmethod
   def drawLine(*__, **_) -> Never:

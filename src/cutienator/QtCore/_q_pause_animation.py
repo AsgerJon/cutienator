@@ -141,6 +141,12 @@ class QPauseAnimation(QAbstractAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPauseAnimation'
 
+  #  What C++ makes a QPauseAnimation of, unasked, where a QPauseAnimation is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPauseAnimation is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'int',)
+
   #  A C++ QPauseAnimation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

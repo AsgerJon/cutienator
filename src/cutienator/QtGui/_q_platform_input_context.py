@@ -726,7 +726,7 @@ class QPlatformInputContext(QObject):
     self.uglySide.call(ritual)
 
   @overload(Qt.InputMethodQueries)
-  def update(self, a0: Qt.InputMethodQueries) -> None:
+  def update(self, InputMethodQueries: Qt.InputMethodQueries) -> None:
     """
     Calls Qt's 'void QPlatformInputContext::update(Qt::InputMethodQueries
     a0)'.
@@ -736,7 +736,7 @@ class QPlatformInputContext(QObject):
     Parameters
     ----------
 
-    a0 : Qt.InputMethodQueries
+    InputMethodQueries : Qt.InputMethodQueries
       Passed on as its number.
     """
     #  void QPlatformInputContext::update(Qt::InputMethodQueries a0)
@@ -747,12 +747,12 @@ class QPlatformInputContext(QObject):
       ritual = (
           'ritual_own_ZN21QPlatformInputContext6updateE6QFlagsIN2Qt16InputM'
           'ethodQueryEE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, InputMethodQueries.value)
 
   @overload(QInputMethod.Action, int)
   def invokeAction(
       self,
-      a0: QInputMethod.Action,
+      action: QInputMethod.Action,
       cursorPosition: int,
   ) -> None:
     """
@@ -765,7 +765,7 @@ class QPlatformInputContext(QObject):
     Parameters
     ----------
 
-    a0 : QInputMethod.Action
+    action : QInputMethod.Action
       Passed on as its number.
 
     cursorPosition : int
@@ -780,7 +780,7 @@ class QPlatformInputContext(QObject):
       ritual = (
           'ritual_own_ZN21QPlatformInputContext12invokeActionEN12QInputMeth'
           'od6ActionEi')
-    self.uglySide.call(ritual, a0.value, cursorPosition)
+    self.uglySide.call(ritual, action.value, cursorPosition)
 
   @overload(QEvent)
   @overload(NoneType)

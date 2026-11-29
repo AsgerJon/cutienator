@@ -1328,7 +1328,7 @@ class QCamera(QObject):
     self.uglySide.call('ritual_ZN7QCamera16focusModeChangedEv')
 
   @overload(float)
-  def zoomFactorChanged(self, a0: float) -> None:
+  def zoomFactorChanged(self, zoom: float) -> None:
     """
     Calls Qt's 'void QCamera::zoomFactorChanged(float a0)'.
 
@@ -1337,14 +1337,14 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : float
+    zoom : float
       Passed on as it is.
     """
     #  void QCamera::zoomFactorChanged(float a0)
-    self.uglySide.call('ritual_ZN7QCamera17zoomFactorChangedEf', a0)
+    self.uglySide.call('ritual_ZN7QCamera17zoomFactorChangedEf', zoom)
 
   @overload(float)
-  def minimumZoomFactorChanged(self, a0: float) -> None:
+  def minimumZoomFactorChanged(self, factor: float) -> None:
     """
     Calls Qt's 'void QCamera::minimumZoomFactorChanged(float a0)'.
 
@@ -1354,14 +1354,16 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : float
+    factor : float
       Passed on as it is.
     """
     #  void QCamera::minimumZoomFactorChanged(float a0)
-    self.uglySide.call('ritual_ZN7QCamera24minimumZoomFactorChangedEf', a0)
+    self.uglySide.call(
+        'ritual_ZN7QCamera24minimumZoomFactorChangedEf', factor,
+    )
 
   @overload(float)
-  def maximumZoomFactorChanged(self, a0: float) -> None:
+  def maximumZoomFactorChanged(self, factor: float) -> None:
     """
     Calls Qt's 'void QCamera::maximumZoomFactorChanged(float a0)'.
 
@@ -1371,14 +1373,16 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : float
+    factor : float
       Passed on as it is.
     """
     #  void QCamera::maximumZoomFactorChanged(float a0)
-    self.uglySide.call('ritual_ZN7QCamera24maximumZoomFactorChangedEf', a0)
+    self.uglySide.call(
+        'ritual_ZN7QCamera24maximumZoomFactorChangedEf', factor,
+    )
 
   @overload(float)
-  def focusDistanceChanged(self, a0: float) -> None:
+  def focusDistanceChanged(self, d: float) -> None:
     """
     Calls Qt's 'void QCamera::focusDistanceChanged(float a0)'.
 
@@ -1387,11 +1391,11 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : float
+    d : float
       Passed on as it is.
     """
     #  void QCamera::focusDistanceChanged(float a0)
-    self.uglySide.call('ritual_ZN7QCamera20focusDistanceChangedEf', a0)
+    self.uglySide.call('ritual_ZN7QCamera20focusDistanceChangedEf', d)
 
   def focusPointChanged(self) -> None:
     """
@@ -1482,7 +1486,7 @@ class QCamera(QObject):
     )
 
   @overload(int)
-  def isoSensitivityChanged(self, a0: int) -> None:
+  def isoSensitivityChanged(self, iso: int) -> None:
     """
     Calls Qt's 'void QCamera::isoSensitivityChanged(int a0)'.
 
@@ -1491,11 +1495,11 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : int
+    iso : int
       Passed on as it is.
     """
     #  void QCamera::isoSensitivityChanged(int a0)
-    self.uglySide.call('ritual_ZN7QCamera21isoSensitivityChangedEi', a0)
+    self.uglySide.call('ritual_ZN7QCamera21isoSensitivityChangedEi', iso)
 
   @overload(int)
   def manualIsoSensitivityChanged(self, a0: int) -> None:
@@ -1517,7 +1521,7 @@ class QCamera(QObject):
     )
 
   @overload(float)
-  def exposureCompensationChanged(self, a0: float) -> None:
+  def exposureCompensationChanged(self, compensation: float) -> None:
     """
     Calls Qt's 'void QCamera::exposureCompensationChanged(float a0)'.
 
@@ -1527,12 +1531,12 @@ class QCamera(QObject):
     Parameters
     ----------
 
-    a0 : float
+    compensation : float
       Passed on as it is.
     """
     #  void QCamera::exposureCompensationChanged(float a0)
     self.uglySide.call(
-        'ritual_ZN7QCamera27exposureCompensationChangedEf', a0,
+        'ritual_ZN7QCamera27exposureCompensationChangedEf', compensation,
     )
 
   def exposureModeChanged(self) -> None:

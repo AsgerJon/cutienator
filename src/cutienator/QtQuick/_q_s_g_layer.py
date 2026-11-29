@@ -22,17 +22,18 @@ from ..occult import Rituals
 from . import QSGDynamicTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
   from ..QtGui import QImage
-  from . import QSGNode
+  from . import QSGNode, QSGTexturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
+  QSGTexturePrivate = WAIT['QSGTexturePrivate']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,8 +57,8 @@ class QSGLayer(QSGDynamicTexture):
   'setSize', 'scheduleUpdate', 'toImage', 'setLive', 'setRecursive',
   'setFormat', 'setHasMipmaps', 'setDevicePixelRatio', 'setMirrorHorizontal',
   'setMirrorVertical', 'setSamples', 'markDirtyTexture', 'invalidated',
-  'updateRequested', 'scheduledUpdateCompleted'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'updateRequested', 'scheduledUpdateCompleted'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QSGLayer(QSGDynamicTexture):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSGLayer::~QSGLayer()': the destructor: Python never removes a C++
     QSGLayer.
-  - Qt's 'QSGLayer::QSGLayer(QSGTexturePrivate &dd)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,9 +88,6 @@ class QSGLayer(QSGDynamicTexture):
   - Qt tells when it has removed the C++ QSGLayer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSGLayer that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSGLayer, each a class in here as in C++, and
@@ -157,6 +153,12 @@ class QSGLayer(QSGDynamicTexture):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGLayer'
+
+  #  What C++ makes a QSGLayer of, unasked, where a QSGLayer is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSGLayer is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGTexturePrivate',)
 
   #  A C++ QSGLayer Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -518,16 +520,25 @@ class QSGLayer(QSGDynamicTexture):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSGTexturePrivate)
+  def __init__(self, dd: QSGTexturePrivate) -> None:
     """
-    Qt's 'QSGLayer::QSGLayer(QSGTexturePrivate &dd)': takes a type Python has
-    no way to hand over yet.
+    Notes what was given, for Qt's 'QSGLayer::QSGLayer(QSGTexturePrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsglayer.html#QSGLayer
+
+    Parameters
+    ----------
+
+    dd : QSGTexturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSGLayer.__init__' has no cute function yet. Qt's "
-        "'QSGLayer::QSGLayer(QSGTexturePrivate &dd)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QSGLayer::QSGLayer(QSGTexturePrivate &dd)
+    self._noteCreation(QSGLayer, lambda: Rituals.call(
+        'ritual_ZN8QSGLayerC1ER17QSGTexturePrivate', self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

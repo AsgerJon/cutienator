@@ -84,7 +84,11 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
 
   @staticmethod
   @overload(QUuid, str, QImage)
-  def registerPreview(captureInstance: QUuid, id: str, a2: QImage) -> None:
+  def registerPreview(
+      captureInstance: QUuid,
+      id: str,
+      preview: QImage,
+  ) -> None:
     """
     Calls Qt's 'void QQuickImagePreviewProvider::registerPreview(QUuid
     captureInstance, QString id, QImage a2)'.
@@ -101,7 +105,7 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     id : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : QImage
+    preview : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
@@ -110,7 +114,7 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     Rituals.call(
         'ritual_ZN26QQuickImagePreviewProvider15registerPreviewE5QUuid7QStr'
         'ing6QImage',
-        CuteMixin._valueOf(captureInstance), id, CuteMixin._valueOf(a2),
+        CuteMixin._valueOf(captureInstance), id, CuteMixin._valueOf(preview),
     )
 
   @staticmethod

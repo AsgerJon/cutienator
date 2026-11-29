@@ -12,6 +12,7 @@ QQmlPropertyCache binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,9 +23,10 @@ from ..QtCore import QList
 from . import QQmlPropertyData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QByteArray, QMetaObject, QMetaType, QObject, QString
+  from ..QtCore import QByteArray, QCryptographicHash, QMetaObject
+  from ..QtCore import QMetaObjectBuilder, QMetaType, QObject, QString
   from ..QtCore import QTypeRevision
   from . import QQmlEnumData, QQmlEnumValue, QQmlPropertyCacheMethodArguments
 else:
@@ -32,7 +34,9 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QCryptographicHash = WAIT['QCryptographicHash']
   QMetaObject = WAIT['QMetaObject']
+  QMetaObjectBuilder = WAIT['QMetaObjectBuilder']
   QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
   QQmlEnumValue = WAIT['QQmlEnumValue']
@@ -53,7 +57,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyCache that has a ritual and that Python
-  can call so far, 39 names in all: 'update', 'invalidate', 'metaObject',
+  can call so far, 42 names in all: 'update', 'invalidate', 'metaObject',
   'createMetaObject', 'firstCppMetaObject', 'property',
   'maybeUnresolvedProperty', 'method', 'signal', 'qmlEnum',
   'methodIndexToSignalIndex', 'defaultPropertyName', 'defaultProperty',
@@ -61,7 +65,8 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   'originalClone', 'signalParameterNames', 'signalParameterStringForJS',
   'className', 'propertyCount', 'ownPropertyCount', 'propertyOffset',
   'methodCount', 'ownMethodCount', 'methodOffset', 'signalCount',
-  'ownSignalCount', 'signalOffset', 'ownEnumCount', 'allowedRevision',
+  'ownSignalCount', 'signalOffset', 'ownEnumCount', 'toMetaObjectBuilder',
+  'determineMetaObjectSizes', 'addToHash', 'allowedRevision',
   'setAllowedRevision', 'isComposite', 'append', 'appendSignal',
   'appendMethod', 'appendEnum', 'createArgumentsObject'. None can be made
   from Python: one comes out of a function of another class that gives one
@@ -92,22 +97,18 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'const QQmlPropertyData *QQmlPropertyCache::property(QObject *a0,
     QStringView a1, const QQmlRefPointer<QQmlContextData> &a2,
-    QQmlPropertyData *a3)': takes a type Python has no way to hand over yet.
+    QQmlPropertyData *a3)': names 'QQmlRefPointer<QQmlContextData>', which
+    has no cute class yet.
   - Qt's 'const QQmlPropertyData *QQmlPropertyCache::property(QObject *a0,
     const QLatin1String &a1, const QQmlRefPointer<QQmlContextData> &a2,
-    QQmlPropertyData *a3)': takes a type Python has no way to hand over yet.
+    QQmlPropertyData *a3)': names 'QQmlRefPointer<QQmlContextData>', which
+    has no cute class yet.
   - Qt's 'const QQmlPropertyData *QQmlPropertyCache::property(QObject *a0,
     const QV4::String *a1, const QQmlRefPointer<QQmlContextData> &a2,
-    QQmlPropertyData *a3)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQmlPropertyCache::toMetaObjectBuilder(QMetaObjectBuilder &a0)
-    const': takes a type Python has no way to hand over yet.
+    QQmlPropertyData *a3)': names 'QQmlRefPointer<QQmlContextData>', which
+    has no cute class yet.
   - Qt's 'bool QQmlPropertyCache::callJSFactoryMethod(QObject *object, void
     **args) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQmlPropertyCache::determineMetaObjectSizes(const QMetaObject
-    &mo, int *fieldCount, int *stringCount)': takes a number to change where
-    it is.
-  - Qt's 'bool QQmlPropertyCache::addToHash(QCryptographicHash &hash, const
-    QMetaObject &mo)': takes a type Python has no way to hand over yet.
   - Qt's 'QByteArray QQmlPropertyCache::checksum(QHash<quintptr, QByteArray>
     *checksums, bool *ok) const': names 'QHash<quintptr, QByteArray>', which
     has no cute class yet.
@@ -115,8 +116,8 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     &metaObject, OverrideSemantics::HandlerRef handleOverride)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QQmlPropertyCache::Ptr QQmlPropertyCache::copy(const
-    QQmlMetaObjectPointer &mo, int reserve) const': takes a type Python has
-    no way to hand over yet.
+    QQmlMetaObjectPointer &mo, int reserve) const': gives a type Python has
+    no way to take yet.
   - Qt's 'AppendResult QQmlPropertyCache::appendPropertyAttr(const QString
     &name, QQmlPropertyData &&data)': takes a type Python has no way to hand
     over yet.
@@ -146,12 +147,12 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlPropertyCache.
   - Each name of Qt's QQmlPropertyCache that has no cute function yet,
-    '__init__', 'addToHash', 'appendAlias', 'appendComponentWrapper',
+    '__init__', 'appendAlias', 'appendComponentWrapper',
     'appendPropertyAttr', 'callJSFactoryMethod', 'checksum', 'copy',
     'copyAndAppend', 'copyAndReserve', 'createStandalone',
-    'determineMetaObjectSizes', 'findNamedProperty', 'findProperty',
-    'maybeLog', 'rebased', 'setNamedProperty', 'toMetaObjectBuilder', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'findNamedProperty', 'findProperty', 'maybeLog', 'rebased',
+    'setNamedProperty', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlPropertyCache, each a class in here as
@@ -177,8 +178,8 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': takes a
-      type Python has no way to hand over yet.
+    - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': names
+      'QQmlPropertyCache::Ptr', which has no cute class yet.
     - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a type
       Python has no way to hand over yet.
     - Qt's 'ConstPtr &QQmlPropertyCache::ConstPtr::operator=(const Ptr
@@ -254,17 +255,17 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     @staticmethod
     def __init__(*__, **_) -> Never:
       """
-      - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': takes a
-        type Python has no way to hand over yet.
+      - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': names
+        'QQmlPropertyCache::Ptr', which has no cute class yet.
       - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a type
         Python has no way to hand over yet.
       """
       raise NotImplementedError(
           "'QQmlPropertyCache.ConstPtr.__init__' has no cute function yet. "
           "Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': "
-          "takes a type Python has no way to hand over yet. Qt's "
-          "'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a type "
-          "Python has no way to hand over yet.")
+          "names 'QQmlPropertyCache::Ptr', which has no cute class yet. "
+          "Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a "
+          "type Python has no way to hand over yet.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,6 +331,69 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
         '10QByteArrayEP7QString',
         CuteMixin._valueOf(parameterNameList),
         CuteMixin._addressOf(errorString),
+    )
+
+  @staticmethod
+  @overload(QMetaObject)
+  def determineMetaObjectSizes(mo: QMetaObject) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QQmlPropertyCache::determineMetaObjectSizes(const
+    QMetaObject &mo, int *fieldCount, int *stringCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycache.html#determineMetaObjectSizes
+
+    Parameters
+    ----------
+
+    mo : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'fieldCount' and 'stringCount'.
+    """
+    #  bool QQmlPropertyCache::determineMetaObjectSizes(const QMetaObject
+    #      &mo, int *fieldCount, int *stringCount)
+    fieldCount = ctypes.c_int()
+    stringCount = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN17QQmlPropertyCache24determineMetaObjectSizesERK11QMetaOb'
+        'jectPiS3_',
+        CuteMixin._valueOf(mo, 'QMetaObject'), ctypes.addressof(fieldCount),
+        ctypes.addressof(stringCount),
+    )
+    return given, fieldCount.value, stringCount.value
+
+  @staticmethod
+  @overload(QCryptographicHash, QMetaObject)
+  def addToHash(hash: QCryptographicHash, mo: QMetaObject) -> bool:
+    """
+    Calls Qt's 'bool QQmlPropertyCache::addToHash(QCryptographicHash &hash,
+    const QMetaObject &mo)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertycache.html#addToHash
+
+    Parameters
+    ----------
+
+    hash : QCryptographicHash
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    mo : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
+    """
+    #  bool QQmlPropertyCache::addToHash(QCryptographicHash &hash, const
+    #      QMetaObject &mo)
+    return Rituals.call(
+        'ritual_ZN17QQmlPropertyCache9addToHashER18QCryptographicHashRK11QM'
+        'etaObject',
+        CuteMixin._addressOf(hash), CuteMixin._valueOf(mo, 'QMetaObject'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +508,10 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     return QQmlPropertyData._cuteAt(address)
 
   @overload(int)
-  def maybeUnresolvedProperty(self, a0: int) -> Optional[QQmlPropertyData]:
+  def maybeUnresolvedProperty(
+      self,
+      index: int,
+  ) -> Optional[QQmlPropertyData]:
     """
     Calls Qt's 'const QQmlPropertyData
     *QQmlPropertyCache::maybeUnresolvedProperty(int a0) const'.
@@ -455,7 +522,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -468,12 +535,12 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     #  const QQmlPropertyData *QQmlPropertyCache::maybeUnresolvedProperty(int
     #      a0) const
     address = self.uglySide.call(
-        'ritual_ZNK17QQmlPropertyCache23maybeUnresolvedPropertyEi', a0,
+        'ritual_ZNK17QQmlPropertyCache23maybeUnresolvedPropertyEi', index,
     )
     return QQmlPropertyData._cuteAt(address)
 
   @overload(int)
-  def method(self, a0: int) -> Optional[QQmlPropertyData]:
+  def method(self, localMethodIndex: int) -> Optional[QQmlPropertyData]:
     """
     Calls Qt's 'const QQmlPropertyData *QQmlPropertyCache::method(int a0)
     const'.
@@ -483,7 +550,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    localMethodIndex : int
       Passed on as it is.
 
     Returns
@@ -495,7 +562,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     """
     #  const QQmlPropertyData *QQmlPropertyCache::method(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK17QQmlPropertyCache6methodEi', a0,
+        'ritual_ZNK17QQmlPropertyCache6methodEi', localMethodIndex,
     )
     return QQmlPropertyData._cuteAt(address)
 
@@ -712,7 +779,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(QObject, int)
   @overload(NoneType, int)
-  def originalClone(a0: Optional[QObject], index: int) -> int:
+  def originalClone(object: Optional[QObject], index: int) -> int:
     """
     Calls Qt's 'int QQmlPropertyCache::originalClone(const QObject *a0, int
     index)'.
@@ -723,7 +790,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -733,7 +800,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     #  int QQmlPropertyCache::originalClone(const QObject *a0, int index)
     return Rituals.call(
         'ritual_ZN17QQmlPropertyCache13originalCloneEPK7QObjecti',
-        CuteMixin._addressOf(a0, 'QObject'), index,
+        CuteMixin._addressOf(object, 'QObject'), index,
     )
 
   @overload(int)
@@ -779,7 +846,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QQmlPropertyCache::className() const
     chars = self.uglySide.call('ritual_ZNK17QQmlPropertyCache9classNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def propertyCount(self) -> int:
     """
@@ -1036,7 +1103,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
 
   @overload(QMetaObject)
   @overload(NoneType)
-  def update(self, a0: Optional[QMetaObject]) -> None:
+  def update(self, metaObject: Optional[QMetaObject]) -> None:
     """
     Calls Qt's 'void QQmlPropertyCache::update(const QMetaObject *a0)'.
 
@@ -1045,19 +1112,19 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QMetaObject]
+    metaObject : Optional[QMetaObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlPropertyCache::update(const QMetaObject *a0)
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache6updateEPK11QMetaObject',
-        self._addressOf(a0, 'QMetaObject'),
+        self._addressOf(metaObject, 'QMetaObject'),
     )
 
   @overload(QMetaObject)
   @overload(NoneType)
-  def invalidate(self, a0: Optional[QMetaObject]) -> None:
+  def invalidate(self, metaObject: Optional[QMetaObject]) -> None:
     """
     Calls Qt's 'void QQmlPropertyCache::invalidate(const QMetaObject *a0)'.
 
@@ -1066,14 +1133,38 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QMetaObject]
+    metaObject : Optional[QMetaObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlPropertyCache::invalidate(const QMetaObject *a0)
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache10invalidateEPK11QMetaObject',
-        self._addressOf(a0, 'QMetaObject'),
+        self._addressOf(metaObject, 'QMetaObject'),
+    )
+
+  @overload(QMetaObjectBuilder)
+  def toMetaObjectBuilder(self, builder: QMetaObjectBuilder) -> None:
+    """
+    Calls Qt's 'void
+    QQmlPropertyCache::toMetaObjectBuilder(QMetaObjectBuilder &a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycache.html#toMetaObjectBuilder
+
+    Parameters
+    ----------
+
+    builder : QMetaObjectBuilder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlPropertyCache::toMetaObjectBuilder(QMetaObjectBuilder &a0)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK17QQmlPropertyCache19toMetaObjectBuilderER18QMetaObjectB'
+        'uilder',
+        self._addressOf(builder),
     )
 
   @overload(QMetaObject, QTypeRevision)
@@ -1098,7 +1189,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   )
   def append(
       self,
-      a0: Optional[QMetaObject],
+      metaObject: Optional[QMetaObject],
       typeVersion: QTypeRevision,
       propertyFlags: Optional[QQmlPropertyData.Flags] = None,
       methodFlags: Optional[QQmlPropertyData.Flags] = None,
@@ -1115,7 +1206,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QMetaObject]
+    metaObject : Optional[QMetaObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1151,17 +1242,17 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache6appendEPK11QMetaObject13QTypeRevision'
         'N16QQmlPropertyData5FlagsES5_S5_',
-        self._addressOf(a0, 'QMetaObject'), self._valueOf(typeVersion),
-        self._valueOf(propertyFlags), self._valueOf(methodFlags),
-        self._valueOf(signalFlags),
+        self._addressOf(metaObject, 'QMetaObject'),
+        self._valueOf(typeVersion), self._valueOf(propertyFlags),
+        self._valueOf(methodFlags), self._valueOf(signalFlags),
     )
 
   @overload(str, QQmlPropertyData.Flags, int, QMetaType, QList[QByteArray])
   @overload(str, QQmlPropertyData.Flags, int, NoneType, QList[QByteArray])
   def appendSignal(
       self,
-      a0: str,
-      a1: QQmlPropertyData.Flags,
+      name: str,
+      flags: QQmlPropertyData.Flags,
       coreIndex: int,
       types: Optional[QMetaType],
       names: QList[QByteArray],
@@ -1177,10 +1268,10 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QQmlPropertyData.Flags
+    flags : QQmlPropertyData.Flags
       Passed on as a value: Qt reads the C++ QQmlPropertyData::Flags, which
       stays Python's own.
 
@@ -1202,7 +1293,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache12appendSignalERK7QStringN16QQmlProper'
         'tyData5FlagsEiPK9QMetaTypeRK5QListI10QByteArrayE',
-        a0, self._valueOf(a1), coreIndex, self._addressOf(types),
+        name, self._valueOf(flags), coreIndex, self._addressOf(types),
         self._valueOf(names),
     )
 
@@ -1212,7 +1303,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   )
   def appendMethod(
       self,
-      a0: str,
+      name: str,
       flags: QQmlPropertyData.Flags,
       coreIndex: int,
       returnType: QMetaType,
@@ -1230,7 +1321,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     flags : QQmlPropertyData.Flags
@@ -1261,12 +1352,12 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache12appendMethodERK7QStringN16QQmlProper'
         'tyData5FlagsEi9QMetaTypeRK5QListI10QByteArrayERKS6_IS5_E',
-        a0, self._valueOf(flags), coreIndex, self._valueOf(returnType),
+        name, self._valueOf(flags), coreIndex, self._valueOf(returnType),
         self._valueOf(names), self._valueOf(parameterTypes),
     )
 
   @overload(str, QList[QQmlEnumValue])
-  def appendEnum(self, a0: str, a1: QList[QQmlEnumValue]) -> None:
+  def appendEnum(self, name: str, values: QList[QQmlEnumValue]) -> None:
     """
     Calls Qt's 'void QQmlPropertyCache::appendEnum(const QString &a0, const
     QList<QQmlEnumValue> &a1)'.
@@ -1276,10 +1367,10 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QList[QQmlEnumValue]
+    values : QList[QQmlEnumValue]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -1289,7 +1380,7 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QQmlPropertyCache10appendEnumERK7QStringRK5QListI13QQml'
         'EnumValueE',
-        a0, self._valueOf(a1),
+        name, self._valueOf(values),
     )
 
   @overload(int, QList[QByteArray])
@@ -1334,18 +1425,6 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlPropertyCacheMethodArguments
     return QQmlPropertyCacheMethodArguments._cuteAt(address)
-
-  @staticmethod
-  def addToHash(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPropertyCache::addToHash(QCryptographicHash &hash, const
-    QMetaObject &mo)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyCache.addToHash' has no cute function yet. Qt's 'bool "
-        "QQmlPropertyCache::addToHash(QCryptographicHash &hash, const "
-        "QMetaObject &mo)': takes a type Python has no way to hand over yet."
-    )
 
   @staticmethod
   def appendAlias(*__, **_) -> Never:
@@ -1419,15 +1498,15 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlPropertyCache::Ptr QQmlPropertyCache::copy() const': gives a
       type Python has no way to take yet.
     - Qt's 'QQmlPropertyCache::Ptr QQmlPropertyCache::copy(const
-      QQmlMetaObjectPointer &mo, int reserve) const': takes a type Python has
-      no way to hand over yet.
+      QQmlMetaObjectPointer &mo, int reserve) const': gives a type Python has
+      no way to take yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyCache.copy' has no cute function yet. Qt's "
         "'QQmlPropertyCache::Ptr QQmlPropertyCache::copy() const': gives a "
         "type Python has no way to take yet. Qt's 'QQmlPropertyCache::Ptr "
         "QQmlPropertyCache::copy(const QQmlMetaObjectPointer &mo, int "
-        "reserve) const': takes a type Python has no way to hand over yet.")
+        "reserve) const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def copyAndAppend(*__, **_) -> Never:
@@ -1471,19 +1550,6 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
         "Qt's 'Ptr QQmlPropertyCache::createStandalone(const QMetaObject "
         "*a0, QTypeRevision metaObjectRevision)': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def determineMetaObjectSizes(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPropertyCache::determineMetaObjectSizes(const QMetaObject
-    &mo, int *fieldCount, int *stringCount)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyCache.determineMetaObjectSizes' has no cute function "
-        "yet. Qt's 'bool QQmlPropertyCache::determineMetaObjectSizes(const "
-        "QMetaObject &mo, int *fieldCount, int *stringCount)': takes a "
-        "number to change where it is.")
 
   @staticmethod
   def findNamedProperty(*__, **_) -> Never:
@@ -1557,15 +1623,3 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
         "'QQmlPropertyCache.setNamedProperty' has no cute function yet. "
         "Qt's 'QQmlPropertyCache::setNamedProperty': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def toMetaObjectBuilder(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlPropertyCache::toMetaObjectBuilder(QMetaObjectBuilder &a0)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyCache.toMetaObjectBuilder' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlPropertyCache::toMetaObjectBuilder(QMetaObjectBuilder &a0) "
-        "const': takes a type Python has no way to hand over yet.")

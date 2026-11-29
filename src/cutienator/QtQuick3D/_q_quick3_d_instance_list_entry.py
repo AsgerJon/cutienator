@@ -585,7 +585,7 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
   @overload(NoneType)
   def updateSpatialNode(
       self,
-      a0: Optional[QSSGRenderGraphObject],
+      node: Optional[QSSGRenderGraphObject],
   ) -> Optional[QSSGRenderGraphObject]:
     """
     Calls Qt's 'QSSGRenderGraphObject
@@ -598,7 +598,7 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     Parameters
     ----------
 
-    a0 : Optional[QSSGRenderGraphObject]
+    node : Optional[QSSGRenderGraphObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -618,6 +618,6 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
       ritual = (
           'ritual_own_ZN25QQuick3DInstanceListEntry17updateSpatialNodeEP21Q'
           'SSGRenderGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(node))
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QSSGRenderGraphObject._cuteAt(address)

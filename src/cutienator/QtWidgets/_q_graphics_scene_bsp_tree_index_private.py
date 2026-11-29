@@ -13,6 +13,7 @@ QGraphicsSceneBspTreeIndexPrivate binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -50,10 +51,10 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   -----------
 
   Every function of Qt's QGraphicsSceneBspTreeIndexPrivate that has a ritual
-  and that Python can call so far, 5 names in all: 'q_func',
-  'purgeRemovedItems', 'invalidateSortCache', 'closestItemFirst_withCache',
-  'closestItemLast_withCache'. It can be made from Python, in 1 way; see
-  '__init__'.
+  and that Python can call so far, 6 names in all: 'q_func',
+  'purgeRemovedItems', 'invalidateSortCache', 'climbTree',
+  'closestItemFirst_withCache', 'closestItemLast_withCache'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     *QGraphicsSceneBspTreeIndexPrivate::q_func() const': takes in Python what
     'QGraphicsSceneBspTreeIndex *QGraphicsSceneBspTreeIndexPrivate::q_func()'
     takes.
-  - Qt's 'void QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem
-    *item, int *stackingOrder)': takes a number to change where it is.
   - Qt's 'void
     QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem *>
     *itemList, Qt::SortOrder order, bool cached, bool onlyTopLevelItems)':
@@ -90,7 +89,7 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   - Python never removes the C++ QGraphicsSceneBspTreeIndexPrivate.
   - Each name of Qt's QGraphicsSceneBspTreeIndexPrivate that has no cute
     function yet, '_q_updateIndex', '_q_updateSortCache', 'addItem',
-    'climbTree', 'estimateItems', 'removeItem', 'resetIndex', 'sortItems',
+    'estimateItems', 'removeItem', 'resetIndex', 'sortItems',
     'startIndexTimer', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -98,6 +97,42 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QGraphicsItem)
+  @overload(NoneType)
+  def climbTree(item: Optional[QGraphicsItem]) -> int:
+    """
+    Calls Qt's 'void
+    QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem *item, int
+    *stackingOrder)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenebsptreeindexprivate.html#climbTree
+
+    Parameters
+    ----------
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'stackingOrder', in that order.
+    """
+    #  void QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem *item,
+    #      int *stackingOrder)
+    stackingOrder = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN33QGraphicsSceneBspTreeIndexPrivate9climbTreeEP13QGraphic'
+        'sItemPi',
+        CuteMixin._addressOf(item, 'QGraphicsItem'),
+        ctypes.addressof(stackingOrder),
+    )
+    return stackingOrder.value
 
   @staticmethod
   @overload(QGraphicsItem, QGraphicsItem)
@@ -181,6 +216,13 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsSceneBspTreeIndexPrivate'
+
+  #  What C++ makes a QGraphicsSceneBspTreeIndexPrivate of, unasked, where a
+  #  QGraphicsSceneBspTreeIndexPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QGraphicsSceneBspTreeIndexPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGraphicsScene',)
 
   #  Fallback Variables
 
@@ -365,18 +407,6 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
         "'QGraphicsSceneBspTreeIndexPrivate::startIndexTimer(int)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def climbTree(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem
-    *item, int *stackingOrder)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsSceneBspTreeIndexPrivate.climbTree' has no cute function "
-        "yet. Qt's 'void "
-        "QGraphicsSceneBspTreeIndexPrivate::climbTree(QGraphicsItem *item, "
-        "int *stackingOrder)': takes a number to change where it is.")
 
   @staticmethod
   def estimateItems(*__, **_) -> Never:

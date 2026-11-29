@@ -202,7 +202,7 @@ class QQmlValueFilter(QQmlRoleFilter):
       self,
       row: int,
       sourceIndex: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlValueFilter::filterAcceptsRowInternal(int row, const
@@ -221,7 +221,7 @@ class QQmlValueFilter(QQmlRoleFilter):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -236,7 +236,7 @@ class QQmlValueFilter(QQmlRoleFilter):
           'ritual_own_ZNK15QQmlValueFilter24filterAcceptsRowInternalEiRK11Q'
           'ModelIndexPK24QQmlSortFilterProxyModel')
     return self.uglySide.call(
-        ritual, row, self._valueOf(sourceIndex), self._addressOf(a2),
+        ritual, row, self._valueOf(sourceIndex), self._addressOf(proxyModel),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

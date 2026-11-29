@@ -35,8 +35,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOcspResponse that has a ritual and that Python can
-  call so far, 4 names in all: 'subject', 'isEqual', '__eq__', '__ne__'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'subject', 'swap', 'isEqual', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +56,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     gives the enum 'QOcspRevocationReason', whose class cannot be named here.
   - Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
     type Python has no way to take yet.
-  - Qt's 'void QOcspResponse::swap(QOcspResponse &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -72,8 +70,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   - A function giving a QOcspResponse back gives a copy the ritual made for
     Python, in a new cute QOcspResponse.
   - Each name of Qt's QOcspResponse that has no cute function yet,
-    'certificateStatus', 'responder', 'revocationReason', 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'certificateStatus', 'responder', 'revocationReason', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +270,25 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOcspResponse) -> None:
+    """
+    Calls Qt's 'void QOcspResponse::swap(QOcspResponse &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qocspresponse.html#swap
+
+    Parameters
+    ----------
+
+    other : QOcspResponse
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOcspResponse::swap(QOcspResponse &other)
+    self.uglySide.call(
+        'ritual_ZN13QOcspResponse4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def certificateStatus(*__, **_) -> Never:
     """
@@ -307,17 +324,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
         "'QOcspRevocationReason QOcspResponse::revocationReason() const': "
         "gives the enum 'QOcspRevocationReason', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOcspResponse::swap(QOcspResponse &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOcspResponse.swap' has no cute function yet. Qt's 'void "
-        "QOcspResponse::swap(QOcspResponse &other)': takes a type Python "
-        "has no way to hand over yet.")
 
 
 #  Qt's 'QList<QOcspResponse>': the list of QOcspResponse, which

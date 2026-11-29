@@ -25,13 +25,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPoint, QVariant
-  from ..QtGui import QPaintEvent
+  from ..QtGui import QPaintEvent, QPainter
   from ..QtWidgets import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPaintEvent = WAIT['QPaintEvent']
+  QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
   QVariant = WAIT['QVariant']
   QWidget = WAIT['QWidget']
@@ -64,10 +65,7 @@ class Grid(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm,
-    bool forceKeys) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void qdesigner_internal::Grid::paint(QPainter &p, const QWidget
-    *widget, QPaintEvent *e) const': takes a type Python has no way to hand
-    over yet.
+    bool forceKeys) const': names 'QVariantMap', which has no cute class yet.
   - Qt's 'qdesigner_internal::Grid::~Grid()': the destructor: Python removes
     its C++ qdesigner_internal::Grid by it, and has no other use for it.
 
@@ -543,15 +541,54 @@ class Grid(CuteMixin, metaclass=MetaCute):
         self._addressOf(widget), self._addressOf(e),
     )
 
+  @overload(QPainter, QWidget, QPaintEvent)
+  @overload(QPainter, QWidget, NoneType)
+  @overload(QPainter, NoneType, QPaintEvent)
+  @overload(QPainter, NoneType, NoneType)
+  def paint(
+      self,
+      p: QPainter,
+      widget: Optional[QWidget],
+      e: Optional[QPaintEvent],
+  ) -> None:
+    """
+    Calls Qt's 'void qdesigner_internal::Grid::paint(QPainter &p, const
+    QWidget *widget, QPaintEvent *e) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdesigner_internal-grid.html#paint
+
+    Parameters
+    ----------
+
+    p : QPainter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    e : Optional[QPaintEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void qdesigner_internal::Grid::paint(QPainter &p, const QWidget
+    #      *widget, QPaintEvent *e) const
+    self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal4Grid5paintER8QPainterPK7QWidgetP11Q'
+        'PaintEvent',
+        self._addressOf(p), self._addressOf(widget), self._addressOf(e),
+    )
+
   @staticmethod
   def addToVariantMap(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm,
-    bool forceKeys) const': takes a type Python has no way to hand over yet.
+    bool forceKeys) const': names 'QVariantMap', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.Grid.addToVariantMap' has no cute function "
         "yet. Qt's 'void "
         "qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm, bool "
-        "forceKeys) const': takes a type Python has no way to hand over yet."
-    )
+        "forceKeys) const': names 'QVariantMap', which has no cute class "
+        "yet.")

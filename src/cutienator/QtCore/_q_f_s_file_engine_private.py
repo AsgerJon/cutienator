@@ -284,6 +284,12 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFSFileEnginePrivate'
 
+  #  What C++ makes a QFSFileEnginePrivate of, unasked, where a
+  #  QFSFileEnginePrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QFSFileEnginePrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractFileEngine',)
+
   #  Qt's '~QFSFileEnginePrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QFSFileEnginePrivate behind a cute one, and
   #  removes it by this ritual.
@@ -432,7 +438,7 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     return self.uglySide.call('ritual_ZN20QFSFileEnginePrivate7flushFhEv')
 
   @overload(int)
-  def seekFdFh(self, a0: int) -> bool:
+  def seekFdFh(self, pos: int) -> bool:
     """
     Calls Qt's 'bool QFSFileEnginePrivate::seekFdFh(qint64 a0)'.
 
@@ -441,12 +447,12 @@ class QFSFileEnginePrivate(QAbstractFileEnginePrivate):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  bool QFSFileEnginePrivate::seekFdFh(qint64 a0)
     return self.uglySide.call(
-        'ritual_ZN20QFSFileEnginePrivate8seekFdFhEx', a0,
+        'ritual_ZN20QFSFileEnginePrivate8seekFdFhEx', pos,
     )
 
   def init(self) -> None:

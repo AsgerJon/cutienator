@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,13 +45,11 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlGuardImpl that has a ritual and that Python can
   call so far, 4 names in all: 'addGuard', 'remGuard', 'setObject', 'isNull'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlGuardImpl::QQmlGuardImpl(const QQmlGuardImpl &a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QQmlGuardImpl::~QQmlGuardImpl()': the destructor: Python never
     removes a C++ QQmlGuardImpl.
 
@@ -78,6 +77,12 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlGuardImpl'
+
+  #  What C++ makes a QQmlGuardImpl of, unasked, where a QQmlGuardImpl is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlGuardImpl is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -170,6 +175,26 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlGuardImpl, lambda: Rituals.call(
         'ritual_ZN13QQmlGuardImplC1EP7QObject',
         self._addressOf(a0, 'QObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QQmlGuardImpl) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlGuardImpl::QQmlGuardImpl(const
+    QQmlGuardImpl &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlguardimpl.html#QQmlGuardImpl
+
+    Parameters
+    ----------
+
+    a0 : QQmlGuardImpl
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQmlGuardImpl::QQmlGuardImpl(const QQmlGuardImpl &a0)
+    self._noteCreation(QQmlGuardImpl, lambda: Rituals.call(
+        'ritual_ZN13QQmlGuardImplC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

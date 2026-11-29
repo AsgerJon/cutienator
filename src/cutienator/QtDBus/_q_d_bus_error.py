@@ -17,8 +17,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QDBusMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,7 +38,7 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusError that has a ritual and that Python can
-  call so far, 5 names in all: 'type', 'name', 'message', 'isValid',
+  call so far, 6 names in all: 'swap', 'type', 'name', 'message', 'isValid',
   'errorString'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -56,8 +54,6 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusError &QDBusError::operator=(const QDBusMessage &msg)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QDBusError::swap(QDBusError &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QDBusError::~QDBusError()': the destructor: Python removes its C++
     QDBusError by it, and has no other use for it.
 
@@ -77,8 +73,6 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusError back gives a copy the ritual made for
     Python, in a new cute QDBusError.
-  - Each name of Qt's QDBusError that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDBusError, each a class in here as in C++,
@@ -155,6 +149,12 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusError'
+
+  #  What C++ makes a QDBusError of, unasked, where a QDBusError is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QDBusError is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDBusMessage',)
 
   #  Qt's '~QDBusError()'. Naming it makes this a value class: Python owns
   #  every C++ QDBusError behind a cute one, and removes it by this ritual.
@@ -341,13 +341,21 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDBusError) -> None:
     """
-    Qt's 'void QDBusError::swap(QDBusError &other)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QDBusError::swap(QDBusError &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbuserror.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDBusError.swap' has no cute function yet. Qt's 'void "
-        "QDBusError::swap(QDBusError &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QDBusError::swap(QDBusError &other)
+    self.uglySide.call(
+        'ritual_ZN10QDBusError4swapERS_', self._addressOf(other),
+    )

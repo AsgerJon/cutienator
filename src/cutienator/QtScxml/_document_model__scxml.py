@@ -103,6 +103,12 @@ class Scxml(DocumentModel.StateContainer, DocumentModel.Node):
           'ritual_cast_DocumentModel_Scxml_DocumentModel_Node',
   }
 
+  #  What C++ makes a DocumentModel::Scxml of, unasked, where a
+  #  DocumentModel::Scxml is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  DocumentModel::Scxml is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('DocumentModel.XmlLocation',)
+
   #  A C++ DocumentModel::Scxml Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

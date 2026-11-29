@@ -69,6 +69,12 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
 
+  #  What C++ makes a QBarDataItem of, unasked, where a QBarDataItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBarDataItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('float',)
+
   #  Qt's '~QBarDataItem()'. Naming it makes this a value class: Python owns
   #  every C++ QBarDataItem behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12QBarDataItemD1Ev'

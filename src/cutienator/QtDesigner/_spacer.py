@@ -140,6 +140,12 @@ class Spacer(QWidget):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Spacer'
 
+  #  What C++ makes a Spacer of, unasked, where a Spacer is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Spacer is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  Fallback Variables
 
   #  Private Variables

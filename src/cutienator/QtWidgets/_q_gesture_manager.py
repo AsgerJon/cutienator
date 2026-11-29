@@ -65,8 +65,8 @@ class QGestureManager(QObject):
     removes a C++ QGestureManager.
   - Qt's 'void QGestureManager::getGestureTargets(const QSet<QGesture *>
     &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, QHash<QWidget
-    *, QList<QGesture *>> *normal)': takes a type Python has no way to hand
-    over yet.
+    *, QList<QGesture *>> *normal)': names 'QSet<QGesture *>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -451,15 +451,15 @@ class QGestureManager(QObject):
     """
     Qt's 'void QGestureManager::getGestureTargets(const QSet<QGesture *>
     &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, QHash<QWidget
-    *, QList<QGesture *>> *normal)': takes a type Python has no way to hand
-    over yet.
+    *, QList<QGesture *>> *normal)': names 'QSet<QGesture *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGestureManager.getGestureTargets' has no cute function yet. Qt's "
         "'void QGestureManager::getGestureTargets(const QSet<QGesture *> "
         "&gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, "
-        "QHash<QWidget *, QList<QGesture *>> *normal)': takes a type Python "
-        "has no way to hand over yet.")
+        "QHash<QWidget *, QList<QGesture *>> *normal)': names "
+        "'QSet<QGesture *>', which has no cute class yet.")
 
   @staticmethod
   def getState(*__, **_) -> Never:

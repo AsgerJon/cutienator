@@ -47,8 +47,8 @@ class AotStats(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'const QHash<QString, QHash<QString, QList<AotStatsEntry>>>
-    &QQmlJS::AotStats::entries() const': gives a type Python has no way to
-    take yet.
+    &QQmlJS::AotStats::entries() const': gives 'QHash<QString, QHash<QString,
+    QList<QQmlJS::AotStatsEntry>>>', which has no cute class yet.
   - Qt's 'std::optional<QStringList> QQmlJS::AotStats::readAllLines(const
     QString &path)': gives a type Python has no way to take yet.
   - Qt's 'std::optional<AotStats> QQmlJS::AotStats::parseAotstatsFile(const
@@ -277,14 +277,15 @@ class AotStats(CuteMixin, metaclass=MetaCute):
   def entries(*__, **_) -> Never:
     """
     Qt's 'const QHash<QString, QHash<QString, QList<AotStatsEntry>>>
-    &QQmlJS::AotStats::entries() const': gives a type Python has no way to
-    take yet.
+    &QQmlJS::AotStats::entries() const': gives 'QHash<QString, QHash<QString,
+    QList<QQmlJS::AotStatsEntry>>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJS.AotStats.entries' has no cute function yet. Qt's 'const "
         "QHash<QString, QHash<QString, QList<AotStatsEntry>>> "
-        "&QQmlJS::AotStats::entries() const': gives a type Python has no "
-        "way to take yet.")
+        "&QQmlJS::AotStats::entries() const': gives 'QHash<QString, "
+        "QHash<QString, QList<QQmlJS::AotStatsEntry>>>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def fromJsonDocument(*__, **_) -> Never:

@@ -190,6 +190,12 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQmlXmlListModel_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQmlXmlListModel of, unasked, where a QQmlXmlListModel
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlXmlListModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlXmlListModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -422,7 +428,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def setSource(self, a0: QUrl) -> None:
+  def setSource(self, src: QUrl) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::setSource(const QUrl &a0)'.
 
@@ -431,16 +437,16 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QUrl
+    src : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlXmlListModel::setSource(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN16QQmlXmlListModel9setSourceERK4QUrl', self._valueOf(a0),
+        'ritual_ZN16QQmlXmlListModel9setSourceERK4QUrl', self._valueOf(src),
     )
 
   @overload(str)
-  def setQuery(self, a0: str) -> None:
+  def setQuery(self, query: str) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::setQuery(const QString &a0)'.
 
@@ -449,11 +455,13 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    query : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlXmlListModel::setQuery(const QString &a0)
-    self.uglySide.call('ritual_ZN16QQmlXmlListModel8setQueryERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN16QQmlXmlListModel8setQueryERK7QString', query,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,7 +522,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
 
   @overload(QQmlXmlListModelRole)
   @overload(NoneType)
-  def appendRole(self, a0: Optional[QQmlXmlListModelRole]) -> None:
+  def appendRole(self, role: Optional[QQmlXmlListModelRole]) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::appendRole(QQmlXmlListModelRole *a0)'.
 
@@ -523,14 +531,14 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlXmlListModelRole]
+    role : Optional[QQmlXmlListModelRole]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlXmlListModel::appendRole(QQmlXmlListModelRole *a0)
     self.uglySide.call(
         'ritual_ZN16QQmlXmlListModel10appendRoleEP20QQmlXmlListModelRole',
-        self._addressOf(a0),
+        self._addressOf(role),
     )
 
   def clearRole(self) -> None:
@@ -654,7 +662,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     self.uglySide.call('ritual_ZN16QQmlXmlListModel15requestFinishedEv')
 
   @overload(int, int)
-  def requestProgress(self, a0: int, a1: int) -> None:
+  def requestProgress(self, received: int, total: int) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::requestProgress(qint64 a0, qint64
     a1)'.
@@ -665,15 +673,15 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : int
+    received : int
       Passed on as it is.
 
-    a1 : int
+    total : int
       Passed on as it is.
     """
     #  void QQmlXmlListModel::requestProgress(qint64 a0, qint64 a1)
     self.uglySide.call(
-        'ritual_ZN16QQmlXmlListModel15requestProgressExx', a0, a1,
+        'ritual_ZN16QQmlXmlListModel15requestProgressExx', received, total,
     )
 
   def dataCleared(self) -> None:
@@ -686,7 +694,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     self.uglySide.call('ritual_ZN16QQmlXmlListModel11dataClearedEv')
 
   @overload(QQmlXmlListModelQueryResult)
-  def queryCompleted(self, a0: QQmlXmlListModelQueryResult) -> None:
+  def queryCompleted(self, result: QQmlXmlListModelQueryResult) -> None:
     """
     Calls Qt's 'void QQmlXmlListModel::queryCompleted(const
     QQmlXmlListModelQueryResult &a0)'.
@@ -697,7 +705,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QQmlXmlListModelQueryResult
+    result : QQmlXmlListModelQueryResult
       Passed on as a value: Qt reads the C++ QQmlXmlListModelQueryResult,
       which stays Python's own.
     """
@@ -706,7 +714,7 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN16QQmlXmlListModel14queryCompletedERK27QQmlXmlListModelQu'
         'eryResult',
-        self._valueOf(a0),
+        self._valueOf(result),
     )
 
   @overload(bool)

@@ -100,6 +100,13 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstract3DInputHandlerPrivate'
 
+  #  What C++ makes a QAbstract3DInputHandlerPrivate of, unasked, where a
+  #  QAbstract3DInputHandlerPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QAbstract3DInputHandlerPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QAbstract3DInputHandler',)
+
   #  Qt's '~QAbstract3DInputHandlerPrivate()'. Naming it makes this a value
   #  class: Python owns every C++ QAbstract3DInputHandlerPrivate behind a
   #  cute one, and removes it by this ritual.

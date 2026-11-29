@@ -51,7 +51,7 @@ class QSpotLight(Qt3DRender.QAbstractLight):
   'setLinearAttenuation', 'setQuadraticAttenuation', 'setLocalDirection',
   'setCutOffAngle', 'constantAttenuationChanged', 'linearAttenuationChanged',
   'quadraticAttenuationChanged', 'localDirectionChanged',
-  'cutOffAngleChanged', 'd_func'. It can be made from Python, in 1 way; see
+  'cutOffAngleChanged', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -63,9 +63,6 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSpotLight::~QSpotLight()': the destructor: Python
     never removes a C++ Qt3DRender::QSpotLight.
-  - Qt's 'Qt3DRender::QSpotLight::QSpotLight(QSpotLightPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QSpotLightPrivate *Qt3DRender::QSpotLight::d_func() const':
     takes in Python what 'QSpotLightPrivate
     *Qt3DRender::QSpotLight::d_func()' takes.
@@ -397,6 +394,41 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QSpotLight, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender10QSpotLightC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QSpotLightPrivate'])
+  @overload(WAIT['Qt3DRender.QSpotLightPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QSpotLightPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QSpotLightPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QSpotLight::QSpotLight(QSpotLightPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qspotlight.html#QSpotLight
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QSpotLightPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QSpotLight::QSpotLight(QSpotLightPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QSpotLight, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10QSpotLightC1ERNS_17QSpotLightPrivateEPN8Qt3'
+        'DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

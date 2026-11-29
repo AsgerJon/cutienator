@@ -9,10 +9,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QDebug
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
@@ -23,14 +31,12 @@ class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QDebugStateSaver yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QDebugStateSaver yet. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDebugStateSaver::QDebugStateSaver(QDebug &dbg)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDebugStateSaver::~QDebugStateSaver()': the destructor: Python
     never removes a C++ QDebugStateSaver.
 
@@ -50,9 +56,6 @@ class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDebugStateSaver.
-  - Each name of Qt's QDebugStateSaver that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,16 +98,26 @@ class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDebug)
+  def __init__(self, dbg: QDebug) -> None:
     """
-    Qt's 'QDebugStateSaver::QDebugStateSaver(QDebug &dbg)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QDebugStateSaver::QDebugStateSaver(QDebug
+    &dbg)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdebugstatesaver.html#QDebugStateSaver
+
+    Parameters
+    ----------
+
+    dbg : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDebugStateSaver.__init__' has no cute function yet. Qt's "
-        "'QDebugStateSaver::QDebugStateSaver(QDebug &dbg)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QDebugStateSaver::QDebugStateSaver(QDebug &dbg)
+    self._noteCreation(QDebugStateSaver, lambda: Rituals.call(
+        'ritual_ZN16QDebugStateSaverC1ER6QDebug', self._addressOf(dbg),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

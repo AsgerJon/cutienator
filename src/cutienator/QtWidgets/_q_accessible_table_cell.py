@@ -214,7 +214,7 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     return self.uglySide.call(ritual)
 
   @overload(int, int)
-  def childAt(self, a0: int, a1: int) -> Optional[QAccessibleInterface]:
+  def childAt(self, x: int, y: int) -> Optional[QAccessibleInterface]:
     """
     Calls Qt's 'QAccessibleInterface *QAccessibleTableCell::childAt(int a0,
     int a1) const'.
@@ -224,10 +224,10 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     Parameters
     ----------
 
-    a0 : int
+    x : int
       Passed on as it is.
 
-    a1 : int
+    y : int
       Passed on as it is.
 
     Returns
@@ -242,7 +242,7 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     ritual = 'ritual_ZNK20QAccessibleTableCell7childAtEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QAccessibleTableCell7childAtEii'
-    address = self.uglySide.call(ritual, a0, a1)
+    address = self.uglySide.call(ritual, x, y)
     return QAccessibleInterface._cuteAt(address)
 
   def childCount(self) -> int:

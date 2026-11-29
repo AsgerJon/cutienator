@@ -30,6 +30,7 @@ else:
   QColor = WAIT['QColor']
   QImage = WAIT['QImage']
   QPoint = WAIT['QPoint']
+  QSurface3DSeriesPrivate = WAIT['QtGraphs:QSurface3DSeriesPrivate']
   QSurfaceDataProxy = WAIT['QtGraphs:QSurfaceDataProxy']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
 
@@ -61,7 +62,7 @@ class QSurface3DSeries(QAbstract3DSeries):
   'flatShadingSupportedChanged', 'drawModeChanged', 'textureChanged',
   'textureFileChanged', 'wireframeColorChanged', 'rowsSanitizedChanged',
   'axisXChanged', 'axisYChanged', 'axisZChanged'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,15 +81,13 @@ class QSurface3DSeries(QAbstract3DSeries):
   - Qt's 'void QSurface3DSeries::setShading(const QSurface3DSeries::Shading
     shading)': takes a type Python has no way to hand over yet.
   - Qt's 'void QSurface3DSeries::setDataArray(const QSurfaceDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
   - Qt's 'const QSurfaceDataArray &QSurface3DSeries::dataArray() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<QList<QSurfaceDataItem>>', which has no cute class yet.
   - Qt's 'void QSurface3DSeries::dataArrayChanged(const QSurfaceDataArray
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QSurfaceDataArray', which has no cute class yet.
   - Qt's 'void QSurface3DSeries::shadingChanged(const Shading shading)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -744,6 +743,40 @@ class QSurface3DSeries(QAbstract3DSeries):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QSurface3DSeriesPrivate)
+  @overload(QSurface3DSeriesPrivate, QObject)
+  @overload(QSurface3DSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QSurface3DSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurface3dseries.html#QSurface3DSeries
+
+    Parameters
+    ----------
+
+    d : QSurface3DSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSurface3DSeries::QSurface3DSeries(QSurface3DSeriesPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QSurface3DSeries, lambda: Rituals.call(
+        'ritual_ZN16QSurface3DSeriesC1ER23QSurface3DSeriesPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1074,34 +1107,35 @@ class QSurface3DSeries(QAbstract3DSeries):
   def dataArray(*__, **_) -> Never:
     """
     Qt's 'const QSurfaceDataArray &QSurface3DSeries::dataArray() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<QList<QSurfaceDataItem>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSurface3DSeries.dataArray' has no cute function yet. Qt's 'const "
-        "QSurfaceDataArray &QSurface3DSeries::dataArray() const': gives a "
-        "type Python has no way to take yet.")
+        "QSurfaceDataArray &QSurface3DSeries::dataArray() const': gives "
+        "'QList<QList<QSurfaceDataItem>>', which has no cute class yet.")
 
   @staticmethod
   def dataArrayChanged(*__, **_) -> Never:
     """
     Qt's 'void QSurface3DSeries::dataArrayChanged(const QSurfaceDataArray
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QSurfaceDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSurface3DSeries.dataArrayChanged' has no cute function yet. Qt's "
         "'void QSurface3DSeries::dataArrayChanged(const QSurfaceDataArray "
-        "&array)': takes a type Python has no way to hand over yet.")
+        "&array)': names 'QSurfaceDataArray', which has no cute class yet.")
 
   @staticmethod
   def setDataArray(*__, **_) -> Never:
     """
     Qt's 'void QSurface3DSeries::setDataArray(const QSurfaceDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSurface3DSeries.setDataArray' has no cute function yet. Qt's "
         "'void QSurface3DSeries::setDataArray(const QSurfaceDataArray "
-        "&newDataArray)': takes a type Python has no way to hand over yet.")
+        "&newDataArray)': names 'QSurfaceDataArray', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setShading(*__, **_) -> Never:

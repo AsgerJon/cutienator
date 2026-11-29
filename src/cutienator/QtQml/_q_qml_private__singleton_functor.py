@@ -116,7 +116,7 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def __call__(
       self,
-      a0: Optional[QQmlEngine],
+      qeng: Optional[QQmlEngine],
       a1: Optional[QJSEngine],
   ) -> Optional[QObject]:
     """
@@ -129,7 +129,7 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    qeng : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -149,7 +149,7 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN11QQmlPrivate16SingletonFunctorclEP10QQmlEngineP9QJSEngin'
         'e',
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(qeng), self._addressOf(a1),
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)

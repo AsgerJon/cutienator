@@ -132,6 +132,12 @@ class QStyleOptionViewItem(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionViewItem'
 
+  #  What C++ makes a QStyleOptionViewItem of, unasked, where a
+  #  QStyleOptionViewItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionViewItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionViewItem()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionViewItem behind a cute one, and
   #  removes it by this ritual.

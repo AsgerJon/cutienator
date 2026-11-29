@@ -19,13 +19,19 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
+  from . import QOpcUaAttributeOperand, QOpcUaElementOperand
+  from . import QOpcUaLiteralOperand, QOpcUaSimpleAttributeOperand
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QOpcUaAttributeOperand = WAIT['QOpcUaAttributeOperand']
+  QOpcUaElementOperand = WAIT['QOpcUaElementOperand']
+  QOpcUaLiteralOperand = WAIT['QOpcUaLiteralOperand']
+  QOpcUaSimpleAttributeOperand = WAIT['QOpcUaSimpleAttributeOperand']
   QVariant = WAIT['QVariant']
 
 
@@ -43,9 +49,10 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaContentFilterElement that has a ritual and
-  that Python can call so far, 6 names in all: 'filterOperator',
-  'setFilterOperator', 'filterOperands', 'setFilterOperands', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 7 names in all: '__lshift__',
+  'filterOperator', 'setFilterOperator', 'filterOperands',
+  'setFilterOperands', '__eq__', '__ne__'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,24 +65,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaContentFilterElement::~QOpcUaContentFilterElement()': the
     destructor: Python removes its C++ QOpcUaContentFilterElement by it, and
     has no other use for it.
-  - Qt's 'QOpcUaContentFilterElement
-    &QOpcUaContentFilterElement::operator<<(FilterOperator op)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QOpcUaContentFilterElement
-    &QOpcUaContentFilterElement::operator<<(const
-    QOpcUaSimpleAttributeOperand &op)': gives a type Python has no way to
-    take yet.
-  - Qt's 'QOpcUaContentFilterElement
-    &QOpcUaContentFilterElement::operator<<(const QOpcUaAttributeOperand
-    &op)': gives a type Python has no way to take yet.
-  - Qt's 'QOpcUaContentFilterElement
-    &QOpcUaContentFilterElement::operator<<(const QOpcUaLiteralOperand &op)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QOpcUaContentFilterElement
-    &QOpcUaContentFilterElement::operator<<(const QOpcUaElementOperand &op)':
-    gives a type Python has no way to take yet.
   - Qt's 'QList<QVariant> &QOpcUaContentFilterElement::filterOperandsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -255,6 +246,191 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(FilterOperator)
+  def __lshift__(
+      self,
+      op: FilterOperator,
+  ) -> Optional[QOpcUaContentFilterElement]:
+    """
+    Calls Qt's 'QOpcUaContentFilterElement
+    &QOpcUaContentFilterElement::operator<<(FilterOperator op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuacontentfilterelement.html#operator<<
+
+    Parameters
+    ----------
+
+    op : FilterOperator
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QOpcUaContentFilterElement]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaContentFilterElement
+    #      &QOpcUaContentFilterElement::operator<<(FilterOperator op)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaContentFilterElementlsENS_14FilterOperatorE',
+        op.value,
+    )
+    return QOpcUaContentFilterElement._cuteAt(address)
+
+  @overload(QOpcUaSimpleAttributeOperand)
+  def __lshift__(
+      self,
+      op: QOpcUaSimpleAttributeOperand,
+  ) -> Optional[QOpcUaContentFilterElement]:
+    """
+    Calls Qt's 'QOpcUaContentFilterElement
+    &QOpcUaContentFilterElement::operator<<(const
+    QOpcUaSimpleAttributeOperand &op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuacontentfilterelement.html#operator<<
+
+    Parameters
+    ----------
+
+    op : QOpcUaSimpleAttributeOperand
+      Passed on as a value: Qt reads the C++ QOpcUaSimpleAttributeOperand,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaContentFilterElement]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaContentFilterElement
+    #      &QOpcUaContentFilterElement::operator<<(const
+    #      QOpcUaSimpleAttributeOperand &op)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaContentFilterElementlsERK28QOpcUaSimpleAttributeO'
+        'perand',
+        self._valueOf(op),
+    )
+    return QOpcUaContentFilterElement._cuteAt(address)
+
+  @overload(QOpcUaAttributeOperand)
+  def __lshift__(
+      self,
+      op: QOpcUaAttributeOperand,
+  ) -> Optional[QOpcUaContentFilterElement]:
+    """
+    Calls Qt's 'QOpcUaContentFilterElement
+    &QOpcUaContentFilterElement::operator<<(const QOpcUaAttributeOperand
+    &op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuacontentfilterelement.html#operator<<
+
+    Parameters
+    ----------
+
+    op : QOpcUaAttributeOperand
+      Passed on as a value: Qt reads the C++ QOpcUaAttributeOperand, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaContentFilterElement]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaContentFilterElement
+    #      &QOpcUaContentFilterElement::operator<<(const
+    #      QOpcUaAttributeOperand &op)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaContentFilterElementlsERK22QOpcUaAttributeOperand',
+        self._valueOf(op),
+    )
+    return QOpcUaContentFilterElement._cuteAt(address)
+
+  @overload(QOpcUaLiteralOperand)
+  def __lshift__(
+      self,
+      op: QOpcUaLiteralOperand,
+  ) -> Optional[QOpcUaContentFilterElement]:
+    """
+    Calls Qt's 'QOpcUaContentFilterElement
+    &QOpcUaContentFilterElement::operator<<(const QOpcUaLiteralOperand &op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuacontentfilterelement.html#operator<<
+
+    Parameters
+    ----------
+
+    op : QOpcUaLiteralOperand
+      Passed on as a value: Qt reads the C++ QOpcUaLiteralOperand, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaContentFilterElement]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaContentFilterElement
+    #      &QOpcUaContentFilterElement::operator<<(const QOpcUaLiteralOperand
+    #      &op)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaContentFilterElementlsERK20QOpcUaLiteralOperand',
+        self._valueOf(op),
+    )
+    return QOpcUaContentFilterElement._cuteAt(address)
+
+  @overload(QOpcUaElementOperand)
+  def __lshift__(
+      self,
+      op: QOpcUaElementOperand,
+  ) -> Optional[QOpcUaContentFilterElement]:
+    """
+    Calls Qt's 'QOpcUaContentFilterElement
+    &QOpcUaContentFilterElement::operator<<(const QOpcUaElementOperand &op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuacontentfilterelement.html#operator<<
+
+    Parameters
+    ----------
+
+    op : QOpcUaElementOperand
+      Passed on as a value: Qt reads the C++ QOpcUaElementOperand, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QOpcUaContentFilterElement]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QOpcUaContentFilterElement
+    #      &QOpcUaContentFilterElement::operator<<(const QOpcUaElementOperand
+    #      &op)
+    address = self.uglySide.call(
+        'ritual_ZN26QOpcUaContentFilterElementlsERK20QOpcUaElementOperand',
+        self._valueOf(op),
+    )
+    return QOpcUaContentFilterElement._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaContentFilterElement) -> bool:
     """
@@ -339,7 +515,7 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaContentFilterElement) -> None:
+  def __init__(self, rhs: QOpcUaContentFilterElement) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaContentFilterElement::QOpcUaContentFilterElement(const
@@ -351,14 +527,14 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaContentFilterElement
+    rhs : QOpcUaContentFilterElement
       Passed on as a value: Qt reads the C++ QOpcUaContentFilterElement,
       which stays Python's own.
     """
     #  QOpcUaContentFilterElement::QOpcUaContentFilterElement(const
     #      QOpcUaContentFilterElement &a0)
     self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.call(
-        'ritual_ZN26QOpcUaContentFilterElementC1ERKS_', self._valueOf(a0),
+        'ritual_ZN26QOpcUaContentFilterElementC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,13 +561,13 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   def filterOperandsRef(*__, **_) -> Never:
     """
     Qt's 'QList<QVariant> &QOpcUaContentFilterElement::filterOperandsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaContentFilterElement.filterOperandsRef' has no cute "
         "function yet. Qt's 'QList<QVariant> "
-        "&QOpcUaContentFilterElement::filterOperandsRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaContentFilterElement::filterOperandsRef()': gives "
+        "'QList<QVariant>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaContentFilterElement>': the list of

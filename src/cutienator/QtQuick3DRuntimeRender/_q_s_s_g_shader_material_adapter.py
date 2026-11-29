@@ -16,14 +16,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSSGRenderDefaultMaterial, QSSGShaderCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QByteArray
   from ..QtGui import QVector3D, QVector4D
-  from . import QSSGRenderImage
+  from . import QSSGRenderGraphObject, QSSGRenderImage
+  from . import QSSGShaderLibraryManager
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+  QSSGShaderLibraryManager = WAIT['QSSGShaderLibraryManager']
 
 
 class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
@@ -35,7 +45,7 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderMaterialAdapter that has a ritual and that
-  Python can call so far, 57 names in all: 'isPrincipled',
+  Python can call so far, 60 names in all: 'create', 'isPrincipled',
   'isSpecularGlossy', 'isMetalnessEnabled', 'isSpecularEnabled',
   'isVertexColorsEnabled', 'isVertexColorsMaskEnabled',
   'isInvertOpacityMapValue', 'isBaseColorSingleChannelEnabled',
@@ -53,26 +63,15 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
   'maxHeightSamples', 'clearcoatAmount', 'clearcoatRoughnessAmount',
   'clearcoatNormalStrength', 'transmissionFactor', 'thicknessFactor',
   'attenuationDistance', 'attenuationColor', 'isUnshaded',
-  'hasCustomShaderSnippet', 'usesSharedVariables'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'hasCustomShaderSnippet', 'customShaderSnippet', 'hasCustomShaderFunction',
+  'usesSharedVariables'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGShaderMaterialAdapter *QSSGShaderMaterialAdapter::create(const
-    QSSGRenderGraphObject &materialNode)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QSSGShaderMaterialAdapter::~QSSGShaderMaterialAdapter()': the
     destructor: Python never removes a C++ QSSGShaderMaterialAdapter.
-  - Qt's 'QByteArray
-    QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::
-    ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager, bool
-    multiViewCompatible)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool
-    QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCache::
-    ShaderType shaderType, const QByteArray &funcName,
-    QSSGShaderLibraryManager &shaderLibraryManager)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'void QSSGShaderMaterialAdapter::setCustomPropertyUniforms(char
     *ubufData, QSSGRhiShaderPipeline &shaderPipeline, const
     QSSGRenderContextInterface &context)': names 'char', which has no cute
@@ -90,14 +89,49 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGShaderMaterialAdapter.
   - Each name of Qt's QSSGShaderMaterialAdapter that has no cute function
-    yet, 'create', 'customShaderSnippet', 'hasCustomShaderFunction',
-    'setCustomPropertyUniforms', holds a function that raises
+    yet, 'setCustomPropertyUniforms', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGRenderGraphObject)
+  def create(
+      materialNode: QSSGRenderGraphObject,
+  ) -> Optional[QSSGShaderMaterialAdapter]:
+    """
+    Calls Qt's 'QSSGShaderMaterialAdapter
+    *QSSGShaderMaterialAdapter::create(const QSSGRenderGraphObject
+    &materialNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#create
+
+    Parameters
+    ----------
+
+    materialNode : QSSGRenderGraphObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGShaderMaterialAdapter]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGShaderMaterialAdapter *QSSGShaderMaterialAdapter::create(const
+    #      QSSGRenderGraphObject &materialNode)
+    address = Rituals.call(
+        'ritual_ZN25QSSGShaderMaterialAdapter6createERK21QSSGRenderGraphObj'
+        'ect',
+        CuteMixin._addressOf(materialNode),
+    )
+    return QSSGShaderMaterialAdapter._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1283,6 +1317,95 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
           'EN15QSSGShaderCache10ShaderTypeE')
     return self.uglySide.call(ritual, type.value)
 
+  @overload(QSSGShaderCache.ShaderType, QSSGShaderLibraryManager, bool)
+  def customShaderSnippet(
+      self,
+      type: QSSGShaderCache.ShaderType,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+      multiViewCompatible: bool,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
+    QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::
+    ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager, bool
+    multiViewCompatible)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadermaterialadapter.html#customShaderSnippet
+
+    Parameters
+    ----------
+
+    type : QSSGShaderCache.ShaderType
+      Passed on as its number.
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    multiViewCompatible : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray
+    #      QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::
+    #      ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager,
+    #      bool multiViewCompatible)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGShaderMaterialAdapter19customShaderSnippetEN15QSSGS'
+        'haderCache10ShaderTypeER24QSSGShaderLibraryManagerb',
+        type.value, self._addressOf(shaderLibraryManager),
+        multiViewCompatible,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(QSSGShaderCache.ShaderType, QByteArray, QSSGShaderLibraryManager)
+  def hasCustomShaderFunction(
+      self,
+      shaderType: QSSGShaderCache.ShaderType,
+      funcName: QByteArray,
+      shaderLibraryManager: QSSGShaderLibraryManager,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCache::
+    ShaderType shaderType, const QByteArray &funcName,
+    QSSGShaderLibraryManager &shaderLibraryManager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshadermaterialadapter.html
+
+    Parameters
+    ----------
+
+    shaderType : QSSGShaderCache.ShaderType
+      Passed on as its number.
+
+    funcName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    shaderLibraryManager : QSSGShaderLibraryManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGShaderMaterialAdapter::hasCustomShaderFunction(
+    #      QSSGShaderCache::ShaderType shaderType, const QByteArray
+    #      &funcName, QSSGShaderLibraryManager &shaderLibraryManager)
+    return self.uglySide.call(
+        'ritual_ZN25QSSGShaderMaterialAdapter23hasCustomShaderFunctionEN15Q'
+        'SSGShaderCache10ShaderTypeERK10QByteArrayR24QSSGShaderLibraryManag'
+        'er',
+        shaderType.value, self._valueOf(funcName),
+        self._addressOf(shaderLibraryManager),
+    )
+
   def usesSharedVariables(self) -> bool:
     """
     Calls Qt's 'bool QSSGShaderMaterialAdapter::usesSharedVariables()'.
@@ -1296,52 +1419,6 @@ class QSSGShaderMaterialAdapter(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv')
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def create(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderMaterialAdapter *QSSGShaderMaterialAdapter::create(const
-    QSSGRenderGraphObject &materialNode)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderMaterialAdapter.create' has no cute function yet. Qt's "
-        "'QSSGShaderMaterialAdapter "
-        "*QSSGShaderMaterialAdapter::create(const QSSGRenderGraphObject "
-        "&materialNode)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def customShaderSnippet(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray
-    QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::
-    ShaderType type, QSSGShaderLibraryManager &shaderLibraryManager, bool
-    multiViewCompatible)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderMaterialAdapter.customShaderSnippet' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "QSSGShaderMaterialAdapter::customShaderSnippet(QSSGShaderCache::Sha"
-        "derType type, QSSGShaderLibraryManager &shaderLibraryManager, bool "
-        "multiViewCompatible)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def hasCustomShaderFunction(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCache::
-    ShaderType shaderType, const QByteArray &funcName,
-    QSSGShaderLibraryManager &shaderLibraryManager)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderMaterialAdapter.hasCustomShaderFunction' has no cute "
-        "function yet. Qt's 'bool "
-        "QSSGShaderMaterialAdapter::hasCustomShaderFunction(QSSGShaderCache:"
-        ":ShaderType shaderType, const QByteArray &funcName, "
-        "QSSGShaderLibraryManager &shaderLibraryManager)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def setCustomPropertyUniforms(*__, **_) -> Never:

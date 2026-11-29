@@ -17,15 +17,19 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QByteArrayView, QDebug
+  from ..QtNetwork import QSslConfiguration
   from . import QGrpcSerializationFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
   QDebug = WAIT['QDebug']
+  QGrpcSerializationFormat = WAIT['QGrpcSerializationFormat']
+  QSslConfiguration = WAIT['QSslConfiguration']
 
 
 class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
@@ -41,9 +45,13 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcChannelOptions that has a ritual and that
-  Python can call so far, 6 names in all: 'supportedCompressionAlgorithms',
-  'acceptedCompressionAlgorithms', 'serializationFormat', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 14 names in all: 'swap', 'addMetadata',
+  'setFilterServerMetadata', 'setMaximumReceiveMessageSize',
+  'setRequestCompression', 'supportedCompressionAlgorithms',
+  'acceptedCompressionAlgorithms', 'setAcceptedCompressionAlgorithms',
+  'serializationFormat', 'setSerializationFormat', 'setSslConfiguration',
+  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +69,6 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcChannelOptions::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'std::optional<std::chrono::milliseconds>
     QGrpcChannelOptions::deadlineTimeout() const': gives a type Python has no
     way to take yet.
@@ -70,20 +76,20 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcChannelOptions::setDeadlineTimeout(std::chrono::milliseconds
     timeout)': takes a type Python has no way to hand over yet.
   - Qt's 'const QHash<QByteArray, QByteArray>
-    &QGrpcChannelOptions::metadata() const': gives a type Python has no way
-    to take yet.
+    &QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray,
+    QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-    QHash<QByteArray, QByteArray> &metadata)': takes a type Python has no way
-    to hand over yet.
+    QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
+    QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions
     &QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray>
     &&metadata)': takes a type Python has no way to hand over yet.
   - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a
-    type Python has no way to take yet.
+    &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-    QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-    no way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions
     &QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
     &&metadata)': takes a type Python has no way to hand over yet.
@@ -91,40 +97,17 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcChannelOptions::setMetadata(std::initializer_list<std::
     pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::addMetadata(QByteArrayView key, QByteArrayView
-    value)': gives a type Python has no way to take yet.
   - Qt's 'std::optional<bool> QGrpcChannelOptions::filterServerMetadata()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setFilterServerMetadata(bool value)': gives a type
-    Python has no way to take yet.
   - Qt's 'std::optional<quint64>
     QGrpcChannelOptions::maximumReceiveMessageSize() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setMaximumReceiveMessageSize(quint64 size)': gives
-    a type Python has no way to take yet.
   - Qt's 'std::optional<QtGrpc::CompressionAlgorithm>
     QGrpcChannelOptions::requestCompression() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
-    algorithm)': gives a type Python has no way to take yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setAcceptedCompressionAlgorithms(QtGrpc::
-    CompressionAlgorithms algorithms)': gives a type Python has no way to
-    take yet.
-  - Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setSerializationFormat(const
-    QGrpcSerializationFormat &format)': gives a type Python has no way to
-    take yet.
   - Qt's 'std::optional<QSslConfiguration>
     QGrpcChannelOptions::sslConfiguration() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setSslConfiguration(const
-    QSslConfiguration &sslConfiguration)': gives a type Python has no way to
-    take yet.
   - Qt's 'QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()': gives
     'QGrpcChannelOptionsPrivate', which has no cute class yet.
   - Qt's 'const QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()
@@ -148,13 +131,10 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   - A function giving a QGrpcChannelOptions back gives a copy the ritual made
     for Python, in a new cute QGrpcChannelOptions.
   - Each name of Qt's QGrpcChannelOptions that has no cute function yet,
-    'addMetadata', 'd_func', 'deadlineTimeout', 'filterServerMetadata',
+    'd_func', 'deadlineTimeout', 'filterServerMetadata',
     'maximumReceiveMessageSize', 'metadata', 'requestCompression',
-    'setAcceptedCompressionAlgorithms', 'setDeadlineTimeout',
-    'setFilterServerMetadata', 'setMaximumReceiveMessageSize', 'setMetadata',
-    'setRequestCompression', 'setSerializationFormat', 'setSslConfiguration',
-    'sslConfiguration', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setDeadlineTimeout', 'setMetadata', 'sslConfiguration', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,6 +233,215 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(bool)
+  def setFilterServerMetadata(
+      self,
+      value: bool,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setFilterServerMetadata(bool value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setFilterServerMetadata
+
+    Parameters
+    ----------
+
+    value : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::setFilterServerMetadata(bool
+    #      value)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions23setFilterServerMetadataEb', value,
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(int)
+  def setMaximumReceiveMessageSize(
+      self,
+      size: int,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setMaximumReceiveMessageSize(quint64 size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions
+    #      &QGrpcChannelOptions::setMaximumReceiveMessageSize(quint64 size)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions28setMaximumReceiveMessageSizeEy',
+        size,
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QtGrpc.CompressionAlgorithm)
+  def setRequestCompression(
+      self,
+      algorithm: QtGrpc.CompressionAlgorithm,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
+    algorithm)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setRequestCompression
+
+    Parameters
+    ----------
+
+    algorithm : QtGrpc.CompressionAlgorithm
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions
+    #      &QGrpcChannelOptions::setRequestCompression(QtGrpc::
+    #      CompressionAlgorithm algorithm)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions21setRequestCompressionEN6QtGrpc20Co'
+        'mpressionAlgorithmE',
+        algorithm.value,
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QtGrpc.CompressionAlgorithms)
+  def setAcceptedCompressionAlgorithms(
+      self,
+      algorithms: QtGrpc.CompressionAlgorithms,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setAcceptedCompressionAlgorithms(QtGrpc::
+    CompressionAlgorithms algorithms)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html
+
+    Parameters
+    ----------
+
+    algorithms : QtGrpc.CompressionAlgorithms
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions
+    #      &QGrpcChannelOptions::setAcceptedCompressionAlgorithms(QtGrpc::
+    #      CompressionAlgorithms algorithms)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions32setAcceptedCompressionAlgorithmsE6'
+        'QFlagsIN6QtGrpc20CompressionAlgorithmEE',
+        algorithms.value,
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QGrpcSerializationFormat)
+  def setSerializationFormat(
+      self,
+      format: QGrpcSerializationFormat,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setSerializationFormat(const
+    QGrpcSerializationFormat &format)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setSerializationFormat
+
+    Parameters
+    ----------
+
+    format : QGrpcSerializationFormat
+      Passed on as a value: Qt reads the C++ QGrpcSerializationFormat, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::setSerializationFormat(const
+    #      QGrpcSerializationFormat &format)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions22setSerializationFormatERK24QGrpcSe'
+        'rializationFormat',
+        self._valueOf(format),
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QSslConfiguration)
+  def setSslConfiguration(
+      self,
+      sslConfiguration: QSslConfiguration,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::setSslConfiguration(const QSslConfiguration
+    &sslConfiguration)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setSslConfiguration
+
+    Parameters
+    ----------
+
+    sslConfiguration : QSslConfiguration
+      Passed on as a value: Qt reads the C++ QSslConfiguration, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::setSslConfiguration(const
+    #      QSslConfiguration &sslConfiguration)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions19setSslConfigurationERK17QSslConfig'
+        'uration',
+        self._valueOf(sslConfiguration),
+    )
+    return QGrpcChannelOptions._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,19 +616,64 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addMetadata(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGrpcChannelOptions) -> None:
     """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::addMetadata(QByteArrayView key, QByteArrayView
-    value)': gives a type Python has no way to take yet.
+    Calls Qt's 'void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcchanneloptions.html#swap
+
+    Parameters
+    ----------
+
+    other : QGrpcChannelOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.addMetadata' has no cute function yet. Qt's "
-        "'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::addMetadata(QByteArrayView key, "
-        "QByteArrayView value)': gives a type Python has no way to take yet."
+    #  void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)
+    self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions4swapERS_', self._addressOf(other),
     )
+
+  @overload(QByteArrayView, QByteArrayView)
+  def addMetadata(
+      self,
+      key: QByteArrayView,
+      value: QByteArrayView,
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions
+    &QGrpcChannelOptions::addMetadata(QByteArrayView key, QByteArrayView
+    value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#addMetadata
+
+    Parameters
+    ----------
+
+    key : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    value : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::addMetadata(QByteArrayView
+    #      key, QByteArrayView value)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions11addMetadataE14QByteArrayViewS0_',
+        self._valueOf(key), self._valueOf(value),
+    )
+    return QGrpcChannelOptions._cuteAt(address)
 
   @staticmethod
   def d_func(*__, **_) -> Never:
@@ -500,19 +734,21 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   def metadata(*__, **_) -> Never:
     """
     - Qt's 'const QHash<QByteArray, QByteArray>
-      &QGrpcChannelOptions::metadata() const': gives a type Python has no way
-      to take yet.
+      &QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray,
+      QByteArray>', which has no cute class yet.
     - Qt's 'const QMultiHash<QByteArray, QByteArray>
-      &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a
-      type Python has no way to take yet.
+      &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcChannelOptions.metadata' has no cute function yet. Qt's "
         "'const QHash<QByteArray, QByteArray> "
-        "&QGrpcChannelOptions::metadata() const': gives a type Python has "
-        "no way to take yet. Qt's 'const QMultiHash<QByteArray, QByteArray> "
+        "&QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray, "
+        "QByteArray>', which has no cute class yet. Qt's 'const "
+        "QMultiHash<QByteArray, QByteArray> "
         "&QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QMultiHash<QByteArray, QByteArray>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def requestCompression(*__, **_) -> Never:
@@ -528,21 +764,6 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def setAcceptedCompressionAlgorithms(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setAcceptedCompressionAlgorithms(QtGrpc::
-    CompressionAlgorithms algorithms)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setAcceptedCompressionAlgorithms' has no cute "
-        "function yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setAcceptedCompressionAlgorithms(QtGrpc::Comp"
-        "ressionAlgorithms algorithms)': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
   def setDeadlineTimeout(*__, **_) -> Never:
     """
     Qt's 'QGrpcChannelOptions
@@ -556,43 +777,17 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         "timeout)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
-  def setFilterServerMetadata(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setFilterServerMetadata(bool value)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setFilterServerMetadata' has no cute function "
-        "yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setFilterServerMetadata(bool value)': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def setMaximumReceiveMessageSize(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setMaximumReceiveMessageSize(quint64 size)': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setMaximumReceiveMessageSize' has no cute "
-        "function yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setMaximumReceiveMessageSize(quint64 size)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def setMetadata(*__, **_) -> Never:
     """
     - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-      QHash<QByteArray, QByteArray> &metadata)': takes a type Python has no
-      way to hand over yet.
+      QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
+      QByteArray>', which has no cute class yet.
     - Qt's 'QGrpcChannelOptions
       &QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray>
       &&metadata)': takes a type Python has no way to hand over yet.
     - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-      QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-      no way to hand over yet.
+      QMultiHash<QByteArray, QByteArray> &metadata)': names
+      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     - Qt's 'QGrpcChannelOptions
       &QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
       &&metadata)': takes a type Python has no way to hand over yet.
@@ -604,60 +799,21 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QGrpcChannelOptions.setMetadata' has no cute function yet. Qt's "
         "'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const "
-        "QHash<QByteArray, QByteArray> &metadata)': takes a type Python has "
-        "no way to hand over yet. Qt's 'QGrpcChannelOptions "
+        "QHash<QByteArray, QByteArray> &metadata)': names "
+        "'QHash<QByteArray, QByteArray>', which has no cute class yet. Qt's "
+        "'QGrpcChannelOptions "
         "&QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray> "
         "&&metadata)': takes a type Python has no way to hand over yet. "
         "Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const "
-        "QMultiHash<QByteArray, QByteArray> &metadata)': takes a type "
-        "Python has no way to hand over yet. Qt's 'QGrpcChannelOptions "
+        "QMultiHash<QByteArray, QByteArray> &metadata)': names "
+        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet. "
+        "Qt's 'QGrpcChannelOptions "
         "&QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, "
         "QByteArray> &&metadata)': takes a type Python has no way to hand "
         "over yet. Qt's 'QGrpcChannelOptions "
         "&QGrpcChannelOptions::setMetadata(std::initializer_list<std::pair<Q"
         "ByteArray, QByteArray>> list)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def setRequestCompression(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
-    algorithm)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setRequestCompression' has no cute function "
-        "yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setRequestCompression(QtGrpc::CompressionAlgo"
-        "rithm algorithm)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setSerializationFormat(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions
-    &QGrpcChannelOptions::setSerializationFormat(const
-    QGrpcSerializationFormat &format)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setSerializationFormat' has no cute function "
-        "yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setSerializationFormat(const "
-        "QGrpcSerializationFormat &format)': gives a type Python has no way "
-        "to take yet.")
-
-  @staticmethod
-  def setSslConfiguration(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setSslConfiguration(const
-    QSslConfiguration &sslConfiguration)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setSslConfiguration' has no cute function "
-        "yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setSslConfiguration(const QSslConfiguration "
-        "&sslConfiguration)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def sslConfiguration(*__, **_) -> Never:
@@ -671,14 +827,3 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         "Qt's 'std::optional<QSslConfiguration> "
         "QGrpcChannelOptions::sslConfiguration() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.swap' has no cute function yet. Qt's 'void "
-        "QGrpcChannelOptions::swap(QGrpcChannelOptions &other)': takes a "
-        "type Python has no way to hand over yet.")

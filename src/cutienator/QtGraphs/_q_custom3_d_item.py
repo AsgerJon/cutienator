@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCustom3DItemPrivate = WAIT['QtGraphs:QCustom3DItemPrivate']
   QImage = WAIT['QImage']
   QQuaternion = WAIT['QQuaternion']
   QVector3D = WAIT['QVector3D']
@@ -56,7 +57,7 @@ class QCustom3DItem(QObject):
   'positionChanged', 'positionAbsoluteChanged', 'scalingChanged',
   'rotationChanged', 'rotationAbsoluteChanged', 'visibleChanged',
   'shadowCastingChanged', 'scalingAbsoluteChanged', 'needUpdate'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QCustom3DItem(QObject):
     in Python what 'QCustom3DItemPrivate *QCustom3DItem::d_func()' takes.
   - Qt's 'QCustom3DItem::~QCustom3DItem()': the destructor: Python never
     removes a C++ QCustom3DItem.
-  - Qt's 'QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -149,6 +148,12 @@ class QCustom3DItem(QObject):
   __qt_class__ = 'QCustom3DItem'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QCustom3DItem of, unasked, where a QCustom3DItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCustom3DItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCustom3DItemPrivate',)
 
   #  A C++ QCustom3DItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -637,6 +642,38 @@ class QCustom3DItem(QObject):
         meshFile, self._valueOf(position), self._valueOf(scaling),
         self._valueOf(rotation), self._valueOf(texture),
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QCustom3DItemPrivate)
+  @overload(QCustom3DItemPrivate, QObject)
+  @overload(QCustom3DItemPrivate, NoneType)
+  def __init__(
+      self,
+      d: QCustom3DItemPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustom3ditem.html#QCustom3DItem
+
+    Parameters
+    ----------
+
+    d : QCustom3DItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QCustom3DItem::QCustom3DItem(QCustom3DItemPrivate &d, QObject *parent)
+    self._noteCreation(QCustom3DItem, lambda: Rituals.call(
+        'ritual_ZN13QCustom3DItemC1ER20QCustom3DItemPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

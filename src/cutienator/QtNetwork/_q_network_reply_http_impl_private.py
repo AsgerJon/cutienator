@@ -13,6 +13,7 @@ QNetworkReplyHttpImplPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -55,7 +56,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   -----------
 
   Every function of Qt's QNetworkReplyHttpImplPrivate that has a ritual and
-  that Python can call so far, 30 names in all: 'convert',
+  that Python can call so far, 31 names in all: 'convert',
   '_q_bufferOutgoingData', '_q_bufferOutgoingDataFinished',
   '_q_cacheSaveDeviceAboutToClose', '_q_finished', 'finished', 'error',
   '_q_error', '_q_metaDataChanged', 'checkForRedirect',
@@ -65,8 +66,9 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   'getRedirectOperation', 'createRedirectRequest', 'isHttpRedirectResponse',
   'replyFinished', 'httpError', 'replyEncrypted',
   'replySslConfigurationChanged',
-  'replyPreSharedKeyAuthenticationRequiredSlot', 'sentUploadDataSlot',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'replyPreSharedKeyAuthenticationRequiredSlot', 'resetUploadDataSlot',
+  'sentUploadDataSlot', 'q_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +76,8 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   - Qt's 'QNetworkReplyHttpImplPrivate::~QNetworkReplyHttpImplPrivate()': the
     destructor: Python never removes a C++ QNetworkReplyHttpImplPrivate.
   - Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const
-    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': takes a number to
-    change where it is.
-  - Qt's 'void QNetworkReplyHttpImplPrivate::resetUploadDataSlot(bool *r)':
-    takes a number to change where it is.
+    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names
+    'QList<QSslError>', which has no cute class yet.
   - Qt's 'const QNetworkReplyHttpImpl *QNetworkReplyHttpImplPrivate::q_func()
     const': takes in Python what 'QNetworkReplyHttpImpl
     *QNetworkReplyHttpImplPrivate::q_func()' takes.
@@ -109,7 +109,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     'loadFromCacheIfAllowed', 'onRedirected', 'postRequest',
     'proxyAuthenticationRequired', 'replyDownloadData',
     'replyDownloadMetaData', 'replyDownloadProgressSlot', 'replySslErrors',
-    'resetUploadDataSlot', 'sendCacheContents', 'setupTransferTimeout',
+    'sendCacheContents', 'setupTransferTimeout',
     'uploadByteDeviceReadyReadSlot', 'wantUploadDataSlot', holds a function
     that raises 'NotImplementedError', and its docstring says why.
   """
@@ -736,7 +736,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   @overload(NoneType)
   def replyPreSharedKeyAuthenticationRequiredSlot(
       self,
-      a0: Optional[QSslPreSharedKeyAuthenticator],
+      authenticator: Optional[QSslPreSharedKeyAuthenticator],
   ) -> None:
     """
     Calls Qt's 'void QNetworkReplyHttpImplPrivate::
@@ -749,7 +749,7 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSslPreSharedKeyAuthenticator]
+    authenticator : Optional[QSslPreSharedKeyAuthenticator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -759,11 +759,33 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     self.uglySide.call(
         'ritual_ZN28QNetworkReplyHttpImplPrivate43replyPreSharedKeyAuthenti'
         'cationRequiredSlotEP29QSslPreSharedKeyAuthenticator',
-        self._addressOf(a0),
+        self._addressOf(authenticator),
     )
 
+  def resetUploadDataSlot(self) -> bool:
+    """
+    Calls Qt's 'void QNetworkReplyHttpImplPrivate::resetUploadDataSlot(bool
+    *r)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyhttpimplprivate.html
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'r', in that order.
+    """
+    #  void QNetworkReplyHttpImplPrivate::resetUploadDataSlot(bool *r)
+    r = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN28QNetworkReplyHttpImplPrivate19resetUploadDataSlotEPb',
+        ctypes.addressof(r),
+    )
+    return r.value
+
   @overload(int, int)
-  def sentUploadDataSlot(self, a0: int, a1: int) -> None:
+  def sentUploadDataSlot(self, pos: int, amount: int) -> None:
     """
     Calls Qt's 'void QNetworkReplyHttpImplPrivate::sentUploadDataSlot(qint64
     a0, qint64 a1)'.
@@ -774,17 +796,17 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
 
-    a1 : int
+    amount : int
       Passed on as it is.
     """
     #  void QNetworkReplyHttpImplPrivate::sentUploadDataSlot(qint64 a0,
     #      qint64 a1)
     self.uglySide.call(
         'ritual_ZN28QNetworkReplyHttpImplPrivate18sentUploadDataSlotExx',
-        a0, a1,
+        pos, amount,
     )
 
   def q_func(self) -> Optional[QNetworkReplyHttpImpl]:
@@ -1069,26 +1091,14 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   def replySslErrors(*__, **_) -> Never:
     """
     Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const
-    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': takes a number to
-    change where it is.
+    QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names
+    'QList<QSslError>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkReplyHttpImplPrivate.replySslErrors' has no cute function "
         "yet. Qt's 'void QNetworkReplyHttpImplPrivate::replySslErrors(const "
-        "QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def resetUploadDataSlot(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkReplyHttpImplPrivate::resetUploadDataSlot(bool *r)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QNetworkReplyHttpImplPrivate.resetUploadDataSlot' has no cute "
-        "function yet. Qt's 'void "
-        "QNetworkReplyHttpImplPrivate::resetUploadDataSlot(bool *r)': takes "
-        "a number to change where it is.")
+        "QList<QSslError> &a0, bool *a1, QList<QSslError> *a2)': names "
+        "'QList<QSslError>', which has no cute class yet.")
 
   @staticmethod
   def sendCacheContents(*__, **_) -> Never:

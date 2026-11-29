@@ -15,13 +15,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from ..QtGui import QPointingDevice
-from . import QQuickTableViewPointerHandler
+from . import QQuickPointerHandler, QQuickTableViewPointerHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QEventPoint, QPointerEvent
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QEventPoint = WAIT['QEventPoint']
+  QPointerEvent = WAIT['QPointerEvent']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
@@ -37,9 +51,9 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
   -----------
 
   Every function of Qt's QQuickTableViewResizeHandler that has a ritual and
-  that Python can call so far, 1 name in all: 'metaObject'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 5 names in all: 'metaObject', 'updateState',
+  'updateDrag', 'handleEventPoint', 'onGrabChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,17 +62,6 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
     one of Qt's own inner workings.
   - Qt's 'int QQuickTableViewResizeHandler::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickTableViewResizeHandler::updateState(QEventPoint
-    &point)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickTableViewResizeHandler::updateDrag(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickTableViewResizeHandler::handleEventPoint(QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void
-    QQuickTableViewResizeHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent *ev,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,8 +84,8 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickTableViewResizeHandler that has no cute function
-    yet, '__init__', 'updateDrag', 'updateState', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,27 +193,149 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def updateDrag(*__, **_) -> Never:
+  @overload(QEventPoint)
+  def updateState(self, point: QEventPoint) -> None:
     """
-    Qt's 'void QQuickTableViewResizeHandler::updateDrag(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTableViewResizeHandler.updateDrag' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickTableViewResizeHandler::updateDrag(QPointerEvent *event, "
-        "QEventPoint &point)': takes a type Python has no way to hand over "
-        "yet.")
+    Calls Qt's 'void QQuickTableViewResizeHandler::updateState(QEventPoint
+    &point)'.
 
-  @staticmethod
-  def updateState(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewresizehandler.html#updateState
+
+    Parameters
+    ----------
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QQuickTableViewResizeHandler::updateState(QEventPoint
-    &point)': takes a type Python has no way to hand over yet.
+    #  void QQuickTableViewResizeHandler::updateState(QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN28QQuickTableViewResizeHandler11updateStateER11QEventPoin'
+        't',
+        self._addressOf(point),
+    )
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def updateDrag(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QQuickTableViewResizeHandler.updateState' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickTableViewResizeHandler::updateState(QEventPoint &point)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QQuickTableViewResizeHandler::updateDrag(QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewresizehandler.html#updateDrag
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTableViewResizeHandler::updateDrag(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN28QQuickTableViewResizeHandler10updateDragEP13QPointerEve'
+        'ntR11QEventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickTableViewResizeHandler::handleEventPoint(QPointerEvent *event,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewresizehandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTableViewResizeHandler::handleEventPoint(QPointerEvent
+    #      *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN28QQuickTableViewResizeHandler16handleEventPointEP13QPoin'
+        'terEventR11QEventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
+
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, QPointerEvent,
+      QEventPoint,
+  )
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, NoneType,
+      QEventPoint,
+  )
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      ev: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickTableViewResizeHandler::onGrabChanged(QQuickPointerHandler
+    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent *ev,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewresizehandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    ev : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTableViewResizeHandler::onGrabChanged(QQuickPointerHandler
+    #      *grabber, QPointingDevice::GrabTransition transition,
+    #      QPointerEvent *ev, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN28QQuickTableViewResizeHandler13onGrabChangedEP20QQuickPo'
+        'interHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11'
+        'QEventPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(ev),
+        self._addressOf(point),
+    )

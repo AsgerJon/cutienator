@@ -13,6 +13,7 @@ QSSGMaterialShaderGenerator binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -56,7 +57,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGShaderFeatures &inFeatureSet, const QSSGRenderGraphObject
     &inMaterial, QSSGShaderLibraryManager &shaderLibraryManager,
     QSSGShaderCache &theCache, const QSSGUserShaderAugmentation
-    &shaderAugmentation)': takes a type Python has no way to hand over yet.
+    &shaderAugmentation)': names 'QSSGShaderDefaultMaterialKey', which has no
+    cute class yet.
   - Qt's 'void QSSGMaterialShaderGenerator::setRhiMaterialProperties(const
     QSSGRenderContextInterface &a0, QSSGRhiShaderPipeline &shaders, char
     *ubufData, QSSGRhiGraphicsPipelineState *inPipelineState, const
@@ -71,8 +73,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inRenderProperties, const QSSGShaderLightListView
     &inLights, const QSSGShaderReflectionProbe &reflectionProbe, bool
     receivesShadows, bool receivesReflections, const QVector2D
-    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes a type Python
-    has no way to hand over yet.
+    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': names 'char', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -129,7 +131,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'erableImage4TypeE',
         type.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def directionalLightProcessorArgumentList() -> Optional[str]:
@@ -152,7 +154,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator37directionalLightProcessorA'
         'rgumentListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def pointLightProcessorArgumentList() -> Optional[str]:
@@ -175,7 +177,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator31pointLightProcessorArgumen'
         'tListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def spotLightProcessorArgumentList() -> Optional[str]:
@@ -198,7 +200,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator30spotLightProcessorArgument'
         'ListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def ambientLightProcessorArgumentList() -> Optional[str]:
@@ -221,7 +223,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator33ambientLightProcessorArgum'
         'entListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def specularLightProcessorArgumentList() -> Optional[str]:
@@ -244,7 +246,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator34specularLightProcessorArgu'
         'mentListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def shadedFragmentMainArgumentList() -> Optional[str]:
@@ -267,7 +269,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator30shadedFragmentMainArgument'
         'ListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def postProcessorArgumentList() -> Optional[str]:
@@ -289,7 +291,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator25postProcessorArgumentListE'
         'v',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def iblProbeProcessorArgumentList() -> Optional[str]:
@@ -312,7 +314,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator29iblProbeProcessorArgumentL'
         'istEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def vertexMainArgumentList() -> Optional[str]:
@@ -333,7 +335,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN27QSSGMaterialShaderGenerator22vertexMainArgumentListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def vertexInstancedMainArgumentList() -> Optional[str]:
@@ -356,7 +358,7 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QSSGMaterialShaderGenerator31vertexInstancedMainArgumen'
         'tListEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,7 +427,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGShaderFeatures &inFeatureSet, const QSSGRenderGraphObject
     &inMaterial, QSSGShaderLibraryManager &shaderLibraryManager,
     QSSGShaderCache &theCache, const QSSGUserShaderAugmentation
-    &shaderAugmentation)': takes a type Python has no way to hand over yet.
+    &shaderAugmentation)': names 'QSSGShaderDefaultMaterialKey', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialShaderGenerator.generateMaterialRhiShader' has no "
@@ -437,8 +440,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         "QSSGShaderFeatures &inFeatureSet, const QSSGRenderGraphObject "
         "&inMaterial, QSSGShaderLibraryManager &shaderLibraryManager, "
         "QSSGShaderCache &theCache, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': takes a type Python has no way to hand over "
-        "yet.")
+        "&shaderAugmentation)': names 'QSSGShaderDefaultMaterialKey', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setRhiMaterialProperties(*__, **_) -> Never:
@@ -457,8 +460,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inRenderProperties, const QSSGShaderLightListView
     &inLights, const QSSGShaderReflectionProbe &reflectionProbe, bool
     receivesShadows, bool receivesReflections, const QVector2D
-    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes a type Python
-    has no way to hand over yet.
+    *shadowDepthAdjust, QRhiTexture *lightmapTexture)': names 'char', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMaterialShaderGenerator.setRhiMaterialProperties' has no cute "
@@ -479,5 +482,5 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
         "&inRenderProperties, const QSSGShaderLightListView &inLights, "
         "const QSSGShaderReflectionProbe &reflectionProbe, bool "
         "receivesShadows, bool receivesReflections, const QVector2D "
-        "*shadowDepthAdjust, QRhiTexture *lightmapTexture)': takes a type "
-        "Python has no way to hand over yet.")
+        "*shadowDepthAdjust, QRhiTexture *lightmapTexture)': names 'char', "
+        "which has no cute class yet.")

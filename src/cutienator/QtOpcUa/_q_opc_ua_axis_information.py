@@ -53,8 +53,8 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaAxisInformation::QOpcUaAxisInformation(const
     QOpcUaEUInformation &engineeringUnits, const QOpcUaRange &eURange, const
     QOpcUaLocalizedText &title, const QOpcUa::AxisScale &axisScaleType, const
-    QList<double> &axisSteps)': takes a type Python has no way to hand over
-    yet.
+    QList<double> &axisSteps)': names 'QOpcUa::AxisScale', which has no cute
+    class yet.
   - Qt's 'QOpcUaAxisInformation &QOpcUaAxisInformation::operator=(const
     QOpcUaAxisInformation &a0)': assignment: Python binds a name and has no
     operator for it.
@@ -66,9 +66,9 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<double> QOpcUaAxisInformation::axisSteps() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double>
-    &axisSteps)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives a type
-    Python has no way to take yet.
+    &axisSteps)': names 'QList<double>', which has no cute class yet.
+  - Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives
+    'QList<double>', which has no cute class yet.
 
   What to expect
   --------------
@@ -354,7 +354,7 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaAxisInformation) -> None:
+  def __init__(self, rhs: QOpcUaAxisInformation) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaAxisInformation::QOpcUaAxisInformation(const QOpcUaAxisInformation
@@ -366,14 +366,14 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaAxisInformation
+    rhs : QOpcUaAxisInformation
       Passed on as a value: Qt reads the C++ QOpcUaAxisInformation, which
       stays Python's own.
     """
     #  QOpcUaAxisInformation::QOpcUaAxisInformation(const
     #      QOpcUaAxisInformation &a0)
     self._noteCreation(QOpcUaAxisInformation, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaAxisInformationC1ERKS_', self._valueOf(a0),
+        'ritual_ZN21QOpcUaAxisInformationC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,21 +410,21 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def axisStepsRef(*__, **_) -> Never:
     """
-    Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives a type
-    Python has no way to take yet.
+    Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives
+    'QList<double>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaAxisInformation.axisStepsRef' has no cute function yet. "
         "Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives "
-        "a type Python has no way to take yet.")
+        "'QList<double>', which has no cute class yet.")
 
   @staticmethod
   def setAxisSteps(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double>
-    &axisSteps)': takes a type Python has no way to hand over yet.
+    &axisSteps)': names 'QList<double>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaAxisInformation.setAxisSteps' has no cute function yet. "
         "Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double> "
-        "&axisSteps)': takes a type Python has no way to hand over yet.")
+        "&axisSteps)': names 'QList<double>', which has no cute class yet.")

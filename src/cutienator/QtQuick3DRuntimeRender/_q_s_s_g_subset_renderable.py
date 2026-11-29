@@ -18,7 +18,9 @@ from ..cute import CuteMixin, MetaCute
 from . import QSSGRenderableObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QSSGRenderGraphObject
 
 
 class QSSGSubsetRenderable(QSSGRenderableObject):
@@ -33,8 +35,9 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
   What exists
   -----------
 
-  No function of Qt's QSSGSubsetRenderable yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Every function of Qt's QSSGSubsetRenderable that has a ritual and that
+  Python can call so far, 1 name in all: 'getMaterial'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +50,6 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
     QSSGRenderableImage *inFirstImage, QSSGShaderDefaultMaterialKey
     inShaderKey, const QSSGShaderLightListView &inLights, bool
     anyLightHasShadows)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QSSGRenderGraphObject &QSSGSubsetRenderable::getMaterial()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -67,8 +68,8 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
     is as in C++.
   - Python never removes the C++ QSSGSubsetRenderable.
   - Each name of Qt's QSSGSubsetRenderable that has no cute function yet,
-    '__init__', 'getMaterial', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QSSGSubsetRenderable, each a class in here
@@ -202,6 +203,28 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getMaterial(self) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'const QSSGRenderGraphObject
+    &QSSGSubsetRenderable::getMaterial() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgsubsetrenderable.html#getMaterial
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QSSGRenderGraphObject &QSSGSubsetRenderable::getMaterial() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QSSGSubsetRenderable11getMaterialEv',
+    )
+    from . import QSSGRenderGraphObject
+    return QSSGRenderGraphObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,14 +284,3 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getMaterial(*__, **_) -> Never:
-    """
-    Qt's 'const QSSGRenderGraphObject &QSSGSubsetRenderable::getMaterial()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGSubsetRenderable.getMaterial' has no cute function yet. Qt's "
-        "'const QSSGRenderGraphObject &QSSGSubsetRenderable::getMaterial() "
-        "const': gives a type Python has no way to take yet.")

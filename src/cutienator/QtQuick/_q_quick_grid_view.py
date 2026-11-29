@@ -169,7 +169,7 @@ class QQuickGridView(QQuickItemView):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickGridViewAttached]:
     """
     Calls Qt's 'QQuickGridViewAttached
@@ -181,7 +181,7 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -196,7 +196,7 @@ class QQuickGridView(QQuickItemView):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN14QQuickGridView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     from . import QQuickGridViewAttached
     return QQuickGridViewAttached._cuteAt(address)
@@ -208,6 +208,12 @@ class QQuickGridView(QQuickItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGridView'
+
+  #  What C++ makes a QQuickGridView of, unasked, where a QQuickGridView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickGridView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickGridView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -303,7 +309,7 @@ class QQuickGridView(QQuickItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setHighlightFollowsCurrentItem(self, a0: bool) -> None:
+  def setHighlightFollowsCurrentItem(self, autoHighlight: bool) -> None:
     """
     Calls Qt's 'void QQuickGridView::setHighlightFollowsCurrentItem(bool
     a0)'.
@@ -314,7 +320,7 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : bool
+    autoHighlight : bool
       Passed on as it is.
     """
     #  void QQuickGridView::setHighlightFollowsCurrentItem(bool a0)
@@ -322,10 +328,10 @@ class QQuickGridView(QQuickItemView):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickGridView30setHighlightFollowsCurrentItemEb')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, autoHighlight)
 
   @overload(int)
-  def setHighlightMoveDuration(self, a0: int) -> None:
+  def setHighlightMoveDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickGridView::setHighlightMoveDuration(int a0)'.
 
@@ -335,17 +341,17 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickGridView::setHighlightMoveDuration(int a0)
     ritual = 'ritual_ZN14QQuickGridView24setHighlightMoveDurationEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickGridView24setHighlightMoveDurationEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, duration)
 
   @overload(Flow)
-  def setFlow(self, a0: Flow) -> None:
+  def setFlow(self, flow: Flow) -> None:
     """
     Calls Qt's 'void QQuickGridView::setFlow(Flow a0)'.
 
@@ -354,16 +360,16 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Flow
+    flow : Flow
       Passed on as its number.
     """
     #  void QQuickGridView::setFlow(Flow a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickGridView7setFlowENS_4FlowE', a0.value,
+        'ritual_ZN14QQuickGridView7setFlowENS_4FlowE', flow.value,
     )
 
   @overload(float)
-  def setCellWidth(self, a0: float) -> None:
+  def setCellWidth(self, cellWidth: float) -> None:
     """
     Calls Qt's 'void QQuickGridView::setCellWidth(qreal a0)'.
 
@@ -372,14 +378,16 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : float
+    cellWidth : float
       Passed on as it is.
     """
     #  void QQuickGridView::setCellWidth(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickGridView12setCellWidthEd', a0)
+    self.uglySide.call(
+        'ritual_ZN14QQuickGridView12setCellWidthEd', cellWidth,
+    )
 
   @overload(float)
-  def setCellHeight(self, a0: float) -> None:
+  def setCellHeight(self, cellHeight: float) -> None:
     """
     Calls Qt's 'void QQuickGridView::setCellHeight(qreal a0)'.
 
@@ -388,11 +396,13 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : float
+    cellHeight : float
       Passed on as it is.
     """
     #  void QQuickGridView::setCellHeight(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickGridView13setCellHeightEd', a0)
+    self.uglySide.call(
+        'ritual_ZN14QQuickGridView13setCellHeightEd', cellHeight,
+    )
 
   @overload(SnapMode)
   def setSnapMode(self, mode: SnapMode) -> None:
@@ -558,7 +568,7 @@ class QQuickGridView(QQuickItemView):
     self.uglySide.call('ritual_ZN14QQuickGridView15snapModeChangedEv')
 
   @overload(Qt.Orientations)
-  def viewportMoved(self, a0: Qt.Orientations) -> None:
+  def viewportMoved(self, orient: Qt.Orientations) -> None:
     """
     Calls Qt's 'void QQuickGridView::viewportMoved(Qt::Orientations a0)'.
 
@@ -567,7 +577,7 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Qt.Orientations
+    orient : Qt.Orientations
       Passed on as its number.
     """
     #  void QQuickGridView::viewportMoved(Qt::Orientations a0)
@@ -578,11 +588,11 @@ class QQuickGridView(QQuickItemView):
       ritual = (
           'ritual_own_ZN14QQuickGridView13viewportMovedE6QFlagsIN2Qt11Orien'
           'tationEE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, orient.value)
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickGridView::keyPressEvent(QKeyEvent *a0)'.
 
@@ -591,7 +601,7 @@ class QQuickGridView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -599,7 +609,7 @@ class QQuickGridView(QQuickItemView):
     ritual = 'ritual_ZN14QQuickGridView13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickGridView13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QRectF, QRectF)
   def geometryChange(self, newGeometry: QRectF, oldGeometry: QRectF) -> None:

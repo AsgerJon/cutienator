@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractObjectRegistryRefPrivate = WAIT['QAbstractObjectRegistryRefPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,9 +46,8 @@ class QAbstractObjectRegistryRef(QObject):
 
   Every function of Qt's QAbstractObjectRegistryRef that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'key', 'setKey', 'event', 'keyChanged', 'dataChanged'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'key', 'setKey', 'event', 'keyChanged', 'dataChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,6 @@ class QAbstractObjectRegistryRef(QObject):
     destructor: Python never removes a C++ QAbstractObjectRegistryRef.
   - Qt's 'QQmlListProperty<QObject> QAbstractObjectRegistryRef::data()':
     gives a type Python has no way to take yet.
-  - Qt's 'QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
-    QAbstractObjectRegistryRefPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,8 +87,8 @@ class QAbstractObjectRegistryRef(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractObjectRegistryRef that has no cute function
-    yet, '__init__', 'data', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,19 +237,41 @@ class QAbstractObjectRegistryRef(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractObjectRegistryRefPrivate)
+  @overload(QAbstractObjectRegistryRefPrivate, QObject)
+  @overload(QAbstractObjectRegistryRefPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractObjectRegistryRefPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
-    QAbstractObjectRegistryRefPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
+    QAbstractObjectRegistryRefPrivate &dd, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractobjectregistryref.html
+
+    Parameters
+    ----------
+
+    dd : QAbstractObjectRegistryRefPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractObjectRegistryRef.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(QAbstractOb"
-        "jectRegistryRefPrivate &dd, QObject *parent)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QAbstractObjectRegistryRef::QAbstractObjectRegistryRef(
+    #      QAbstractObjectRegistryRefPrivate &dd, QObject *parent)
+    self._noteCreation(QAbstractObjectRegistryRef, lambda: Rituals.call(
+        'ritual_ZN26QAbstractObjectRegistryRefC1ER33QAbstractObjectRegistry'
+        'RefPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,7 +318,7 @@ class QAbstractObjectRegistryRef(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QAbstractObjectRegistryRef::event(QEvent *a0)'.
 
@@ -309,7 +328,7 @@ class QAbstractObjectRegistryRef(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -317,7 +336,7 @@ class QAbstractObjectRegistryRef(QObject):
     ritual = 'ritual_ZN26QAbstractObjectRegistryRef5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN26QAbstractObjectRegistryRef5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(str)
   def keyChanged(self, key: str) -> None:

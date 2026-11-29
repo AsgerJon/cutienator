@@ -44,7 +44,7 @@ class QCanvasConicalGradient(QCanvasGradient):
   -----------
 
   Every function of Qt's QCanvasConicalGradient that has a ritual and that
-  Python can call so far, 4 names in all: 'centerPosition',
+  Python can call so far, 5 names in all: 'swap', 'centerPosition',
   'setCenterPosition', 'startAngle', 'setStartAngle'. It can be made from
   Python, in 5 ways; see '__init__'.
 
@@ -63,8 +63,6 @@ class QCanvasConicalGradient(QCanvasGradient):
   - Qt's 'QCanvasConicalGradient::~QCanvasConicalGradient()': the destructor:
     Python removes its C++ QCanvasConicalGradient by it, and has no other use
     for it.
-  - Qt's 'void QCanvasConicalGradient::swap(QCanvasConicalGradient &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -363,3 +361,23 @@ class QCanvasConicalGradient(QCanvasGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCanvasConicalGradient) -> None:
+    """
+    Calls Qt's 'void QCanvasConicalGradient::swap(QCanvasConicalGradient
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasconicalgradient.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasConicalGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasConicalGradient::swap(QCanvasConicalGradient &other)
+    self.uglySide.call(
+        'ritual_ZN22QCanvasConicalGradient4swapERS_', self._addressOf(other),
+    )

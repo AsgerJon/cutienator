@@ -48,10 +48,10 @@ class Stream(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'Http2::Stream::Stream(const HttpMessagePair &message, quint32
-    streamID, qint32 sendSize, qint32 recvSize)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QHttpNetworkRequest &Http2::Stream::request()': gives a type Python
-    has no way to take yet.
+    streamID, qint32 sendSize, qint32 recvSize)': names 'HttpMessagePair',
+    which has no cute class yet.
+  - Qt's 'QHttpNetworkRequest &Http2::Stream::request()': takes in Python
+    what 'const QHttpNetworkRequest &Http2::Stream::request() const' takes.
   - Qt's 'Http2::Stream::~Stream()': the destructor: Python removes its C++
     Http2::Stream by it, and has no other use for it.
 

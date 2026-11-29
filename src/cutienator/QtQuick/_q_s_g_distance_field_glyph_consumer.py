@@ -39,7 +39,7 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSGDistanceFieldGlyphConsumer::~QSGDistanceFieldGlyphConsumer()':
     the destructor: Python never removes a C++ QSGDistanceFieldGlyphConsumer.
   - Qt's 'void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const
-    QList<quint32> &glyphs)': takes a type Python has no way to hand over
+    QList<quint32> &glyphs)': names 'QList<quint32>', which has no cute class
     yet.
 
   What to expect
@@ -134,12 +134,12 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   def invalidateGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const
-    QList<quint32> &glyphs)': takes a type Python has no way to hand over
+    QList<quint32> &glyphs)': names 'QList<quint32>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphConsumer.invalidateGlyphs' has no cute "
         "function yet. Qt's 'void "
         "QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const "
-        "QList<quint32> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<quint32> &glyphs)': names 'QList<quint32>', which has no "
+        "cute class yet.")

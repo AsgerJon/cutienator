@@ -23,8 +23,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QVariant
   from . import QGeoCameraCapabilities
 else:
@@ -49,7 +47,7 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoMapType that has a ritual and that Python can
-  call so far, 12 names in all: '__eq__', '__ne__', 'style', 'name',
+  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'style', 'name',
   'description', 'mobile', 'night', 'mapId', 'pluginName',
   'cameraCapabilities', 'metadata', 'isEqual'. It can be made from Python, in
   3 ways; see '__init__'.
@@ -65,8 +63,6 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoMapType &QGeoMapType::operator=(QGeoMapType &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoMapType::swap(QGeoMapType &other)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +81,6 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoMapType back gives a copy the ritual made for
     Python, in a new cute QGeoMapType.
-  - Each name of Qt's QGeoMapType that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QGeoMapType, each a class in here as in C++,
@@ -489,16 +482,24 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGeoMapType) -> None:
     """
-    Qt's 'void QGeoMapType::swap(QGeoMapType &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QGeoMapType::swap(QGeoMapType &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeomaptype.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoMapType
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGeoMapType.swap' has no cute function yet. Qt's 'void "
-        "QGeoMapType::swap(QGeoMapType &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QGeoMapType::swap(QGeoMapType &other)
+    self.uglySide.call(
+        'ritual_ZN11QGeoMapType4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QGeoMapType>': the list of QGeoMapType, which

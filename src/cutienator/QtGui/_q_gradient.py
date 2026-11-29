@@ -51,8 +51,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QGradient::~QGradient()': the destructor: Python removes its C++
     QGradient by it, and has no other use for it.
-  - Qt's 'void QGradient::setStops(const QGradientStops &stops)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QGradient::setStops(const QGradientStops &stops)': names
+    'QGradientStops', which has no cute class yet.
   - Qt's 'QGradientStops QGradient::stops() const': gives a type Python has
     no way to take yet.
 
@@ -408,6 +408,12 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGradient'
 
+  #  What C++ makes a QGradient of, unasked, where a QGradient is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QGradient is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGradient.Preset',)
+
   #  Qt's '~QGradient()'. Naming it makes this a value class: Python owns
   #  every C++ QGradient behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN9QGradientD1Ev'
@@ -663,7 +669,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(Preset)
-  def __init__(self, a0: Preset) -> None:
+  def __init__(self, preset: Preset) -> None:
     """
     Notes what was given, for Qt's 'QGradient::QGradient(Preset a0)', which
     is called at the first use.
@@ -673,12 +679,12 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Preset
+    preset : Preset
       Passed on as its number.
     """
     #  QGradient::QGradient(Preset a0)
     self._noteCreation(QGradient, lambda: Rituals.call(
-        'ritual_ZN9QGradientC1ENS_6PresetE', a0.value,
+        'ritual_ZN9QGradientC1ENS_6PresetE', preset.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,13 +710,13 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def setStops(*__, **_) -> Never:
     """
-    Qt's 'void QGradient::setStops(const QGradientStops &stops)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QGradient::setStops(const QGradientStops &stops)': names
+    'QGradientStops', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGradient.setStops' has no cute function yet. Qt's 'void "
-        "QGradient::setStops(const QGradientStops &stops)': takes a type "
-        "Python has no way to hand over yet.")
+        "QGradient::setStops(const QGradientStops &stops)': names "
+        "'QGradientStops', which has no cute class yet.")
 
   @staticmethod
   def stops(*__, **_) -> Never:

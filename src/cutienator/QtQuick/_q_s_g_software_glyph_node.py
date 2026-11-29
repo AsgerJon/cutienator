@@ -217,7 +217,7 @@ class QSGSoftwareGlyphNode(QSGGlyphNode):
   @overload(QSGGlyphNode.AntialiasingMode)
   def setPreferredAntialiasingMode(
       self,
-      a0: QSGGlyphNode.AntialiasingMode,
+      AntialiasingMode: QSGGlyphNode.AntialiasingMode,
   ) -> None:
     """
     Calls Qt's 'void
@@ -229,7 +229,7 @@ class QSGSoftwareGlyphNode(QSGGlyphNode):
     Parameters
     ----------
 
-    a0 : QSGGlyphNode.AntialiasingMode
+    AntialiasingMode : QSGGlyphNode.AntialiasingMode
       Passed on as its number.
     """
     #  void QSGSoftwareGlyphNode::setPreferredAntialiasingMode(
@@ -241,7 +241,7 @@ class QSGSoftwareGlyphNode(QSGGlyphNode):
       ritual = (
           'ritual_own_ZN20QSGSoftwareGlyphNode28setPreferredAntialiasingMod'
           'eEN12QSGGlyphNode16AntialiasingModeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, AntialiasingMode.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

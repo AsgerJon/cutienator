@@ -73,17 +73,18 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     QQmlEnginePrivate::imageProvider(const QString &providerId) const': gives
     a type Python has no way to take yet.
   - Qt's 'void QQmlEnginePrivate::incubate(QQmlIncubator &a0, const
-    QQmlRefPointer<QQmlContextData> &a1)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> &a1)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'const QQmlEnginePrivate *QQmlEnginePrivate::get(const QQmlEngine
     *e)': takes in Python what 'QQmlEnginePrivate
     *QQmlEnginePrivate::get(QQmlEngine *e)' takes.
   - Qt's 'QQmlEnginePrivate *QQmlEnginePrivate::get(const
-    QQmlRefPointer<QQmlContextData> &c)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> &c)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QList<QQmlError> QQmlEnginePrivate::qmlErrorFromDiagnostics(const
     QString &fileName, const QList<QQmlJS::DiagnosticMessage>
-    &diagnosticMessages)': takes a type Python has no way to hand over yet.
+    &diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', which
+    has no cute class yet.
   - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const QUrl &url,
     qsizetype functionIndex, QObject *thisObject, int argc, void **args,
     QMetaType *types)': takes a type Python has no way to hand over yet.
@@ -95,15 +96,18 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     QQmlEnginePrivate::createBareContext(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlRefPointer<QQmlContextData> &parentContext, int subComponentIndex)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlEnginePrivate::createComponentRootContext(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlRefPointer<QQmlContextData> &parentContex, int subComponentIndex)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void QQmlEnginePrivate::setInternalContext(QObject *This, const
     QQmlRefPointer<QQmlContextData> &context, QQmlContextData::QmlObjectKind
-    kind)': takes a type Python has no way to hand over yet.
+    kind)': names 'QQmlRefPointer<QQmlContextData>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -591,7 +595,7 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   @staticmethod
   @overload(QQmlEngine, QQmlError)
   @overload(NoneType, QQmlError)
-  def warning(a0: Optional[QQmlEngine], a1: QQmlError) -> None:
+  def warning(engine: Optional[QQmlEngine], error: QQmlError) -> None:
     """
     Calls Qt's 'void QQmlEnginePrivate::warning(QQmlEngine *a0, const
     QQmlError &a1)'.
@@ -601,24 +605,24 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQmlError
+    error : QQmlError
       Passed on as a value: Qt reads the C++ QQmlError, which stays Python's
       own.
     """
     #  void QQmlEnginePrivate::warning(QQmlEngine *a0, const QQmlError &a1)
     Rituals.call(
         'ritual_ZN17QQmlEnginePrivate7warningEP10QQmlEngineRK9QQmlError',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
     )
 
   @staticmethod
   @overload(QQmlEngine, QList[QQmlError])
   @overload(NoneType, QList[QQmlError])
-  def warning(a0: Optional[QQmlEngine], a1: QList[QQmlError]) -> None:
+  def warning(engine: Optional[QQmlEngine], error: QList[QQmlError]) -> None:
     """
     Calls Qt's 'void QQmlEnginePrivate::warning(QQmlEngine *a0, const
     QList<QQmlError> &a1)'.
@@ -628,11 +632,11 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QList[QQmlError]
+    error : QList[QQmlError]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -642,12 +646,12 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Rituals.call(
         'ritual_ZN17QQmlEnginePrivate7warningEP10QQmlEngineRK5QListI9QQmlEr'
         'rorE',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
     )
 
   @staticmethod
   @overload(THIS, QQmlError)
-  def warning(a0: Optional[QQmlEnginePrivate], a1: QQmlError) -> None:
+  def warning(engine: Optional[QQmlEnginePrivate], error: QQmlError) -> None:
     """
     Calls Qt's 'void QQmlEnginePrivate::warning(QQmlEnginePrivate *a0, const
     QQmlError &a1)'.
@@ -657,11 +661,11 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEnginePrivate]
+    engine : Optional[QQmlEnginePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQmlError
+    error : QQmlError
       Passed on as a value: Qt reads the C++ QQmlError, which stays Python's
       own.
     """
@@ -669,12 +673,15 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #      &a1)
     Rituals.call(
         'ritual_ZN17QQmlEnginePrivate7warningEPS_RK9QQmlError',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
     )
 
   @staticmethod
   @overload(THIS, QList[QQmlError])
-  def warning(a0: Optional[QQmlEnginePrivate], a1: QList[QQmlError]) -> None:
+  def warning(
+      engine: Optional[QQmlEnginePrivate],
+      error: QList[QQmlError],
+  ) -> None:
     """
     Calls Qt's 'void QQmlEnginePrivate::warning(QQmlEnginePrivate *a0, const
     QList<QQmlError> &a1)'.
@@ -684,11 +691,11 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEnginePrivate]
+    engine : Optional[QQmlEnginePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QList[QQmlError]
+    error : QList[QQmlError]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -697,7 +704,7 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #      QList<QQmlError> &a1)
     Rituals.call(
         'ritual_ZN17QQmlEnginePrivate7warningEPS_RK5QListI9QQmlErrorE',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
     )
 
   @overload(QMetaType)
@@ -787,7 +794,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     QQmlEnginePrivate::createBareContext(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlRefPointer<QQmlContextData> &parentContext, int subComponentIndex)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlEnginePrivate.createBareContext' has no cute function yet. "
@@ -795,8 +803,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         "QQmlEnginePrivate::createBareContext(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const "
         "QQmlRefPointer<QQmlContextData> &parentContext, int "
-        "subComponentIndex)': takes a type Python has no way to hand over "
-        "yet.")
+        "subComponentIndex)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createComponentRootContext(*__, **_) -> Never:
@@ -805,7 +814,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     QQmlEnginePrivate::createComponentRootContext(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlRefPointer<QQmlContextData> &parentContex, int subComponentIndex)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlEnginePrivate.createComponentRootContext' has no cute "
@@ -813,8 +823,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         "QQmlEnginePrivate::createComponentRootContext(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const "
         "QQmlRefPointer<QQmlContextData> &parentContex, int "
-        "subComponentIndex)': takes a type Python has no way to hand over "
-        "yet.")
+        "subComponentIndex)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def executeRuntimeFunction(*__, **_) -> Never:
@@ -855,43 +866,45 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   def incubate(*__, **_) -> Never:
     """
     Qt's 'void QQmlEnginePrivate::incubate(QQmlIncubator &a0, const
-    QQmlRefPointer<QQmlContextData> &a1)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> &a1)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlEnginePrivate.incubate' has no cute function yet. Qt's 'void "
         "QQmlEnginePrivate::incubate(QQmlIncubator &a0, const "
-        "QQmlRefPointer<QQmlContextData> &a1)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &a1)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def qmlErrorFromDiagnostics(*__, **_) -> Never:
     """
     Qt's 'QList<QQmlError> QQmlEnginePrivate::qmlErrorFromDiagnostics(const
     QString &fileName, const QList<QQmlJS::DiagnosticMessage>
-    &diagnosticMessages)': takes a type Python has no way to hand over yet.
+    &diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlEnginePrivate.qmlErrorFromDiagnostics' has no cute function "
         "yet. Qt's 'QList<QQmlError> "
         "QQmlEnginePrivate::qmlErrorFromDiagnostics(const QString "
         "&fileName, const QList<QQmlJS::DiagnosticMessage> "
-        "&diagnosticMessages)': takes a type Python has no way to hand over "
-        "yet.")
+        "&diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setInternalContext(*__, **_) -> Never:
     """
     Qt's 'void QQmlEnginePrivate::setInternalContext(QObject *This, const
     QQmlRefPointer<QQmlContextData> &context, QQmlContextData::QmlObjectKind
-    kind)': takes a type Python has no way to hand over yet.
+    kind)': names 'QQmlRefPointer<QQmlContextData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlEnginePrivate.setInternalContext' has no cute function yet. "
         "Qt's 'void QQmlEnginePrivate::setInternalContext(QObject *This, "
         "const QQmlRefPointer<QQmlContextData> &context, "
-        "QQmlContextData::QmlObjectKind kind)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlContextData::QmlObjectKind kind)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def singletonInstance(*__, **_) -> Never:

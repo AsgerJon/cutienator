@@ -63,7 +63,7 @@ class QSGTextMaskMaterial(QSGMaterial):
   - Qt's 'void QSGTextMaskMaterial::populate(const QPointF &position, const
     QList<quint32> &glyphIndexes, const QList<QPointF> &glyphPositions,
     QSGGeometry *geometry, QRectF *boundingRect, QPointF *baseLine, const
-    QMargins &margins)': takes a type Python has no way to hand over yet.
+    QMargins &margins)': names 'QList<quint32>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -429,12 +429,12 @@ class QSGTextMaskMaterial(QSGMaterial):
     Qt's 'void QSGTextMaskMaterial::populate(const QPointF &position, const
     QList<quint32> &glyphIndexes, const QList<QPointF> &glyphPositions,
     QSGGeometry *geometry, QRectF *boundingRect, QPointF *baseLine, const
-    QMargins &margins)': takes a type Python has no way to hand over yet.
+    QMargins &margins)': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGTextMaskMaterial.populate' has no cute function yet. Qt's "
         "'void QSGTextMaskMaterial::populate(const QPointF &position, const "
         "QList<quint32> &glyphIndexes, const QList<QPointF> "
         "&glyphPositions, QSGGeometry *geometry, QRectF *boundingRect, "
-        "QPointF *baseLine, const QMargins &margins)': takes a type Python "
-        "has no way to hand over yet.")
+        "QPointF *baseLine, const QMargins &margins)': names "
+        "'QList<quint32>', which has no cute class yet.")

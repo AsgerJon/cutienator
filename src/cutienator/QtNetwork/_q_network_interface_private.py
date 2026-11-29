@@ -12,6 +12,7 @@ QNetworkInterfacePrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QNetworkAddressEntry
 else:
@@ -47,16 +48,15 @@ class QNetworkInterfacePrivate(QSharedData):
   -----------
 
   Every function of Qt's QNetworkInterfacePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'calculateDnsEligibility'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 2 names in all: 'makeHwAddress',
+  'calculateDnsEligibility'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNetworkInterfacePrivate::~QNetworkInterfacePrivate()': the
     destructor: Python never removes a C++ QNetworkInterfacePrivate.
-  - Qt's 'QString QNetworkInterfacePrivate::makeHwAddress(int len, uchar
-    *data)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -74,14 +74,41 @@ class QNetworkInterfacePrivate(QSharedData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNetworkInterfacePrivate.
-  - Each name of Qt's QNetworkInterfacePrivate that has no cute function yet,
-    'makeHwAddress', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  def makeHwAddress(len: int) -> Tuple[str, int]:
+    """
+    Calls Qt's 'QString QNetworkInterfacePrivate::makeHwAddress(int len,
+    uchar *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkinterfaceprivate.html#makeHwAddress
+
+    Parameters
+    ----------
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int]
+      The text Qt gave back. Then what Qt left in 'data'.
+    """
+    #  QString QNetworkInterfacePrivate::makeHwAddress(int len, uchar *data)
+    data = ctypes.c_ubyte()
+    given = Rituals.call(
+        'ritual_ZN24QNetworkInterfacePrivate13makeHwAddressEiPh',
+        len, ctypes.addressof(data),
+    )
+    return given, data.value
 
   @staticmethod
   @overload(QNetworkAddressEntry, bool, bool)
@@ -190,17 +217,6 @@ class QNetworkInterfacePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def makeHwAddress(*__, **_) -> Never:
-    """
-    Qt's 'QString QNetworkInterfacePrivate::makeHwAddress(int len, uchar
-    *data)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QNetworkInterfacePrivate.makeHwAddress' has no cute function yet. "
-        "Qt's 'QString QNetworkInterfacePrivate::makeHwAddress(int len, "
-        "uchar *data)': takes a number to change where it is.")
 
 
 #  Qt's 'QList<QNetworkInterfacePrivate *>': the list of

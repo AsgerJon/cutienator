@@ -19,13 +19,15 @@ from ..QtCore import QList
 from . import QDBusError
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QVariant
+  from . import QDBusMessagePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDBusMessagePrivate = WAIT['QDBusMessagePrivate']
   QVariant = WAIT['QVariant']
 
 
@@ -42,14 +44,14 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusMessage that has a ritual and that Python can
-  call so far, 23 names in all: 'createSignal', 'createTargetedSignal',
-  'createMethodCall', 'createError', 'createReply', 'createErrorReply',
-  'service', 'path', 'interface', 'member', 'errorName', 'errorMessage',
-  'type', 'signature', 'isReplyRequired', 'setDelayedReply',
+  call so far, 25 names in all: 'swap', 'createSignal',
+  'createTargetedSignal', 'createMethodCall', 'createError', 'createReply',
+  'createErrorReply', 'service', 'path', 'interface', 'member', 'errorName',
+  'errorMessage', 'type', 'signature', 'isReplyRequired', 'setDelayedReply',
   'isDelayedReply', 'setAutoStartService', 'autoStartService',
   'setInteractiveAuthorizationAllowed', 'isInteractiveAuthorizationAllowed',
-  'setArguments', 'arguments'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'setArguments', 'arguments', '__lshift__'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +64,6 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusMessage::~QDBusMessage()': the destructor: Python removes its
     C++ QDBusMessage by it, and has no other use for it.
-  - Qt's 'void QDBusMessage::swap(QDBusMessage &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QDBusMessage &QDBusMessage::operator<<(const QVariant &arg)': gives
-    a type Python has no way to take yet.
-  - Qt's 'QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,9 +77,6 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusMessage back gives a copy the ritual made for
     Python, in a new cute QDBusMessage.
-  - Each name of Qt's QDBusMessage that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QDBusMessage, each a class in here as in C++,
@@ -774,6 +767,42 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QVariant)
+  def __lshift__(self, arg: QVariant) -> Optional[QDBusMessage]:
+    """
+    Calls Qt's 'QDBusMessage &QDBusMessage::operator<<(const QVariant &arg)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#operator<<
+
+    Parameters
+    ----------
+
+    arg : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QDBusMessage]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDBusMessage &QDBusMessage::operator<<(const QVariant &arg)
+    address = self.uglySide.call(
+        'ritual_ZN12QDBusMessagelsERK8QVariant', self._valueOf(arg),
+    )
+    return QDBusMessage._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,6 +840,28 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QDBusMessageC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QDBusMessagePrivate)
+  def __init__(self, dd: QDBusMessagePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#QDBusMessage
+
+    Parameters
+    ----------
+
+    dd : QDBusMessagePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDBusMessage::QDBusMessage(QDBusMessagePrivate &dd)
+    self._noteCreation(QDBusMessage, lambda: Rituals.call(
+        'ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,13 +882,21 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDBusMessage) -> None:
     """
-    Qt's 'void QDBusMessage::swap(QDBusMessage &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QDBusMessage::swap(QDBusMessage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmessage.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDBusMessage.swap' has no cute function yet. Qt's 'void "
-        "QDBusMessage::swap(QDBusMessage &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QDBusMessage::swap(QDBusMessage &other)
+    self.uglySide.call(
+        'ritual_ZN12QDBusMessage4swapERS_', self._addressOf(other),
+    )

@@ -411,10 +411,7 @@ class QWebEngineWebAuthUxRequest(QObject):
 
   @overload(QWebEngineWebAuthUxRequestPrivate)
   @overload(NoneType)
-  def __init__(
-      self,
-      a0: Optional[QWebEngineWebAuthUxRequestPrivate],
-  ) -> None:
+  def __init__(self, p: Optional[QWebEngineWebAuthUxRequestPrivate]) -> None:
     """
     Notes what was given, for Qt's
     'QWebEngineWebAuthUxRequest::QWebEngineWebAuthUxRequest(
@@ -427,7 +424,7 @@ class QWebEngineWebAuthUxRequest(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QWebEngineWebAuthUxRequestPrivate]
+    p : Optional[QWebEngineWebAuthUxRequestPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -436,7 +433,7 @@ class QWebEngineWebAuthUxRequest(QObject):
     self._noteCreation(QWebEngineWebAuthUxRequest, lambda: Rituals.call(
         'ritual_ZN26QWebEngineWebAuthUxRequestC1EP33QWebEngineWebAuthUxRequ'
         'estPrivate',
-        self._addressOf(a0),
+        self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

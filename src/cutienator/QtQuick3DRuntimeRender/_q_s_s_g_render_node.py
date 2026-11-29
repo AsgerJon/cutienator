@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -25,12 +26,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtGui import QMatrix4x4, QQuaternion, QVector3D
+  from ..QtQuick3DUtils import QSSGBounds3
+  from . import QSSGBufferManager
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
   QQuaternion = WAIT['QQuaternion']
+  QSSGBufferManager = WAIT['QSSGBufferManager']
   QVector3D = WAIT['QVector3D']
 
 
@@ -46,36 +50,25 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderNode that has a ritual and that Python can
-  call so far, 12 names in all: 'markDirty', 'clearDirty', 'isDirty',
-  'setState', 'getLocalState', 'getGlobalState', 'removeFromGraph',
-  'calculateTransformMatrix', 'getGlobalPos', 'getDirection',
-  'getScalingCorrectDirection', 'signedSquared'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  call so far, 17 names in all: 'markDirty', 'clearDirty', 'isDirty',
+  'setState', 'getLocalState', 'getGlobalState', 'addChild', 'removeChild',
+  'removeFromGraph', 'calculateTransformMatrix', 'getBounds',
+  'getChildBounds', 'getGlobalPos', 'getDirection',
+  'getScalingCorrectDirection', 'calculateMVP', 'signedSquared'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderNode::~QSSGRenderNode()': the destructor: Python never
     removes a C++ QSSGRenderNode.
-  - Qt's 'void QSSGRenderNode::addChild(QSSGRenderNode &inChild)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderNode::removeChild(QSSGRenderNode &inChild)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QSSGBounds3 QSSGRenderNode::getBounds(QSSGBufferManager &inManager,
-    bool inIncludeChildren) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QSSGBounds3 QSSGRenderNode::getChildBounds(QSSGBufferManager
-    &inManager) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderNode::calculateMVP(const QMatrix4x4
-    &globalTransform, const QMatrix4x4 &inViewProjection, QMatrix4x4
-    &outMVP)': takes a type Python has no way to hand over yet.
   - Qt's 'void QSSGRenderNode::calculateNormalMatrix(const QMatrix4x4
-    &globalTransform, QMatrix3x3 &outNormalMatrix)': takes a type Python has
-    no way to hand over yet.
+    &globalTransform, QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3',
+    which has no cute class yet.
   - Qt's 'void QSSGRenderNode::calculateMVPAndNormalMatrix(const QMatrix4x4
     &globalTransfor, const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP,
-    QMatrix3x3 &outNormalMatrix)': takes a type Python has no way to hand
-    over yet.
+    QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -89,10 +82,8 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     is as in C++.
   - Python never removes the C++ QSSGRenderNode.
   - Each name of Qt's QSSGRenderNode that has no cute function yet,
-    'addChild', 'calculateMVP', 'calculateMVPAndNormalMatrix',
-    'calculateNormalMatrix', 'getBounds', 'getChildBounds', 'removeChild',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'calculateMVPAndNormalMatrix', 'calculateNormalMatrix', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderNode, each a class in here as in
@@ -290,6 +281,43 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     return QVector3D._cuteOwning(address)
 
   @staticmethod
+  @overload(QMatrix4x4, QMatrix4x4, QMatrix4x4)
+  def calculateMVP(
+      globalTransform: QMatrix4x4,
+      inViewProjection: QMatrix4x4,
+      outMVP: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderNode::calculateMVP(const QMatrix4x4
+    &globalTransform, const QMatrix4x4 &inViewProjection, QMatrix4x4
+    &outMVP)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#calculateMVP
+
+    Parameters
+    ----------
+
+    globalTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    inViewProjection : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    outMVP : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderNode::calculateMVP(const QMatrix4x4 &globalTransform,
+    #      const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP)
+    Rituals.call(
+        'ritual_ZN14QSSGRenderNode12calculateMVPERK10QMatrix4x4S2_RS0_',
+        CuteMixin._valueOf(globalTransform),
+        CuteMixin._valueOf(inViewProjection), CuteMixin._addressOf(outMVP),
+    )
+
+  @staticmethod
   @overload(float)
   def signedSquared(val: float) -> float:
     """
@@ -313,6 +341,12 @@ class QSSGRenderNode(QSSGRenderGraphObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRenderNode'
+
+  #  What C++ makes a QSSGRenderNode of, unasked, where a QSSGRenderNode is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSSGRenderNode is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderGraphObject.Type',)
 
   #  Fallback Variables
 
@@ -385,6 +419,74 @@ class QSSGRenderNode(QSSGRenderGraphObject):
         'ritual_ZNK14QSSGRenderNode14getGlobalStateENS_11GlobalStateE',
         stateFlag.value,
     )
+
+  @overload(QSSGBufferManager)
+  @overload(QSSGBufferManager, bool)
+  def getBounds(
+      self,
+      inManager: QSSGBufferManager,
+      inIncludeChildren: bool = True,
+  ) -> QSSGBounds3:
+    """
+    Calls Qt's 'QSSGBounds3 QSSGRenderNode::getBounds(QSSGBufferManager
+    &inManager, bool inIncludeChildren) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#getBounds
+
+    Parameters
+    ----------
+
+    inManager : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inIncludeChildren : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Returns
+    -------
+
+    QSSGBounds3
+      A new cute QSSGBounds3 around the copy Qt gave back. Python owns it.
+    """
+    #  QSSGBounds3 QSSGRenderNode::getBounds(QSSGBufferManager &inManager,
+    #      bool inIncludeChildren) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QSSGRenderNode9getBoundsER17QSSGBufferManagerb',
+        self._addressOf(inManager), inIncludeChildren,
+    )
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteOwning(address)
+
+  @overload(QSSGBufferManager)
+  def getChildBounds(self, inManager: QSSGBufferManager) -> QSSGBounds3:
+    """
+    Calls Qt's 'QSSGBounds3 QSSGRenderNode::getChildBounds(QSSGBufferManager
+    &inManager) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#getChildBounds
+
+    Parameters
+    ----------
+
+    inManager : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGBounds3
+      A new cute QSSGBounds3 around the copy Qt gave back. Python owns it.
+    """
+    #  QSSGBounds3 QSSGRenderNode::getChildBounds(QSSGBufferManager
+    #      &inManager) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QSSGRenderNode14getChildBoundsER17QSSGBufferManager',
+        self._addressOf(inManager),
+    )
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -524,6 +626,45 @@ class QSSGRenderNode(QSSGRenderGraphObject):
         dirtyFlag.value,
     )
 
+  @overload(THIS)
+  def addChild(self, inChild: QSSGRenderNode) -> None:
+    """
+    Calls Qt's 'void QSSGRenderNode::addChild(QSSGRenderNode &inChild)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#addChild
+
+    Parameters
+    ----------
+
+    inChild : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderNode::addChild(QSSGRenderNode &inChild)
+    self.uglySide.call(
+        'ritual_ZN14QSSGRenderNode8addChildERS_', self._addressOf(inChild),
+    )
+
+  @overload(THIS)
+  def removeChild(self, inChild: QSSGRenderNode) -> None:
+    """
+    Calls Qt's 'void QSSGRenderNode::removeChild(QSSGRenderNode &inChild)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendernode.html#removeChild
+
+    Parameters
+    ----------
+
+    inChild : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderNode::removeChild(QSSGRenderNode &inChild)
+    self.uglySide.call(
+        'ritual_ZN14QSSGRenderNode11removeChildERS_',
+        self._addressOf(inChild),
+    )
+
   def removeFromGraph(self) -> None:
     """
     Calls Qt's 'void QSSGRenderNode::removeFromGraph()'.
@@ -535,89 +676,29 @@ class QSSGRenderNode(QSSGRenderGraphObject):
     self.uglySide.call('ritual_ZN14QSSGRenderNode15removeFromGraphEv')
 
   @staticmethod
-  def addChild(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderNode::addChild(QSSGRenderNode &inChild)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderNode.addChild' has no cute function yet. Qt's 'void "
-        "QSSGRenderNode::addChild(QSSGRenderNode &inChild)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def calculateMVP(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderNode::calculateMVP(const QMatrix4x4
-    &globalTransform, const QMatrix4x4 &inViewProjection, QMatrix4x4
-    &outMVP)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderNode.calculateMVP' has no cute function yet. Qt's 'void "
-        "QSSGRenderNode::calculateMVP(const QMatrix4x4 &globalTransform, "
-        "const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def calculateMVPAndNormalMatrix(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderNode::calculateMVPAndNormalMatrix(const QMatrix4x4
     &globalTransfor, const QMatrix4x4 &inViewProjection, QMatrix4x4 &outMVP,
-    QMatrix3x3 &outNormalMatrix)': takes a type Python has no way to hand
-    over yet.
+    QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderNode.calculateMVPAndNormalMatrix' has no cute function "
         "yet. Qt's 'void QSSGRenderNode::calculateMVPAndNormalMatrix(const "
         "QMatrix4x4 &globalTransfor, const QMatrix4x4 &inViewProjection, "
-        "QMatrix4x4 &outMVP, QMatrix3x3 &outNormalMatrix)': takes a type "
-        "Python has no way to hand over yet.")
+        "QMatrix4x4 &outMVP, QMatrix3x3 &outNormalMatrix)': names "
+        "'QMatrix3x3', which has no cute class yet.")
 
   @staticmethod
   def calculateNormalMatrix(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderNode::calculateNormalMatrix(const QMatrix4x4
-    &globalTransform, QMatrix3x3 &outNormalMatrix)': takes a type Python has
-    no way to hand over yet.
+    &globalTransform, QMatrix3x3 &outNormalMatrix)': names 'QMatrix3x3',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderNode.calculateNormalMatrix' has no cute function yet. "
         "Qt's 'void QSSGRenderNode::calculateNormalMatrix(const QMatrix4x4 "
-        "&globalTransform, QMatrix3x3 &outNormalMatrix)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def getBounds(*__, **_) -> Never:
-    """
-    Qt's 'QSSGBounds3 QSSGRenderNode::getBounds(QSSGBufferManager &inManager,
-    bool inIncludeChildren) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderNode.getBounds' has no cute function yet. Qt's "
-        "'QSSGBounds3 QSSGRenderNode::getBounds(QSSGBufferManager "
-        "&inManager, bool inIncludeChildren) const': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def getChildBounds(*__, **_) -> Never:
-    """
-    Qt's 'QSSGBounds3 QSSGRenderNode::getChildBounds(QSSGBufferManager
-    &inManager) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderNode.getChildBounds' has no cute function yet. Qt's "
-        "'QSSGBounds3 QSSGRenderNode::getChildBounds(QSSGBufferManager "
-        "&inManager) const': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def removeChild(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderNode::removeChild(QSSGRenderNode &inChild)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderNode.removeChild' has no cute function yet. Qt's 'void "
-        "QSSGRenderNode::removeChild(QSSGRenderNode &inChild)': takes a "
-        "type Python has no way to hand over yet.")
+        "&globalTransform, QMatrix3x3 &outNormalMatrix)': names "
+        "'QMatrix3x3', which has no cute class yet.")

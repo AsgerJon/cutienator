@@ -37,6 +37,7 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPointF = WAIT['QPointF']
   QPointerEvent = WAIT['QPointerEvent']
+  QQuickFlickablePrivate = WAIT['QQuickFlickablePrivate']
   QQuickTransition = WAIT['QQuickTransition']
   QRectF = WAIT['QRectF']
   QTimerEvent = WAIT['QTimerEvent']
@@ -101,7 +102,7 @@ class QQuickFlickable(QQuickItem):
   'minYExtent', 'maxXExtent', 'maxYExtent', 'vWidth', 'vHeight',
   'componentComplete', 'viewportMoved', 'geometryChange', 'mouseUngrabEvent',
   'filterPointerEvent', 'xflick', 'yflick', 'computePosition', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,8 +117,6 @@ class QQuickFlickable(QQuickItem):
     a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QQuickItem> QQuickFlickable::flickableChildren()':
     gives a type Python has no way to take yet.
-  - Qt's 'QQuickFlickable::QQuickFlickable(QQuickFlickablePrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickFlickablePrivate *QQuickFlickable::d_func() const':
     takes in Python what 'QQuickFlickablePrivate *QQuickFlickable::d_func()'
     takes.
@@ -256,6 +255,12 @@ class QQuickFlickable(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlickable'
+
+  #  What C++ makes a QQuickFlickable of, unasked, where a QQuickFlickable is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickFlickable is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickFlickable Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -956,7 +961,7 @@ class QQuickFlickable(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(BoundsBehavior)
-  def setBoundsBehavior(self, a0: BoundsBehavior) -> None:
+  def setBoundsBehavior(self, b: BoundsBehavior) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setBoundsBehavior(BoundsBehavior a0)'.
 
@@ -966,14 +971,14 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : BoundsBehavior
+    b : BoundsBehavior
       Passed on as its number.
     """
     #  void QQuickFlickable::setBoundsBehavior(BoundsBehavior a0)
     self.uglySide.call(
         'ritual_ZN15QQuickFlickable17setBoundsBehaviorE6QFlagsINS_18BoundsB'
         'ehaviorFlagEE',
-        a0.value,
+        b.value,
     )
 
   @overload(BoundsMovement)
@@ -1020,7 +1025,7 @@ class QQuickFlickable(QQuickItem):
     )
 
   @overload(float)
-  def setContentWidth(self, a0: float) -> None:
+  def setContentWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setContentWidth(qreal a0)'.
 
@@ -1030,14 +1035,14 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQuickFlickable::setContentWidth(qreal a0)
-    self.uglySide.call('ritual_ZN15QQuickFlickable15setContentWidthEd', a0)
+    self.uglySide.call('ritual_ZN15QQuickFlickable15setContentWidthEd', w)
 
   @overload(float)
-  def setContentHeight(self, a0: float) -> None:
+  def setContentHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setContentHeight(qreal a0)'.
 
@@ -1047,11 +1052,11 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QQuickFlickable::setContentHeight(qreal a0)
-    self.uglySide.call('ritual_ZN15QQuickFlickable16setContentHeightEd', a0)
+    self.uglySide.call('ritual_ZN15QQuickFlickable16setContentHeightEd', h)
 
   @overload(float)
   def setContentX(self, pos: float) -> None:
@@ -1174,7 +1179,7 @@ class QQuickFlickable(QQuickItem):
     self.uglySide.call('ritual_ZN15QQuickFlickable13setPressDelayEi', delay)
 
   @overload(float)
-  def setMaximumFlickVelocity(self, a0: float) -> None:
+  def setMaximumFlickVelocity(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setMaximumFlickVelocity(qreal a0)'.
 
@@ -1184,16 +1189,16 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickFlickable::setMaximumFlickVelocity(qreal a0)
     self.uglySide.call(
-        'ritual_ZN15QQuickFlickable23setMaximumFlickVelocityEd', a0,
+        'ritual_ZN15QQuickFlickable23setMaximumFlickVelocityEd', v,
     )
 
   @overload(float)
-  def setFlickDeceleration(self, a0: float) -> None:
+  def setFlickDeceleration(self, deceleration: float) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setFlickDeceleration(qreal a0)'.
 
@@ -1203,16 +1208,16 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    deceleration : float
       Passed on as it is.
     """
     #  void QQuickFlickable::setFlickDeceleration(qreal a0)
     self.uglySide.call(
-        'ritual_ZN15QQuickFlickable20setFlickDecelerationEd', a0,
+        'ritual_ZN15QQuickFlickable20setFlickDecelerationEd', deceleration,
     )
 
   @overload(bool)
-  def setInteractive(self, a0: bool) -> None:
+  def setInteractive(self, interactive: bool) -> None:
     """
     Calls Qt's 'void QQuickFlickable::setInteractive(bool a0)'.
 
@@ -1222,14 +1227,16 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    interactive : bool
       Passed on as it is.
     """
     #  void QQuickFlickable::setInteractive(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickFlickable14setInteractiveEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QQuickFlickable14setInteractiveEb', interactive,
+    )
 
   @overload(FlickableDirection)
-  def setFlickableDirection(self, a0: FlickableDirection) -> None:
+  def setFlickableDirection(self, direction: FlickableDirection) -> None:
     """
     Calls Qt's 'void
     QQuickFlickable::setFlickableDirection(FlickableDirection a0)'.
@@ -1240,14 +1247,14 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : FlickableDirection
+    direction : FlickableDirection
       Passed on as its number.
     """
     #  void QQuickFlickable::setFlickableDirection(FlickableDirection a0)
     self.uglySide.call(
         'ritual_ZN15QQuickFlickable21setFlickableDirectionENS_18FlickableDi'
         'rectionE',
-        a0.value,
+        direction.value,
     )
 
   @overload(bool)
@@ -1343,6 +1350,40 @@ class QQuickFlickable(QQuickItem):
     self._noteCreation(QQuickFlickable, lambda: Rituals.call(
         'ritual_ZN15QQuickFlickableC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickFlickablePrivate, QQuickItem)
+  @overload(QQuickFlickablePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickFlickablePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFlickable::QQuickFlickable(QQuickFlickablePrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickflickable.html#QQuickFlickable
+
+    Parameters
+    ----------
+
+    dd : QQuickFlickablePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickFlickable::QQuickFlickable(QQuickFlickablePrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickFlickable, lambda: Rituals.call(
+        'ritual_ZN15QQuickFlickableC1ER22QQuickFlickablePrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2014,8 +2055,8 @@ class QQuickFlickable(QQuickItem):
   @overload(NoneType, NoneType)
   def childMouseEventFilter(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QEvent],
+      i: Optional[QQuickItem],
+      e: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickFlickable::childMouseEventFilter(QQuickItem *a0,
@@ -2027,11 +2068,11 @@ class QQuickFlickable(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2044,9 +2085,7 @@ class QQuickFlickable(QQuickItem):
       ritual = (
           'ritual_own_ZN15QQuickFlickable21childMouseEventFilterEP10QQuickI'
           'temP6QEvent')
-    return self.uglySide.call(
-        ritual, self._addressOf(a0), self._addressOf(a1),
-    )
+    return self.uglySide.call(ritual, self._addressOf(i), self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)

@@ -12,6 +12,7 @@ QTextStreamPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QChar, QIODevice, QTextStream
 else:
@@ -46,11 +47,11 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextStreamPrivate that has a ritual and that Python
-  can call so far, 15 names in all: 'q_func', 'reset', 'setupDevice',
+  can call so far, 16 names in all: 'q_func', 'reset', 'setupDevice',
   'disconnectFromDevice', 'read', 'readPtr', 'consumeLastToken', 'consume',
   'saveConverterState', 'restoreToSavedConverterState', 'getChar',
-  'ungetChar', 'padding', 'resetReadBuffer', 'flushWriteBuffer'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'ungetChar', 'getReal', 'padding', 'resetReadBuffer', 'flushWriteBuffer'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QTextStreamPrivate::scan(const QChar **ptr, qsizetype
     *tokenLength, qsizetype maxlen, TokenDelimiter delimiter)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'bool QTextStreamPrivate::getReal(double *f)': takes a number to
-    change where it is.
 
   What has no ritual
   ------------------
@@ -84,10 +83,9 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTextStreamPrivate.
   - Each name of Qt's QTextStreamPrivate that has no cute function yet,
-    'fillReadBuffer', 'getNumber', 'getReal', 'putChar', 'putNumber',
-    'putString', 'putStringImpl', 'scan', 'write', 'writeImpl',
-    'writePadding', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'fillReadBuffer', 'getNumber', 'putChar', 'putNumber', 'putString',
+    'putStringImpl', 'scan', 'write', 'writeImpl', 'writePadding', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextStreamPrivate, each a class in here as
@@ -355,6 +353,12 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextStreamPrivate'
+
+  #  What C++ makes a QTextStreamPrivate of, unasked, where a
+  #  QTextStreamPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QTextStreamPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextStream',)
 
   #  Fallback Variables
 
@@ -651,6 +655,25 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QTextStreamPrivate9ungetCharE5QChar', self._valueOf(ch),
     )
 
+  def getReal(self) -> Tuple[bool, float]:
+    """
+    Calls Qt's 'bool QTextStreamPrivate::getReal(double *f)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextstreamprivate.html#getReal
+
+    Returns
+    -------
+
+    Tuple[bool, float]
+      What Qt gave back. Then what Qt left in 'f'.
+    """
+    #  bool QTextStreamPrivate::getReal(double *f)
+    f = ctypes.c_double()
+    given = self.uglySide.call(
+        'ritual_ZN18QTextStreamPrivate7getRealEPd', ctypes.addressof(f),
+    )
+    return given, f.value
+
   def resetReadBuffer(self) -> None:
     """
     Calls Qt's 'void QTextStreamPrivate::resetReadBuffer()'.
@@ -700,17 +723,6 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
         "*l)': Qt's library has no name for it, and its code in Qt's source "
         "does not compile apart from its file: use of undeclared identifier "
         "'isOctalDigit'; did you mean 'QtMiscUtils::isOctalDigit'?.")
-
-  @staticmethod
-  def getReal(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextStreamPrivate::getReal(double *f)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QTextStreamPrivate.getReal' has no cute function yet. Qt's 'bool "
-        "QTextStreamPrivate::getReal(double *f)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def putChar(*__, **_) -> Never:

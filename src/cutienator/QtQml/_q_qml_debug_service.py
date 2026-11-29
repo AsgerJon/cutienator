@@ -174,7 +174,7 @@ class QQmlDebugService(QObject):
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def idForObject(a0: Optional[QObject]) -> int:
+  def idForObject(object: Optional[QObject]) -> int:
     """
     Calls Qt's 'int QQmlDebugService::idForObject(QObject *a0)'.
 
@@ -183,14 +183,14 @@ class QQmlDebugService(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  int QQmlDebugService::idForObject(QObject *a0)
     return Rituals.call(
         'ritual_ZN16QQmlDebugService11idForObjectEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(object, 'QObject'),
     )
 
   @staticmethod
@@ -400,7 +400,7 @@ class QQmlDebugService(QObject):
   @overload(str, float, NoneType)
   def __init__(
       self,
-      a0: str,
+      name: str,
       version: float,
       parent: Optional[QObject] = None,
   ) -> None:
@@ -415,7 +415,7 @@ class QQmlDebugService(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     version : float
@@ -429,7 +429,7 @@ class QQmlDebugService(QObject):
     #      QObject *parent)
     self._noteCreation(QQmlDebugService, lambda: Rituals.call(
         'ritual_ZN16QQmlDebugServiceC1ERK7QStringfP7QObject',
-        a0, version, self._addressOf(parent, 'QObject'),
+        name, version, self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

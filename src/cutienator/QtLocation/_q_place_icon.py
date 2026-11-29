@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize, QUrl, QVariant
   from . import QPlaceManager
@@ -47,7 +47,7 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceIcon that has a ritual and that Python can
-  call so far, 9 names in all: '__eq__', '__ne__', 'url', 'manager',
+  call so far, 10 names in all: 'swap', '__eq__', '__ne__', 'url', 'manager',
   'setManager', 'parameters', 'setParameters', 'isEmpty', 'isEqual'. It can
   be made from Python, in 2 ways; see '__init__'.
 
@@ -62,8 +62,6 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceIcon &QPlaceIcon::operator=(QPlaceIcon &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceIcon::swap(QPlaceIcon &other)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,8 +79,6 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceIcon back gives a copy the ritual made for
     Python, in a new cute QPlaceIcon.
-  - Each name of Qt's QPlaceIcon that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,13 +375,21 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPlaceIcon) -> None:
     """
-    Qt's 'void QPlaceIcon::swap(QPlaceIcon &other)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QPlaceIcon::swap(QPlaceIcon &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceicon.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceIcon
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPlaceIcon.swap' has no cute function yet. Qt's 'void "
-        "QPlaceIcon::swap(QPlaceIcon &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QPlaceIcon::swap(QPlaceIcon &other)
+    self.uglySide.call(
+        'ritual_ZN10QPlaceIcon4swapERS_', self._addressOf(other),
+    )

@@ -55,11 +55,12 @@ class QQuick3DWindowAttachment(QObject):
   -----------
 
   Every function of Qt's QQuick3DWindowAttachment that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'preSync',
+  Python can call so far, 15 names in all: 'metaObject', 'tr', 'preSync',
   'cleanupResources', 'requestUpdate', 'evaluateEol', 'window', 'rootNode',
-  'queueForCleanup', 'releaseCachedResources',
-  'renderContextInterfaceChanged', 'onReleaseCachedResources',
-  'onInvalidated'. It can be made from Python, in 1 way; see '__init__'.
+  'registerSceneManager', 'unregisterSceneManager', 'queueForCleanup',
+  'releaseCachedResources', 'renderContextInterfaceChanged',
+  'onReleaseCachedResources', 'onInvalidated'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,19 +73,16 @@ class QQuick3DWindowAttachment(QObject):
     destructor: Python never removes a C++ QQuick3DWindowAttachment.
   - Qt's 'SyncResult
     QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject *>
-    &resourceLoaders)': takes a type Python has no way to hand over yet.
+    &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', which has no
+    cute class yet.
   - Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
-    &QQuick3DWindowAttachment::rci() const': gives a type Python has no way
-    to take yet.
+    &QQuick3DWindowAttachment::rci() const': gives
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
   - Qt's 'void QQuick3DWindowAttachment::setRci(const
-    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void
-    QQuick3DWindowAttachment::registerSceneManager(QQuick3DSceneManager
-    &manager)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QQuick3DWindowAttachment::unregisterSceneManager(QQuick3DSceneManager
-    &manager)': takes a type Python has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -106,8 +104,7 @@ class QQuick3DWindowAttachment(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DWindowAttachment that has no cute function yet,
-    'rci', 'registerSceneManager', 'setRci', 'synchronize',
-    'unregisterSceneManager', holds a function that raises
+    'rci', 'setRci', 'synchronize', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -367,6 +364,56 @@ class QQuick3DWindowAttachment(QObject):
     #  void QQuick3DWindowAttachment::evaluateEol()
     self.uglySide.call('ritual_ZN24QQuick3DWindowAttachment11evaluateEolEv')
 
+  @overload(QQuick3DSceneManager)
+  def registerSceneManager(self, manager: QQuick3DSceneManager) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DWindowAttachment::registerSceneManager(QQuick3DSceneManager
+    &manager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dwindowattachment.html#registerSceneManager
+
+    Parameters
+    ----------
+
+    manager : QQuick3DSceneManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DWindowAttachment::registerSceneManager(
+    #      QQuick3DSceneManager &manager)
+    self.uglySide.call(
+        'ritual_ZN24QQuick3DWindowAttachment20registerSceneManagerER20QQuic'
+        'k3DSceneManager',
+        self._addressOf(manager),
+    )
+
+  @overload(QQuick3DSceneManager)
+  def unregisterSceneManager(self, manager: QQuick3DSceneManager) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DWindowAttachment::unregisterSceneManager(QQuick3DSceneManager
+    &manager)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dwindowattachment.html
+
+    Parameters
+    ----------
+
+    manager : QQuick3DSceneManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DWindowAttachment::unregisterSceneManager(
+    #      QQuick3DSceneManager &manager)
+    self.uglySide.call(
+        'ritual_ZN24QQuick3DWindowAttachment22unregisterSceneManagerER20QQu'
+        'ick3DSceneManager',
+        self._addressOf(manager),
+    )
+
   @overload(QSSGRenderLayer)
   def queueForCleanup(self, layer: Optional[QSSGRenderLayer]) -> None:
     """
@@ -494,64 +541,43 @@ class QQuick3DWindowAttachment(QObject):
   def rci(*__, **_) -> Never:
     """
     Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
-    &QQuick3DWindowAttachment::rci() const': gives a type Python has no way
-    to take yet.
+    &QQuick3DWindowAttachment::rci() const': gives
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuick3DWindowAttachment.rci' has no cute function yet. Qt's "
         "'const std::shared_ptr<QSSGRenderContextInterface> "
-        "&QQuick3DWindowAttachment::rci() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def registerSceneManager(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DWindowAttachment::registerSceneManager(QQuick3DSceneManager
-    &manager)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DWindowAttachment.registerSceneManager' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DWindowAttachment::registerSceneManager(QQuick3DSceneManager"
-        " &manager)': takes a type Python has no way to hand over yet.")
+        "&QQuick3DWindowAttachment::rci() const': gives "
+        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setRci(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DWindowAttachment::setRci(const
-    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': takes a type
-    Python has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuick3DWindowAttachment.setRci' has no cute function yet. Qt's "
         "'void QQuick3DWindowAttachment::setRci(const "
-        "std::shared_ptr<QSSGRenderContextInterface> &rciptr)': takes a "
-        "type Python has no way to hand over yet.")
+        "std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names "
+        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def synchronize(*__, **_) -> Never:
     """
     Qt's 'SyncResult
     QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject *>
-    &resourceLoaders)': takes a type Python has no way to hand over yet.
+    &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DWindowAttachment.synchronize' has no cute function yet. "
         "Qt's 'SyncResult "
         "QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject "
-        "*> &resourceLoaders)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def unregisterSceneManager(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DWindowAttachment::unregisterSceneManager(QQuick3DSceneManager
-    &manager)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DWindowAttachment.unregisterSceneManager' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DWindowAttachment::unregisterSceneManager(QQuick3DSceneManag"
-        "er &manager)': takes a type Python has no way to hand over yet.")
+        "*> &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', "
+        "which has no cute class yet.")

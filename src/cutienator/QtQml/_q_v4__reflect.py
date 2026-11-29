@@ -84,7 +84,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_defineProperty(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -100,7 +100,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -120,7 +120,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect21method_definePropertyEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -134,7 +134,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_deleteProperty(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -150,7 +150,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -170,7 +170,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect21method_deletePropertyEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -184,7 +184,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -198,7 +198,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -218,7 +218,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect10method_getEPKNS_14FunctionObjectEPKNS_5Valu'
         'eES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -232,7 +232,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_getOwnPropertyDescriptor(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -248,7 +248,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -269,7 +269,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect31method_getOwnPropertyDescriptorEPKNS_14Func'
         'tionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -283,7 +283,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_getPrototypeOf(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       a1: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -298,7 +298,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -318,7 +318,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect21method_getPrototypeOfEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(a1),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -332,7 +332,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_has(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -346,7 +346,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -366,7 +366,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect10method_hasEPKNS_14FunctionObjectEPKNS_5Valu'
         'eES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -380,7 +380,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_isExtensible(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -396,7 +396,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -416,7 +416,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect19method_isExtensibleEPKNS_14FunctionObjectEP'
         'KNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -430,7 +430,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_ownKeys(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -445,7 +445,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -465,7 +465,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect14method_ownKeysEPKNS_14FunctionObjectEPKNS_5'
         'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -479,7 +479,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_preventExtensions(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -495,7 +495,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -516,7 +516,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect24method_preventExtensionsEPKNS_14FunctionObj'
         'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -530,7 +530,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_set(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -544,7 +544,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -564,7 +564,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect10method_setEPKNS_14FunctionObjectEPKNS_5Valu'
         'eES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -578,7 +578,7 @@ class Reflect(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_setPrototypeOf(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -594,7 +594,7 @@ class Reflect(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -614,7 +614,7 @@ class Reflect(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV47Reflect21method_setPrototypeOfEPKNS_14FunctionObject'
         'EPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

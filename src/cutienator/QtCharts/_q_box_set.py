@@ -45,9 +45,9 @@ class QBoxSet(QObject):
   -----------
 
   Every function of Qt's QBoxSet that has a ritual and that Python can call
-  so far, 24 names in all: 'metaObject', 'tr', 'append', 'clear', 'setLabel',
-  'label', 'setValue', 'at', '__getitem__', 'count', 'setPen', 'pen',
-  'setBrush', 'brush', 'clicked', 'hovered', 'pressed', 'released',
+  so far, 25 names in all: 'metaObject', 'tr', 'append', 'clear', 'setLabel',
+  'label', '__lshift__', 'setValue', 'at', '__getitem__', 'count', 'setPen',
+  'pen', 'setBrush', 'brush', 'clicked', 'hovered', 'pressed', 'released',
   'doubleClicked', 'penChanged', 'brushChanged', 'valuesChanged',
   'valueChanged', 'cleared'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -61,10 +61,8 @@ class QBoxSet(QObject):
     one of Qt's own inner workings.
   - Qt's 'QBoxSet::~QBoxSet()': the destructor: Python never removes a C++
     QBoxSet.
-  - Qt's 'void QBoxSet::append(const QList<qreal> &values)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QBoxSet &QBoxSet::operator<<(const qreal &value)': gives a type
-    Python has no way to take yet.
+  - Qt's 'void QBoxSet::append(const QList<qreal> &values)': names
+    'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -347,6 +345,39 @@ class QBoxSet(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(float)
+  def __lshift__(self, value: float) -> Optional[QBoxSet]:
+    """
+    Calls Qt's 'QBoxSet &QBoxSet::operator<<(const qreal &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qboxset.html#operator<<
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QBoxSet]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QBoxSet &QBoxSet::operator<<(const qreal &value)
+    address = self.uglySide.call('ritual_ZN7QBoxSetlsERKd', value)
+    return QBoxSet._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   @overload(int)
   def __getitem__(self, index: int) -> float:

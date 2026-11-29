@@ -12,6 +12,7 @@ QQmlPropertyPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QList
 from . import QQmlProperty, QQmlPropertyData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaMethod, QMetaObject, QMetaProperty
   from ..QtCore import QMetaType, QObject, QUrl, QVariant
@@ -57,15 +58,15 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyPrivate that has a ritual and that
-  Python can call so far, 29 names in all: 'resolveUrlsOnAssignment',
+  Python can call so far, 30 names in all: 'resolveUrlsOnAssignment',
   'encodedIndex', 'initProperty', 'initDefault', 'isValueType',
   'propertyType', 'type', 'propertyTypeCategory', 'readValueProperty',
   'writeValueProperty', 'rawMetaObjectForType', 'writeEnumProperty',
   'convertToWriteTargetType', 'reset', 'findAliasTarget', 'setBinding',
   'removeBinding', 'binding', 'signalIndex', 'get', 'signalExpression',
   'setSignalExpression', 'takeSignalExpression', 'write', 'propertyIndex',
-  'findSignalByName', 'findPropertyByName', 'flushSignal', 'urlSequence'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'findSignalByName', 'findPropertyByName', 'connect', 'flushSignal',
+  'urlSequence'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,37 +76,35 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QQmlPropertyPrivate::writeValueProperty(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData &valueTypeData, const
     QVariant &a3, const QQmlRefPointer<QQmlContextData> &a4,
-    QQmlPropertyData::WriteFlags flags)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyData::WriteFlags flags)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'bool QQmlPropertyPrivate::resetValueProperty(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData &valueTypeData, const
     QQmlRefPointer<QQmlContextData> &a3, QQmlPropertyData::WriteFlags
-    flags)': takes a type Python has no way to hand over yet.
+    flags)': names 'QQmlRefPointer<QQmlContextData>', which has no cute class
+    yet.
   - Qt's 'ListCopyResult
     QQmlPropertyPrivate::convertToQQmlListProperty(QQmlListProperty<QObject>
     *listProperty, QMetaType actualListType, const QVariant &value)': names
     'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'bool QQmlPropertyPrivate::write(QObject *a0, const QQmlPropertyData
     &a1, const QVariant &a2, const QQmlRefPointer<QQmlContextData> &a3,
-    QQmlPropertyData::WriteFlags flags)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyData::WriteFlags flags)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlPropertyPrivate::findAliasTarget(QObject *a0,
     QQmlPropertyIndex a1, QObject **a2, QQmlPropertyIndex *a3)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QQmlProperty QQmlPropertyPrivate::restore(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData *a2, const
-    QQmlRefPointer<QQmlContextData> &a3)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'bool QQmlPropertyPrivate::connect(const QObject *sender, int
-    signal_index, const QObject *receiver, int method_index, int type, int
-    *types)': takes a number to change where it is.
+    QQmlRefPointer<QQmlContextData> &a3)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QList<QUrl> QQmlPropertyPrivate::urlSequence(const QVariant &value,
-    const QQmlRefPointer<QQmlContextData> &ctxt)': takes a type Python has no
-    way to hand over yet.
+    const QQmlRefPointer<QQmlContextData> &ctxt)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlProperty QQmlPropertyPrivate::create(QObject *target, const
     QString &propertyName, const QQmlRefPointer<QQmlContextData> &context,
-    QQmlPropertyPrivate::InitFlags flags)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyPrivate::InitFlags flags)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -125,7 +124,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlPropertyPrivate.
   - Each name of Qt's QQmlPropertyPrivate that has no cute function yet,
-    'connect', 'convertToQQmlListProperty', 'create', 'effectiveContext',
+    'convertToQQmlListProperty', 'create', 'effectiveContext',
     'resetValueProperty', 'restore', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -421,8 +420,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QObject, QQmlPropertyData, QQmlPropertyData.WriteFlags)
   @overload(NoneType, QQmlPropertyData, QQmlPropertyData.WriteFlags)
   def reset(
-      a0: Optional[QObject],
-      a1: QQmlPropertyData,
+      object: Optional[QObject],
+      property: QQmlPropertyData,
       flags: QQmlPropertyData.WriteFlags = QQmlPropertyData.WriteFlags(),
   ) -> bool:
     """
@@ -434,11 +433,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQmlPropertyData
+    property : QQmlPropertyData
       Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
       Python's own.
 
@@ -451,8 +450,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate5resetEP7QObjectRK16QQmlPropertyData'
         '6QFlagsINS2_9WriteFlagEE',
-        CuteMixin._addressOf(a0, 'QObject'), CuteMixin._valueOf(a1),
-        flags.value,
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(property), flags.value,
     )
 
   @staticmethod
@@ -546,7 +545,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QQmlProperty, NoneType)
   def setBinding(
       that: QQmlProperty,
-      a1: Optional[QQmlAbstractBinding],
+      newBinding: Optional[QQmlAbstractBinding],
   ) -> None:
     """
     Calls Qt's 'void QQmlPropertyPrivate::setBinding(const QQmlProperty
@@ -562,7 +561,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
 
-    a1 : Optional[QQmlAbstractBinding]
+    newBinding : Optional[QQmlAbstractBinding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -571,7 +570,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate10setBindingERK12QQmlPropertyP19QQml'
         'AbstractBinding',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(a1,
+        CuteMixin._valueOf(that), CuteMixin._addressOf(newBinding,
         'QQmlAbstractBinding'),
     )
 
@@ -688,7 +687,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QObject, QQmlPropertyIndex)
   @overload(NoneType, QQmlPropertyIndex)
   def binding(
-      a0: Optional[QObject],
+      object: Optional[QObject],
       index: QQmlPropertyIndex,
   ) -> Optional[QQmlAbstractBinding]:
     """
@@ -700,7 +699,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -720,7 +719,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate7bindingEP7QObject17QQmlPropertyInde'
         'x',
-        CuteMixin._addressOf(a0, 'QObject'), CuteMixin._valueOf(index),
+        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(index),
     )
     from . import QQmlAbstractBinding
     return QQmlAbstractBinding._cuteAt(address)
@@ -827,7 +826,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QQmlProperty, NoneType)
   def setSignalExpression(
       that: QQmlProperty,
-      a1: Optional[QQmlBoundSignalExpression],
+      expr: Optional[QQmlBoundSignalExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlPropertyPrivate::setSignalExpression(const
@@ -843,7 +842,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
 
-    a1 : Optional[QQmlBoundSignalExpression]
+    expr : Optional[QQmlBoundSignalExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -852,7 +851,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate19setSignalExpressionERK12QQmlProper'
         'tyP25QQmlBoundSignalExpression',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(a1),
+        CuteMixin._valueOf(that), CuteMixin._addressOf(expr),
     )
 
   @staticmethod
@@ -860,7 +859,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QQmlProperty, NoneType)
   def takeSignalExpression(
       that: QQmlProperty,
-      a1: Optional[QQmlBoundSignalExpression],
+      expr: Optional[QQmlBoundSignalExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlPropertyPrivate::takeSignalExpression(const
@@ -876,7 +875,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
 
-    a1 : Optional[QQmlBoundSignalExpression]
+    expr : Optional[QQmlBoundSignalExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -885,15 +884,15 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate20takeSignalExpressionERK12QQmlPrope'
         'rtyP25QQmlBoundSignalExpression',
-        CuteMixin._valueOf(that), CuteMixin._addressOf(a1),
+        CuteMixin._valueOf(that), CuteMixin._addressOf(expr),
     )
 
   @staticmethod
   @overload(QQmlProperty, QVariant, QQmlPropertyData.WriteFlags)
   def write(
       that: QQmlProperty,
-      a1: QVariant,
-      a2: QQmlPropertyData.WriteFlags,
+      value: QVariant,
+      flags: QQmlPropertyData.WriteFlags,
   ) -> bool:
     """
     Calls Qt's 'bool QQmlPropertyPrivate::write(const QQmlProperty &that,
@@ -908,11 +907,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
-    a2 : QQmlPropertyData.WriteFlags
+    flags : QQmlPropertyData.WriteFlags
       Passed on as its number.
     """
     #  bool QQmlPropertyPrivate::write(const QQmlProperty &that, const
@@ -920,7 +919,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate5writeERK12QQmlPropertyRK8QVariant6Q'
         'FlagsIN16QQmlPropertyData9WriteFlagEE',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(a1), a2.value,
+        CuteMixin._valueOf(that), CuteMixin._valueOf(value), flags.value,
     )
 
   @staticmethod
@@ -961,7 +960,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QByteArray)
   def findSignalByName(
       mo: Optional[QMetaObject],
-      a1: QByteArray,
+      name: QByteArray,
   ) -> QMetaMethod:
     """
     Calls Qt's 'QMetaMethod QQmlPropertyPrivate::findSignalByName(const
@@ -977,7 +976,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QByteArray
+    name : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
@@ -992,7 +991,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate16findSignalByNameEPK11QMetaObjectRK'
         '10QByteArray',
-        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(name),
     )
     from ..QtCore import QMetaMethod
     return QMetaMethod._cuteOwning(address)
@@ -1002,7 +1001,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QByteArray)
   def findPropertyByName(
       mo: Optional[QMetaObject],
-      a1: QByteArray,
+      name: QByteArray,
   ) -> QMetaProperty:
     """
     Calls Qt's 'QMetaProperty QQmlPropertyPrivate::findPropertyByName(const
@@ -1018,7 +1017,7 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QByteArray
+    name : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
@@ -1033,10 +1032,71 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN19QQmlPropertyPrivate18findPropertyByNameEPK11QMetaObject'
         'RK10QByteArray',
-        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(a1),
+        CuteMixin._addressOf(mo, 'QMetaObject'), CuteMixin._valueOf(name),
     )
     from ..QtCore import QMetaProperty
     return QMetaProperty._cuteOwning(address)
+
+  @staticmethod
+  @overload(QObject, int, QObject, int)
+  @overload(QObject, int, NoneType, int)
+  @overload(NoneType, int, QObject, int)
+  @overload(NoneType, int, NoneType, int)
+  @overload(QObject, int, QObject, int, int)
+  @overload(QObject, int, NoneType, int, int)
+  @overload(NoneType, int, QObject, int, int)
+  @overload(NoneType, int, NoneType, int, int)
+  def connect(
+      sender: Optional[QObject],
+      signal_index: int,
+      receiver: Optional[QObject],
+      method_index: int,
+      type: int = 0,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQmlPropertyPrivate::connect(const QObject *sender, int
+    signal_index, const QObject *receiver, int method_index, int type, int
+    *types)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertyprivate.html#connect
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal_index : int
+      Passed on as it is.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    method_index : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'types'.
+    """
+    #  bool QQmlPropertyPrivate::connect(const QObject *sender, int
+    #      signal_index, const QObject *receiver, int method_index, int type,
+    #      int *types)
+    types = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN19QQmlPropertyPrivate7connectEPK7QObjectiS2_iiPi',
+        CuteMixin._addressOf(sender, 'QObject'), signal_index,
+        CuteMixin._addressOf(receiver, 'QObject'), method_index, type,
+        ctypes.addressof(types),
+    )
+    return given, types.value
 
   @staticmethod
   @overload(QObject, int)
@@ -1400,8 +1460,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QVariant, QQmlPropertyData.WriteFlags)
   def writeValueProperty(
       self,
-      a0: QVariant,
-      a1: QQmlPropertyData.WriteFlags,
+      value: QVariant,
+      flags: QQmlPropertyData.WriteFlags,
   ) -> bool:
     """
     Calls Qt's 'bool QQmlPropertyPrivate::writeValueProperty(const QVariant
@@ -1413,11 +1473,11 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
-    a1 : QQmlPropertyData.WriteFlags
+    flags : QQmlPropertyData.WriteFlags
       Passed on as its number.
     """
     #  bool QQmlPropertyPrivate::writeValueProperty(const QVariant &a0,
@@ -1425,21 +1485,8 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN19QQmlPropertyPrivate18writeValuePropertyERK8QVariant6QFl'
         'agsIN16QQmlPropertyData9WriteFlagEE',
-        self._valueOf(a0), a1.value,
+        self._valueOf(value), flags.value,
     )
-
-  @staticmethod
-  def connect(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlPropertyPrivate::connect(const QObject *sender, int
-    signal_index, const QObject *receiver, int method_index, int type, int
-    *types)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyPrivate.connect' has no cute function yet. Qt's 'bool "
-        "QQmlPropertyPrivate::connect(const QObject *sender, int "
-        "signal_index, const QObject *receiver, int method_index, int type, "
-        "int *types)': takes a number to change where it is.")
 
   @staticmethod
   def convertToQQmlListProperty(*__, **_) -> Never:
@@ -1462,15 +1509,15 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlProperty QQmlPropertyPrivate::create(QObject *target, const
     QString &propertyName, const QQmlRefPointer<QQmlContextData> &context,
-    QQmlPropertyPrivate::InitFlags flags)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyPrivate::InitFlags flags)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyPrivate.create' has no cute function yet. Qt's "
         "'QQmlProperty QQmlPropertyPrivate::create(QObject *target, const "
         "QString &propertyName, const QQmlRefPointer<QQmlContextData> "
-        "&context, QQmlPropertyPrivate::InitFlags flags)': takes a type "
-        "Python has no way to hand over yet.")
+        "&context, QQmlPropertyPrivate::InitFlags flags)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def effectiveContext(*__, **_) -> Never:
@@ -1493,27 +1540,28 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'bool QQmlPropertyPrivate::resetValueProperty(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData &valueTypeData, const
     QQmlRefPointer<QQmlContextData> &a3, QQmlPropertyData::WriteFlags
-    flags)': takes a type Python has no way to hand over yet.
+    flags)': names 'QQmlRefPointer<QQmlContextData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyPrivate.resetValueProperty' has no cute function yet. "
         "Qt's 'bool QQmlPropertyPrivate::resetValueProperty(QObject *a0, "
         "const QQmlPropertyData &a1, const QQmlPropertyData &valueTypeData, "
         "const QQmlRefPointer<QQmlContextData> &a3, "
-        "QQmlPropertyData::WriteFlags flags)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlPropertyData::WriteFlags flags)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def restore(*__, **_) -> Never:
     """
     Qt's 'QQmlProperty QQmlPropertyPrivate::restore(QObject *a0, const
     QQmlPropertyData &a1, const QQmlPropertyData *a2, const
-    QQmlRefPointer<QQmlContextData> &a3)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlContextData> &a3)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyPrivate.restore' has no cute function yet. Qt's "
         "'QQmlProperty QQmlPropertyPrivate::restore(QObject *a0, const "
         "QQmlPropertyData &a1, const QQmlPropertyData *a2, const "
-        "QQmlRefPointer<QQmlContextData> &a3)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &a3)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")

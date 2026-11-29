@@ -886,7 +886,7 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
   @overload(NoneType, QPlaceCategory)
   def populateCategories(
       self,
-      a0: Optional[QPlaceManager],
+      manager: Optional[QPlaceManager],
       parent: QPlaceCategory,
   ) -> QStringList:
     """
@@ -900,7 +900,7 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     Parameters
     ----------
 
-    a0 : Optional[QPlaceManager]
+    manager : Optional[QPlaceManager]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -919,7 +919,7 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     address = self.uglySide.call(
         'ritual_ZN36QDeclarativeSupportedCategoriesModel18populateCategorie'
         'sEP13QPlaceManagerRK14QPlaceCategory',
-        self._addressOf(a0), self._valueOf(parent),
+        self._addressOf(manager), self._valueOf(parent),
     )
     return QStringList._cuteOwning(address)
 

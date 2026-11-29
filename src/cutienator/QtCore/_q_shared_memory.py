@@ -258,6 +258,12 @@ class QSharedMemory(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSharedMemory'
 
+  #  What C++ makes a QSharedMemory of, unasked, where a QSharedMemory is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSharedMemory is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QNativeIpcKey', 'str',)
+
   #  A C++ QSharedMemory Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

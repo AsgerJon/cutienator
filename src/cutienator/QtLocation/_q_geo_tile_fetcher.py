@@ -32,6 +32,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QGeoMappingManagerEngine = WAIT['QGeoMappingManagerEngine']
+  QGeoTileFetcherPrivate = WAIT['QGeoTileFetcherPrivate']
   QGeoTileSpec = WAIT['QGeoTileSpec']
   QGeoTiledMapReply = WAIT['QGeoTiledMapReply']
   QTimerEvent = WAIT['QTimerEvent']
@@ -56,7 +57,7 @@ class QGeoTileFetcher(QObject):
   can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
   'requestNextTile', 'finished', 'tileFinished', 'tileError', 'timerEvent',
   'initialized', 'fetchingEnabled', 'getTileImage', 'handleReply'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,13 +72,10 @@ class QGeoTileFetcher(QObject):
   - Qt's 'QGeoTileFetcher::~QGeoTileFetcher()': the destructor: Python never
     removes a C++ QGeoTileFetcher.
   - Qt's 'void QGeoTileFetcher::updateTileRequests(const QSet<QGeoTileSpec>
-    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': takes a type
-    Python has no way to hand over yet.
+    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': names
+    'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'void QGeoTileFetcher::cancelTileRequests(const QSet<QGeoTileSpec>
-    &tiles)': takes a type Python has no way to hand over yet.
-  - Qt's 'QGeoTileFetcher::QGeoTileFetcher(QGeoTileFetcherPrivate &dd,
-    QGeoMappingManagerEngine *parent)': takes a type Python has no way to
-    hand over yet.
+    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -158,6 +156,12 @@ class QGeoTileFetcher(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTileFetcher'
+
+  #  What C++ makes a QGeoTileFetcher of, unasked, where a QGeoTileFetcher is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGeoTileFetcher is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoMappingManagerEngine',)
 
   #  A C++ QGeoTileFetcher Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -290,6 +294,40 @@ class QGeoTileFetcher(QObject):
     self._noteCreation(QGeoTileFetcher, lambda: Rituals.call(
         'ritual_ZN15QGeoTileFetcherC1EP24QGeoMappingManagerEngine',
         self._addressOf(parent),
+    ))
+
+  @overload(QGeoTileFetcherPrivate, QGeoMappingManagerEngine)
+  @overload(QGeoTileFetcherPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGeoTileFetcherPrivate,
+      parent: Optional[QGeoMappingManagerEngine],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTileFetcher::QGeoTileFetcher(QGeoTileFetcherPrivate &dd,
+    QGeoMappingManagerEngine *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilefetcher.html#QGeoTileFetcher
+
+    Parameters
+    ----------
+
+    dd : QGeoTileFetcherPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QGeoMappingManagerEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGeoTileFetcher::QGeoTileFetcher(QGeoTileFetcherPrivate &dd,
+    #      QGeoMappingManagerEngine *parent)
+    self._noteCreation(QGeoTileFetcher, lambda: Rituals.call(
+        'ritual_ZN15QGeoTileFetcherC1ER22QGeoTileFetcherPrivateP24QGeoMappi'
+        'ngManagerEngine',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,23 +560,24 @@ class QGeoTileFetcher(QObject):
   def cancelTileRequests(*__, **_) -> Never:
     """
     Qt's 'void QGeoTileFetcher::cancelTileRequests(const QSet<QGeoTileSpec>
-    &tiles)': takes a type Python has no way to hand over yet.
+    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTileFetcher.cancelTileRequests' has no cute function yet. "
         "Qt's 'void QGeoTileFetcher::cancelTileRequests(const "
-        "QSet<QGeoTileSpec> &tiles)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def updateTileRequests(*__, **_) -> Never:
     """
     Qt's 'void QGeoTileFetcher::updateTileRequests(const QSet<QGeoTileSpec>
-    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': takes a type
-    Python has no way to hand over yet.
+    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': names
+    'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTileFetcher.updateTileRequests' has no cute function yet. "
         "Qt's 'void QGeoTileFetcher::updateTileRequests(const "
         "QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec> "
-        "&tilesRemoved)': takes a type Python has no way to hand over yet.")
+        "&tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute "
+        "class yet.")

@@ -148,6 +148,12 @@ class QWaylandKeyboard(QWaylandObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandKeyboard'
 
+  #  What C++ makes a QWaylandKeyboard of, unasked, where a QWaylandKeyboard
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWaylandKeyboard is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWaylandSeat',)
+
   #  The functions Qt calls itself that QWaylandKeyboard is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what

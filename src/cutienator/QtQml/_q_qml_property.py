@@ -7,6 +7,7 @@ QQmlProperty binding of the Qt C++
 #  QtQml/qqmlproperty.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaMethod, QMetaProperty, QMetaType, QObject
   from ..QtCore import QVariant
@@ -50,8 +51,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlProperty that has a ritual and that Python can
-  call so far, 24 names in all: '__eq__', 'type', 'isValid', 'isProperty',
-  'isSignalProperty', 'propertyType', 'propertyMetaType',
+  call so far, 25 names in all: 'swap', '__eq__', 'type', 'isValid',
+  'isProperty', 'isSignalProperty', 'propertyType', 'propertyMetaType',
   'propertyTypeCategory', 'propertyTypeName', 'name', 'read', 'write',
   'reset', 'hasNotifySignal', 'needsNotifySignal', 'connectNotifySignal',
   'isWritable', 'isBindable', 'isDesignable', 'isResettable', 'object',
@@ -69,8 +70,6 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QQmlProperty &QQmlProperty::operator=(QQmlProperty &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QQmlProperty::swap(QQmlProperty &other)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,9 +88,6 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlProperty back gives a copy the ritual made for
     Python, in a new cute QQmlProperty.
-  - Each name of Qt's QQmlProperty that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QQmlProperty, each a class in here as in C++,
@@ -128,6 +124,12 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlProperty'
+
+  #  What C++ makes a QQmlProperty of, unasked, where a QQmlProperty is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlProperty is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Qt's '~QQmlProperty()'. Naming it makes this a value class: Python owns
   #  every C++ QQmlProperty behind a cute one, and removes it by this ritual.
@@ -255,7 +257,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call(
         'ritual_ZNK12QQmlProperty16propertyTypeNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def name(self) -> str:
     """
@@ -293,7 +295,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(QObject, str)
   @overload(NoneType, str)
-  def read(a0: Optional[QObject], a1: str) -> QVariant:
+  def read(object: Optional[QObject], name: str) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlProperty::read(const QObject *a0, const QString
     &a1)'.
@@ -303,11 +305,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -319,7 +321,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1)
     address = Rituals.call(
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QString',
-        CuteMixin._addressOf(a0, 'QObject'), a1,
+        CuteMixin._addressOf(object, 'QObject'), name,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -330,8 +332,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, QQmlContext)
   @overload(NoneType, str, NoneType)
   def read(
-      a0: Optional[QObject],
-      a1: str,
+      object: Optional[QObject],
+      name: str,
       a2: Optional[QQmlContext],
   ) -> QVariant:
     """
@@ -343,11 +345,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlContext]
@@ -364,7 +366,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #      QQmlContext *a2)
     address = Rituals.call(
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP11QQmlContext',
-        CuteMixin._addressOf(a0, 'QObject'), a1, CuteMixin._addressOf(a2),
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._addressOf(a2),
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -373,8 +376,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(QObject, str, QQmlEngine)
   @overload(NoneType, str, QQmlEngine)
   def read(
-      a0: Optional[QObject],
-      a1: str,
+      object: Optional[QObject],
+      name: str,
       a2: Optional[QQmlEngine],
   ) -> QVariant:
     """
@@ -386,11 +389,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlEngine]
@@ -407,13 +410,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #      QQmlEngine *a2)
     address = Rituals.call(
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP10QQmlEngine',
-        CuteMixin._addressOf(a0, 'QObject'), a1, CuteMixin._addressOf(a2),
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._addressOf(a2),
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
   @overload(QVariant)
-  def write(self, a0: QVariant) -> bool:
+  def write(self, value: QVariant) -> bool:
     """
     Calls Qt's 'bool QQmlProperty::write(const QVariant &a0) const'.
 
@@ -422,19 +426,19 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  bool QQmlProperty::write(const QVariant &a0) const
     return self.uglySide.call(
-        'ritual_ZNK12QQmlProperty5writeERK8QVariant', self._valueOf(a0),
+        'ritual_ZNK12QQmlProperty5writeERK8QVariant', self._valueOf(value),
     )
 
   @staticmethod
   @overload(QObject, str, QVariant)
   @overload(NoneType, str, QVariant)
-  def write(a0: Optional[QObject], a1: str, a2: QVariant) -> bool:
+  def write(object: Optional[QObject], name: str, value: QVariant) -> bool:
     """
     Calls Qt's 'bool QQmlProperty::write(QObject *a0, const QString &a1,
     const QVariant &a2)'.
@@ -444,14 +448,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -459,7 +463,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #      QVariant &a2)
     return Rituals.call(
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariant',
-        CuteMixin._addressOf(a0, 'QObject'), a1, CuteMixin._valueOf(a2),
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value),
     )
 
   @staticmethod
@@ -468,9 +473,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, QVariant, QQmlContext)
   @overload(NoneType, str, QVariant, NoneType)
   def write(
-      a0: Optional[QObject],
-      a1: str,
-      a2: QVariant,
+      object: Optional[QObject],
+      name: str,
+      value: QVariant,
       a3: Optional[QQmlContext],
   ) -> bool:
     """
@@ -482,14 +487,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
@@ -502,17 +507,17 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP11QQm'
         'lContext',
-        CuteMixin._addressOf(a0, 'QObject'), a1, CuteMixin._valueOf(a2),
-        CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
     )
 
   @staticmethod
   @overload(QObject, str, QVariant, QQmlEngine)
   @overload(NoneType, str, QVariant, QQmlEngine)
   def write(
-      a0: Optional[QObject],
-      a1: str,
-      a2: QVariant,
+      object: Optional[QObject],
+      name: str,
+      value: QVariant,
       a3: Optional[QQmlEngine],
   ) -> bool:
     """
@@ -524,14 +529,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
@@ -544,8 +549,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP10QQm'
         'lEngine',
-        CuteMixin._addressOf(a0, 'QObject'), a1, CuteMixin._valueOf(a2),
-        CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
     )
 
   def reset(self) -> bool:
@@ -752,7 +757,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QQmlProperty) -> bool:
+  def __eq__(self, other: QQmlProperty) -> bool:
     """
     Calls Qt's 'bool QQmlProperty::operator==(const QQmlProperty &a0) const'.
 
@@ -761,13 +766,13 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    other : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
     #  bool QQmlProperty::operator==(const QQmlProperty &a0) const
     return self.uglySide.call(
-        'ritual_ZNK12QQmlPropertyeqERKS_', self._valueOf(a0),
+        'ritual_ZNK12QQmlPropertyeqERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -824,7 +829,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def __init__(
       self,
-      a0: Optional[QObject],
+      obj: Optional[QObject],
       a1: Optional[QQmlContext],
   ) -> None:
     """
@@ -836,7 +841,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -847,14 +852,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.call(
         'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
-        self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        self._addressOf(obj, 'QObject'), self._addressOf(a1),
     ))
 
   @overload(QObject, QQmlEngine)
   @overload(NoneType, QQmlEngine)
   def __init__(
       self,
-      a0: Optional[QObject],
+      obj: Optional[QObject],
       a1: Optional[QQmlEngine],
   ) -> None:
     """
@@ -866,7 +871,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -877,12 +882,12 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.call(
         'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
-        self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        self._addressOf(obj, 'QObject'), self._addressOf(a1),
     ))
 
   @overload(QObject, str)
   @overload(NoneType, str)
-  def __init__(self, a0: Optional[QObject], a1: str) -> None:
+  def __init__(self, obj: Optional[QObject], a1: str) -> None:
     """
     Notes what was given, for Qt's 'QQmlProperty::QQmlProperty(QObject *a0,
     const QString &a1)', which is called at the first use.
@@ -892,7 +897,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -902,7 +907,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.call(
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
-        self._addressOf(a0, 'QObject'), a1,
+        self._addressOf(obj, 'QObject'), a1,
     ))
 
   @overload(QObject, str, QQmlContext)
@@ -911,8 +916,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, str, NoneType)
   def __init__(
       self,
-      a0: Optional[QObject],
-      a1: str,
+      obj: Optional[QObject],
+      name: str,
       a2: Optional[QQmlContext],
   ) -> None:
     """
@@ -924,11 +929,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlContext]
@@ -939,15 +944,15 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #      *a2)
     self._noteCreation(QQmlProperty, lambda: Rituals.call(
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP11QQmlContext',
-        self._addressOf(a0, 'QObject'), a1, self._addressOf(a2),
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
     ))
 
   @overload(QObject, str, QQmlEngine)
   @overload(NoneType, str, QQmlEngine)
   def __init__(
       self,
-      a0: Optional[QObject],
-      a1: str,
+      obj: Optional[QObject],
+      name: str,
       a2: Optional[QQmlEngine],
   ) -> None:
     """
@@ -959,11 +964,11 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlEngine]
@@ -974,7 +979,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #      *a2)
     self._noteCreation(QQmlProperty, lambda: Rituals.call(
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP10QQmlEngine',
-        self._addressOf(a0, 'QObject'), a1, self._addressOf(a2),
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
     ))
 
   @overload(THIS)
@@ -1017,16 +1022,24 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QQmlProperty) -> None:
     """
-    Qt's 'void QQmlProperty::swap(QQmlProperty &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QQmlProperty::swap(QQmlProperty &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlproperty.html#swap
+
+    Parameters
+    ----------
+
+    other : QQmlProperty
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QQmlProperty.swap' has no cute function yet. Qt's 'void "
-        "QQmlProperty::swap(QQmlProperty &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QQmlProperty::swap(QQmlProperty &other)
+    self.uglySide.call(
+        'ritual_ZN12QQmlProperty4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QQmlProperty>': the list of QQmlProperty, which

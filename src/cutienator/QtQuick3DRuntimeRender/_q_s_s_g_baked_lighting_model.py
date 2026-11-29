@@ -40,7 +40,8 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGBakedLightingModel::QSSGBakedLightingModel(const
     QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle>
-    &renderables)': takes a type Python has no way to hand over yet.
+    &renderables)': names 'QVector<QSSGRenderableObjectHandle>', which has no
+    cute class yet.
   - Qt's 'QSSGBakedLightingModel::~QSSGBakedLightingModel()': the destructor:
     Python removes its C++ QSSGBakedLightingModel by it, and has no other use
     for it.
@@ -112,13 +113,15 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSSGBakedLightingModel::QSSGBakedLightingModel(const
     QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle>
-    &renderables)': takes a type Python has no way to hand over yet.
+    &renderables)': names 'QVector<QSSGRenderableObjectHandle>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBakedLightingModel.__init__' has no cute function yet. Qt's "
         "'QSSGBakedLightingModel::QSSGBakedLightingModel(const "
         "QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle> "
-        "&renderables)': takes a type Python has no way to hand over yet.")
+        "&renderables)': names 'QVector<QSSGRenderableObjectHandle>', which "
+        "has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

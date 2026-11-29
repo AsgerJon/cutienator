@@ -35,6 +35,7 @@ else:
   QQmlAnyBinding = WAIT['QQmlAnyBinding']
   QQuickStateAction = WAIT['QQuickStateAction']
   QQuickStateGroup = WAIT['QQuickStateGroup']
+  QQuickStateOperation = WAIT['QQuickStateOperation']
   QQuickTransition = WAIT['QQuickTransition']
   QVariant = WAIT['QVariant']
 
@@ -55,15 +56,15 @@ class QQuickState(QObject):
   -----------
 
   Every function of Qt's QQuickState that has a ritual and that Python can
-  call so far, 28 names in all: 'metaObject', 'tr', 'name', 'setName',
+  call so far, 29 names in all: 'metaObject', 'tr', 'name', 'setName',
   'isNamed', 'isWhenKnown', 'when', 'setWhen', 'extends', 'setExtends',
-  'operationCount', 'operationAt', 'apply', 'cancel', 'stateGroup',
-  'setStateGroup', 'containsPropertyInRevertList', 'changeValueInRevertList',
-  'changeBindingInRevertList', 'removeEntryFromRevertList',
-  'addEntryToRevertList', 'removeAllEntriesFromRevertList',
-  'addEntriesToRevertList', 'valueInRevertList', 'bindingInRevertList',
-  'isStateActive', 'completed', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'operationCount', 'operationAt', '__lshift__', 'apply', 'cancel',
+  'stateGroup', 'setStateGroup', 'containsPropertyInRevertList',
+  'changeValueInRevertList', 'changeBindingInRevertList',
+  'removeEntryFromRevertList', 'addEntryToRevertList',
+  'removeAllEntriesFromRevertList', 'addEntriesToRevertList',
+  'valueInRevertList', 'bindingInRevertList', 'isStateActive', 'completed',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +76,6 @@ class QQuickState(QObject):
   - Qt's 'QQuickState::~QQuickState()': the destructor: Python never removes
     a C++ QQuickState.
   - Qt's 'QQmlListProperty<QQuickStateOperation> QQuickState::changes()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QQuickState &QQuickState::operator<<(QQuickStateOperation *a0)':
     gives a type Python has no way to take yet.
   - Qt's 'const QQuickStatePrivate *QQuickState::d_func() const': takes in
     Python what 'QQuickStatePrivate *QQuickState::d_func()' takes.
@@ -159,6 +158,12 @@ class QQuickState(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickState'
+
+  #  What C++ makes a QQuickState of, unasked, where a QQuickState is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickState is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickState Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -262,7 +267,7 @@ class QQuickState(QObject):
     return self.uglySide.call('ritual_ZNK11QQuickState14operationCountEv')
 
   @overload(int)
-  def operationAt(self, a0: int) -> Optional[QQuickStateOperation]:
+  def operationAt(self, index: int) -> Optional[QQuickStateOperation]:
     """
     Calls Qt's 'QQuickStateOperation *QQuickState::operationAt(int a0)
     const'.
@@ -272,7 +277,7 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -284,7 +289,7 @@ class QQuickState(QObject):
     """
     #  QQuickStateOperation *QQuickState::operationAt(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK11QQuickState11operationAtEi', a0,
+        'ritual_ZNK11QQuickState11operationAtEi', index,
     )
     from . import QQuickStateOperation
     return QQuickStateOperation._cuteAt(address)
@@ -430,7 +435,7 @@ class QQuickState(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setName(self, a0: str) -> None:
+  def setName(self, n: str) -> None:
     """
     Calls Qt's 'void QQuickState::setName(const QString &a0)'.
 
@@ -439,14 +444,14 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : str
+    n : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickState::setName(const QString &a0)
-    self.uglySide.call('ritual_ZN11QQuickState7setNameERK7QString', a0)
+    self.uglySide.call('ritual_ZN11QQuickState7setNameERK7QString', n)
 
   @overload(bool)
-  def setWhen(self, a0: bool) -> None:
+  def setWhen(self, when: bool) -> None:
     """
     Calls Qt's 'void QQuickState::setWhen(bool a0)'.
 
@@ -455,14 +460,14 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    when : bool
       Passed on as it is.
     """
     #  void QQuickState::setWhen(bool a0)
-    self.uglySide.call('ritual_ZN11QQuickState7setWhenEb', a0)
+    self.uglySide.call('ritual_ZN11QQuickState7setWhenEb', when)
 
   @overload(str)
-  def setExtends(self, a0: str) -> None:
+  def setExtends(self, extends: str) -> None:
     """
     Calls Qt's 'void QQuickState::setExtends(const QString &a0)'.
 
@@ -471,15 +476,17 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : str
+    extends : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickState::setExtends(const QString &a0)
-    self.uglySide.call('ritual_ZN11QQuickState10setExtendsERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN11QQuickState10setExtendsERK7QString', extends,
+    )
 
   @overload(QQuickStateGroup)
   @overload(NoneType)
-  def setStateGroup(self, a0: Optional[QQuickStateGroup]) -> None:
+  def setStateGroup(self, group: Optional[QQuickStateGroup]) -> None:
     """
     Calls Qt's 'void QQuickState::setStateGroup(QQuickStateGroup *a0)'.
 
@@ -488,14 +495,14 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickStateGroup]
+    group : Optional[QQuickStateGroup]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickState::setStateGroup(QQuickStateGroup *a0)
     self.uglySide.call(
         'ritual_ZN11QQuickState13setStateGroupEP16QQuickStateGroup',
-        self._addressOf(a0),
+        self._addressOf(group),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,6 +512,48 @@ class QQuickState(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQuickStateOperation)
+  @overload(NoneType)
+  def __lshift__(
+      self,
+      op: Optional[QQuickStateOperation],
+  ) -> Optional[QQuickState]:
+    """
+    Calls Qt's 'QQuickState &QQuickState::operator<<(QQuickStateOperation
+    *a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstate.html#operator<<
+
+    Parameters
+    ----------
+
+    op : Optional[QQuickStateOperation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QQuickState]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQuickState &QQuickState::operator<<(QQuickStateOperation *a0)
+    address = self.uglySide.call(
+        'ritual_ZN11QQuickStatelsEP20QQuickStateOperation',
+        self._addressOf(op),
+    )
+    return QQuickState._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,7 +608,7 @@ class QQuickState(QObject):
   @overload(NoneType, NoneType)
   def apply(
       self,
-      a0: Optional[QQuickTransition],
+      trans: Optional[QQuickTransition],
       revert: Optional[QQuickState],
   ) -> None:
     """
@@ -571,7 +620,7 @@ class QQuickState(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickTransition]
+    trans : Optional[QQuickTransition]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -582,7 +631,7 @@ class QQuickState(QObject):
     #  void QQuickState::apply(QQuickTransition *a0, QQuickState *revert)
     self.uglySide.call(
         'ritual_ZN11QQuickState5applyEP16QQuickTransitionPS_',
-        self._addressOf(a0), self._addressOf(revert),
+        self._addressOf(trans), self._addressOf(revert),
     )
 
   def cancel(self) -> None:

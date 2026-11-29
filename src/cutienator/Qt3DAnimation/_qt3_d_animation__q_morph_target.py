@@ -55,8 +55,8 @@ class QMorphTarget(QObject):
     Qt3DAnimation::QMorphTarget::attributeList() const': gives a type Python
     has no way to take yet.
   - Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const
-    QList<Qt3DCore::QAttribute *> &attributes)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QAttribute *> &attributes)': names
+    'QList<Qt3DCore::QAttribute *>', which has no cute class yet.
   - Qt's 'const QMorphTargetPrivate *Qt3DAnimation::QMorphTarget::d_func()
     const': takes in Python what 'QMorphTargetPrivate
     *Qt3DAnimation::QMorphTarget::d_func()' takes.
@@ -417,11 +417,11 @@ class QMorphTarget(QObject):
   def setAttributes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const
-    QList<Qt3DCore::QAttribute *> &attributes)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QAttribute *> &attributes)': names
+    'QList<Qt3DCore::QAttribute *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QMorphTarget.setAttributes' has no cute function "
         "yet. Qt's 'void Qt3DAnimation::QMorphTarget::setAttributes(const "
-        "QList<Qt3DCore::QAttribute *> &attributes)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<Qt3DCore::QAttribute *> &attributes)': names "
+        "'QList<Qt3DCore::QAttribute *>', which has no cute class yet.")

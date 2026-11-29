@@ -44,7 +44,7 @@ class QSSGParticlesRenderable(QSSGRenderableObject):
     QSSGRenderParticles &inParticles, QSSGRenderableImage *inFirstImage,
     QSSGRenderableImage *inColorTable, const QSSGShaderLightListView
     &inLights, float inOpacity, QSSGShaderParticleMaterialKey inShaderKey)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGShaderLightListView', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -116,7 +116,7 @@ class QSSGParticlesRenderable(QSSGRenderableObject):
     QSSGRenderParticles &inParticles, QSSGRenderableImage *inFirstImage,
     QSSGRenderableImage *inColorTable, const QSSGShaderLightListView
     &inLights, float inOpacity, QSSGShaderParticleMaterialKey inShaderKey)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGShaderLightListView', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGParticlesRenderable.__init__' has no cute function yet. Qt's "
@@ -126,8 +126,8 @@ class QSSGParticlesRenderable(QSSGRenderableObject):
         "QSSGRenderParticles &inParticles, QSSGRenderableImage "
         "*inFirstImage, QSSGRenderableImage *inColorTable, const "
         "QSSGShaderLightListView &inLights, float inOpacity, "
-        "QSSGShaderParticleMaterialKey inShaderKey)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSSGShaderParticleMaterialKey inShaderKey)': names "
+        "'QSSGShaderLightListView', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

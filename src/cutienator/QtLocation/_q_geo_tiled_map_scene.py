@@ -71,16 +71,16 @@ class QGeoTiledMapScene(QObject):
   - Qt's 'QGeoTiledMapScene::~QGeoTiledMapScene()': the destructor: Python
     never removes a C++ QGeoTiledMapScene.
   - Qt's 'void QGeoTiledMapScene::setVisibleTiles(const QSet<QGeoTileSpec>
-    &tiles)': takes a type Python has no way to hand over yet.
+    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'const QSet<QGeoTileSpec> &QGeoTiledMapScene::visibleTiles() const':
-    gives a type Python has no way to take yet.
+    gives 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'void QGeoTiledMapScene::addTile(const QGeoTileSpec &spec,
     QSharedPointer<QGeoTileTexture> texture)': takes a type Python has no way
     to hand over yet.
   - Qt's 'QSet<QGeoTileSpec> QGeoTiledMapScene::texturedTiles()': gives a
     type Python has no way to take yet.
   - Qt's 'void QGeoTiledMapScene::newTilesVisible(const QSet<QGeoTileSpec>
-    &newTiles)': takes a type Python has no way to hand over yet.
+    &newTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -444,23 +444,24 @@ class QGeoTiledMapScene(QObject):
   def newTilesVisible(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMapScene::newTilesVisible(const QSet<QGeoTileSpec>
-    &newTiles)': takes a type Python has no way to hand over yet.
+    &newTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScene.newTilesVisible' has no cute function yet. Qt's "
         "'void QGeoTiledMapScene::newTilesVisible(const QSet<QGeoTileSpec> "
-        "&newTiles)': takes a type Python has no way to hand over yet.")
+        "&newTiles)': names 'QSet<QGeoTileSpec>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setVisibleTiles(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMapScene::setVisibleTiles(const QSet<QGeoTileSpec>
-    &tiles)': takes a type Python has no way to hand over yet.
+    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScene.setVisibleTiles' has no cute function yet. Qt's "
         "'void QGeoTiledMapScene::setVisibleTiles(const QSet<QGeoTileSpec> "
-        "&tiles)': takes a type Python has no way to hand over yet.")
+        "&tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.")
 
   @staticmethod
   def texturedTiles(*__, **_) -> Never:
@@ -477,9 +478,9 @@ class QGeoTiledMapScene(QObject):
   def visibleTiles(*__, **_) -> Never:
     """
     Qt's 'const QSet<QGeoTileSpec> &QGeoTiledMapScene::visibleTiles() const':
-    gives a type Python has no way to take yet.
+    gives 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScene.visibleTiles' has no cute function yet. Qt's "
         "'const QSet<QGeoTileSpec> &QGeoTiledMapScene::visibleTiles() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QSet<QGeoTileSpec>', which has no cute class yet.")

@@ -28,8 +28,9 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::ElseIf yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  Every function of Qt's QtTaskTree::ElseIf that has a ritual and that Python
+  can call so far, 1 name in all: 'swap'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,8 +38,6 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
   - Qt's 'ElseIf &QtTaskTree::ElseIf::operator=(const ElseIf &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::ElseIf::ElseIf(ElseIf &&other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QtTaskTree::ElseIf::swap(ElseIf &other)': takes a type Python
     has no way to hand over yet.
 
   What has no ritual
@@ -61,8 +60,8 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::ElseIf.
   - Each name of Qt's QtTaskTree::ElseIf that has no cute function yet,
-    'condition', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'condition', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +165,25 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: ElseIf) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::ElseIf::swap(ElseIf &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-elseif.html#swap
+
+    Parameters
+    ----------
+
+    other : ElseIf
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::ElseIf::swap(ElseIf &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree6ElseIf4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def condition(*__, **_) -> Never:
     """
@@ -180,14 +198,3 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: member access into incomplete type "
         "'constT' (aka 'QtTaskTree::ElseIfPrivate').")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::ElseIf::swap(ElseIf &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.ElseIf.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::ElseIf::swap(ElseIf &other)': takes a type Python has "
-        "no way to hand over yet.")

@@ -51,10 +51,11 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::FixSuggestionPrivate that has a ritual and
-  that Python can call so far, 9 names in all: 'q_func', 'location',
+  that Python can call so far, 10 names in all: 'q_func', 'location',
   'description', 'addDocumentEdit', 'setFileName', 'fileName',
-  'setAutoApplicable', 'isAutoApplicable', 'createQQmlSAFixSuggestion'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'setAutoApplicable', 'isAutoApplicable', 'fixSuggestion',
+  'createQQmlSAFixSuggestion'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,8 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     *QQmlSA::FixSuggestionPrivate::q_func()' takes.
   - Qt's 'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion
     *a0, const QString &description, const SourceLocation &location, const
-    QList<DocumentEdit> &documentEdits)': takes a type Python has no way to
-    hand over yet.
+    QList<DocumentEdit> &documentEdits)': names
+    'QList<QQmlSA::DocumentEdit>', which has no cute class yet.
   - Qt's 'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion
     *a0, FixSuggestionPrivate &&a1)': takes a type Python has no way to hand
     over yet.
@@ -74,9 +75,6 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     and has no other use for it.
   - Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestionPrivate::documentEdits()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QQmlJSFixSuggestion
-    &QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion &a0)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -96,8 +94,8 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlSA::FixSuggestionPrivate back gives a copy the
     ritual made for Python, in a new cute QQmlSA::FixSuggestionPrivate.
   - Each name of Qt's QQmlSA::FixSuggestionPrivate that has no cute function
-    yet, 'documentEdits', 'fixSuggestion', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'documentEdits', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,9 +103,46 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(WAIT['QQmlSA.FixSuggestion'])
+  def fixSuggestion(
+      saFixSuggestion: QQmlSA.FixSuggestion,
+  ) -> Optional[QQmlJSFixSuggestion]:
+    """
+    Calls Qt's 'QQmlJSFixSuggestion
+    &QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestionprivate.html#fixSuggestion
+
+    Parameters
+    ----------
+
+    saFixSuggestion : QQmlSA.FixSuggestion
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQmlJSFixSuggestion]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlJSFixSuggestion
+    #      &QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion
+    #      &a0)
+    address = Rituals.call(
+        'ritual_ZN6QQmlSA20FixSuggestionPrivate13fixSuggestionERNS_13FixSug'
+        'gestionE',
+        CuteMixin._addressOf(saFixSuggestion),
+    )
+    from . import QQmlJSFixSuggestion
+    return QQmlJSFixSuggestion._cuteAt(address)
+
+  @staticmethod
   @overload(QQmlJSFixSuggestion)
   def createQQmlSAFixSuggestion(
-      a0: QQmlJSFixSuggestion,
+      jsFix: QQmlJSFixSuggestion,
   ) -> QQmlSA.FixSuggestion:
     """
     Calls Qt's 'FixSuggestion
@@ -120,7 +155,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSFixSuggestion
+    jsFix : QQmlJSFixSuggestion
       Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
       Python's own.
 
@@ -137,7 +172,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivate25createQQmlSAFixSuggestionE'
         'RK19QQmlJSFixSuggestion',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(jsFix),
     )
     return QQmlSA.FixSuggestion._cuteOwning(address)
 
@@ -240,7 +275,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFileName(self, a0: str) -> None:
+  def setFileName(self, fileName: str) -> None:
     """
     Calls Qt's 'void QQmlSA::FixSuggestionPrivate::setFileName(const QString
     &a0)'.
@@ -251,12 +286,13 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    fileName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlSA::FixSuggestionPrivate::setFileName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN6QQmlSA20FixSuggestionPrivate11setFileNameERK7QString', a0,
+        'ritual_ZN6QQmlSA20FixSuggestionPrivate11setFileNameERK7QString',
+        fileName,
     )
 
   @overload()
@@ -296,7 +332,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlSA.FixSuggestion'])
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.FixSuggestion]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.FixSuggestion]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0)',
@@ -308,22 +344,22 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.FixSuggestion]
+    iface : Optional[QQmlSA.FixSuggestion]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(FixSuggestion *a0)
     self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(WAIT['QQmlSA.FixSuggestion'], THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.FixSuggestion],
-      a1: FixSuggestionPrivate,
+      iface: Optional[QQmlSA.FixSuggestion],
+      other: FixSuggestionPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -336,11 +372,11 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.FixSuggestion]
+    iface : Optional[QQmlSA.FixSuggestion]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : FixSuggestionPrivate
+    other : FixSuggestionPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::FixSuggestionPrivate,
       which stays Python's own.
     """
@@ -348,7 +384,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     #      const FixSuggestionPrivate &a1)
     self._noteCreation(FixSuggestionPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivateC1EPNS_13FixSuggestionERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +428,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     return QQmlSA.FixSuggestion._cuteAt(address)
 
   @overload(WAIT['QQmlSA.DocumentEdit'])
-  def addDocumentEdit(self, a0: QQmlSA.DocumentEdit) -> None:
+  def addDocumentEdit(self, editSA: QQmlSA.DocumentEdit) -> None:
     """
     Calls Qt's 'void QQmlSA::FixSuggestionPrivate::addDocumentEdit(const
     DocumentEdit &a0)'.
@@ -403,7 +439,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.DocumentEdit
+    editSA : QQmlSA.DocumentEdit
       Passed on as a value: Qt reads the C++ QQmlSA::DocumentEdit, which
       stays Python's own.
     """
@@ -412,7 +448,7 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN6QQmlSA20FixSuggestionPrivate15addDocumentEditERKNS_12Doc'
         'umentEditE',
-        self._valueOf(a0),
+        self._valueOf(editSA),
     )
 
   @staticmethod
@@ -426,28 +462,3 @@ class FixSuggestionPrivate(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'QList<DocumentEdit> "
         "QQmlSA::FixSuggestionPrivate::documentEdits() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def fixSuggestion(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlJSFixSuggestion
-      &QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion
-      &a0)': takes a type Python has no way to hand over yet.
-    - Qt's 'const QQmlJSFixSuggestion
-      &QQmlSA::FixSuggestionPrivate::fixSuggestion(const
-      QQmlSA::FixSuggestion &a0)': leans on
-      'QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion
-      const&)', which Qt's source does not mark for use from outside Qt and
-      has no code for that could be taken.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.FixSuggestionPrivate.fixSuggestion' has no cute function "
-        "yet. Qt's 'QQmlJSFixSuggestion "
-        "&QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion "
-        "&a0)': takes a type Python has no way to hand over yet. Qt's "
-        "'const QQmlJSFixSuggestion "
-        "&QQmlSA::FixSuggestionPrivate::fixSuggestion(const "
-        "QQmlSA::FixSuggestion &a0)': leans on "
-        "'QQmlSA::FixSuggestionPrivate::fixSuggestion(QQmlSA::FixSuggestion "
-        "const&)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")

@@ -23,9 +23,20 @@ from ..QtQuick3DUtils import QSSGRenderShaderValue
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QByteArray, QVariant
+  from . import QSSGRenderContextInterface, QSSGRenderLayer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderEffect(QSSGRenderGraphObject):
@@ -40,18 +51,15 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderEffect that has a ritual and that Python
-  can call so far, 6 names in all: 'markDirty', 'clearDirty', 'isDirty',
-  'setFlag', 'testFlag', 'resetCommands'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 7 names in all: 'finalizeShaders', 'markDirty',
+  'clearDirty', 'isDirty', 'setFlag', 'testFlag', 'resetCommands'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderEffect::~QSSGRenderEffect()': the destructor: Python
     never removes a C++ QSSGRenderEffect.
-  - Qt's 'void QSSGRenderEffect::finalizeShaders(const QSSGRenderLayer
-    &layer, QSSGRenderContextInterface *renderContext)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -64,9 +72,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderEffect.
-  - Each name of Qt's QSSGRenderEffect that has no cute function yet,
-    'finalizeShaders', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderEffect, each a class in here as in
@@ -604,6 +609,39 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderLayer, QSSGRenderContextInterface)
+  @overload(QSSGRenderLayer, NoneType)
+  def finalizeShaders(
+      self,
+      layer: QSSGRenderLayer,
+      renderContext: Optional[QSSGRenderContextInterface],
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderEffect::finalizeShaders(const QSSGRenderLayer
+    &layer, QSSGRenderContextInterface *renderContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendereffect.html#finalizeShaders
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    renderContext : Optional[QSSGRenderContextInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSSGRenderEffect::finalizeShaders(const QSSGRenderLayer &layer,
+    #      QSSGRenderContextInterface *renderContext)
+    self.uglySide.call(
+        'ritual_ZN16QSSGRenderEffect15finalizeShadersERK15QSSGRenderLayerP2'
+        '6QSSGRenderContextInterface',
+        self._addressOf(layer), self._addressOf(renderContext),
+    )
+
   def markDirty(self) -> None:
     """
     Calls Qt's 'void QSSGRenderEffect::markDirty()'.
@@ -631,16 +669,3 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     """
     #  void QSSGRenderEffect::resetCommands()
     self.uglySide.call('ritual_ZN16QSSGRenderEffect13resetCommandsEv')
-
-  @staticmethod
-  def finalizeShaders(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderEffect::finalizeShaders(const QSSGRenderLayer
-    &layer, QSSGRenderContextInterface *renderContext)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderEffect.finalizeShaders' has no cute function yet. Qt's "
-        "'void QSSGRenderEffect::finalizeShaders(const QSSGRenderLayer "
-        "&layer, QSSGRenderContextInterface *renderContext)': takes a type "
-        "Python has no way to hand over yet.")

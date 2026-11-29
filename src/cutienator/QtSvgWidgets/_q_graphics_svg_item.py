@@ -145,6 +145,12 @@ class QGraphicsSvgItem(QGraphicsObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsSvgItem'
 
+  #  What C++ makes a QGraphicsSvgItem of, unasked, where a QGraphicsSvgItem
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGraphicsSvgItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem', 'str',)
+
   #  A C++ QGraphicsSvgItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -325,7 +331,7 @@ class QGraphicsSvgItem(QGraphicsObject):
     )
 
   @overload(bool)
-  def setCachingEnabled(self, a0: bool) -> None:
+  def setCachingEnabled(self, caching: bool) -> None:
     """
     Calls Qt's 'void QGraphicsSvgItem::setCachingEnabled(bool a0)'.
 
@@ -335,12 +341,12 @@ class QGraphicsSvgItem(QGraphicsObject):
     Parameters
     ----------
 
-    a0 : bool
+    caching : bool
       Passed on as it is.
     """
     #  void QGraphicsSvgItem::setCachingEnabled(bool a0)
     self.uglySide.call(
-        'ritual_ZN16QGraphicsSvgItem17setCachingEnabledEb', a0,
+        'ritual_ZN16QGraphicsSvgItem17setCachingEnabledEb', caching,
     )
 
   @overload(QSize)

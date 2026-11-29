@@ -7,6 +7,7 @@ QRegularExpressionValidator binding of the Qt C++
 #  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QObject
 from . import QValidator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QRegularExpression
 else:
@@ -43,9 +44,10 @@ class QRegularExpressionValidator(QValidator):
   -----------
 
   Every function of Qt's QRegularExpressionValidator that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'regularExpression', 'setRegularExpression', 'regularExpressionChanged'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'validate', 'regularExpression', 'setRegularExpression',
+  'regularExpressionChanged'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +58,6 @@ class QRegularExpressionValidator(QValidator):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRegularExpressionValidator::~QRegularExpressionValidator()': the
     destructor: Python never removes a C++ QRegularExpressionValidator.
-  - Qt's 'QValidator::State QRegularExpressionValidator::validate(QString
-    &input, int &pos) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QRegularExpressionValidatorPrivate
     *QRegularExpressionValidator::d_func()': gives
     'QRegularExpressionValidatorPrivate', which has no cute class yet.
@@ -182,6 +181,48 @@ class QRegularExpressionValidator(QValidator):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State
+    QRegularExpressionValidator::validate(QString &input, int &pos) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qregularexpressionvalidator.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QRegularExpressionValidator::validate(QString
+    #      &input, int &pos) const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK27QRegularExpressionValidator8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   def regularExpression(self) -> QRegularExpression:
     """

@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtPositioning import QGeoCoordinate
   from . import QGeoManeuver
 else:
@@ -42,7 +40,7 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRouteSegment that has a ritual and that Python
-  can call so far, 15 names in all: '__eq__', '__ne__', 'isValid',
+  can call so far, 16 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'isLegLastSegment', 'setNextRouteSegment', 'nextRouteSegment',
   'setTravelTime', 'travelTime', 'setDistance', 'distance', 'setPath',
   'path', 'setManeuver', 'maneuver', 'isEqual'. It can be made from Python,
@@ -60,8 +58,6 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoRouteSegment &QGeoRouteSegment::operator=(QGeoRouteSegment
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoRouteSegment::swap(QGeoRouteSegment &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QGeoRouteSegment::QGeoRouteSegment(
     QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &&dd)': takes a
     type Python has no way to hand over yet.
@@ -83,9 +79,6 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoRouteSegment back gives a copy the ritual made
     for Python, in a new cute QGeoRouteSegment.
-  - Each name of Qt's QGeoRouteSegment that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,16 +457,24 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGeoRouteSegment) -> None:
     """
-    Qt's 'void QGeoRouteSegment::swap(QGeoRouteSegment &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QGeoRouteSegment::swap(QGeoRouteSegment &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoroutesegment.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoRouteSegment
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGeoRouteSegment.swap' has no cute function yet. Qt's 'void "
-        "QGeoRouteSegment::swap(QGeoRouteSegment &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QGeoRouteSegment::swap(QGeoRouteSegment &other)
+    self.uglySide.call(
+        'ritual_ZN16QGeoRouteSegment4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QGeoRouteSegment>': the list of QGeoRouteSegment, which

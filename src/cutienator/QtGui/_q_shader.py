@@ -46,7 +46,7 @@ class QShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShader that has a ritual and that Python can call
-  so far, 19 names in all: 'detach', 'isValid', 'stage', 'setStage',
+  so far, 20 names in all: 'swap', 'detach', 'isValid', 'stage', 'setStage',
   'description', 'setDescription', 'availableShaders', 'shader', 'setShader',
   'removeShader', 'serialized', 'fromSerialized', 'removeResourceBindingMap',
   'removeSeparateToCombinedImageSamplerMappingList', 'nativeShaderInfo',
@@ -64,19 +64,18 @@ class QShader(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QShader::~QShader()': the destructor: Python removes its C++
     QShader by it, and has no other use for it.
-  - Qt's 'void QShader::swap(QShader &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'NativeResourceBindingMap QShader::nativeResourceBindingMap(const
     QShaderKey &key) const': gives a type Python has no way to take yet.
   - Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
-    NativeResourceBindingMap &map)': takes a type Python has no way to hand
-    over yet.
+    NativeResourceBindingMap &map)': names
+    'QShader::NativeResourceBindingMap', which has no cute class yet.
   - Qt's 'SeparateToCombinedImageSamplerMappingList
     QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
     const': gives a type Python has no way to take yet.
   - Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
     QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    takes a type Python has no way to hand over yet.
+    names 'QShader::SeparateToCombinedImageSamplerMappingList', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -92,8 +91,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QShader that has no cute function yet,
     'nativeResourceBindingMap', 'separateToCombinedImageSamplerMappingList',
     'setResourceBindingMap', 'setSeparateToCombinedImageSamplerMappingList',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QShader, each a class in here as in C++, and
@@ -790,6 +789,23 @@ class QShader(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QShader) -> None:
+    """
+    Calls Qt's 'void QShader::swap(QShader &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshader.html#swap
+
+    Parameters
+    ----------
+
+    other : QShader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QShader::swap(QShader &other)
+    self.uglySide.call('ritual_ZN7QShader4swapERS_', self._addressOf(other))
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QShader::detach()'.
@@ -919,36 +935,28 @@ class QShader(CuteMixin, metaclass=MetaCute):
   def setResourceBindingMap(*__, **_) -> Never:
     """
     Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
-    NativeResourceBindingMap &map)': takes a type Python has no way to hand
-    over yet.
+    NativeResourceBindingMap &map)': names
+    'QShader::NativeResourceBindingMap', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QShader.setResourceBindingMap' has no cute function yet. Qt's "
         "'void QShader::setResourceBindingMap(const QShaderKey &key, const "
-        "NativeResourceBindingMap &map)': takes a type Python has no way to "
-        "hand over yet.")
+        "NativeResourceBindingMap &map)': names "
+        "'QShader::NativeResourceBindingMap', which has no cute class yet.")
 
   @staticmethod
   def setSeparateToCombinedImageSamplerMappingList(*__, **_) -> Never:
     """
     Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
     QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    takes a type Python has no way to hand over yet.
+    names 'QShader::SeparateToCombinedImageSamplerMappingList', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QShader.setSeparateToCombinedImageSamplerMappingList' has no cute "
         "function yet. Qt's 'void "
         "QShader::setSeparateToCombinedImageSamplerMappingList(const "
         "QShaderKey &key, const SeparateToCombinedImageSamplerMappingList "
-        "&list)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QShader::swap(QShader &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QShader.swap' has no cute function yet. Qt's 'void "
-        "QShader::swap(QShader &other)': takes a type Python has no way to "
-        "hand over yet.")
+        "&list)': names "
+        "'QShader::SeparateToCombinedImageSamplerMappingList', which has no "
+        "cute class yet.")

@@ -12,17 +12,24 @@ FileInfoThread binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
+  from . import FileProperty
   from ..QtCore import QMetaObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  FileProperty = WAIT['FileProperty']
 
 
 class FileInfoThread(CuteMixin, metaclass=MetaCute):
@@ -34,9 +41,9 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's FileInfoThread that has a ritual and that Python can
-  call so far, 6 names in all: 'metaObject', 'clear', 'removePath',
-  'dirChanged', 'updateFile', 'run'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  call so far, 7 names in all: 'metaObject', 'clear', 'removePath',
+  'dirChanged', 'updateFile', 'run', 'findChangeRange'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,9 +54,6 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'FileInfoThread::~FileInfoThread()': the destructor: Python never
     removes a C++ FileInfoThread.
-  - Qt's 'void FileInfoThread::findChangeRange(const QList<FileProperty>
-    &list, int &fromIndex, int &toIndex)': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -75,13 +79,13 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's FileInfoThread that has no cute function yet,
-    '__init__', 'directoryChanged', 'directoryUpdated', 'findChangeRange',
-    'getFileInfos', 'initiateScan', 'runOnce', 'setCaseSensitive',
-    'setNameFilters', 'setPath', 'setRootPath', 'setShowDirs',
-    'setShowDirsFirst', 'setShowDot', 'setShowDotAndDotDot', 'setShowDotDot',
-    'setShowFiles', 'setShowHidden', 'setShowOnlyReadable', 'setSortFlags',
-    'sortFinished', 'statusChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'directoryChanged', 'directoryUpdated', 'getFileInfos',
+    'initiateScan', 'runOnce', 'setCaseSensitive', 'setNameFilters',
+    'setPath', 'setRootPath', 'setShowDirs', 'setShowDirsFirst',
+    'setShowDot', 'setShowDotAndDotDot', 'setShowDotDot', 'setShowFiles',
+    'setShowHidden', 'setShowOnlyReadable', 'setSortFlags', 'sortFinished',
+    'statusChanged', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +259,54 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
     #  void FileInfoThread::run()
     self.uglySide.call('ritual_ZN14FileInfoThread3runEv')
 
+  @overload(QList[FileProperty], int, int)
+  def findChangeRange(
+      self,
+      list: QList[FileProperty],
+      fromIndex: int,
+      toIndex: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void FileInfoThread::findChangeRange(const
+    QList<FileProperty> &list, int &fromIndex, int &toIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/fileinfothread.html#findChangeRange
+
+    Parameters
+    ----------
+
+    list : QList[FileProperty]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    fromIndex : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    toIndex : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'fromIndex' and 'toIndex', in that order.
+    """
+    #  void FileInfoThread::findChangeRange(const QList<FileProperty> &list,
+    #      int &fromIndex, int &toIndex)
+    fromIndex = ctypes.c_int(fromIndex)
+    toIndex = ctypes.c_int(toIndex)
+    self.uglySide.call(
+        'ritual_ZN14FileInfoThread15findChangeRangeERK5QListI12FileProperty'
+        'ERiS5_',
+        self._valueOf(list), ctypes.addressof(fromIndex),
+        ctypes.addressof(toIndex),
+    )
+    return fromIndex.value, toIndex.value
+
   @staticmethod
   def directoryChanged(*__, **_) -> Never:
     """
@@ -287,19 +339,6 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
         "const': the compiler refuses its ritual as it would be written "
         "here: static_cast from 'const FileInfoThread *' to 'QObject *', "
         "which are not related by inheritance, is not allowed.")
-
-  @staticmethod
-  def findChangeRange(*__, **_) -> Never:
-    """
-    Qt's 'void FileInfoThread::findChangeRange(const QList<FileProperty>
-    &list, int &fromIndex, int &toIndex)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'FileInfoThread.findChangeRange' has no cute function yet. Qt's "
-        "'void FileInfoThread::findChangeRange(const QList<FileProperty> "
-        "&list, int &fromIndex, int &toIndex)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def getFileInfos(*__, **_) -> Never:

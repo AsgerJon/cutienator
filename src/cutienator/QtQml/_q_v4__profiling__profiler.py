@@ -63,8 +63,8 @@ class Profiler(QObject):
   - Qt's 'void QV4::Profiling::Profiler::dataReady(const
     QV4::Profiling::FunctionLocationHash &a0, const
     QList<QV4::Profiling::FunctionCallProperties> &a1, const
-    QList<QV4::Profiling::MemoryAllocationProperties> &a2)': takes a type
-    Python has no way to hand over yet.
+    QList<QV4::Profiling::MemoryAllocationProperties> &a2)': names
+    'QV4::Profiling::FunctionLocationHash', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -335,6 +335,12 @@ class Profiler(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::Profiling::Profiler'
 
+  #  What C++ makes a QV4::Profiling::Profiler of, unasked, where a
+  #  QV4::Profiling::Profiler is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QV4::Profiling::Profiler is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.ExecutionEngine',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -547,13 +553,14 @@ class Profiler(QObject):
     Qt's 'void QV4::Profiling::Profiler::dataReady(const
     QV4::Profiling::FunctionLocationHash &a0, const
     QList<QV4::Profiling::FunctionCallProperties> &a1, const
-    QList<QV4::Profiling::MemoryAllocationProperties> &a2)': takes a type
-    Python has no way to hand over yet.
+    QList<QV4::Profiling::MemoryAllocationProperties> &a2)': names
+    'QV4::Profiling::FunctionLocationHash', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.Profiling.Profiler.dataReady' has no cute function yet. Qt's "
         "'void QV4::Profiling::Profiler::dataReady(const "
         "QV4::Profiling::FunctionLocationHash &a0, const "
         "QList<QV4::Profiling::FunctionCallProperties> &a1, const "
-        "QList<QV4::Profiling::MemoryAllocationProperties> &a2)': takes a "
-        "type Python has no way to hand over yet.")
+        "QList<QV4::Profiling::MemoryAllocationProperties> &a2)': names "
+        "'QV4::Profiling::FunctionLocationHash', which has no cute class "
+        "yet.")

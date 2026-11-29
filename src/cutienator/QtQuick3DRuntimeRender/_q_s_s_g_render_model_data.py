@@ -14,11 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QSSGRenderGraphObject, QSSGRenderMesh, QSSGRenderModel
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderModel = WAIT['QSSGRenderModel']
 
 
 class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
@@ -30,41 +40,36 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderModelData that has a ritual and that
-  Python can call so far, 1 name in all: 'getThreadPoolThreshold'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'getMesh', 'getMaterials',
+  'getThreadPoolThreshold'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderModelData::QSSGRenderModelData(const
-    QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python has no
-    way to hand over yet.
+    QSSGGlobalRenderNodeDataPtr &globalNodeData)': names
+    'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.
   - Qt's 'ModelViewProjections
     QSSGRenderModelData::getModelViewProjection(QSSGRenderNodeHandle h)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'ModelViewProjections
     QSSGRenderModelData::getModelViewProjection(const QSSGRenderModel &model)
-    const': takes a type Python has no way to hand over yet.
+    const': gives a type Python has no way to take yet.
   - Qt's 'QMatrix3x3
     QSSGRenderModelData::getNormalMatrix(QSSGRenderNodeHandle h, QMatrix3x3
     defaultValue) const': takes a type Python has no way to hand over yet.
   - Qt's 'QMatrix3x3 QSSGRenderModelData::getNormalMatrix(const
-    QSSGRenderModel &model) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QSSGRenderMesh *QSSGRenderModelData::getMesh(const QSSGRenderModel
-    &model) const': takes a type Python has no way to hand over yet.
-  - Qt's 'MaterialList QSSGRenderModelData::getMaterials(const
-    QSSGRenderModel &model) const': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderModel &model) const': gives a type Python has no way to take
+    yet.
   - Qt's 'const QSSGGlobalRenderNodeDataPtr
-    &QSSGRenderModelData::globalNodeData() const': gives a type Python has no
-    way to take yet.
+    &QSSGRenderModelData::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
   - Qt's 'void QSSGRenderModelData::prepareMeshData(const QSSGModelsView
-    &models, QSSGRenderer *renderer)': takes a type Python has no way to hand
-    over yet.
+    &models, QSSGRenderer *renderer)': names 'QSSGModelsView', which has no
+    cute class yet.
   - Qt's 'void QSSGRenderModelData::prepareMaterials(const QSSGModelsView
-    &models)': takes a type Python has no way to hand over yet.
+    &models)': names 'QSSGModelsView', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -84,10 +89,10 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderModelData.
   - Each name of Qt's QSSGRenderModelData that has no cute function yet,
-    '__init__', 'getMaterials', 'getMesh', 'getModelViewProjection',
-    'getNormalMatrix', 'globalNodeData', 'prepareMaterials',
-    'prepareMeshData', 'updateModelData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'getModelViewProjection', 'getNormalMatrix',
+    'globalNodeData', 'prepareMaterials', 'prepareMeshData',
+    'updateModelData', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +132,71 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderModel)
+  def getMesh(self, model: QSSGRenderModel) -> Optional[QSSGRenderMesh]:
+    """
+    Calls Qt's 'QSSGRenderMesh *QSSGRenderModelData::getMesh(const
+    QSSGRenderModel &model) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendermodeldata.html#getMesh
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderMesh]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderMesh *QSSGRenderModelData::getMesh(const QSSGRenderModel
+    #      &model) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSSGRenderModelData7getMeshERK15QSSGRenderModel',
+        self._addressOf(model),
+    )
+    from . import QSSGRenderMesh
+    return QSSGRenderMesh._cuteAt(address)
+
+  @overload(QSSGRenderModel)
+  def getMaterials(
+      self,
+      model: QSSGRenderModel,
+  ) -> QList[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'MaterialList QSSGRenderModelData::getMaterials(const
+    QSSGRenderModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendermodeldata.html#getMaterials
+
+    Parameters
+    ----------
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QList[QSSGRenderGraphObject]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  MaterialList QSSGRenderModelData::getMaterials(const QSSGRenderModel
+    #      &model) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSSGRenderModelData12getMaterialsERK15QSSGRenderModel',
+        self._addressOf(model),
+    )
+    from . import QSSGRenderGraphObject
+    return QList[QSSGRenderGraphObject]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,14 +217,14 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSSGRenderModelData::QSSGRenderModelData(const
-    QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python has no
-    way to hand over yet.
+    QSSGGlobalRenderNodeDataPtr &globalNodeData)': names
+    'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.__init__' has no cute function yet. Qt's "
         "'QSSGRenderModelData::QSSGRenderModelData(const "
-        "QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSSGGlobalRenderNodeDataPtr &globalNodeData)': names "
+        "'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,31 +247,6 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def getMaterials(*__, **_) -> Never:
-    """
-    Qt's 'MaterialList QSSGRenderModelData::getMaterials(const
-    QSSGRenderModel &model) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderModelData.getMaterials' has no cute function yet. Qt's "
-        "'MaterialList QSSGRenderModelData::getMaterials(const "
-        "QSSGRenderModel &model) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def getMesh(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderMesh *QSSGRenderModelData::getMesh(const QSSGRenderModel
-    &model) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderModelData.getMesh' has no cute function yet. Qt's "
-        "'QSSGRenderMesh *QSSGRenderModelData::getMesh(const "
-        "QSSGRenderModel &model) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def getModelViewProjection(*__, **_) -> Never:
     """
     - Qt's 'ModelViewProjections
@@ -209,7 +254,7 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
       const': takes a type Python has no way to hand over yet.
     - Qt's 'ModelViewProjections
       QSSGRenderModelData::getModelViewProjection(const QSSGRenderModel
-      &model) const': takes a type Python has no way to hand over yet.
+      &model) const': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.getModelViewProjection' has no cute function "
@@ -218,7 +263,7 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
         "h) const': takes a type Python has no way to hand over yet. Qt's "
         "'ModelViewProjections "
         "QSSGRenderModelData::getModelViewProjection(const QSSGRenderModel "
-        "&model) const': takes a type Python has no way to hand over yet.")
+        "&model) const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def getNormalMatrix(*__, **_) -> Never:
@@ -227,8 +272,8 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
       QSSGRenderModelData::getNormalMatrix(QSSGRenderNodeHandle h, QMatrix3x3
       defaultValue) const': takes a type Python has no way to hand over yet.
     - Qt's 'QMatrix3x3 QSSGRenderModelData::getNormalMatrix(const
-      QSSGRenderModel &model) const': takes a type Python has no way to hand
-      over yet.
+      QSSGRenderModel &model) const': gives a type Python has no way to take
+      yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.getNormalMatrix' has no cute function yet. "
@@ -237,45 +282,46 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
         "QMatrix3x3 defaultValue) const': takes a type Python has no way to "
         "hand over yet. Qt's 'QMatrix3x3 "
         "QSSGRenderModelData::getNormalMatrix(const QSSGRenderModel &model) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def globalNodeData(*__, **_) -> Never:
     """
     Qt's 'const QSSGGlobalRenderNodeDataPtr
-    &QSSGRenderModelData::globalNodeData() const': gives a type Python has no
-    way to take yet.
+    &QSSGRenderModelData::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.globalNodeData' has no cute function yet. "
         "Qt's 'const QSSGGlobalRenderNodeDataPtr "
-        "&QSSGRenderModelData::globalNodeData() const': gives a type Python "
-        "has no way to take yet.")
+        "&QSSGRenderModelData::globalNodeData() const': gives "
+        "'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def prepareMaterials(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderModelData::prepareMaterials(const QSSGModelsView
-    &models)': takes a type Python has no way to hand over yet.
+    &models)': names 'QSSGModelsView', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.prepareMaterials' has no cute function yet. "
         "Qt's 'void QSSGRenderModelData::prepareMaterials(const "
-        "QSSGModelsView &models)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSSGModelsView &models)': names 'QSSGModelsView', which has no "
+        "cute class yet.")
 
   @staticmethod
   def prepareMeshData(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderModelData::prepareMeshData(const QSSGModelsView
-    &models, QSSGRenderer *renderer)': takes a type Python has no way to hand
-    over yet.
+    &models, QSSGRenderer *renderer)': names 'QSSGModelsView', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderModelData.prepareMeshData' has no cute function yet. "
         "Qt's 'void QSSGRenderModelData::prepareMeshData(const "
-        "QSSGModelsView &models, QSSGRenderer *renderer)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSSGModelsView &models, QSSGRenderer *renderer)': names "
+        "'QSSGModelsView', which has no cute class yet.")
 
   @staticmethod
   def updateModelData(*__, **_) -> Never:

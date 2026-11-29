@@ -7,6 +7,7 @@ QMetaType binding of the Qt C++
 #  QtCore/qmetatype.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -62,10 +63,10 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray
-    &normalizedTypeName, QMetaType type)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'int QMetaType::type(const ::QByteArray &typeName)': takes a type
-    Python has no way to hand over yet.
+    &normalizedTypeName, QMetaType type)': names '::QByteArray', which has no
+    cute class yet.
+  - Qt's 'int QMetaType::type(const ::QByteArray &typeName)': names
+    '::QByteArray', which has no cute class yet.
   - Qt's 'void *QMetaType::create(int type, const void *copy)': names 'void',
     which has no cute class yet.
   - Qt's 'void QMetaType::destroy(int type, void *data)': names 'void', which
@@ -87,17 +88,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs) const':
     names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::save(QDataStream &stream, const void *data) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const': takes
-    a type Python has no way to hand over yet.
+    names 'void', which has no cute class yet.
+  - Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const': names
+    'void', which has no cute class yet.
   - Qt's 'bool QMetaType::save(QDataStream &stream, int type, const void
-    *data)': takes a type Python has no way to hand over yet.
+    *data)': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::load(QDataStream &stream, int type, void *data)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': takes a
-    type Python has no way to hand over yet.
+    names 'void', which has no cute class yet.
+  - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': names
+    'void', which has no cute class yet.
   - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int
-    typeId)': takes a type Python has no way to hand over yet.
+    typeId)': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::convert(QMetaType fromType, const void *from,
     QMetaType toType, void *to)': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::view(QMetaType fromType, void *from, QMetaType
@@ -109,11 +110,11 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QMetaType::equals(const void *lhs, const void *rhs, int
     typeId, int *result)': names 'void', which has no cute class yet.
   - Qt's 'bool QMetaType::registerConverterFunction(const ConverterFunction
-    &f, QMetaType from, QMetaType to)': takes a type Python has no way to
-    hand over yet.
+    &f, QMetaType from, QMetaType to)': names 'QMetaType::ConverterFunction',
+    which has no cute class yet.
   - Qt's 'bool QMetaType::registerMutableViewFunction(const
-    MutableViewFunction &f, QMetaType from, QMetaType to)': takes a type
-    Python has no way to hand over yet.
+    MutableViewFunction &f, QMetaType from, QMetaType to)': names
+    'QMetaType::MutableViewFunction', which has no cute class yet.
   - Qt's 'const QtPrivate::QMetaTypeInterface *QMetaType::iface() const':
     takes in Python what 'const QtPrivate::QMetaTypeInterface
     *QMetaType::iface()' takes.
@@ -317,7 +318,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaType::typeName(int type)
     chars = Rituals.call('ritual_ZN9QMetaType8typeNameEi', type)
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(int)
@@ -415,7 +416,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call('ritual_ZN9QMetaType12isRegisteredEi', type)
 
   @overload(WAIT['Qt.Disambiguated_t'])
-  def isRegistered(self, a0: Qt.Disambiguated_t) -> bool:
+  def isRegistered(self, type: Qt.Disambiguated_t) -> bool:
     """
     Calls Qt's 'bool QMetaType::isRegistered(Qt::Disambiguated_t a0) const'.
 
@@ -424,14 +425,14 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Disambiguated_t
+    type : Qt.Disambiguated_t
       Passed on as a value: Qt reads the C++ Qt::Disambiguated_t, which stays
       Python's own.
     """
     #  bool QMetaType::isRegistered(Qt::Disambiguated_t a0) const
     return self.uglySide.call(
         'ritual_ZNK9QMetaType12isRegisteredEN2Qt15Disambiguated_tE',
-        self._valueOf(a0),
+        self._valueOf(type),
     )
 
   @staticmethod
@@ -816,7 +817,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaType::name() const
     chars = self.uglySide.call('ritual_ZNK9QMetaType4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload()
   def isDefaultConstructible(self) -> bool:
@@ -835,7 +836,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
   @overload(NoneType)
   def isDefaultConstructible(
-      a0: Optional[QtPrivate.QMetaTypeInterface],
+      iface: Optional[QtPrivate.QMetaTypeInterface],
   ) -> bool:
     """
     Calls Qt's 'bool QMetaType::isDefaultConstructible(const
@@ -847,7 +848,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QtPrivate.QMetaTypeInterface]
+    iface : Optional[QtPrivate.QMetaTypeInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -856,7 +857,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QMetaType22isDefaultConstructibleEPKN9QtPrivate18QMetaTy'
         'peInterfaceE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(iface),
     )
 
   @overload()
@@ -873,7 +874,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
   @overload(NoneType)
   def isCopyConstructible(
-      a0: Optional[QtPrivate.QMetaTypeInterface],
+      iface: Optional[QtPrivate.QMetaTypeInterface],
   ) -> bool:
     """
     Calls Qt's 'bool QMetaType::isCopyConstructible(const
@@ -884,7 +885,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QtPrivate.QMetaTypeInterface]
+    iface : Optional[QtPrivate.QMetaTypeInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -893,7 +894,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QMetaType19isCopyConstructibleEPKN9QtPrivate18QMetaTypeI'
         'nterfaceE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(iface),
     )
 
   @overload()
@@ -910,7 +911,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
   @overload(NoneType)
   def isMoveConstructible(
-      a0: Optional[QtPrivate.QMetaTypeInterface],
+      iface: Optional[QtPrivate.QMetaTypeInterface],
   ) -> bool:
     """
     Calls Qt's 'bool QMetaType::isMoveConstructible(const
@@ -921,7 +922,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QtPrivate.QMetaTypeInterface]
+    iface : Optional[QtPrivate.QMetaTypeInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -930,7 +931,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QMetaType19isMoveConstructibleEPKN9QtPrivate18QMetaTypeI'
         'nterfaceE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(iface),
     )
 
   @overload()
@@ -946,7 +947,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(WAIT['QtPrivate.QMetaTypeInterface'])
   @overload(NoneType)
-  def isDestructible(a0: Optional[QtPrivate.QMetaTypeInterface]) -> bool:
+  def isDestructible(iface: Optional[QtPrivate.QMetaTypeInterface]) -> bool:
     """
     Calls Qt's 'bool QMetaType::isDestructible(const
     QtPrivate::QMetaTypeInterface *a0)'.
@@ -956,7 +957,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QtPrivate.QMetaTypeInterface]
+    iface : Optional[QtPrivate.QMetaTypeInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -965,7 +966,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QMetaType14isDestructibleEPKN9QtPrivate18QMetaTypeInterf'
         'aceE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(iface),
     )
 
   def isEqualityComparable(self) -> bool:
@@ -1324,17 +1325,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def debugStream(*__, **_) -> Never:
     """
-    - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': takes
-      a type Python has no way to hand over yet.
+    - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs)': names
+      'void', which has no cute class yet.
     - Qt's 'bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int
-      typeId)': takes a type Python has no way to hand over yet.
+      typeId)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.debugStream' has no cute function yet. Qt's 'bool "
-        "QMetaType::debugStream(QDebug &dbg, const void *rhs)': takes a "
-        "type Python has no way to hand over yet. Qt's 'bool "
+        "QMetaType::debugStream(QDebug &dbg, const void *rhs)': names "
+        "'void', which has no cute class yet. Qt's 'bool "
         "QMetaType::debugStream(QDebug &dbg, const void *rhs, int typeId)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'void', which has no cute class yet.")
 
   @staticmethod
   def destroy(*__, **_) -> Never:
@@ -1393,16 +1394,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   def load(*__, **_) -> Never:
     """
     - Qt's 'bool QMetaType::load(QDataStream &stream, void *data) const':
-      takes a type Python has no way to hand over yet.
+      names 'void', which has no cute class yet.
     - Qt's 'bool QMetaType::load(QDataStream &stream, int type, void *data)':
-      takes a type Python has no way to hand over yet.
+      names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.load' has no cute function yet. Qt's 'bool "
-        "QMetaType::load(QDataStream &stream, void *data) const': takes a "
-        "type Python has no way to hand over yet. Qt's 'bool "
-        "QMetaType::load(QDataStream &stream, int type, void *data)': takes "
-        "a type Python has no way to hand over yet.")
+        "QMetaType::load(QDataStream &stream, void *data) const': names "
+        "'void', which has no cute class yet. Qt's 'bool "
+        "QMetaType::load(QDataStream &stream, int type, void *data)': names "
+        "'void', which has no cute class yet.")
 
   @staticmethod
   def registerConverter(*__, **_) -> Never:
@@ -1419,14 +1420,14 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   def registerConverterFunction(*__, **_) -> Never:
     """
     Qt's 'bool QMetaType::registerConverterFunction(const ConverterFunction
-    &f, QMetaType from, QMetaType to)': takes a type Python has no way to
-    hand over yet.
+    &f, QMetaType from, QMetaType to)': names 'QMetaType::ConverterFunction',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.registerConverterFunction' has no cute function yet. "
         "Qt's 'bool QMetaType::registerConverterFunction(const "
-        "ConverterFunction &f, QMetaType from, QMetaType to)': takes a type "
-        "Python has no way to hand over yet.")
+        "ConverterFunction &f, QMetaType from, QMetaType to)': names "
+        "'QMetaType::ConverterFunction', which has no cute class yet.")
 
   @staticmethod
   def registerConverterImpl(*__, **_) -> Never:
@@ -1454,14 +1455,14 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   def registerMutableViewFunction(*__, **_) -> Never:
     """
     Qt's 'bool QMetaType::registerMutableViewFunction(const
-    MutableViewFunction &f, QMetaType from, QMetaType to)': takes a type
-    Python has no way to hand over yet.
+    MutableViewFunction &f, QMetaType from, QMetaType to)': names
+    'QMetaType::MutableViewFunction', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.registerMutableViewFunction' has no cute function yet. "
         "Qt's 'bool QMetaType::registerMutableViewFunction(const "
-        "MutableViewFunction &f, QMetaType from, QMetaType to)': takes a "
-        "type Python has no way to hand over yet.")
+        "MutableViewFunction &f, QMetaType from, QMetaType to)': names "
+        "'QMetaType::MutableViewFunction', which has no cute class yet.")
 
   @staticmethod
   def registerMutableViewImpl(*__, **_) -> Never:
@@ -1478,29 +1479,29 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   def registerNormalizedTypedef(*__, **_) -> Never:
     """
     Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray
-    &normalizedTypeName, QMetaType type)': takes a type Python has no way to
-    hand over yet.
+    &normalizedTypeName, QMetaType type)': names '::QByteArray', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.registerNormalizedTypedef' has no cute function yet. "
         "Qt's 'void QMetaType::registerNormalizedTypedef(const ::QByteArray "
-        "&normalizedTypeName, QMetaType type)': takes a type Python has no "
-        "way to hand over yet.")
+        "&normalizedTypeName, QMetaType type)': names '::QByteArray', which "
+        "has no cute class yet.")
 
   @staticmethod
   def save(*__, **_) -> Never:
     """
     - Qt's 'bool QMetaType::save(QDataStream &stream, const void *data)
-      const': takes a type Python has no way to hand over yet.
+      const': names 'void', which has no cute class yet.
     - Qt's 'bool QMetaType::save(QDataStream &stream, int type, const void
-      *data)': takes a type Python has no way to hand over yet.
+      *data)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaType.save' has no cute function yet. Qt's 'bool "
         "QMetaType::save(QDataStream &stream, const void *data) const': "
-        "takes a type Python has no way to hand over yet. Qt's 'bool "
+        "names 'void', which has no cute class yet. Qt's 'bool "
         "QMetaType::save(QDataStream &stream, int type, const void *data)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'void', which has no cute class yet.")
 
   @staticmethod
   def view(*__, **_) -> Never:

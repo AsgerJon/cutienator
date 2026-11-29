@@ -18,9 +18,10 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QModelIndex, QModelRoleDataSpan, QSize, QVariant
+  from ..QtCore import QDataStream, QModelIndex, QModelRoleDataSpan, QSize
+  from ..QtCore import QVariant
   from . import QBrush, QFont, QIcon, QStandardItemModel
   from . import QStandardItemPrivate
 else:
@@ -28,10 +29,12 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
   QSize = WAIT['QSize']
+  QStandardItemPrivate = WAIT['QStandardItemPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,7 +51,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStandardItem that has a ritual and that Python can
-  call so far, 79 names in all: 'data', 'multiData', 'setData', 'clearData',
+  call so far, 82 names in all: 'data', 'multiData', 'setData', 'clearData',
   'text', 'setText', 'icon', 'setIcon', 'toolTip', 'setToolTip', 'statusTip',
   'setStatusTip', 'whatsThis', 'setWhatsThis', 'sizeHint', 'setSizeHint',
   'font', 'setFont', 'textAlignment', 'setTextAlignment', 'background',
@@ -64,24 +67,14 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   'insertColumn', 'insertRows', 'insertColumns', 'removeRow', 'removeColumn',
   'removeRows', 'removeColumns', 'appendRow', 'appendRows', 'appendColumn',
   'takeChild', 'takeRow', 'takeColumn', 'sortChildren', 'clone', 'type',
-  'emitDataChanged', 'd_func'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  'read', 'write', '__lt__', 'emitDataChanged', 'd_func'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QStandardItem::~QStandardItem()': the destructor: Python never
     removes a C++ QStandardItem.
-  - Qt's 'void QStandardItem::read(QDataStream &in)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void QStandardItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QStandardItem::operator<(const QStandardItem &other) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QStandardItem::QStandardItem(const QStandardItem &other)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QStandardItem::QStandardItem(QStandardItemPrivate &dd)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QStandardItem &QStandardItem::operator=(const QStandardItem
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'const QStandardItemPrivate *QStandardItem::d_func() const': takes
@@ -98,9 +91,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QStandardItem.
-  - Each name of Qt's QStandardItem that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QStandardItem, each a class in here as in
@@ -126,6 +116,12 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStandardItem'
+
+  #  What C++ makes a QStandardItem of, unasked, where a QStandardItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QStandardItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QStandardItemPrivate',)
 
   #  A C++ QStandardItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1219,6 +1215,35 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __lt__(self, other: QStandardItem) -> bool:
+    """
+    Calls Qt's 'bool QStandardItem::operator<(const QStandardItem &other)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#operator<
+
+    Parameters
+    ----------
+
+    other : QStandardItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QStandardItem::operator<(const QStandardItem &other) const
+    return self.uglySide.call(
+        'ritual_ZNK13QStandardItemltERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __lt__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1299,6 +1324,48 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     #  QStandardItem::QStandardItem(int rows, int columns)
     self._noteCreation(QStandardItem, lambda: Rituals.call(
         'ritual_ZN13QStandardItemC1Eii', rows, columns,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStandardItem) -> None:
+    """
+    Notes what was given, for Qt's 'QStandardItem::QStandardItem(const
+    QStandardItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#QStandardItem
+
+    Parameters
+    ----------
+
+    other : QStandardItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QStandardItem::QStandardItem(const QStandardItem &other)
+    self._noteCreation(QStandardItem, lambda: Rituals.call(
+        'ritual_ZN13QStandardItemC1ERKS_', self._addressOf(other),
+    ))
+
+  @overload(QStandardItemPrivate)
+  def __init__(self, dd: QStandardItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStandardItem::QStandardItem(QStandardItemPrivate &dd)', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#QStandardItem
+
+    Parameters
+    ----------
+
+    dd : QStandardItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QStandardItem::QStandardItem(QStandardItemPrivate &dd)
+    self._noteCreation(QStandardItem, lambda: Rituals.call(
+        'ritual_ZN13QStandardItemC1ER20QStandardItemPrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1760,6 +1827,45 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
         column, order.value,
     )
 
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> None:
+    """
+    Calls Qt's 'void QStandardItem::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStandardItem::read(QDataStream &in)
+    self.uglySide.call(
+        'ritual_ZN13QStandardItem4readER11QDataStream', self._addressOf(in_),
+    )
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> None:
+    """
+    Calls Qt's 'void QStandardItem::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstandarditem.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStandardItem::write(QDataStream &out) const
+    self.uglySide.call(
+        'ritual_ZNK13QStandardItem5writeER11QDataStream',
+        self._addressOf(out),
+    )
+
   def emitDataChanged(self) -> None:
     """
     Calls Qt's 'void QStandardItem::emitDataChanged()'.
@@ -1786,28 +1892,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN13QStandardItem6d_funcEv')
     from . import QStandardItemPrivate
     return QStandardItemPrivate._cuteAt(address)
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void QStandardItem::read(QDataStream &in)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStandardItem.read' has no cute function yet. Qt's 'void "
-        "QStandardItem::read(QDataStream &in)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void QStandardItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStandardItem.write' has no cute function yet. Qt's 'void "
-        "QStandardItem::write(QDataStream &out) const': takes a type Python "
-        "has no way to hand over yet.")
 
 
 #  Qt's 'QList<QStandardItem *>': the list of QStandardItem, which

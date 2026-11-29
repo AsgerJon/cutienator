@@ -22,15 +22,18 @@ from ..occult import Rituals
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
-  from . import CandlestickData
+  from ..QtCore import QEasingCurve, QMetaObject, QVariant
+  from . import Candlestick, CandlestickAnimation, CandlestickData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  Candlestick = WAIT['Candlestick']
+  CandlestickAnimation = WAIT['CandlestickAnimation']
   CandlestickData = WAIT['CandlestickData']
+  QEasingCurve = WAIT['QEasingCurve']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,9 +55,8 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
 
   Every function of Qt's CandlestickBodyWicksAnimation that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'setup',
-  'setStartData', 'setEndData', 'updateCurrentValue', 'interpolated'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setStartData', 'setEndData', 'updateCurrentValue', 'interpolated'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,6 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
     one of Qt's own inner workings.
   - Qt's 'int CandlestickBodyWicksAnimation::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's
-    'CandlestickBodyWicksAnimation::CandlestickBodyWicksAnimation(Candlestick
-    *candlestick, CandlestickAnimation *animation, int duration, QEasingCurve
-    &curve)': takes a type Python has no way to hand over yet.
   - Qt's 'CandlestickBodyWicksAnimation::~CandlestickBodyWicksAnimation()':
     the destructor: Python never removes a C++ CandlestickBodyWicksAnimation.
 
@@ -89,9 +87,6 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
   - Qt tells when it has removed the C++ CandlestickBodyWicksAnimation. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's CandlestickBodyWicksAnimation that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,21 +298,53 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(Candlestick, CandlestickAnimation, int, QEasingCurve)
+  @overload(Candlestick, NoneType, int, QEasingCurve)
+  @overload(NoneType, CandlestickAnimation, int, QEasingCurve)
+  @overload(NoneType, NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      candlestick: Optional[Candlestick],
+      animation: Optional[CandlestickAnimation],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'CandlestickBodyWicksAnimation::CandlestickBodyWicksAnimation(Candlestick
     *candlestick, CandlestickAnimation *animation, int duration, QEasingCurve
-    &curve)': takes a type Python has no way to hand over yet.
+    &curve)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/candlestickbodywicksanimation.html
+
+    Parameters
+    ----------
+
+    candlestick : Optional[Candlestick]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    animation : Optional[CandlestickAnimation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'CandlestickBodyWicksAnimation.__init__' has no cute function yet. "
-        "Qt's "
-        "'CandlestickBodyWicksAnimation::CandlestickBodyWicksAnimation(Candl"
-        "estick *candlestick, CandlestickAnimation *animation, int "
-        "duration, QEasingCurve &curve)': takes a type Python has no way to "
-        "hand over yet.")
+    #  CandlestickBodyWicksAnimation::CandlestickBodyWicksAnimation(
+    #      Candlestick *candlestick, CandlestickAnimation *animation, int
+    #      duration, QEasingCurve &curve)
+    self._noteCreation(CandlestickBodyWicksAnimation, lambda: Rituals.call(
+        'ritual_ZN29CandlestickBodyWicksAnimationC1EP11CandlestickP20Candle'
+        'stickAnimationiR12QEasingCurve',
+        self._addressOf(candlestick), self._addressOf(animation), duration,
+        self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

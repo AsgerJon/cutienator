@@ -148,6 +148,14 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::PropertySheetPixmapValue'
 
+  #  What C++ makes a qdesigner_internal::PropertySheetPixmapValue of,
+  #  unasked, where a qdesigner_internal::PropertySheetPixmapValue is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  qdesigner_internal::PropertySheetPixmapValue is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~qdesigner_internal::PropertySheetPixmapValue()'. Naming it makes
   #  this a value class: Python owns every C++
   #  qdesigner_internal::PropertySheetPixmapValue behind a cute one, and

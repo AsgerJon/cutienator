@@ -68,6 +68,12 @@ class quint24(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'quint24'
 
+  #  What C++ makes a quint24 of, unasked, where a quint24 is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a quint24 is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~quint24()'. Naming it makes this a value class: Python owns every
   #  C++ quint24 behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN7quint24D1Ev'

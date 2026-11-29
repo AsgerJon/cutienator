@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QSSGRhiShaderPipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -65,7 +66,7 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     QSSGShaderLibraryManager &shaderLibraryManager, QSSGShaderCache
     &theCache, QSSGRhiShaderPipeline::StageFlags stageFlags, const
     QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, bool
-    perTargetCompilation)': takes a type Python has no way to hand over yet.
+    perTargetCompilation)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -199,7 +200,7 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     QSSGShaderLibraryManager &shaderLibraryManager, QSSGShaderCache
     &theCache, QSSGRhiShaderPipeline::StageFlags stageFlags, const
     QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, bool
-    perTargetCompilation)': takes a type Python has no way to hand over yet.
+    perTargetCompilation)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGProgramGenerator.compileGeneratedRhiShader' has no cute "
@@ -209,8 +210,8 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
         "QSSGShaderLibraryManager &shaderLibraryManager, QSSGShaderCache "
         "&theCache, QSSGRhiShaderPipeline::StageFlags stageFlags, const "
         "QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, "
-        "bool perTargetCompilation)': takes a type Python has no way to "
-        "hand over yet.")
+        "bool perTargetCompilation)': gives a type Python has no way to "
+        "take yet.")
 
   @staticmethod
   def defaultFlags(*__, **_) -> Never:

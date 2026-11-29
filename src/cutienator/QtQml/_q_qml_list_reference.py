@@ -233,7 +233,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  def append(self, a0: Optional[QObject]) -> bool:
+  def append(self, object: Optional[QObject]) -> bool:
     """
     Calls Qt's 'bool QQmlListReference::append(QObject *a0) const'.
 
@@ -242,18 +242,18 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQmlListReference::append(QObject *a0) const
     return self.uglySide.call(
         'ritual_ZNK17QQmlListReference6appendEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @overload(int)
-  def at(self, a0: int) -> Optional[QObject]:
+  def at(self, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQmlListReference::at(qsizetype a0) const'.
 
@@ -262,7 +262,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -273,7 +273,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QObject *QQmlListReference::at(qsizetype a0) const
-    address = self.uglySide.call('ritual_ZNK17QQmlListReference2atEx', a0)
+    address = self.uglySide.call('ritual_ZNK17QQmlListReference2atEx', index)
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -306,7 +306,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
 
   @overload(int, QObject)
   @overload(int, NoneType)
-  def replace(self, a0: int, a1: Optional[QObject]) -> bool:
+  def replace(self, index: int, object: Optional[QObject]) -> bool:
     """
     Calls Qt's 'bool QQmlListReference::replace(qsizetype a0, QObject *a1)
     const'.
@@ -316,17 +316,17 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQmlListReference::replace(qsizetype a0, QObject *a1) const
     return self.uglySide.call(
         'ritual_ZNK17QQmlListReference7replaceExP7QObject',
-        a0, self._addressOf(a1, 'QObject'),
+        index, self._addressOf(object, 'QObject'),
     )
 
   def removeLast(self) -> bool:

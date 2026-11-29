@@ -16,11 +16,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,16 +49,14 @@ class QSvgSwitch(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgSwitch that has a ritual and that Python can
-  call so far, 3 names in all: 'type', 'childToRender', 'init'. It can be
-  made from Python, in 1 way; see '__init__'.
+  call so far, 4 names in all: 'drawCommand', 'type', 'childToRender',
+  'init'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgSwitch::~QSvgSwitch()': the destructor: Python never removes a
     C++ QSvgSwitch.
-  - Qt's 'void QSvgSwitch::drawCommand(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -73,6 +81,12 @@ class QSvgSwitch(QSvgStructureNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgSwitch'
+
+  #  What C++ makes a QSvgSwitch of, unasked, where a QSvgSwitch is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSvgSwitch is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSvgNode',)
 
   #  A C++ QSvgSwitch Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -184,6 +198,36 @@ class QSvgSwitch(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgSwitch::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgswitch.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgSwitch::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN10QSvgSwitch11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   def init(self) -> None:
     """

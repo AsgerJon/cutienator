@@ -21,15 +21,17 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
-  from . import Candlestick, ChartAnimation
+  from ..QtCore import QEasingCurve, QMetaObject
+  from . import Candlestick, CandlestickChartItem, ChartAnimation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   Candlestick = WAIT['Candlestick']
+  CandlestickChartItem = WAIT['CandlestickChartItem']
+  QEasingCurve = WAIT['QEasingCurve']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,9 +52,8 @@ class CandlestickAnimation(QObject):
   Every function of Qt's CandlestickAnimation that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr',
   'addCandlestick', 'candlestickAnimation', 'candlestickChangeAnimation',
-  'setAnimationStart', 'stopAll', 'removeCandlestickAnimation'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setAnimationStart', 'stopAll', 'removeCandlestickAnimation'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +62,6 @@ class CandlestickAnimation(QObject):
     Qt's own inner workings.
   - Qt's 'int CandlestickAnimation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'CandlestickAnimation::CandlestickAnimation(CandlestickChartItem
-    *item, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'CandlestickAnimation::~CandlestickAnimation()': the destructor:
     Python never removes a C++ CandlestickAnimation.
 
@@ -86,9 +84,6 @@ class CandlestickAnimation(QObject):
   - Qt tells when it has removed the C++ CandlestickAnimation. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's CandlestickAnimation that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,18 +218,43 @@ class CandlestickAnimation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(CandlestickChartItem, int, QEasingCurve)
+  @overload(NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      item: Optional[CandlestickChartItem],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'CandlestickAnimation::CandlestickAnimation(CandlestickChartItem
-    *item, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
+    Notes what was given, for Qt's
+    'CandlestickAnimation::CandlestickAnimation(CandlestickChartItem *item,
+    int duration, QEasingCurve &curve)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/candlestickanimation.html#CandlestickAnimation
+
+    Parameters
+    ----------
+
+    item : Optional[CandlestickChartItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'CandlestickAnimation.__init__' has no cute function yet. Qt's "
-        "'CandlestickAnimation::CandlestickAnimation(CandlestickChartItem "
-        "*item, int duration, QEasingCurve &curve)': takes a type Python "
-        "has no way to hand over yet.")
+    #  CandlestickAnimation::CandlestickAnimation(CandlestickChartItem *item,
+    #      int duration, QEasingCurve &curve)
+    self._noteCreation(CandlestickAnimation, lambda: Rituals.call(
+        'ritual_ZN20CandlestickAnimationC1EP20CandlestickChartItemiR12QEasi'
+        'ngCurve',
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

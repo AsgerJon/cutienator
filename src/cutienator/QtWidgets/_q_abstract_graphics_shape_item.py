@@ -53,8 +53,8 @@ class QAbstractGraphicsShapeItem(QGraphicsItem):
   - Qt's 'QAbstractGraphicsShapeItem::~QAbstractGraphicsShapeItem()': the
     destructor: Python never removes a C++ QAbstractGraphicsShapeItem.
   - Qt's 'QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem(
-    QAbstractGraphicsShapeItemPrivate &dd, QGraphicsItem *parent)': takes a
-    type Python has no way to hand over yet.
+    QAbstractGraphicsShapeItemPrivate &dd, QGraphicsItem *parent)': names
+    'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.
   - Qt's 'QAbstractGraphicsShapeItemPrivate
     *QAbstractGraphicsShapeItem::d_func()': gives
     'QAbstractGraphicsShapeItemPrivate', which has no cute class yet.

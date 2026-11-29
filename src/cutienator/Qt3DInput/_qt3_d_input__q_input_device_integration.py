@@ -61,7 +61,8 @@ class QInputDeviceIntegration(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void Qt3DInput::QInputDeviceIntegration::registerBackendType(const
     QMetaObject &metaObject, const Qt3DCore::QBackendNodeMapperPtr
-    &functor)': takes a type Python has no way to hand over yet.
+    &functor)': names 'Qt3DCore::QBackendNodeMapperPtr', which has no cute
+    class yet.
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DInput::QInputDeviceIntegration::jobsToExecute(qint64 time)': gives a
     type Python has no way to take yet.
@@ -488,7 +489,8 @@ class QInputDeviceIntegration(QObject):
     - Qt's 'void
       Qt3DInput::QInputDeviceIntegration::registerBackendType(const
       QMetaObject &metaObject, const Qt3DCore::QBackendNodeMapperPtr
-      &functor)': takes a type Python has no way to hand over yet.
+      &functor)': names 'Qt3DCore::QBackendNodeMapperPtr', which has no cute
+      class yet.
     - Qt's 'Qt3DInput::QInputDeviceIntegration::registerBackendType': a
       template: a pattern and no single function.
     """
@@ -497,6 +499,7 @@ class QInputDeviceIntegration(QObject):
         "cute function yet. Qt's 'void "
         "Qt3DInput::QInputDeviceIntegration::registerBackendType(const "
         "QMetaObject &metaObject, const Qt3DCore::QBackendNodeMapperPtr "
-        "&functor)': takes a type Python has no way to hand over yet. Qt's "
+        "&functor)': names 'Qt3DCore::QBackendNodeMapperPtr', which has no "
+        "cute class yet. Qt's "
         "'Qt3DInput::QInputDeviceIntegration::registerBackendType': a "
         "template: a pattern and no single function.")

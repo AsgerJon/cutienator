@@ -46,12 +46,12 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     C++ QTextOption by it, and has no other use for it.
   - Qt's 'QTextOption &QTextOption::operator=(const QTextOption &o)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': names
+    'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> QTextOption::tabArray() const': gives a type Python
     has no way to take yet.
-  - Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': names
+    'QList<QTextOption::Tab>', which has no cute class yet.
   - Qt's 'QList<Tab> QTextOption::tabs() const': gives a type Python has no
     way to take yet.
 
@@ -300,6 +300,12 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextOption'
+
+  #  What C++ makes a QTextOption of, unasked, where a QTextOption is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QTextOption is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('Qt.AlignmentFlag',)
 
   #  Qt's '~QTextOption()'. Naming it makes this a value class: Python owns
   #  every C++ QTextOption behind a cute one, and removes it by this ritual.
@@ -609,24 +615,24 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def setTabArray(*__, **_) -> Never:
     """
-    Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': names
+    'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextOption.setTabArray' has no cute function yet. Qt's 'void "
-        "QTextOption::setTabArray(const QList<qreal> &tabStops)': takes a "
-        "type Python has no way to hand over yet.")
+        "QTextOption::setTabArray(const QList<qreal> &tabStops)': names "
+        "'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def setTabs(*__, **_) -> Never:
     """
-    Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': names
+    'QList<QTextOption::Tab>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextOption.setTabs' has no cute function yet. Qt's 'void "
-        "QTextOption::setTabs(const QList<Tab> &tabStops)': takes a type "
-        "Python has no way to hand over yet.")
+        "QTextOption::setTabs(const QList<Tab> &tabStops)': names "
+        "'QList<QTextOption::Tab>', which has no cute class yet.")
 
   @staticmethod
   def tabArray(*__, **_) -> Never:

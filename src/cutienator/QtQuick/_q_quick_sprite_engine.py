@@ -12,6 +12,7 @@ QQuickSpriteEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import QQuickPixmap, QQuickStochasticEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtGui import QImage
@@ -51,12 +52,12 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
   -----------
 
   Every function of Qt's QQuickSpriteEngine that has a ritual and that Python
-  can call so far, 22 names in all: 'metaObject', 'tr', 'sprite',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'sprite',
   'spriteState', 'spriteStart', 'spriteFrames', 'spriteDuration', 'spriteX',
   'spriteY', 'spriteWidth', 'spriteHeight', 'spriteCount', 'maxFrames',
   'restart', 'advance', 'isNull', 'isReady', 'isLoading', 'isError',
-  'status', 'startAssemblingImage', 'assembledImage'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'status', 'startAssemblingImage', 'assembledImage', 'pseudospriteProgress'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     never removes a C++ QQuickSpriteEngine.
   - Qt's 'QQmlListProperty<QQuickSprite> QQuickSpriteEngine::sprites()':
     gives a type Python has no way to take yet.
-  - Qt's 'int QQuickSpriteEngine::pseudospriteProgress(int a0, int a1, int
-    *rd) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -92,8 +91,8 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickSpriteEngine that has no cute function yet,
-    'pseudospriteProgress', 'sprites', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'sprites', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,6 +449,39 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
         'ritual_ZNK18QQuickSpriteEngine6statusEv',
     ))
 
+  @overload(int, int)
+  def pseudospriteProgress(self, sprite: int, state: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QQuickSpriteEngine::pseudospriteProgress(int a0, int a1,
+    int *rd) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickspriteengine.html#pseudospriteProgress
+
+    Parameters
+    ----------
+
+    sprite : int
+      Passed on as it is.
+
+    state : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'rd'.
+    """
+    #  int QQuickSpriteEngine::pseudospriteProgress(int a0, int a1, int *rd)
+    #      const
+    rd = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK18QQuickSpriteEngine20pseudospriteProgressEiiPi',
+        sprite, state, ctypes.addressof(rd),
+    )
+    return given, rd.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -625,17 +657,6 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     )
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
-
-  @staticmethod
-  def pseudospriteProgress(*__, **_) -> Never:
-    """
-    Qt's 'int QQuickSpriteEngine::pseudospriteProgress(int a0, int a1, int
-    *rd) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickSpriteEngine.pseudospriteProgress' has no cute function "
-        "yet. Qt's 'int QQuickSpriteEngine::pseudospriteProgress(int a0, "
-        "int a1, int *rd) const': takes a number to change where it is.")
 
   @staticmethod
   def sprites(*__, **_) -> Never:

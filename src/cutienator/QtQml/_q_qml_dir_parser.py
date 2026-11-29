@@ -985,7 +985,7 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['QQmlJS.DiagnosticMessage'])
-  def setError(self, a0: QQmlJS.DiagnosticMessage) -> None:
+  def setError(self, e: QQmlJS.DiagnosticMessage) -> None:
     """
     Calls Qt's 'void QQmlDirParser::setError(const QQmlJS::DiagnosticMessage
     &a0)'.
@@ -995,14 +995,14 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJS.DiagnosticMessage
+    e : QQmlJS.DiagnosticMessage
       Passed on as a value: Qt reads the C++ QQmlJS::DiagnosticMessage, which
       stays Python's own.
     """
     #  void QQmlDirParser::setError(const QQmlJS::DiagnosticMessage &a0)
     self.uglySide.call(
         'ritual_ZN13QQmlDirParser8setErrorERKN6QQmlJS17DiagnosticMessageE',
-        self._valueOf(a0),
+        self._valueOf(e),
     )
 
   @overload(str)

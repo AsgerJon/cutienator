@@ -248,7 +248,7 @@ class QWidgetItem(QLayoutItem):
     return self._callAs('QWidgetItem', ritual)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QWidgetItem::heightForWidth(int a0) const'.
 
@@ -257,17 +257,17 @@ class QWidgetItem(QLayoutItem):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QWidgetItem::heightForWidth(int a0) const
     ritual = 'ritual_ZNK11QWidgetItem14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem14heightForWidthEi'
-    return self._callAs('QWidgetItem', ritual, a0)
+    return self._callAs('QWidgetItem', ritual, w)
 
   @overload(int)
-  def minimumHeightForWidth(self, a0: int) -> int:
+  def minimumHeightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QWidgetItem::minimumHeightForWidth(int a0) const'.
 
@@ -277,14 +277,14 @@ class QWidgetItem(QLayoutItem):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QWidgetItem::minimumHeightForWidth(int a0) const
     ritual = 'ritual_ZNK11QWidgetItem21minimumHeightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWidgetItem21minimumHeightForWidthEi'
-    return self._callAs('QWidgetItem', ritual, a0)
+    return self._callAs('QWidgetItem', ritual, w)
 
   def controlTypes(self) -> QSizePolicy.ControlTypes:
     """
@@ -309,7 +309,7 @@ class QWidgetItem(QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, rect: QRect) -> None:
     """
     Calls Qt's 'void QWidgetItem::setGeometry(const QRect &a0)'.
 
@@ -318,14 +318,14 @@ class QWidgetItem(QLayoutItem):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWidgetItem::setGeometry(const QRect &a0)
     ritual = 'ritual_ZN11QWidgetItem11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QWidgetItem11setGeometryERK5QRect'
-    self._callAs('QWidgetItem', ritual, self._valueOf(a0))
+    self._callAs('QWidgetItem', ritual, self._valueOf(rect))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

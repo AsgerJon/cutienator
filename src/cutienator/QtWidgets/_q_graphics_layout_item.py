@@ -7,6 +7,7 @@ QGraphicsLayoutItem binding of the Qt C++
 #  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..QtCore import Qt
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QRectF, QSizeF
   from . import QGraphicsItem, QGraphicsLayoutItemPrivate
@@ -27,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGraphicsItem = WAIT['QGraphicsItem']
+  QGraphicsLayoutItemPrivate = WAIT['QGraphicsLayoutItemPrivate']
   QRectF = WAIT['QRectF']
   QSizeF = WAIT['QSizeF']
 
@@ -44,27 +46,23 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsLayoutItem that has a ritual and that
-  Python can call so far, 35 names in all: 'setSizePolicy', 'sizePolicy',
+  Python can call so far, 36 names in all: 'setSizePolicy', 'sizePolicy',
   'setMinimumSize', 'minimumSize', 'setMinimumWidth', 'minimumWidth',
   'setMinimumHeight', 'minimumHeight', 'setPreferredSize', 'preferredSize',
   'setPreferredWidth', 'preferredWidth', 'setPreferredHeight',
   'preferredHeight', 'setMaximumSize', 'maximumSize', 'setMaximumWidth',
   'maximumWidth', 'setMaximumHeight', 'maximumHeight', 'setGeometry',
-  'geometry', 'contentsRect', 'effectiveSizeHint', 'updateGeometry',
-  'isEmpty', 'parentLayoutItem', 'setParentLayoutItem', 'isLayout',
-  'graphicsItem', 'ownedByLayout', 'setGraphicsItem', 'setOwnedByLayout',
-  'sizeHint', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'geometry', 'getContentsMargins', 'contentsRect', 'effectiveSizeHint',
+  'updateGeometry', 'isEmpty', 'parentLayoutItem', 'setParentLayoutItem',
+  'isLayout', 'graphicsItem', 'ownedByLayout', 'setGraphicsItem',
+  'setOwnedByLayout', 'sizeHint', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLayoutItem::~QGraphicsLayoutItem()': the destructor:
     Python never removes a C++ QGraphicsLayoutItem.
-  - Qt's 'void QGraphicsLayoutItem::getContentsMargins(qreal *left, qreal
-    *top, qreal *right, qreal *bottom) const': takes a number to change where
-    it is.
-  - Qt's 'QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
-    &dd)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGraphicsLayoutItemPrivate *QGraphicsLayoutItem::d_func()
     const': takes in Python what 'QGraphicsLayoutItemPrivate
     *QGraphicsLayoutItem::d_func()' takes.
@@ -85,9 +83,6 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsLayoutItem.
-  - Each name of Qt's QGraphicsLayoutItem that has no cute function yet,
-    'getContentsMargins', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +96,12 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsLayoutItem'
+
+  #  What C++ makes a QGraphicsLayoutItem of, unasked, where a
+  #  QGraphicsLayoutItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGraphicsLayoutItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsLayoutItemPrivate',)
 
   #  A C++ QGraphicsLayoutItem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1005,6 +1006,30 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
     ))
 
+  @overload(QGraphicsLayoutItemPrivate)
+  def __init__(self, dd: QGraphicsLayoutItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayoutitem.html#QGraphicsLayoutItem
+
+    Parameters
+    ----------
+
+    dd : QGraphicsLayoutItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItemPrivate
+    #      &dd)
+    self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.call(
+        'ritual_ZN19QGraphicsLayoutItemC1ER26QGraphicsLayoutItemPrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1024,6 +1049,34 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getContentsMargins(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QGraphicsLayoutItem::getContentsMargins(qreal *left,
+    qreal *top, qreal *right, qreal *bottom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayoutitem.html#getContentsMargins
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QGraphicsLayoutItem::getContentsMargins(qreal *left, qreal *top,
+    #      qreal *right, qreal *bottom) const
+    left = ctypes.c_double()
+    top = ctypes.c_double()
+    right = ctypes.c_double()
+    bottom = ctypes.c_double()
+    self._callAs(
+        'QGraphicsLayoutItem',
+        'ritual_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
 
   def updateGeometry(self) -> None:
     """
@@ -1057,16 +1110,3 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     )
     from . import QGraphicsLayoutItemPrivate
     return QGraphicsLayoutItemPrivate._cuteAt(address)
-
-  @staticmethod
-  def getContentsMargins(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsLayoutItem::getContentsMargins(qreal *left, qreal
-    *top, qreal *right, qreal *bottom) const': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsLayoutItem.getContentsMargins' has no cute function yet. "
-        "Qt's 'void QGraphicsLayoutItem::getContentsMargins(qreal *left, "
-        "qreal *top, qreal *right, qreal *bottom) const': takes a number to "
-        "change where it is.")

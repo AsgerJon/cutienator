@@ -49,8 +49,9 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   - Qt's 'QQmlTranslationPropertyBindingFunctor::
     QQmlTranslationPropertyBindingFunctor(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QV4::CompiledData::Binding *binding)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *binding)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'bool QQmlTranslationPropertyBindingFunctor::operator()(QMetaType
     metaType, void *dataPtr)': names 'void', which has no cute class yet.
   - Qt's 'QQmlTranslationPropertyBindingFunctor::
@@ -127,8 +128,9 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
     Qt's 'QQmlTranslationPropertyBindingFunctor::
     QQmlTranslationPropertyBindingFunctor(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QV4::CompiledData::Binding *binding)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *binding)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlTranslationPropertyBindingFunctor.__init__' has no cute "
@@ -136,7 +138,8 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
         "'QQmlTranslationPropertyBindingFunctor::QQmlTranslationPropertyBind"
         "ingFunctor(const QQmlRefPointer<QV4::ExecutableCompilationUnit> "
         "&compilationUnit, const QV4::CompiledData::Binding *binding)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -343,7 +343,7 @@ class QWebEngineClientHints(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setArch(self, a0: str) -> None:
+  def setArch(self, arch: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setArch(const QString &a0)'.
 
@@ -352,16 +352,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    arch : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setArch(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineClientHints7setArchERK7QString', a0,
+        'ritual_ZN21QWebEngineClientHints7setArchERK7QString', arch,
     )
 
   @overload(str)
-  def setPlatform(self, a0: str) -> None:
+  def setPlatform(self, platform: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setPlatform(const QString &a0)'.
 
@@ -371,16 +371,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    platform : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setPlatform(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineClientHints11setPlatformERK7QString', a0,
+        'ritual_ZN21QWebEngineClientHints11setPlatformERK7QString', platform,
     )
 
   @overload(str)
-  def setModel(self, a0: str) -> None:
+  def setModel(self, model: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setModel(const QString &a0)'.
 
@@ -390,16 +390,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    model : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setModel(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineClientHints8setModelERK7QString', a0,
+        'ritual_ZN21QWebEngineClientHints8setModelERK7QString', model,
     )
 
   @overload(bool)
-  def setIsMobile(self, a0: bool) -> None:
+  def setIsMobile(self, mobile: bool) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setIsMobile(bool a0)'.
 
@@ -409,14 +409,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    mobile : bool
       Passed on as it is.
     """
     #  void QWebEngineClientHints::setIsMobile(bool a0)
-    self.uglySide.call('ritual_ZN21QWebEngineClientHints11setIsMobileEb', a0)
+    self.uglySide.call(
+        'ritual_ZN21QWebEngineClientHints11setIsMobileEb', mobile,
+    )
 
   @overload(str)
-  def setFullVersion(self, a0: str) -> None:
+  def setFullVersion(self, fullVersion: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setFullVersion(const QString
     &a0)'.
@@ -427,16 +429,17 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    fullVersion : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setFullVersion(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineClientHints14setFullVersionERK7QString', a0,
+        'ritual_ZN21QWebEngineClientHints14setFullVersionERK7QString',
+        fullVersion,
     )
 
   @overload(str)
-  def setPlatformVersion(self, a0: str) -> None:
+  def setPlatformVersion(self, platformVersion: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setPlatformVersion(const QString
     &a0)'.
@@ -447,17 +450,17 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    platformVersion : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setPlatformVersion(const QString &a0)
     self.uglySide.call(
         'ritual_ZN21QWebEngineClientHints18setPlatformVersionERK7QString',
-        a0,
+        platformVersion,
     )
 
   @overload(str)
-  def setBitness(self, a0: str) -> None:
+  def setBitness(self, bitness: str) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setBitness(const QString &a0)'.
 
@@ -467,16 +470,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : str
+    bitness : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineClientHints::setBitness(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineClientHints10setBitnessERK7QString', a0,
+        'ritual_ZN21QWebEngineClientHints10setBitnessERK7QString', bitness,
     )
 
   @overload(QMap[str, QVariant])
-  def setFullVersionList(self, a0: QMap[str, QVariant]) -> None:
+  def setFullVersionList(self, fullVersionList: QMap[str, QVariant]) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setFullVersionList(const
     QVariantMap &a0)'.
@@ -487,7 +490,7 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : QMap[str, QVariant]
+    fullVersionList : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
@@ -496,11 +499,11 @@ class QWebEngineClientHints(QObject):
     self.uglySide.call(
         'ritual_ZN21QWebEngineClientHints18setFullVersionListERK4QMapI7QStr'
         'ing8QVariantE',
-        self._valueOf(a0),
+        self._valueOf(fullVersionList),
     )
 
   @overload(bool)
-  def setIsWow64(self, a0: bool) -> None:
+  def setIsWow64(self, wow64: bool) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setIsWow64(bool a0)'.
 
@@ -510,14 +513,16 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    wow64 : bool
       Passed on as it is.
     """
     #  void QWebEngineClientHints::setIsWow64(bool a0)
-    self.uglySide.call('ritual_ZN21QWebEngineClientHints10setIsWow64Eb', a0)
+    self.uglySide.call(
+        'ritual_ZN21QWebEngineClientHints10setIsWow64Eb', wow64,
+    )
 
   @overload(QStringList)
-  def setFormFactors(self, a0: QStringList) -> None:
+  def setFormFactors(self, formFactors: QStringList) -> None:
     """
     Calls Qt's 'void QWebEngineClientHints::setFormFactors(const QStringList
     &a0)'.
@@ -528,7 +533,7 @@ class QWebEngineClientHints(QObject):
     Parameters
     ----------
 
-    a0 : QStringList
+    formFactors : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -537,7 +542,7 @@ class QWebEngineClientHints(QObject):
     self.uglySide.call(
         'ritual_ZN21QWebEngineClientHints14setFormFactorsERK5QListI7QString'
         'E',
-        self._valueOf(a0),
+        self._valueOf(formFactors),
     )
 
   @overload(bool)

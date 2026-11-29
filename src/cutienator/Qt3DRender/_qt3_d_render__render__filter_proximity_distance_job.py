@@ -56,15 +56,16 @@ class FilterProximityDistanceJob(Qt3DCore.QAspectJob):
     C++ Qt3DRender::Render::FilterProximityDistanceJob.
   - Qt's 'void
     Qt3DRender::Render::FilterProximityDistanceJob::setProximityFilterIds(
-    const Qt3DCore::QNodeIdVector &proximityFilterIds)': takes a type Python
-    has no way to hand over yet.
+    const Qt3DCore::QNodeIdVector &proximityFilterIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'const std::vector<Entity *>
     &Qt3DRender::Render::FilterProximityDistanceJob::filteredEntities()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<Qt3DRender::Render::Entity *>', which has no
+    cute class yet.
   - Qt's 'void
     Qt3DRender::Render::FilterProximityDistanceJob::filterEntities(const
-    std::vector<Entity *> &entitiesToFilter)': takes a type Python has no way
-    to hand over yet.
+    std::vector<Entity *> &entitiesToFilter)': names
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
 
   What to expect
   --------------
@@ -261,40 +262,43 @@ class FilterProximityDistanceJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void
     Qt3DRender::Render::FilterProximityDistanceJob::filterEntities(const
-    std::vector<Entity *> &entitiesToFilter)': takes a type Python has no way
-    to hand over yet.
+    std::vector<Entity *> &entitiesToFilter)': names
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterProximityDistanceJob.filterEntities' has "
         "no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterProximityDistanceJob::filterEntities(cons"
-        "t std::vector<Entity *> &entitiesToFilter)': takes a type Python "
-        "has no way to hand over yet.")
+        "t std::vector<Entity *> &entitiesToFilter)': names "
+        "'std::vector<Qt3DRender::Render::Entity *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def filteredEntities(*__, **_) -> Never:
     """
     Qt's 'const std::vector<Entity *>
     &Qt3DRender::Render::FilterProximityDistanceJob::filteredEntities()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<Qt3DRender::Render::Entity *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterProximityDistanceJob.filteredEntities' "
         "has no cute function yet. Qt's 'const std::vector<Entity *> "
         "&Qt3DRender::Render::FilterProximityDistanceJob::filteredEntities()"
-        " const': gives a type Python has no way to take yet.")
+        " const': gives 'std::vector<Qt3DRender::Render::Entity *>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setProximityFilterIds(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DRender::Render::FilterProximityDistanceJob::setProximityFilterIds(
-    const Qt3DCore::QNodeIdVector &proximityFilterIds)': takes a type Python
-    has no way to hand over yet.
+    const Qt3DCore::QNodeIdVector &proximityFilterIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FilterProximityDistanceJob.setProximityFilterIds"
         "' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::FilterProximityDistanceJob::setProximityFilterI"
-        "ds(const Qt3DCore::QNodeIdVector &proximityFilterIds)': takes a "
-        "type Python has no way to hand over yet.")
+        "ds(const Qt3DCore::QNodeIdVector &proximityFilterIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

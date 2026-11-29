@@ -438,7 +438,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QDebug, THIS)
-  def streamingOperator(a0: QDebug, a1: QBluetoothServiceInfo) -> QDebug:
+  def streamingOperator(dbg: QDebug, info: QBluetoothServiceInfo) -> QDebug:
     """
     Calls Qt's 'QDebug QBluetoothServiceInfo::streamingOperator(QDebug a0,
     const QBluetoothServiceInfo &a1)'.
@@ -449,11 +449,11 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDebug
+    dbg : QDebug
       Passed on as a value: Qt reads the C++ QDebug, which stays Python's
       own.
 
-    a1 : QBluetoothServiceInfo
+    info : QBluetoothServiceInfo
       Passed on as a value: Qt reads the C++ QBluetoothServiceInfo, which
       stays Python's own.
 
@@ -467,7 +467,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     #      QBluetoothServiceInfo &a1)
     address = Rituals.call(
         'ritual_ZN21QBluetoothServiceInfo17streamingOperatorE6QDebugRKS_',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(info),
     )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)

@@ -250,7 +250,7 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlEnginePrivate)
   @overload(NoneType)
-  def addError(self, a0: Optional[QQmlEnginePrivate]) -> bool:
+  def addError(self, e: Optional[QQmlEnginePrivate]) -> bool:
     """
     Calls Qt's 'bool QQmlDelayedError::addError(QQmlEnginePrivate *a0)'.
 
@@ -259,14 +259,14 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEnginePrivate]
+    e : Optional[QQmlEnginePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQmlDelayedError::addError(QQmlEnginePrivate *a0)
     return self.uglySide.call(
         'ritual_ZN16QQmlDelayedError8addErrorEP17QQmlEnginePrivate',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   def removeError(self) -> QQmlError:

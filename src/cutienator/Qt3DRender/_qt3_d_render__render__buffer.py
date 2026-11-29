@@ -61,8 +61,8 @@ class Buffer(Qt3DRender.Render.BackendNode):
   - Qt's 'Qt3DRender::Render::Buffer::~Buffer()': the destructor: Python
     never removes a C++ Qt3DRender::Render::Buffer.
   - Qt's 'std::vector<Qt3DCore::QBufferUpdate>
-    &Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives
+    'std::vector<Qt3DCore::QBufferUpdate>', which has no cute class yet.
 
   What to expect
   --------------
@@ -355,11 +355,12 @@ class Buffer(Qt3DRender.Render.BackendNode):
   def pendingBufferUpdates(*__, **_) -> Never:
     """
     Qt's 'std::vector<Qt3DCore::QBufferUpdate>
-    &Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives
+    'std::vector<Qt3DCore::QBufferUpdate>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Buffer.pendingBufferUpdates' has no cute "
         "function yet. Qt's 'std::vector<Qt3DCore::QBufferUpdate> "
-        "&Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives a type "
-        "Python has no way to take yet.")
+        "&Qt3DRender::Render::Buffer::pendingBufferUpdates()': gives "
+        "'std::vector<Qt3DCore::QBufferUpdate>', which has no cute class "
+        "yet.")

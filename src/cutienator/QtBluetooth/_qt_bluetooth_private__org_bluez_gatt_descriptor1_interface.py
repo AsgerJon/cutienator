@@ -13,6 +13,7 @@ QtBluetoothPrivate::OrgBluezGattDescriptor1Interface binding of the Qt C++
 #  we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
@@ -117,7 +118,7 @@ class OrgBluezGattDescriptor1Interface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QtBluetoothPrivate32OrgBluezGattDescriptor1Interface19s'
         'taticInterfaceNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

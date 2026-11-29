@@ -79,8 +79,8 @@ class QLabel(QFrame):
   - Qt's 'QTextDocument::ResourceProvider QLabel::resourceProvider() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QLabel::setResourceProvider(const
-    QTextDocument::ResourceProvider &provider)': takes a type Python has no
-    way to hand over yet.
+    QTextDocument::ResourceProvider &provider)': names
+    'QTextDocument::ResourceProvider', which has no cute class yet.
   - Qt's 'const QLabelPrivate *QLabel::d_func() const': takes in Python what
     'QLabelPrivate *QLabel::d_func()' takes.
 
@@ -446,7 +446,7 @@ class QLabel(QFrame):
     return QWidget._cuteAt(address)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QLabel::heightForWidth(int a0) const'.
 
@@ -455,14 +455,14 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QLabel::heightForWidth(int a0) const
     ritual = 'ritual_ZNK6QLabel14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK6QLabel14heightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   def openExternalLinks(self) -> bool:
     """
@@ -529,7 +529,7 @@ class QLabel(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.TextFormat)
-  def setTextFormat(self, a0: Qt.TextFormat) -> None:
+  def setTextFormat(self, format: Qt.TextFormat) -> None:
     """
     Calls Qt's 'void QLabel::setTextFormat(Qt::TextFormat a0)'.
 
@@ -538,16 +538,16 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.TextFormat
+    format : Qt.TextFormat
       Passed on as its number.
     """
     #  void QLabel::setTextFormat(Qt::TextFormat a0)
     self.uglySide.call(
-        'ritual_ZN6QLabel13setTextFormatEN2Qt10TextFormatE', a0.value,
+        'ritual_ZN6QLabel13setTextFormatEN2Qt10TextFormatE', format.value,
     )
 
   @overload(Qt.Alignment)
-  def setAlignment(self, a0: Qt.Alignment) -> None:
+  def setAlignment(self, alignment: Qt.Alignment) -> None:
     """
     Calls Qt's 'void QLabel::setAlignment(Qt::Alignment a0)'.
 
@@ -556,13 +556,13 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number.
     """
     #  void QLabel::setAlignment(Qt::Alignment a0)
     self.uglySide.call(
         'ritual_ZN6QLabel12setAlignmentE6QFlagsIN2Qt13AlignmentFlagEE',
-        a0.value,
+        alignment.value,
     )
 
   @overload(bool)
@@ -582,7 +582,7 @@ class QLabel(QFrame):
     self.uglySide.call('ritual_ZN6QLabel11setWordWrapEb', on)
 
   @overload(int)
-  def setIndent(self, a0: int) -> None:
+  def setIndent(self, indent: int) -> None:
     """
     Calls Qt's 'void QLabel::setIndent(int a0)'.
 
@@ -591,14 +591,14 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    indent : int
       Passed on as it is.
     """
     #  void QLabel::setIndent(int a0)
-    self.uglySide.call('ritual_ZN6QLabel9setIndentEi', a0)
+    self.uglySide.call('ritual_ZN6QLabel9setIndentEi', indent)
 
   @overload(int)
-  def setMargin(self, a0: int) -> None:
+  def setMargin(self, margin: int) -> None:
     """
     Calls Qt's 'void QLabel::setMargin(int a0)'.
 
@@ -607,14 +607,14 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    margin : int
       Passed on as it is.
     """
     #  void QLabel::setMargin(int a0)
-    self.uglySide.call('ritual_ZN6QLabel9setMarginEi', a0)
+    self.uglySide.call('ritual_ZN6QLabel9setMarginEi', margin)
 
   @overload(bool)
-  def setScaledContents(self, a0: bool) -> None:
+  def setScaledContents(self, enable: bool) -> None:
     """
     Calls Qt's 'void QLabel::setScaledContents(bool a0)'.
 
@@ -623,15 +623,15 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QLabel::setScaledContents(bool a0)
-    self.uglySide.call('ritual_ZN6QLabel17setScaledContentsEb', a0)
+    self.uglySide.call('ritual_ZN6QLabel17setScaledContentsEb', enable)
 
   @overload(QWidget)
   @overload(NoneType)
-  def setBuddy(self, a0: Optional[QWidget]) -> None:
+  def setBuddy(self, buddy: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QLabel::setBuddy(QWidget *a0)'.
 
@@ -640,13 +640,13 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    buddy : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QLabel::setBuddy(QWidget *a0)
     self.uglySide.call(
-        'ritual_ZN6QLabel8setBuddyEP7QWidget', self._addressOf(a0),
+        'ritual_ZN6QLabel8setBuddyEP7QWidget', self._addressOf(buddy),
     )
 
   @overload(bool)
@@ -688,7 +688,7 @@ class QLabel(QFrame):
     )
 
   @overload(int, int)
-  def setSelection(self, a0: int, a1: int) -> None:
+  def setSelection(self, start: int, length: int) -> None:
     """
     Calls Qt's 'void QLabel::setSelection(int a0, int a1)'.
 
@@ -697,17 +697,17 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    start : int
       Passed on as it is.
 
-    a1 : int
+    length : int
       Passed on as it is.
     """
     #  void QLabel::setSelection(int a0, int a1)
-    self.uglySide.call('ritual_ZN6QLabel12setSelectionEii', a0, a1)
+    self.uglySide.call('ritual_ZN6QLabel12setSelectionEii', start, length)
 
   @overload(str)
-  def setText(self, a0: str) -> None:
+  def setText(self, text: str) -> None:
     """
     Calls Qt's 'void QLabel::setText(const QString &a0)'.
 
@@ -716,14 +716,14 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QLabel::setText(const QString &a0)
-    self.uglySide.call('ritual_ZN6QLabel7setTextERK7QString', a0)
+    self.uglySide.call('ritual_ZN6QLabel7setTextERK7QString', text)
 
   @overload(QPixmap)
-  def setPixmap(self, a0: QPixmap) -> None:
+  def setPixmap(self, pixmap: QPixmap) -> None:
     """
     Calls Qt's 'void QLabel::setPixmap(const QPixmap &a0)'.
 
@@ -732,17 +732,17 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : QPixmap
+    pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
     """
     #  void QLabel::setPixmap(const QPixmap &a0)
     self.uglySide.call(
-        'ritual_ZN6QLabel9setPixmapERK7QPixmap', self._valueOf(a0),
+        'ritual_ZN6QLabel9setPixmapERK7QPixmap', self._valueOf(pixmap),
     )
 
   @overload(QPicture)
-  def setPicture(self, a0: QPicture) -> None:
+  def setPicture(self, picture: QPicture) -> None:
     """
     Calls Qt's 'void QLabel::setPicture(const QPicture &a0)'.
 
@@ -751,13 +751,13 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : QPicture
+    picture : QPicture
       Passed on as a value: Qt reads the C++ QPicture, which stays Python's
       own.
     """
     #  void QLabel::setPicture(const QPicture &a0)
     self.uglySide.call(
-        'ritual_ZN6QLabel10setPictureERK8QPicture', self._valueOf(a0),
+        'ritual_ZN6QLabel10setPictureERK8QPicture', self._valueOf(picture),
     )
 
   @overload(QMovie)
@@ -781,7 +781,7 @@ class QLabel(QFrame):
     )
 
   @overload(int)
-  def setNum(self, a0: int) -> None:
+  def setNum(self, num: int) -> None:
     """
     Calls Qt's 'void QLabel::setNum(int a0)'.
 
@@ -790,14 +790,14 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    num : int
       Passed on as it is.
     """
     #  void QLabel::setNum(int a0)
-    self.uglySide.call('ritual_ZN6QLabel6setNumEi', a0)
+    self.uglySide.call('ritual_ZN6QLabel6setNumEi', num)
 
   @overload(float)
-  def setNum(self, a0: float) -> None:
+  def setNum(self, num: float) -> None:
     """
     Calls Qt's 'void QLabel::setNum(double a0)'.
 
@@ -806,11 +806,11 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : float
+    num : float
       Passed on as it is.
     """
     #  void QLabel::setNum(double a0)
-    self.uglySide.call('ritual_ZN6QLabel6setNumEd', a0)
+    self.uglySide.call('ritual_ZN6QLabel6setNumEd', num)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1021,7 +1021,7 @@ class QLabel(QFrame):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QLabel::changeEvent(QEvent *a0)'.
 
@@ -1030,7 +1030,7 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1038,7 +1038,7 @@ class QLabel(QFrame):
     ritual = 'ritual_ZN6QLabel11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QLabel11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -1218,10 +1218,11 @@ class QLabel(QFrame):
   def setResourceProvider(*__, **_) -> Never:
     """
     Qt's 'void QLabel::setResourceProvider(const
-    QTextDocument::ResourceProvider &provider)': takes a type Python has no
-    way to hand over yet.
+    QTextDocument::ResourceProvider &provider)': names
+    'QTextDocument::ResourceProvider', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLabel.setResourceProvider' has no cute function yet. Qt's 'void "
         "QLabel::setResourceProvider(const QTextDocument::ResourceProvider "
-        "&provider)': takes a type Python has no way to hand over yet.")
+        "&provider)': names 'QTextDocument::ResourceProvider', which has no "
+        "cute class yet.")

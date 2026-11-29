@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextBlock = WAIT['QTextBlock']
+  QTextBlockGroupPrivate = WAIT['QTextBlockGroupPrivate']
   QTextDocument = WAIT['QTextDocument']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,7 +48,7 @@ class QTextBlockGroup(QTextObject):
   Every function of Qt's QTextBlockGroup that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'blockInserted',
   'blockRemoved', 'blockFormatChanged', 'blockList', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class QTextBlockGroup(QTextObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextBlockGroup::~QTextBlockGroup()': the destructor: Python never
     removes a C++ QTextBlockGroup.
-  - Qt's 'QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p,
-    QTextDocument *doc)': takes a type Python has no way to hand over yet.
   - Qt's 'const QTextBlockGroupPrivate *QTextBlockGroup::d_func() const':
     takes in Python what 'QTextBlockGroupPrivate *QTextBlockGroup::d_func()'
     takes.
@@ -258,6 +257,40 @@ class QTextBlockGroup(QTextObject):
     self._noteCreation(QTextBlockGroup, lambda: Rituals.call(
         'ritual_ZN15QTextBlockGroupC1EP13QTextDocument',
         self._addressOf(doc),
+    ))
+
+  @overload(QTextBlockGroupPrivate, QTextDocument)
+  @overload(QTextBlockGroupPrivate, NoneType)
+  def __init__(
+      self,
+      p: QTextBlockGroupPrivate,
+      doc: Optional[QTextDocument],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p,
+    QTextDocument *doc)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblockgroup.html#QTextBlockGroup
+
+    Parameters
+    ----------
+
+    p : QTextBlockGroupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    doc : Optional[QTextDocument]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTextBlockGroup::QTextBlockGroup(QTextBlockGroupPrivate &p,
+    #      QTextDocument *doc)
+    self._noteCreation(QTextBlockGroup, lambda: Rituals.call(
+        'ritual_ZN15QTextBlockGroupC1ER22QTextBlockGroupPrivateP13QTextDocu'
+        'ment',
+        self._addressOf(p), self._addressOf(doc),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

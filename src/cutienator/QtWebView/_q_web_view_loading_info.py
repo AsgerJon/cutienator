@@ -17,8 +17,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDebug, QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,8 +39,9 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebViewLoadingInfo that has a ritual and that
-  Python can call so far, 4 names in all: 'url', 'status', 'errorString',
-  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'swap', 'url', 'status',
+  'errorString', '__rlshift__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +57,6 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebViewLoadingInfo::~QWebViewLoadingInfo()': the destructor:
     Python removes its C++ QWebViewLoadingInfo by it, and has no other use
     for it.
-  - Qt's 'void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -78,9 +75,6 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebViewLoadingInfo back gives a copy the ritual made
     for Python, in a new cute QWebViewLoadingInfo.
-  - Each name of Qt's QWebViewLoadingInfo that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QWebViewLoadingInfo, each a class in here as
@@ -328,13 +322,21 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QWebViewLoadingInfo) -> None:
     """
-    Qt's 'void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebviewloadinginfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebViewLoadingInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWebViewLoadingInfo.swap' has no cute function yet. Qt's 'void "
-        "QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)
+    self.uglySide.call(
+        'ritual_ZN19QWebViewLoadingInfo4swapERS_', self._addressOf(other),
+    )

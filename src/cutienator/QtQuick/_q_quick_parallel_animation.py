@@ -63,7 +63,8 @@ class QQuickParallelAnimation(QQuickAnimationGroup):
   - Qt's 'QAbstractAnimationJob
     *QQuickParallelAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -141,6 +142,12 @@ class QQuickParallelAnimation(QQuickAnimationGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickParallelAnimation'
+
+  #  What C++ makes a QQuickParallelAnimation of, unasked, where a
+  #  QQuickParallelAnimation is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickParallelAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickParallelAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

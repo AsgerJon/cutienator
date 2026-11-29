@@ -106,6 +106,12 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGTextureReader'
 
+  #  What C++ makes a QSGTextureReader of, unasked, where a QSGTextureReader
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSGTextureReader is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QIODevice',)
+
   #  Qt's '~QSGTextureReader()'. Naming it makes this a value class: Python
   #  owns every C++ QSGTextureReader behind a cute one, and removes it by
   #  this ritual.

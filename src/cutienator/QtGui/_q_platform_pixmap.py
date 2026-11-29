@@ -53,23 +53,20 @@ class QPlatformPixmap(QSharedData):
   -----------
 
   Every function of Qt's QPlatformPixmap that has a ritual and that Python
-  can call so far, 31 names in all: 'createCompatiblePlatformPixmap',
-  'resize', 'fromImage', 'fromImageReader', 'fromFile', 'copy', 'scroll',
-  'metric', 'fill', 'mask', 'setMask', 'hasAlphaChannel', 'transformed',
-  'toImage', 'paintEngine', 'serialNumber', 'pixelType', 'classId',
-  'devicePixelRatio', 'setDevicePixelRatio', 'buffer', 'width', 'height',
-  'colorCount', 'depth', 'isNull', 'cacheKey', 'create', 'setSerialNumber',
-  'setDetachNumber', 'callDestructionHooks'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 32 names in all: 'createCompatiblePlatformPixmap',
+  'resize', 'fromImage', 'fromImageInPlace', 'fromImageReader', 'fromFile',
+  'copy', 'scroll', 'metric', 'fill', 'mask', 'setMask', 'hasAlphaChannel',
+  'transformed', 'toImage', 'paintEngine', 'serialNumber', 'pixelType',
+  'classId', 'devicePixelRatio', 'setDevicePixelRatio', 'buffer', 'width',
+  'height', 'colorCount', 'depth', 'isNull', 'cacheKey', 'create',
+  'setSerialNumber', 'setDetachNumber', 'callDestructionHooks'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPlatformPixmap::~QPlatformPixmap()': the destructor: Python never
     removes a C++ QPlatformPixmap.
-  - Qt's 'void QPlatformPixmap::fromImageInPlace(QImage &image,
-    Qt::ImageConversionFlags flags)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
     char *format, Qt::ImageConversionFlags flags)': names 'uchar', which has
     no cute class yet.
@@ -86,8 +83,8 @@ class QPlatformPixmap(QSharedData):
     is as in C++.
   - Python never removes the C++ QPlatformPixmap.
   - Each name of Qt's QPlatformPixmap that has no cute function yet,
-    'fromData', 'fromImageInPlace', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromData', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformPixmap, each a class in here as in
@@ -805,6 +802,37 @@ class QPlatformPixmap(QSharedData):
         self._valueOf(image), flags.value,
     )
 
+  @overload(QImage, Qt.ImageConversionFlags)
+  def fromImageInPlace(
+      self,
+      image: QImage,
+      flags: Qt.ImageConversionFlags,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformPixmap::fromImageInPlace(QImage &image,
+    Qt::ImageConversionFlags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformpixmap.html#fromImageInPlace
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number.
+    """
+    #  void QPlatformPixmap::fromImageInPlace(QImage &image,
+    #      Qt::ImageConversionFlags flags)
+    self.uglySide.call(
+        'ritual_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt1'
+        '9ImageConversionFlagEE',
+        self._addressOf(image), flags.value,
+    )
+
   @overload(QImageReader, Qt.ImageConversionFlags)
   @overload(NoneType, Qt.ImageConversionFlags)
   def fromImageReader(
@@ -988,16 +1016,3 @@ class QPlatformPixmap(QSharedData):
         "QPlatformPixmap::fromData(const uchar *buffer, uint len, const "
         "char *format, Qt::ImageConversionFlags flags)': names 'uchar', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def fromImageInPlace(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformPixmap::fromImageInPlace(QImage &image,
-    Qt::ImageConversionFlags flags)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformPixmap.fromImageInPlace' has no cute function yet. Qt's "
-        "'void QPlatformPixmap::fromImageInPlace(QImage &image, "
-        "Qt::ImageConversionFlags flags)': takes a type Python has no way "
-        "to hand over yet.")

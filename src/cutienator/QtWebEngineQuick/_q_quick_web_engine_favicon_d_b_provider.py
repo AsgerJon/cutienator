@@ -152,7 +152,7 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
 
   @staticmethod
   @overload(QUrl)
-  def faviconProviderUrl(a0: QUrl) -> QUrl:
+  def faviconProviderUrl(url: QUrl) -> QUrl:
     """
     Calls Qt's 'QUrl
     QQuickWebEngineFaviconDBProvider::faviconProviderUrl(const QUrl &a0)'.
@@ -163,7 +163,7 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -177,7 +177,7 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     address = Rituals.call(
         'ritual_ZN32QQuickWebEngineFaviconDBProvider18faviconProviderUrlERK'
         '4QUrl',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(url),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)

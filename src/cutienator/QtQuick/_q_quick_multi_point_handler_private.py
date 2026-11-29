@@ -22,8 +22,9 @@ from ..occult import Rituals
 from . import QQuickPointerDeviceHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QMetaProperty
   from . import QQuickMultiPointHandler
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,8 +50,9 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
   -----------
 
   Every function of Qt's QQuickMultiPointHandlerPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
-  made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 4 names in all: 'q_func', 'get',
+  'xMetaProperty', 'yMetaProperty'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +65,6 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     *QQuickMultiPointHandlerPrivate::get(const QQuickMultiPointHandler *q)':
     takes in Python what 'QQuickMultiPointHandlerPrivate
     *QQuickMultiPointHandlerPrivate::get(QQuickMultiPointHandler *q)' takes.
-  - Qt's 'QMetaProperty &QQuickMultiPointHandlerPrivate::xMetaProperty()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QMetaProperty &QQuickMultiPointHandlerPrivate::yMetaProperty()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -79,9 +77,6 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickMultiPointHandlerPrivate.
-  - Each name of Qt's QQuickMultiPointHandlerPrivate that has no cute
-    function yet, 'xMetaProperty', 'yMetaProperty', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +143,50 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def xMetaProperty(self) -> Optional[QMetaProperty]:
+    """
+    Calls Qt's 'QMetaProperty
+    &QQuickMultiPointHandlerPrivate::xMetaProperty() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandlerprivate.html#xMetaProperty
+
+    Returns
+    -------
+
+    Optional[QMetaProperty]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QMetaProperty &QQuickMultiPointHandlerPrivate::xMetaProperty() const
+    address = self.uglySide.call(
+        'ritual_ZNK30QQuickMultiPointHandlerPrivate13xMetaPropertyEv',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteAt(address)
+
+  def yMetaProperty(self) -> Optional[QMetaProperty]:
+    """
+    Calls Qt's 'QMetaProperty
+    &QQuickMultiPointHandlerPrivate::yMetaProperty() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandlerprivate.html#yMetaProperty
+
+    Returns
+    -------
+
+    Optional[QMetaProperty]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QMetaProperty &QQuickMultiPointHandlerPrivate::yMetaProperty() const
+    address = self.uglySide.call(
+        'ritual_ZNK30QQuickMultiPointHandlerPrivate13yMetaPropertyEv',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,27 +271,3 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
     )
     from . import QQuickMultiPointHandler
     return QQuickMultiPointHandler._cuteAt(address)
-
-  @staticmethod
-  def xMetaProperty(*__, **_) -> Never:
-    """
-    Qt's 'QMetaProperty &QQuickMultiPointHandlerPrivate::xMetaProperty()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointHandlerPrivate.xMetaProperty' has no cute "
-        "function yet. Qt's 'QMetaProperty "
-        "&QQuickMultiPointHandlerPrivate::xMetaProperty() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def yMetaProperty(*__, **_) -> Never:
-    """
-    Qt's 'QMetaProperty &QQuickMultiPointHandlerPrivate::yMetaProperty()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointHandlerPrivate.yMetaProperty' has no cute "
-        "function yet. Qt's 'QMetaProperty "
-        "&QQuickMultiPointHandlerPrivate::yMetaProperty() const': gives a "
-        "type Python has no way to take yet.")

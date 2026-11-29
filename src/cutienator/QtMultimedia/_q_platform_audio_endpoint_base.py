@@ -328,7 +328,7 @@ class QPlatformAudioEndpointBase(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAudio.Error)
-  def setError(self, a0: QAudio.Error) -> None:
+  def setError(self, err: QAudio.Error) -> None:
     """
     Calls Qt's 'void QPlatformAudioEndpointBase::setError(QAudio::Error a0)'.
 
@@ -338,7 +338,7 @@ class QPlatformAudioEndpointBase(QObject):
     Parameters
     ----------
 
-    a0 : QAudio.Error
+    err : QAudio.Error
       Passed on as its number.
     """
     #  void QPlatformAudioEndpointBase::setError(QAudio::Error a0)
@@ -347,7 +347,7 @@ class QPlatformAudioEndpointBase(QObject):
       ritual = (
           'ritual_own_ZN26QPlatformAudioEndpointBase8setErrorEN6QAudio5Erro'
           'rE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, err.value)
 
   @overload(float)
   def setVolume(self, volume: float) -> None:
@@ -385,8 +385,8 @@ class QPlatformAudioEndpointBase(QObject):
   @overload(QAudioDevice, QAudioFormat, NoneType)
   def __init__(
       self,
-      a0: QAudioDevice,
-      a1: QAudioFormat,
+      device: QAudioDevice,
+      format: QAudioFormat,
       parent: Optional[QObject],
   ) -> None:
     """
@@ -401,11 +401,11 @@ class QPlatformAudioEndpointBase(QObject):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
-    a1 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
@@ -418,7 +418,7 @@ class QPlatformAudioEndpointBase(QObject):
     self._noteCreation(QPlatformAudioEndpointBase, lambda: Rituals.call(
         'ritual_ZN26QPlatformAudioEndpointBaseC1E12QAudioDeviceRK12QAudioFo'
         'rmatP7QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
         'QObject'),
     ))
 
@@ -465,7 +465,7 @@ class QPlatformAudioEndpointBase(QObject):
     )
 
   @overload(QAudio.State)
-  def updateStreamState(self, a0: QAudio.State) -> None:
+  def updateStreamState(self, state: QAudio.State) -> None:
     """
     Calls Qt's 'void
     QPlatformAudioEndpointBase::updateStreamState(QAudio::State a0)'.
@@ -476,14 +476,14 @@ class QPlatformAudioEndpointBase(QObject):
     Parameters
     ----------
 
-    a0 : QAudio.State
+    state : QAudio.State
       Passed on as its number.
     """
     #  void QPlatformAudioEndpointBase::updateStreamState(QAudio::State a0)
     self.uglySide.call(
         'ritual_ZN26QPlatformAudioEndpointBase17updateStreamStateEN6QAudio5'
         'StateE',
-        a0.value,
+        state.value,
     )
 
   def inferState(self) -> None:

@@ -1581,7 +1581,7 @@ class QTabBar(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QTabBar::event(QEvent *a0)'.
 
@@ -1590,7 +1590,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1598,7 +1598,7 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QResizeEvent)
   @overload(NoneType)
@@ -1686,7 +1686,7 @@ class QTabBar(QWidget):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::mousePressEvent(QMouseEvent *a0)'.
 
@@ -1695,7 +1695,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1703,11 +1703,11 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -1716,7 +1716,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1724,11 +1724,11 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -1737,7 +1737,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1745,11 +1745,11 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar17mouseReleaseEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar17mouseReleaseEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseDoubleClickEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::mouseDoubleClickEvent(QMouseEvent *a0)'.
 
@@ -1758,7 +1758,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1766,7 +1766,7 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar21mouseDoubleClickEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar21mouseDoubleClickEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QWheelEvent)
   @overload(NoneType)
@@ -1791,7 +1791,7 @@ class QTabBar(QWidget):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1800,7 +1800,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1808,11 +1808,11 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, event: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QTabBar::changeEvent(QEvent *a0)'.
 
@@ -1821,7 +1821,7 @@ class QTabBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1829,7 +1829,7 @@ class QTabBar(QWidget):
     ritual = 'ritual_ZN7QTabBar11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QTabBar11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QTimerEvent)
   @overload(NoneType)

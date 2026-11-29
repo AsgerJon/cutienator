@@ -56,14 +56,14 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     *Qt3DRender::QAbstractRayCasterPrivate::get(QAbstractRayCaster *obj)'
     takes.
   - Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
-    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': takes a type
-    Python has no way to hand over yet.
+    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
   - Qt's 'QAbstractRayCaster::Hits
     Qt3DRender::QAbstractRayCasterPrivate::pick()': gives a type Python has
     no way to take yet.
   - Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::dispatchHits(const
-    QAbstractRayCaster::Hits &hits)': takes a type Python has no way to hand
-    over yet.
+    QAbstractRayCaster::Hits &hits)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
   - Qt's 'const QAbstractRayCaster
     *Qt3DRender::QAbstractRayCasterPrivate::q_func() const': takes in Python
     what 'QAbstractRayCaster
@@ -252,15 +252,16 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
   def dispatchHits(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::dispatchHits(const
-    QAbstractRayCaster::Hits &hits)': takes a type Python has no way to hand
-    over yet.
+    QAbstractRayCaster::Hits &hits)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAbstractRayCasterPrivate.dispatchHits' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::QAbstractRayCasterPrivate::dispatchHits(const "
-        "QAbstractRayCaster::Hits &hits)': takes a type Python has no way "
-        "to hand over yet.")
+        "QAbstractRayCaster::Hits &hits)': names "
+        "'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class "
+        "yet.")
 
   @staticmethod
   def pick(*__, **_) -> Never:
@@ -279,12 +280,13 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
   def updateHitEntites(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
-    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': takes a type
-    Python has no way to hand over yet.
+    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': names
+    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAbstractRayCasterPrivate.updateHitEntites' has no "
         "cute function yet. Qt's 'void "
         "Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(QAbstractRa"
-        "yCaster::Hits &hits, Qt3DCore::QScene *scene)': takes a type "
-        "Python has no way to hand over yet.")
+        "yCaster::Hits &hits, Qt3DCore::QScene *scene)': names "
+        "'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class "
+        "yet.")

@@ -23,6 +23,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAnimationGroupPrivate = WAIT['QAnimationGroupPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,7 +46,7 @@ class QAnimationGroup(QAbstractAnimation):
   can call so far, 12 names in all: 'metaObject', 'tr', 'animationAt',
   'animationCount', 'indexOfAnimation', 'addAnimation', 'insertAnimation',
   'removeAnimation', 'takeAnimation', 'clear', 'event', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +57,6 @@ class QAnimationGroup(QAbstractAnimation):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAnimationGroup::~QAnimationGroup()': the destructor: Python never
     removes a C++ QAnimationGroup.
-  - Qt's 'QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAnimationGroupPrivate *QAnimationGroup::d_func() const':
     takes in Python what 'QAnimationGroupPrivate *QAnimationGroup::d_func()'
     takes.
@@ -137,6 +136,12 @@ class QAnimationGroup(QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAnimationGroup'
+
+  #  What C++ makes a QAnimationGroup of, unasked, where a QAnimationGroup is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAnimationGroup is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QAnimationGroup Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -275,6 +280,39 @@ class QAnimationGroup(QAbstractAnimation):
     self._noteCreation(QAnimationGroup, lambda: Rituals.call(
         'ritual_ZN15QAnimationGroupC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAnimationGroupPrivate, QObject)
+  @overload(QAnimationGroupPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAnimationGroupPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationgroup.html#QAnimationGroup
+
+    Parameters
+    ----------
+
+    dd : QAnimationGroupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAnimationGroup::QAnimationGroup(QAnimationGroupPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QAnimationGroup, lambda: Rituals.call(
+        'ritual_ZN15QAnimationGroupC1ER22QAnimationGroupPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

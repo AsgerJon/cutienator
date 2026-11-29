@@ -161,9 +161,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        left: QV4.Value,
+        right: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Add::call(ExecutionEngine *a0,
@@ -174,15 +174,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -191,8 +191,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Add4callEPNS_15ExecutionEngineERKNS_5Value'
           'ES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,9 +304,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], int)
     @overload(NoneType, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Value],
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        values: Optional[QV4.Value],
+        length: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -319,15 +319,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Value]
+      values : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : int
+      length : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::ArrayLiteral::call(ExecutionEngine *a0,
@@ -335,7 +335,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime12ArrayLiteral4callEPNS_15ExecutionEngineEP'
           'NS_5ValueEj',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(values), length,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,9 +445,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        lval: QV4.Value,
+        rval: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::As::call(ExecutionEngine *a0,
@@ -458,15 +458,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      lval : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      rval : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -475,8 +475,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime2As4callEPNS_15ExecutionEngineERKNS_5ValueE'
           'S6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(lval),
+          CuteMixin._valueOf(rval),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,7 +582,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::BitAnd::call(const Value &a0,
       const Value &a1)'.
@@ -592,11 +592,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -604,7 +604,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime6BitAnd4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,7 +710,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::BitOr::call(const Value &a0,
       const Value &a1)'.
@@ -720,11 +720,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -732,7 +732,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime5BitOr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -838,7 +838,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::BitXor::call(const Value &a0,
       const Value &a1)'.
@@ -848,11 +848,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -860,7 +860,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime6BitXor4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -974,10 +974,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int, WAIT['QV4.Value'], int)
     @overload(NoneType, int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: Optional[QV4.Value],
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        index: int,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -990,18 +990,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
 
-      a2 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a3 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallGlobalLookup::call(ExecutionEngine
@@ -1009,7 +1009,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime16CallGlobalLookup4callEPNS_15ExecutionEngi'
           'neEjPNS_5ValueEi',
-          CuteMixin._addressOf(a0), a1, CuteMixin._addressOf(a2), a3,
+          CuteMixin._addressOf(engine), index, CuteMixin._addressOf(argv),
+          argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1120,10 +1121,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int, WAIT['QV4.Value'], int)
     @overload(NoneType, int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: Optional[QV4.Value],
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        nameIndex: int,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::CallName::call(ExecutionEngine
@@ -1134,18 +1135,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
 
-      a2 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a3 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallName::call(ExecutionEngine *a0, int
@@ -1153,7 +1154,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime8CallName4callEPNS_15ExecutionEngineEiPNS_5'
           'ValueEi',
-          CuteMixin._addressOf(a0), a1, CuteMixin._addressOf(a2), a3,
+          CuteMixin._addressOf(engine), nameIndex,
+          CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1269,9 +1271,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], int)
     @overload(NoneType, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Value],
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -1284,15 +1286,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue
@@ -1301,7 +1303,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime22CallPossiblyDirectEval4callEPNS_15Executi'
           'onEngineEPNS_5ValueEi',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1419,11 +1421,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], int, WAIT['QV4.Value'], int)
     @overload(NoneType, WAIT['QV4.Value'], int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: int,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        baseRef: QV4.Value,
+        nameIndex: int,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -1436,22 +1438,22 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      baseRef : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      nameIndex : int
         Passed on as it is.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallProperty::call(ExecutionEngine *a0,
@@ -1459,8 +1461,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime12CallProperty4callEPNS_15ExecutionEngineER'
           'KNS_5ValueEiPS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-          CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(baseRef),
+          nameIndex, CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1579,11 +1581,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], int, WAIT['QV4.Value'], int)
     @overload(NoneType, WAIT['QV4.Value'], int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: int,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        base: QV4.Value,
+        index: int,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -1596,22 +1598,22 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      index : int
         Passed on as it is.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallPropertyLookup::call(ExecutionEngine
@@ -1619,8 +1621,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime18CallPropertyLookup4callEPNS_15ExecutionEn'
           'gineERKNS_5ValueEjPS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-          CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(base), index,
+          CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1736,10 +1738,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int, WAIT['QV4.Value'], int)
     @overload(NoneType, int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: Optional[QV4.Value],
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        index: int,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -1752,18 +1754,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
 
-      a2 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a3 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue
@@ -1772,7 +1774,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime28CallQmlContextPropertyLookup4callEPNS_15E'
           'xecutionEngineEjPNS_5ValueEi',
-          CuteMixin._addressOf(a0), a1, CuteMixin._addressOf(a2), a3,
+          CuteMixin._addressOf(engine), index, CuteMixin._addressOf(argv),
+          argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1888,10 +1891,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], int)
     @overload(NoneType, WAIT['QV4.Value'], NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: Optional[QV4.Value],
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        func: QV4.Value,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::CallValue::call(ExecutionEngine
@@ -1902,19 +1905,19 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      func : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a3 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallValue::call(ExecutionEngine *a0,
@@ -1922,8 +1925,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime9CallValue4callEPNS_15ExecutionEngineERKNS_'
           '5ValueEPS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._addressOf(a2), a3,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(func),
+          CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2046,11 +2049,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        func: QV4.Value,
+        thisObject: QV4.Value,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -2063,23 +2066,23 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      func : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      thisObject : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallWithReceiver::call(ExecutionEngine
@@ -2087,8 +2090,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime16CallWithReceiver4callEPNS_15ExecutionEngi'
           'neERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(func),
+          CuteMixin._valueOf(thisObject), CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2209,11 +2212,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        function: QV4.Value,
+        thisObject: QV4.Value,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -2226,23 +2229,23 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      function : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      thisObject : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::CallWithSpread::call(ExecutionEngine
@@ -2250,8 +2253,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime14CallWithSpread4callEPNS_15ExecutionEngine'
           'ERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
+          CuteMixin._valueOf(thisObject), CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2362,7 +2365,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'])
     @overload(NoneType)
-    def call(a0: Optional[QV4.ExecutionEngine]) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine]) -> None:
       """
       Calls Qt's 'void QV4::Runtime::CloneBlockContext::call(ExecutionEngine
       *a0)'.
@@ -2373,7 +2376,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -2381,7 +2384,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime17CloneBlockContext4callEPNS_15ExecutionEng'
           'ineE',
-          CuteMixin._addressOf(a0),
+          CuteMixin._addressOf(engine),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2489,7 +2492,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], functionId: int) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Closure::call(ExecutionEngine
       *a0, int a1)'.
@@ -2499,18 +2502,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      functionId : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::Closure::call(ExecutionEngine *a0, int
       #      a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime7Closure4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), functionId,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2618,7 +2621,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareEqual::call(const Value &a0,
       const Value &a1)'.
@@ -2629,11 +2632,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -2641,7 +2644,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime12CompareEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2751,7 +2754,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(l: QV4.Value, r: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareGreaterEqual::call(const Value
       &a0, const Value &a1)'.
@@ -2762,11 +2765,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      l : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      r : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -2774,7 +2777,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime19CompareGreaterEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2884,7 +2887,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(l: QV4.Value, r: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareGreaterThan::call(const Value
       &a0, const Value &a1)'.
@@ -2895,11 +2898,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      l : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      r : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -2907,7 +2910,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime18CompareGreaterThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3018,9 +3021,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        left: QV4.Value,
+        right: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareIn::call(ExecutionEngine *a0,
@@ -3031,15 +3034,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3048,8 +3051,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime9CompareIn4callEPNS_15ExecutionEngineERKNS_'
           '5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3163,9 +3166,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        left: QV4.Value,
+        right: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareInstanceof::call(ExecutionEngine
@@ -3177,15 +3180,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3194,8 +3197,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime17CompareInstanceof4callEPNS_15ExecutionEng'
           'ineERKNS_5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3305,7 +3308,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(l: QV4.Value, r: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareLessEqual::call(const Value &a0,
       const Value &a1)'.
@@ -3316,11 +3319,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      l : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      r : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3328,7 +3331,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime16CompareLessEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3437,7 +3440,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(l: QV4.Value, r: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareLessThan::call(const Value &a0,
       const Value &a1)'.
@@ -3448,11 +3451,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      l : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      r : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3460,7 +3463,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime15CompareLessThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(l), CuteMixin._valueOf(r),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3569,7 +3572,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareNotEqual::call(const Value &a0,
       const Value &a1)'.
@@ -3580,11 +3583,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3592,7 +3595,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime15CompareNotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3702,7 +3705,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareStrictEqual::call(const Value
       &a0, const Value &a1)'.
@@ -3713,11 +3716,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3725,7 +3728,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime18CompareStrictEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3835,7 +3838,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::CompareStrictNotEqual::call(const Value
       &a0, const Value &a1)'.
@@ -3846,11 +3849,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -3859,7 +3862,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime21CompareStrictNotEqual4callERKNS_5ValueES4'
           '_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3979,11 +3982,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        function: QV4.Value,
+        newTarget: QV4.Value,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Construct::call(ExecutionEngine
@@ -3994,23 +3997,23 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      function : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      newTarget : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::Construct::call(ExecutionEngine *a0,
@@ -4018,8 +4021,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime9Construct4callEPNS_15ExecutionEngineERKNS_'
           '5ValueES6_PS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
+          CuteMixin._valueOf(newTarget), CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4142,11 +4145,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
-        a4: int,
+        engine: Optional[QV4.ExecutionEngine],
+        function: QV4.Value,
+        newTarget: QV4.Value,
+        argv: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -4159,23 +4162,23 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      function : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      newTarget : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      argv : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a4 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue
@@ -4184,8 +4187,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime19ConstructWithSpread4callEPNS_15ExecutionE'
           'ngineERKNS_5ValueES6_PS4_i',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._addressOf(a3), a4,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(function),
+          CuteMixin._valueOf(newTarget), CuteMixin._addressOf(argv), argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4296,7 +4299,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], t: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::ConvertThisToObject::call(ExecutionEngine *a0, const
@@ -4308,11 +4311,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      t : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -4322,7 +4325,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime19ConvertThisToObject4callEPNS_15ExecutionE'
           'ngineERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(t),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4437,10 +4440,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int, WAIT['QV4.Value'], WAIT['QV4.Value'])
     @overload(NoneType, int, WAIT['QV4.Value'], NoneType)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
+        engine: Optional[QV4.ExecutionEngine],
+        classIndex: int,
+        superClass: QV4.Value,
+        computedNames: Optional[QV4.Value],
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -4453,18 +4456,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      classIndex : int
         Passed on as it is.
 
-      a2 : QV4.Value
+      superClass : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      computedNames : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -4473,8 +4476,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime11CreateClass4callEPNS_15ExecutionEngineEiR'
           'KNS_5ValueEPS4_',
-          CuteMixin._addressOf(a0), a1, CuteMixin._valueOf(a2),
-          CuteMixin._addressOf(a3),
+          CuteMixin._addressOf(engine), classIndex,
+          CuteMixin._valueOf(superClass),
+          CuteMixin._addressOf(computedNames),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4587,7 +4591,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'])
     @overload(NoneType)
-    def call(a0: Optional[QV4.ExecutionEngine]) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine]) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::CreateMappedArgumentsObject::call(ExecutionEngine *a0)'.
@@ -4598,7 +4602,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -4608,7 +4612,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime27CreateMappedArgumentsObject4callEPNS_15Ex'
           'ecutionEngineE',
-          CuteMixin._addressOf(a0),
+          CuteMixin._addressOf(engine),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4721,7 +4725,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], argIndex: int) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::CreateRestParameter::call(ExecutionEngine *a0, int a1)'.
@@ -4732,11 +4736,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      argIndex : int
         Passed on as it is.
       """
       #  ReturnedValue
@@ -4745,7 +4749,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime19CreateRestParameter4callEPNS_15ExecutionE'
           'ngineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), argIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4858,7 +4862,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'])
     @overload(NoneType)
-    def call(a0: Optional[QV4.ExecutionEngine]) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine]) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::CreateUnmappedArgumentsObject::call(ExecutionEngine
@@ -4870,7 +4874,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -4879,7 +4883,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime29CreateUnmappedArgumentsObject4callEPNS_15'
           'ExecutionEngineE',
-          CuteMixin._addressOf(a0),
+          CuteMixin._addressOf(engine),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4990,7 +4994,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int, int)
     @overload(NoneType, int, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int, a2: int) -> None:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        deletable: int,
+        nameIndex: int,
+    ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::DeclareVar::call(ExecutionEngine *a0,
       Bool a1, int a2)'.
@@ -5000,21 +5008,21 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      deletable : int
         Passed on as it is.
 
-      a2 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  void QV4::Runtime::DeclareVar::call(ExecutionEngine *a0, Bool a1,
       #      int a2)
       Rituals.call(
           'ritual_ZN3QV47Runtime10DeclareVar4callEPNS_15ExecutionEngineEji',
-          CuteMixin._addressOf(a0), a1, a2,
+          CuteMixin._addressOf(engine), deletable, nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5126,9 +5134,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Function'], int)
     @overload(NoneType, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Function],
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        function: Optional[QV4.Function],
+        name: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -5140,15 +5148,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Function]
+      function : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : int
+      name : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::DeleteName::call(ExecutionEngine *a0,
@@ -5156,7 +5164,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime10DeleteName4callEPNS_15ExecutionEngineEPNS'
           '_8FunctionEi',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(function), name,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5267,7 +5275,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], nameIndex: int) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::DeleteName_NoThrow::call(ExecutionEngine
       *a0, int a1)'.
@@ -5278,11 +5286,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  Bool QV4::Runtime::DeleteName_NoThrow::call(ExecutionEngine *a0, int
@@ -5290,7 +5298,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime18DeleteName_NoThrow4callEPNS_15ExecutionEn'
           'gineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5410,10 +5418,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Function],
-        a2: QV4.Value,
-        a3: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        function: Optional[QV4.Function],
+        base: QV4.Value,
+        index: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -5426,19 +5434,19 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Function]
+      function : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : QV4.Value
+      index : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -5447,8 +5455,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime14DeleteProperty4callEPNS_15ExecutionEngine'
           'EPNS_8FunctionERKNS_5ValueES8_',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._valueOf(a3),
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(function),
+          CuteMixin._valueOf(base), CuteMixin._valueOf(index),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5564,9 +5572,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        base: QV4.Value,
+        index: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'Bool
@@ -5579,15 +5587,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      index : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -5596,8 +5604,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime22DeleteProperty_NoThrow4callEPNS_15Executi'
           'onEngineERKNS_5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(base),
+          CuteMixin._valueOf(index),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5711,7 +5719,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        iterator: QV4.Value,
+    ) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::DestructureRestElement::call(ExecutionEngine *a0, const
@@ -5723,11 +5734,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      iterator : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -5737,7 +5748,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime22DestructureRestElement4callEPNS_15Executi'
           'onEngineERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5844,7 +5855,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Div::call(const Value &a0,
       const Value &a1)'.
@@ -5854,11 +5865,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -5866,7 +5877,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Div4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5972,7 +5983,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Equal::call(const Value &a0,
       const Value &a1)'.
@@ -5982,11 +5993,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -5994,7 +6005,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime5Equal4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6100,7 +6111,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(base: QV4.Value, exp: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Exp::call(const Value &a0,
       const Value &a1)'.
@@ -6110,11 +6121,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      exp : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -6122,7 +6133,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Exp4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(base), CuteMixin._valueOf(exp),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6232,9 +6243,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'], int)
     @overload(NoneType, WAIT['QV4.Value'], int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        in_: QV4.Value,
+        iterator: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -6247,15 +6258,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      in_ : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      iterator : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::GetIterator::call(ExecutionEngine *a0,
@@ -6263,7 +6274,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime11GetIterator4callEPNS_15ExecutionEngineERK'
           'NS_5ValueEi',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(in_), iterator,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6377,10 +6388,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Function'], WAIT['QV4.Value'], int)
     @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Function],
-        a2: QV4.Value,
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        f: Optional[QV4.Function],
+        base: QV4.Value,
+        index: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::GetLookup::call(ExecutionEngine
@@ -6391,19 +6402,19 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Function]
+      f : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : int
+      index : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::GetLookup::call(ExecutionEngine *a0,
@@ -6411,8 +6422,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime9GetLookup4callEPNS_15ExecutionEngineEPNS_8'
           'FunctionERKNS_5ValueEi',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
-          CuteMixin._valueOf(a2), a3,
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(f),
+          CuteMixin._valueOf(base), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6523,7 +6534,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.Function'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.Function], a1: int) -> int:
+    def call(function: Optional[QV4.Function], index: int) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::GetTemplateObject::call(Function *a0, int a1)'.
@@ -6534,18 +6545,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.Function]
+      function : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::GetTemplateObject::call(Function *a0,
       #      int a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime17GetTemplateObject4callEPNS_8FunctionEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(function), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6653,7 +6664,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::GreaterEqual::call(const Value
       &a0, const Value &a1)'.
@@ -6664,11 +6675,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -6676,7 +6687,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      const Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime12GreaterEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6784,7 +6795,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::GreaterThan::call(const Value
       &a0, const Value &a1)'.
@@ -6795,11 +6806,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -6807,7 +6818,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime11GreaterThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6917,9 +6928,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        left: QV4.Value,
+        right: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::In::call(ExecutionEngine *a0,
@@ -6930,15 +6941,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -6947,8 +6958,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime2In4callEPNS_15ExecutionEngineERKNS_5ValueE'
           'S6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(left),
+          CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7060,9 +7071,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        lval: QV4.Value,
+        rval: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -7074,15 +7085,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      lval : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      rval : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -7091,8 +7102,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime10Instanceof4callEPNS_15ExecutionEngineERKN'
           'S_5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(lval),
+          CuteMixin._valueOf(rval),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7201,7 +7212,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        iterator: QV4.Value,
+    ) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::IteratorClose::call(ExecutionEngine *a0, const Value
@@ -7213,11 +7227,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      iterator : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -7226,7 +7240,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime13IteratorClose4callEPNS_15ExecutionEngineE'
           'RKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7340,9 +7354,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'], NoneType)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: Optional[QV4.Value],
+        engine: Optional[QV4.ExecutionEngine],
+        iterator: QV4.Value,
+        value: Optional[QV4.Value],
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -7355,15 +7369,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      iterator : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : Optional[QV4.Value]
+      value : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -7372,8 +7386,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime12IteratorNext4callEPNS_15ExecutionEngineER'
           'KNS_5ValueEPS4_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._addressOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(iterator),
+          CuteMixin._addressOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7498,10 +7512,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: Optional[QV4.Value],
+        engine: Optional[QV4.ExecutionEngine],
+        received: QV4.Value,
+        iterator: QV4.Value,
+        object: Optional[QV4.Value],
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -7514,19 +7528,19 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      received : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      iterator : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : Optional[QV4.Value]
+      object : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -7536,8 +7550,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime24IteratorNextForYieldStar4callEPNS_15Execu'
           'tionEngineERKNS_5ValueES6_PS4_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._addressOf(a3),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(received),
+          CuteMixin._valueOf(iterator), CuteMixin._addressOf(object),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7645,7 +7659,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::LessEqual::call(const Value
       &a0, const Value &a1)'.
@@ -7655,11 +7669,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -7667,7 +7681,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime9LessEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7774,7 +7788,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::LessThan::call(const Value &a0,
       const Value &a1)'.
@@ -7784,11 +7798,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -7796,7 +7810,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime8LessThan4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7908,9 +7922,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        object: QV4.Value,
+        index: QV4.Value,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -7923,15 +7937,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      object : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      index : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -7940,8 +7954,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime11LoadElement4callEPNS_15ExecutionEngineERK'
           'NS_5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
+          CuteMixin._valueOf(index),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8055,9 +8069,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.Function'], int)
     @overload(NoneType, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: Optional[QV4.Function],
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        f: Optional[QV4.Function],
+        index: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -8070,15 +8084,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : Optional[QV4.Function]
+      f : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a2 : int
+      index : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::LoadGlobalLookup::call(ExecutionEngine
@@ -8086,7 +8100,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime16LoadGlobalLookup4callEPNS_15ExecutionEngi'
           'neEPNS_8FunctionEi',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._addressOf(f), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8194,7 +8208,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], nameIndex: int) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::LoadName::call(ExecutionEngine
       *a0, int a1)'.
@@ -8204,18 +8218,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::LoadName::call(ExecutionEngine *a0, int
       #      a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime8LoadName4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8325,9 +8339,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'], int)
     @overload(NoneType, WAIT['QV4.Value'], int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: int,
+        engine: Optional[QV4.ExecutionEngine],
+        object: QV4.Value,
+        nameIndex: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -8340,15 +8354,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      object : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::LoadProperty::call(ExecutionEngine *a0,
@@ -8356,7 +8370,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime12LoadProperty4callEPNS_15ExecutionEngineER'
           'KNS_5ValueEi',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
+          nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8469,7 +8484,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], index: int) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::LoadQmlContextPropertyLookup::call(ExecutionEngine *a0,
@@ -8481,11 +8496,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
       """
       #  ReturnedValue
@@ -8494,7 +8509,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookup4callEPNS_15E'
           'xecutionEngineEj',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8607,7 +8622,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], t: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::LoadSuperConstructor::call(ExecutionEngine *a0, const
@@ -8619,11 +8634,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      t : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -8633,7 +8648,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime20LoadSuperConstructor4callEPNS_15Execution'
           'EngineERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(t),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8744,7 +8759,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        property: QV4.Value,
+    ) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::LoadSuperProperty::call(ExecutionEngine *a0, const Value
@@ -8756,11 +8774,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      property : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -8769,7 +8787,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime17LoadSuperProperty4callEPNS_15ExecutionEng'
           'ineERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(property),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9000,7 +9018,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Mod::call(const Value &a0,
       const Value &a1)'.
@@ -9010,11 +9028,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -9022,7 +9040,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Mod4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9128,7 +9146,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Mul::call(const Value &a0,
       const Value &a1)'.
@@ -9138,11 +9156,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -9150,7 +9168,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Mul4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9257,7 +9275,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::NotEqual::call(const Value &a0,
       const Value &a1)'.
@@ -9267,11 +9285,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -9279,7 +9297,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime8NotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9391,10 +9409,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, int, WAIT['QV4.Value'], int)
     @overload(NoneType, int, NoneType, int)
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: Optional[QV4.Value],
-        a3: int,
+        engine: Optional[QV4.ExecutionEngine],
+        classId: int,
+        args: Optional[QV4.Value],
+        argc: int,
     ) -> int:
       """
       Calls Qt's 'ReturnedValue
@@ -9407,18 +9425,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      classId : int
         Passed on as it is.
 
-      a2 : Optional[QV4.Value]
+      args : Optional[QV4.Value]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a3 : int
+      argc : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::ObjectLiteral::call(ExecutionEngine *a0,
@@ -9426,7 +9444,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime13ObjectLiteral4callEPNS_15ExecutionEngineE'
           'iPNS_5ValueEi',
-          CuteMixin._addressOf(a0), a1, CuteMixin._addressOf(a2), a3,
+          CuteMixin._addressOf(engine), classId, CuteMixin._addressOf(args),
+          argc,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9537,7 +9556,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'])
     @overload(NoneType)
-    def call(a0: Optional[QV4.ExecutionEngine]) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine]) -> None:
       """
       Calls Qt's 'void QV4::Runtime::PopScriptContext::call(ExecutionEngine
       *a0)'.
@@ -9548,7 +9567,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -9556,7 +9575,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime16PopScriptContext4callEPNS_15ExecutionEngi'
           'neE',
-          CuteMixin._addressOf(a0),
+          CuteMixin._addressOf(engine),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9667,7 +9686,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine], index: int) -> None:
       """
       Calls Qt's 'void QV4::Runtime::PushBlockContext::call(ExecutionEngine
       *a0, int a1)'.
@@ -9678,11 +9697,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
       """
       #  void QV4::Runtime::PushBlockContext::call(ExecutionEngine *a0, int
@@ -9690,7 +9709,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime16PushBlockContext4callEPNS_15ExecutionEngi'
           'neEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9800,7 +9819,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.JSTypesStackFrame'])
     @overload(NoneType)
-    def call(a0: Optional[QV4.JSTypesStackFrame]) -> None:
+    def call(frame: Optional[QV4.JSTypesStackFrame]) -> None:
       """
       Calls Qt's 'void QV4::Runtime::PushCallContext::call(JSTypesStackFrame
       *a0)'.
@@ -9811,7 +9830,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.JSTypesStackFrame]
+      frame : Optional[QV4.JSTypesStackFrame]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -9819,7 +9838,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime15PushCallContext4callEPNS_17JSTypesStackFr'
           'ameE',
-          CuteMixin._addressOf(a0),
+          CuteMixin._addressOf(frame),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9930,7 +9949,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int, int)
     @overload(NoneType, int, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int, a2: int) -> None:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        blockIndex: int,
+        exceptionVarNameIndex: int,
+    ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::PushCatchContext::call(ExecutionEngine
       *a0, int a1, int a2)'.
@@ -9941,14 +9964,14 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      blockIndex : int
         Passed on as it is.
 
-      a2 : int
+      exceptionVarNameIndex : int
         Passed on as it is.
       """
       #  void QV4::Runtime::PushCatchContext::call(ExecutionEngine *a0, int
@@ -9956,7 +9979,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime16PushCatchContext4callEPNS_15ExecutionEngi'
           'neEii',
-          CuteMixin._addressOf(a0), a1, a2,
+          CuteMixin._addressOf(engine), blockIndex, exceptionVarNameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10067,7 +10090,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine], index: int) -> None:
       """
       Calls Qt's 'void QV4::Runtime::PushScriptContext::call(ExecutionEngine
       *a0, int a1)'.
@@ -10078,11 +10101,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      index : int
         Passed on as it is.
       """
       #  void QV4::Runtime::PushScriptContext::call(ExecutionEngine *a0, int
@@ -10090,7 +10113,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime17PushScriptContext4callEPNS_15ExecutionEng'
           'ineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), index,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10200,7 +10223,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], acc: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::PushWithContext::call(ExecutionEngine *a0, const Value
@@ -10212,11 +10235,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      acc : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -10225,7 +10248,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime15PushWithContext4callEPNS_15ExecutionEngin'
           'eERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(acc),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10334,7 +10357,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], id: int) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::RegexpLiteral::call(ExecutionEngine *a0, int a1)'.
@@ -10345,11 +10368,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      id : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::RegexpLiteral::call(ExecutionEngine *a0,
@@ -10357,7 +10380,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime13RegexpLiteral4callEPNS_15ExecutionEngineE'
           'i',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), id,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10470,10 +10493,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], int, WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.Function],
-        a1: QV4.Value,
-        a2: int,
-        a3: QV4.Value,
+        f: Optional[QV4.Function],
+        base: QV4.Value,
+        index: int,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::SetLookupSloppy::call(Function *a0,
@@ -10485,18 +10508,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.Function]
+      f : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      index : int
         Passed on as it is.
 
-      a3 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -10505,8 +10528,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime15SetLookupSloppy4callEPNS_8FunctionERKNS_5'
           'ValueEiS6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-          CuteMixin._valueOf(a3),
+          CuteMixin._addressOf(f), CuteMixin._valueOf(base), index,
+          CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10619,10 +10642,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], int, WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.Function],
-        a1: QV4.Value,
-        a2: int,
-        a3: QV4.Value,
+        f: Optional[QV4.Function],
+        base: QV4.Value,
+        index: int,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::SetLookupStrict::call(Function *a0,
@@ -10634,18 +10657,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.Function]
+      f : Optional[QV4.Function]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      base : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      index : int
         Passed on as it is.
 
-      a3 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -10654,8 +10677,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime15SetLookupStrict4callEPNS_8FunctionERKNS_5'
           'ValueEiS6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-          CuteMixin._valueOf(a3),
+          CuteMixin._addressOf(f), CuteMixin._valueOf(base), index,
+          CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10761,7 +10784,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Shl::call(const Value &a0,
       const Value &a1)'.
@@ -10771,11 +10794,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -10783,7 +10806,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Shl4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10889,7 +10912,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Shr::call(const Value &a0,
       const Value &a1)'.
@@ -10899,11 +10922,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -10911,7 +10934,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Shr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11128,10 +11151,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], WAIT['QV4.Value'],
     )
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
-        a3: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        object: QV4.Value,
+        index: QV4.Value,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::StoreElement::call(ExecutionEngine *a0,
@@ -11143,19 +11166,19 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      object : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      index : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a3 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11164,8 +11187,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime12StoreElement4callEPNS_15ExecutionEngineER'
           'KNS_5ValueES6_S6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2), CuteMixin._valueOf(a3),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
+          CuteMixin._valueOf(index), CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11276,9 +11299,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(WAIT['QV4.ExecutionEngine'], int, WAIT['QV4.Value'])
     @overload(NoneType, int, WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        nameIndex: int,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::StoreNameSloppy::call(ExecutionEngine
@@ -11290,14 +11313,14 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
 
-      a2 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11306,7 +11329,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime15StoreNameSloppy4callEPNS_15ExecutionEngin'
           'eEiRKNS_5ValueE',
-          CuteMixin._addressOf(a0), a1, CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), nameIndex, CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11417,9 +11440,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(WAIT['QV4.ExecutionEngine'], int, WAIT['QV4.Value'])
     @overload(NoneType, int, WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: int,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        nameIndex: int,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::StoreNameStrict::call(ExecutionEngine
@@ -11431,14 +11454,14 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
 
-      a2 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11447,7 +11470,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime15StoreNameStrict4callEPNS_15ExecutionEngin'
           'eEiRKNS_5ValueE',
-          CuteMixin._addressOf(a0), a1, CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), nameIndex, CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11560,10 +11583,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], int, WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: int,
-        a3: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        object: QV4.Value,
+        nameIndex: int,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::StoreProperty::call(ExecutionEngine *a0,
@@ -11575,18 +11598,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      object : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : int
+      nameIndex : int
         Passed on as it is.
 
-      a3 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11595,8 +11618,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime13StoreProperty4callEPNS_15ExecutionEngineE'
           'RKNS_5ValueEiS6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-          CuteMixin._valueOf(a3),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
+          nameIndex, CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11710,9 +11733,9 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     )
     @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
     def call(
-        a0: Optional[QV4.ExecutionEngine],
-        a1: QV4.Value,
-        a2: QV4.Value,
+        engine: Optional[QV4.ExecutionEngine],
+        property: QV4.Value,
+        value: QV4.Value,
     ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::StoreSuperProperty::call(ExecutionEngine
@@ -11724,15 +11747,15 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      property : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a2 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11741,8 +11764,8 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime18StoreSuperProperty4callEPNS_15ExecutionEn'
           'gineERKNS_5ValueES6_',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
-          CuteMixin._valueOf(a2),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(property),
+          CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11850,7 +11873,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::StrictEqual::call(const Value
       &a0, const Value &a1)'.
@@ -11861,11 +11884,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -11873,7 +11896,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime11StrictEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11981,7 +12004,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::StrictNotEqual::call(const
       Value &a0, const Value &a1)'.
@@ -11992,11 +12015,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -12004,7 +12027,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      const Value &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime14StrictNotEqual4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12110,7 +12133,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::Sub::call(const Value &a0,
       const Value &a1)'.
@@ -12120,11 +12143,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -12132,7 +12155,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime3Sub4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12243,7 +12266,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @overload(NoneType, WAIT['QV4.ExecutionEngine'])
     @overload(NoneType, NoneType)
     def call(
-        a0: Optional[QV4.JSTypesStackFrame],
+        frame: Optional[QV4.JSTypesStackFrame],
         engine: Optional[QV4.ExecutionEngine],
     ) -> int:
       """
@@ -12256,7 +12279,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.JSTypesStackFrame]
+      frame : Optional[QV4.JSTypesStackFrame]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
@@ -12269,7 +12292,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime8TailCall4callEPNS_17JSTypesStackFrameEPNS_'
           '15ExecutionEngineE',
-          CuteMixin._addressOf(a0), CuteMixin._addressOf(engine),
+          CuteMixin._addressOf(frame), CuteMixin._addressOf(engine),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12378,7 +12401,10 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> None:
+    def call(
+        engine: Optional[QV4.ExecutionEngine],
+        value: QV4.Value,
+    ) -> None:
       """
       Calls Qt's 'void QV4::Runtime::ThrowException::call(ExecutionEngine
       *a0, const Value &a1)'.
@@ -12389,11 +12415,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -12402,7 +12428,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime14ThrowException4callEPNS_15ExecutionEngine'
           'ERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12515,7 +12541,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine], v: QV4.Value) -> None:
       """
       Calls Qt's 'void
       QV4::Runtime::ThrowOnNullOrUndefined::call(ExecutionEngine *a0, const
@@ -12527,11 +12553,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      v : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -12540,7 +12566,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime22ThrowOnNullOrUndefined4callEPNS_15Executi'
           'onEngineERKNS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(v),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12652,7 +12678,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> None:
+    def call(engine: Optional[QV4.ExecutionEngine], nameIndex: int) -> None:
       """
       Calls Qt's 'void
       QV4::Runtime::ThrowReferenceError::call(ExecutionEngine *a0, int a1)'.
@@ -12663,11 +12689,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  void QV4::Runtime::ThrowReferenceError::call(ExecutionEngine *a0,
@@ -12675,7 +12701,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Rituals.call(
           'ritual_ZN3QV47Runtime19ThrowReferenceError4callEPNS_15ExecutionE'
           'ngineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12782,7 +12808,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'])
-    def call(a0: QV4.Value) -> int:
+    def call(obj: QV4.Value) -> int:
       """
       Calls Qt's 'Bool QV4::Runtime::ToBoolean::call(const Value &a0)'.
 
@@ -12791,14 +12817,14 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      obj : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
       #  Bool QV4::Runtime::ToBoolean::call(const Value &a0)
       return Rituals.call(
           'ritual_ZN3QV47Runtime9ToBoolean4callERKNS_5ValueE',
-          CuteMixin._valueOf(a0),
+          CuteMixin._valueOf(obj),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12906,7 +12932,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(a0: Optional[QV4.ExecutionEngine], v: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::ToNumber::call(ExecutionEngine
       *a0, const Value &a1)'.
@@ -12920,7 +12946,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      v : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -12929,7 +12955,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime8ToNumber4callEPNS_15ExecutionEngineERKNS_5'
           'ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(a0), CuteMixin._valueOf(v),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13037,7 +13063,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], obj: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::ToObject::call(ExecutionEngine
       *a0, const Value &a1)'.
@@ -13047,11 +13073,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      obj : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -13060,7 +13086,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime8ToObject4callEPNS_15ExecutionEngineERKNS_5'
           'ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(obj),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13169,7 +13195,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], int)
     @overload(NoneType, int)
-    def call(a0: Optional[QV4.ExecutionEngine], a1: int) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], nameIndex: int) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::TypeofName::call(ExecutionEngine *a0, int a1)'.
@@ -13179,18 +13205,18 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : int
+      nameIndex : int
         Passed on as it is.
       """
       #  ReturnedValue QV4::Runtime::TypeofName::call(ExecutionEngine *a0,
       #      int a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime10TypeofName4callEPNS_15ExecutionEngineEi',
-          CuteMixin._addressOf(a0), a1,
+          CuteMixin._addressOf(engine), nameIndex,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13299,7 +13325,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
     @staticmethod
     @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
     @overload(NoneType, WAIT['QV4.Value'])
-    def call(a0: Optional[QV4.ExecutionEngine], a1: QV4.Value) -> int:
+    def call(engine: Optional[QV4.ExecutionEngine], value: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue
       QV4::Runtime::TypeofValue::call(ExecutionEngine *a0, const Value &a1)'.
@@ -13310,11 +13336,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Optional[QV4.ExecutionEngine]
+      engine : Optional[QV4.ExecutionEngine]
         Passed on as the address of its C++ object. None is passed on as no
         object.
 
-      a1 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -13323,7 +13349,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       return Rituals.call(
           'ritual_ZN3QV47Runtime11TypeofValue4callEPNS_15ExecutionEngineERK'
           'NS_5ValueE',
-          CuteMixin._addressOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13429,7 +13455,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'])
-    def call(a0: QV4.Value) -> int:
+    def call(value: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::UMinus::call(const Value &a0)'.
 
@@ -13438,14 +13464,14 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      value : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
       #  ReturnedValue QV4::Runtime::UMinus::call(const Value &a0)
       return Rituals.call(
           'ritual_ZN3QV47Runtime6UMinus4callERKNS_5ValueE',
-          CuteMixin._valueOf(a0),
+          CuteMixin._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13551,7 +13577,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
 
     @staticmethod
     @overload(WAIT['QV4.Value'], WAIT['QV4.Value'])
-    def call(a0: QV4.Value, a1: QV4.Value) -> int:
+    def call(left: QV4.Value, right: QV4.Value) -> int:
       """
       Calls Qt's 'ReturnedValue QV4::Runtime::UShr::call(const Value &a0,
       const Value &a1)'.
@@ -13561,11 +13587,11 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QV4.Value
+      left : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
 
-      a1 : QV4.Value
+      right : QV4.Value
         Passed on as a value: Qt reads the C++ QV4::Value, which stays
         Python's own.
       """
@@ -13573,7 +13599,7 @@ class Runtime(CuteMixin, metaclass=MetaCute):
       #      &a1)
       return Rituals.call(
           'ritual_ZN3QV47Runtime4UShr4callERKNS_5ValueES4_',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(a1),
+          CuteMixin._valueOf(left), CuteMixin._valueOf(right),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

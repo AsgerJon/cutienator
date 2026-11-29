@@ -12,6 +12,7 @@ AbstractDomain binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF, QSizeF
   from . import QAbstractAxis
@@ -52,18 +53,19 @@ class AbstractDomain(QObject):
   -----------
 
   Every function of Qt's AbstractDomain that has a ritual and that Python can
-  call so far, 44 names in all: 'metaObject', 'tr', 'setSize', 'size',
+  call so far, 47 names in all: 'metaObject', 'tr', 'setSize', 'size',
   'type', 'setRange', 'setRangeX', 'setRangeY', 'setMinX', 'setMaxX',
   'setMinY', 'setMaxY', 'minX', 'maxX', 'minY', 'maxY', 'spanX', 'spanY',
   'isEmpty', 'blockRangeSignals', 'rangeSignalsBlocked', 'zoomReset',
   'storeZoomReset', 'isZoomed', 'zoomIn', 'zoomOut', 'move',
-  'calculateDomainPoint', 'calculateGeometryPoints', 'attachAxis',
-  'detachAxis', 'niceNumber', 'setReverseX', 'setReverseY', 'isReverseX',
-  'isReverseY', 'updated', 'rangeHorizontalChanged', 'rangeVerticalChanged',
+  'calculateGeometryPoint', 'calculateDomainPoint',
+  'calculateGeometryPoints', 'attachAxis', 'detachAxis', 'looseNiceNumbers',
+  'niceNumber', 'setReverseX', 'setReverseY', 'isReverseX', 'isReverseY',
+  'updated', 'rangeHorizontalChanged', 'rangeVerticalChanged',
   'handleVerticalAxisRangeChanged', 'handleHorizontalAxisRangeChanged',
-  'handleReverseXChanged', 'handleReverseYChanged', 'fixZoomRect'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'handleReverseXChanged', 'handleReverseYChanged', 'adjustLogDomainRanges',
+  'fixZoomRect'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,12 +76,6 @@ class AbstractDomain(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'AbstractDomain::~AbstractDomain()': the destructor: Python never
     removes a C++ AbstractDomain.
-  - Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF
-    &point, bool &ok) const': takes a number to change where it is.
-  - Qt's 'void AbstractDomain::looseNiceNumbers(qreal &min, qreal &max, int
-    &ticksCount)': takes a number to change where it is.
-  - Qt's 'void AbstractDomain::adjustLogDomainRanges(qreal &min, qreal
-    &max)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -110,9 +106,8 @@ class AbstractDomain(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's AbstractDomain that has no cute function yet,
-    '__init__', 'adjustLogDomainRanges', 'calculateGeometryPoint',
-    'looseNiceNumbers', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside AbstractDomain, each a class in here as in
@@ -180,6 +175,53 @@ class AbstractDomain(QObject):
         'ritual_ZN14AbstractDomain2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(float, float, int)
+  def looseNiceNumbers(
+      min: float,
+      max: float,
+      ticksCount: int,
+  ) -> Tuple[float, float, int]:
+    """
+    Calls Qt's 'void AbstractDomain::looseNiceNumbers(qreal &min, qreal &max,
+    int &ticksCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractdomain.html#looseNiceNumbers
+
+    Parameters
+    ----------
+
+    min : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    max : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    ticksCount : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float, int]
+      What Qt left in 'min', 'max' and 'ticksCount', in that order.
+    """
+    #  void AbstractDomain::looseNiceNumbers(qreal &min, qreal &max, int
+    #      &ticksCount)
+    min = ctypes.c_double(min)
+    max = ctypes.c_double(max)
+    ticksCount = ctypes.c_int(ticksCount)
+    Rituals.call(
+        'ritual_ZN14AbstractDomain16looseNiceNumbersERdS0_Ri',
+        ctypes.addressof(min), ctypes.addressof(max),
+        ctypes.addressof(ticksCount),
+    )
+    return min.value, max.value, ticksCount.value
 
   @staticmethod
   @overload(float, bool)
@@ -424,6 +466,48 @@ class AbstractDomain(QObject):
     return self.uglySide.call(
         'ritual_ZNK14AbstractDomain19rangeSignalsBlockedEv',
     )
+
+  @overload(QPointF, bool)
+  def calculateGeometryPoint(
+      self,
+      point: QPointF,
+      ok: bool,
+  ) -> Tuple[QPointF, bool]:
+    """
+    Calls Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF
+    &point, bool &ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractdomain.html#calculateGeometryPoint
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QPointF, bool]
+      A new cute QPointF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QPointF AbstractDomain::calculateGeometryPoint(const QPointF &point,
+    #      bool &ok) const
+    ok = ctypes.c_bool(ok)
+    address = self.uglySide.call(
+        'ritual_ZNK14AbstractDomain22calculateGeometryPointERK7QPointFRb',
+        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
+    )
+    from ..QtCore import QPointF
+    given = QPointF._cuteOwning(address)
+    return given, ok.value
 
   @overload(QPointF)
   def calculateDomainPoint(self, point: QPointF) -> QPointF:
@@ -1052,6 +1136,45 @@ class AbstractDomain(QObject):
         'ritual_ZN14AbstractDomain21handleReverseYChangedEb', reverse,
     )
 
+  @overload(float, float)
+  def adjustLogDomainRanges(
+      self,
+      min: float,
+      max: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void AbstractDomain::adjustLogDomainRanges(qreal &min, qreal
+    &max)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractdomain.html#adjustLogDomainRanges
+
+    Parameters
+    ----------
+
+    min : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    max : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'min' and 'max', in that order.
+    """
+    #  void AbstractDomain::adjustLogDomainRanges(qreal &min, qreal &max)
+    min = ctypes.c_double(min)
+    max = ctypes.c_double(max)
+    self.uglySide.call(
+        'ritual_ZN14AbstractDomain21adjustLogDomainRangesERdS0_',
+        ctypes.addressof(min), ctypes.addressof(max),
+    )
+    return min.value, max.value
+
   @overload(QRectF)
   def fixZoomRect(self, rect: QRectF) -> QRectF:
     """
@@ -1079,36 +1202,3 @@ class AbstractDomain(QObject):
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
-
-  @staticmethod
-  def adjustLogDomainRanges(*__, **_) -> Never:
-    """
-    Qt's 'void AbstractDomain::adjustLogDomainRanges(qreal &min, qreal
-    &max)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'AbstractDomain.adjustLogDomainRanges' has no cute function yet. "
-        "Qt's 'void AbstractDomain::adjustLogDomainRanges(qreal &min, qreal "
-        "&max)': takes a number to change where it is.")
-
-  @staticmethod
-  def calculateGeometryPoint(*__, **_) -> Never:
-    """
-    Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF
-    &point, bool &ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'AbstractDomain.calculateGeometryPoint' has no cute function yet. "
-        "Qt's 'QPointF AbstractDomain::calculateGeometryPoint(const QPointF "
-        "&point, bool &ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def looseNiceNumbers(*__, **_) -> Never:
-    """
-    Qt's 'void AbstractDomain::looseNiceNumbers(qreal &min, qreal &max, int
-    &ticksCount)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'AbstractDomain.looseNiceNumbers' has no cute function yet. Qt's "
-        "'void AbstractDomain::looseNiceNumbers(qreal &min, qreal &max, int "
-        "&ticksCount)': takes a number to change where it is.")

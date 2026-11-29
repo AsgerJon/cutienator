@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -43,14 +44,11 @@ class QScreenOrientationChangeEvent(QEvent):
 
   Every function of Qt's QScreenOrientationChangeEvent that has a ritual and
   that Python can call so far, 3 names in all: 'clone', 'screen',
-  'orientation'. It can be made from Python, in 1 way; see '__init__'.
+  'orientation'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QScreenOrientationChangeEvent::QScreenOrientationChangeEvent(const
-    QScreenOrientationChangeEvent &a0)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QScreenOrientationChangeEvent
     &QScreenOrientationChangeEvent::operator=(const
     QScreenOrientationChangeEvent &other)': assignment: Python binds a name
@@ -186,6 +184,30 @@ class QScreenOrientationChangeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QScreenOrientationChangeEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScreenOrientationChangeEvent::QScreenOrientationChangeEvent(const
+    QScreenOrientationChangeEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscreenorientationchangeevent.html
+
+    Parameters
+    ----------
+
+    a0 : QScreenOrientationChangeEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QScreenOrientationChangeEvent::QScreenOrientationChangeEvent(const
+    #      QScreenOrientationChangeEvent &a0)
+    self._noteCreation(QScreenOrientationChangeEvent, lambda: Rituals.call(
+        'ritual_ZN29QScreenOrientationChangeEventC1ERKS_',
+        self._addressOf(a0),
+    ))
 
   @overload(QScreen, Qt.ScreenOrientation)
   @overload(NoneType, Qt.ScreenOrientation)

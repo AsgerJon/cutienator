@@ -49,18 +49,19 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
     *target, int index, const QQmlRefPointer<QQmlContextData> &ctxt, QObject
     *scope, const QString &expression, const QString &fileName, quint16 line,
     quint16 column, const QString &handlerName, const QString
-    &parameterString)': takes a type Python has no way to hand over yet.
+    &parameterString)': names 'QQmlRefPointer<QQmlContextData>', which has no
+    cute class yet.
   - Qt's 'QQmlBoundSignalExpression::QQmlBoundSignalExpression(const QObject
     *target, int index, const QQmlRefPointer<QQmlContextData> &ctxt, QObject
     *scopeObject, QV4::Function *function, QV4::ExecutionContext *scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlBoundSignalExpression::evaluate(void **a)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QQmlBoundSignalExpression::~QQmlBoundSignalExpression()': the
     destructor: Python never removes a C++ QQmlBoundSignalExpression.
   - Qt's 'void QQmlBoundSignalExpression::init(const
-    QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
 
   What to expect
   --------------
@@ -210,13 +211,13 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
       QObject *target, int index, const QQmlRefPointer<QQmlContextData>
       &ctxt, QObject *scope, const QString &expression, const QString
       &fileName, quint16 line, quint16 column, const QString &handlerName,
-      const QString &parameterString)': takes a type Python has no way to
-      hand over yet.
+      const QString &parameterString)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     - Qt's 'QQmlBoundSignalExpression::QQmlBoundSignalExpression(const
       QObject *target, int index, const QQmlRefPointer<QQmlContextData>
       &ctxt, QObject *scopeObject, QV4::Function *function,
-      QV4::ExecutionContext *scope)': takes a type Python has no way to hand
-      over yet.
+      QV4::ExecutionContext *scope)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlBoundSignalExpression.__init__' has no cute function yet. "
@@ -224,13 +225,13 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
         "QObject *target, int index, const QQmlRefPointer<QQmlContextData> "
         "&ctxt, QObject *scope, const QString &expression, const QString "
         "&fileName, quint16 line, quint16 column, const QString "
-        "&handlerName, const QString &parameterString)': takes a type "
-        "Python has no way to hand over yet. Qt's "
-        "'QQmlBoundSignalExpression::QQmlBoundSignalExpression(const "
+        "&handlerName, const QString &parameterString)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet. "
+        "Qt's 'QQmlBoundSignalExpression::QQmlBoundSignalExpression(const "
         "QObject *target, int index, const QQmlRefPointer<QQmlContextData> "
         "&ctxt, QObject *scopeObject, QV4::Function *function, "
-        "QV4::ExecutionContext *scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QV4::ExecutionContext *scope)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,11 +269,11 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
   def init(*__, **_) -> Never:
     """
     Qt's 'void QQmlBoundSignalExpression::init(const
-    QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlBoundSignalExpression.init' has no cute function yet. Qt's "
         "'void QQmlBoundSignalExpression::init(const "
-        "QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &ctxt, QObject *scope)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")

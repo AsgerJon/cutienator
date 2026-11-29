@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -34,9 +35,10 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRestReply that has a ritual and that Python can
-  call so far, 9 names in all: 'networkReply', 'readBody', 'readText',
-  'isSuccess', 'httpStatus', 'isHttpStatusSuccess', 'hasError', 'error',
-  'errorString'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 10 names in all: 'swap', 'networkReply', 'readBody',
+  'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess', 'hasError',
+  'error', 'errorString'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +49,6 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QRestReply &QRestReply::operator=(QRestReply &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QRestReply::swap(QRestReply &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError
     *error)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, const QRestReply &reply)': an
@@ -70,8 +70,8 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QRestReply.
   - Each name of Qt's QRestReply that has no cute function yet, 'readJson',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +245,25 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QRestReply) -> None:
+    """
+    Calls Qt's 'void QRestReply::swap(QRestReply &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrestreply.html#swap
+
+    Parameters
+    ----------
+
+    other : QRestReply
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QRestReply::swap(QRestReply &other)
+    self.uglySide.call(
+        'ritual_ZN10QRestReply4swapERS_', self._addressOf(other),
+    )
+
   def readBody(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QRestReply::readBody()'.
@@ -287,14 +306,3 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
         "'QRestReply.readJson' has no cute function yet. Qt's "
         "'std::optional<QJsonDocument> QRestReply::readJson(QJsonParseError "
         "*error)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QRestReply::swap(QRestReply &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRestReply.swap' has no cute function yet. Qt's 'void "
-        "QRestReply::swap(QRestReply &other)': takes a type Python has no "
-        "way to hand over yet.")

@@ -17,17 +17,18 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QQsbCollection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QIODevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QIODevice = WAIT['QIODevice']
 
 
 class QQsbIODeviceCollection(QQsbCollection):
@@ -42,22 +43,17 @@ class QQsbIODeviceCollection(QQsbCollection):
   -----------
 
   Every function of Qt's QQsbIODeviceCollection that has a ritual and that
-  Python can call so far, 4 names in all: 'map', 'unmap', 'addEntry',
-  'dumpInfo'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'map', 'unmap', 'addEntry',
+  'extractEntry', 'dumpInfo'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQsbIODeviceCollection::QQsbIODeviceCollection(QIODevice &dev)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QQsbIODeviceCollection::~QQsbIODeviceCollection()': the destructor:
     Python never removes a C++ QQsbIODeviceCollection.
   - Qt's 'EntryMap QQsbIODeviceCollection::availableEntries() const': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QQsbIODeviceCollection::extractEntry(Entry entry, EntryDesc
-    &entryDesc)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQsbIODeviceCollection::dumpInfo(QIODevice &device)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -156,6 +152,29 @@ class QQsbIODeviceCollection(QQsbCollection):
         'ritual_ZN22QQsbIODeviceCollectionC1ERK7QString', filePath,
     ))
 
+  @overload(QIODevice)
+  def __init__(self, dev: QIODevice) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQsbIODeviceCollection::QQsbIODeviceCollection(QIODevice &dev)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbiodevicecollection.html#QQsbIODeviceCollection
+
+    Parameters
+    ----------
+
+    dev : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQsbIODeviceCollection::QQsbIODeviceCollection(QIODevice &dev)
+    self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.call(
+        'ritual_ZN22QQsbIODeviceCollectionC1ER9QIODevice',
+        self._addressOf(dev),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,6 +267,38 @@ class QQsbIODeviceCollection(QQsbCollection):
     )
     return QQsbCollection.Entry._cuteOwning(address)
 
+  @overload(QQsbCollection.Entry, QQsbCollection.EntryDesc)
+  def extractEntry(
+      self,
+      entry: QQsbCollection.Entry,
+      entryDesc: QQsbCollection.EntryDesc,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQsbIODeviceCollection::extractEntry(Entry entry,
+    EntryDesc &entryDesc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbiodevicecollection.html#extractEntry
+
+    Parameters
+    ----------
+
+    entry : QQsbCollection.Entry
+      Passed on as a value: Qt reads the C++ QQsbCollection::Entry, which
+      stays Python's own.
+
+    entryDesc : QQsbCollection.EntryDesc
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQsbIODeviceCollection::extractEntry(Entry entry, EntryDesc
+    #      &entryDesc)
+    return self.uglySide.call(
+        'ritual_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbCollection5'
+        'EntryERNS0_9EntryDescE',
+        self._valueOf(entry), self._addressOf(entryDesc),
+    )
+
   @overload()
   def dumpInfo(self) -> None:
     """
@@ -278,4 +329,26 @@ class QQsbIODeviceCollection(QQsbCollection):
     #  void QQsbIODeviceCollection::dumpInfo(const QString &device)
     Rituals.call(
         'ritual_ZN22QQsbIODeviceCollection8dumpInfoERK7QString', device,
+    )
+
+  @staticmethod
+  @overload(QIODevice)
+  def dumpInfo(device: QIODevice) -> None:
+    """
+    Calls Qt's 'void QQsbIODeviceCollection::dumpInfo(QIODevice &device)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbiodevicecollection.html#dumpInfo
+
+    Parameters
+    ----------
+
+    device : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQsbIODeviceCollection::dumpInfo(QIODevice &device)
+    Rituals.call(
+        'ritual_ZN22QQsbIODeviceCollection8dumpInfoER9QIODevice',
+        CuteMixin._addressOf(device),
     )

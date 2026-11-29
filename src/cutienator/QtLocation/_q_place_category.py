@@ -18,8 +18,6 @@ from ..QtCore import QList
 from . import QLocation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QPlaceIcon
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,7 +39,7 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceCategory that has a ritual and that Python can
-  call so far, 12 names in all: '__eq__', '__ne__', 'categoryId',
+  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'categoryId',
   'setCategoryId', 'name', 'setName', 'visibility', 'setVisibility', 'icon',
   'setIcon', 'isEmpty', 'isEqual'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -57,8 +55,6 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceCategory &QPlaceCategory::operator=(QPlaceCategory &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceCategory::swap(QPlaceCategory &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -72,9 +68,6 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceCategory back gives a copy the ritual made for
     Python, in a new cute QPlaceCategory.
-  - Each name of Qt's QPlaceCategory that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,16 +398,24 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPlaceCategory) -> None:
     """
-    Qt's 'void QPlaceCategory::swap(QPlaceCategory &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QPlaceCategory::swap(QPlaceCategory &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacecategory.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPlaceCategory.swap' has no cute function yet. Qt's 'void "
-        "QPlaceCategory::swap(QPlaceCategory &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QPlaceCategory::swap(QPlaceCategory &other)
+    self.uglySide.call(
+        'ritual_ZN14QPlaceCategory4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QPlaceCategory>': the list of QPlaceCategory, which

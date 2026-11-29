@@ -24,7 +24,7 @@ from ..QtCore import QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QMimeData, QVariant
+  from ..QtCore import QMetaObject, QMimeData, QObjectPrivate, QVariant
   from . import QInputMethodEvent, QKeyEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -33,6 +33,7 @@ else:
   QInputMethodEvent = WAIT['QInputMethodEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QMimeData = WAIT['QMimeData']
+  QObjectPrivate = WAIT['QObjectPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,7 +54,7 @@ class QInputControl(QObject):
   Every function of Qt's QInputControl that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'isAcceptableInput',
   'isCommonTextEditShortcut', 'selectionWrapper', 'mimeDataForInputEvent'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QInputControl(QObject):
     inner workings.
   - Qt's 'int QInputControl::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QInputControl::QInputControl(Type type, QObjectPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -338,6 +337,43 @@ class QInputControl(QObject):
     self._noteCreation(QInputControl, lambda: Rituals.call(
         'ritual_ZN13QInputControlC1ENS_4TypeEP7QObject',
         type.value, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(Type, QObjectPrivate)
+  @overload(Type, QObjectPrivate, QObject)
+  @overload(Type, QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      type: Type,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QInputControl::QInputControl(Type type,
+    QObjectPrivate &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputcontrol.html#QInputControl
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QInputControl::QInputControl(Type type, QObjectPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QInputControl, lambda: Rituals.call(
+        'ritual_ZN13QInputControlC1ENS_4TypeER14QObjectPrivateP7QObject',
+        type.value, self._addressOf(dd, 'QObjectPrivate'),
+        self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -47,11 +47,11 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlParser that has a ritual and that Python
-  can call so far, 30 names in all: 'at', 'count', 'last', 'depth',
-  'topMargin', 'bottomMargin', 'leftMargin', 'rightMargin', 'topPadding',
-  'bottomPadding', 'leftPadding', 'rightPadding', 'tableCellBorder',
-  'tableCellBorderStyle', 'tableCellBorderBrush', 'dumpHtml',
-  'lookupElement', 'parseEntity', 'newNode', 'parseCloseTag',
+  can call so far, 31 names in all: 'at', '__getitem__', 'count', 'last',
+  'depth', 'topMargin', 'bottomMargin', 'leftMargin', 'rightMargin',
+  'topPadding', 'bottomPadding', 'leftPadding', 'rightPadding',
+  'tableCellBorder', 'tableCellBorderStyle', 'tableCellBorderBrush',
+  'dumpHtml', 'lookupElement', 'parseEntity', 'newNode', 'parseCloseTag',
   'parseExclamationTag', 'parseWord', 'resolveParent', 'resolveNode',
   'parseAttributes', 'eatSpace', 'hasPrefix', 'margin',
   'resolveStyleSheetImports', 'importStyleSheet'. None can be made from
@@ -62,8 +62,6 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QTextHtmlParser::~QTextHtmlParser()': the destructor: Python
     removes its C++ QTextHtmlParser by it, and has no other use for it.
-  - Qt's 'QTextHtmlParserNode &QTextHtmlParser::operator[](int i)': gives a
-    type Python has no way to take yet.
   - Qt's 'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id)
     const': names the enum 'QTextHTMLElements', whose class cannot be named
     here.
@@ -542,6 +540,31 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def __getitem__(self, i: int) -> Optional[QTextHtmlParserNode]:
+    """
+    Calls Qt's 'QTextHtmlParserNode &QTextHtmlParser::operator[](int i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexthtmlparser.html#operator[]
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTextHtmlParserNode]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextHtmlParserNode &QTextHtmlParser::operator[](int i)
+    address = self.uglySide.call('ritual_ZN15QTextHtmlParserixEi', i)
+    from . import QTextHtmlParserNode
+    return QTextHtmlParserNode._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

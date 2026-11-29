@@ -147,6 +147,12 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeGradient'
 
+  #  What C++ makes a QQuickShapeGradient of, unasked, where a
+  #  QQuickShapeGradient is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickShapeGradient is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

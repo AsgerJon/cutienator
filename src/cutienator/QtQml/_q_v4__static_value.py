@@ -464,6 +464,12 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::StaticValue'
 
+  #  What C++ makes a QV4::StaticValue of, unasked, where a QV4::StaticValue
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QV4::StaticValue is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QV4::StaticValue()'. Naming it makes this a value class: Python
   #  owns every C++ QV4::StaticValue behind a cute one, and removes it by
   #  this ritual.

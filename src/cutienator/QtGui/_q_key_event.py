@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,14 +47,12 @@ class QKeyEvent(QInputEvent):
   Every function of Qt's QKeyEvent that has a ritual and that Python can call
   so far, 11 names in all: 'clone', 'key', 'matches', 'modifiers',
   'keyCombination', 'text', 'isAutoRepeat', 'count', 'nativeScanCode',
-  'nativeVirtualKey', 'nativeModifiers'. It can be made from Python, in 2
+  'nativeVirtualKey', 'nativeModifiers'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QKeyEvent::QKeyEvent(const QKeyEvent &a0)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QKeyEvent &QKeyEvent::operator=(const QKeyEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QKeyEvent::~QKeyEvent()': the destructor: Python never removes a
@@ -268,6 +267,26 @@ class QKeyEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QKeyEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QKeyEvent::QKeyEvent(const QKeyEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qkeyevent.html#QKeyEvent
+
+    Parameters
+    ----------
+
+    a0 : QKeyEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QKeyEvent::QKeyEvent(const QKeyEvent &a0)
+    self._noteCreation(QKeyEvent, lambda: Rituals.call(
+        'ritual_ZN9QKeyEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QEvent.Type, int, Qt.KeyboardModifiers)
   @overload(QEvent.Type, int, Qt.KeyboardModifiers, str)

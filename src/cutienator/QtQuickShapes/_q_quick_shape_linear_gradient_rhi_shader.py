@@ -17,8 +17,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick import QSGMaterialShader
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtQuick import QSGMaterial
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGMaterial = WAIT['QSGMaterial']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
@@ -29,16 +44,13 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickShapeLinearGradientRhiShader yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  Every function of Qt's QQuickShapeLinearGradientRhiShader that has a ritual
+  and that Python can call so far, 1 name in all: 'updateUniformData'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QQuickShapeLinearGradientRhiShader::updateUniformData(RenderState &state,
-    QSGMaterial *newMaterial, QSGMaterial *oldMaterial)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void
     QQuickShapeLinearGradientRhiShader::updateSampledImage(RenderState
     &state, int binding, QSGTexture **texture, QSGMaterial *newMaterial,
@@ -69,6 +81,13 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeLinearGradientRhiShader'
+
+  #  What C++ makes a QQuickShapeLinearGradientRhiShader of, unasked, where a
+  #  QQuickShapeLinearGradientRhiShader is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickShapeLinearGradientRhiShader is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
 
   #  Fallback Variables
 
@@ -140,3 +159,45 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, NoneType)
+  @overload(QSGMaterialShader.RenderState, NoneType, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, NoneType, NoneType)
+  def updateUniformData(
+      self,
+      state: QSGMaterialShader.RenderState,
+      newMaterial: Optional[QSGMaterial],
+      oldMaterial: Optional[QSGMaterial],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickShapeLinearGradientRhiShader::updateUniformData(RenderState &state,
+    QSGMaterial *newMaterial, QSGMaterial *oldMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapelineargradientrhishader.html
+
+    Parameters
+    ----------
+
+    state : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    newMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    oldMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QQuickShapeLinearGradientRhiShader::updateUniformData(RenderState
+    #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+    return self.uglySide.call(
+        'ritual_ZN34QQuickShapeLinearGradientRhiShader17updateUniformDataER'
+        'N17QSGMaterialShader11RenderStateEP11QSGMaterialS4_',
+        self._addressOf(state), self._addressOf(newMaterial),
+        self._addressOf(oldMaterial),
+    )

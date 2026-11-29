@@ -128,6 +128,12 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtPrivate::XmlStringRef'
 
+  #  What C++ makes a QtPrivate::XmlStringRef of, unasked, where a
+  #  QtPrivate::XmlStringRef is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QtPrivate::XmlStringRef is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QString',)
+
   #  Qt's '~QtPrivate::XmlStringRef()'. Naming it makes this a value class:
   #  Python owns every C++ QtPrivate::XmlStringRef behind a cute one, and
   #  removes it by this ritual.

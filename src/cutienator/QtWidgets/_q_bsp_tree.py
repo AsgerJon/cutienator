@@ -56,8 +56,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QBspTree::climbTree(const QRect &rect, callback *function,
     QBspTreeData data)': names 'QBspTree::callback', which has no cute class
     yet.
-  - Qt's 'QList<int> &QBspTree::leaf(int i)': gives a type Python has no way
-    to take yet.
+  - Qt's 'QList<int> &QBspTree::leaf(int i)': gives 'QList<int>', which has
+    no cute class yet.
   - Qt's 'void QBspTree::init(const QRect &area, int depth, NodeType type,
     int index)': names the enum 'QBspTree::Node::Type', whose class cannot be
     named here.
@@ -65,10 +65,10 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     QBspTreeData data, int index)': names 'QBspTree::callback', which has no
     cute class yet.
   - Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': takes a type Python has no way to hand over
+    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
     yet.
   - Qt's 'void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': takes a type Python has no way to hand over
+    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
     yet.
   - Qt's 'QBspTree::~QBspTree()': the destructor: Python removes its C++
     QBspTree by it, and has no other use for it.
@@ -139,6 +139,12 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QBspTree::Data'
+
+    #  What C++ makes a QBspTree::Data of, unasked, where a QBspTree::Data is
+    #  taken: the one argument of each constructor Qt does not declare
+    #  'explicit'. A call given one of these where a QBspTree::Data is taken
+    #  makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('int',)
 
     #  Qt's '~QBspTree::Data()'. Naming it makes this a value class: Python
     #  owns every C++ QBspTree::Data behind a cute one, and removes it by
@@ -566,35 +572,35 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   def insert(*__, **_) -> Never:
     """
     Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': takes a type Python has no way to hand over
+    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QBspTree.insert' has no cute function yet. Qt's 'void "
         "QBspTree::insert(QList<int> &leaf, const QRect &area, uint "
-        "visited, QBspTreeData data)': takes a type Python has no way to "
-        "hand over yet.")
+        "visited, QBspTreeData data)': names 'QList<int>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def leaf(*__, **_) -> Never:
     """
-    Qt's 'QList<int> &QBspTree::leaf(int i)': gives a type Python has no way
-    to take yet.
+    Qt's 'QList<int> &QBspTree::leaf(int i)': gives 'QList<int>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QBspTree.leaf' has no cute function yet. Qt's 'QList<int> "
-        "&QBspTree::leaf(int i)': gives a type Python has no way to take "
-        "yet.")
+        "&QBspTree::leaf(int i)': gives 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def remove(*__, **_) -> Never:
     """
     Qt's 'void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': takes a type Python has no way to hand over
+    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QBspTree.remove' has no cute function yet. Qt's 'void "
         "QBspTree::remove(QList<int> &leaf, const QRect &area, uint "
-        "visited, QBspTreeData data)': takes a type Python has no way to "
-        "hand over yet.")
+        "visited, QBspTreeData data)': names 'QList<int>', which has no "
+        "cute class yet.")

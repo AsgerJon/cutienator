@@ -54,7 +54,8 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
   - Qt's 'Qt3DCore::QScene::~QScene()': the destructor: Python never removes
     a C++ Qt3DCore::QScene.
   - Qt's 'QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId>
-    &ids) const': takes a type Python has no way to hand over yet.
+    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
+    yet.
   - Qt's 'QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId id)
     const': gives a type Python has no way to take yet.
 
@@ -109,6 +110,12 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QScene'
+
+  #  What C++ makes a Qt3DCore::QScene of, unasked, where a Qt3DCore::QScene
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a Qt3DCore::QScene is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QAspectEngine',)
 
   #  A C++ Qt3DCore::QScene Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

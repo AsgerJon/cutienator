@@ -314,7 +314,7 @@ class QBoxLayout(QLayout):
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QBoxLayout::heightForWidth(int a0) const'.
 
@@ -323,17 +323,17 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QBoxLayout::heightForWidth(int a0) const
     ritual = 'ritual_ZNK10QBoxLayout14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QBoxLayout14heightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   @overload(int)
-  def minimumHeightForWidth(self, a0: int) -> int:
+  def minimumHeightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QBoxLayout::minimumHeightForWidth(int a0) const'.
 
@@ -343,14 +343,14 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QBoxLayout::minimumHeightForWidth(int a0) const
     ritual = 'ritual_ZNK10QBoxLayout21minimumHeightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QBoxLayout21minimumHeightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   def expandingDirections(self) -> Qt.Orientations:
     """
@@ -372,7 +372,7 @@ class QBoxLayout(QLayout):
     return Qt.Orientations(self.uglySide.call(ritual))
 
   @overload(int)
-  def itemAt(self, a0: int) -> Optional[QLayoutItem]:
+  def itemAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Calls Qt's 'QLayoutItem *QBoxLayout::itemAt(int a0) const'.
 
@@ -381,7 +381,7 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -395,7 +395,7 @@ class QBoxLayout(QLayout):
     ritual = 'ritual_ZNK10QBoxLayout6itemAtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QBoxLayout6itemAtEi'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, index)
     return QLayoutItem._cuteAt(address)
 
   def count(self) -> int:
@@ -415,7 +415,7 @@ class QBoxLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Direction)
-  def setDirection(self, a0: Direction) -> None:
+  def setDirection(self, direction: Direction) -> None:
     """
     Calls Qt's 'void QBoxLayout::setDirection(Direction a0)'.
 
@@ -424,12 +424,13 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Direction
+    direction : Direction
       Passed on as its number.
     """
     #  void QBoxLayout::setDirection(Direction a0)
     self.uglySide.call(
-        'ritual_ZN10QBoxLayout12setDirectionENS_9DirectionE', a0.value,
+        'ritual_ZN10QBoxLayout12setDirectionENS_9DirectionE',
+        direction.value,
     )
 
   @overload(int)
@@ -520,7 +521,7 @@ class QBoxLayout(QLayout):
     )
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, r: QRect) -> None:
     """
     Calls Qt's 'void QBoxLayout::setGeometry(const QRect &a0)'.
 
@@ -529,14 +530,14 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QBoxLayout::setGeometry(const QRect &a0)
     ritual = 'ritual_ZN10QBoxLayout11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QBoxLayout11setGeometryERK5QRect'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(r))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -555,7 +556,7 @@ class QBoxLayout(QLayout):
   @overload(Direction, NoneType)
   def __init__(
       self,
-      a0: Direction,
+      dir: Direction,
       parent: Optional[QWidget] = None,
   ) -> None:
     """
@@ -567,7 +568,7 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Direction
+    dir : Direction
       Passed on as its number.
 
     parent : Optional[QWidget]
@@ -577,7 +578,7 @@ class QBoxLayout(QLayout):
     #  QBoxLayout::QBoxLayout(Direction a0, QWidget *parent)
     self._noteCreation(QBoxLayout, lambda: Rituals.call(
         'ritual_ZN10QBoxLayoutC1ENS_9DirectionEP7QWidget',
-        a0.value, self._addressOf(parent),
+        dir.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,7 +663,7 @@ class QBoxLayout(QLayout):
   @overload(NoneType, int, Qt.Alignment)
   def addWidget(
       self,
-      a0: Optional[QWidget],
+      widget: Optional[QWidget],
       stretch: int = 0,
       alignment: Qt.Alignment = Qt.Alignment(),
   ) -> None:
@@ -675,7 +676,7 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -691,7 +692,7 @@ class QBoxLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN10QBoxLayout9addWidgetEP7QWidgeti6QFlagsIN2Qt13AlignmentF'
         'lagEE',
-        self._addressOf(a0), stretch, alignment.value,
+        self._addressOf(widget), stretch, alignment.value,
     )
 
   @overload(QLayout)
@@ -721,7 +722,7 @@ class QBoxLayout(QLayout):
     )
 
   @overload(int)
-  def addStrut(self, a0: int) -> None:
+  def addStrut(self, size: int) -> None:
     """
     Calls Qt's 'void QBoxLayout::addStrut(int a0)'.
 
@@ -730,15 +731,15 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    size : int
       Passed on as it is.
     """
     #  void QBoxLayout::addStrut(int a0)
-    self.uglySide.call('ritual_ZN10QBoxLayout8addStrutEi', a0)
+    self.uglySide.call('ritual_ZN10QBoxLayout8addStrutEi', size)
 
   @overload(QLayoutItem)
   @overload(NoneType)
-  def addItem(self, a0: Optional[QLayoutItem]) -> None:
+  def addItem(self, item: Optional[QLayoutItem]) -> None:
     """
     Calls Qt's 'void QBoxLayout::addItem(QLayoutItem *a0)'.
 
@@ -747,7 +748,7 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : Optional[QLayoutItem]
+    item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -755,7 +756,7 @@ class QBoxLayout(QLayout):
     ritual = 'ritual_ZN10QBoxLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QBoxLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(a0, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
 
   @overload(int, int)
   def insertSpacing(self, index: int, size: int) -> None:
@@ -910,7 +911,7 @@ class QBoxLayout(QLayout):
 
   @overload(int, QLayoutItem)
   @overload(int, NoneType)
-  def insertItem(self, index: int, a1: Optional[QLayoutItem]) -> None:
+  def insertItem(self, index: int, item: Optional[QLayoutItem]) -> None:
     """
     Calls Qt's 'void QBoxLayout::insertItem(int index, QLayoutItem *a1)'.
 
@@ -922,14 +923,14 @@ class QBoxLayout(QLayout):
     index : int
       Passed on as it is.
 
-    a1 : Optional[QLayoutItem]
+    item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QBoxLayout::insertItem(int index, QLayoutItem *a1)
     self.uglySide.call(
         'ritual_ZN10QBoxLayout10insertItemEiP11QLayoutItem',
-        index, self._addressOf(a1, 'QLayoutItem'),
+        index, self._addressOf(item, 'QLayoutItem'),
     )
 
   def invalidate(self) -> None:
@@ -945,7 +946,7 @@ class QBoxLayout(QLayout):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def takeAt(self, a0: int) -> Optional[QLayoutItem]:
+  def takeAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Calls Qt's 'QLayoutItem *QBoxLayout::takeAt(int a0)'.
 
@@ -954,7 +955,7 @@ class QBoxLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -968,5 +969,5 @@ class QBoxLayout(QLayout):
     ritual = 'ritual_ZN10QBoxLayout6takeAtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QBoxLayout6takeAtEi'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, index)
     return QLayoutItem._cuteAt(address)

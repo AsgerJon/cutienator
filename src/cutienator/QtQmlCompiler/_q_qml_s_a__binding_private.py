@@ -125,7 +125,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QQmlJSMetaPropertyBinding)
-  def createBinding(a0: QQmlJSMetaPropertyBinding) -> QQmlSA.Binding:
+  def createBinding(binding: QQmlJSMetaPropertyBinding) -> QQmlSA.Binding:
     """
     Calls Qt's 'QQmlSA::Binding QQmlSA::BindingPrivate::createBinding(const
     QQmlJSMetaPropertyBinding &a0)'.
@@ -136,7 +136,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSMetaPropertyBinding
+    binding : QQmlJSMetaPropertyBinding
       Passed on as a value: Qt reads the C++ QQmlJSMetaPropertyBinding, which
       stays Python's own.
 
@@ -152,7 +152,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN6QQmlSA14BindingPrivate13createBindingERK25QQmlJSMetaProp'
         'ertyBinding',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(binding),
     )
     return QQmlSA.Binding._cuteOwning(address)
 
@@ -291,7 +291,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlSA.Binding'])
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.Binding]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.Binding]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::BindingPrivate::BindingPrivate(Binding *a0)', which is called at
@@ -303,22 +303,22 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Binding]
+    iface : Optional[QQmlSA.Binding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QQmlSA::BindingPrivate::BindingPrivate(Binding *a0)
     self._noteCreation(BindingPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14BindingPrivateC1EPNS_7BindingE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(WAIT['QQmlSA.Binding'], THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.Binding],
-      a1: BindingPrivate,
+      iface: Optional[QQmlSA.Binding],
+      other: BindingPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -331,11 +331,11 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Binding]
+    iface : Optional[QQmlSA.Binding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : BindingPrivate
+    other : BindingPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::BindingPrivate, which
       stays Python's own.
     """
@@ -343,7 +343,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     #      BindingPrivate &a1)
     self._noteCreation(BindingPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14BindingPrivateC1EPNS_7BindingERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

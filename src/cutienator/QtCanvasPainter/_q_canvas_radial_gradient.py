@@ -44,7 +44,7 @@ class QCanvasRadialGradient(QCanvasGradient):
   -----------
 
   Every function of Qt's QCanvasRadialGradient that has a ritual and that
-  Python can call so far, 10 names in all: 'centerPosition',
+  Python can call so far, 11 names in all: 'swap', 'centerPosition',
   'setCenterPosition', 'innerCenterPosition', 'setInnerCenterPosition',
   'outerCenterPosition', 'setOuterCenterPosition', 'outerRadius',
   'setOuterRadius', 'innerRadius', 'setInnerRadius'. It can be made from
@@ -64,8 +64,6 @@ class QCanvasRadialGradient(QCanvasGradient):
   - Qt's 'QCanvasRadialGradient::~QCanvasRadialGradient()': the destructor:
     Python removes its C++ QCanvasRadialGradient by it, and has no other use
     for it.
-  - Qt's 'void QCanvasRadialGradient::swap(QCanvasRadialGradient &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -630,3 +628,23 @@ class QCanvasRadialGradient(QCanvasGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCanvasRadialGradient) -> None:
+    """
+    Calls Qt's 'void QCanvasRadialGradient::swap(QCanvasRadialGradient
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasradialgradient.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasRadialGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasRadialGradient::swap(QCanvasRadialGradient &other)
+    self.uglySide.call(
+        'ritual_ZN21QCanvasRadialGradient4swapERS_', self._addressOf(other),
+    )

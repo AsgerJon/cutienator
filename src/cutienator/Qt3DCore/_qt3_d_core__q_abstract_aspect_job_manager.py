@@ -57,8 +57,8 @@ class QAbstractAspectJobManager(QObject):
     Qt3DCore::QAbstractAspectJobManager::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void Qt3DCore::QAbstractAspectJobManager::enqueueJobs(const
-    std::vector<QAspectJobPtr> &jobQueue)': takes a type Python has no way to
-    hand over yet.
+    std::vector<QAspectJobPtr> &jobQueue)': names
+    'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class yet.
   - Qt's 'void
     Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFunction
     func, void *arg)': takes a type Python has no way to hand over yet.
@@ -302,15 +302,16 @@ class QAbstractAspectJobManager(QObject):
   def enqueueJobs(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAbstractAspectJobManager::enqueueJobs(const
-    std::vector<QAspectJobPtr> &jobQueue)': takes a type Python has no way to
-    hand over yet.
+    std::vector<QAspectJobPtr> &jobQueue)': names
+    'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspectJobManager.enqueueJobs' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspectJobManager::enqueueJobs(const "
-        "std::vector<QAspectJobPtr> &jobQueue)': takes a type Python has no "
-        "way to hand over yet.")
+        "std::vector<QAspectJobPtr> &jobQueue)': names "
+        "'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def waitForPerThreadFunction(*__, **_) -> Never:

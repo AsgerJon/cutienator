@@ -4,9 +4,12 @@ QByteArray binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost,
+#  save '__bytes__' and the '__init__' of 'bytes', written by hand on
+#  2026-11-29 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +21,7 @@ from ..occult import Rituals
 from . import Qt, QArrayData, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArrayView, QChar
 else:
@@ -46,20 +49,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArray that has a ritual and that Python can
-  call so far, 72 names in all: 'isEmpty', 'resize', 'resizeForOverwrite',
-  'capacity', 'reserve', 'squeeze', 'data', 'constData', 'detach',
-  'isDetached', 'isSharedWith', 'clear', 'indexOf', 'lastIndexOf',
-  'contains', 'count', 'compare', 'left', 'right', 'mid', 'first', 'last',
-  'sliced', 'chopped', 'startsWith', 'endsWith', 'isUpper', 'isLower',
-  'isValidUtf8', 'truncate', 'chop', 'toLower', 'toUpper', 'trimmed',
-  'simplified', '__iadd__', 'repeated', 'toBase64', 'number', 'fromRawData',
-  'fromBase64Encoding', 'fromBase64', 'fromHex', 'begin', 'cbegin',
-  'constBegin', 'end', 'cend', 'constEnd', 'push_back', 'push_front',
-  'shrink_to_fit', 'max_size', 'maxSize', 'size', 'length', 'isNull',
-  'nullTerminated', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'reallocData', 'reallocGrowData', 'expand', 'verify',
-  'toLower_helper', 'toUpper_helper', 'trimmed_helper', 'simplified_helper'.
-  It can be made from Python, in 5 ways; see '__init__'.
+  call so far, 97 names in all: 'swap', 'isEmpty', 'resize',
+  'resizeForOverwrite', 'capacity', 'reserve', 'squeeze', 'data',
+  'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'indexOf',
+  'lastIndexOf', 'contains', 'count', 'compare', 'left', 'right', 'mid',
+  'first', 'last', 'sliced', 'chopped', 'startsWith', 'endsWith', 'isUpper',
+  'isLower', 'isValidUtf8', 'truncate', 'chop', 'slice', 'toLower',
+  'toUpper', 'trimmed', 'simplified', 'prepend', 'append', 'assign',
+  'insert', 'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace',
+  '__iadd__', 'repeated', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
+  'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toBase64',
+  'setNum', 'setRawData', 'number', 'fromRawData', 'fromBase64Encoding',
+  'fromBase64', 'fromHex', 'begin', 'cbegin', 'constBegin', 'end', 'cend',
+  'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'max_size',
+  'maxSize', 'size', 'length', 'isNull', 'nullTerminated', 'nullTerminate',
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'reallocData',
+  'reallocGrowData', 'expand', 'verify', 'sliced_helper', 'toLower_helper',
+  'toUpper_helper', 'trimmed_helper', 'simplified_helper'. It can be made
+  from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +83,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QByteArray &QByteArray::operator=(QByteArray &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QByteArray::swap(QByteArray &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'void QByteArray::resize(qsizetype size, char c)': takes a single
     letter as C has it.
   - Qt's 'QByteArray &QByteArray::fill(char c, qsizetype size)': takes a
@@ -94,13 +99,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     has it.
   - Qt's 'char QByteArray::operator[](qsizetype i) const': gives a single
     letter as C has it.
-  - Qt's 'char &QByteArray::operator[](qsizetype i)': gives a type Python has
-    no way to take yet.
+  - Qt's 'char &QByteArray::operator[](qsizetype i)': gives 'char', which has
+    no cute class yet.
   - Qt's 'char QByteArray::front() const': gives a single letter as C has it.
-  - Qt's 'char &QByteArray::front()': gives a type Python has no way to take
+  - Qt's 'char &QByteArray::front()': gives 'char', which has no cute class
     yet.
   - Qt's 'char QByteArray::back() const': gives a single letter as C has it.
-  - Qt's 'char &QByteArray::back()': gives a type Python has no way to take
+  - Qt's 'char &QByteArray::back()': gives 'char', which has no cute class
     yet.
   - Qt's 'qsizetype QByteArray::indexOf(char c, qsizetype from) const': takes
     a single letter as C has it.
@@ -114,10 +119,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     as C has it.
   - Qt's 'bool QByteArray::endsWith(char c) const': takes a single letter as
     C has it.
-  - Qt's 'QByteArray &QByteArray::slice(qsizetype pos)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::slice(qsizetype pos, qsizetype n)': gives a
-    type Python has no way to take yet.
   - Qt's 'QByteArray QByteArray::leftJustified(qsizetype width, char fill,
     bool truncate) const': takes a single letter as C has it.
   - Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char fill,
@@ -126,88 +127,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     C has it.
   - Qt's 'QByteArray &QByteArray::prepend(qsizetype count, char c)': takes a
     single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::prepend(const char *s)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::prepend(const char *s, qsizetype len)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::prepend(const QByteArray &a)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::prepend(QByteArrayView a)': gives a type
-    Python has no way to take yet.
   - Qt's 'QByteArray &QByteArray::append(char c)': takes a single letter as C
     has it.
   - Qt's 'QByteArray &QByteArray::append(qsizetype count, char c)': takes a
     single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::append(const char *s)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::append(const char *s, qsizetype len)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::append(const QByteArray &a)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::append(QByteArrayView a)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::assign(QByteArrayView v)': gives a type
-    Python has no way to take yet.
   - Qt's 'QByteArray &QByteArray::assign(qsizetype n, char c)': takes a
     single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, QByteArrayView data)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s)': gives
-    a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const QByteArray
-    &data)': gives a type Python has no way to take yet.
   - Qt's 'QByteArray &QByteArray::insert(qsizetype i, qsizetype count, char
     c)': takes a single letter as C has it.
   - Qt's 'QByteArray &QByteArray::insert(qsizetype i, char c)': takes a
     single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s,
-    qsizetype len)': gives a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::remove(qsizetype index, qsizetype len)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::removeAt(qsizetype pos)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::removeFirst()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QByteArray &QByteArray::removeLast()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype len,
-    const char *s, qsizetype alen)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype len,
-    QByteArrayView s)': gives a type Python has no way to take yet.
   - Qt's 'QByteArray &QByteArray::replace(char before, QByteArrayView
     after)': takes a single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::replace(const char *before, qsizetype
-    bsize, const char *after, qsizetype asize)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QByteArray &QByteArray::replace(QByteArrayView before,
-    QByteArrayView after)': gives a type Python has no way to take yet.
   - Qt's 'QByteArray &QByteArray::replace(char before, char after)': takes a
     single letter as C has it.
   - Qt's 'QByteArray &QByteArray::operator+=(char c)': takes a single letter
     as C has it.
   - Qt's 'QList<QByteArray> QByteArray::split(char sep) const': takes a
     single letter as C has it.
-  - Qt's 'short QByteArray::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QByteArray::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'int QByteArray::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-  - Qt's 'uint QByteArray::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'long QByteArray::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'ulong QByteArray::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QByteArray::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-  - Qt's 'qulonglong QByteArray::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'float QByteArray::toFloat(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'double QByteArray::toDouble(bool *ok) const': takes a number to
-    change where it is.
   - Qt's 'QByteArray QByteArray::toHex(char separator) const': takes a single
     letter as C has it.
   - Qt's 'QByteArray QByteArray::toPercentEncoding(const QByteArray &exclude,
@@ -215,28 +152,24 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     C has it.
   - Qt's 'QByteArray QByteArray::percentDecoded(char percent) const': takes a
     single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::setNum(short a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(ushort a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(int a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(uint a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(long a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(ulong a0, int base)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(qlonglong a0, int base)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QByteArray &QByteArray::setNum(qulonglong a0, int base)': gives a
-    type Python has no way to take yet.
+  - Qt's 'QByteArray &QByteArray::setNum(ushort a0, int base)': takes in
+    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(int a0, int base)': takes in Python
+    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(uint a0, int base)': takes in Python
+    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(long a0, int base)': takes in Python
+    what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(ulong a0, int base)': takes in
+    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(qlonglong a0, int base)': takes in
+    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
+  - Qt's 'QByteArray &QByteArray::setNum(qulonglong a0, int base)': takes in
+    Python what 'QByteArray &QByteArray::setNum(short a0, int base)' takes.
   - Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
     precision)': takes a single letter as C has it.
   - Qt's 'QByteArray &QByteArray::setNum(double a0, char format, int
     precision)': takes a single letter as C has it.
-  - Qt's 'QByteArray &QByteArray::setRawData(const char *a, qsizetype n)':
-    gives a type Python has no way to take yet.
   - Qt's 'QByteArray QByteArray::number(uint a0, int base)': takes in Python
     what 'QByteArray QByteArray::number(int a0, int base)' takes.
   - Qt's 'QByteArray QByteArray::number(long a0, int base)': takes in Python
@@ -280,20 +213,18 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     last)': gives 'char', which has no cute class yet.
   - Qt's 'iterator QByteArray::erase(const_iterator it)': gives 'char', which
     has no cute class yet.
-  - Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
+    'std::string', which has no cute class yet.
   - Qt's 'std::string QByteArray::toStdString() const': gives a type Python
     has no way to take yet.
-  - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'DataPointer &QByteArray::data_ptr()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QByteArray::QByteArray(const DataPointer &dd)': takes a type Python
-    has no way to hand over yet.
+  - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives
+    'QArrayDataPointer<char>', which has no cute class yet.
+  - Qt's 'DataPointer &QByteArray::data_ptr()': gives
+    'QArrayDataPointer<char>', which has no cute class yet.
+  - Qt's 'QByteArray::QByteArray(const DataPointer &dd)': names
+    'QByteArray::DataPointer', which has no cute class yet.
   - Qt's 'QByteArray::QByteArray(DataPointer &&dd)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'QByteArray &QByteArray::nullTerminate()': gives a type Python has
-    no way to take yet.
   - Qt's 'bool operator==(const QByteArray &lhs, const char &rhs)': takes a
     single letter as C has it.
   - Qt's 'bool operator!=(const QByteArray &lhs, const char &rhs)': takes a
@@ -319,29 +250,29 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const char &lhs, const QByteArray &rhs)': takes a
     single letter as C has it.
   - Qt's 'bool operator==(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator!=(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<=(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>=(const QByteArray &lhs, const char *const &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator==(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator!=(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<=(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>=(const char *const &lhs, const QByteArray &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'char *const', which has no cute class yet.
   - Qt's 'bool operator==(const QByteArray &lhs, const std::nullptr_t &rhs)':
     an operator Python has no name for.
   - Qt's 'bool operator!=(const QByteArray &lhs, const std::nullptr_t &rhs)':
@@ -402,16 +333,18 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const char16_t &lhs, const QByteArray &rhs)': takes
     in Python what 'bool operator<=(const QByteArray &lhs, const char16_t
     &rhs)' takes.
-  - Qt's 'QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype pos,
-    qsizetype n)': takes a type Python has no way to hand over yet.
-  - Qt's 'QByteArray QByteArray::toLower_helper(QByteArray &a)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QByteArray QByteArray::toUpper_helper(QByteArray &a)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QByteArray QByteArray::trimmed_helper(QByteArray &a)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QByteArray QByteArray::simplified_helper(QByteArray &a)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QByteArray QByteArray::toLower_helper(QByteArray &a)': takes in
+    Python what 'QByteArray QByteArray::toLower_helper(const QByteArray &a)'
+    takes.
+  - Qt's 'QByteArray QByteArray::toUpper_helper(QByteArray &a)': takes in
+    Python what 'QByteArray QByteArray::toUpper_helper(const QByteArray &a)'
+    takes.
+  - Qt's 'QByteArray QByteArray::trimmed_helper(QByteArray &a)': takes in
+    Python what 'QByteArray QByteArray::trimmed_helper(const QByteArray &a)'
+    takes.
+  - Qt's 'QByteArray QByteArray::simplified_helper(QByteArray &a)': takes in
+    Python what 'QByteArray QByteArray::simplified_helper(const QByteArray
+    &a)' takes.
 
   What has no ritual
   ------------------
@@ -429,17 +362,12 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QByteArray back gives a copy the ritual made for
     Python, in a new cute QByteArray.
-  - Each name of Qt's QByteArray that has no cute function yet, 'append',
-    'assign', 'at', 'back', 'crbegin', 'crend', 'data_ptr', 'erase', 'fill',
-    'fromPercentEncoding', 'fromStdString', 'front', 'insert',
-    'leftJustified', 'nullTerminate', 'percentDecoded', 'prepend', 'rbegin',
-    'remove', 'removeAt', 'removeFirst', 'removeIf', 'removeIf_helper',
-    'removeLast', 'rend', 'replace', 'rightJustified', 'setNum',
-    'setRawData', 'slice', 'sliced_helper', 'split', 'swap', 'toDouble',
-    'toFloat', 'toHex', 'toInt', 'toLong', 'toLongLong', 'toPercentEncoding',
-    'toShort', 'toStdString', 'toUInt', 'toULong', 'toULongLong', 'toUShort',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - Each name of Qt's QByteArray that has no cute function yet, 'at', 'back',
+    'crbegin', 'crend', 'data_ptr', 'erase', 'fill', 'fromPercentEncoding',
+    'fromStdString', 'front', 'leftJustified', 'percentDecoded', 'rbegin',
+    'removeIf', 'removeIf_helper', 'rend', 'rightJustified', 'split',
+    'toHex', 'toPercentEncoding', 'toStdString', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QByteArray, each a class in here as in C++,
@@ -489,16 +417,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QByteArray::FromBase64Result that has a ritual and
-    that Python can call so far, 3 names in all: '__bool__', '__eq__',
-    '__ne__'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    that Python can call so far, 4 names in all: 'swap', '__bool__',
+    '__eq__', '__ne__'. None can be made from Python: one comes out of a
+    function of another class that gives one back.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'void
-      QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
-      &other)': takes a type Python has no way to hand over yet.
     - Qt's 'QByteArray &QByteArray::FromBase64Result::operator*()': an
       operator Python has no name for.
     - Qt's 'const QByteArray &QByteArray::FromBase64Result::operator*()
@@ -524,9 +449,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QByteArray::FromBase64Result back gives a copy the
       ritual made for Python, in a new cute QByteArray::FromBase64Result.
-    - Each name of Qt's QByteArray::FromBase64Result that has no cute
-      function yet, 'swap', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -670,18 +592,29 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def swap(*__, **_) -> Never:
+    @overload(THIS)
+    def swap(self, other: QByteArray.FromBase64Result) -> None:
       """
-      Qt's 'void
+      Calls Qt's 'void
       QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
-      &other)': takes a type Python has no way to hand over yet.
+      &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html#swap
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      raise NotImplementedError(
-          "'QByteArray.FromBase64Result.swap' has no cute function yet. "
-          "Qt's 'void "
-          "QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result "
-          "&other)': takes a type Python has no way to hand over yet.")
+      #  void QByteArray::FromBase64Result::swap(QByteArray::FromBase64Result
+      #      &other)
+      self.uglySide.call(
+          'ritual_ZN10QByteArray16FromBase64Result4swapERS0_',
+          self._addressOf(other),
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,7 +623,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(int)
   @overload(int, int)
-  def number(a0: int, base: int = 10) -> QByteArray:
+  def number(n: int, base: int = 10) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::number(int a0, int base)'.
 
@@ -699,7 +632,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    n : int
       Passed on as it is.
 
     base : int
@@ -712,7 +645,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QByteArray::number(int a0, int base)
-    address = Rituals.call('ritual_ZN10QByteArray6numberEii', a0, base)
+    address = Rituals.call('ritual_ZN10QByteArray6numberEii', n, base)
     return QByteArray._cuteOwning(address)
 
   @staticmethod
@@ -862,6 +795,42 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QByteArray::maxSize()
     return Rituals.call('ritual_ZN10QByteArray7maxSizeEv')
+
+  @staticmethod
+  @overload(THIS, int, int)
+  def sliced_helper(a: QByteArray, pos: int, n: int) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype
+    pos, qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#sliced_helper
+
+    Parameters
+    ----------
+
+    a : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype pos,
+    #      qsizetype n)
+    address = Rituals.call(
+        'ritual_ZN10QByteArray13sliced_helperERS_xx',
+        CuteMixin._addressOf(a), pos, n,
+    )
+    return QByteArray._cuteOwning(address)
 
   @staticmethod
   @overload(THIS)
@@ -1029,7 +998,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QByteArray::data() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray4dataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constData(self) -> Optional[str]:
     """
@@ -1045,7 +1014,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QByteArray::constData() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray9constDataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def isDetached(self) -> bool:
     """
@@ -1590,6 +1559,262 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QByteArray::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QByteArray::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QByteArray::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QByteArray::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray8toUShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QByteArray::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QByteArray::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QByteArray::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QByteArray::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QByteArray::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QByteArray::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QByteArray::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QByteArray::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QByteArray::toLongLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QByteArray::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray10toLongLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QByteArray::toULongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QByteArray::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray11toULongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QByteArray::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QByteArray::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QByteArray::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QByteArray::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QByteArray8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload()
   @overload(Base64Options)
   def toBase64(
       self,
@@ -1635,7 +1860,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::begin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray5beginEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def cbegin(self) -> Optional[str]:
     """
@@ -1651,7 +1876,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::cbegin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray6cbeginEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constBegin(self) -> Optional[str]:
     """
@@ -1667,7 +1892,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::constBegin() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray10constBeginEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def end(self) -> Optional[str]:
     """
@@ -1683,7 +1908,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::end() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray3endEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def cend(self) -> Optional[str]:
     """
@@ -1699,7 +1924,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::cend() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray4cendEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constEnd(self) -> Optional[str]:
     """
@@ -1715,7 +1940,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  const_iterator QByteArray::constEnd() const
     chars = self.uglySide.call('ritual_ZNK10QByteArray8constEndEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def max_size(self) -> int:
     """
@@ -1773,6 +1998,65 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  @overload(int, int)
+  def setNum(self, n: int, base: int = 10) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::setNum(short a0, int base)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#setNum
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::setNum(short a0, int base)
+    address = self.uglySide.call('ritual_ZN10QByteArray6setNumEsi', n, base)
+    return QByteArray._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def setRawData(self, a: Optional[str], n: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::setRawData(const char *a, qsizetype
+    n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#setRawData
+
+    Parameters
+    ----------
+
+    a : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::setRawData(const char *a, qsizetype n)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray10setRawDataEPKcx', self._bytesOf(a), n,
+    )
+    return QByteArray._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1780,6 +2064,19 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __bytes__(self) -> bytes:
+    """
+    Gives every byte the array holds, zero bytes too, as Python's
+    'bytes'. Written by hand: 'data' gives the bytes as a text of C,
+    which ends at the first zero byte. Here the address of the bytes is
+    read for as many bytes as 'size' says.
+    """
+    size = self.size()
+    if not size:
+      return b''
+    address = self.uglySide.call('ritual_ZN10QByteArray4dataEv')
+    return ctypes.string_at(address, size)
 
   @overload(str)
   @overload(NoneType)
@@ -2252,6 +2549,18 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(bytes)
+  def __init__(self, data: bytes) -> None:
+    """
+    Notes what was given, for Qt's 'QByteArray::QByteArray(const char
+    *data, qsizetype size)', which is called at the first use: an array
+    of every byte of a Python 'bytes', zero bytes too. Written by hand:
+    the generated forms take text.
+    """
+    #  QByteArray::QByteArray(const char *data, qsizetype size)
+    self._noteCreation(QByteArray, lambda: Rituals.call(
+        'ritual_ZN10QByteArrayC1EPKcx', data, len(data)))
+
   @overload()
   def __init__(self) -> None:
     """
@@ -2372,6 +2681,25 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QByteArray) -> None:
+    """
+    Calls Qt's 'void QByteArray::swap(QByteArray &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#swap
+
+    Parameters
+    ----------
+
+    other : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QByteArray::swap(QByteArray &other)
+    self.uglySide.call(
+        'ritual_ZN10QByteArray4swapERS_', self._addressOf(other),
+    )
+
   @overload(int)
   def resize(self, size: int) -> None:
     """
@@ -2478,6 +2806,700 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QByteArray::chop(qsizetype n)
     self.uglySide.call('ritual_ZN10QByteArray4chopEx', n)
+
+  @overload(int)
+  def slice(self, pos: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN10QByteArray5sliceEx', pos)
+    return QByteArray._cuteAt(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::slice(qsizetype pos, qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call('ritual_ZN10QByteArray5sliceExx', pos, n)
+    return QByteArray._cuteAt(address)
+
+  @overload(str)
+  @overload(NoneType)
+  def prepend(self, s: Optional[str]) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependEPKc', self._bytesOf(s),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def prepend(self, s: Optional[str], len: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(const char *s, qsizetype
+    len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(const char *s, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependEPKcx', self._bytesOf(s), len,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(THIS)
+  def prepend(self, a: QByteArray) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(const QByteArray &a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    a : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(const QByteArray &a)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependERKS_', self._valueOf(a),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(QByteArrayView)
+  def prepend(self, a: QByteArrayView) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::prepend(QByteArrayView a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#prepend
+
+    Parameters
+    ----------
+
+    a : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::prepend(QByteArrayView a)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7prependE14QByteArrayView', self._valueOf(a),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(str)
+  @overload(NoneType)
+  def append(self, s: Optional[str]) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendEPKc', self._bytesOf(s),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(str, int)
+  @overload(NoneType, int)
+  def append(self, s: Optional[str], len: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(const char *s, qsizetype
+    len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(const char *s, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendEPKcx', self._bytesOf(s), len,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(THIS)
+  def append(self, a: QByteArray) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(const QByteArray &a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    a : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(const QByteArray &a)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendERKS_', self._valueOf(a),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(QByteArrayView)
+  def append(self, a: QByteArrayView) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::append(QByteArrayView a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#append
+
+    Parameters
+    ----------
+
+    a : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::append(QByteArrayView a)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6appendE14QByteArrayView', self._valueOf(a),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(QByteArrayView)
+  def assign(self, v: QByteArrayView) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::assign(QByteArrayView v)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#assign
+
+    Parameters
+    ----------
+
+    v : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::assign(QByteArrayView v)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6assignE14QByteArrayView', self._valueOf(v),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, QByteArrayView)
+  def insert(self, i: int, data: QByteArrayView) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, QByteArrayView
+    data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    data : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::insert(qsizetype i, QByteArrayView data)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6insertEx14QByteArrayView',
+        i, self._valueOf(data),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, str)
+  @overload(int, NoneType)
+  def insert(self, i: int, s: Optional[str]) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::insert(qsizetype i, const char *s)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6insertExPKc', i, self._bytesOf(s),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, THIS)
+  def insert(self, i: int, data: QByteArray) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, const QByteArray
+    &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::insert(qsizetype i, const QByteArray &data)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6insertExRKS_', i, self._valueOf(data),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, str, int)
+  @overload(int, NoneType, int)
+  def insert(
+      self,
+      i: int,
+      s: Optional[str],
+      len: int,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s,
+    qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#insert
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::insert(qsizetype i, const char *s, qsizetype
+    #      len)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6insertExPKcx', i, self._bytesOf(s), len,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, int)
+  def remove(self, index: int, len: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::remove(qsizetype index, qsizetype
+    len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#remove
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::remove(qsizetype index, qsizetype len)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray6removeExx', index, len,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int)
+  def removeAt(self, pos: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::removeAt(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#removeAt
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::removeAt(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN10QByteArray8removeAtEx', pos)
+    return QByteArray._cuteAt(address)
+
+  def removeFirst(self) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::removeFirst()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#removeFirst
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::removeFirst()
+    address = self.uglySide.call('ritual_ZN10QByteArray11removeFirstEv')
+    return QByteArray._cuteAt(address)
+
+  def removeLast(self) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::removeLast()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#removeLast
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::removeLast()
+    address = self.uglySide.call('ritual_ZN10QByteArray10removeLastEv')
+    return QByteArray._cuteAt(address)
+
+  @overload(int, int, str, int)
+  @overload(int, int, NoneType, int)
+  def replace(
+      self,
+      index: int,
+      len: int,
+      s: Optional[str],
+      alen: int,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype
+    len, const char *s, qsizetype alen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    s : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    alen : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(qsizetype index, qsizetype len, const
+    #      char *s, qsizetype alen)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceExxPKcx',
+        index, len, self._bytesOf(s), alen,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(int, int, QByteArrayView)
+  def replace(
+      self,
+      index: int,
+      len: int,
+      s: QByteArrayView,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype
+    len, QByteArrayView s)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    len : int
+      Passed on as it is.
+
+    s : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(qsizetype index, qsizetype len,
+    #      QByteArrayView s)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceExx14QByteArrayView',
+        index, len, self._valueOf(s),
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(str, int, str, int)
+  @overload(str, int, NoneType, int)
+  @overload(NoneType, int, str, int)
+  @overload(NoneType, int, NoneType, int)
+  def replace(
+      self,
+      before: Optional[str],
+      bsize: int,
+      after: Optional[str],
+      asize: int,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(const char *before, qsizetype
+    bsize, const char *after, qsizetype asize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    before : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    bsize : int
+      Passed on as it is.
+
+    after : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    asize : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(const char *before, qsizetype bsize,
+    #      const char *after, qsizetype asize)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceEPKcxS1_x',
+        self._bytesOf(before), bsize, self._bytesOf(after), asize,
+    )
+    return QByteArray._cuteAt(address)
+
+  @overload(QByteArrayView, QByteArrayView)
+  def replace(
+      self,
+      before: QByteArrayView,
+      after: QByteArrayView,
+  ) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::replace(QByteArrayView before,
+    QByteArrayView after)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#replace
+
+    Parameters
+    ----------
+
+    before : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    after : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::replace(QByteArrayView before, QByteArrayView
+    #      after)
+    address = self.uglySide.call(
+        'ritual_ZN10QByteArray7replaceE14QByteArrayViewS0_',
+        self._valueOf(before), self._valueOf(after),
+    )
+    return QByteArray._cuteAt(address)
 
   @overload(str)
   @overload(NoneType)
@@ -2603,6 +3625,23 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  void QByteArray::shrink_to_fit()
     self.uglySide.call('ritual_ZN10QByteArray13shrink_to_fitEv')
 
+  def nullTerminate(self) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteArray::nullTerminate()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#nullTerminate
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteArray::nullTerminate()
+    address = self.uglySide.call('ritual_ZN10QByteArray13nullTerminateEv')
+    return QByteArray._cuteAt(address)
+
   @overload(int, QArrayData.AllocationOption)
   def reallocData(
       self,
@@ -2686,53 +3725,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK10QByteArray6verifyExx', pos, n)
 
   @staticmethod
-  def append(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::append(char c)': takes a single letter as
-      C has it.
-    - Qt's 'QByteArray &QByteArray::append(qsizetype count, char c)': takes a
-      single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::append(const char *s)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::append(const char *s, qsizetype len)':
-      gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::append(const QByteArray &a)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::append(QByteArrayView a)': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.append' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::append(char c)': takes a single letter as C has it. "
-        "Qt's 'QByteArray &QByteArray::append(qsizetype count, char c)': "
-        "takes a single letter as C has it. Qt's 'QByteArray "
-        "&QByteArray::append(const char *s)': gives a type Python has no "
-        "way to take yet. Qt's 'QByteArray &QByteArray::append(const char "
-        "*s, qsizetype len)': gives a type Python has no way to take yet. "
-        "Qt's 'QByteArray &QByteArray::append(const QByteArray &a)': gives "
-        "a type Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::append(QByteArrayView a)': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def assign(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::assign(QByteArrayView v)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::assign(qsizetype n, char c)': takes a
-      single letter as C has it.
-    - Qt's 'QByteArray::assign': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QByteArray.assign' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::assign(QByteArrayView v)': gives a type Python has no "
-        "way to take yet. Qt's 'QByteArray &QByteArray::assign(qsizetype n, "
-        "char c)': takes a single letter as C has it. Qt's "
-        "'QByteArray::assign': a template: a pattern and no single function."
-    )
-
-  @staticmethod
   def at(*__, **_) -> Never:
     """
     Qt's 'char QByteArray::at(qsizetype i) const': gives a single letter as C
@@ -2748,13 +3740,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'char QByteArray::back() const': gives a single letter as C has
       it.
-    - Qt's 'char &QByteArray::back()': gives a type Python has no way to take
+    - Qt's 'char &QByteArray::back()': gives 'char', which has no cute class
       yet.
     """
     raise NotImplementedError(
         "'QByteArray.back' has no cute function yet. Qt's 'char "
         "QByteArray::back() const': gives a single letter as C has it. Qt's "
-        "'char &QByteArray::back()': gives a type Python has no way to take "
+        "'char &QByteArray::back()': gives 'char', which has no cute class "
         "yet.")
 
   @staticmethod
@@ -2782,17 +3774,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives a type
-      Python has no way to take yet.
-    - Qt's 'DataPointer &QByteArray::data_ptr()': gives a type Python has no
-      way to take yet.
+    - Qt's 'const DataPointer &QByteArray::data_ptr() const': gives
+      'QArrayDataPointer<char>', which has no cute class yet.
+    - Qt's 'DataPointer &QByteArray::data_ptr()': gives
+      'QArrayDataPointer<char>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QByteArray.data_ptr' has no cute function yet. Qt's 'const "
-        "DataPointer &QByteArray::data_ptr() const': gives a type Python "
-        "has no way to take yet. Qt's 'DataPointer "
-        "&QByteArray::data_ptr()': gives a type Python has no way to take "
-        "yet.")
+        "DataPointer &QByteArray::data_ptr() const': gives "
+        "'QArrayDataPointer<char>', which has no cute class yet. Qt's "
+        "'DataPointer &QByteArray::data_ptr()': gives "
+        "'QArrayDataPointer<char>', which has no cute class yet.")
 
   @staticmethod
   def erase(*__, **_) -> Never:
@@ -2840,58 +3832,27 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def fromStdString(*__, **_) -> Never:
     """
-    Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'QByteArray QByteArray::fromStdString(const std::string &s)': names
+    'std::string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QByteArray.fromStdString' has no cute function yet. Qt's "
         "'QByteArray QByteArray::fromStdString(const std::string &s)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::string', which has no cute class yet.")
 
   @staticmethod
   def front(*__, **_) -> Never:
     """
     - Qt's 'char QByteArray::front() const': gives a single letter as C has
       it.
-    - Qt's 'char &QByteArray::front()': gives a type Python has no way to
-      take yet.
+    - Qt's 'char &QByteArray::front()': gives 'char', which has no cute class
+      yet.
     """
     raise NotImplementedError(
         "'QByteArray.front' has no cute function yet. Qt's 'char "
         "QByteArray::front() const': gives a single letter as C has it. "
-        "Qt's 'char &QByteArray::front()': gives a type Python has no way "
-        "to take yet.")
-
-  @staticmethod
-  def insert(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, QByteArrayView
-      data)': gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s)':
-      gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const QByteArray
-      &data)': gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, qsizetype count, char
-      c)': takes a single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, char c)': takes a
-      single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s,
-      qsizetype len)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.insert' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::insert(qsizetype i, QByteArrayView data)': gives a "
-        "type Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::insert(qsizetype i, const char *s)': gives a type "
-        "Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::insert(qsizetype i, const QByteArray &data)': gives a "
-        "type Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::insert(qsizetype i, qsizetype count, char c)': takes "
-        "a single letter as C has it. Qt's 'QByteArray "
-        "&QByteArray::insert(qsizetype i, char c)': takes a single letter "
-        "as C has it. Qt's 'QByteArray &QByteArray::insert(qsizetype i, "
-        "const char *s, qsizetype len)': gives a type Python has no way to "
-        "take yet.")
+        "Qt's 'char &QByteArray::front()': gives 'char', which has no cute "
+        "class yet.")
 
   @staticmethod
   def leftJustified(*__, **_) -> Never:
@@ -2905,17 +3866,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "bool truncate) const': takes a single letter as C has it.")
 
   @staticmethod
-  def nullTerminate(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::nullTerminate()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.nullTerminate' has no cute function yet. Qt's "
-        "'QByteArray &QByteArray::nullTerminate()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
   def percentDecoded(*__, **_) -> Never:
     """
     Qt's 'QByteArray QByteArray::percentDecoded(char percent) const': takes a
@@ -2925,35 +3875,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QByteArray.percentDecoded' has no cute function yet. Qt's "
         "'QByteArray QByteArray::percentDecoded(char percent) const': takes "
         "a single letter as C has it.")
-
-  @staticmethod
-  def prepend(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::prepend(char c)': takes a single letter
-      as C has it.
-    - Qt's 'QByteArray &QByteArray::prepend(qsizetype count, char c)': takes
-      a single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::prepend(const char *s)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::prepend(const char *s, qsizetype len)':
-      gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::prepend(const QByteArray &a)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::prepend(QByteArrayView a)': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.prepend' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::prepend(char c)': takes a single letter as C has it. "
-        "Qt's 'QByteArray &QByteArray::prepend(qsizetype count, char c)': "
-        "takes a single letter as C has it. Qt's 'QByteArray "
-        "&QByteArray::prepend(const char *s)': gives a type Python has no "
-        "way to take yet. Qt's 'QByteArray &QByteArray::prepend(const char "
-        "*s, qsizetype len)': gives a type Python has no way to take yet. "
-        "Qt's 'QByteArray &QByteArray::prepend(const QByteArray &a)': gives "
-        "a type Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::prepend(QByteArrayView a)': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:
@@ -2969,39 +3890,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "no way to take yet. Qt's 'const_reverse_iterator "
         "QByteArray::rbegin() const': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def remove(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::remove(qsizetype index, qsizetype len)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.remove' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::remove(qsizetype index, qsizetype len)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def removeAt(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::removeAt(qsizetype pos)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.removeAt' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::removeAt(qsizetype pos)': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def removeFirst(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::removeFirst()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.removeFirst' has no cute function yet. Qt's "
-        "'QByteArray &QByteArray::removeFirst()': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def removeIf(*__, **_) -> Never:
@@ -3026,17 +3914,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def removeLast(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::removeLast()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.removeLast' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::removeLast()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
   def rend(*__, **_) -> Never:
     """
     - Qt's 'reverse_iterator QByteArray::rend()': gives a type Python has no
@@ -3051,40 +3928,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "type Python has no way to take yet.")
 
   @staticmethod
-  def replace(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype len,
-      const char *s, qsizetype alen)': gives a type Python has no way to take
-      yet.
-    - Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype len,
-      QByteArrayView s)': gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::replace(char before, QByteArrayView
-      after)': takes a single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::replace(const char *before, qsizetype
-      bsize, const char *after, qsizetype asize)': gives a type Python has no
-      way to take yet.
-    - Qt's 'QByteArray &QByteArray::replace(QByteArrayView before,
-      QByteArrayView after)': gives a type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::replace(char before, char after)': takes
-      a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.replace' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::replace(qsizetype index, qsizetype len, const char "
-        "*s, qsizetype alen)': gives a type Python has no way to take yet. "
-        "Qt's 'QByteArray &QByteArray::replace(qsizetype index, qsizetype "
-        "len, QByteArrayView s)': gives a type Python has no way to take "
-        "yet. Qt's 'QByteArray &QByteArray::replace(char before, "
-        "QByteArrayView after)': takes a single letter as C has it. Qt's "
-        "'QByteArray &QByteArray::replace(const char *before, qsizetype "
-        "bsize, const char *after, qsizetype asize)': gives a type Python "
-        "has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::replace(QByteArrayView before, QByteArrayView "
-        "after)': gives a type Python has no way to take yet. Qt's "
-        "'QByteArray &QByteArray::replace(char before, char after)': takes "
-        "a single letter as C has it.")
-
-  @staticmethod
   def rightJustified(*__, **_) -> Never:
     """
     Qt's 'QByteArray QByteArray::rightJustified(qsizetype width, char fill,
@@ -3094,87 +3937,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QByteArray.rightJustified' has no cute function yet. Qt's "
         "'QByteArray QByteArray::rightJustified(qsizetype width, char fill, "
         "bool truncate) const': takes a single letter as C has it.")
-
-  @staticmethod
-  def setNum(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::setNum(short a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(ushort a0, int base)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(int a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(uint a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(long a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(ulong a0, int base)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(qlonglong a0, int base)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(qulonglong a0, int base)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::setNum(float a0, char format, int
-      precision)': takes a single letter as C has it.
-    - Qt's 'QByteArray &QByteArray::setNum(double a0, char format, int
-      precision)': takes a single letter as C has it.
-    """
-    raise NotImplementedError(
-        "'QByteArray.setNum' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::setNum(short a0, int base)': gives a type Python has "
-        "no way to take yet. Qt's 'QByteArray &QByteArray::setNum(ushort "
-        "a0, int base)': gives a type Python has no way to take yet. Qt's "
-        "'QByteArray &QByteArray::setNum(int a0, int base)': gives a type "
-        "Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::setNum(uint a0, int base)': gives a type Python has "
-        "no way to take yet. Qt's 'QByteArray &QByteArray::setNum(long a0, "
-        "int base)': gives a type Python has no way to take yet. Qt's "
-        "'QByteArray &QByteArray::setNum(ulong a0, int base)': gives a type "
-        "Python has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::setNum(qlonglong a0, int base)': gives a type Python "
-        "has no way to take yet. Qt's 'QByteArray "
-        "&QByteArray::setNum(qulonglong a0, int base)': gives a type Python "
-        "has no way to take yet. Qt's 'QByteArray &QByteArray::setNum(float "
-        "a0, char format, int precision)': takes a single letter as C has "
-        "it. Qt's 'QByteArray &QByteArray::setNum(double a0, char format, "
-        "int precision)': takes a single letter as C has it.")
-
-  @staticmethod
-  def setRawData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray &QByteArray::setRawData(const char *a, qsizetype n)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.setRawData' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::setRawData(const char *a, qsizetype n)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray &QByteArray::slice(qsizetype pos)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QByteArray &QByteArray::slice(qsizetype pos, qsizetype n)': gives
-      a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.slice' has no cute function yet. Qt's 'QByteArray "
-        "&QByteArray::slice(qsizetype pos)': gives a type Python has no way "
-        "to take yet. Qt's 'QByteArray &QByteArray::slice(qsizetype pos, "
-        "qsizetype n)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def sliced_helper(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype pos,
-    qsizetype n)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.sliced_helper' has no cute function yet. Qt's "
-        "'QByteArray QByteArray::sliced_helper(QByteArray &a, qsizetype "
-        "pos, qsizetype n)': takes a type Python has no way to hand over "
-        "yet.")
 
   @staticmethod
   def split(*__, **_) -> Never:
@@ -3188,39 +3950,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "single letter as C has it.")
 
   @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QByteArray::swap(QByteArray &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QByteArray.swap' has no cute function yet. Qt's 'void "
-        "QByteArray::swap(QByteArray &other)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QByteArray::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toDouble' has no cute function yet. Qt's 'double "
-        "QByteArray::toDouble(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QByteArray::toFloat(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toFloat' has no cute function yet. Qt's 'float "
-        "QByteArray::toFloat(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def toHex(*__, **_) -> Never:
     """
     Qt's 'QByteArray QByteArray::toHex(char separator) const': takes a single
@@ -3230,39 +3959,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QByteArray.toHex' has no cute function yet. Qt's 'QByteArray "
         "QByteArray::toHex(char separator) const': takes a single letter as "
         "C has it.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QByteArray::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toInt' has no cute function yet. Qt's 'int "
-        "QByteArray::toInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QByteArray::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toLong' has no cute function yet. Qt's 'long "
-        "QByteArray::toLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QByteArray::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QByteArray::toLongLong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
 
   @staticmethod
   def toPercentEncoding(*__, **_) -> Never:
@@ -3278,17 +3974,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "single letter as C has it.")
 
   @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QByteArray::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toShort' has no cute function yet. Qt's 'short "
-        "QByteArray::toShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
   def toStdString(*__, **_) -> Never:
     """
     Qt's 'std::string QByteArray::toStdString() const': gives a type Python
@@ -3298,50 +3983,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         "'QByteArray.toStdString' has no cute function yet. Qt's "
         "'std::string QByteArray::toStdString() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QByteArray::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toUInt' has no cute function yet. Qt's 'uint "
-        "QByteArray::toUInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QByteArray::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toULong' has no cute function yet. Qt's 'ulong "
-        "QByteArray::toULong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QByteArray::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QByteArray::toULongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QByteArray::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QByteArray.toUShort' has no cute function yet. Qt's 'ushort "
-        "QByteArray::toUShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
 
 
 #  Qt's 'QList<QByteArray>': the list of QByteArray, which

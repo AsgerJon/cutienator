@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -47,13 +48,11 @@ class QMouseEvent(QSinglePointEvent):
   Every function of Qt's QMouseEvent that has a ritual and that Python can
   call so far, 12 names in all: 'clone', 'pos', 'globalPos', 'x', 'y',
   'globalX', 'globalY', 'localPos', 'windowPos', 'screenPos', 'source',
-  'flags'. It can be made from Python, in 4 ways; see '__init__'.
+  'flags'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMouseEvent::QMouseEvent(const QMouseEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QMouseEvent &QMouseEvent::operator=(const QMouseEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QMouseEvent::~QMouseEvent()': the destructor: Python never removes
@@ -298,6 +297,26 @@ class QMouseEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QMouseEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QMouseEvent::QMouseEvent(const
+    QMouseEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmouseevent.html#QMouseEvent
+
+    Parameters
+    ----------
+
+    a0 : QMouseEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QMouseEvent::QMouseEvent(const QMouseEvent &a0)
+    self._noteCreation(QMouseEvent, lambda: Rituals.call(
+        'ritual_ZN11QMouseEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QEvent.Type, QPointF, Qt.MouseButton, Qt.MouseButtons,

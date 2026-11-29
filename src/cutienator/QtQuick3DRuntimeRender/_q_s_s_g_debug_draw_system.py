@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QRhiResourceUpdateBatch, QRhiShaderResourceBindings
   from ..QtGui import QVector3D
   from ..QtQuick3DUtils import QSSGBounds3
+  from . import QSSGBufferManager, QSSGModelContext, QSSGRenderSubset
   from . import QSSGRhiContext, QSSGRhiGraphicsPipelineState
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,6 +37,9 @@ else:
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
   QRhiShaderResourceBindings = WAIT['QRhiShaderResourceBindings']
   QSSGBounds3 = WAIT['QSSGBounds3']
+  QSSGBufferManager = WAIT['QSSGBufferManager']
+  QSSGModelContext = WAIT['QSSGModelContext']
+  QSSGRenderSubset = WAIT['QSSGRenderSubset']
   QSSGRhiContext = WAIT['QSSGRhiContext']
   QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QVector3D = WAIT['QVector3D']
@@ -54,10 +58,10 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGDebugDrawSystem that has a ritual and that
-  Python can call so far, 9 names in all: 'hasContent', 'drawLine',
+  Python can call so far, 10 names in all: 'hasContent', 'drawLine',
   'drawBounds', 'drawPoint', 'prepareGeometry', 'recordRenderDebugObjects',
-  'setEnabled', 'isEnabled', 'levelOfDetailColor'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'setEnabled', 'isEnabled', 'levelOfDetailColor', 'debugNormals'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,17 +69,13 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGDebugDrawSystem::~QSSGDebugDrawSystem()': the destructor:
     Python never removes a C++ QSSGDebugDrawSystem.
   - Qt's 'void QSSGDebugDrawSystem::generateLine(const LineData &line,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': takes a
-    type Python has no way to hand over yet.
+    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
+    'QSSGDebugDrawSystem::LineData', which has no cute class yet.
   - Qt's 'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': takes a
-    type Python has no way to hand over yet.
+    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
+    'QSSGDebugDrawSystem::BoundsData', which has no cute class yet.
   - Qt's 'bool QSSGDebugDrawSystem::isEnabled(Mode mode) const': names the
     enum 'QSSGDebugDrawSystem::Mode', whose class cannot be named here.
-  - Qt's 'void QSSGDebugDrawSystem::debugNormals(QSSGBufferManager
-    &bufferManager, const QSSGModelContext &theModelContext, const
-    QSSGRenderSubset &theSubset, quint32 subsetLevelOfDetail, float
-    lineLength)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -94,8 +94,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGDebugDrawSystem.
   - Each name of Qt's QSSGDebugDrawSystem that has no cute function yet,
-    'debugNormals', 'generateBox', 'generateLine', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'generateBox', 'generateLine', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,43 +474,82 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(rpDesc),
     )
 
-  @staticmethod
-  def debugNormals(*__, **_) -> Never:
+  @overload(
+      QSSGBufferManager, QSSGModelContext, QSSGRenderSubset, int, float,
+  )
+  def debugNormals(
+      self,
+      bufferManager: QSSGBufferManager,
+      theModelContext: QSSGModelContext,
+      theSubset: QSSGRenderSubset,
+      subsetLevelOfDetail: int,
+      lineLength: float,
+  ) -> None:
     """
-    Qt's 'void QSSGDebugDrawSystem::debugNormals(QSSGBufferManager
+    Calls Qt's 'void QSSGDebugDrawSystem::debugNormals(QSSGBufferManager
     &bufferManager, const QSSGModelContext &theModelContext, const
     QSSGRenderSubset &theSubset, quint32 subsetLevelOfDetail, float
-    lineLength)': takes a type Python has no way to hand over yet.
+    lineLength)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgdebugdrawsystem.html#debugNormals
+
+    Parameters
+    ----------
+
+    bufferManager : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    theModelContext : QSSGModelContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    theSubset : QSSGRenderSubset
+      Passed on as a value: Qt reads the C++ QSSGRenderSubset, which stays
+      Python's own.
+
+    subsetLevelOfDetail : int
+      Passed on as it is.
+
+    lineLength : float
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QSSGDebugDrawSystem.debugNormals' has no cute function yet. Qt's "
-        "'void QSSGDebugDrawSystem::debugNormals(QSSGBufferManager "
-        "&bufferManager, const QSSGModelContext &theModelContext, const "
-        "QSSGRenderSubset &theSubset, quint32 subsetLevelOfDetail, float "
-        "lineLength)': takes a type Python has no way to hand over yet.")
+    #  void QSSGDebugDrawSystem::debugNormals(QSSGBufferManager
+    #      &bufferManager, const QSSGModelContext &theModelContext, const
+    #      QSSGRenderSubset &theSubset, quint32 subsetLevelOfDetail, float
+    #      lineLength)
+    self.uglySide.call(
+        'ritual_ZN19QSSGDebugDrawSystem12debugNormalsER17QSSGBufferManagerR'
+        'K16QSSGModelContextRK16QSSGRenderSubsetjf',
+        self._addressOf(bufferManager), self._addressOf(theModelContext),
+        self._valueOf(theSubset), subsetLevelOfDetail, lineLength,
+    )
 
   @staticmethod
   def generateBox(*__, **_) -> Never:
     """
     Qt's 'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': takes a
-    type Python has no way to hand over yet.
+    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
+    'QSSGDebugDrawSystem::BoundsData', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGDebugDrawSystem.generateBox' has no cute function yet. Qt's "
         "'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds, "
         "QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QSSGDebugDrawSystem::BoundsData', which has no cute class "
+        "yet.")
 
   @staticmethod
   def generateLine(*__, **_) -> Never:
     """
     Qt's 'void QSSGDebugDrawSystem::generateLine(const LineData &line,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': takes a
-    type Python has no way to hand over yet.
+    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
+    'QSSGDebugDrawSystem::LineData', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGDebugDrawSystem.generateLine' has no cute function yet. Qt's "
         "'void QSSGDebugDrawSystem::generateLine(const LineData &line, "
         "QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QSSGDebugDrawSystem::LineData', which has no cute class yet."
+    )

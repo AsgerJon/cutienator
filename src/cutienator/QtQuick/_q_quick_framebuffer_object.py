@@ -322,7 +322,7 @@ class QQuickFramebufferObject(QQuickItem):
 
     @overload(QQuickFramebufferObject)
     @overload(NoneType)
-    def synchronize(self, a0: Optional[QQuickFramebufferObject]) -> None:
+    def synchronize(self, item: Optional[QQuickFramebufferObject]) -> None:
       """
       Calls Qt's 'void
       QQuickFramebufferObject::Renderer::synchronize(QQuickFramebufferObject
@@ -334,7 +334,7 @@ class QQuickFramebufferObject(QQuickItem):
       Parameters
       ----------
 
-      a0 : Optional[QQuickFramebufferObject]
+      item : Optional[QQuickFramebufferObject]
         Passed on as the address of its C++ object. None is passed on as no
         object.
       """
@@ -345,7 +345,7 @@ class QQuickFramebufferObject(QQuickItem):
         ritual = (
             'ritual_own_ZN23QQuickFramebufferObject8Renderer11synchronizeEP'
             'S_')
-      self.uglySide.call(ritual, self._addressOf(a0))
+      self.uglySide.call(ritual, self._addressOf(item))
 
     def update(self) -> None:
       """
@@ -699,7 +699,7 @@ class QQuickFramebufferObject(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      node: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -712,7 +712,7 @@ class QQuickFramebufferObject(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    node : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -737,7 +737,7 @@ class QQuickFramebufferObject(QQuickItem):
           'ritual_own_ZN23QQuickFramebufferObject15updatePaintNodeEP7QSGNod'
           'ePN10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(node, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

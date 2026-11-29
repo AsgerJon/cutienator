@@ -24,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QValue3DAxisFormatter
+  from . import LabelItem, QValue3DAxisFormatter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,17 +48,18 @@ class AxisRenderCache(QObject):
   -----------
 
   Every function of Qt's AxisRenderCache that has a ritual and that Python
-  can call so far, 41 names in all: 'metaObject', 'setType', 'type', 'title',
+  can call so far, 42 names in all: 'metaObject', 'setType', 'type', 'title',
   'labels', 'setMin', 'min', 'setMax', 'max', 'setSegmentCount',
   'segmentCount', 'setSubSegmentCount', 'subSegmentCount', 'setLabelFormat',
   'labelFormat', 'setReversed', 'reversed', 'setFormatter', 'formatter',
-  'setCtrlFormatter', 'ctrlFormatter', 'gridLinePosition', 'gridLineCount',
-  'labelPosition', 'labelCount', 'updateAllPositions', 'positionsDirty',
-  'markPositionsDirty', 'setTranslate', 'translate', 'setScale', 'scale',
-  'positionAt', 'labelAutoRotation', 'setLabelAutoRotation',
-  'isTitleVisible', 'setTitleVisible', 'isTitleFixed', 'setTitleFixed',
-  'clearLabels', 'maxLabelWidth'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'setCtrlFormatter', 'ctrlFormatter', 'titleItem', 'gridLinePosition',
+  'gridLineCount', 'labelPosition', 'labelCount', 'updateAllPositions',
+  'positionsDirty', 'markPositionsDirty', 'setTranslate', 'translate',
+  'setScale', 'scale', 'positionAt', 'labelAutoRotation',
+  'setLabelAutoRotation', 'isTitleVisible', 'setTitleVisible',
+  'isTitleFixed', 'setTitleFixed', 'clearLabels', 'maxLabelWidth'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +70,8 @@ class AxisRenderCache(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'AxisRenderCache::~AxisRenderCache()': the destructor: Python never
     removes a C++ AxisRenderCache.
-  - Qt's 'LabelItem &AxisRenderCache::titleItem()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QList<LabelItem *> &AxisRenderCache::labelItems()': gives a type
-    Python has no way to take yet.
+  - Qt's 'QList<LabelItem *> &AxisRenderCache::labelItems()': gives
+    'QList<LabelItem *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -96,8 +95,8 @@ class AxisRenderCache(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's AxisRenderCache that has no cute function yet,
     '__init__', 'labelItems', 'setDrawer', 'setLabels', 'setTitle',
-    'titleItem', 'updateTextures', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'updateTextures', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,6 +679,24 @@ class AxisRenderCache(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def titleItem(self) -> Optional[LabelItem]:
+    """
+    Calls Qt's 'LabelItem &AxisRenderCache::titleItem()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/axisrendercache.html#titleItem
+
+    Returns
+    -------
+
+    Optional[LabelItem]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  LabelItem &AxisRenderCache::titleItem()
+    address = self.uglySide.call('ritual_ZN15AxisRenderCache9titleItemEv')
+    from . import LabelItem
+    return LabelItem._cuteAt(address)
+
   @overload(int)
   def gridLinePosition(self, index: int) -> float:
     """
@@ -803,13 +820,13 @@ class AxisRenderCache(QObject):
   @staticmethod
   def labelItems(*__, **_) -> Never:
     """
-    Qt's 'QList<LabelItem *> &AxisRenderCache::labelItems()': gives a type
-    Python has no way to take yet.
+    Qt's 'QList<LabelItem *> &AxisRenderCache::labelItems()': gives
+    'QList<LabelItem *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'AxisRenderCache.labelItems' has no cute function yet. Qt's "
-        "'QList<LabelItem *> &AxisRenderCache::labelItems()': gives a type "
-        "Python has no way to take yet.")
+        "'QList<LabelItem *> &AxisRenderCache::labelItems()': gives "
+        "'QList<LabelItem *>', which has no cute class yet.")
 
   @staticmethod
   def setDrawer(*__, **_) -> Never:
@@ -858,17 +875,6 @@ class AxisRenderCache(QObject):
         "const&, QColor const&, bool, bool, int)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def titleItem(*__, **_) -> Never:
-    """
-    Qt's 'LabelItem &AxisRenderCache::titleItem()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'AxisRenderCache.titleItem' has no cute function yet. Qt's "
-        "'LabelItem &AxisRenderCache::titleItem()': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def updateTextures(*__, **_) -> Never:

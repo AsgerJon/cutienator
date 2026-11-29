@@ -77,7 +77,8 @@ class ActionModel(QStandardItemModel):
   - Qt's 'void
     qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterface
     *core, QAction *a, const QIcon &defaultIcon, QStandardItemList &sl)':
-    takes a type Python has no way to hand over yet.
+    names 'qdesigner_internal::ActionModel::QStandardItemList', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -333,7 +334,7 @@ class ActionModel(QStandardItemModel):
 
   @overload(QAction)
   @overload(NoneType)
-  def findAction(self, a0: Optional[QAction]) -> int:
+  def findAction(self, action: Optional[QAction]) -> int:
     """
     Calls Qt's 'int qdesigner_internal::ActionModel::findAction(QAction *a0)
     const'.
@@ -344,14 +345,14 @@ class ActionModel(QStandardItemModel):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  int qdesigner_internal::ActionModel::findAction(QAction *a0) const
     return self.uglySide.call(
         'ritual_ZNK18qdesigner_internal11ActionModel10findActionEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(action),
     )
 
   @overload(int)
@@ -759,11 +760,13 @@ class ActionModel(QStandardItemModel):
     Qt's 'void
     qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterface
     *core, QAction *a, const QIcon &defaultIcon, QStandardItemList &sl)':
-    takes a type Python has no way to hand over yet.
+    names 'qdesigner_internal::ActionModel::QStandardItemList', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ActionModel.setItems' has no cute function "
         "yet. Qt's 'void "
         "qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterf"
         "ace *core, QAction *a, const QIcon &defaultIcon, QStandardItemList "
-        "&sl)': takes a type Python has no way to hand over yet.")
+        "&sl)': names 'qdesigner_internal::ActionModel::QStandardItemList', "
+        "which has no cute class yet.")

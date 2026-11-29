@@ -34,6 +34,7 @@ else:
   #  see 'WAIT'.
   QObject = WAIT['QObject']
   QQuickLayoutAttached = WAIT['QQuickLayoutAttached']
+  QQuickLayoutPrivate = WAIT['QQuickLayoutPrivate']
   QRectF = WAIT['QRectF']
   QSizeF = WAIT['QSizeF']
 
@@ -51,7 +52,7 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickLayout that has a ritual and that Python can
-  call so far, 33 names in all: 'metaObject', 'tr', 'qmlAttachedProperties',
+  call so far, 34 names in all: 'metaObject', 'tr', 'qmlAttachedProperties',
   'componentComplete', 'sizeHint', 'setAlignment', 'setStretchFactor',
   'invalidate', 'updateLayoutItems', 'ensureLayoutItemsUpdated', 'itemAt',
   'itemCount', 'rearrange', 'effectiveSizePolicy_helper', 'shouldIgnoreItem',
@@ -60,8 +61,8 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   'itemSiblingOrderChanged', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'itemDestroyed', 'itemVisibilityChanged',
   'maybeSubscribeToBaseLineOffsetChanges', '_q_dumpLayoutTree',
-  'updatePolish', 'invalidateSenderItem', 'd_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'dumpLayoutTreeRecursive', 'updatePolish', 'invalidateSenderItem',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,16 +75,12 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     inner workings.
   - Qt's 'void QQuickLayout::qt_qmlMarker_attached()': one of Qt's own inner
     workings.
-  - Qt's 'QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QQuickLayout::~QQuickLayout()': the destructor: Python never
     removes a C++ QQuickLayout.
   - Qt's 'void QQuickLayout::effectiveSizeHints_helper(QQuickItem *item,
     QSizeF *cachedSizeHints, QQuickLayoutAttached **info, bool
     useFallbackToWidthOrHeight)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'void QQuickLayout::dumpLayoutTreeRecursive(int level, QString &buf)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickLayoutPrivate *QQuickLayout::d_func() const': takes in
     Python what 'QQuickLayoutPrivate *QQuickLayout::d_func()' takes.
 
@@ -106,9 +103,9 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQuickLayout that has no cute function yet, '__init__',
-    'dumpLayoutTreeRecursive', 'effectiveSizeHints_helper', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QQuickLayout that has no cute function yet,
+    'effectiveSizeHints_helper', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickLayout, each a class in here as in C++,
@@ -586,16 +583,38 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickLayoutPrivate)
+  @overload(QQuickLayoutPrivate, QQuickItem)
+  @overload(QQuickLayoutPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickLayoutPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
     """
-    Qt's 'QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicklayout.html#QQuickLayout
+
+    Parameters
+    ----------
+
+    dd : QQuickLayoutPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickLayout.__init__' has no cute function yet. Qt's "
-        "'QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem "
-        "*parent)': takes a type Python has no way to hand over yet.")
+    #  QQuickLayout::QQuickLayout(QQuickLayoutPrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickLayout, lambda: Rituals.call(
+        'ritual_ZN12QQuickLayoutC1ER19QQuickLayoutPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,6 +981,40 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     #  void QQuickLayout::_q_dumpLayoutTree() const
     self.uglySide.call('ritual_ZNK12QQuickLayout17_q_dumpLayoutTreeEv')
 
+  @overload(int, str)
+  def dumpLayoutTreeRecursive(self, level: int, buf: str) -> str:
+    """
+    Calls Qt's 'void QQuickLayout::dumpLayoutTreeRecursive(int level, QString
+    &buf) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklayout.html#dumpLayoutTreeRecursive
+
+    Parameters
+    ----------
+
+    level : int
+      Passed on as it is.
+
+    buf : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'buf', in that order.
+    """
+    #  void QQuickLayout::dumpLayoutTreeRecursive(int level, QString &buf)
+    #      const
+    buf = Rituals.holdText(buf)
+    self.uglySide.call(
+        'ritual_ZNK12QQuickLayout23dumpLayoutTreeRecursiveEiR7QString',
+        level, buf,
+    )
+    return Rituals.releaseText(buf)
+
   def updatePolish(self) -> None:
     """
     Calls Qt's 'void QQuickLayout::updatePolish()'.
@@ -1001,18 +1054,6 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN12QQuickLayout6d_funcEv')
     from . import QQuickLayoutPrivate
     return QQuickLayoutPrivate._cuteAt(address)
-
-  @staticmethod
-  def dumpLayoutTreeRecursive(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickLayout::dumpLayoutTreeRecursive(int level, QString &buf)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickLayout.dumpLayoutTreeRecursive' has no cute function yet. "
-        "Qt's 'void QQuickLayout::dumpLayoutTreeRecursive(int level, "
-        "QString &buf) const': takes a type Python has no way to hand over "
-        "yet.")
 
   @staticmethod
   def effectiveSizeHints_helper(*__, **_) -> Never:

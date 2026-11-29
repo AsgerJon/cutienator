@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDBusError, QDBusMessage, QDBusPendingCallPrivate
 else:
@@ -45,7 +45,7 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusPendingCall that has a ritual and that Python
-  can call so far, 8 names in all: 'isFinished', 'waitForFinished',
+  can call so far, 9 names in all: 'swap', 'isFinished', 'waitForFinished',
   'isError', 'isValid', 'error', 'reply', 'fromError', 'fromCompletedCall'.
   It can be made from Python, in 3 ways; see '__init__'.
 
@@ -61,8 +61,6 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDBusPendingCall &QDBusPendingCall::operator=(const
     QDBusPendingCall &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'void QDBusPendingCall::swap(QDBusPendingCall &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -76,9 +74,6 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusPendingCall back gives a copy the ritual made
     for Python, in a new cute QDBusPendingCall.
-  - Each name of Qt's QDBusPendingCall that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +149,12 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDBusPendingCall'
+
+  #  What C++ makes a QDBusPendingCall of, unasked, where a QDBusPendingCall
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDBusPendingCall is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDBusPendingCallPrivate',)
 
   #  Qt's '~QDBusPendingCall()'. Naming it makes this a value class: Python
   #  owns every C++ QDBusPendingCall behind a cute one, and removes it by
@@ -339,6 +340,26 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDBusPendingCall) -> None:
+    """
+    Calls Qt's 'void QDBusPendingCall::swap(QDBusPendingCall &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbuspendingcall.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusPendingCall
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDBusPendingCall::swap(QDBusPendingCall &other)
+    self._callAs(
+        'QDBusPendingCall', 'ritual_ZN16QDBusPendingCall4swapERS_',
+        self._addressOf(other, 'QDBusPendingCall'),
+    )
+
   def waitForFinished(self) -> None:
     """
     Calls Qt's 'void QDBusPendingCall::waitForFinished()'.
@@ -350,14 +371,3 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QDBusPendingCall', 'ritual_ZN16QDBusPendingCall15waitForFinishedEv',
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusPendingCall::swap(QDBusPendingCall &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusPendingCall.swap' has no cute function yet. Qt's 'void "
-        "QDBusPendingCall::swap(QDBusPendingCall &other)': takes a type "
-        "Python has no way to hand over yet.")

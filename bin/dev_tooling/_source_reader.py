@@ -979,6 +979,32 @@ class SourceReader:
     name = ''.join(name.split())
     return [*self.__found_definitions__[partName].get(name, ())]
 
+  def findDefinitionsNamed(self, partName: str,
+                           functionName: str) -> List[Record]:
+    """
+    Gives every definition in the source of one part of a function of a
+    name in any class, as each class's 'validate' that overrides
+    'QValidator::validate'; see 'findDefinitions' for what each holds.
+
+    Parameters
+    ----------
+
+    partName : str
+      The part of Qt, as 'QtGui'.
+
+    functionName : str
+      The name of the function alone, as 'validate'.
+    """
+    found = self.__found_definitions__
+    if found is None or partName not in found:
+      self._createDefinitions(partName)
+    ending = '::%s' % ''.join(functionName.split())
+    named = []  # type: List[Record]
+    for name, definitions in self.__found_definitions__[partName].items():
+      if name.endswith(ending):
+        named.extend(definitions)
+    return named
+
   @staticmethod
   def getConditions(path: str, line: int) -> Tuple[str, ...]:
     """

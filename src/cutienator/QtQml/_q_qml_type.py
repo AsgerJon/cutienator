@@ -12,6 +12,7 @@ QQmlType binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,19 +21,21 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QStringList
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject, QMetaSequence, QMetaType
   from ..QtCore import QObject, QTypeRevision, QUrl
-  from . import QHashedString, QHashedStringRef, QQmlCustomParser
-  from . import QQmlTypeLoader, QQmlTypePrivate
+  from . import QHashedCStringRef, QHashedString, QHashedStringRef
+  from . import QQmlCustomParser, QQmlTypeLoader, QQmlTypePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QHashedCStringRef = WAIT['QHashedCStringRef']
   QHashedStringRef = WAIT['QHashedStringRef']
   QObject = WAIT['QObject']
   QQmlTypeLoader = WAIT['QQmlTypeLoader']
@@ -57,7 +60,7 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlType that has a ritual and that Python can call
-  so far, 48 names in all: 'isValid', 'typeName', 'qmlTypeName',
+  so far, 57 names in all: 'isValid', 'typeName', 'qmlTypeName',
   'elementName', 'module', 'version', 'availableInVersion',
   'canConstructValueType', 'canPopulateValueType', 'create',
   'createWithQQmlData', 'customParser', 'isCreatable', 'extensionMetaObject',
@@ -68,9 +71,12 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
   'baseMetaObject', 'metaObjectRevision', 'containsRevisionedAttributes',
   'attachedPropertiesType', 'parserStatusCast', 'interfaceIId',
   'propertyValueSourceCast', 'propertyValueInterceptorCast', 'finalizerCast',
-  'index', 'isInlineComponentType', 'sourceUrl', 'priv', 'refHandle',
-  'derefHandle', 'refCount', 'createProxy', '__eq__', '__ne__'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'index', 'isInlineComponentType', 'sourceUrl', 'enumValue',
+  'scopedEnumIndex', 'unscopedEnumIndex', 'scopedEnumValue',
+  'unscopedEnumValue', 'scopedEnumKey', 'scopedEnumKeys', 'unscopedEnumKey',
+  'unscopedEnumKeys', 'priv', 'refHandle', 'derefHandle', 'refCount',
+  'createProxy', '__eq__', '__ne__'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,50 +102,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'SingletonInstanceInfo::ConstPtr QQmlType::singletonInstanceInfo()
     const': gives a type Python has no way to take yet.
-  - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-    QHashedStringRef &a1, bool *ok) const': takes a number to change where it
-    is.
-  - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-    QHashedCStringRef &a1, bool *ok) const': takes a number to change where
-    it is.
-  - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-    QV4::String *a1, bool *ok) const': takes a number to change where it is.
-  - Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
-    QV4::String *a1, bool *ok) const': takes a number to change where it is.
-  - Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
-    QString &a1, bool *ok) const': takes a number to change where it is.
-  - Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
-    QV4::String *a1, bool *ok) const': takes a number to change where it is.
-  - Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
-    QString &a1, bool *ok) const': takes a number to change where it is.
-  - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
-    index, const QV4::String *a2, bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
-    index, const QString &a2, bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, const
-    QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const': takes
-    a number to change where it is.
-  - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int
-    index, const QV4::String *a2, bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int
-    index, const QString &a2, bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, const
-    QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const': takes
-    a number to change where it is.
-  - Qt's 'QString QQmlType::scopedEnumKey(QQmlTypeLoader *typeLoader, int
-    index, int value, bool *ok) const': takes a number to change where it is.
-  - Qt's 'QStringList QQmlType::scopedEnumKeys(QQmlTypeLoader *typeLoader,
-    int index, int value, bool *ok) const': takes a number to change where it
-    is.
-  - Qt's 'QString QQmlType::unscopedEnumKey(QQmlTypeLoader *typeLoader, int
-    index, int value, bool *ok) const': takes a number to change where it is.
-  - Qt's 'QStringList QQmlType::unscopedEnumKeys(QQmlTypeLoader *typeLoader,
-    int index, int value, bool *ok) const': takes a number to change where it
-    is.
 
   What to expect
   --------------
@@ -154,11 +116,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QQmlType.
   - Each name of Qt's QQmlType that has no cute function yet,
     'attachedPropertiesFunction', 'createFunction',
-    'createValueTypeFunction', 'enumValue', 'extensionFunction',
-    'scopedEnumIndex', 'scopedEnumKey', 'scopedEnumKeys', 'scopedEnumValue',
-    'singletonInstanceInfo', 'unscopedEnumIndex', 'unscopedEnumKey',
-    'unscopedEnumKeys', 'unscopedEnumValue', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createValueTypeFunction', 'extensionFunction', 'singletonInstanceInfo',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQmlType, each a class in here as in C++, and
@@ -938,7 +898,7 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QQmlType::interfaceIId() const
     chars = self.uglySide.call('ritual_ZNK8QQmlType12interfaceIIdEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def propertyValueSourceCast(self) -> int:
     """
@@ -1008,6 +968,737 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK8QQmlType9sourceUrlEv')
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  @overload(QQmlTypeLoader, QHashedStringRef)
+  @overload(NoneType, QHashedStringRef)
+  def enumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: QHashedStringRef,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
+    QHashedStringRef &a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#enumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
+    #      QHashedStringRef &a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType9enumValueEP14QQmlTypeLoaderRK16QHashedStringRe'
+        'fPb',
+        self._addressOf(typeLoader), self._valueOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, QHashedCStringRef)
+  @overload(NoneType, QHashedCStringRef)
+  def enumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: QHashedCStringRef,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
+    QHashedCStringRef &a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#enumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : QHashedCStringRef
+      Passed on as a value: Qt reads the C++ QHashedCStringRef, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
+    #      QHashedCStringRef &a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType9enumValueEP14QQmlTypeLoaderRK17QHashedCStringR'
+        'efPb',
+        self._addressOf(typeLoader), self._valueOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, WAIT['QV4.String'])
+  @overload(QQmlTypeLoader, NoneType)
+  @overload(NoneType, WAIT['QV4.String'])
+  @overload(NoneType, NoneType)
+  def enumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: Optional[QV4.String],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
+    QV4::String *a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#enumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const QV4::String
+    #      *a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType9enumValueEP14QQmlTypeLoaderPKN3QV46StringEPb',
+        self._addressOf(typeLoader), self._addressOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, WAIT['QV4.String'])
+  @overload(QQmlTypeLoader, NoneType)
+  @overload(NoneType, WAIT['QV4.String'])
+  @overload(NoneType, NoneType)
+  def scopedEnumIndex(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: Optional[QV4.String],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader,
+    const QV4::String *a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumIndex
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
+    #      QV4::String *a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15scopedEnumIndexEP14QQmlTypeLoaderPKN3QV46Stri'
+        'ngEPb',
+        self._addressOf(typeLoader), self._addressOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, str)
+  @overload(NoneType, str)
+  def scopedEnumIndex(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: str,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader,
+    const QString &a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumIndex
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
+    #      QString &a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15scopedEnumIndexEP14QQmlTypeLoaderRK7QStringPb',
+        self._addressOf(typeLoader), name, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, WAIT['QV4.String'])
+  @overload(QQmlTypeLoader, NoneType)
+  @overload(NoneType, WAIT['QV4.String'])
+  @overload(NoneType, NoneType)
+  def unscopedEnumIndex(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: Optional[QV4.String],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader,
+    const QV4::String *a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumIndex
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
+    #      QV4::String *a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType17unscopedEnumIndexEP14QQmlTypeLoaderPKN3QV46St'
+        'ringEPb',
+        self._addressOf(typeLoader), self._addressOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, str)
+  @overload(NoneType, str)
+  def unscopedEnumIndex(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      name: str,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader,
+    const QString &a1, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumIndex
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
+    #      QString &a1, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType17unscopedEnumIndexEP14QQmlTypeLoaderRK7QString'
+        'Pb',
+        self._addressOf(typeLoader), name, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, WAIT['QV4.String'])
+  @overload(QQmlTypeLoader, int, NoneType)
+  @overload(NoneType, int, WAIT['QV4.String'])
+  @overload(NoneType, int, NoneType)
+  def scopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      name: Optional[QV4.String],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
+    index, const QV4::String *a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int index,
+    #      const QV4::String *a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15scopedEnumValueEP14QQmlTypeLoaderiPKN3QV46Str'
+        'ingEPb',
+        self._addressOf(typeLoader), index, self._addressOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, str)
+  @overload(NoneType, int, str)
+  def scopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      name: str,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
+    index, const QString &a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int index,
+    #      const QString &a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15scopedEnumValueEP14QQmlTypeLoaderiRK7QStringP'
+        'b',
+        self._addressOf(typeLoader), index, name, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, QHashedStringRef, QHashedStringRef)
+  @overload(NoneType, QHashedStringRef, QHashedStringRef)
+  def scopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      a1: QHashedStringRef,
+      name: QHashedStringRef,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader,
+    const QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    name : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, const
+    #      QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15scopedEnumValueEP14QQmlTypeLoaderRK16QHashedS'
+        'tringRefS4_Pb',
+        self._addressOf(typeLoader), self._valueOf(a1), self._valueOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, WAIT['QV4.String'])
+  @overload(QQmlTypeLoader, int, NoneType)
+  @overload(NoneType, int, WAIT['QV4.String'])
+  @overload(NoneType, int, NoneType)
+  def unscopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      name: Optional[QV4.String],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader,
+    int index, const QV4::String *a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    name : Optional[QV4.String]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int index,
+    #      const QV4::String *a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType17unscopedEnumValueEP14QQmlTypeLoaderiPKN3QV46S'
+        'tringEPb',
+        self._addressOf(typeLoader), index, self._addressOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, str)
+  @overload(NoneType, int, str)
+  def unscopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      name: str,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader,
+    int index, const QString &a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int index,
+    #      const QString &a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType17unscopedEnumValueEP14QQmlTypeLoaderiRK7QStrin'
+        'gPb',
+        self._addressOf(typeLoader), index, name, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, QHashedStringRef, QHashedStringRef)
+  @overload(NoneType, QHashedStringRef, QHashedStringRef)
+  def unscopedEnumValue(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      a1: QHashedStringRef,
+      name: QHashedStringRef,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader,
+    const QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumValue
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    name : QHashedStringRef
+      Passed on as a value: Qt reads the C++ QHashedStringRef, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, const
+    #      QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType17unscopedEnumValueEP14QQmlTypeLoaderRK16QHashe'
+        'dStringRefS4_Pb',
+        self._addressOf(typeLoader), self._valueOf(a1), self._valueOf(name),
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, int)
+  @overload(NoneType, int, int)
+  def scopedEnumKey(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      value: int,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QQmlType::scopedEnumKey(QQmlTypeLoader *typeLoader,
+    int index, int value, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumKey
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QQmlType::scopedEnumKey(QQmlTypeLoader *typeLoader, int index,
+    #      int value, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType13scopedEnumKeyEP14QQmlTypeLoaderiiPb',
+        self._addressOf(typeLoader), index, value, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, int)
+  @overload(NoneType, int, int)
+  def scopedEnumKeys(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      value: int,
+  ) -> Tuple[QStringList, bool]:
+    """
+    Calls Qt's 'QStringList QQmlType::scopedEnumKeys(QQmlTypeLoader
+    *typeLoader, int index, int value, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#scopedEnumKeys
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[QStringList, bool]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'ok'.
+    """
+    #  QStringList QQmlType::scopedEnumKeys(QQmlTypeLoader *typeLoader, int
+    #      index, int value, bool *ok) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK8QQmlType14scopedEnumKeysEP14QQmlTypeLoaderiiPb',
+        self._addressOf(typeLoader), index, value, ctypes.addressof(ok),
+    )
+    given = QStringList._cuteOwning(address)
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, int)
+  @overload(NoneType, int, int)
+  def unscopedEnumKey(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      value: int,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QQmlType::unscopedEnumKey(QQmlTypeLoader *typeLoader,
+    int index, int value, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumKey
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QQmlType::unscopedEnumKey(QQmlTypeLoader *typeLoader, int
+    #      index, int value, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK8QQmlType15unscopedEnumKeyEP14QQmlTypeLoaderiiPb',
+        self._addressOf(typeLoader), index, value, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(QQmlTypeLoader, int, int)
+  @overload(NoneType, int, int)
+  def unscopedEnumKeys(
+      self,
+      typeLoader: Optional[QQmlTypeLoader],
+      index: int,
+      value: int,
+  ) -> Tuple[QStringList, bool]:
+    """
+    Calls Qt's 'QStringList QQmlType::unscopedEnumKeys(QQmlTypeLoader
+    *typeLoader, int index, int value, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmltype.html#unscopedEnumKeys
+
+    Parameters
+    ----------
+
+    typeLoader : Optional[QQmlTypeLoader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : int
+      Passed on as it is.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[QStringList, bool]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'ok'.
+    """
+    #  QStringList QQmlType::unscopedEnumKeys(QQmlTypeLoader *typeLoader, int
+    #      index, int value, bool *ok) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK8QQmlType16unscopedEnumKeysEP14QQmlTypeLoaderiiPb',
+        self._addressOf(typeLoader), index, value, ctypes.addressof(ok),
+    )
+    given = QStringList._cuteOwning(address)
+    return given, ok.value
 
   def priv(self) -> Optional[QQmlTypePrivate]:
     """
@@ -1232,29 +1923,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
         "gives a type Python has no way to take yet.")
 
   @staticmethod
-  def enumValue(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-      QHashedStringRef &a1, bool *ok) const': takes a number to change where
-      it is.
-    - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-      QHashedCStringRef &a1, bool *ok) const': takes a number to change where
-      it is.
-    - Qt's 'int QQmlType::enumValue(QQmlTypeLoader *typeLoader, const
-      QV4::String *a1, bool *ok) const': takes a number to change where it
-      is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.enumValue' has no cute function yet. Qt's 'int "
-        "QQmlType::enumValue(QQmlTypeLoader *typeLoader, const "
-        "QHashedStringRef &a1, bool *ok) const': takes a number to change "
-        "where it is. Qt's 'int QQmlType::enumValue(QQmlTypeLoader "
-        "*typeLoader, const QHashedCStringRef &a1, bool *ok) const': takes "
-        "a number to change where it is. Qt's 'int "
-        "QQmlType::enumValue(QQmlTypeLoader *typeLoader, const QV4::String "
-        "*a1, bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
   def extensionFunction(*__, **_) -> Never:
     """
     Qt's 'ExtensionFunc QQmlType::extensionFunction() const': gives a type
@@ -1266,71 +1934,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def scopedEnumIndex(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
-      QV4::String *a1, bool *ok) const': takes a number to change where it
-      is.
-    - Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const
-      QString &a1, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.scopedEnumIndex' has no cute function yet. Qt's 'int "
-        "QQmlType::scopedEnumIndex(QQmlTypeLoader *typeLoader, const "
-        "QV4::String *a1, bool *ok) const': takes a number to change where "
-        "it is. Qt's 'int QQmlType::scopedEnumIndex(QQmlTypeLoader "
-        "*typeLoader, const QString &a1, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def scopedEnumKey(*__, **_) -> Never:
-    """
-    Qt's 'QString QQmlType::scopedEnumKey(QQmlTypeLoader *typeLoader, int
-    index, int value, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.scopedEnumKey' has no cute function yet. Qt's 'QString "
-        "QQmlType::scopedEnumKey(QQmlTypeLoader *typeLoader, int index, int "
-        "value, bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def scopedEnumKeys(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QQmlType::scopedEnumKeys(QQmlTypeLoader *typeLoader,
-    int index, int value, bool *ok) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.scopedEnumKeys' has no cute function yet. Qt's "
-        "'QStringList QQmlType::scopedEnumKeys(QQmlTypeLoader *typeLoader, "
-        "int index, int value, bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def scopedEnumValue(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
-      index, const QV4::String *a2, bool *ok) const': takes a number to
-      change where it is.
-    - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int
-      index, const QString &a2, bool *ok) const': takes a number to change
-      where it is.
-    - Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, const
-      QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.scopedEnumValue' has no cute function yet. Qt's 'int "
-        "QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, int index, "
-        "const QV4::String *a2, bool *ok) const': takes a number to change "
-        "where it is. Qt's 'int QQmlType::scopedEnumValue(QQmlTypeLoader "
-        "*typeLoader, int index, const QString &a2, bool *ok) const': takes "
-        "a number to change where it is. Qt's 'int "
-        "QQmlType::scopedEnumValue(QQmlTypeLoader *typeLoader, const "
-        "QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
   def singletonInstanceInfo(*__, **_) -> Never:
     """
     Qt's 'SingletonInstanceInfo::ConstPtr QQmlType::singletonInstanceInfo()
@@ -1340,71 +1943,6 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
         "'QQmlType.singletonInstanceInfo' has no cute function yet. Qt's "
         "'SingletonInstanceInfo::ConstPtr QQmlType::singletonInstanceInfo() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def unscopedEnumIndex(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
-      QV4::String *a1, bool *ok) const': takes a number to change where it
-      is.
-    - Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const
-      QString &a1, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.unscopedEnumIndex' has no cute function yet. Qt's 'int "
-        "QQmlType::unscopedEnumIndex(QQmlTypeLoader *typeLoader, const "
-        "QV4::String *a1, bool *ok) const': takes a number to change where "
-        "it is. Qt's 'int QQmlType::unscopedEnumIndex(QQmlTypeLoader "
-        "*typeLoader, const QString &a1, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def unscopedEnumKey(*__, **_) -> Never:
-    """
-    Qt's 'QString QQmlType::unscopedEnumKey(QQmlTypeLoader *typeLoader, int
-    index, int value, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.unscopedEnumKey' has no cute function yet. Qt's 'QString "
-        "QQmlType::unscopedEnumKey(QQmlTypeLoader *typeLoader, int index, "
-        "int value, bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def unscopedEnumKeys(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QQmlType::unscopedEnumKeys(QQmlTypeLoader *typeLoader,
-    int index, int value, bool *ok) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.unscopedEnumKeys' has no cute function yet. Qt's "
-        "'QStringList QQmlType::unscopedEnumKeys(QQmlTypeLoader "
-        "*typeLoader, int index, int value, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def unscopedEnumValue(*__, **_) -> Never:
-    """
-    - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int
-      index, const QV4::String *a2, bool *ok) const': takes a number to
-      change where it is.
-    - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int
-      index, const QString &a2, bool *ok) const': takes a number to change
-      where it is.
-    - Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, const
-      QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) const':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlType.unscopedEnumValue' has no cute function yet. Qt's 'int "
-        "QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, int index, "
-        "const QV4::String *a2, bool *ok) const': takes a number to change "
-        "where it is. Qt's 'int QQmlType::unscopedEnumValue(QQmlTypeLoader "
-        "*typeLoader, int index, const QString &a2, bool *ok) const': takes "
-        "a number to change where it is. Qt's 'int "
-        "QQmlType::unscopedEnumValue(QQmlTypeLoader *typeLoader, const "
-        "QHashedStringRef &a1, const QHashedStringRef &a2, bool *ok) "
-        "const': takes a number to change where it is.")
 
 
 #  Qt's 'QList<QQmlType>': the list of QQmlType, which 'QList[QQmlType]'

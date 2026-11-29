@@ -12,6 +12,7 @@ QPdfEnginePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,16 +22,17 @@ from ..occult import Rituals
 from . import QPaintEnginePrivate, QPdfEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QDateTime, QIODevice
   from ..QtCore import QPointF
-  from . import QColor, QFontSubset, QGradient, QLinearGradient
-  from . import QRadialGradient, QTextItemInt, QTransform
+  from . import QBrush, QColor, QFontSubset, QGradient, QImage
+  from . import QLinearGradient, QRadialGradient, QTextItemInt, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBrush = WAIT['QBrush']
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QColor = WAIT['QColor']
@@ -38,6 +40,7 @@ else:
   QFontSubset = WAIT['QFontSubset']
   QGradient = WAIT['QGradient']
   QIODevice = WAIT['QIODevice']
+  QImage = WAIT['QImage']
   QLinearGradient = WAIT['QLinearGradient']
   QPointF = WAIT['QPointF']
   QRadialGradient = WAIT['QRadialGradient']
@@ -61,9 +64,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   -----------
 
   Every function of Qt's QPdfEnginePrivate that has a ritual and that Python
-  can call so far, 27 names in all: 'q_func', 'requestObject', 'writeHeader',
-  'writeTail', 'addConstantAlphaObject', 'drawTextItem', 'pageMatrix',
-  'newPage', 'generateGradientShader', 'generateLinearGradientShader',
+  can call so far, 30 names in all: 'q_func', 'requestObject', 'writeHeader',
+  'writeTail', 'addImage', 'addConstantAlphaObject', 'addBrushPattern',
+  'drawTextItem', 'pageMatrix', 'newPage', 'gradientBrush',
+  'generateGradientShader', 'generateLinearGradientShader',
   'generateRadialGradientShader', 'colorModelForColor', 'writeInfo',
   'writeXmpDocumentMetaData', 'writeOutputIntent', 'writePageRoot',
   'writeDestsRoot', 'writeAttachmentRoot', 'writeNamesRoot', 'writeFonts',
@@ -78,14 +82,6 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     Python what 'QPdfEngine *QPdfEnginePrivate::q_func()' takes.
   - Qt's 'QPdfEnginePrivate::~QPdfEnginePrivate()': the destructor: Python
     never removes a C++ QPdfEnginePrivate.
-  - Qt's 'int QPdfEnginePrivate::addImage(const QImage &image, bool *bitmap,
-    bool lossless, qint64 serial_no)': takes a number to change where it is.
-  - Qt's 'int QPdfEnginePrivate::addBrushPattern(const QTransform &matrix,
-    bool *specifyColor, int *gStateObject)': takes a number to change where
-    it is.
-  - Qt's 'int QPdfEnginePrivate::gradientBrush(const QBrush &b, const
-    QTransform &matrix, int *gStateObject)': takes a number to change where
-    it is.
   - Qt's 'ShadingFunctionResult
     QPdfEnginePrivate::createShadingFunction(const QGradient *gradient, int
     from, int to, bool reflect, bool alpha)': gives a type Python has no way
@@ -115,9 +111,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     is as in C++.
   - Python never removes the C++ QPdfEnginePrivate.
   - Each name of Qt's QPdfEnginePrivate that has no cute function yet,
-    'addBrushPattern', 'addImage', 'createShadingFunction', 'gradientBrush',
-    'writeColor', 'writeImage', 'xprintf', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createShadingFunction', 'writeColor', 'writeImage', 'xprintf', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +303,47 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     #  void QPdfEnginePrivate::writeTail()
     self.uglySide.call('ritual_ZN17QPdfEnginePrivate9writeTailEv')
 
+  @overload(QImage, bool, int)
+  def addImage(
+      self,
+      image: QImage,
+      lossless: bool,
+      serial_no: int,
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QPdfEnginePrivate::addImage(const QImage &image, bool
+    *bitmap, bool lossless, qint64 serial_no)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengineprivate.html#addImage
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    lossless : bool
+      Passed on as it is.
+
+    serial_no : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'bitmap'.
+    """
+    #  int QPdfEnginePrivate::addImage(const QImage &image, bool *bitmap,
+    #      bool lossless, qint64 serial_no)
+    bitmap = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate8addImageERK6QImagePbbx',
+        self._valueOf(image), ctypes.addressof(bitmap), lossless, serial_no,
+    )
+    return given, bitmap.value
+
   @overload(int)
   @overload(int, int)
   def addConstantAlphaObject(
@@ -337,6 +373,40 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         'ritual_ZN17QPdfEnginePrivate22addConstantAlphaObjectEii',
         brushAlpha, penAlpha,
     )
+
+  @overload(QTransform)
+  def addBrushPattern(self, matrix: QTransform) -> Tuple[int, bool, int]:
+    """
+    Calls Qt's 'int QPdfEnginePrivate::addBrushPattern(const QTransform
+    &matrix, bool *specifyColor, int *gStateObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpdfengineprivate.html#addBrushPattern
+
+    Parameters
+    ----------
+
+    matrix : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[int, bool, int]
+      What Qt gave back. Then what Qt left in 'specifyColor' and
+      'gStateObject'.
+    """
+    #  int QPdfEnginePrivate::addBrushPattern(const QTransform &matrix, bool
+    #      *specifyColor, int *gStateObject)
+    specifyColor = ctypes.c_bool()
+    gStateObject = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate15addBrushPatternERK10QTransformPbPi',
+        self._valueOf(matrix), ctypes.addressof(specifyColor),
+        ctypes.addressof(gStateObject),
+    )
+    return given, specifyColor.value, gStateObject.value
 
   @overload(QPointF, QTextItemInt)
   def drawTextItem(self, p: QPointF, ti: QTextItemInt) -> None:
@@ -374,6 +444,43 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     """
     #  void QPdfEnginePrivate::newPage()
     self.uglySide.call('ritual_ZN17QPdfEnginePrivate7newPageEv')
+
+  @overload(QBrush, QTransform)
+  def gradientBrush(self, b: QBrush, matrix: QTransform) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QPdfEnginePrivate::gradientBrush(const QBrush &b, const
+    QTransform &matrix, int *gStateObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpdfengineprivate.html#gradientBrush
+
+    Parameters
+    ----------
+
+    b : QBrush
+      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
+      own.
+
+    matrix : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'gStateObject'.
+    """
+    #  int QPdfEnginePrivate::gradientBrush(const QBrush &b, const QTransform
+    #      &matrix, int *gStateObject)
+    gStateObject = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN17QPdfEnginePrivate13gradientBrushERK6QBrushRK10QTransfor'
+        'mPi',
+        self._valueOf(b), self._valueOf(matrix),
+        ctypes.addressof(gStateObject),
+    )
+    return given, gStateObject.value
 
   @overload(QGradient, QTransform)
   @overload(NoneType, QTransform)
@@ -754,31 +861,6 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     )
 
   @staticmethod
-  def addBrushPattern(*__, **_) -> Never:
-    """
-    Qt's 'int QPdfEnginePrivate::addBrushPattern(const QTransform &matrix,
-    bool *specifyColor, int *gStateObject)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.addBrushPattern' has no cute function yet. Qt's "
-        "'int QPdfEnginePrivate::addBrushPattern(const QTransform &matrix, "
-        "bool *specifyColor, int *gStateObject)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def addImage(*__, **_) -> Never:
-    """
-    Qt's 'int QPdfEnginePrivate::addImage(const QImage &image, bool *bitmap,
-    bool lossless, qint64 serial_no)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.addImage' has no cute function yet. Qt's 'int "
-        "QPdfEnginePrivate::addImage(const QImage &image, bool *bitmap, "
-        "bool lossless, qint64 serial_no)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
   def createShadingFunction(*__, **_) -> Never:
     """
     Qt's 'ShadingFunctionResult
@@ -792,19 +874,6 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         "QPdfEnginePrivate::createShadingFunction(const QGradient "
         "*gradient, int from, int to, bool reflect, bool alpha)': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def gradientBrush(*__, **_) -> Never:
-    """
-    Qt's 'int QPdfEnginePrivate::gradientBrush(const QBrush &b, const
-    QTransform &matrix, int *gStateObject)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QPdfEnginePrivate.gradientBrush' has no cute function yet. Qt's "
-        "'int QPdfEnginePrivate::gradientBrush(const QBrush &b, const "
-        "QTransform &matrix, int *gStateObject)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def writeColor(*__, **_) -> Never:

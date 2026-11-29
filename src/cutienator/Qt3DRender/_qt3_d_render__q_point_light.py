@@ -44,7 +44,7 @@ class QPointLight(Qt3DRender.QAbstractLight):
   'setConstantAttenuation', 'setLinearAttenuation',
   'setQuadraticAttenuation', 'constantAttenuationChanged',
   'linearAttenuationChanged', 'quadraticAttenuationChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,6 @@ class QPointLight(Qt3DRender.QAbstractLight):
   - Qt's 'const QPointLightPrivate *Qt3DRender::QPointLight::d_func() const':
     takes in Python what 'QPointLightPrivate
     *Qt3DRender::QPointLight::d_func()' takes.
-  - Qt's 'Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -315,6 +312,40 @@ class QPointLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QPointLight, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender11QPointLightC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QPointLightPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QPointLightPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QPointLightPrivate,
+      parent: Optional[Qt3DCore.QNode],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qpointlight.html#QPointLight
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QPointLightPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DRender::QPointLight::QPointLight(QPointLightPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QPointLight, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QPointLightC1ERNS_18QPointLightPrivateEPN8Q'
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

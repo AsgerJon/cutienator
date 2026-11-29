@@ -83,6 +83,13 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAnimationAnimator'
 
+  #  What C++ makes a QQuickPathAnimationAnimator of, unasked, where a
+  #  QQuickPathAnimationAnimator is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickPathAnimationAnimator is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickPathAnimationPrivate',)
+
   #  A C++ QQuickPathAnimationAnimator Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -144,7 +151,7 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
   @overload(NoneType)
   def __init__(
       self,
-      a0: Optional[QQuickPathAnimationPrivate] = None,
+      priv: Optional[QQuickPathAnimationPrivate] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -157,7 +164,7 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
     Parameters
     ----------
 
-    a0 : Optional[QQuickPathAnimationPrivate]
+    priv : Optional[QQuickPathAnimationPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
@@ -166,7 +173,7 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
     self._noteCreation(QQuickPathAnimationAnimator, lambda: Rituals.call(
         'ritual_ZN27QQuickPathAnimationAnimatorC1EP26QQuickPathAnimationPri'
         'vate',
-        self._addressOf(a0),
+        self._addressOf(priv),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

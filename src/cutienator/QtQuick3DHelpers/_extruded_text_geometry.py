@@ -65,15 +65,17 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'ExtrudedTextGeometry::~ExtrudedTextGeometry()': the destructor:
     Python never removes a C++ ExtrudedTextGeometry.
   - Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'ExtrudedTextGeometry::GeometryData', which has no
+    cute class yet.
   - Qt's 'ExtrudedTextGeometry::GeometryData
     ExtrudedTextGeometry::generateExtrudedTextGeometry(const QString &text,
     const QFont &font, float depth, float scale)': gives a type Python has no
     way to take yet.
   - Qt's 'void ExtrudedTextGeometry::generateExtrudedTextGeometryAsync(
     QPromise<ExtrudedTextGeometry::GeometryData> &promise, const QString
-    &text, const QFont &font, float depth, float scale)': takes a type Python
-    has no way to hand over yet.
+    &text, const QFont &font, float depth, float scale)': names
+    'QPromise<ExtrudedTextGeometry::GeometryData>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -556,24 +558,28 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void ExtrudedTextGeometry::generateExtrudedTextGeometryAsync(
     QPromise<ExtrudedTextGeometry::GeometryData> &promise, const QString
-    &text, const QFont &font, float depth, float scale)': takes a type Python
-    has no way to hand over yet.
+    &text, const QFont &font, float depth, float scale)': names
+    'QPromise<ExtrudedTextGeometry::GeometryData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'ExtrudedTextGeometry.generateExtrudedTextGeometryAsync' has no "
         "cute function yet. Qt's 'void "
         "ExtrudedTextGeometry::generateExtrudedTextGeometryAsync(QPromise<Ex"
         "trudedTextGeometry::GeometryData> &promise, const QString &text, "
-        "const QFont &font, float depth, float scale)': takes a type Python "
-        "has no way to hand over yet.")
+        "const QFont &font, float depth, float scale)': names "
+        "'QPromise<ExtrudedTextGeometry::GeometryData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'ExtrudedTextGeometry::GeometryData', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'ExtrudedTextGeometry.updateGeometry' has no cute function yet. "
         "Qt's 'void ExtrudedTextGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'ExtrudedTextGeometry::GeometryData', which "
+        "has no cute class yet.")

@@ -73,18 +73,19 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   -----------
 
   Every function of Qt's QQuickTableViewPrivate that has a ritual and that
-  Python can call so far, 161 names in all: 'q_func', 'get', 'updatePolish',
-  'init', 'getAttachedObject', 'modelIndexAtCell', 'cellAtModelIndex',
-  'modelIndexToCellIndex', 'cellIsValid', 'sizeHintForColumn',
-  'sizeHintForRow', 'calculateTableSize', 'isColumnHidden', 'isRowHidden',
-  'getColumnLayoutWidth', 'getRowLayoutHeight', 'getColumnWidth',
-  'getRowHeight', 'getEffectiveRowY', 'getEffectiveRowHeight',
-  'getEffectiveColumnX', 'getEffectiveColumnWidth', 'getAlignmentContentX',
-  'getAlignmentContentY', 'topRow', 'bottomRow', 'leftColumn', 'rightColumn',
-  'rootSyncView', 'updateTableRecursive', 'updateTable',
-  'relayoutTableItems', 'layoutVerticalEdge', 'layoutHorizontalEdge',
-  'layoutTopLeftItem', 'layoutTableEdgeFromLoadRequest',
-  'updateContentWidth', 'updateContentHeight', 'updateAverageColumnWidth',
+  Python can call so far, 163 names in all: 'q_func', 'get', 'updatePolish',
+  'fixup', 'init', 'getAttachedObject', 'modelIndexAtCell',
+  'cellAtModelIndex', 'modelIndexToCellIndex', 'cellIsValid',
+  'sizeHintForColumn', 'sizeHintForRow', 'calculateTableSize',
+  'isColumnHidden', 'isRowHidden', 'getColumnLayoutWidth',
+  'getRowLayoutHeight', 'getColumnWidth', 'getRowHeight', 'getEffectiveRowY',
+  'getEffectiveRowHeight', 'getEffectiveColumnX', 'getEffectiveColumnWidth',
+  'getAlignmentContentX', 'getAlignmentContentY', 'topRow', 'bottomRow',
+  'leftColumn', 'rightColumn', 'rootSyncView', 'updateTableRecursive',
+  'updateTable', 'relayoutTableItems', 'layoutVerticalEdge',
+  'layoutHorizontalEdge', 'layoutTopLeftItem',
+  'layoutTableEdgeFromLoadRequest', 'updateContentWidth',
+  'updateContentHeight', 'updateAverageColumnWidth',
   'updateAverageRowHeight', 'checkForVisibilityChanges', 'forceLayout',
   'updateExtents', 'syncLoadedTableRectFromLoadedTable',
   'syncLoadedTableFromLoadRequest', 'nextVisibleEdgeIndex',
@@ -94,8 +95,9 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'loadedTableItem', 'createFxTableItem', 'loadFxTableItem', 'unloadItem',
   'loadEdge', 'unloadEdge', 'loadAndUnloadVisibleEdges',
   'drainReusePoolAfterLoadRequest', 'processLoadRequest',
-  'processRebuildTable', 'moveToNextRebuildState', 'loadInitialTable',
-  'layoutAfterLoadingInitialTable', 'adjustViewportXAccordingToAlignment',
+  'processRebuildTable', 'moveToNextRebuildState', 'calculateTopLeft',
+  'loadInitialTable', 'layoutAfterLoadingInitialTable',
+  'adjustViewportXAccordingToAlignment',
   'adjustViewportYAccordingToAlignment', 'cancelOvershootAfterLayout',
   'scheduleRebuildTable', 'updateCursor', 'updateEditItem',
   'updateContentSize', 'resolveImportVersion', 'createWrapperModel', 'qaim',
@@ -138,14 +140,14 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     takes.
   - Qt's 'QQuickTableViewPrivate::~QQuickTableViewPrivate()': the destructor:
     Python never removes a C++ QQuickTableViewPrivate.
-  - Qt's 'void QQuickTableViewPrivate::fixup(AxisData &data, qreal minExtent,
-    qreal maxExtent)': takes a type Python has no way to hand over yet.
   - Qt's 'std::vector<SectionData>
     &QQuickTableViewPrivate::visualIndicesForOrientation(Qt::Orientation
-    orientation)': gives a type Python has no way to take yet.
+    orientation)': gives 'std::vector<QQuickTableViewPrivate::SectionData>',
+    which has no cute class yet.
   - Qt's 'std::vector<SectionData>
     &QQuickTableViewPrivate::logicalIndicesForOrientation(Qt::Orientation
-    orientation)': gives a type Python has no way to take yet.
+    orientation)': gives 'std::vector<QQuickTableViewPrivate::SectionData>',
+    which has no cute class yet.
   - Qt's 'void QQuickTableViewPrivate::releaseItem(FxTableItem *fxTableItem,
     QQmlTableInstanceModel::ReusableFlag reusableFlag)': takes a type Python
     has no way to hand over yet.
@@ -153,11 +155,9 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::
     ReusableFlag reusableFlag)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'void QQuickTableViewPrivate::calculateTopLeft(QPoint &topLeft,
-    QPointF &topLeftPos)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'void QQuickTableViewPrivate::setCallback(std::function<void
     (CallBackFlag)> func)': takes a type Python has no way to hand over yet.
 
@@ -179,8 +179,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     is as in C++.
   - Python never removes the C++ QQuickTableViewPrivate.
   - Each name of Qt's QQuickTableViewPrivate that has no cute function yet,
-    '_q_componentFinalized', 'calculateTopLeft', 'compareModel',
-    'dataChangedCallback', 'logicalIndicesForOrientation',
+    '_q_componentFinalized', 'compareModel', 'dataChangedCallback',
+    'logicalIndicesForOrientation',
     'registerCallbackWhenBindingsAreEvaluated', 'releaseItem',
     'releaseLoadedItems', 'updateTableSize', 'visualIndicesForOrientation',
     holds a function that raises 'NotImplementedError', and its docstring
@@ -2550,6 +2550,40 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       ritual = 'ritual_own_ZN22QQuickTableViewPrivate12updatePolishEv'
     self.uglySide.call(ritual)
 
+  @overload(QQuickFlickablePrivate.AxisData, float, float)
+  def fixup(
+      self,
+      data: QQuickFlickablePrivate.AxisData,
+      minExtent: float,
+      maxExtent: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTableViewPrivate::fixup(AxisData &data, qreal
+    minExtent, qreal maxExtent)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktableviewprivate.html#fixup
+
+    Parameters
+    ----------
+
+    data : QQuickFlickablePrivate.AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    minExtent : float
+      Passed on as it is.
+
+    maxExtent : float
+      Passed on as it is.
+    """
+    #  void QQuickTableViewPrivate::fixup(AxisData &data, qreal minExtent,
+    #      qreal maxExtent)
+    self.uglySide.call(
+        'ritual_ZN22QQuickTableViewPrivate5fixupERN22QQuickFlickablePrivate'
+        '8AxisDataEdd',
+        self._addressOf(data), minExtent, maxExtent,
+    )
+
   def init(self) -> None:
     """
     Calls Qt's 'void QQuickTableViewPrivate::init()'.
@@ -3226,6 +3260,34 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  bool QQuickTableViewPrivate::moveToNextRebuildState()
     return self.uglySide.call(
         'ritual_ZN22QQuickTableViewPrivate22moveToNextRebuildStateEv',
+    )
+
+  @overload(QPoint, QPointF)
+  def calculateTopLeft(self, topLeft: QPoint, topLeftPos: QPointF) -> None:
+    """
+    Calls Qt's 'void QQuickTableViewPrivate::calculateTopLeft(QPoint
+    &topLeft, QPointF &topLeftPos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewprivate.html#calculateTopLeft
+
+    Parameters
+    ----------
+
+    topLeft : QPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    topLeftPos : QPointF
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTableViewPrivate::calculateTopLeft(QPoint &topLeft, QPointF
+    #      &topLeftPos)
+    self.uglySide.call(
+        'ritual_ZN22QQuickTableViewPrivate16calculateTopLeftER6QPointR7QPoi'
+        'ntF',
+        self._addressOf(topLeft), self._addressOf(topLeftPos, 'QPointF'),
     )
 
   def loadInitialTable(self) -> None:
@@ -4728,18 +4790,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
         "for it that could be told from the rest.")
 
   @staticmethod
-  def calculateTopLeft(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTableViewPrivate::calculateTopLeft(QPoint &topLeft,
-    QPointF &topLeftPos)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTableViewPrivate.calculateTopLeft' has no cute function "
-        "yet. Qt's 'void QQuickTableViewPrivate::calculateTopLeft(QPoint "
-        "&topLeft, QPointF &topLeftPos)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def compareModel(*__, **_) -> Never:
     """
     Qt's 'bool QQuickTableViewPrivate::compareModel(const QVariant &model1,
@@ -4766,13 +4816,13 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTableViewPrivate.dataChangedCallback' has no cute function "
         "yet. Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const "
         "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': takes a type Python has no way to hand over "
+        "QList<int> &roles)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
@@ -4780,13 +4830,16 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     Qt's 'std::vector<SectionData>
     &QQuickTableViewPrivate::logicalIndicesForOrientation(Qt::Orientation
-    orientation)': gives a type Python has no way to take yet.
+    orientation)': gives 'std::vector<QQuickTableViewPrivate::SectionData>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTableViewPrivate.logicalIndicesForOrientation' has no cute "
         "function yet. Qt's 'std::vector<SectionData> "
         "&QQuickTableViewPrivate::logicalIndicesForOrientation(Qt::Orientati"
-        "on orientation)': gives a type Python has no way to take yet.")
+        "on orientation)': gives "
+        "'std::vector<QQuickTableViewPrivate::SectionData>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def registerCallbackWhenBindingsAreEvaluated(*__, **_) -> Never:
@@ -4865,10 +4918,13 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     Qt's 'std::vector<SectionData>
     &QQuickTableViewPrivate::visualIndicesForOrientation(Qt::Orientation
-    orientation)': gives a type Python has no way to take yet.
+    orientation)': gives 'std::vector<QQuickTableViewPrivate::SectionData>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTableViewPrivate.visualIndicesForOrientation' has no cute "
         "function yet. Qt's 'std::vector<SectionData> "
         "&QQuickTableViewPrivate::visualIndicesForOrientation(Qt::Orientatio"
-        "n orientation)': gives a type Python has no way to take yet.")
+        "n orientation)': gives "
+        "'std::vector<QQuickTableViewPrivate::SectionData>', which has no "
+        "cute class yet.")

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,13 +47,12 @@ class QDropEvent(QEvent):
   call so far, 15 names in all: 'clone', 'pos', 'posF', 'mouseButtons',
   'keyboardModifiers', 'position', 'buttons', 'modifiers', 'possibleActions',
   'proposedAction', 'acceptProposedAction', 'dropAction', 'setDropAction',
-  'source', 'mimeData'. It can be made from Python, in 1 way; see '__init__'.
+  'source', 'mimeData'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDropEvent::QDropEvent(const QDropEvent &a0)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QDropEvent &QDropEvent::operator=(const QDropEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDropEvent::~QDropEvent()': the destructor: Python never removes a
@@ -368,6 +368,26 @@ class QDropEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QDropEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QDropEvent::QDropEvent(const QDropEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdropevent.html#QDropEvent
+
+    Parameters
+    ----------
+
+    a0 : QDropEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDropEvent::QDropEvent(const QDropEvent &a0)
+    self._noteCreation(QDropEvent, lambda: Rituals.call(
+        'ritual_ZN10QDropEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,

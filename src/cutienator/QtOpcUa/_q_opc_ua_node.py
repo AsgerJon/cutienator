@@ -53,7 +53,7 @@ class QOpcUaNode(QObject):
   -----------
 
   Every function of Qt's QOpcUaNode that has a ritual and that Python can
-  call so far, 41 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 42 names in all: 'metaObject', 'tr', 'd_func',
   'mandatoryBaseAttributes', 'allBaseAttributes', 'readAttributes',
   'readAttributeRange', 'readValueAttribute', 'attribute', 'valueAttribute',
   'attributeError', 'valueAttributeError', 'sourceTimestamp',
@@ -61,12 +61,13 @@ class QOpcUaNode(QObject):
   'writeValueAttribute', 'enableMonitoring', 'disableMonitoring',
   'modifyMonitoring', 'monitoringStatus', 'modifyEventFilter',
   'modifyDataChangeFilter', 'browseChildren', 'nodeId', 'client',
-  'resolveBrowsePath', 'browse', 'readHistoryRaw', 'attributeRead',
-  'attributeWritten', 'dataChangeOccurred', 'attributeUpdated',
-  'valueAttributeUpdated', 'eventOccurred', 'monitoringStatusChanged',
-  'enableMonitoringFinished', 'disableMonitoringFinished',
-  'methodCallFinished', 'browseFinished', 'resolveBrowsePathFinished'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'resolveBrowsePath', 'browse', 'readHistoryRaw', 'readHistoryEvents',
+  'attributeRead', 'attributeWritten', 'dataChangeOccurred',
+  'attributeUpdated', 'valueAttributeUpdated', 'eventOccurred',
+  'monitoringStatusChanged', 'enableMonitoringFinished',
+  'disableMonitoringFinished', 'methodCallFinished', 'browseFinished',
+  'resolveBrowsePathFinished'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,15 +81,11 @@ class QOpcUaNode(QObject):
   - Qt's 'QOpcUaNode::~QOpcUaNode()': the destructor: Python never removes a
     C++ QOpcUaNode.
   - Qt's 'bool QOpcUaNode::writeAttributes(const AttributeMap &toWrite,
-    QOpcUa::Types valueAttributeType)': takes a type Python has no way to
-    hand over yet.
+    QOpcUa::Types valueAttributeType)': names 'QOpcUaNode::AttributeMap',
+    which has no cute class yet.
   - Qt's 'bool QOpcUaNode::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QOpcUaHistoryReadResponse *QOpcUaNode::readHistoryEvents(const
-    QDateTime &startTime, const QDateTime &endTime,
-    QOpcUaMonitoringParameters::EventFilter &filter, quint32 numValues)':
-    takes a type Python has no way to hand over yet.
+    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -109,8 +106,8 @@ class QOpcUaNode(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QOpcUaNode that has no cute function yet, 'callMethod',
-    'readHistoryEvents', 'writeAttributes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'writeAttributes', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1066,6 +1063,63 @@ class QOpcUaNode(QObject):
     from . import QOpcUaHistoryReadResponse
     return QOpcUaHistoryReadResponse._cuteAt(address)
 
+  @overload(QDateTime, QDateTime, QOpcUaMonitoringParameters.EventFilter)
+  @overload(
+      QDateTime, QDateTime, QOpcUaMonitoringParameters.EventFilter, int,
+  )
+  def readHistoryEvents(
+      self,
+      startTime: QDateTime,
+      endTime: QDateTime,
+      filter: QOpcUaMonitoringParameters.EventFilter,
+      numValues: int = 0,
+  ) -> Optional[QOpcUaHistoryReadResponse]:
+    """
+    Calls Qt's 'QOpcUaHistoryReadResponse
+    *QOpcUaNode::readHistoryEvents(const QDateTime &startTime, const
+    QDateTime &endTime, QOpcUaMonitoringParameters::EventFilter &filter,
+    quint32 numValues)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuanode.html#readHistoryEvents
+
+    Parameters
+    ----------
+
+    startTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    endTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    filter : QOpcUaMonitoringParameters.EventFilter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    numValues : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Optional[QOpcUaHistoryReadResponse]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QOpcUaHistoryReadResponse *QOpcUaNode::readHistoryEvents(const
+    #      QDateTime &startTime, const QDateTime &endTime,
+    #      QOpcUaMonitoringParameters::EventFilter &filter, quint32
+    #      numValues)
+    address = self.uglySide.call(
+        'ritual_ZN10QOpcUaNode17readHistoryEventsERK9QDateTimeS2_RN26QOpcUa'
+        'MonitoringParameters11EventFilterEj',
+        self._valueOf(startTime), self._valueOf(endTime),
+        self._addressOf(filter), numValues,
+    )
+    from . import QOpcUaHistoryReadResponse
+    return QOpcUaHistoryReadResponse._cuteAt(address)
+
   @overload(QOpcUa.NodeAttributes)
   def attributeRead(self, attributes: QOpcUa.NodeAttributes) -> None:
     """
@@ -1438,39 +1492,24 @@ class QOpcUaNode(QObject):
   def callMethod(*__, **_) -> Never:
     """
     Qt's 'bool QOpcUaNode::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': takes a type Python has no way to
-    hand over yet.
+    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaNode.callMethod' has no cute function yet. Qt's 'bool "
         "QOpcUaNode::callMethod(const QString &methodNodeId, const "
-        "QList<QOpcUa::TypedVariant> &args)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def readHistoryEvents(*__, **_) -> Never:
-    """
-    Qt's 'QOpcUaHistoryReadResponse *QOpcUaNode::readHistoryEvents(const
-    QDateTime &startTime, const QDateTime &endTime,
-    QOpcUaMonitoringParameters::EventFilter &filter, quint32 numValues)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaNode.readHistoryEvents' has no cute function yet. Qt's "
-        "'QOpcUaHistoryReadResponse *QOpcUaNode::readHistoryEvents(const "
-        "QDateTime &startTime, const QDateTime &endTime, "
-        "QOpcUaMonitoringParameters::EventFilter &filter, quint32 "
-        "numValues)': takes a type Python has no way to hand over yet.")
+        "QList<QOpcUa::TypedVariant> &args)': names "
+        "'QList<QOpcUa::TypedVariant>', which has no cute class yet.")
 
   @staticmethod
   def writeAttributes(*__, **_) -> Never:
     """
     Qt's 'bool QOpcUaNode::writeAttributes(const AttributeMap &toWrite,
-    QOpcUa::Types valueAttributeType)': takes a type Python has no way to
-    hand over yet.
+    QOpcUa::Types valueAttributeType)': names 'QOpcUaNode::AttributeMap',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaNode.writeAttributes' has no cute function yet. Qt's 'bool "
         "QOpcUaNode::writeAttributes(const AttributeMap &toWrite, "
-        "QOpcUa::Types valueAttributeType)': takes a type Python has no way "
-        "to hand over yet.")
+        "QOpcUa::Types valueAttributeType)': names "
+        "'QOpcUaNode::AttributeMap', which has no cute class yet.")

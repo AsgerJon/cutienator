@@ -12,6 +12,7 @@ QAccessibleLineEdit binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtGui import QAccessibleTextInterface
 from . import QAccessibleWidgetV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QRect
   from . import QLineEdit
@@ -51,12 +52,13 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
   -----------
 
   Every function of Qt's QAccessibleLineEdit that has a ritual and that
-  Python can call so far, 17 names in all: 'text', 'setText', 'state',
-  'addSelection', 'cursorPosition', 'characterRect', 'selectionCount',
-  'offsetAtPoint', 'removeSelection', 'setCursorPosition', 'setSelection',
-  'characterCount', 'scrollToSubstring', 'deleteText', 'insertText',
-  'replaceText', 'lineEdit'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 22 names in all: 'text', 'setText', 'state',
+  'addSelection', 'attributes', 'cursorPosition', 'characterRect',
+  'selectionCount', 'offsetAtPoint', 'selection', 'textBeforeOffset',
+  'textAfterOffset', 'textAtOffset', 'removeSelection', 'setCursorPosition',
+  'setSelection', 'characterCount', 'scrollToSubstring', 'deleteText',
+  'insertText', 'replaceText', 'lineEdit'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,21 +66,6 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
   - Qt's 'void
     *QAccessibleLineEdit::interface_cast(QAccessible::InterfaceType t)':
     gives 'void', which has no cute class yet.
-  - Qt's 'QString QAccessibleLineEdit::attributes(int offset, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'void QAccessibleLineEdit::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'QString QAccessibleLineEdit::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleLineEdit::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleLineEdit::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -219,6 +206,38 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
     address = self.uglySide.call(ritual)
     return QAccessible.State._cuteOwning(address)
 
+  @overload(int)
+  def attributes(self, offset: int) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleLineEdit::attributes(int offset, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblelineedit.html#attributes
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleLineEdit::attributes(int offset, int *startOffset,
+    #      int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK19QAccessibleLineEdit10attributesEiPiS0_',
+        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
   def cursorPosition(self) -> int:
     """
     Calls Qt's 'int QAccessibleLineEdit::cursorPosition() const'.
@@ -294,6 +313,135 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK19QAccessibleLineEdit13offsetAtPointERK6QPoint'
     return self.uglySide.call(ritual, self._valueOf(point))
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textBeforeOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleLineEdit::textBeforeOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblelineedit.html#textBeforeOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleLineEdit::textBeforeOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK19QAccessibleLineEdit16textBeforeOffsetEiN11QAccessible1'
+        '6TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAfterOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleLineEdit::textAfterOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblelineedit.html#textAfterOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleLineEdit::textAfterOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK19QAccessibleLineEdit15textAfterOffsetEiN11QAccessible16'
+        'TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAtOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleLineEdit::textAtOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblelineedit.html#textAtOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleLineEdit::textAtOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK19QAccessibleLineEdit12textAtOffsetEiN11QAccessible16Tex'
+        'tBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   def characterCount(self) -> int:
     """
@@ -485,6 +633,37 @@ class QAccessibleLineEdit(QAccessibleWidgetV2, QAccessibleTextInterface, QAccess
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QAccessibleLineEdit12addSelectionEii'
     self.uglySide.call(ritual, startOffset, endOffset)
+
+  @overload(int)
+  def selection(self, selectionIndex: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAccessibleLineEdit::selection(int selectionIndex, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaccessiblelineedit.html#selection
+
+    Parameters
+    ----------
+
+    selectionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'startOffset' and 'endOffset', in that order.
+    """
+    #  void QAccessibleLineEdit::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK19QAccessibleLineEdit9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
 
   @overload(int)
   def removeSelection(self, selectionIndex: int) -> None:

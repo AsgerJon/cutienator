@@ -106,6 +106,12 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextureFileReader'
 
+  #  What C++ makes a QTextureFileReader of, unasked, where a
+  #  QTextureFileReader is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QTextureFileReader is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QIODevice',)
+
   #  Qt's '~QTextureFileReader()'. Naming it makes this a value class: Python
   #  owns every C++ QTextureFileReader behind a cute one, and removes it by
   #  this ritual.

@@ -69,6 +69,12 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaReadItem'
 
+  #  What C++ makes a QOpcUaReadItem of, unasked, where a QOpcUaReadItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QOpcUaReadItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QOpcUaReadItem()'. Naming it makes this a value class: Python
   #  owns every C++ QOpcUaReadItem behind a cute one, and removes it by this
   #  ritual.

@@ -45,8 +45,9 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
 
   - Qt's
     'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCommand(
-    ConnectionEdit *edit, const ConnectionList &con_list)': takes a type
-    Python has no way to hand over yet.
+    ConnectionEdit *edit, const ConnectionList &con_list)': names
+    'qdesigner_internal::CETypes::ConnectionList', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -110,15 +111,17 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
     """
     Qt's
     'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCommand(
-    ConnectionEdit *edit, const ConnectionList &con_list)': takes a type
-    Python has no way to hand over yet.
+    ConnectionEdit *edit, const ConnectionList &con_list)': names
+    'qdesigner_internal::CETypes::ConnectionList', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.DeleteConnectionsCommand.__init__' has no cute "
         "function yet. Qt's "
         "'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCom"
-        "mand(ConnectionEdit *edit, const ConnectionList &con_list)': takes "
-        "a type Python has no way to hand over yet.")
+        "mand(ConnectionEdit *edit, const ConnectionList &con_list)': names "
+        "'qdesigner_internal::CETypes::ConnectionList', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

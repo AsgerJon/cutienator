@@ -115,7 +115,7 @@ class QQmlContextSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def resolve(self, a0: QUrl) -> QUrl:
+  def resolve(self, url: QUrl) -> QUrl:
     """
     Calls Qt's 'QUrl
     QMultimediaPrivate::QQmlContextSourceResolver::resolve(QUrl a0) const'.
@@ -126,7 +126,7 @@ class QQmlContextSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -140,7 +140,7 @@ class QQmlContextSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     address = self.uglySide.call(
         'ritual_ZNK18QMultimediaPrivate25QQmlContextSourceResolver7resolveE'
         '4QUrl',
-        self._valueOf(a0),
+        self._valueOf(url),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)

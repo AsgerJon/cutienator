@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
   """
@@ -32,8 +29,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothPermission that has a ritual and that
-  Python can call so far, 2 names in all: 'setCommunicationModes',
-  'communicationModes'. It can be made from Python, in 2 ways; see
+  Python can call so far, 3 names in all: 'setCommunicationModes',
+  'communicationModes', 'swap'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -50,8 +47,6 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothPermission
     &QBluetoothPermission::operator=(QBluetoothPermission &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QBluetoothPermission::swap(QBluetoothPermission &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -70,9 +65,6 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBluetoothPermission back gives a copy the ritual
     made for Python, in a new cute QBluetoothPermission.
-  - Each name of Qt's QBluetoothPermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QBluetoothPermission, each a class in here as
@@ -236,13 +228,22 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QBluetoothPermission) -> None:
     """
-    Qt's 'void QBluetoothPermission::swap(QBluetoothPermission &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QBluetoothPermission::swap(QBluetoothPermission
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbluetoothpermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QBluetoothPermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QBluetoothPermission.swap' has no cute function yet. Qt's 'void "
-        "QBluetoothPermission::swap(QBluetoothPermission &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QBluetoothPermission::swap(QBluetoothPermission &other)
+    self.uglySide.call(
+        'ritual_ZN20QBluetoothPermission4swapERS_', self._addressOf(other),
+    )

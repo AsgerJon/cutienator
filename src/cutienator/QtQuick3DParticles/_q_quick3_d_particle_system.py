@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QPRand, QQuick3DParticle, QQuick3DParticleAffector
+  from . import QQuick3DParticleData, QQuick3DParticleDataCurrent
   from . import QQuick3DParticleEmitter, QQuick3DParticleSystemLogging
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +33,8 @@ else:
   #  see 'WAIT'.
   QQuick3DParticle = WAIT['QQuick3DParticle']
   QQuick3DParticleAffector = WAIT['QQuick3DParticleAffector']
+  QQuick3DParticleData = WAIT['QQuick3DParticleData']
+  QQuick3DParticleDataCurrent = WAIT['QQuick3DParticleDataCurrent']
   QQuick3DParticleEmitter = WAIT['QQuick3DParticleEmitter']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +54,7 @@ class QQuick3DParticleSystem(QQuick3DNode):
   -----------
 
   Every function of Qt's QQuick3DParticleSystem that has a ritual and that
-  Python can call so far, 46 names in all: 'metaObject', 'tr', 'isRunning',
+  Python can call so far, 49 names in all: 'metaObject', 'tr', 'isRunning',
   'isPaused', 'startTime', 'time', 'useRandomSeed', 'seed', 'particleCount',
   'logging', 'loggingData', 'registerParticle', 'unRegisterParticle',
   'registerParticleEmitter', 'unRegisterParticleEmitter',
@@ -62,8 +65,10 @@ class QQuick3DParticleSystem(QQuick3DNode):
   'pausedChanged', 'timeChanged', 'startTimeChanged', 'useRandomSeedChanged',
   'seedChanged', 'loggingChanged', 'loggingDataChanged', 'componentComplete',
   'updateLoggingData', 'resetLoggingVariables', 'doSeedRandomization',
-  'refresh', 'markDirty', 'isGloballyDisabled', 'isEditorModeOn'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'refresh', 'markDirty', 'processParticleCommon',
+  'processParticleFadeInOut', 'processParticleAlignment',
+  'isGloballyDisabled', 'isEditorModeOn'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,28 +81,19 @@ class QQuick3DParticleSystem(QQuick3DNode):
     Python never removes a C++ QQuick3DParticleSystem.
   - Qt's 'void QQuick3DParticleSystem::processModelParticle(
     QQuick3DParticleModelParticle *modelParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
   - Qt's 'void QQuick3DParticleSystem::processSpriteParticle(
     QQuick3DParticleSpriteParticle *spriteParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
   - Qt's 'void QQuick3DParticleSystem::processModelBlendParticle(
     QQuick3DParticleModelBlendParticle *particle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
-  - Qt's 'void
-    QQuick3DParticleSystem::processParticleCommon(QQuick3DParticleDataCurrent
-    &currentData, const QQuick3DParticleData *d, float particleTimeS)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QQuick3DParticleSystem::processParticleFadeInOut(
-    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
-    *particle, float particleTimeS, float particleTimeLeftS)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QQuick3DParticleSystem::processParticleAlignment(
-    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
-    *particle, const QQuick3DParticleData *d)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -120,9 +116,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DParticleSystem that has no cute function yet,
     'processModelBlendParticle', 'processModelParticle',
-    'processParticleAlignment', 'processParticleCommon',
-    'processParticleFadeInOut', 'processSpriteParticle', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'processSpriteParticle', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuick3DParticleSystem, each a class in
@@ -313,6 +308,12 @@ class QQuick3DParticleSystem(QQuick3DNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSystem'
+
+  #  What C++ makes a QQuick3DParticleSystem of, unasked, where a
+  #  QQuick3DParticleSystem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuick3DParticleSystem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
 
   #  A C++ QQuick3DParticleSystem Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1078,12 +1079,142 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  void QQuick3DParticleSystem::markDirty()
     self.uglySide.call('ritual_ZN22QQuick3DParticleSystem9markDirtyEv')
 
+  @overload(QQuick3DParticleDataCurrent, QQuick3DParticleData, float)
+  @overload(QQuick3DParticleDataCurrent, NoneType, float)
+  def processParticleCommon(
+      self,
+      currentData: QQuick3DParticleDataCurrent,
+      d: Optional[QQuick3DParticleData],
+      particleTimeS: float,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DParticleSystem::processParticleCommon(QQuick3DParticleDataCurrent
+    &currentData, const QQuick3DParticleData *d, float particleTimeS)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html#processParticleCommon
+
+    Parameters
+    ----------
+
+    currentData : QQuick3DParticleDataCurrent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    d : Optional[QQuick3DParticleData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    particleTimeS : float
+      Passed on as it is.
+    """
+    #  void QQuick3DParticleSystem::processParticleCommon(
+    #      QQuick3DParticleDataCurrent &currentData, const
+    #      QQuick3DParticleData *d, float particleTimeS)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem21processParticleCommonER27QQuick'
+        '3DParticleDataCurrentPK20QQuick3DParticleDataf',
+        self._addressOf(currentData), self._addressOf(d), particleTimeS,
+    )
+
+  @overload(QQuick3DParticleDataCurrent, QQuick3DParticle, float, float)
+  @overload(QQuick3DParticleDataCurrent, NoneType, float, float)
+  def processParticleFadeInOut(
+      self,
+      currentData: QQuick3DParticleDataCurrent,
+      particle: Optional[QQuick3DParticle],
+      particleTimeS: float,
+      particleTimeLeftS: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSystem::processParticleFadeInOut(
+    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
+    *particle, float particleTimeS, float particleTimeLeftS)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html
+
+    Parameters
+    ----------
+
+    currentData : QQuick3DParticleDataCurrent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    particle : Optional[QQuick3DParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    particleTimeS : float
+      Passed on as it is.
+
+    particleTimeLeftS : float
+      Passed on as it is.
+    """
+    #  void QQuick3DParticleSystem::processParticleFadeInOut(
+    #      QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
+    #      *particle, float particleTimeS, float particleTimeLeftS)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem24processParticleFadeInOutER27QQu'
+        'ick3DParticleDataCurrentPK16QQuick3DParticleff',
+        self._addressOf(currentData), self._addressOf(particle),
+        particleTimeS, particleTimeLeftS,
+    )
+
+  @overload(
+      QQuick3DParticleDataCurrent, QQuick3DParticle, QQuick3DParticleData,
+  )
+  @overload(QQuick3DParticleDataCurrent, QQuick3DParticle, NoneType)
+  @overload(QQuick3DParticleDataCurrent, NoneType, QQuick3DParticleData)
+  @overload(QQuick3DParticleDataCurrent, NoneType, NoneType)
+  def processParticleAlignment(
+      self,
+      currentData: QQuick3DParticleDataCurrent,
+      particle: Optional[QQuick3DParticle],
+      d: Optional[QQuick3DParticleData],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSystem::processParticleAlignment(
+    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
+    *particle, const QQuick3DParticleData *d)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html
+
+    Parameters
+    ----------
+
+    currentData : QQuick3DParticleDataCurrent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    particle : Optional[QQuick3DParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    d : Optional[QQuick3DParticleData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuick3DParticleSystem::processParticleAlignment(
+    #      QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
+    #      *particle, const QQuick3DParticleData *d)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem24processParticleAlignmentER27QQu'
+        'ick3DParticleDataCurrentPK16QQuick3DParticlePK20QQuick3DParticleDa'
+        'ta',
+        self._addressOf(currentData), self._addressOf(particle),
+        self._addressOf(d),
+    )
+
   @staticmethod
   def processModelBlendParticle(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DParticleSystem::processModelBlendParticle(
     QQuick3DParticleModelBlendParticle *particle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -1091,15 +1222,17 @@ class QQuick3DParticleSystem(QQuick3DNode):
         "function yet. Qt's 'void "
         "QQuick3DParticleSystem::processModelBlendParticle(QQuick3DParticleM"
         "odelBlendParticle *particle, const QVector<TrailEmits> "
-        "&trailEmits, float timeS)': takes a type Python has no way to hand "
-        "over yet.")
+        "&trailEmits, float timeS)': names "
+        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def processModelParticle(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DParticleSystem::processModelParticle(
     QQuick3DParticleModelParticle *modelParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -1107,61 +1240,17 @@ class QQuick3DParticleSystem(QQuick3DNode):
         "yet. Qt's 'void "
         "QQuick3DParticleSystem::processModelParticle(QQuick3DParticleModelP"
         "article *modelParticle, const QVector<TrailEmits> &trailEmits, "
-        "float timeS)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def processParticleAlignment(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSystem::processParticleAlignment(
-    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
-    *particle, const QQuick3DParticleData *d)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processParticleAlignment' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSystem::processParticleAlignment(QQuick3DParticleDa"
-        "taCurrent &currentData, const QQuick3DParticle *particle, const "
-        "QQuick3DParticleData *d)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def processParticleCommon(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuick3DParticleSystem::processParticleCommon(QQuick3DParticleDataCurrent
-    &currentData, const QQuick3DParticleData *d, float particleTimeS)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processParticleCommon' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSystem::processParticleCommon(QQuick3DParticleDataC"
-        "urrent &currentData, const QQuick3DParticleData *d, float "
-        "particleTimeS)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def processParticleFadeInOut(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSystem::processParticleFadeInOut(
-    QQuick3DParticleDataCurrent &currentData, const QQuick3DParticle
-    *particle, float particleTimeS, float particleTimeLeftS)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processParticleFadeInOut' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSystem::processParticleFadeInOut(QQuick3DParticleDa"
-        "taCurrent &currentData, const QQuick3DParticle *particle, float "
-        "particleTimeS, float particleTimeLeftS)': takes a type Python has "
-        "no way to hand over yet.")
+        "float timeS)': names "
+        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def processSpriteParticle(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DParticleSystem::processSpriteParticle(
     QQuick3DParticleSpriteParticle *spriteParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': takes a type Python has no way to hand over
+    &trailEmits, float timeS)': names
+    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -1169,4 +1258,6 @@ class QQuick3DParticleSystem(QQuick3DNode):
         "function yet. Qt's 'void "
         "QQuick3DParticleSystem::processSpriteParticle(QQuick3DParticleSprit"
         "eParticle *spriteParticle, const QVector<TrailEmits> &trailEmits, "
-        "float timeS)': takes a type Python has no way to hand over yet.")
+        "float timeS)': names "
+        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
+        "class yet.")

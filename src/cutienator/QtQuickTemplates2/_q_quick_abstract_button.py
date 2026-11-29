@@ -39,6 +39,7 @@ else:
   QKeyEvent = WAIT['QKeyEvent']
   QKeySequence = WAIT['QKeySequence']
   QMouseEvent = WAIT['QMouseEvent']
+  QQuickAbstractButtonPrivate = WAIT['QQuickAbstractButtonPrivate']
   QQuickAction = WAIT['QQuickAction']
   QQuickIcon = WAIT['QQuickIcon']
   QTimerEvent = WAIT['QTimerEvent']
@@ -79,7 +80,7 @@ class QQuickAbstractButton(QQuickControl):
   'keyReleaseEvent', 'mousePressEvent', 'mouseDoubleClickEvent',
   'timerEvent', 'itemChange', 'nextCheckState', 'accessibilityActiveChanged',
   'accessibleRole', 'accessiblePressAction', 'accessibleToggleAction',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,10 +91,6 @@ class QQuickAbstractButton(QQuickControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickAbstractButton::~QQuickAbstractButton()': the destructor:
     Python never removes a C++ QQuickAbstractButton.
-  - Qt's
-    'QQuickAbstractButton::QQuickAbstractButton(QQuickAbstractButtonPrivate
-    &dd, QQuickItem *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQuickAbstractButton::buttonChange(ButtonChange change)':
     names the enum 'QQuickAbstractButton::ButtonChange', whose class cannot
     be named here.
@@ -828,6 +825,40 @@ class QQuickAbstractButton(QQuickControl):
     self._noteCreation(QQuickAbstractButton, lambda: Rituals.call(
         'ritual_ZN20QQuickAbstractButtonC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickAbstractButtonPrivate, QQuickItem)
+  @overload(QQuickAbstractButtonPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickAbstractButtonPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickAbstractButton::QQuickAbstractButton(QQuickAbstractButtonPrivate
+    &dd, QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractbutton.html#QQuickAbstractButton
+
+    Parameters
+    ----------
+
+    dd : QQuickAbstractButtonPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickAbstractButton::QQuickAbstractButton(QQuickAbstractButtonPrivate
+    #      &dd, QQuickItem *parent)
+    self._noteCreation(QQuickAbstractButton, lambda: Rituals.call(
+        'ritual_ZN20QQuickAbstractButtonC1ER27QQuickAbstractButtonPrivateP1'
+        '0QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

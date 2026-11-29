@@ -842,7 +842,7 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     )
 
   @overload(QStringList)
-  def setFakeSlots(self, a0: QStringList) -> None:
+  def setFakeSlots(self, fs: QStringList) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::WidgetDataBaseItem::setFakeSlots(const QStringList
@@ -854,7 +854,7 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     Parameters
     ----------
 
-    a0 : QStringList
+    fs : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -864,11 +864,11 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem12setFakeSlotsERK'
         '5QListI7QStringE',
-        self._valueOf(a0),
+        self._valueOf(fs),
     )
 
   @overload(QStringList)
-  def setFakeSignals(self, a0: QStringList) -> None:
+  def setFakeSignals(self, fs: QStringList) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::WidgetDataBaseItem::setFakeSignals(const QStringList
@@ -880,7 +880,7 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     Parameters
     ----------
 
-    a0 : QStringList
+    fs : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -890,7 +890,7 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem14setFakeSignalsE'
         'RK5QListI7QStringE',
-        self._valueOf(a0),
+        self._valueOf(fs),
     )
 
   @overload(str)

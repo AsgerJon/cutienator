@@ -452,7 +452,7 @@ class QImageCapture(QObject):
     )
 
   @overload(QSize)
-  def setResolution(self, a0: QSize) -> None:
+  def setResolution(self, resolution: QSize) -> None:
     """
     Calls Qt's 'void QImageCapture::setResolution(const QSize &a0)'.
 
@@ -461,13 +461,13 @@ class QImageCapture(QObject):
     Parameters
     ----------
 
-    a0 : QSize
+    resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QImageCapture::setResolution(const QSize &a0)
     self.uglySide.call(
         'ritual_ZN13QImageCapture13setResolutionERK5QSize',
-        self._valueOf(a0),
+        self._valueOf(resolution),
     )
 
   @overload(int, int)

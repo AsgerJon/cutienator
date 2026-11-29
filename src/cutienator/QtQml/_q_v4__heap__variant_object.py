@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
 
@@ -43,8 +43,8 @@ class VariantObject(QV4.Heap.Object):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVariant &QV4::Heap::VariantObject::data()': gives a type Python
-    has no way to take yet.
+  - Qt's 'QVariant &QV4::Heap::VariantObject::data()': takes in Python what
+    'const QVariant &QV4::Heap::VariantObject::data() const' takes.
 
   What has no ritual
   ------------------

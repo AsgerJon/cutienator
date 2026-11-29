@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QHostAddress, QNetworkDatagramPrivate
@@ -46,12 +46,12 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkDatagram that has a ritual and that Python
-  can call so far, 19 names in all: 'clear', 'isValid', 'isNull',
+  can call so far, 20 names in all: 'swap', 'clear', 'isValid', 'isNull',
   'interfaceIndex', 'setInterfaceIndex', 'senderAddress',
   'destinationAddress', 'senderPort', 'destinationPort', 'setSender',
   'setDestination', 'hopLimit', 'setHopLimit', 'data', 'setData',
   'makeReply', 'makeReply_helper', 'makeReply_helper_inplace', 'destroy'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +65,6 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QNetworkDatagram &QNetworkDatagram::operator=(QNetworkDatagram
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNetworkDatagram::swap(QNetworkDatagram &other)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QNetworkDatagram::QNetworkDatagram(QNetworkDatagramPrivate &dd)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +83,6 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkDatagram back gives a copy the ritual made
     for Python, in a new cute QNetworkDatagram.
-  - Each name of Qt's QNetworkDatagram that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +118,12 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkDatagram'
+
+  #  What C++ makes a QNetworkDatagram of, unasked, where a QNetworkDatagram
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QNetworkDatagram is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArray',)
 
   #  Qt's '~QNetworkDatagram()'. Naming it makes this a value class: Python
   #  owns every C++ QNetworkDatagram behind a cute one, and removes it by
@@ -521,6 +520,29 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QNetworkDatagramC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QNetworkDatagramPrivate)
+  def __init__(self, dd: QNetworkDatagramPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkDatagram::QNetworkDatagram(QNetworkDatagramPrivate &dd)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkdatagram.html#QNetworkDatagram
+
+    Parameters
+    ----------
+
+    dd : QNetworkDatagramPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QNetworkDatagram::QNetworkDatagram(QNetworkDatagramPrivate &dd)
+    self._noteCreation(QNetworkDatagram, lambda: Rituals.call(
+        'ritual_ZN16QNetworkDatagramC1ER23QNetworkDatagramPrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,6 +562,25 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QNetworkDatagram) -> None:
+    """
+    Calls Qt's 'void QNetworkDatagram::swap(QNetworkDatagram &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkdatagram.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkDatagram
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkDatagram::swap(QNetworkDatagram &other)
+    self.uglySide.call(
+        'ritual_ZN16QNetworkDatagram4swapERS_', self._addressOf(other),
+    )
 
   def clear(self) -> None:
     """
@@ -573,14 +614,3 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
         'ay',
         self._valueOf(data),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkDatagram::swap(QNetworkDatagram &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkDatagram.swap' has no cute function yet. Qt's 'void "
-        "QNetworkDatagram::swap(QNetworkDatagram &other)': takes a type "
-        "Python has no way to hand over yet.")

@@ -67,8 +67,10 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     PropertySheetIconValue &&a0)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'const ModeStateToPixmapMap
-    &qdesigner_internal::PropertySheetIconValue::paths() const': gives a type
-    Python has no way to take yet.
+    &qdesigner_internal::PropertySheetIconValue::paths() const': gives
+    'QMap<std::pair<QIcon::Mode, QIcon::State>,
+    qdesigner_internal::PropertySheetPixmapValue>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -291,7 +293,7 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setTheme(self, a0: str) -> None:
+  def setTheme(self, t: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::PropertySheetIconValue::setTheme(const QString &a0)'.
@@ -302,7 +304,7 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    t : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::PropertySheetIconValue::setTheme(const
@@ -310,7 +312,7 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal22PropertySheetIconValue8setThemeERK7'
         'QString',
-        a0,
+        t,
     )
 
   @overload(int)
@@ -568,11 +570,15 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
   def paths(*__, **_) -> Never:
     """
     Qt's 'const ModeStateToPixmapMap
-    &qdesigner_internal::PropertySheetIconValue::paths() const': gives a type
-    Python has no way to take yet.
+    &qdesigner_internal::PropertySheetIconValue::paths() const': gives
+    'QMap<std::pair<QIcon::Mode, QIcon::State>,
+    qdesigner_internal::PropertySheetPixmapValue>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.PropertySheetIconValue.paths' has no cute "
         "function yet. Qt's 'const ModeStateToPixmapMap "
         "&qdesigner_internal::PropertySheetIconValue::paths() const': gives "
-        "a type Python has no way to take yet.")
+        "'QMap<std::pair<QIcon::Mode, QIcon::State>, "
+        "qdesigner_internal::PropertySheetPixmapValue>', which has no cute "
+        "class yet.")

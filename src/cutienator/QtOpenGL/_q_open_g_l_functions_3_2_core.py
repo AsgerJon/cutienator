@@ -8,6 +8,7 @@ QOpenGLFunctions_3_2_Core binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QOpenGLContext
   from . import QOpenGLVersionProfile
@@ -45,73 +46,69 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_3_2_Core that has a ritual and that
-  Python can call so far, 127 names in all: 'initializeOpenGLFunctions',
-  'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetError', 'glReadBuffer',
-  'glPixelStorei', 'glPixelStoref', 'glDepthFunc', 'glStencilOp',
-  'glStencilFunc', 'glLogicOp', 'glBlendFunc', 'glFlush', 'glFinish',
-  'glEnable', 'glDisable', 'glDepthMask', 'glColorMask', 'glStencilMask',
-  'glClearDepth', 'glClearStencil', 'glClearColor', 'glClear',
-  'glDrawBuffer', 'glTexParameteri', 'glTexParameterf', 'glScissor',
-  'glPolygonMode', 'glPointSize', 'glLineWidth', 'glHint', 'glFrontFace',
-  'glCullFace', 'glIsTexture', 'glBindTexture', 'glCopyTexSubImage2D',
+  Python can call so far, 167 names in all: 'initializeOpenGLFunctions',
+  'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetTexLevelParameteriv',
+  'glGetTexLevelParameterfv', 'glGetTexParameteriv', 'glGetTexParameterfv',
+  'glGetIntegerv', 'glGetFloatv', 'glGetError', 'glGetDoublev',
+  'glGetBooleanv', 'glReadBuffer', 'glPixelStorei', 'glPixelStoref',
+  'glDepthFunc', 'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc',
+  'glFlush', 'glFinish', 'glEnable', 'glDisable', 'glDepthMask',
+  'glColorMask', 'glStencilMask', 'glClearDepth', 'glClearStencil',
+  'glClearColor', 'glClear', 'glDrawBuffer', 'glTexParameteri',
+  'glTexParameterf', 'glScissor', 'glPolygonMode', 'glPointSize',
+  'glLineWidth', 'glHint', 'glFrontFace', 'glCullFace', 'glIsTexture',
+  'glGenTextures', 'glBindTexture', 'glCopyTexSubImage2D',
   'glCopyTexSubImage1D', 'glCopyTexImage2D', 'glCopyTexImage1D',
   'glPolygonOffset', 'glDrawArrays', 'glCopyTexSubImage3D',
   'glBlendEquation', 'glBlendColor', 'glSampleCoverage', 'glActiveTexture',
   'glPointParameteri', 'glPointParameterf', 'glBlendFuncSeparate',
-  'glUnmapBuffer', 'glIsBuffer', 'glBindBuffer', 'glEndQuery',
-  'glBeginQuery', 'glIsQuery', 'glValidateProgram', 'glUniform4i',
-  'glUniform3i', 'glUniform2i', 'glUniform1i', 'glUniform4f', 'glUniform3f',
-  'glUniform2f', 'glUniform1f', 'glUseProgram', 'glLinkProgram',
-  'glIsShader', 'glIsProgram', 'glEnableVertexAttribArray',
+  'glGetBufferParameteriv', 'glUnmapBuffer', 'glIsBuffer', 'glGenBuffers',
+  'glBindBuffer', 'glGetQueryObjectuiv', 'glGetQueryObjectiv',
+  'glGetQueryiv', 'glEndQuery', 'glBeginQuery', 'glIsQuery', 'glGenQueries',
+  'glValidateProgram', 'glUniform4i', 'glUniform3i', 'glUniform2i',
+  'glUniform1i', 'glUniform4f', 'glUniform3f', 'glUniform2f', 'glUniform1f',
+  'glUseProgram', 'glLinkProgram', 'glIsShader', 'glIsProgram',
+  'glGetVertexAttribiv', 'glGetVertexAttribfv', 'glGetVertexAttribdv',
+  'glGetUniformiv', 'glGetUniformfv', 'glGetShaderiv', 'glGetProgramiv',
+  'glGetAttachedShaders', 'glEnableVertexAttribArray',
   'glDisableVertexAttribArray', 'glDetachShader', 'glDeleteShader',
   'glDeleteProgram', 'glCreateShader', 'glCreateProgram', 'glCompileShader',
   'glAttachShader', 'glStencilMaskSeparate', 'glStencilFuncSeparate',
   'glStencilOpSeparate', 'glBlendEquationSeparate', 'glIsVertexArray',
-  'glBindVertexArray', 'glFlushMappedBufferRange',
+  'glGenVertexArrays', 'glBindVertexArray', 'glFlushMappedBufferRange',
   'glFramebufferTextureLayer', 'glRenderbufferStorageMultisample',
-  'glBlitFramebuffer', 'glGenerateMipmap', 'glFramebufferRenderbuffer',
+  'glBlitFramebuffer', 'glGenerateMipmap',
+  'glGetFramebufferAttachmentParameteriv', 'glFramebufferRenderbuffer',
   'glFramebufferTexture3D', 'glFramebufferTexture2D',
-  'glFramebufferTexture1D', 'glCheckFramebufferStatus', 'glBindFramebuffer',
-  'glIsFramebuffer', 'glRenderbufferStorage', 'glBindRenderbuffer',
-  'glIsRenderbuffer', 'glClearBufferfi', 'glUniform4ui', 'glUniform3ui',
-  'glUniform2ui', 'glUniform1ui', 'glEndConditionalRender',
+  'glFramebufferTexture1D', 'glCheckFramebufferStatus', 'glGenFramebuffers',
+  'glBindFramebuffer', 'glIsFramebuffer', 'glGetRenderbufferParameteriv',
+  'glRenderbufferStorage', 'glGenRenderbuffers', 'glBindRenderbuffer',
+  'glIsRenderbuffer', 'glClearBufferfi', 'glGetTexParameterIuiv',
+  'glGetTexParameterIiv', 'glUniform4ui', 'glUniform3ui', 'glUniform2ui',
+  'glUniform1ui', 'glGetUniformuiv', 'glGetVertexAttribIuiv',
+  'glGetVertexAttribIiv', 'glEndConditionalRender',
   'glBeginConditionalRender', 'glClampColor', 'glBindBufferBase',
   'glBindBufferRange', 'glEndTransformFeedback', 'glBeginTransformFeedback',
-  'glIsEnabledi', 'glDisablei', 'glEnablei', 'glColorMaski',
-  'glCopyBufferSubData', 'glUniformBlockBinding', 'glPrimitiveRestartIndex',
-  'glTexBuffer', 'glDrawArraysInstanced', 'glSampleMaski',
-  'glTexImage3DMultisample', 'glTexImage2DMultisample', 'glProvokingVertex',
-  'glFramebufferTexture', 'isContextCompatible', 'versionProfile'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'glIsEnabledi', 'glDisablei', 'glEnablei', 'glGetIntegeri_v',
+  'glGetBooleani_v', 'glColorMaski', 'glCopyBufferSubData',
+  'glUniformBlockBinding', 'glGetActiveUniformBlockiv',
+  'glPrimitiveRestartIndex', 'glTexBuffer', 'glDrawArraysInstanced',
+  'glSampleMaski', 'glGetMultisamplefv', 'glTexImage3DMultisample',
+  'glTexImage2DMultisample', 'glGetInteger64v', 'glProvokingVertex',
+  'glFramebufferTexture', 'glGetBufferParameteri64v', 'glGetInteger64i_v',
+  'isContextCompatible', 'versionProfile'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOpenGLFunctions_3_2_Core::~QOpenGLFunctions_3_2_Core()': the
     destructor: Python never removes a C++ QOpenGLFunctions_3_2_Core.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexLevelParameteriv(GLenum
-    target, GLint level, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexLevelParameterfv(GLenum
-    target, GLint level, GLenum pname, GLfloat *params)': takes a number to
-    change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterfv(GLenum target,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexImage(GLenum target, GLint
     level, GLenum format, GLenum type, GLvoid *pixels)': names 'GLvoid',
     which has no cute class yet.
   - Qt's 'const GLubyte *QOpenGLFunctions_3_2_Core::glGetString(GLenum
     name)': gives 'unsigned char', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegerv(GLenum pname, GLint
-    *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetFloatv(GLenum pname, GLfloat
-    *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetDoublev(GLenum pname, GLdouble
-    *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleanv(GLenum pname,
-    GLboolean *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glReadPixels(GLint x, GLint y,
     GLsizei width, GLsizei height, GLenum format, GLenum type, GLvoid
     *pixels)': names 'GLvoid', which has no cute class yet.
@@ -129,8 +126,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glTexParameterfv(GLenum target,
     GLenum pname, const GLfloat *params)': names 'GLfloat', which has no cute
     class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenTextures(GLsizei n, GLuint
-    *textures)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteTextures(GLsizei n, const
     GLuint *textures)': names 'GLuint', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glTexSubImage2D(GLenum target,
@@ -194,9 +189,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferPointerv(GLenum target,
     GLenum pname, GLvoid **params)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
   - Qt's 'GLvoid *QOpenGLFunctions_3_2_Core::glMapBuffer(GLenum target,
     GLenum access)': gives 'GLvoid', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferSubData(GLenum target,
@@ -208,20 +200,10 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glBufferData(GLenum target,
     GLsizeiptr size, const GLvoid *data, GLenum usage)': names 'GLvoid',
     which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenBuffers(GLsizei n, GLuint
-    *buffers)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteBuffers(GLsizei n, const
     GLuint *buffers)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectuiv(GLuint id,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectiv(GLuint id,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryiv(GLenum target, GLenum
-    pname, GLint *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteQueries(GLsizei n, const
     GLuint *ids)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenQueries(GLsizei n, GLuint
-    *ids)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glVertexAttribPointer(GLuint index,
     GLint size, GLenum type, GLboolean normalized, GLsizei stride, const
     GLvoid *pointer)': names 'GLvoid', which has no cute class yet.
@@ -264,44 +246,27 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribPointerv(GLuint
     index, GLenum pname, GLvoid **pointer)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribfv(GLuint index,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribdv(GLuint index,
-    GLenum pname, GLdouble *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformiv(GLuint program,
-    GLint location, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformfv(GLuint program,
-    GLint location, GLfloat *params)': takes a number to change where it is.
   - Qt's 'GLint QOpenGLFunctions_3_2_Core::glGetUniformLocation(GLuint
     program, const GLchar *name)': names 'GLchar', which has no cute class
     yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderSource(GLuint shader,
-    GLsizei bufSize, GLsizei *length, GLchar *source)': takes a number to
-    change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *source)': names 'GLchar', which
+    has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderInfoLog(GLuint shader,
-    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a number to
-    change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderiv(GLuint shader, GLenum
-    pname, GLint *params)': takes a number to change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names 'GLchar',
+    which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramInfoLog(GLuint program,
-    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a number to
-    change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramiv(GLuint program,
-    GLenum pname, GLint *params)': takes a number to change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names 'GLchar',
+    which has no cute class yet.
   - Qt's 'GLint QOpenGLFunctions_3_2_Core::glGetAttribLocation(GLuint
     program, const GLchar *name)': names 'GLchar', which has no cute class
     yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetAttachedShaders(GLuint
-    program, GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a number
-    to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniform(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveAttrib(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glBindAttribLocation(GLuint
     program, GLuint index, const GLchar *name)': names 'GLchar', which has no
     cute class yet.
@@ -325,27 +290,14 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glUniformMatrix2x3fv(GLint
     location, GLsizei count, GLboolean transpose, const GLfloat *value)':
     names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenVertexArrays(GLsizei n, GLuint
-    *arrays)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteVertexArrays(GLsizei n,
     const GLuint *arrays)': names 'GLuint', which has no cute class yet.
   - Qt's 'GLvoid *QOpenGLFunctions_3_2_Core::glMapBufferRange(GLenum target,
     GLintptr offset, GLsizeiptr length, GLbitfield access)': gives 'GLvoid',
     which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_3_2_Core::glGetFramebufferAttachmentParameteriv(GLenum
-    target, GLenum attachment, GLenum pname, GLint *params)': takes a number
-    to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenFramebuffers(GLsizei n, GLuint
-    *framebuffers)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteFramebuffers(GLsizei n,
     const GLuint *framebuffers)': names 'GLuint', which has no cute class
     yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetRenderbufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGenRenderbuffers(GLsizei n,
-    GLuint *renderbuffers)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDeleteRenderbuffers(GLsizei n,
     const GLuint *renderbuffers)': names 'GLuint', which has no cute class
     yet.
@@ -360,11 +312,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glClearBufferiv(GLenum buffer,
     GLint drawbuffer, const GLint *value)': names 'GLint', which has no cute
     class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIuiv(GLenum
-    target, GLenum pname, GLuint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIiv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glTexParameterIuiv(GLenum target,
     GLenum pname, const GLuint *params)': names 'GLuint', which has no cute
     class yet.
@@ -389,38 +336,25 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glBindFragDataLocation(GLuint
     program, GLuint color, const GLchar *name)': names 'GLchar', which has no
     cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformuiv(GLuint program,
-    GLint location, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIuiv(GLuint index,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glVertexAttribIPointer(GLuint
     index, GLint size, GLenum type, GLsizei stride, const GLvoid *pointer)':
     names 'GLvoid', which has no cute class yet.
   - Qt's 'void
     QOpenGLFunctions_3_2_Core::glGetTransformFeedbackVarying(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glTransformFeedbackVaryings(GLuint
     program, GLsizei count, const GLchar *const *varyings, GLenum
     bufferMode)': names 'GLchar *const', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegeri_v(GLenum target,
-    GLuint index, GLint *data)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleani_v(GLenum target,
-    GLuint index, GLboolean *data)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockName(GLuint
     program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length,
-    GLchar *uniformBlockName)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockiv(GLuint
-    program, GLuint uniformBlockIndex, GLenum pname, GLint *params)': takes a
-    number to change where it is.
+    GLchar *uniformBlockName)': names 'GLchar', which has no cute class yet.
   - Qt's 'GLuint QOpenGLFunctions_3_2_Core::glGetUniformBlockIndex(GLuint
     program, const GLchar *uniformBlockName)': names 'GLchar', which has no
     cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformName(GLuint
     program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar
-    *uniformName)': takes a number to change where it is.
+    *uniformName)': names 'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformsiv(GLuint
     program, GLsizei uniformCount, const GLuint *uniformIndices, GLenum
     pname, GLint *params)': names 'GLuint', which has no cute class yet.
@@ -430,13 +364,9 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDrawElementsInstanced(GLenum
     mode, GLsizei count, GLenum type, const GLvoid *indices, GLsizei
     instancecount)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetMultisamplefv(GLenum pname,
-    GLuint index, GLfloat *val)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glGetSynciv(GLsync sync, GLenum
     pname, GLsizei bufSize, GLsizei *length, GLint *values)': names 'struct
     __GLsync', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64v(GLenum pname,
-    GLint64 *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_3_2_Core::glWaitSync(GLsync sync, GLbitfield
     flags, GLuint64 timeout)': names 'struct __GLsync', which has no cute
     class yet.
@@ -466,11 +396,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_3_2_Core::glDrawElementsBaseVertex(GLenum
     mode, GLsizei count, GLenum type, const GLvoid *indices, GLint
     basevertex)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferParameteri64v(GLenum
-    target, GLenum pname, GLint64 *params)': takes a number to change where
-    it is.
-  - Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64i_v(GLenum target,
-    GLuint index, GLint64 *data)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -494,39 +419,25 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
     'glDeleteTextures', 'glDeleteVertexArrays', 'glDrawBuffers',
     'glDrawElements', 'glDrawElementsBaseVertex', 'glDrawElementsInstanced',
     'glDrawElementsInstancedBaseVertex', 'glDrawRangeElements',
-    'glDrawRangeElementsBaseVertex', 'glFenceSync', 'glGenBuffers',
-    'glGenFramebuffers', 'glGenQueries', 'glGenRenderbuffers',
-    'glGenTextures', 'glGenVertexArrays', 'glGetActiveAttrib',
+    'glDrawRangeElementsBaseVertex', 'glFenceSync', 'glGetActiveAttrib',
     'glGetActiveUniform', 'glGetActiveUniformBlockName',
-    'glGetActiveUniformBlockiv', 'glGetActiveUniformName',
-    'glGetActiveUniformsiv', 'glGetAttachedShaders', 'glGetAttribLocation',
-    'glGetBooleani_v', 'glGetBooleanv', 'glGetBufferParameteri64v',
-    'glGetBufferParameteriv', 'glGetBufferPointerv', 'glGetBufferSubData',
-    'glGetCompressedTexImage', 'glGetDoublev', 'glGetFloatv',
-    'glGetFragDataLocation', 'glGetFramebufferAttachmentParameteriv',
-    'glGetInteger64i_v', 'glGetInteger64v', 'glGetIntegeri_v',
-    'glGetIntegerv', 'glGetMultisamplefv', 'glGetProgramInfoLog',
-    'glGetProgramiv', 'glGetQueryObjectiv', 'glGetQueryObjectuiv',
-    'glGetQueryiv', 'glGetRenderbufferParameteriv', 'glGetShaderInfoLog',
-    'glGetShaderSource', 'glGetShaderiv', 'glGetString', 'glGetStringi',
-    'glGetSynciv', 'glGetTexImage', 'glGetTexLevelParameterfv',
-    'glGetTexLevelParameteriv', 'glGetTexParameterIiv',
-    'glGetTexParameterIuiv', 'glGetTexParameterfv', 'glGetTexParameteriv',
-    'glGetTransformFeedbackVarying', 'glGetUniformBlockIndex',
-    'glGetUniformIndices', 'glGetUniformLocation', 'glGetUniformfv',
-    'glGetUniformiv', 'glGetUniformuiv', 'glGetVertexAttribIiv',
-    'glGetVertexAttribIuiv', 'glGetVertexAttribPointerv',
-    'glGetVertexAttribdv', 'glGetVertexAttribfv', 'glGetVertexAttribiv',
-    'glIsSync', 'glMapBuffer', 'glMapBufferRange', 'glMultiDrawArrays',
-    'glMultiDrawElements', 'glMultiDrawElementsBaseVertex',
-    'glPointParameterfv', 'glPointParameteriv', 'glReadPixels',
-    'glShaderSource', 'glTexImage1D', 'glTexImage2D', 'glTexImage3D',
-    'glTexParameterIiv', 'glTexParameterIuiv', 'glTexParameterfv',
-    'glTexParameteriv', 'glTexSubImage1D', 'glTexSubImage2D',
-    'glTexSubImage3D', 'glTransformFeedbackVaryings', 'glUniform1fv',
-    'glUniform1iv', 'glUniform1uiv', 'glUniform2fv', 'glUniform2iv',
-    'glUniform2uiv', 'glUniform3fv', 'glUniform3iv', 'glUniform3uiv',
-    'glUniform4fv', 'glUniform4iv', 'glUniform4uiv', 'glUniformMatrix2fv',
+    'glGetActiveUniformName', 'glGetActiveUniformsiv', 'glGetAttribLocation',
+    'glGetBufferPointerv', 'glGetBufferSubData', 'glGetCompressedTexImage',
+    'glGetFragDataLocation', 'glGetProgramInfoLog', 'glGetShaderInfoLog',
+    'glGetShaderSource', 'glGetString', 'glGetStringi', 'glGetSynciv',
+    'glGetTexImage', 'glGetTransformFeedbackVarying',
+    'glGetUniformBlockIndex', 'glGetUniformIndices', 'glGetUniformLocation',
+    'glGetVertexAttribPointerv', 'glIsSync', 'glMapBuffer',
+    'glMapBufferRange', 'glMultiDrawArrays', 'glMultiDrawElements',
+    'glMultiDrawElementsBaseVertex', 'glPointParameterfv',
+    'glPointParameteriv', 'glReadPixels', 'glShaderSource', 'glTexImage1D',
+    'glTexImage2D', 'glTexImage3D', 'glTexParameterIiv',
+    'glTexParameterIuiv', 'glTexParameterfv', 'glTexParameteriv',
+    'glTexSubImage1D', 'glTexSubImage2D', 'glTexSubImage3D',
+    'glTransformFeedbackVaryings', 'glUniform1fv', 'glUniform1iv',
+    'glUniform1uiv', 'glUniform2fv', 'glUniform2iv', 'glUniform2uiv',
+    'glUniform3fv', 'glUniform3iv', 'glUniform3uiv', 'glUniform4fv',
+    'glUniform4iv', 'glUniform4uiv', 'glUniformMatrix2fv',
     'glUniformMatrix2x3fv', 'glUniformMatrix2x4fv', 'glUniformMatrix3fv',
     'glUniformMatrix3x2fv', 'glUniformMatrix3x4fv', 'glUniformMatrix4fv',
     'glUniformMatrix4x2fv', 'glUniformMatrix4x3fv', 'glVertexAttribIPointer',
@@ -755,6 +666,218 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core11glIsEnabledEj', cap,
     )
 
+  @overload(int, int, int)
+  def glGetTexLevelParameteriv(
+      self,
+      target: int,
+      level: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetTexLevelParameteriv(GLenum target, GLint
+    level, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexLevelParameteriv(GLenum
+    #      target, GLint level, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core24glGetTexLevelParameterivEjij'
+        'Pi',
+        target, level, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int, int)
+  def glGetTexLevelParameterfv(
+      self,
+      target: int,
+      level: int,
+      pname: int,
+  ) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetTexLevelParameterfv(GLenum target, GLint
+    level, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexLevelParameterfv(GLenum
+    #      target, GLint level, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core24glGetTexLevelParameterfvEjij'
+        'Pf',
+        target, level, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetTexParameteriv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexParameteriv(GLenum target,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetTexParameterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterfv(GLenum
+    target, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetTexParameterfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexParameterfv(GLenum target,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetTexParameterfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetIntegerv(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegerv(GLenum pname,
+    GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetIntegerv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetIntegerv(GLenum pname, GLint
+    #      *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core13glGetIntegervEjPi',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetFloatv(self, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetFloatv(GLenum pname,
+    GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetFloatv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetFloatv(GLenum pname, GLfloat
+    #      *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core11glGetFloatvEjPf',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
   def glGetError(self) -> int:
     """
     Calls Qt's 'GLenum QOpenGLFunctions_3_2_Core::glGetError()'.
@@ -766,6 +889,66 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
     return self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_3_2_Core10glGetErrorEv',
     )
+
+  @overload(int)
+  def glGetDoublev(self, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetDoublev(GLenum pname,
+    GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetDoublev
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetDoublev(GLenum pname, GLdouble
+    #      *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core12glGetDoublevEjPd',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetBooleanv(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleanv(GLenum pname,
+    GLboolean *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetBooleanv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetBooleanv(GLenum pname, GLboolean
+    #      *params)
+    params = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core13glGetBooleanvEjPh',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glReadBuffer(self, mode: int) -> None:
@@ -1426,6 +1609,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core11glIsTextureEj', texture,
     )
 
+  @overload(int)
+  def glGenTextures(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenTextures(GLsizei n,
+    GLuint *textures)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenTextures
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'textures', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenTextures(GLsizei n, GLuint
+    #      *textures)
+    textures = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core13glGenTexturesEiPj',
+        n, ctypes.addressof(textures),
+    )
+    return textures.value
+
   @overload(int, int)
   def glBindTexture(self, target: int, texture: int) -> None:
     """
@@ -1960,6 +2173,39 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         sfactorRGB, dfactorRGB, sfactorAlpha, dfactorAlpha,
     )
 
+  @overload(int, int)
+  def glGetBufferParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetBufferParameteriv(GLenum target,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core22glGetBufferParameterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int)
   def glUnmapBuffer(self, target: int) -> int:
     """
@@ -2000,6 +2246,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core10glIsBufferEj', buffer,
     )
 
+  @overload(int)
+  def glGenBuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenBuffers(GLsizei n,
+    GLuint *buffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenBuffers
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'buffers', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenBuffers(GLsizei n, GLuint
+    #      *buffers)
+    buffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core12glGenBuffersEiPj',
+        n, ctypes.addressof(buffers),
+    )
+    return buffers.value
+
   @overload(int, int)
   def glBindBuffer(self, target: int, buffer: int) -> None:
     """
@@ -2024,6 +2300,105 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core12glBindBufferEjj',
         target, buffer,
     )
+
+  @overload(int, int)
+  def glGetQueryObjectuiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectuiv(GLuint
+    id, GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetQueryObjectuiv
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetQueryObjectuiv(GLuint id, GLenum
+    #      pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetQueryObjectuivEjjPj',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjectiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectiv(GLuint id,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetQueryObjectiv
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetQueryObjectiv(GLuint id, GLenum
+    #      pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core18glGetQueryObjectivEjjPi',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryiv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetQueryiv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetQueryiv(GLenum target, GLenum
+    #      pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core12glGetQueryivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glEndQuery(self, target: int) -> None:
@@ -2085,6 +2460,35 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
     return self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_3_2_Core9glIsQueryEj', id,
     )
+
+  @overload(int)
+  def glGenQueries(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenQueries(GLsizei n,
+    GLuint *ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenQueries
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'ids', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenQueries(GLsizei n, GLuint *ids)
+    ids = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core12glGenQueriesEiPj',
+        n, ctypes.addressof(ids),
+    )
+    return ids.value
 
   @overload(int)
   def glValidateProgram(self, program: int) -> None:
@@ -2439,6 +2843,275 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core11glIsProgramEj', program,
     )
 
+  @overload(int, int)
+  def glGetVertexAttribiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribiv(GLuint
+    index, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetVertexAttribiv
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetVertexAttribiv(GLuint index,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetVertexAttribivEjjPi',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribfv(self, index: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribfv(GLuint
+    index, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetVertexAttribfv
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetVertexAttribfv(GLuint index,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetVertexAttribfvEjjPf',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribdv(self, index: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribdv(GLuint
+    index, GLenum pname, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetVertexAttribdv
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetVertexAttribdv(GLuint index,
+    #      GLenum pname, GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core19glGetVertexAttribdvEjjPd',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetUniformiv(self, program: int, location: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformiv(GLuint
+    program, GLint location, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetUniformiv
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetUniformiv(GLuint program, GLint
+    #      location, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core14glGetUniformivEjiPi',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetUniformfv(self, program: int, location: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformfv(GLuint
+    program, GLint location, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetUniformfv
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetUniformfv(GLuint program, GLint
+    #      location, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core14glGetUniformfvEjiPf',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetShaderiv(self, shader: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderiv(GLuint shader,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetShaderiv
+
+    Parameters
+    ----------
+
+    shader : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetShaderiv(GLuint shader, GLenum
+    #      pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core13glGetShaderivEjjPi',
+        shader, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetProgramiv(self, program: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramiv(GLuint
+    program, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetProgramiv
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetProgramiv(GLuint program, GLenum
+    #      pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core14glGetProgramivEjjPi',
+        program, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetAttachedShaders(
+      self,
+      program: int,
+      maxCount: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetAttachedShaders(GLuint
+    program, GLsizei maxCount, GLsizei *count, GLuint *obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    maxCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'count' and 'obj', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetAttachedShaders(GLuint program,
+    #      GLsizei maxCount, GLsizei *count, GLuint *obj)
+    count = ctypes.c_int()
+    obj = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core20glGetAttachedShadersEjiPiPj',
+        program, maxCount, ctypes.addressof(count), ctypes.addressof(obj),
+    )
+    return count.value, obj.value
+
   @overload(int)
   def glEnableVertexAttribArray(self, index: int) -> None:
     """
@@ -2771,6 +3444,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
+  def glGenVertexArrays(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenVertexArrays(GLsizei n,
+    GLuint *arrays)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenVertexArrays
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'arrays', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenVertexArrays(GLsizei n, GLuint
+    #      *arrays)
+    arrays = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core17glGenVertexArraysEiPj',
+        n, ctypes.addressof(arrays),
+    )
+    return arrays.value
+
+  @overload(int)
   def glBindVertexArray(self, array: int) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_3_2_Core::glBindVertexArray(GLuint
@@ -2997,6 +3700,49 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core16glGenerateMipmapEj', target,
     )
 
+  @overload(int, int, int)
+  def glGetFramebufferAttachmentParameteriv(
+      self,
+      target: int,
+      attachment: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetFramebufferAttachmentParameteriv(GLenum
+    target, GLenum attachment, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    attachment : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetFramebufferAttachmentParameteriv(
+    #      GLenum target, GLenum attachment, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core37glGetFramebufferAttachmentPa'
+        'rameterivEjjjPi',
+        target, attachment, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int, int, int)
   def glFramebufferRenderbuffer(
       self,
@@ -3191,6 +3937,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         target,
     )
 
+  @overload(int)
+  def glGenFramebuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenFramebuffers(GLsizei n,
+    GLuint *framebuffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenFramebuffers
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'framebuffers', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenFramebuffers(GLsizei n, GLuint
+    #      *framebuffers)
+    framebuffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core17glGenFramebuffersEiPj',
+        n, ctypes.addressof(framebuffers),
+    )
+    return framebuffers.value
+
   @overload(int, int)
   def glBindFramebuffer(self, target: int, framebuffer: int) -> None:
     """
@@ -3238,6 +4014,41 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         framebuffer,
     )
 
+  @overload(int, int)
+  def glGetRenderbufferParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetRenderbufferParameteriv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetRenderbufferParameteriv(GLenum
+    #      target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core28glGetRenderbufferParameteriv'
+        'EjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int, int, int)
   def glRenderbufferStorage(
       self,
@@ -3274,6 +4085,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core21glRenderbufferStorageEjjii',
         target, internalformat, width, height,
     )
+
+  @overload(int)
+  def glGenRenderbuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGenRenderbuffers(GLsizei n,
+    GLuint *renderbuffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGenRenderbuffers
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'renderbuffers', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGenRenderbuffers(GLsizei n, GLuint
+    #      *renderbuffers)
+    renderbuffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core18glGenRenderbuffersEiPj',
+        n, ctypes.addressof(renderbuffers),
+    )
+    return renderbuffers.value
 
   @overload(int, int)
   def glBindRenderbuffer(self, target: int, renderbuffer: int) -> None:
@@ -3358,6 +4199,72 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core15glClearBufferfiEjifi',
         buffer, drawbuffer, depth, stencil,
     )
+
+  @overload(int, int)
+  def glGetTexParameterIuiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIuiv(GLenum
+    target, GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexParameterIuiv(GLenum target,
+    #      GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core21glGetTexParameterIuivEjjPj',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameterIiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIiv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetTexParameterIiv(GLenum target,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core20glGetTexParameterIivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int, int, int, int)
   def glUniform4ui(
@@ -3483,6 +4390,105 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core12glUniform1uiEij',
         location, v0,
     )
+
+  @overload(int, int)
+  def glGetUniformuiv(self, program: int, location: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformuiv(GLuint
+    program, GLint location, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetUniformuiv
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetUniformuiv(GLuint program, GLint
+    #      location, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core15glGetUniformuivEjiPj',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribIuiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIuiv(GLuint
+    index, GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetVertexAttribIuiv(GLuint index,
+    #      GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core21glGetVertexAttribIuivEjjPj',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribIiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIiv(GLuint
+    index, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetVertexAttribIiv(GLuint index,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core20glGetVertexAttribIivEjjPi',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   def glEndConditionalRender(self) -> None:
     """
@@ -3723,6 +4729,72 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core9glEnableiEjj', target, index,
     )
 
+  @overload(int, int)
+  def glGetIntegeri_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegeri_v(GLenum
+    target, GLuint index, GLint *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetIntegeri_v
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetIntegeri_v(GLenum target, GLuint
+    #      index, GLint *data)
+    data = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core15glGetIntegeri_vEjjPi',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
+  @overload(int, int)
+  def glGetBooleani_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleani_v(GLenum
+    target, GLuint index, GLboolean *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetBooleani_v
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetBooleani_v(GLenum target, GLuint
+    #      index, GLboolean *data)
+    data = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core15glGetBooleani_vEjjPh',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
   @overload(int, int, int, int, int)
   def glColorMaski(self, index: int, r: int, g: int, b: int, a: int) -> None:
     """
@@ -3832,6 +4904,49 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core21glUniformBlockBindingEjjj',
         program, uniformBlockIndex, uniformBlockBinding,
     )
+
+  @overload(int, int, int)
+  def glGetActiveUniformBlockiv(
+      self,
+      program: int,
+      uniformBlockIndex: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockiv(GLuint program,
+    GLuint uniformBlockIndex, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    uniformBlockIndex : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockiv(GLuint
+    #      program, GLuint uniformBlockIndex, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core25glGetActiveUniformBlockivEjj'
+        'jPi',
+        program, uniformBlockIndex, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glPrimitiveRestartIndex(self, index: int) -> None:
@@ -3949,6 +5064,39 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         index, mask,
     )
 
+  @overload(int, int)
+  def glGetMultisamplefv(self, pname: int, index: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetMultisamplefv(GLenum
+    pname, GLuint index, GLfloat *val)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetMultisamplefv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'val', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetMultisamplefv(GLenum pname,
+    #      GLuint index, GLfloat *val)
+    val = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core18glGetMultisamplefvEjjPf',
+        pname, index, ctypes.addressof(val),
+    )
+    return val.value
+
   @overload(int, int, int, int, int, int, int)
   def glTexImage3DMultisample(
       self,
@@ -4053,6 +5201,36 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
+  def glGetInteger64v(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64v(GLenum pname,
+    GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetInteger64v
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetInteger64v(GLenum pname, GLint64
+    #      *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core15glGetInteger64vEjPl',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
   def glProvokingVertex(self, mode: int) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_3_2_Core::glProvokingVertex(GLenum
@@ -4108,6 +5286,74 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_3_2_Core20glFramebufferTextureEjjji',
         target, attachment, texture, level,
     )
+
+  @overload(int, int)
+  def glGetBufferParameteri64v(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_3_2_Core::glGetBufferParameteri64v(GLenum target, GLenum
+    pname, GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetBufferParameteri64v(GLenum
+    #      target, GLenum pname, GLint64 *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core24glGetBufferParameteri64vEjjP'
+        'l',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetInteger64i_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64i_v(GLenum
+    target, GLuint index, GLint64 *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_3_2_core.html#glGetInteger64i_v
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_3_2_Core::glGetInteger64i_v(GLenum target,
+    #      GLuint index, GLint64 *data)
+    data = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN25QOpenGLFunctions_3_2_Core17glGetInteger64i_vEjjPl',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
 
   @staticmethod
   def glBindAttribLocation(*__, **_) -> Never:
@@ -4513,146 +5759,63 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "take yet.")
 
   @staticmethod
-  def glGenBuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenBuffers(GLsizei n, GLuint
-    *buffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenBuffers' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_2_Core::glGenBuffers(GLsizei n, "
-        "GLuint *buffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenFramebuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenFramebuffers(GLsizei n, GLuint
-    *framebuffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenFramebuffers' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGenFramebuffers(GLsizei n, GLuint "
-        "*framebuffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenQueries(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenQueries(GLsizei n, GLuint
-    *ids)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenQueries' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_2_Core::glGenQueries(GLsizei n, "
-        "GLuint *ids)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenRenderbuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenRenderbuffers(GLsizei n,
-    GLuint *renderbuffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenRenderbuffers' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGenRenderbuffers(GLsizei n, GLuint "
-        "*renderbuffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenTextures(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenTextures(GLsizei n, GLuint
-    *textures)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenTextures' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGenTextures(GLsizei "
-        "n, GLuint *textures)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenVertexArrays(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGenVertexArrays(GLsizei n, GLuint
-    *arrays)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGenVertexArrays' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGenVertexArrays(GLsizei n, GLuint "
-        "*arrays)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetActiveAttrib(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveAttrib(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetActiveAttrib' has no cute function "
         "yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetActiveAttrib(GLuint program, "
         "GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, "
-        "GLenum *type, GLchar *name)': takes a number to change where it is."
-    )
+        "GLenum *type, GLchar *name)': names 'GLchar', which has no cute "
+        "class yet.")
 
   @staticmethod
   def glGetActiveUniform(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniform(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetActiveUniform' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetActiveUniform(GLuint program, "
         "GLuint index, GLsizei bufSize, GLsizei *length, GLint *size, "
-        "GLenum *type, GLchar *name)': takes a number to change where it is."
-    )
+        "GLenum *type, GLchar *name)': names 'GLchar', which has no cute "
+        "class yet.")
 
   @staticmethod
   def glGetActiveUniformBlockName(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockName(GLuint
     program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length,
-    GLchar *uniformBlockName)': takes a number to change where it is.
+    GLchar *uniformBlockName)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetActiveUniformBlockName' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockName(GLuint "
         "program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei "
-        "*length, GLchar *uniformBlockName)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetActiveUniformBlockiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockiv(GLuint
-    program, GLuint uniformBlockIndex, GLenum pname, GLint *params)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetActiveUniformBlockiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetActiveUniformBlockiv(GLuint "
-        "program, GLuint uniformBlockIndex, GLenum pname, GLint *params)': "
-        "takes a number to change where it is.")
+        "*length, GLchar *uniformBlockName)': names 'GLchar', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glGetActiveUniformName(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetActiveUniformName(GLuint
     program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar
-    *uniformName)': takes a number to change where it is.
+    *uniformName)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetActiveUniformName' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetActiveUniformName(GLuint program, "
         "GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar "
-        "*uniformName)': takes a number to change where it is.")
+        "*uniformName)': names 'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetActiveUniformsiv(*__, **_) -> Never:
@@ -4669,20 +5832,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "GLint *params)': names 'GLuint', which has no cute class yet.")
 
   @staticmethod
-  def glGetAttachedShaders(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetAttachedShaders(GLuint
-    program, GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetAttachedShaders' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetAttachedShaders(GLuint program, "
-        "GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
   def glGetAttribLocation(*__, **_) -> Never:
     """
     Qt's 'GLint QOpenGLFunctions_3_2_Core::glGetAttribLocation(GLuint
@@ -4694,57 +5843,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "function yet. Qt's 'GLint "
         "QOpenGLFunctions_3_2_Core::glGetAttribLocation(GLuint program, "
         "const GLchar *name)': names 'GLchar', which has no cute class yet.")
-
-  @staticmethod
-  def glGetBooleani_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleani_v(GLenum target,
-    GLuint index, GLboolean *data)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetBooleani_v' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleani_v(GLenum "
-        "target, GLuint index, GLboolean *data)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetBooleanv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleanv(GLenum pname,
-    GLboolean *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetBooleanv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetBooleanv(GLenum "
-        "pname, GLboolean *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetBufferParameteri64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferParameteri64v(GLenum
-    target, GLenum pname, GLint64 *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetBufferParameteri64v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetBufferParameteri64v(GLenum target, "
-        "GLenum pname, GLint64 *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetBufferParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetBufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetBufferParameteriv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetBufferParameteriv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
 
   @staticmethod
   def glGetBufferPointerv(*__, **_) -> Never:
@@ -4789,28 +5887,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "class yet.")
 
   @staticmethod
-  def glGetDoublev(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetDoublev(GLenum pname, GLdouble
-    *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetDoublev' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_2_Core::glGetDoublev(GLenum pname, "
-        "GLdouble *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetFloatv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetFloatv(GLenum pname, GLfloat
-    *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetFloatv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_2_Core::glGetFloatv(GLenum pname, "
-        "GLfloat *params)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetFragDataLocation(*__, **_) -> Never:
     """
     Qt's 'GLint QOpenGLFunctions_3_2_Core::glGetFragDataLocation(GLuint
@@ -4824,193 +5900,46 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "const GLchar *name)': names 'GLchar', which has no cute class yet.")
 
   @staticmethod
-  def glGetFramebufferAttachmentParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_3_2_Core::glGetFramebufferAttachmentParameteriv(GLenum
-    target, GLenum attachment, GLenum pname, GLint *params)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetFramebufferAttachmentParameteriv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetFramebufferAttachmentParameteriv(GL"
-        "enum target, GLenum attachment, GLenum pname, GLint *params)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def glGetInteger64i_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64i_v(GLenum target,
-    GLuint index, GLint64 *data)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetInteger64i_v' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetInteger64i_v(GLenum target, GLuint "
-        "index, GLint64 *data)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetInteger64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64v(GLenum pname,
-    GLint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetInteger64v' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetInteger64v(GLenum "
-        "pname, GLint64 *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetIntegeri_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegeri_v(GLenum target,
-    GLuint index, GLint *data)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetIntegeri_v' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegeri_v(GLenum "
-        "target, GLuint index, GLint *data)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetIntegerv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegerv(GLenum pname, GLint
-    *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetIntegerv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetIntegerv(GLenum "
-        "pname, GLint *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetMultisamplefv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetMultisamplefv(GLenum pname,
-    GLuint index, GLfloat *val)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetMultisamplefv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetMultisamplefv(GLenum pname, GLuint "
-        "index, GLfloat *val)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetProgramInfoLog(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramInfoLog(GLuint program,
-    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a number to
-    change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names 'GLchar',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetProgramInfoLog' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetProgramInfoLog(GLuint program, "
-        "GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def glGetProgramiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramiv(GLuint program,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetProgramiv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetProgramiv(GLuint "
-        "program, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetQueryObjectiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectiv(GLuint id,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetQueryObjectiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetQueryObjectiv(GLuint id, GLenum "
-        "pname, GLint *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetQueryObjectuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryObjectuiv(GLuint id,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetQueryObjectuiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetQueryObjectuiv(GLuint id, GLenum "
-        "pname, GLuint *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetQueryiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryiv(GLenum target, GLenum
-    pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetQueryiv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_3_2_Core::glGetQueryiv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetRenderbufferParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetRenderbufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetRenderbufferParameteriv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetRenderbufferParameteriv(GLenum "
-        "target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
+        "GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names "
+        "'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetShaderInfoLog(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderInfoLog(GLuint shader,
-    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a number to
-    change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names 'GLchar',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetShaderInfoLog' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetShaderInfoLog(GLuint shader, "
-        "GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a "
-        "number to change where it is.")
+        "GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names "
+        "'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetShaderSource(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderSource(GLuint shader,
-    GLsizei bufSize, GLsizei *length, GLchar *source)': takes a number to
-    change where it is.
+    GLsizei bufSize, GLsizei *length, GLchar *source)': names 'GLchar', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetShaderSource' has no cute function "
         "yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetShaderSource(GLuint shader, "
-        "GLsizei bufSize, GLsizei *length, GLchar *source)': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def glGetShaderiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderiv(GLuint shader, GLenum
-    pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetShaderiv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetShaderiv(GLuint "
-        "shader, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
+        "GLsizei bufSize, GLsizei *length, GLchar *source)': names "
+        "'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetString(*__, **_) -> Never:
@@ -5062,101 +5991,20 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glGetTexLevelParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexLevelParameterfv(GLenum
-    target, GLint level, GLenum pname, GLfloat *params)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexLevelParameterfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexLevelParameterfv(GLenum target, "
-        "GLint level, GLenum pname, GLfloat *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetTexLevelParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexLevelParameteriv(GLenum
-    target, GLint level, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexLevelParameteriv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexLevelParameteriv(GLenum target, "
-        "GLint level, GLenum pname, GLint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetTexParameterIiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIiv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexParameterIiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexParameterIiv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexParameterIuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterIuiv(GLenum
-    target, GLenum pname, GLuint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexParameterIuiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexParameterIuiv(GLenum target, "
-        "GLenum pname, GLuint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameterfv(GLenum target,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexParameterfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexParameterfv(GLenum target, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetTexParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetTexParameteriv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetTexParameteriv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
   def glGetTransformFeedbackVarying(*__, **_) -> Never:
     """
     Qt's 'void
     QOpenGLFunctions_3_2_Core::glGetTransformFeedbackVarying(GLuint program,
     GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum
-    *type, GLchar *name)': takes a number to change where it is.
+    *type, GLchar *name)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_3_2_Core.glGetTransformFeedbackVarying' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_3_2_Core::glGetTransformFeedbackVarying(GLuint "
         "program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei "
-        "*size, GLenum *type, GLchar *name)': takes a number to change "
-        "where it is.")
+        "*size, GLenum *type, GLchar *name)': names 'GLchar', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glGetUniformBlockIndex(*__, **_) -> Never:
@@ -5201,68 +6049,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "const GLchar *name)': names 'GLchar', which has no cute class yet.")
 
   @staticmethod
-  def glGetUniformfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformfv(GLuint program,
-    GLint location, GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetUniformfv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformfv(GLuint "
-        "program, GLint location, GLfloat *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetUniformiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformiv(GLuint program,
-    GLint location, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetUniformiv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformiv(GLuint "
-        "program, GLint location, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetUniformuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformuiv(GLuint program,
-    GLint location, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetUniformuiv' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_3_2_Core::glGetUniformuiv(GLuint "
-        "program, GLint location, GLuint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetVertexAttribIiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetVertexAttribIiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetVertexAttribIiv(GLuint index, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetVertexAttribIuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribIuiv(GLuint index,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetVertexAttribIuiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetVertexAttribIuiv(GLuint index, "
-        "GLenum pname, GLuint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
   def glGetVertexAttribPointerv(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribPointerv(GLuint
@@ -5275,45 +6061,6 @@ class QOpenGLFunctions_3_2_Core(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_3_2_Core::glGetVertexAttribPointerv(GLuint index, "
         "GLenum pname, GLvoid **pointer)': takes a type Python has no way "
         "to hand over yet.")
-
-  @staticmethod
-  def glGetVertexAttribdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribdv(GLuint index,
-    GLenum pname, GLdouble *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetVertexAttribdv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetVertexAttribdv(GLuint index, "
-        "GLenum pname, GLdouble *params)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def glGetVertexAttribfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribfv(GLuint index,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetVertexAttribfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetVertexAttribfv(GLuint index, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetVertexAttribiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_3_2_Core::glGetVertexAttribiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_3_2_Core.glGetVertexAttribiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_3_2_Core::glGetVertexAttribiv(GLuint index, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
 
   @staticmethod
   def glIsSync(*__, **_) -> Never:

@@ -13,6 +13,7 @@ QV4::CompiledData::Function binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -312,7 +313,7 @@ class Function(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call(
         'ritual_ZNK3QV412CompiledData8Function4codeEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

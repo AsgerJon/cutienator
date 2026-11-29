@@ -16,10 +16,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from . import QDomCharacterDataPrivate, QDomNode, QDomNodePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QTextStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTextStream = WAIT['QTextStream']
 
 
 class QDomTextPrivate(QDomCharacterDataPrivate):
@@ -39,15 +47,13 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
   -----------
 
   Every function of Qt's QDomTextPrivate that has a ritual and that Python
-  can call so far, 2 names in all: 'cloneNode', 'nodeType'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  can call so far, 3 names in all: 'cloneNode', 'nodeType', 'save'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QDomTextPrivate::save(QTextStream &s, int a1, int a2) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDomTextPrivate::~QDomTextPrivate()': the destructor: Python
     removes its C++ QDomTextPrivate by it, and has no other use for it.
 
@@ -214,6 +220,33 @@ class QDomTextPrivate(QDomCharacterDataPrivate):
         'ritual_ZN15QDomTextPrivate9cloneNodeEb', deep,
     )
     return QDomNodePrivate._cuteAt(address)
+
+  @overload(QTextStream, int, int)
+  def save(self, s: QTextStream, a1: int, a2: int) -> None:
+    """
+    Calls Qt's 'void QDomTextPrivate::save(QTextStream &s, int a1, int a2)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomtextprivate.html#save
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : int
+      Passed on as it is.
+
+    a2 : int
+      Passed on as it is.
+    """
+    #  void QDomTextPrivate::save(QTextStream &s, int a1, int a2) const
+    self.uglySide.call(
+        'ritual_ZNK15QDomTextPrivate4saveER11QTextStreamii',
+        self._addressOf(s), a1, a2,
+    )
 
   @staticmethod
   def splitText(*__, **_) -> Never:

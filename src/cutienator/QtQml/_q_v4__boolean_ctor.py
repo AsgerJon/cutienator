@@ -77,10 +77,10 @@ class BooleanCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, int, QV4.Value)
   @overload(NoneType, NoneType, int, NoneType)
   def virtualCallAsConstructor(
-      a0: Optional[QV4.FunctionObject],
+      that: Optional[QV4.FunctionObject],
       argv: Optional[QV4.Value],
       argc: int,
-      a3: Optional[QV4.Value],
+      newTarget: Optional[QV4.Value],
   ) -> int:
     """
     Calls Qt's 'ReturnedValue
@@ -93,7 +93,7 @@ class BooleanCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    that : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -104,7 +104,7 @@ class BooleanCtor(QV4.FunctionObject):
     argc : int
       Passed on as it is.
 
-    a3 : Optional[QV4.Value]
+    newTarget : Optional[QV4.Value]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -113,8 +113,8 @@ class BooleanCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV411BooleanCtor24virtualCallAsConstructorEPKNS_14Functi'
         'onObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(that), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
     )
 
   @staticmethod

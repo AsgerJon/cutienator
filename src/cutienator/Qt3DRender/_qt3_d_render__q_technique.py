@@ -41,7 +41,7 @@ class QTechnique(Qt3DCore.QNode):
   Python can call so far, 10 names in all: 'metaObject', 'tr',
   'addFilterKey', 'removeFilterKey', 'addParameter', 'removeParameter',
   'addRenderPass', 'removeRenderPass', 'graphicsApiFilter', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,6 @@ class QTechnique(Qt3DCore.QNode):
   - Qt's 'const QGraphicsApiFilter
     *Qt3DRender::QTechnique::graphicsApiFilter() const': takes in Python what
     'QGraphicsApiFilter *Qt3DRender::QTechnique::graphicsApiFilter()' takes.
-  - Qt's 'Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QTechniquePrivate *Qt3DRender::QTechnique::d_func() const':
     takes in Python what 'QTechniquePrivate
     *Qt3DRender::QTechnique::d_func()' takes.
@@ -226,6 +223,41 @@ class QTechnique(Qt3DCore.QNode):
     self._noteCreation(QTechnique, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender10QTechniqueC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QTechniquePrivate'])
+  @overload(WAIT['Qt3DRender.QTechniquePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QTechniquePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QTechniquePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechnique.html#QTechnique
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QTechniquePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QTechnique::QTechnique(QTechniquePrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QTechnique, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10QTechniqueC1ERNS_17QTechniquePrivateEPN8Qt3'
+        'DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

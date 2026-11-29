@@ -17,9 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 from . import QSsl
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QSslCipher(CuteMixin, metaclass=MetaCute):
   """
@@ -34,7 +31,7 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslCipher that has a ritual and that Python can
-  call so far, 11 names in all: '__eq__', '__ne__', 'isNull', 'name',
+  call so far, 12 names in all: 'swap', '__eq__', '__ne__', 'isNull', 'name',
   'supportedBits', 'usedBits', 'keyExchangeMethod', 'authenticationMethod',
   'encryptionMethod', 'protocolString', 'protocol'. It can be made from
   Python, in 4 ways; see '__init__'.
@@ -48,8 +45,6 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QSslCipher::~QSslCipher()': the destructor: Python removes its C++
     QSslCipher by it, and has no other use for it.
-  - Qt's 'void QSslCipher::swap(QSslCipher &other)': takes a type Python has
-    no way to hand over yet.
 
   What to expect
   --------------
@@ -62,8 +57,6 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslCipher back gives a copy the ritual made for
     Python, in a new cute QSslCipher.
-  - Each name of Qt's QSslCipher that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,16 +379,24 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslCipher) -> None:
     """
-    Qt's 'void QSslCipher::swap(QSslCipher &other)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QSslCipher::swap(QSslCipher &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslcipher.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslCipher
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslCipher.swap' has no cute function yet. Qt's 'void "
-        "QSslCipher::swap(QSslCipher &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QSslCipher::swap(QSslCipher &other)
+    self.uglySide.call(
+        'ritual_ZN10QSslCipher4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QSslCipher>': the list of QSslCipher, which

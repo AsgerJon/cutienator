@@ -982,7 +982,7 @@ class QQuickPopupPrivate(QObjectPrivate):
     )
 
   @overload(QEventPoint)
-  def handleReleaseWithoutGrab(self, a0: QEventPoint) -> bool:
+  def handleReleaseWithoutGrab(self, eventPoint: QEventPoint) -> bool:
     """
     Calls Qt's 'bool QQuickPopupPrivate::handleReleaseWithoutGrab(const
     QEventPoint &a0)'.
@@ -993,7 +993,7 @@ class QQuickPopupPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QEventPoint
+    eventPoint : QEventPoint
       Passed on as a value: Qt reads the C++ QEventPoint, which stays
       Python's own.
     """
@@ -1006,7 +1006,7 @@ class QQuickPopupPrivate(QObjectPrivate):
       ritual = (
           'ritual_own_ZN18QQuickPopupPrivate24handleReleaseWithoutGrabERK11'
           'QEventPoint')
-    return self.uglySide.call(ritual, self._valueOf(a0))
+    return self.uglySide.call(ritual, self._valueOf(eventPoint))
 
   def handleUngrab(self) -> None:
     """

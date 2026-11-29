@@ -40,7 +40,7 @@ class QClock(Qt3DCore.QNode):
   Every function of Qt's Qt3DAnimation::QClock that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'playbackRate',
   'setPlaybackRate', 'playbackRateChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QClock(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QClock::~QClock()': the destructor: Python never
     removes a C++ Qt3DAnimation::QClock.
-  - Qt's 'Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QClockPrivate *Qt3DAnimation::QClock::d_func() const': takes
     in Python what 'QClockPrivate *Qt3DAnimation::QClock::d_func()' takes.
 
@@ -131,6 +129,12 @@ class QClock(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QClock'
+
+  #  What C++ makes a Qt3DAnimation::QClock of, unasked, where a
+  #  Qt3DAnimation::QClock is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  Qt3DAnimation::QClock is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DAnimation.QClockPrivate',)
 
   #  A C++ Qt3DAnimation::QClock Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -241,6 +245,40 @@ class QClock(Qt3DCore.QNode):
     self._noteCreation(QClock, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation6QClockC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DAnimation.QClockPrivate'])
+  @overload(WAIT['Qt3DAnimation.QClockPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DAnimation.QClockPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QClockPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3danimation-qclock.html#QClock
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QClockPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DAnimation::QClock::QClock(QClockPrivate &dd, Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(QClock, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation6QClockC1ERNS_13QClockPrivateEPN8Qt3DCore5'
+        'QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,9 +37,9 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlAttributes that has a ritual and that Python can
-  call so far, 10 names in all: 'index', 'length', 'count', 'localName',
-  'qName', 'uri', 'type', 'value', 'clear', 'append'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 11 names in all: 'swap', 'index', 'length', 'count',
+  'localName', 'qName', 'uri', 'type', 'value', 'clear', 'append'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +52,6 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QXmlAttributes::~QXmlAttributes()': the destructor: Python removes
     its C++ QXmlAttributes by it, and has no other use for it.
-  - Qt's 'void QXmlAttributes::swap(QXmlAttributes &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -69,9 +65,6 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QXmlAttributes back gives a copy the ritual made for
     Python, in a new cute QXmlAttributes.
-  - Each name of Qt's QXmlAttributes that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,6 +488,25 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QXmlAttributes) -> None:
+    """
+    Calls Qt's 'void QXmlAttributes::swap(QXmlAttributes &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlattributes.html#swap
+
+    Parameters
+    ----------
+
+    other : QXmlAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QXmlAttributes::swap(QXmlAttributes &other)
+    self.uglySide.call(
+        'ritual_ZN14QXmlAttributes4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QXmlAttributes::clear()'.
@@ -533,14 +545,3 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QXmlAttributes6appendERK7QStringS2_S2_S2_',
         qName, uri, localPart, value,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QXmlAttributes::swap(QXmlAttributes &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QXmlAttributes.swap' has no cute function yet. Qt's 'void "
-        "QXmlAttributes::swap(QXmlAttributes &other)': takes a type Python "
-        "has no way to hand over yet.")

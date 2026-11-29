@@ -295,7 +295,7 @@ class QMenuBar(QWidget):
 
   @overload(QAction)
   @overload(NoneType)
-  def actionGeometry(self, a0: Optional[QAction]) -> QRect:
+  def actionGeometry(self, act: Optional[QAction]) -> QRect:
     """
     Calls Qt's 'QRect QMenuBar::actionGeometry(QAction *a0) const'.
 
@@ -304,7 +304,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -316,13 +316,14 @@ class QMenuBar(QWidget):
     """
     #  QRect QMenuBar::actionGeometry(QAction *a0) const
     address = self.uglySide.call(
-        'ritual_ZNK8QMenuBar14actionGeometryEP7QAction', self._addressOf(a0),
+        'ritual_ZNK8QMenuBar14actionGeometryEP7QAction',
+        self._addressOf(act),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
   @overload(QPoint)
-  def actionAt(self, a0: QPoint) -> Optional[QAction]:
+  def actionAt(self, pt: QPoint) -> Optional[QAction]:
     """
     Calls Qt's 'QAction *QMenuBar::actionAt(const QPoint &a0) const'.
 
@@ -331,7 +332,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : QPoint
+    pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -344,7 +345,7 @@ class QMenuBar(QWidget):
     """
     #  QAction *QMenuBar::actionAt(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK8QMenuBar8actionAtERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK8QMenuBar8actionAtERK6QPoint', self._valueOf(pt),
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
@@ -415,7 +416,7 @@ class QMenuBar(QWidget):
     )
 
   @overload(bool)
-  def setDefaultUp(self, a0: bool) -> None:
+  def setDefaultUp(self, b: bool) -> None:
     """
     Calls Qt's 'void QMenuBar::setDefaultUp(bool a0)'.
 
@@ -424,11 +425,11 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QMenuBar::setDefaultUp(bool a0)
-    self.uglySide.call('ritual_ZN8QMenuBar12setDefaultUpEb', a0)
+    self.uglySide.call('ritual_ZN8QMenuBar12setDefaultUpEb', b)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -798,7 +799,7 @@ class QMenuBar(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::changeEvent(QEvent *a0)'.
 
@@ -807,7 +808,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -815,11 +816,11 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::keyPressEvent(QKeyEvent *a0)'.
 
@@ -828,7 +829,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -836,11 +837,11 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -849,7 +850,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -857,11 +858,11 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar17mouseReleaseEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar17mouseReleaseEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::mousePressEvent(QMouseEvent *a0)'.
 
@@ -870,7 +871,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -878,11 +879,11 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -891,7 +892,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -899,7 +900,7 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
@@ -924,7 +925,7 @@ class QMenuBar(QWidget):
 
   @overload(QPaintEvent)
   @overload(NoneType)
-  def paintEvent(self, a0: Optional[QPaintEvent]) -> None:
+  def paintEvent(self, e: Optional[QPaintEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::paintEvent(QPaintEvent *a0)'.
 
@@ -933,7 +934,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPaintEvent]
+    e : Optional[QPaintEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -941,7 +942,7 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar10paintEventEP11QPaintEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QResizeEvent)
   @overload(NoneType)
@@ -966,7 +967,7 @@ class QMenuBar(QWidget):
 
   @overload(QActionEvent)
   @overload(NoneType)
-  def actionEvent(self, a0: Optional[QActionEvent]) -> None:
+  def actionEvent(self, e: Optional[QActionEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::actionEvent(QActionEvent *a0)'.
 
@@ -975,7 +976,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QActionEvent]
+    e : Optional[QActionEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -983,7 +984,7 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar11actionEventEP12QActionEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar11actionEventEP12QActionEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QFocusEvent)
   @overload(NoneType)
@@ -1029,7 +1030,7 @@ class QMenuBar(QWidget):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QMenuBar::timerEvent(QTimerEvent *a0)'.
 
@@ -1038,7 +1039,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1046,13 +1047,17 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(
+      self,
+      object: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QMenuBar::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -1061,11 +1066,11 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1074,12 +1079,12 @@ class QMenuBar(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QMenuBar::event(QEvent *a0)'.
 
@@ -1088,7 +1093,7 @@ class QMenuBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1096,7 +1101,7 @@ class QMenuBar(QWidget):
     ritual = 'ritual_ZN8QMenuBar5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionMenuItem, QAction)
   @overload(QStyleOptionMenuItem, NoneType)

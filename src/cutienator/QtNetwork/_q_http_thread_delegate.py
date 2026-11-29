@@ -82,7 +82,8 @@ class QHttpThreadDelegate(QObject):
   - Qt's 'QHttpThreadDelegate::~QHttpThreadDelegate()': the destructor:
     Python never removes a C++ QHttpThreadDelegate.
   - Qt's 'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0,
-    bool *a1, QList<QSslError> *a2)': takes a number to change where it is.
+    bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which has no
+    cute class yet.
   - Qt's 'void QHttpThreadDelegate::downloadMetaData(const QHttpHeaders &a0,
     int a1, const QString &a2, bool a3, QSharedPointer<char> a4, qint64 a5,
     qint64 a6, bool a7, bool a8)': takes a type Python has no way to hand
@@ -250,8 +251,8 @@ class QHttpThreadDelegate(QObject):
   @overload(QNetworkProxy, NoneType)
   def proxyAuthenticationRequired(
       self,
-      a0: QNetworkProxy,
-      a1: Optional[QAuthenticator],
+      proxy: QNetworkProxy,
+      authenticator: Optional[QAuthenticator],
   ) -> None:
     """
     Calls Qt's 'void QHttpThreadDelegate::proxyAuthenticationRequired(const
@@ -263,11 +264,11 @@ class QHttpThreadDelegate(QObject):
     Parameters
     ----------
 
-    a0 : QNetworkProxy
+    proxy : QNetworkProxy
       Passed on as a value: Qt reads the C++ QNetworkProxy, which stays
       Python's own.
 
-    a1 : Optional[QAuthenticator]
+    authenticator : Optional[QAuthenticator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -276,7 +277,7 @@ class QHttpThreadDelegate(QObject):
     self.uglySide.call(
         'ritual_ZN19QHttpThreadDelegate27proxyAuthenticationRequiredERK13QN'
         'etworkProxyP14QAuthenticator',
-        self._valueOf(a0), self._addressOf(a1),
+        self._valueOf(proxy), self._addressOf(authenticator),
     )
 
   def encrypted(self) -> None:
@@ -408,7 +409,7 @@ class QHttpThreadDelegate(QObject):
     )
 
   @overload(QNetworkReply.NetworkError, str)
-  def error(self, a0: QNetworkReply.NetworkError, a1: str) -> None:
+  def error(self, code: QNetworkReply.NetworkError, a1: str) -> None:
     """
     Calls Qt's 'void QHttpThreadDelegate::error(QNetworkReply::NetworkError
     a0, const QString &a1)'.
@@ -418,7 +419,7 @@ class QHttpThreadDelegate(QObject):
     Parameters
     ----------
 
-    a0 : QNetworkReply.NetworkError
+    code : QNetworkReply.NetworkError
       Passed on as its number.
 
     a1 : str
@@ -429,7 +430,7 @@ class QHttpThreadDelegate(QObject):
     self.uglySide.call(
         'ritual_ZN19QHttpThreadDelegate5errorEN13QNetworkReply12NetworkErro'
         'rERK7QString',
-        a0.value, a1,
+        code.value, a1,
     )
 
   def downloadFinished(self) -> None:
@@ -792,7 +793,7 @@ class QHttpThreadDelegate(QObject):
   def synchronousAuthenticationRequiredSlot(
       self,
       request: QHttpNetworkRequest,
-      a1: Optional[QAuthenticator],
+      a: Optional[QAuthenticator],
   ) -> None:
     """
     Calls Qt's 'void
@@ -809,7 +810,7 @@ class QHttpThreadDelegate(QObject):
       Passed on as a value: Qt reads the C++ QHttpNetworkRequest, which stays
       Python's own.
 
-    a1 : Optional[QAuthenticator]
+    a : Optional[QAuthenticator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -818,15 +819,15 @@ class QHttpThreadDelegate(QObject):
     self.uglySide.call(
         'ritual_ZN19QHttpThreadDelegate37synchronousAuthenticationRequiredS'
         'lotERK19QHttpNetworkRequestP14QAuthenticator',
-        self._valueOf(request), self._addressOf(a1),
+        self._valueOf(request), self._addressOf(a),
     )
 
   @overload(QNetworkProxy, QAuthenticator)
   @overload(QNetworkProxy, NoneType)
   def synchronousProxyAuthenticationRequiredSlot(
       self,
-      a0: QNetworkProxy,
-      a1: Optional[QAuthenticator],
+      p: QNetworkProxy,
+      a: Optional[QAuthenticator],
   ) -> None:
     """
     Calls Qt's 'void
@@ -839,11 +840,11 @@ class QHttpThreadDelegate(QObject):
     Parameters
     ----------
 
-    a0 : QNetworkProxy
+    p : QNetworkProxy
       Passed on as a value: Qt reads the C++ QNetworkProxy, which stays
       Python's own.
 
-    a1 : Optional[QAuthenticator]
+    a : Optional[QAuthenticator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -852,7 +853,7 @@ class QHttpThreadDelegate(QObject):
     self.uglySide.call(
         'ritual_ZN19QHttpThreadDelegate42synchronousProxyAuthenticationRequ'
         'iredSlotERK13QNetworkProxyP14QAuthenticator',
-        self._valueOf(a0), self._addressOf(a1),
+        self._valueOf(p), self._addressOf(a),
     )
 
   @staticmethod
@@ -874,10 +875,11 @@ class QHttpThreadDelegate(QObject):
   def sslErrors(*__, **_) -> Never:
     """
     Qt's 'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0,
-    bool *a1, QList<QSslError> *a2)': takes a number to change where it is.
+    bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QHttpThreadDelegate.sslErrors' has no cute function yet. Qt's "
         "'void QHttpThreadDelegate::sslErrors(const QList<QSslError> &a0, "
-        "bool *a1, QList<QSslError> *a2)': takes a number to change where "
-        "it is.")
+        "bool *a1, QList<QSslError> *a2)': names 'QList<QSslError>', which "
+        "has no cute class yet.")

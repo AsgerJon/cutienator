@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QDeclarativeGeoMap
@@ -49,11 +50,11 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   -----------
 
   Every function of Qt's QDeclarativeGeoMapItemGroup that has a ritual and
-  that Python can call so far, 11 names in all: 'metaObject', 'tr',
-  'setQuickMap', 'quickMap', 'mapItemOpacity', 'mapItemOpacityChanged',
-  'addTransitionFinished', 'removeTransitionFinished', 'classBegin',
-  'componentComplete', 'onMapSizeChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  'setParentGroup', 'setQuickMap', 'quickMap', 'mapItemOpacity',
+  'mapItemOpacityChanged', 'addTransitionFinished',
+  'removeTransitionFinished', 'classBegin', 'componentComplete',
+  'onMapSizeChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoMapItemGroup::~QDeclarativeGeoMapItemGroup()': the
     destructor: Python never removes a C++ QDeclarativeGeoMapItemGroup.
-  - Qt's 'void
-    QDeclarativeGeoMapItemGroup::setParentGroup(QDeclarativeGeoMapItemGroup
-    &parentGroup)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +85,6 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   - Qt tells when it has removed the C++ QDeclarativeGeoMapItemGroup. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDeclarativeGeoMapItemGroup that has no cute function
-    yet, 'setParentGroup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +220,30 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def setParentGroup(self, parentGroup: QDeclarativeGeoMapItemGroup) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativeGeoMapItemGroup::setParentGroup(QDeclarativeGeoMapItemGroup
+    &parentGroup)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeomapitemgroup.html#setParentGroup
+
+    Parameters
+    ----------
+
+    parentGroup : QDeclarativeGeoMapItemGroup
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDeclarativeGeoMapItemGroup::setParentGroup(
+    #      QDeclarativeGeoMapItemGroup &parentGroup)
+    self.uglySide.call(
+        'ritual_ZN27QDeclarativeGeoMapItemGroup14setParentGroupERS_',
+        self._addressOf(parentGroup),
+    )
 
   @overload(QDeclarativeGeoMap)
   @overload(NoneType)
@@ -384,17 +403,3 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
     self.uglySide.call(
         'ritual_ZN27QDeclarativeGeoMapItemGroup16onMapSizeChangedEv',
     )
-
-  @staticmethod
-  def setParentGroup(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeGeoMapItemGroup::setParentGroup(QDeclarativeGeoMapItemGroup
-    &parentGroup)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoMapItemGroup.setParentGroup' has no cute function "
-        "yet. Qt's 'void "
-        "QDeclarativeGeoMapItemGroup::setParentGroup(QDeclarativeGeoMapItemG"
-        "roup &parentGroup)': takes a type Python has no way to hand over "
-        "yet.")

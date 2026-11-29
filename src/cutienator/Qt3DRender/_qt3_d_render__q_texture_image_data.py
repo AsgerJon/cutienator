@@ -48,8 +48,8 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   'setHeight', 'setDepth', 'setLayers', 'setMipLevels', 'setFaces',
   'alignment', 'setAlignment', 'target', 'format', 'pixelFormat',
   'pixelType', 'setTarget', 'setFormat', 'setPixelFormat', 'setPixelType',
-  'setImage', 'setData', 'data', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setImage', 'setData', 'data', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   - Qt's 'void Qt3DRender::QTextureImageData::setData(const QByteArray &data,
     std::function<QByteArray (QByteArray, int, int, int)> a1, bool
     isCompressed)': takes a type Python has no way to hand over yet.
-  - Qt's 'Qt3DRender::QTextureImageData::QTextureImageData(
-    QTextureImageDataPrivate &dd)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QTextureImageDataPrivate
     *Qt3DRender::QTextureImageData::d_func() const': takes in Python what
     'QTextureImageDataPrivate *Qt3DRender::QTextureImageData::d_func()'
@@ -96,6 +93,13 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QTextureImageData'
+
+  #  What C++ makes a Qt3DRender::QTextureImageData of, unasked, where a
+  #  Qt3DRender::QTextureImageData is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::QTextureImageData is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.QTextureImageDataPrivate',)
 
   #  Qt's '~Qt3DRender::QTextureImageData()'. Naming it makes this a value
   #  class: Python owns every C++ Qt3DRender::QTextureImageData behind a cute
@@ -578,7 +582,7 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QImage)
-  def setImage(self, a0: QImage) -> None:
+  def setImage(self, image: QImage) -> None:
     """
     Calls Qt's 'void Qt3DRender::QTextureImageData::setImage(const QImage
     &a0)'.
@@ -589,14 +593,14 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QImage
+    image : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
     #  void Qt3DRender::QTextureImageData::setImage(const QImage &a0)
     self.uglySide.call(
         'ritual_ZN10Qt3DRender17QTextureImageData8setImageERK6QImage',
-        self._valueOf(a0),
+        self._valueOf(image),
     )
 
   @overload(QByteArray, int)
@@ -659,6 +663,31 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QTextureImageData::QTextureImageData()
     self._noteCreation(QTextureImageData, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender17QTextureImageDataC1Ev',
+    ))
+
+  @overload(WAIT['Qt3DRender.QTextureImageDataPrivate'])
+  def __init__(self, dd: Qt3DRender.QTextureImageDataPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QTextureImageData::QTextureImageData(
+    QTextureImageDataPrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtextureimagedata.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QTextureImageDataPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DRender::QTextureImageData::QTextureImageData(
+    #      QTextureImageDataPrivate &dd)
+    self._noteCreation(QTextureImageData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17QTextureImageDataC1ERNS_24QTextureImageData'
+        'PrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtQuick import QQuickItem
 from . import QQuickControl
@@ -26,6 +26,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QVariant
   from . import QQuickContainerPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickContainerPrivate = WAIT['QQuickContainerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,7 +58,7 @@ class QQuickContainer(QQuickControl):
   'contentChildrenChanged', 'currentIndexChanged', 'currentItemChanged',
   'contentWidthChanged', 'contentHeightChanged', 'componentComplete',
   'itemChange', 'contentItemChange', 'isContent', 'itemAdded', 'itemMoved',
-  'itemRemoved', 'd_func'. It can be made from Python, in 1 way; see
+  'itemRemoved', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -69,8 +74,6 @@ class QQuickContainer(QQuickControl):
     type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QQuickItem> QQuickContainer::contentChildren()':
     gives a type Python has no way to take yet.
-  - Qt's 'QQuickContainer::QQuickContainer(QQuickContainerPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickContainerPrivate *QQuickContainer::d_func() const':
     takes in Python what 'QQuickContainerPrivate *QQuickContainer::d_func()'
     takes.
@@ -444,6 +447,40 @@ class QQuickContainer(QQuickControl):
     self._noteCreation(QQuickContainer, lambda: Rituals.call(
         'ritual_ZN15QQuickContainerC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickContainerPrivate, QQuickItem)
+  @overload(QQuickContainerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickContainerPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickContainer::QQuickContainer(QQuickContainerPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcontainer.html#QQuickContainer
+
+    Parameters
+    ----------
+
+    dd : QQuickContainerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickContainer::QQuickContainer(QQuickContainerPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickContainer, lambda: Rituals.call(
+        'ritual_ZN15QQuickContainerC1ER22QQuickContainerPrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,12 +16,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from . import QFileDevice, QFileDevicePrivate, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractFileEngine, QFile
+  from . import QAbstractFileEngine, QDebug, QFile
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QFilePrivate(QFileDevicePrivate):
@@ -36,9 +42,9 @@ class QFilePrivate(QFileDevicePrivate):
   -----------
 
   Every function of Qt's QFilePrivate that has a ritual and that Python can
-  call so far, 3 names in all: 'q_func', 'openExternalFile', 'engine'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 4 names in all: 'q_func', 'openExternalFile', 'engine',
+  'writeToDebugStream'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +56,6 @@ class QFilePrivate(QFileDevicePrivate):
   - Qt's 'bool QFilePrivate::openExternalFile(QIODevice::OpenMode flags, FILE
     *fh, QFile::FileHandleFlags handleFlags)': names 'FILE', which has no
     cute class yet.
-  - Qt's 'void QFilePrivate::writeToDebugStream(QDebug &a0) const': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -224,6 +228,27 @@ class QFilePrivate(QFileDevicePrivate):
         'ritual_ZN12QFilePrivate16openExternalFileE6QFlagsIN13QIODeviceBase'
         '12OpenModeFlagEEiS0_IN11QFileDevice14FileHandleFlagEE',
         flags.value, fd, handleFlags.value,
+    )
+
+  @overload(QDebug)
+  def writeToDebugStream(self, dbg: QDebug) -> None:
+    """
+    Calls Qt's 'void QFilePrivate::writeToDebugStream(QDebug &a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfileprivate.html#writeToDebugStream
+
+    Parameters
+    ----------
+
+    dbg : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFilePrivate::writeToDebugStream(QDebug &a0) const
+    self.uglySide.call(
+        'ritual_ZNK12QFilePrivate18writeToDebugStreamER6QDebug',
+        self._addressOf(dbg),
     )
 
   @staticmethod

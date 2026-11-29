@@ -43,10 +43,10 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPersistentModelIndex that has a ritual and that
-  Python can call so far, 17 names in all: 'row', 'column', 'internalId',
-  'parent', 'sibling', 'data', 'multiData', 'flags', 'model', 'isValid',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__', '__rlshift__'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 18 names in all: 'swap', 'row', 'column',
+  'internalId', 'parent', 'sibling', 'data', 'multiData', 'flags', 'model',
+  'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +62,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPersistentModelIndex
     &QPersistentModelIndex::operator=(QPersistentModelIndex &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPersistentModelIndex::swap(QPersistentModelIndex &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QPersistentModelIndex &QPersistentModelIndex::operator=(const
     QModelIndex &other)': assignment: Python binds a name and has no operator
     for it.
@@ -105,8 +103,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   - A function giving a QPersistentModelIndex back gives a copy the ritual
     made for Python, in a new cute QPersistentModelIndex.
   - Each name of Qt's QPersistentModelIndex that has no cute function yet,
-    'constInternalPointer', 'internalPointer', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'constInternalPointer', 'internalPointer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +118,12 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPersistentModelIndex'
+
+  #  What C++ makes a QPersistentModelIndex of, unasked, where a
+  #  QPersistentModelIndex is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPersistentModelIndex is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModelIndex',)
 
   #  Qt's '~QPersistentModelIndex()'. Naming it makes this a value class:
   #  Python owns every C++ QPersistentModelIndex behind a cute one, and
@@ -755,6 +759,26 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPersistentModelIndex) -> None:
+    """
+    Calls Qt's 'void QPersistentModelIndex::swap(QPersistentModelIndex
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpersistentmodelindex.html#swap
+
+    Parameters
+    ----------
+
+    other : QPersistentModelIndex
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPersistentModelIndex::swap(QPersistentModelIndex &other)
+    self.uglySide.call(
+        'ritual_ZN21QPersistentModelIndex4swapERS_', self._addressOf(other),
+    )
+
   @overload(QModelRoleDataSpan)
   def multiData(self, roleDataSpan: QModelRoleDataSpan) -> None:
     """
@@ -800,17 +824,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
         "'QPersistentModelIndex.internalPointer' has no cute function yet. "
         "Qt's 'void *QPersistentModelIndex::internalPointer() const': gives "
         "'void', which has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPersistentModelIndex::swap(QPersistentModelIndex &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPersistentModelIndex.swap' has no cute function yet. Qt's 'void "
-        "QPersistentModelIndex::swap(QPersistentModelIndex &other)': takes "
-        "a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QPersistentModelIndex>': the list of QPersistentModelIndex,

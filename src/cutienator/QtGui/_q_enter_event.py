@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,13 +47,11 @@ class QEnterEvent(QSinglePointEvent):
   Every function of Qt's QEnterEvent that has a ritual and that Python can
   call so far, 10 names in all: 'clone', 'pos', 'globalPos', 'x', 'y',
   'globalX', 'globalY', 'localPos', 'windowPos', 'screenPos'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QEnterEvent::QEnterEvent(const QEnterEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QEnterEvent &QEnterEvent::operator=(const QEnterEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QEnterEvent::~QEnterEvent()': the destructor: Python never removes
@@ -261,6 +260,26 @@ class QEnterEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QEnterEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QEnterEvent::QEnterEvent(const
+    QEnterEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qenterevent.html#QEnterEvent
+
+    Parameters
+    ----------
+
+    a0 : QEnterEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QEnterEvent::QEnterEvent(const QEnterEvent &a0)
+    self._noteCreation(QEnterEvent, lambda: Rituals.call(
+        'ritual_ZN11QEnterEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QPointF, QPointF, QPointF)
   @overload(QPointF, QPointF, QPointF, QPointingDevice)

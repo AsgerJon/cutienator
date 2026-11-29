@@ -45,8 +45,8 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::RayCasting::QCollisionQueryResult that
-  has a ritual and that Python can call so far, 2 names in all: 'handle',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  has a ritual and that Python can call so far, 3 names in all: 'swap',
+  'handle', 'd_func'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,19 +64,13 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     &Qt3DRender::RayCasting::QCollisionQueryResult::operator=(
     QCollisionQueryResult &&other)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'void
-    Qt3DRender::RayCasting::QCollisionQueryResult::swap(QCollisionQueryResult
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'const std::vector<Hit>
-    &Qt3DRender::RayCasting::QCollisionQueryResult::hits() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::RayCasting::QCollisionQueryResult::hits() const': gives
+    'std::vector<Qt3DRender::RayCasting::QCollisionQueryResult::Hit>', which
+    has no cute class yet.
   - Qt's 'std::vector<Qt3DCore::QNodeId>
     Qt3DRender::RayCasting::QCollisionQueryResult::entitiesHit() const':
     gives a type Python has no way to take yet.
-  - Qt's
-    'Qt3DRender::RayCasting::QCollisionQueryResult::QCollisionQueryResult(
-    QCollisionQueryResultPrivate &p)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QCollisionQueryResultPrivate
     *Qt3DRender::RayCasting::QCollisionQueryResult::d_func() const': takes in
     Python what 'QCollisionQueryResultPrivate
@@ -96,8 +90,8 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     gives a copy the ritual made for Python, in a new cute
     Qt3DRender::RayCasting::QCollisionQueryResult.
   - Each name of Qt's Qt3DRender::RayCasting::QCollisionQueryResult that has
-    no cute function yet, 'entitiesHit', 'hits', 'swap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    no cute function yet, 'entitiesHit', 'hits', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside
@@ -395,6 +389,34 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
         self._valueOf(a0),
     ))
 
+  @overload(WAIT['Qt3DRender.RayCasting.QCollisionQueryResultPrivate'])
+  def __init__(
+      self,
+      p: Qt3DRender.RayCasting.QCollisionQueryResultPrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::RayCasting::QCollisionQueryResult::QCollisionQueryResult(
+    QCollisionQueryResultPrivate &p)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qcollisionqueryresult.html
+
+    Parameters
+    ----------
+
+    p : Qt3DRender.RayCasting.QCollisionQueryResultPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DRender::RayCasting::QCollisionQueryResult::
+    #      QCollisionQueryResult(QCollisionQueryResultPrivate &p)
+    self._noteCreation(QCollisionQueryResult, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResultC1ERNS0_28'
+        'QCollisionQueryResultPrivateE',
+        self._addressOf(p),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,6 +436,30 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCollisionQueryResult) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::RayCasting::QCollisionQueryResult::swap(QCollisionQueryResult
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qcollisionqueryresult.html
+
+    Parameters
+    ----------
+
+    other : QCollisionQueryResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Qt3DRender::RayCasting::QCollisionQueryResult::swap(
+    #      QCollisionQueryResult &other)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult4swapERS1_',
+        self._addressOf(other),
+    )
 
   def d_func(
       self,
@@ -456,24 +502,14 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
   def hits(*__, **_) -> Never:
     """
     Qt's 'const std::vector<Hit>
-    &Qt3DRender::RayCasting::QCollisionQueryResult::hits() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::RayCasting::QCollisionQueryResult::hits() const': gives
+    'std::vector<Qt3DRender::RayCasting::QCollisionQueryResult::Hit>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.RayCasting.QCollisionQueryResult.hits' has no cute "
         "function yet. Qt's 'const std::vector<Hit> "
         "&Qt3DRender::RayCasting::QCollisionQueryResult::hits() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::RayCasting::QCollisionQueryResult::swap(QCollisionQueryResult
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QCollisionQueryResult.swap' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::RayCasting::QCollisionQueryResult::swap(QCollisionQuery"
-        "Result &other)': takes a type Python has no way to hand over yet.")
+        "gives "
+        "'std::vector<Qt3DRender::RayCasting::QCollisionQueryResult::Hit>', "
+        "which has no cute class yet.")

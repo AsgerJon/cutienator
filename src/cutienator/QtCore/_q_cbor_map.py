@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborValue = WAIT['QCborValue']
   QCborValueConstRef = WAIT['QCborValueConstRef']
   QJsonObject = WAIT['QJsonObject']
@@ -49,12 +50,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborMap that has a ritual and that Python can call
-  so far, 28 names in all: 'toCborValue', 'size', 'isEmpty', 'clear', 'keys',
-  'value', '__getitem__', 'take', 'remove', 'contains', 'compare', 'extract',
-  'empty', 'fromVariantMap', 'fromVariantHash', 'fromJsonObject',
+  so far, 29 names in all: 'swap', 'toCborValue', 'size', 'isEmpty', 'clear',
+  'keys', 'value', '__getitem__', 'take', 'remove', 'contains', 'compare',
+  'extract', 'empty', 'fromVariantMap', 'fromVariantHash', 'fromJsonObject',
   'toVariantMap', 'toVariantHash', 'toJsonObject', 'detach', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'comparesEqual_helper',
-  'compareThreeWay_helper'. It can be made from Python, in 2 ways; see
+  'compareThreeWay_helper'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -70,8 +71,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     a type Python has no way to hand over yet.
   - Qt's 'QCborMap::~QCborMap()': the destructor: Python removes its C++
     QCborMap by it, and has no other use for it.
-  - Qt's 'void QCborMap::swap(QCborMap &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QCborValueRef QCborMap::operator[](qint64 key)': takes in Python
     what 'const QCborValue QCborMap::operator[](qint64 key) const' takes.
   - Qt's 'QCborValueRef QCborMap::operator[](QLatin1StringView key)': takes
@@ -192,8 +191,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const QCborValueConstRef &lhs, const QCborMap
     &rhs)': takes in Python what 'bool operator<=(const QCborMap &lhs, const
     QCborValueConstRef &rhs)' takes.
-  - Qt's 'QCborMap::QCborMap(QCborContainerPrivate &dd)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -214,8 +211,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QCborMap that has no cute function yet,
     'asKeyValueRange', 'begin', 'cbegin', 'cend', 'constBegin', 'constEnd',
     'constFind', 'constKeyValueBegin', 'constKeyValueEnd', 'end', 'erase',
-    'find', 'insert', 'keyValueBegin', 'keyValueEnd', 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'find', 'insert', 'keyValueBegin', 'keyValueEnd', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCborMap, each a class in here as in C++.
@@ -368,6 +365,12 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCborMap::ConstIterator'
+
+    #  What C++ makes a QCborMap::ConstIterator of, unasked, where a
+    #  QCborMap::ConstIterator is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QCborMap::ConstIterator is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QCborValueConstRef',)
 
     #  Qt's '~QCborMap::ConstIterator()'. Naming it makes this a value class:
     #  Python owns every C++ QCborMap::ConstIterator behind a cute one, and
@@ -2707,6 +2710,26 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QCborMapC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QCborContainerPrivate)
+  def __init__(self, dd: QCborContainerPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QCborMap::QCborMap(QCborContainerPrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#QCborMap
+
+    Parameters
+    ----------
+
+    dd : QCborContainerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCborMap::QCborMap(QCborContainerPrivate &dd)
+    self._noteCreation(QCborMap, lambda: Rituals.call(
+        'ritual_ZN8QCborMapC1ER21QCborContainerPrivate', self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2726,6 +2749,23 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCborMap) -> None:
+    """
+    Calls Qt's 'void QCborMap::swap(QCborMap &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#swap
+
+    Parameters
+    ----------
+
+    other : QCborMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCborMap::swap(QCborMap &other)
+    self.uglySide.call('ritual_ZN8QCborMap4swapERS_', self._addressOf(other))
 
   def clear(self) -> None:
     """
@@ -3220,17 +3260,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         "has no way to take yet. Qt's 'const_key_value_iterator "
         "QCborMap::keyValueEnd() const': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCborMap::swap(QCborMap &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborMap.swap' has no cute function yet. Qt's 'void "
-        "QCborMap::swap(QCborMap &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QCborMap>': the list of QCborMap, which 'QList[QCborMap]'

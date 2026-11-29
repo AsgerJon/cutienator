@@ -20,24 +20,25 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import Abstract3DController, Abstract3DRenderer, QAbstract3DAxis
-from . import QAbstract3DGraph
+from . import QAbstract3DGraph, QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QSizeF
   from ..QtGui import QMatrix4x4, QVector3D, QVector4D
-  from . import BarSeriesRenderCache, Q3DCamera, Q3DScene, QAbstract3DSeries
-  from . import QBar3DSeries, SeriesRenderCache
+  from . import BarRenderItem, BarSeriesRenderCache, Q3DCamera, Q3DScene
+  from . import QBar3DSeries, QBarDataItem, SeriesRenderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  BarRenderItem = WAIT['BarRenderItem']
   BarSeriesRenderCache = WAIT['BarSeriesRenderCache']
   Q3DCamera = WAIT['Q3DCamera']
   Q3DScene = WAIT['QtDataVisualization:Q3DScene']
-  QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
   QBar3DSeries = WAIT['QtDataVisualization:QBar3DSeries']
+  QBarDataItem = WAIT['QtDataVisualization:QBarDataItem']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QPoint = WAIT['QPoint']
   QSizeF = WAIT['QSizeF']
@@ -61,22 +62,23 @@ class Bars3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Bars3DRenderer that has a ritual and that Python can
-  call so far, 43 names in all: 'metaObject', 'tr', 'updateData',
+  call so far, 47 names in all: 'metaObject', 'tr', 'updateData',
   'updateSeries', 'createNewCache', 'updateScene', 'render',
   'convertPositionToTranslation', 'updateAspectRatio', 'updateFloorLevel',
-  'updateMargin', 'contextCleanup', 'initializeOpenGL',
-  'updateMultiSeriesScaling', 'updateBarSpecs', 'updateBarSeriesMargin',
-  'updateSlicingActive', 'updateSelectedBar', 'clickedPosition',
-  'resetClickedStatus', 'updateAxisRange', 'updateAxisReversed',
-  'initShaders', 'initGradientShaders', 'updateShadowQuality',
-  'updateTextures', 'drawSlicedScene', 'drawScene', 'drawLabels',
-  'drawBackground', 'drawGridLines', 'loadBackgroundMesh',
-  'initSelectionShader', 'initBackgroundShaders', 'initSelectionBuffer',
-  'initDepthShader', 'updateDepthBuffer', 'calculateSceneScalingFactors',
+  'updateMargin', 'contextCleanup', 'initializeOpenGL', 'fixCameraTarget',
+  'getVisibleItemBounds', 'updateMultiSeriesScaling', 'updateBarSpecs',
+  'updateBarSeriesMargin', 'updateSlicingActive', 'updateSelectedBar',
+  'clickedPosition', 'resetClickedStatus', 'updateAxisRange',
+  'updateAxisReversed', 'initShaders', 'initGradientShaders',
+  'updateShadowQuality', 'updateTextures', 'fixMeshFileName',
+  'drawSlicedScene', 'drawScene', 'drawLabels', 'drawBackground',
+  'drawGridLines', 'loadBackgroundMesh', 'initSelectionShader',
+  'initBackgroundShaders', 'initSelectionBuffer', 'initDepthShader',
+  'updateDepthBuffer', 'calculateSceneScalingFactors',
   'calculateHeightAdjustment', 'calculateSeriesStartPosition', 'isSelected',
-  'selectionColorToArrayPosition', 'selectionColorToSeries'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'selectionColorToArrayPosition', 'selectionColorToSeries',
+  'updateRenderItem'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,18 +90,11 @@ class Bars3DRenderer(Abstract3DRenderer):
   - Qt's 'Bars3DRenderer::~Bars3DRenderer()': the destructor: Python never
     removes a C++ Bars3DRenderer.
   - Qt's 'void Bars3DRenderer::updateRows(const
-    QList<Bars3DController::ChangeRow> &rows)': takes a type Python has no
-    way to hand over yet.
+    QList<Bars3DController::ChangeRow> &rows)': names
+    'QList<Bars3DController::ChangeRow>', which has no cute class yet.
   - Qt's 'void Bars3DRenderer::updateItems(const
-    QList<Bars3DController::ChangeItem> &items)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void Bars3DRenderer::fixCameraTarget(QVector3D &target)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void Bars3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    QVector3D &maxBounds)': takes a type Python has no way to hand over yet.
-  - Qt's 'void Bars3DRenderer::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh mesh)': takes a type Python has no way to hand
-    over yet.
+    QList<Bars3DController::ChangeItem> &items)': names
+    'QList<Bars3DController::ChangeItem>', which has no cute class yet.
   - Qt's 'bool Bars3DRenderer::drawBars(BarRenderItem **selectedBar, const
     QMatrix4x4 &depthProjectionViewMatrix, const QMatrix4x4
     &projectionViewMatrix, const QMatrix4x4 &viewMatrix, GLint startRow,
@@ -109,9 +104,6 @@ class Bars3DRenderer(Abstract3DRenderer):
   - Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
     BarRenderItemRow &renderRow)': names 'QBarDataRow', which has no cute
     class yet.
-  - Qt's 'void Bars3DRenderer::updateRenderItem(const QBarDataItem &dataItem,
-    BarRenderItem &renderItem)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -134,9 +126,9 @@ class Bars3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Bars3DRenderer that has no cute function yet,
-    '__init__', 'drawBars', 'updateItems', 'updateRenderItem',
-    'updateRenderRow', 'updateRows', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'drawBars', 'updateItems', 'updateRenderRow', 'updateRows',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,6 +530,58 @@ class Bars3DRenderer(Abstract3DRenderer):
       ritual = 'ritual_own_ZN14Bars3DRenderer16initializeOpenGLEv'
     self.uglySide.call(ritual)
 
+  @overload(QVector3D)
+  def fixCameraTarget(self, target: QVector3D) -> None:
+    """
+    Calls Qt's 'void Bars3DRenderer::fixCameraTarget(QVector3D &target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/bars3drenderer.html#fixCameraTarget
+
+    Parameters
+    ----------
+
+    target : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Bars3DRenderer::fixCameraTarget(QVector3D &target)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer15fixCameraTargetER9QVector3D',
+        self._addressOf(target),
+    )
+
+  @overload(QVector3D, QVector3D)
+  def getVisibleItemBounds(
+      self,
+      minBounds: QVector3D,
+      maxBounds: QVector3D,
+  ) -> None:
+    """
+    Calls Qt's 'void Bars3DRenderer::getVisibleItemBounds(QVector3D
+    &minBounds, QVector3D &maxBounds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/bars3drenderer.html#getVisibleItemBounds
+
+    Parameters
+    ----------
+
+    minBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Bars3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
+    #      QVector3D &maxBounds)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
+        self._addressOf(minBounds), self._addressOf(maxBounds),
+    )
+
   @overload(bool)
   def updateMultiSeriesScaling(self, uniform: bool) -> None:
     """
@@ -848,6 +892,45 @@ class Bars3DRenderer(Abstract3DRenderer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14Bars3DRenderer14updateTexturesEv'
     self.uglySide.call(ritual)
+
+  @overload(str, QAbstract3DSeries.Mesh)
+  def fixMeshFileName(
+      self,
+      fileName: str,
+      mesh: QAbstract3DSeries.Mesh,
+  ) -> str:
+    """
+    Calls Qt's 'void Bars3DRenderer::fixMeshFileName(QString &fileName,
+    QAbstract3DSeries::Mesh mesh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/bars3drenderer.html#fixMeshFileName
+
+    Parameters
+    ----------
+
+    fileName : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    mesh : QAbstract3DSeries.Mesh
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'fileName', in that order.
+    """
+    #  void Bars3DRenderer::fixMeshFileName(QString &fileName,
+    #      QAbstract3DSeries::Mesh mesh)
+    fileName = Rituals.holdText(fileName)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer15fixMeshFileNameER7QStringN17QAbstract3D'
+        'Series4MeshE',
+        fileName, mesh.value,
+    )
+    return Rituals.releaseText(fileName)
 
   def drawSlicedScene(self) -> None:
     """
@@ -1250,6 +1333,38 @@ class Bars3DRenderer(Abstract3DRenderer):
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
 
+  @overload(QBarDataItem, BarRenderItem)
+  def updateRenderItem(
+      self,
+      dataItem: QBarDataItem,
+      renderItem: BarRenderItem,
+  ) -> None:
+    """
+    Calls Qt's 'void Bars3DRenderer::updateRenderItem(const QBarDataItem
+    &dataItem, BarRenderItem &renderItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/bars3drenderer.html#updateRenderItem
+
+    Parameters
+    ----------
+
+    dataItem : QBarDataItem
+      Passed on as a value: Qt reads the C++ QBarDataItem, which stays
+      Python's own.
+
+    renderItem : BarRenderItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Bars3DRenderer::updateRenderItem(const QBarDataItem &dataItem,
+    #      BarRenderItem &renderItem)
+    self.uglySide.call(
+        'ritual_ZN14Bars3DRenderer16updateRenderItemERK12QBarDataItemR13Bar'
+        'RenderItem',
+        self._valueOf(dataItem), self._addressOf(renderItem),
+    )
+
   @staticmethod
   def drawBars(*__, **_) -> Never:
     """
@@ -1273,27 +1388,15 @@ class Bars3DRenderer(Abstract3DRenderer):
   def updateItems(*__, **_) -> Never:
     """
     Qt's 'void Bars3DRenderer::updateItems(const
-    QList<Bars3DController::ChangeItem> &items)': takes a type Python has no
-    way to hand over yet.
+    QList<Bars3DController::ChangeItem> &items)': names
+    'QList<Bars3DController::ChangeItem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Bars3DRenderer.updateItems' has no cute function yet. Qt's 'void "
         "Bars3DRenderer::updateItems(const "
-        "QList<Bars3DController::ChangeItem> &items)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def updateRenderItem(*__, **_) -> Never:
-    """
-    Qt's 'void Bars3DRenderer::updateRenderItem(const QBarDataItem &dataItem,
-    BarRenderItem &renderItem)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'Bars3DRenderer.updateRenderItem' has no cute function yet. Qt's "
-        "'void Bars3DRenderer::updateRenderItem(const QBarDataItem "
-        "&dataItem, BarRenderItem &renderItem)': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<Bars3DController::ChangeItem> &items)': names "
+        "'QList<Bars3DController::ChangeItem>', which has no cute class yet."
+    )
 
   @staticmethod
   def updateRenderRow(*__, **_) -> Never:
@@ -1312,11 +1415,11 @@ class Bars3DRenderer(Abstract3DRenderer):
   def updateRows(*__, **_) -> Never:
     """
     Qt's 'void Bars3DRenderer::updateRows(const
-    QList<Bars3DController::ChangeRow> &rows)': takes a type Python has no
-    way to hand over yet.
+    QList<Bars3DController::ChangeRow> &rows)': names
+    'QList<Bars3DController::ChangeRow>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Bars3DRenderer.updateRows' has no cute function yet. Qt's 'void "
         "Bars3DRenderer::updateRows(const "
-        "QList<Bars3DController::ChangeRow> &rows)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<Bars3DController::ChangeRow> &rows)': names "
+        "'QList<Bars3DController::ChangeRow>', which has no cute class yet.")

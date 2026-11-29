@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QWaylandQuickShellSurfaceItemPrivate = WAIT['QWaylandQuickShellSurfaceItemPrivate']
   QWaylandShellSurface = WAIT['QWaylandShellSurface']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,7 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
   'setStaysOnTop', 'staysOnBottom', 'setStaysOnBottom',
   'shellSurfaceChanged', 'moveItemChanged', 'autoCreatePopupItemsChanged',
   'staysOnTopChanged', 'staysOnBottomChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +68,6 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
     *QWaylandQuickShellSurfaceItem::d_func()' takes.
   - Qt's 'QWaylandQuickShellSurfaceItem::~QWaylandQuickShellSurfaceItem()':
     the destructor: Python never removes a C++ QWaylandQuickShellSurfaceItem.
-  - Qt's 'QWaylandQuickShellSurfaceItem::QWaylandQuickShellSurfaceItem(
-    QWaylandQuickShellSurfaceItemPrivate &dd, QQuickItem *parent)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -148,6 +146,13 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickShellSurfaceItem'
+
+  #  What C++ makes a QWaylandQuickShellSurfaceItem of, unasked, where a
+  #  QWaylandQuickShellSurfaceItem is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QWaylandQuickShellSurfaceItem is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QWaylandQuickShellSurfaceItem Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -410,6 +415,41 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
     self._noteCreation(QWaylandQuickShellSurfaceItem, lambda: Rituals.call(
         'ritual_ZN29QWaylandQuickShellSurfaceItemC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QWaylandQuickShellSurfaceItemPrivate, QQuickItem)
+  @overload(QWaylandQuickShellSurfaceItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QWaylandQuickShellSurfaceItemPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandQuickShellSurfaceItem::QWaylandQuickShellSurfaceItem(
+    QWaylandQuickShellSurfaceItemPrivate &dd, QQuickItem *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickshellsurfaceitem.html
+
+    Parameters
+    ----------
+
+    dd : QWaylandQuickShellSurfaceItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QWaylandQuickShellSurfaceItem::QWaylandQuickShellSurfaceItem(
+    #      QWaylandQuickShellSurfaceItemPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QWaylandQuickShellSurfaceItem, lambda: Rituals.call(
+        'ritual_ZN29QWaylandQuickShellSurfaceItemC1ER36QWaylandQuickShellSu'
+        'rfaceItemPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

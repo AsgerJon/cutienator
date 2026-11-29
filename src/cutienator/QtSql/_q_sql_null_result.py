@@ -103,7 +103,7 @@ class QSqlNullResult(QSqlResult):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setAt(self, a0: int) -> None:
+  def setAt(self, index: int) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setAt(int a0)'.
 
@@ -112,17 +112,17 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QSqlNullResult::setAt(int a0)
     ritual = 'ritual_ZN14QSqlNullResult5setAtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult5setAtEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(bool)
-  def setActive(self, a0: bool) -> None:
+  def setActive(self, active: bool) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setActive(bool a0)'.
 
@@ -131,17 +131,17 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : bool
+    active : bool
       Passed on as it is.
     """
     #  void QSqlNullResult::setActive(bool a0)
     ritual = 'ritual_ZN14QSqlNullResult9setActiveEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult9setActiveEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, active)
 
   @overload(QSqlError)
-  def setLastError(self, a0: QSqlError) -> None:
+  def setLastError(self, error: QSqlError) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setLastError(const QSqlError &a0)'.
 
@@ -150,7 +150,7 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : QSqlError
+    error : QSqlError
       Passed on as a value: Qt reads the C++ QSqlError, which stays Python's
       own.
     """
@@ -158,10 +158,10 @@ class QSqlNullResult(QSqlResult):
     ritual = 'ritual_ZN14QSqlNullResult12setLastErrorERK9QSqlError'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult12setLastErrorERK9QSqlError'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(error))
 
   @overload(str)
-  def setQuery(self, a0: str) -> None:
+  def setQuery(self, query: str) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setQuery(const QString &a0)'.
 
@@ -170,17 +170,17 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : str
+    query : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QSqlNullResult::setQuery(const QString &a0)
     ritual = 'ritual_ZN14QSqlNullResult8setQueryERK7QString'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult8setQueryERK7QString'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, query)
 
   @overload(bool)
-  def setSelect(self, a0: bool) -> None:
+  def setSelect(self, select: bool) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setSelect(bool a0)'.
 
@@ -189,17 +189,17 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : bool
+    select : bool
       Passed on as it is.
     """
     #  void QSqlNullResult::setSelect(bool a0)
     ritual = 'ritual_ZN14QSqlNullResult9setSelectEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult9setSelectEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, select)
 
   @overload(bool)
-  def setForwardOnly(self, a0: bool) -> None:
+  def setForwardOnly(self, forward: bool) -> None:
     """
     Calls Qt's 'void QSqlNullResult::setForwardOnly(bool a0)'.
 
@@ -208,14 +208,14 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : bool
+    forward : bool
       Passed on as it is.
     """
     #  void QSqlNullResult::setForwardOnly(bool a0)
     ritual = 'ritual_ZN14QSqlNullResult14setForwardOnlyEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult14setForwardOnlyEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, forward)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,7 +271,7 @@ class QSqlNullResult(QSqlResult):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def data(self, a0: int) -> QVariant:
+  def data(self, i: int) -> QVariant:
     """
     Calls Qt's 'QVariant QSqlNullResult::data(int a0)'.
 
@@ -280,7 +280,7 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
 
     Returns
@@ -293,7 +293,7 @@ class QSqlNullResult(QSqlResult):
     ritual = 'ritual_ZN14QSqlNullResult4dataEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult4dataEi'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, i)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -317,7 +317,7 @@ class QSqlNullResult(QSqlResult):
     return self.uglySide.call(ritual, a0)
 
   @overload(int)
-  def fetch(self, a0: int) -> bool:
+  def fetch(self, i: int) -> bool:
     """
     Calls Qt's 'bool QSqlNullResult::fetch(int a0)'.
 
@@ -326,14 +326,14 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
     """
     #  bool QSqlNullResult::fetch(int a0)
     ritual = 'ritual_ZN14QSqlNullResult5fetchEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult5fetchEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, i)
 
   def fetchFirst(self) -> bool:
     """
@@ -416,7 +416,7 @@ class QSqlNullResult(QSqlResult):
     return self.uglySide.call(ritual)
 
   @overload(str)
-  def prepare(self, a0: str) -> bool:
+  def prepare(self, query: str) -> bool:
     """
     Calls Qt's 'bool QSqlNullResult::prepare(const QString &a0)'.
 
@@ -425,17 +425,17 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : str
+    query : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QSqlNullResult::prepare(const QString &a0)
     ritual = 'ritual_ZN14QSqlNullResult7prepareERK7QString'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult7prepareERK7QString'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, query)
 
   @overload(str)
-  def savePrepare(self, a0: str) -> bool:
+  def savePrepare(self, query: str) -> bool:
     """
     Calls Qt's 'bool QSqlNullResult::savePrepare(const QString &a0)'.
 
@@ -444,17 +444,22 @@ class QSqlNullResult(QSqlResult):
     Parameters
     ----------
 
-    a0 : str
+    query : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QSqlNullResult::savePrepare(const QString &a0)
     ritual = 'ritual_ZN14QSqlNullResult11savePrepareERK7QString'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullResult11savePrepareERK7QString'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, query)
 
   @overload(int, QVariant, QSql.ParamType)
-  def bindValue(self, a0: int, a1: QVariant, a2: QSql.ParamType) -> None:
+  def bindValue(
+      self,
+      a0: int,
+      val: QVariant,
+      paramType: QSql.ParamType,
+  ) -> None:
     """
     Calls Qt's 'void QSqlNullResult::bindValue(int a0, const QVariant &a1,
     QSql::ParamType a2)'.
@@ -467,11 +472,11 @@ class QSqlNullResult(QSqlResult):
     a0 : int
       Passed on as it is.
 
-    a1 : QVariant
+    val : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
-    a2 : QSql.ParamType
+    paramType : QSql.ParamType
       Passed on as its number.
     """
     #  void QSqlNullResult::bindValue(int a0, const QVariant &a1,
@@ -483,10 +488,15 @@ class QSqlNullResult(QSqlResult):
       ritual = (
           'ritual_own_ZN14QSqlNullResult9bindValueEiRK8QVariant6QFlagsIN4QS'
           'ql13ParamTypeFlagEE')
-    self.uglySide.call(ritual, a0, self._valueOf(a1), a2.value)
+    self.uglySide.call(ritual, a0, self._valueOf(val), paramType.value)
 
   @overload(str, QVariant, QSql.ParamType)
-  def bindValue(self, a0: str, a1: QVariant, a2: QSql.ParamType) -> None:
+  def bindValue(
+      self,
+      a0: str,
+      val: QVariant,
+      paramType: QSql.ParamType,
+  ) -> None:
     """
     Calls Qt's 'void QSqlNullResult::bindValue(const QString &a0, const
     QVariant &a1, QSql::ParamType a2)'.
@@ -499,11 +509,11 @@ class QSqlNullResult(QSqlResult):
     a0 : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QVariant
+    val : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
-    a2 : QSql.ParamType
+    paramType : QSql.ParamType
       Passed on as its number.
     """
     #  void QSqlNullResult::bindValue(const QString &a0, const QVariant &a1,
@@ -515,4 +525,4 @@ class QSqlNullResult(QSqlResult):
       ritual = (
           'ritual_own_ZN14QSqlNullResult9bindValueERK7QStringRK8QVariant6QF'
           'lagsIN4QSql13ParamTypeFlagEE')
-    self.uglySide.call(ritual, a0, self._valueOf(a1), a2.value)
+    self.uglySide.call(ritual, a0, self._valueOf(val), paramType.value)

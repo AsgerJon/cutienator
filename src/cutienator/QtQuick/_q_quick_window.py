@@ -49,6 +49,7 @@ else:
   QQuickGraphicsDevice = WAIT['QQuickGraphicsDevice']
   QQuickRenderControl = WAIT['QQuickRenderControl']
   QQuickRenderTarget = WAIT['QQuickRenderTarget']
+  QQuickWindowPrivate = WAIT['QQuickWindowPrivate']
   QResizeEvent = WAIT['QResizeEvent']
   QRhiTexture = WAIT['QRhiTexture']
   QRunnable = WAIT['QRunnable']
@@ -100,7 +101,7 @@ class QQuickWindow(QWindow):
   'mouseDoubleClickEvent', 'mouseMoveEvent', 'wheelEvent', 'tabletEvent',
   'maybeUpdate', 'cleanupSceneGraph', 'physicalDpiChanged',
   'handleScreenChanged', 'runJobsAfterSwap', 'handleApplicationStateChanged',
-  'handleFontDatabaseChanged'. It can be made from Python, in 2 ways; see
+  'handleFontDatabaseChanged'. It can be made from Python, in 4 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -114,11 +115,6 @@ class QQuickWindow(QWindow):
     Python what 'QQuickWindowPrivate *QQuickWindow::d_func()' takes.
   - Qt's 'QQuickWindow::~QQuickWindow()': the destructor: Python never
     removes a C++ QQuickWindow.
-  - Qt's 'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow
-    *parent)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd,
-    QQuickRenderControl *control)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQmlInfo operator<<(QQmlInfo info, const QQuickWindow *window)': an
     operator between other classes, written inside this one.
 
@@ -508,6 +504,12 @@ class QQuickWindow(QWindow):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindow'
+
+  #  What C++ makes a QQuickWindow of, unasked, where a QQuickWindow is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickWindow is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickWindowPrivate',)
 
   #  A C++ QQuickWindow Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1236,6 +1238,70 @@ class QQuickWindow(QWindow):
         self._addressOf(renderControl),
     ))
 
+  @overload(QQuickWindowPrivate)
+  @overload(QQuickWindowPrivate, QWindow)
+  @overload(QQuickWindowPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickWindowPrivate,
+      parent: Optional[QWindow] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
+
+    Parameters
+    ----------
+
+    dd : QQuickWindowPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QWindow *parent)
+    self._noteCreation(QQuickWindow, lambda: Rituals.call(
+        'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP7QWindow',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
+  @overload(QQuickWindowPrivate, QQuickRenderControl)
+  def __init__(
+      self,
+      dd: QQuickWindowPrivate,
+      control: Optional[QQuickRenderControl],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd, QQuickRenderControl
+    *control)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwindow.html#QQuickWindow
+
+    Parameters
+    ----------
+
+    dd : QQuickWindowPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    control : Optional[QQuickRenderControl]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickWindow::QQuickWindow(QQuickWindowPrivate &dd,
+    #      QQuickRenderControl *control)
+    self._noteCreation(QQuickWindow, lambda: Rituals.call(
+        'ritual_ZN12QQuickWindowC1ER19QQuickWindowPrivateP19QQuickRenderCon'
+        'trol',
+        self._addressOf(dd), self._addressOf(control),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1634,7 +1700,7 @@ class QQuickWindow(QWindow):
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, ev: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::resizeEvent(QResizeEvent *a0)'.
 
@@ -1643,7 +1709,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    ev : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1651,7 +1717,7 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QShowEvent)
   @overload(NoneType)
@@ -1697,7 +1763,7 @@ class QQuickWindow(QWindow):
 
   @overload(QCloseEvent)
   @overload(NoneType)
-  def closeEvent(self, a0: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, e: Optional[QCloseEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::closeEvent(QCloseEvent *a0)'.
 
@@ -1706,7 +1772,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QCloseEvent]
+    e : Optional[QCloseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1714,11 +1780,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow10closeEventEP11QCloseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow10closeEventEP11QCloseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusInEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusInEvent(self, ev: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::focusInEvent(QFocusEvent *a0)'.
 
@@ -1727,7 +1793,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    ev : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1735,11 +1801,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow12focusInEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusOutEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusOutEvent(self, ev: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::focusOutEvent(QFocusEvent *a0)'.
 
@@ -1748,7 +1814,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    ev : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1756,11 +1822,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow13focusOutEventEP11QFocusEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickWindow::event(QEvent *a0)'.
 
@@ -1769,7 +1835,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1777,11 +1843,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1790,7 +1856,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1798,11 +1864,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyReleaseEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -1811,7 +1877,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1819,11 +1885,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow15keyReleaseEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow15keyReleaseEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::mousePressEvent(QMouseEvent *a0)'.
 
@@ -1832,7 +1898,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1840,11 +1906,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -1854,7 +1920,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1863,11 +1929,11 @@ class QQuickWindow(QWindow):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN12QQuickWindow17mouseReleaseEventEP11QMouseEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseDoubleClickEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::mouseDoubleClickEvent(QMouseEvent *a0)'.
 
@@ -1877,7 +1943,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1887,11 +1953,11 @@ class QQuickWindow(QWindow):
       ritual = (
           'ritual_own_ZN12QQuickWindow21mouseDoubleClickEventEP11QMouseEven'
           't')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -1900,7 +1966,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1908,11 +1974,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QWheelEvent)
   @overload(NoneType)
-  def wheelEvent(self, a0: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, event: Optional[QWheelEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::wheelEvent(QWheelEvent *a0)'.
 
@@ -1921,7 +1987,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QWheelEvent]
+    event : Optional[QWheelEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1929,11 +1995,11 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow10wheelEventEP11QWheelEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow10wheelEventEP11QWheelEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QTabletEvent)
   @overload(NoneType)
-  def tabletEvent(self, a0: Optional[QTabletEvent]) -> None:
+  def tabletEvent(self, event: Optional[QTabletEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindow::tabletEvent(QTabletEvent *a0)'.
 
@@ -1942,7 +2008,7 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QTabletEvent]
+    event : Optional[QTabletEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1950,7 +2016,7 @@ class QQuickWindow(QWindow):
     ritual = 'ritual_ZN12QQuickWindow11tabletEventEP12QTabletEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWindow11tabletEventEP12QTabletEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   def maybeUpdate(self) -> None:
     """

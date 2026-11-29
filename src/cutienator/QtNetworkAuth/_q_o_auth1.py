@@ -73,17 +73,18 @@ class QOAuth1(QAbstractOAuth):
   - Qt's 'std::pair<QString, QString> QOAuth1::clientCredentials() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QOAuth1::setClientCredentials(const std::pair<QString,
-    QString> &clientCredentials)': takes a type Python has no way to hand
-    over yet.
+    QString> &clientCredentials)': names 'std::pair<QString, QString>', which
+    has no cute class yet.
   - Qt's 'std::pair<QString, QString> QOAuth1::tokenCredentials() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QOAuth1::setTokenCredentials(const std::pair<QString, QString>
-    &tokenCredentials)': takes a type Python has no way to hand over yet.
+    &tokenCredentials)': names 'std::pair<QString, QString>', which has no
+    cute class yet.
   - Qt's 'QNetworkReply
     *QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation
     operation, const QUrl &url, const std::pair<QString, QString>
-    &temporaryToken, const QVariantMap &parameters)': takes a type Python has
-    no way to hand over yet.
+    &temporaryToken, const QVariantMap &parameters)': names
+    'std::pair<QString, QString>', which has no cute class yet.
   - Qt's 'const QOAuth1Private *QOAuth1::d_func() const': takes in Python
     what 'QOAuth1Private *QOAuth1::d_func()' takes.
 
@@ -1175,16 +1176,16 @@ class QOAuth1(QAbstractOAuth):
     Qt's 'QNetworkReply
     *QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation
     operation, const QUrl &url, const std::pair<QString, QString>
-    &temporaryToken, const QVariantMap &parameters)': takes a type Python has
-    no way to hand over yet.
+    &temporaryToken, const QVariantMap &parameters)': names
+    'std::pair<QString, QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOAuth1.requestTokenCredentials' has no cute function yet. Qt's "
         "'QNetworkReply "
         "*QOAuth1::requestTokenCredentials(QNetworkAccessManager::Operation "
         "operation, const QUrl &url, const std::pair<QString, QString> "
-        "&temporaryToken, const QVariantMap &parameters)': takes a type "
-        "Python has no way to hand over yet.")
+        "&temporaryToken, const QVariantMap &parameters)': names "
+        "'std::pair<QString, QString>', which has no cute class yet.")
 
   @staticmethod
   def tokenCredentials(*__, **_) -> Never:

@@ -14,12 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates, QSvgNode
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
@@ -31,19 +46,15 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgStyleProperty that has a ritual and that Python
-  can call so far, 2 names in all: 'type', 'isDefault'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 4 names in all: 'apply', 'revert', 'type', 'isDefault'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStyleProperty::~QSvgStyleProperty()': the destructor: Python
     never removes a C++ QSvgStyleProperty.
-  - Qt's 'void QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -56,9 +67,6 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgStyleProperty.
-  - Each name of Qt's QSvgStyleProperty that has no cute function yet,
-    'apply', 'revert', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgStyleProperty, each a class in here as in
@@ -207,26 +215,67 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def apply(*__, **_) -> Never:
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def apply(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> None:
     """
-    Qt's 'void QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSvgStyleProperty.apply' has no cute function yet. Qt's 'void "
-        "QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node, "
-        "QSvgExtraStates &states)': takes a type Python has no way to hand "
-        "over yet.")
+    Calls Qt's 'void QSvgStyleProperty::apply(QPainter *p, const QSvgNode
+    *node, QSvgExtraStates &states)'.
 
-  @staticmethod
-  def revert(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstyleproperty.html#apply
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
+    #  void QSvgStyleProperty::apply(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN17QSvgStyleProperty5applyEP8QPainterPK8QSvgNodeR15QSvgExt'
+        'raStates',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
     """
-    raise NotImplementedError(
-        "'QSvgStyleProperty.revert' has no cute function yet. Qt's 'void "
-        "QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates &states)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstyleproperty.html#revert
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgStyleProperty::revert(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

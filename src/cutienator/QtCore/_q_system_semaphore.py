@@ -240,6 +240,12 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSystemSemaphore'
 
+  #  What C++ makes a QSystemSemaphore of, unasked, where a QSystemSemaphore
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSystemSemaphore is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QNativeIpcKey', 'str',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -330,7 +336,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
       self,
       key: QNativeIpcKey,
       initialValue: int = 0,
-      a2: AccessMode = AccessMode.Open,
+      mode: AccessMode = AccessMode.Open,
   ) -> None:
     """
     Calls Qt's 'void QSystemSemaphore::setNativeKey(const QNativeIpcKey &key,
@@ -348,7 +354,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     initialValue : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
-    a2 : AccessMode
+    mode : AccessMode
       Passed on as its number. May be left out, as in Qt: it is then
       AccessMode.Open.
     """
@@ -357,7 +363,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QSystemSemaphore12setNativeKeyERK13QNativeIpcKeyiNS_10A'
         'ccessModeE',
-        self._valueOf(key), initialValue, a2.value,
+        self._valueOf(key), initialValue, mode.value,
     )
 
   @overload(str, int, AccessMode, QNativeIpcKey.Type)
@@ -451,7 +457,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
       self,
       key: QNativeIpcKey,
       initialValue: int = 0,
-      a2: AccessMode = AccessMode.Open,
+      mode: AccessMode = AccessMode.Open,
   ) -> None:
     """
     Notes what was given, for Qt's 'QSystemSemaphore::QSystemSemaphore(const
@@ -471,7 +477,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     initialValue : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
-    a2 : AccessMode
+    mode : AccessMode
       Passed on as its number. May be left out, as in Qt: it is then
       AccessMode.Open.
     """
@@ -479,7 +485,7 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     #      initialValue, AccessMode a2)
     self._noteCreation(QSystemSemaphore, lambda: Rituals.call(
         'ritual_ZN16QSystemSemaphoreC1ERK13QNativeIpcKeyiNS_10AccessModeE',
-        self._valueOf(key), initialValue, a2.value,
+        self._valueOf(key), initialValue, mode.value,
     ))
 
   @overload(str)

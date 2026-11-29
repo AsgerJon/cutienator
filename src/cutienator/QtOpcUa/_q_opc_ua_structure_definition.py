@@ -42,7 +42,7 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaStructureDefinition that has a ritual and that
-  Python can call so far, 9 names in all: 'defaultEncodingId',
+  Python can call so far, 10 names in all: 'swap', 'defaultEncodingId',
   'setDefaultEncodingId', 'baseDataType', 'setBaseDataType', 'structureType',
   'fields', 'setFields', '__eq__', '__ne__'. It can be made from Python, in 2
   ways; see '__init__'.
@@ -50,8 +50,6 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaStructureDefinition
     &QOpcUaStructureDefinition::operator=(QOpcUaStructureDefinition
     &&other)': assignment: Python binds a name and has no operator for it.
@@ -67,8 +65,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ QOpcUaStructureDefinition by it, and
     has no other use for it.
   - Qt's 'void QOpcUaStructureDefinition::setStructureType(const
-    QOpcUaStructureDefinition::StructureType &structureType)': takes a type
-    Python has no way to hand over yet.
+    QOpcUaStructureDefinition::StructureType &structureType)': names
+    'QOpcUaStructureDefinition::StructureType', which has no cute class yet.
 
   What to expect
   --------------
@@ -83,7 +81,7 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaStructureDefinition back gives a copy the
     ritual made for Python, in a new cute QOpcUaStructureDefinition.
   - Each name of Qt's QOpcUaStructureDefinition that has no cute function
-    yet, 'setStructureType', 'swap', holds a function that raises
+    yet, 'setStructureType', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -377,7 +375,7 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaStructureDefinition) -> None:
+  def __init__(self, rhs: QOpcUaStructureDefinition) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaStructureDefinition::QOpcUaStructureDefinition(const
@@ -389,14 +387,14 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaStructureDefinition
+    rhs : QOpcUaStructureDefinition
       Passed on as a value: Qt reads the C++ QOpcUaStructureDefinition, which
       stays Python's own.
     """
     #  QOpcUaStructureDefinition::QOpcUaStructureDefinition(const
     #      QOpcUaStructureDefinition &a0)
     self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaStructureDefinitionC1ERKS_', self._valueOf(a0),
+        'ritual_ZN25QOpcUaStructureDefinitionC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,26 +417,38 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaStructureDefinition) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuastructuredefinition.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaStructureDefinition
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition &other)
+    self.uglySide.call(
+        'ritual_ZN25QOpcUaStructureDefinition4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def setStructureType(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaStructureDefinition::setStructureType(const
-    QOpcUaStructureDefinition::StructureType &structureType)': takes a type
-    Python has no way to hand over yet.
+    QOpcUaStructureDefinition::StructureType &structureType)': names
+    'QOpcUaStructureDefinition::StructureType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaStructureDefinition.setStructureType' has no cute function "
         "yet. Qt's 'void QOpcUaStructureDefinition::setStructureType(const "
-        "QOpcUaStructureDefinition::StructureType &structureType)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaStructureDefinition.swap' has no cute function yet. Qt's "
-        "'void QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition "
-        "&other)': takes a type Python has no way to hand over yet.")
+        "QOpcUaStructureDefinition::StructureType &structureType)': names "
+        "'QOpcUaStructureDefinition::StructureType', which has no cute "
+        "class yet.")

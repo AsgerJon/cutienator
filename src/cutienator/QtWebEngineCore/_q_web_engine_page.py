@@ -31,9 +31,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QWebEngineFileSystemAccessRequest, QWebEngineFindTextResult
   from . import QWebEngineFrame, QWebEngineFullScreenRequest
   from . import QWebEngineHistory, QWebEngineHttpRequest
-  from . import QWebEngineLoadingInfo, QWebEnginePermission
+  from . import QWebEngineLoadingInfo, QWebEngineNavigationRequest
+  from . import QWebEngineNewWindowRequest, QWebEnginePermission
   from . import QWebEngineProfile, QWebEngineQuotaRequest
-  from . import QWebEngineRegisterProtocolHandlerRequest, QWebEngineSettings
+  from . import QWebEngineRegisterProtocolHandlerRequest
+  from . import QWebEngineScriptCollection, QWebEngineSettings
   from . import QWebEngineUrlRequestInterceptor, QWebEngineWebAuthUxRequest
   from ..QtWebChannel import QWebChannel
 else:
@@ -62,6 +64,8 @@ else:
   QWebEngineFullScreenRequest = WAIT['QWebEngineFullScreenRequest']
   QWebEngineHttpRequest = WAIT['QWebEngineHttpRequest']
   QWebEngineLoadingInfo = WAIT['QWebEngineLoadingInfo']
+  QWebEngineNavigationRequest = WAIT['QWebEngineNavigationRequest']
+  QWebEngineNewWindowRequest = WAIT['QWebEngineNewWindowRequest']
   QWebEnginePermission = WAIT['QWebEnginePermission']
   QWebEngineProfile = WAIT['QWebEngineProfile']
   QWebEngineQuotaRequest = WAIT['QWebEngineQuotaRequest']
@@ -86,35 +90,37 @@ class QWebEnginePage(QObject):
   -----------
 
   Every function of Qt's QWebEnginePage that has a ritual and that Python can
-  call so far, 97 names in all: 'metaObject', 'tr', 'history',
+  call so far, 101 names in all: 'metaObject', 'tr', 'history',
   'hasSelection', 'selectedText', 'profile', 'action', 'triggerAction',
   'replaceMisspelledWord', 'event', 'setFeaturePermission', 'isLoading',
   'load', 'download', 'setHtml', 'setContent', 'title', 'setUrl', 'url',
   'requestedUrl', 'iconUrl', 'icon', 'zoomFactor', 'setZoomFactor',
-  'scrollPosition', 'contentsSize', 'runJavaScript', 'settings',
+  'scrollPosition', 'contentsSize', 'runJavaScript', 'scripts', 'settings',
   'webChannel', 'setWebChannel', 'backgroundColor', 'setBackgroundColor',
   'save', 'isAudioMuted', 'setAudioMuted', 'recentlyAudible',
   'renderProcessPid', 'printToPdf', 'setInspectedPage', 'inspectedPage',
   'setDevToolsPage', 'devToolsPage', 'devToolsId',
   'setUrlRequestInterceptor', 'lifecycleState', 'setLifecycleState',
-  'recommendedState', 'isVisible', 'setVisible', 'mainFrame', 'loadStarted',
-  'loadProgress', 'loadFinished', 'loadingChanged', 'linkHovered',
-  'selectionChanged', 'geometryChangeRequested', 'windowCloseRequested',
+  'recommendedState', 'isVisible', 'setVisible', 'mainFrame',
+  'acceptAsNewWindow', 'loadStarted', 'loadProgress', 'loadFinished',
+  'loadingChanged', 'linkHovered', 'selectionChanged',
+  'geometryChangeRequested', 'windowCloseRequested',
   'featurePermissionRequested', 'featurePermissionRequestCanceled',
   'fullScreenRequested', 'permissionRequested', 'quotaRequested',
   'registerProtocolHandlerRequested', 'fileSystemAccessRequested',
   'selectClientCertificate', 'authenticationRequired',
   'proxyAuthenticationRequired', 'renderProcessTerminated',
-  'desktopMediaRequested', 'certificateError', 'titleChanged', 'urlChanged',
-  'iconUrlChanged', 'iconChanged', 'zoomFactorChanged',
-  'scrollPositionChanged', 'contentsSizeChanged', 'audioMutedChanged',
-  'recentlyAudibleChanged', 'renderProcessPidChanged', 'pdfPrintingFinished',
-  'printRequested', 'printRequestedByFrame', 'visibleChanged',
-  'lifecycleStateChanged', 'recommendedStateChanged', 'findTextFinished',
-  '_q_aboutToDelete', 'webAuthUxRequested', 'createWindow', 'chooseFiles',
-  'javaScriptAlert', 'javaScriptConfirm', 'javaScriptPrompt',
-  'javaScriptConsoleMessage', 'acceptNavigationRequest'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'desktopMediaRequested', 'certificateError', 'navigationRequested',
+  'newWindowRequested', 'titleChanged', 'urlChanged', 'iconUrlChanged',
+  'iconChanged', 'zoomFactorChanged', 'scrollPositionChanged',
+  'contentsSizeChanged', 'audioMutedChanged', 'recentlyAudibleChanged',
+  'renderProcessPidChanged', 'pdfPrintingFinished', 'printRequested',
+  'printRequestedByFrame', 'visibleChanged', 'lifecycleStateChanged',
+  'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
+  'webAuthUxRequested', 'createWindow', 'chooseFiles', 'javaScriptAlert',
+  'javaScriptConfirm', 'javaScriptPrompt', 'javaScriptConsoleMessage',
+  'acceptNavigationRequest'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,28 +133,21 @@ class QWebEnginePage(QObject):
     removes a C++ QWebEnginePage.
   - Qt's 'void QWebEnginePage::findText(const QString &subString, FindFlags
     options, const std::function<void (const QWebEngineFindTextResult &)>
-    &resultCallback)': takes a type Python has no way to hand over yet.
+    &resultCallback)': names 'std::function<void (const
+    QWebEngineFindTextResult &)>', which has no cute class yet.
   - Qt's 'void QWebEnginePage::toHtml(const std::function<void (const QString
-    &)> &resultCallback) const': takes a type Python has no way to hand over
-    yet.
+    &)> &resultCallback) const': names 'std::function<void (const QString
+    &)>', which has no cute class yet.
   - Qt's 'void QWebEnginePage::toPlainText(const std::function<void (const
-    QString &)> &resultCallback) const': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QWebEngineScriptCollection &QWebEnginePage::scripts()': gives a
-    type Python has no way to take yet.
+    QString &)> &resultCallback) const': names 'std::function<void (const
+    QString &)>', which has no cute class yet.
   - Qt's 'void QWebEnginePage::printToPdf(const std::function<void (const
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
-    QPageRanges &ranges)': takes a type Python has no way to hand over yet.
+    QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
+    which has no cute class yet.
   - Qt's 'std::optional<QWebEngineFrame>
     QWebEnginePage::findFrameByName(QAnyStringView name)': gives a type
     Python has no way to take yet.
-  - Qt's 'void QWebEnginePage::acceptAsNewWindow(QWebEngineNewWindowRequest
-    &request)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QWebEnginePage::navigationRequested(QWebEngineNavigationRequest
-    &request)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QWebEnginePage::newWindowRequested(QWebEngineNewWindowRequest
-    &request)': takes a type Python has no way to hand over yet.
   - Qt's 'QWebEnginePagePrivate *QWebEnginePage::d_func()': gives
     'QWebEnginePagePrivate', which has no cute class yet.
   - Qt's 'const QWebEnginePagePrivate *QWebEnginePage::d_func() const': gives
@@ -177,10 +176,9 @@ class QWebEnginePage(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWebEnginePage that has no cute function yet,
-    'acceptAsNewWindow', 'findFrameByName', 'findText',
-    'navigationRequested', 'newWindowRequested', 'runJavaScriptImpl',
-    'scripts', 'toHtml', 'toPlainText', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'findFrameByName', 'findText', 'runJavaScriptImpl', 'toHtml',
+    'toPlainText', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEnginePage, each a class in here as in
@@ -403,6 +401,12 @@ class QWebEnginePage(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEnginePage'
+
+  #  What C++ makes a QWebEnginePage of, unasked, where a QWebEnginePage is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWebEnginePage is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWebEngineProfile',)
 
   #  A C++ QWebEnginePage Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1087,7 +1091,7 @@ class QWebEnginePage(QObject):
   @overload(NoneType, int)
   def setWebChannel(
       self,
-      a0: Optional[QWebChannel],
+      channel: Optional[QWebChannel],
       worldId: int = 0,
   ) -> None:
     """
@@ -1099,7 +1103,7 @@ class QWebEnginePage(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QWebChannel]
+    channel : Optional[QWebChannel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1109,7 +1113,7 @@ class QWebEnginePage(QObject):
     #  void QWebEnginePage::setWebChannel(QWebChannel *a0, quint32 worldId)
     self.uglySide.call(
         'ritual_ZN14QWebEnginePage13setWebChannelEP11QWebChannelj',
-        self._addressOf(a0), worldId,
+        self._addressOf(channel), worldId,
     )
 
   @overload(QColor)
@@ -1397,7 +1401,7 @@ class QWebEnginePage(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWebEnginePage::event(QEvent *a0)'.
 
@@ -1406,7 +1410,7 @@ class QWebEnginePage(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1414,7 +1418,7 @@ class QWebEnginePage(QObject):
     ritual = 'ritual_ZN14QWebEnginePage5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEnginePage5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QUrl)
   def load(self, url: QUrl) -> None:
@@ -1506,6 +1510,24 @@ class QWebEnginePage(QObject):
         scriptSource, worldId,
     )
 
+  def scripts(self) -> Optional[QWebEngineScriptCollection]:
+    """
+    Calls Qt's 'QWebEngineScriptCollection &QWebEnginePage::scripts()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#scripts
+
+    Returns
+    -------
+
+    Optional[QWebEngineScriptCollection]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineScriptCollection &QWebEnginePage::scripts()
+    address = self.uglySide.call('ritual_ZN14QWebEnginePage7scriptsEv')
+    from . import QWebEngineScriptCollection
+    return QWebEngineScriptCollection._cuteAt(address)
+
   @overload(str)
   @overload(str, QWebEngineDownloadRequest.SavePageFormat)
   def save(
@@ -1595,6 +1617,30 @@ class QWebEnginePage(QObject):
     address = self.uglySide.call('ritual_ZN14QWebEnginePage9mainFrameEv')
     from . import QWebEngineFrame
     return QWebEngineFrame._cuteOwning(address)
+
+  @overload(QWebEngineNewWindowRequest)
+  def acceptAsNewWindow(self, request: QWebEngineNewWindowRequest) -> None:
+    """
+    Calls Qt's 'void
+    QWebEnginePage::acceptAsNewWindow(QWebEngineNewWindowRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#acceptAsNewWindow
+
+    Parameters
+    ----------
+
+    request : QWebEngineNewWindowRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEnginePage::acceptAsNewWindow(QWebEngineNewWindowRequest
+    #      &request)
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage17acceptAsNewWindowER26QWebEngineNewWindo'
+        'wRequest',
+        self._addressOf(request),
+    )
 
   def loadStarted(self) -> None:
     """
@@ -2089,6 +2135,58 @@ class QWebEnginePage(QObject):
         'ritual_ZN14QWebEnginePage16certificateErrorERK26QWebEngineCertific'
         'ateError',
         self._valueOf(certificateError),
+    )
+
+  @overload(QWebEngineNavigationRequest)
+  def navigationRequested(
+      self,
+      request: QWebEngineNavigationRequest,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWebEnginePage::navigationRequested(QWebEngineNavigationRequest
+    &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#navigationRequested
+
+    Parameters
+    ----------
+
+    request : QWebEngineNavigationRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEnginePage::navigationRequested(QWebEngineNavigationRequest
+    #      &request)
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage19navigationRequestedER27QWebEngineNaviga'
+        'tionRequest',
+        self._addressOf(request),
+    )
+
+  @overload(QWebEngineNewWindowRequest)
+  def newWindowRequested(self, request: QWebEngineNewWindowRequest) -> None:
+    """
+    Calls Qt's 'void
+    QWebEnginePage::newWindowRequested(QWebEngineNewWindowRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepage.html#newWindowRequested
+
+    Parameters
+    ----------
+
+    request : QWebEngineNewWindowRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEnginePage::newWindowRequested(QWebEngineNewWindowRequest
+    #      &request)
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage18newWindowRequestedER26QWebEngineNewWind'
+        'owRequest',
+        self._addressOf(request),
     )
 
   @overload(str)
@@ -2726,17 +2824,6 @@ class QWebEnginePage(QObject):
     )
 
   @staticmethod
-  def acceptAsNewWindow(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEnginePage::acceptAsNewWindow(QWebEngineNewWindowRequest
-    &request)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.acceptAsNewWindow' has no cute function yet. Qt's "
-        "'void QWebEnginePage::acceptAsNewWindow(QWebEngineNewWindowRequest "
-        "&request)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def findFrameByName(*__, **_) -> Never:
     """
     Qt's 'std::optional<QWebEngineFrame>
@@ -2754,39 +2841,15 @@ class QWebEnginePage(QObject):
     """
     Qt's 'void QWebEnginePage::findText(const QString &subString, FindFlags
     options, const std::function<void (const QWebEngineFindTextResult &)>
-    &resultCallback)': takes a type Python has no way to hand over yet.
+    &resultCallback)': names 'std::function<void (const
+    QWebEngineFindTextResult &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEnginePage.findText' has no cute function yet. Qt's 'void "
         "QWebEnginePage::findText(const QString &subString, FindFlags "
         "options, const std::function<void (const QWebEngineFindTextResult "
-        "&)> &resultCallback)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def navigationRequested(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWebEnginePage::navigationRequested(QWebEngineNavigationRequest
-    &request)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.navigationRequested' has no cute function yet. "
-        "Qt's 'void "
-        "QWebEnginePage::navigationRequested(QWebEngineNavigationRequest "
-        "&request)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def newWindowRequested(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEnginePage::newWindowRequested(QWebEngineNewWindowRequest
-    &request)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.newWindowRequested' has no cute function yet. Qt's "
-        "'void "
-        "QWebEnginePage::newWindowRequested(QWebEngineNewWindowRequest "
-        "&request)': takes a type Python has no way to hand over yet.")
+        "&)> &resultCallback)': names 'std::function<void (const "
+        "QWebEngineFindTextResult &)>', which has no cute class yet.")
 
   @staticmethod
   def runJavaScriptImpl(*__, **_) -> Never:
@@ -2803,38 +2866,27 @@ class QWebEnginePage(QObject):
         "class yet.")
 
   @staticmethod
-  def scripts(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineScriptCollection &QWebEnginePage::scripts()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePage.scripts' has no cute function yet. Qt's "
-        "'QWebEngineScriptCollection &QWebEnginePage::scripts()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def toHtml(*__, **_) -> Never:
     """
     Qt's 'void QWebEnginePage::toHtml(const std::function<void (const QString
-    &)> &resultCallback) const': takes a type Python has no way to hand over
-    yet.
+    &)> &resultCallback) const': names 'std::function<void (const QString
+    &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEnginePage.toHtml' has no cute function yet. Qt's 'void "
         "QWebEnginePage::toHtml(const std::function<void (const QString &)> "
-        "&resultCallback) const': takes a type Python has no way to hand "
-        "over yet.")
+        "&resultCallback) const': names 'std::function<void (const QString "
+        "&)>', which has no cute class yet.")
 
   @staticmethod
   def toPlainText(*__, **_) -> Never:
     """
     Qt's 'void QWebEnginePage::toPlainText(const std::function<void (const
-    QString &)> &resultCallback) const': takes a type Python has no way to
-    hand over yet.
+    QString &)> &resultCallback) const': names 'std::function<void (const
+    QString &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEnginePage.toPlainText' has no cute function yet. Qt's 'void "
         "QWebEnginePage::toPlainText(const std::function<void (const "
-        "QString &)> &resultCallback) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QString &)> &resultCallback) const': names 'std::function<void "
+        "(const QString &)>', which has no cute class yet.")

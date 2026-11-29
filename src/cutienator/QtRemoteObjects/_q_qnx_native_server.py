@@ -8,6 +8,7 @@ QQnxNativeServer binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +39,10 @@ class QQnxNativeServer(QObject):
   -----------
 
   Every function of Qt's QQnxNativeServer that has a ritual and that Python
-  can call so far, 9 names in all: 'metaObject', 'tr', 'newConnection',
+  can call so far, 10 names in all: 'metaObject', 'tr', 'newConnection',
   'close', 'hasPendingConnections', 'isListening', 'listen', 'serverName',
-  'onSourceClosed'. It can be made from Python, in 1 way; see '__init__'.
+  'waitForNewConnection', 'onSourceClosed'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +60,6 @@ class QQnxNativeServer(QObject):
   - Qt's 'QSharedPointer<QIOQnxSource>
     QQnxNativeServer::nextPendingConnection()': gives a type Python has no
     way to take yet.
-  - Qt's 'bool QQnxNativeServer::waitForNewConnection(int msec, bool
-    *timedOut)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -81,8 +81,8 @@ class QQnxNativeServer(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQnxNativeServer that has no cute function yet,
-    'nextPendingConnection', 'waitForNewConnection', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'nextPendingConnection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,6 +311,36 @@ class QQnxNativeServer(QObject):
         'ritual_ZN16QQnxNativeServer6listenERK7QString', name,
     )
 
+  @overload()
+  @overload(int)
+  def waitForNewConnection(self, msec: int = 0) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QQnxNativeServer::waitForNewConnection(int msec, bool
+    *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqnxnativeserver.html#waitForNewConnection
+
+    Parameters
+    ----------
+
+    msec : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QQnxNativeServer::waitForNewConnection(int msec, bool *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN16QQnxNativeServer20waitForNewConnectionEiPb',
+        msec, ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
   def onSourceClosed(self) -> None:
     """
     Calls Qt's 'void QQnxNativeServer::onSourceClosed()'.
@@ -333,14 +363,3 @@ class QQnxNativeServer(QObject):
         "Qt's 'QSharedPointer<QIOQnxSource> "
         "QQnxNativeServer::nextPendingConnection()': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def waitForNewConnection(*__, **_) -> Never:
-    """
-    Qt's 'bool QQnxNativeServer::waitForNewConnection(int msec, bool
-    *timedOut)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQnxNativeServer.waitForNewConnection' has no cute function yet. "
-        "Qt's 'bool QQnxNativeServer::waitForNewConnection(int msec, bool "
-        "*timedOut)': takes a number to change where it is.")

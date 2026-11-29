@@ -18,7 +18,7 @@ from ..QtCore import QList
 from ..QtGui import QClipboard
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF, QUrl
   from . import QPdfLinkPrivate
@@ -48,8 +48,8 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPdfLink that has a ritual and that Python can call
-  so far, 10 names in all: 'isValid', 'page', 'location', 'zoom', 'url',
-  'contextBefore', 'contextAfter', 'rectangles', 'toString',
+  so far, 11 names in all: 'swap', 'isValid', 'page', 'location', 'zoom',
+  'url', 'contextBefore', 'contextAfter', 'rectangles', 'toString',
   'copyToClipboard'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -63,8 +63,6 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QPdfLink &QPdfLink::operator=(QPdfLink &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPdfLink::swap(QPdfLink &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -82,8 +80,6 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPdfLink back gives a copy the ritual made for
     Python, in a new cute QPdfLink.
-  - Each name of Qt's QPdfLink that has no cute function yet, 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +93,12 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfLink'
+
+  #  What C++ makes a QPdfLink of, unasked, where a QPdfLink is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPdfLink is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPdfLinkPrivate',)
 
   #  Qt's '~QPdfLink()'. Naming it makes this a value class: Python owns
   #  every C++ QPdfLink behind a cute one, and removes it by this ritual.
@@ -393,6 +395,23 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPdfLink) -> None:
+    """
+    Calls Qt's 'void QPdfLink::swap(QPdfLink &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdflink.html#swap
+
+    Parameters
+    ----------
+
+    other : QPdfLink
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPdfLink::swap(QPdfLink &other)
+    self.uglySide.call('ritual_ZN8QPdfLink4swapERS_', self._addressOf(other))
+
   @overload()
   @overload(QClipboard.Mode)
   def copyToClipboard(
@@ -416,17 +435,6 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK8QPdfLink15copyToClipboardEN10QClipboard4ModeE',
         mode.value,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPdfLink::swap(QPdfLink &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPdfLink.swap' has no cute function yet. Qt's 'void "
-        "QPdfLink::swap(QPdfLink &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QPdfLink>': the list of QPdfLink, which 'QList[QPdfLink]'

@@ -63,14 +63,16 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'TorusGeometry::~TorusGeometry()': the destructor: Python never
     removes a C++ TorusGeometry.
   - Qt's 'void TorusGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'TorusGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'TorusGeometry::GeometryData
     TorusGeometry::generateTorusGeometry(int rings, int segments, float
     radius, float tubeRadius)': gives a type Python has no way to take yet.
   - Qt's 'void
     TorusGeometry::generateTorusGeometryAsync(QPromise<TorusGeometry::
     GeometryData> &promise, int rings, int segments, float radius, float
-    tubeRadius)': takes a type Python has no way to hand over yet.
+    tubeRadius)': names 'QPromise<TorusGeometry::GeometryData>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -514,23 +516,26 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     TorusGeometry::generateTorusGeometryAsync(QPromise<TorusGeometry::
     GeometryData> &promise, int rings, int segments, float radius, float
-    tubeRadius)': takes a type Python has no way to hand over yet.
+    tubeRadius)': names 'QPromise<TorusGeometry::GeometryData>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'TorusGeometry.generateTorusGeometryAsync' has no cute function "
         "yet. Qt's 'void "
         "TorusGeometry::generateTorusGeometryAsync(QPromise<TorusGeometry::G"
         "eometryData> &promise, int rings, int segments, float radius, "
-        "float tubeRadius)': takes a type Python has no way to hand over "
-        "yet.")
+        "float tubeRadius)': names 'QPromise<TorusGeometry::GeometryData>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void TorusGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'TorusGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'TorusGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void TorusGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'TorusGeometry::GeometryData', which has no "
+        "cute class yet.")

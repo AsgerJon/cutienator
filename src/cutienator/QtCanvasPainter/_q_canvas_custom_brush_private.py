@@ -55,22 +55,21 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasCustomBrushPrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'clone', 'createPaint', 'get',
-  'create', 'getFromCanvasBrush'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'clone', 'equals', 'createPaint',
+  'get', 'create', 'getFromCanvasBrush'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCanvasCustomBrushPrivate::equals(const QCanvasBrushPrivate
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'const QCanvasCustomBrushPrivate
     *QCanvasCustomBrushPrivate::get(const QCanvasCustomBrush *brush)': takes
     in Python what 'QCanvasCustomBrushPrivate
     *QCanvasCustomBrushPrivate::get(QCanvasCustomBrush *brush)' takes.
   - Qt's 'QCanvasCustomBrushPrivate
-    *QCanvasCustomBrushPrivate::get(QCanvasCustomBrush &brush)': takes a type
-    Python has no way to hand over yet.
+    *QCanvasCustomBrushPrivate::get(QCanvasCustomBrush &brush)': takes in
+    Python what 'QCanvasCustomBrushPrivate
+    *QCanvasCustomBrushPrivate::get(QCanvasCustomBrush *brush)' takes.
   - Qt's 'const QCanvasCustomBrushPrivate
     *QCanvasCustomBrushPrivate::get(const QCanvasCustomBrush &brush)': takes
     in Python what 'QCanvasCustomBrushPrivate
@@ -340,6 +339,30 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCanvasBrushPrivate)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasCustomBrushPrivate::equals(const
+    QCanvasBrushPrivate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvascustombrushprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasCustomBrushPrivate::equals(const QCanvasBrushPrivate
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK25QCanvasCustomBrushPrivate6equalsERK19QCanvasBrushPriva'
+        'te',
+        self._addressOf(other),
+    )
 
   @overload(QCanvasPainter)
   @overload(NoneType)

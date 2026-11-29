@@ -60,7 +60,7 @@ class QAbstractState(QObject):
   - Qt's 'QBindable<bool> QAbstractState::bindableActive()': gives a type
     Python has no way to take yet.
   - Qt's 'QAbstractState::QAbstractState(QAbstractStatePrivate &dd, QState
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QAbstractStatePrivate', which has no cute class yet.
   - Qt's 'QAbstractStatePrivate *QAbstractState::d_func()': gives
     'QAbstractStatePrivate', which has no cute class yet.
   - Qt's 'const QAbstractStatePrivate *QAbstractState::d_func() const': gives
@@ -144,6 +144,12 @@ class QAbstractState(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractState'
+
+  #  What C++ makes a QAbstractState of, unasked, where a QAbstractState is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAbstractState is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QState',)
 
   #  A C++ QAbstractState Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

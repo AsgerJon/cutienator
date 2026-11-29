@@ -47,7 +47,7 @@ class QViewport(Qt3DRender.QFrameGraphNode):
   Python can call so far, 9 names in all: 'metaObject', 'tr',
   'normalizedRect', 'gamma', 'setNormalizedRect', 'setGamma',
   'normalizedRectChanged', 'gammaChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,6 @@ class QViewport(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QViewport::~QViewport()': the destructor: Python never
     removes a C++ Qt3DRender::QViewport.
-  - Qt's 'Qt3DRender::QViewport::QViewport(QViewportPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QViewportPrivate *Qt3DRender::QViewport::d_func() const':
     takes in Python what 'QViewportPrivate *Qt3DRender::QViewport::d_func()'
     takes.
@@ -287,6 +284,41 @@ class QViewport(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QViewport, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender9QViewportC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QViewportPrivate'])
+  @overload(WAIT['Qt3DRender.QViewportPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QViewportPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QViewportPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QViewport::QViewport(QViewportPrivate &dd, Qt3DCore::QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qviewport.html#QViewport
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QViewportPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QViewport::QViewport(QViewportPrivate &dd, Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(QViewport, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender9QViewportC1ERNS_16QViewportPrivateEPN8Qt3DCo'
+        're5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

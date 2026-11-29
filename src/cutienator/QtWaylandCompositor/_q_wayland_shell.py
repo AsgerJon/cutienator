@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QWaylandCompositorExtension, QWaylandObject
 
@@ -22,6 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QWaylandShellPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWaylandShellPrivate = WAIT['QWaylandShellPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,7 +47,7 @@ class QWaylandShell(QWaylandCompositorExtension):
 
   Every function of Qt's QWaylandShell that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'd_func', 'focusPolicy',
-  'setFocusPolicy', 'focusPolicyChanged'. It can be made from Python, in 2
+  'setFocusPolicy', 'focusPolicyChanged'. It can be made from Python, in 4
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -56,11 +61,6 @@ class QWaylandShell(QWaylandCompositorExtension):
     in Python what 'QWaylandShellPrivate *QWaylandShell::d_func()' takes.
   - Qt's 'void QWaylandShell::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QWaylandShell::QWaylandShell(QWaylandObject *container,
-    QWaylandShellPrivate &dd)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -149,6 +149,12 @@ class QWaylandShell(QWaylandCompositorExtension):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandShell'
+
+  #  What C++ makes a QWaylandShell of, unasked, where a QWaylandShell is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWaylandShell is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWaylandObject',)
 
   #  A C++ QWaylandShell Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -273,6 +279,61 @@ class QWaylandShell(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShell, lambda: Rituals.call(
         'ritual_ZN13QWaylandShellC1EP14QWaylandObject',
         self._addressOf(waylandObject),
+    ))
+
+  @overload(QWaylandShellPrivate)
+  def __init__(self, dd: QWaylandShellPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#QWaylandShell
+
+    Parameters
+    ----------
+
+    dd : QWaylandShellPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandShell::QWaylandShell(QWaylandShellPrivate &dd)
+    self._noteCreation(QWaylandShell, lambda: Rituals.call(
+        'ritual_ZN13QWaylandShellC1ER20QWaylandShellPrivate',
+        self._addressOf(dd),
+    ))
+
+  @overload(QWaylandObject, QWaylandShellPrivate)
+  @overload(NoneType, QWaylandShellPrivate)
+  def __init__(
+      self,
+      container: Optional[QWaylandObject],
+      dd: QWaylandShellPrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandShell::QWaylandShell(QWaylandObject *container,
+    QWaylandShellPrivate &dd)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandshell.html#QWaylandShell
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dd : QWaylandShellPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandShell::QWaylandShell(QWaylandObject *container,
+    #      QWaylandShellPrivate &dd)
+    self._noteCreation(QWaylandShell, lambda: Rituals.call(
+        'ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivat'
+        'e',
+        self._addressOf(container), self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

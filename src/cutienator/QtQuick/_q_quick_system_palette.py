@@ -157,6 +157,12 @@ class QQuickSystemPalette(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSystemPalette'
 
+  #  What C++ makes a QQuickSystemPalette of, unasked, where a
+  #  QQuickSystemPalette is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickSystemPalette is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickSystemPalette Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -513,7 +519,7 @@ class QQuickSystemPalette(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(ColorGroup)
-  def setColorGroup(self, a0: ColorGroup) -> None:
+  def setColorGroup(self, colorGroup: ColorGroup) -> None:
     """
     Calls Qt's 'void
     QQuickSystemPalette::setColorGroup(QQuickSystemPalette::ColorGroup a0)'.
@@ -524,7 +530,7 @@ class QQuickSystemPalette(QObject):
     Parameters
     ----------
 
-    a0 : ColorGroup
+    colorGroup : ColorGroup
       Passed on as its number.
     """
     #  void
@@ -532,7 +538,7 @@ class QQuickSystemPalette(QObject):
     #      a0)
     self.uglySide.call(
         'ritual_ZN19QQuickSystemPalette13setColorGroupENS_10ColorGroupE',
-        a0.value,
+        colorGroup.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

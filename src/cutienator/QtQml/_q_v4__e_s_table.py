@@ -12,6 +12,7 @@ QV4::ESTable binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,21 +42,16 @@ class ESTable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::ESTable that has a ritual and that Python can
-  call so far, 8 names in all: 'markObjects', 'clear', 'set', 'has',
-  'remove', 'size', 'iterate', 'removeUnmarkedKeys'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 11 names in all: 'markObjects', 'clear', 'set', 'has', 'get',
+  'remove', 'size', 'iterate', 'removeUnmarkedKeys', 'observeShifts',
+  'stopObservingShifts'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ESTable::~ESTable()': the destructor: Python removes its C++
     QV4::ESTable by it, and has no other use for it.
-  - Qt's 'ReturnedValue QV4::ESTable::get(const Value &k, bool *hasValue)
-    const': takes a number to change where it is.
-  - Qt's 'void QV4::ESTable::observeShifts(ShiftObserver &observer)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QV4::ESTable::stopObservingShifts(ShiftObserver &observer)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -69,9 +65,6 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::ESTable back gives a copy the ritual made for
     Python, in a new cute QV4::ESTable.
-  - Each name of Qt's QV4::ESTable that has no cute function yet, 'get',
-    'observeShifts', 'stopObservingShifts', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QV4::ESTable, each a class in here as in
@@ -236,6 +229,35 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK3QV47ESTable3hasERKNS_5ValueE', self._valueOf(k),
     )
+
+  @overload(WAIT['QV4.Value'])
+  def get(self, k: QV4.Value) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::ESTable::get(const Value &k, bool
+    *hasValue) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-estable.html#get
+
+    Parameters
+    ----------
+
+    k : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasValue'.
+    """
+    #  ReturnedValue QV4::ESTable::get(const Value &k, bool *hasValue) const
+    hasValue = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV47ESTable3getERKNS_5ValueEPb',
+        self._valueOf(k), ctypes.addressof(hasValue),
+    )
+    return given, hasValue.value
 
   def size(self) -> int:
     """
@@ -417,35 +439,44 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     #  void QV4::ESTable::removeUnmarkedKeys()
     self.uglySide.call('ritual_ZN3QV47ESTable18removeUnmarkedKeysEv')
 
-  @staticmethod
-  def get(*__, **_) -> Never:
+  @overload(ShiftObserver)
+  def observeShifts(self, observer: ShiftObserver) -> None:
     """
-    Qt's 'ReturnedValue QV4::ESTable::get(const Value &k, bool *hasValue)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.ESTable.get' has no cute function yet. Qt's 'ReturnedValue "
-        "QV4::ESTable::get(const Value &k, bool *hasValue) const': takes a "
-        "number to change where it is.")
+    Calls Qt's 'void QV4::ESTable::observeShifts(ShiftObserver &observer)'.
 
-  @staticmethod
-  def observeShifts(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::ESTable::observeShifts(ShiftObserver &observer)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.ESTable.observeShifts' has no cute function yet. Qt's 'void "
-        "QV4::ESTable::observeShifts(ShiftObserver &observer)': takes a "
-        "type Python has no way to hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qv4-estable.html#observeShifts
 
-  @staticmethod
-  def stopObservingShifts(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    observer : ShiftObserver
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QV4::ESTable::stopObservingShifts(ShiftObserver &observer)':
-    takes a type Python has no way to hand over yet.
+    #  void QV4::ESTable::observeShifts(ShiftObserver &observer)
+    self.uglySide.call(
+        'ritual_ZN3QV47ESTable13observeShiftsERNS0_13ShiftObserverE',
+        self._addressOf(observer),
+    )
+
+  @overload(ShiftObserver)
+  def stopObservingShifts(self, observer: ShiftObserver) -> None:
     """
-    raise NotImplementedError(
-        "'QV4.ESTable.stopObservingShifts' has no cute function yet. Qt's "
-        "'void QV4::ESTable::stopObservingShifts(ShiftObserver &observer)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QV4::ESTable::stopObservingShifts(ShiftObserver
+    &observer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-estable.html#stopObservingShifts
+
+    Parameters
+    ----------
+
+    observer : ShiftObserver
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QV4::ESTable::stopObservingShifts(ShiftObserver &observer)
+    self.uglySide.call(
+        'ritual_ZN3QV47ESTable19stopObservingShiftsERNS0_13ShiftObserverE',
+        self._addressOf(observer),
+    )

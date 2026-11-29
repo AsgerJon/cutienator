@@ -44,13 +44,11 @@ class QModbusResponse(QModbusPdu):
 
   Every function of Qt's QModbusResponse that has a ritual and that Python
   can call so far, 2 names in all: 'minimumDataSize', 'calculateDataSize'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusResponse::QModbusResponse(const QModbusPdu &pdu)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QModbusResponse::~QModbusResponse()': the destructor: Python
     removes its C++ QModbusResponse by it, and has no other use for it.
   - Qt's 'void QModbusResponse::registerDataSizeCalculator(FunctionCode fc,
@@ -136,6 +134,12 @@ class QModbusResponse(QModbusPdu):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusResponse'
 
+  #  What C++ makes a QModbusResponse of, unasked, where a QModbusResponse is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QModbusResponse is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModbusPdu',)
+
   #  A C++ QModbusResponse Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -186,6 +190,27 @@ class QModbusResponse(QModbusPdu):
     #  QModbusResponse::QModbusResponse()
     self._noteCreation(QModbusResponse, lambda: Rituals.call(
         'ritual_ZN15QModbusResponseC1Ev',
+    ))
+
+  @overload(QModbusPdu)
+  def __init__(self, pdu: QModbusPdu) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusResponse::QModbusResponse(const
+    QModbusPdu &pdu)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusresponse.html#QModbusResponse
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QModbusResponse::QModbusResponse(const QModbusPdu &pdu)
+    self._noteCreation(QModbusResponse, lambda: Rituals.call(
+        'ritual_ZN15QModbusResponseC1ERK10QModbusPdu', self._addressOf(pdu),
     ))
 
   @overload(QModbusPdu.FunctionCode)

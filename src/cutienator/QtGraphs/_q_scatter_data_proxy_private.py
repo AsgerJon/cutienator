@@ -23,6 +23,7 @@ from . import QAbstractDataProxyPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtGui import QVector3D
   from . import QAbstract3DAxis, QAbstract3DSeries, QScatterDataProxy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -30,6 +31,7 @@ else:
   #  see 'WAIT'.
   QAbstract3DAxis = WAIT['QtGraphs:QAbstract3DAxis']
   QAbstract3DSeries = WAIT['QtGraphs:QAbstract3DSeries']
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +51,9 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
   -----------
 
   Every function of Qt's QScatterDataProxyPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'q_func', 'removeItems',
-  'isValidValue', 'setSeries'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 5 names in all: 'q_func', 'removeItems',
+  'limitValues', 'isValidValue', 'setSeries'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,10 +83,6 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
   - Qt's 'void QScatterDataProxyPrivate::insertItems(qsizetype index,
     QScatterDataArray &&items)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'void QScatterDataProxyPrivate::limitValues(QVector3D &minValues,
-    QVector3D &maxValues, QAbstract3DAxis *axisX, QAbstract3DAxis *axisY,
-    QAbstract3DAxis *axisZ) const': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -98,9 +96,9 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     is as in C++.
   - Python never removes the C++ QScatterDataProxyPrivate.
   - Each name of Qt's QScatterDataProxyPrivate that has no cute function yet,
-    'addItem', 'addItems', 'insertItem', 'insertItems', 'limitValues',
-    'resetArray', 'resetScaleArray', 'setItem', 'setItems', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'addItem', 'addItems', 'insertItem', 'insertItems', 'resetArray',
+    'resetScaleArray', 'setItem', 'setItems', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +291,67 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
         index, removeCount,
     )
 
+  @overload(
+      QVector3D, QVector3D, QAbstract3DAxis, QAbstract3DAxis,
+      QAbstract3DAxis,
+  )
+  @overload(QVector3D, QVector3D, QAbstract3DAxis, QAbstract3DAxis, NoneType)
+  @overload(QVector3D, QVector3D, QAbstract3DAxis, NoneType, QAbstract3DAxis)
+  @overload(QVector3D, QVector3D, QAbstract3DAxis, NoneType, NoneType)
+  @overload(QVector3D, QVector3D, NoneType, QAbstract3DAxis, QAbstract3DAxis)
+  @overload(QVector3D, QVector3D, NoneType, QAbstract3DAxis, NoneType)
+  @overload(QVector3D, QVector3D, NoneType, NoneType, QAbstract3DAxis)
+  @overload(QVector3D, QVector3D, NoneType, NoneType, NoneType)
+  def limitValues(
+      self,
+      minValues: QVector3D,
+      maxValues: QVector3D,
+      axisX: Optional[QAbstract3DAxis],
+      axisY: Optional[QAbstract3DAxis],
+      axisZ: Optional[QAbstract3DAxis],
+  ) -> None:
+    """
+    Calls Qt's 'void QScatterDataProxyPrivate::limitValues(QVector3D
+    &minValues, QVector3D &maxValues, QAbstract3DAxis *axisX, QAbstract3DAxis
+    *axisY, QAbstract3DAxis *axisZ) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatterdataproxyprivate.html#limitValues
+
+    Parameters
+    ----------
+
+    minValues : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxValues : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    axisX : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    axisY : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    axisZ : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QScatterDataProxyPrivate::limitValues(QVector3D &minValues,
+    #      QVector3D &maxValues, QAbstract3DAxis *axisX, QAbstract3DAxis
+    #      *axisY, QAbstract3DAxis *axisZ) const
+    self.uglySide.call(
+        'ritual_ZNK24QScatterDataProxyPrivate11limitValuesER9QVector3DS1_P1'
+        '5QAbstract3DAxisS3_S3_',
+        self._addressOf(minValues), self._addressOf(maxValues),
+        self._addressOf(axisX), self._addressOf(axisY),
+        self._addressOf(axisZ),
+    )
+
   @staticmethod
   def addItem(*__, **_) -> Never:
     """
@@ -340,21 +399,6 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
         "Qt's 'void QScatterDataProxyPrivate::insertItems(qsizetype index, "
         "QScatterDataArray &&items)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def limitValues(*__, **_) -> Never:
-    """
-    Qt's 'void QScatterDataProxyPrivate::limitValues(QVector3D &minValues,
-    QVector3D &maxValues, QAbstract3DAxis *axisX, QAbstract3DAxis *axisY,
-    QAbstract3DAxis *axisZ) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QScatterDataProxyPrivate.limitValues' has no cute function yet. "
-        "Qt's 'void QScatterDataProxyPrivate::limitValues(QVector3D "
-        "&minValues, QVector3D &maxValues, QAbstract3DAxis *axisX, "
-        "QAbstract3DAxis *axisY, QAbstract3DAxis *axisZ) const': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def resetArray(*__, **_) -> Never:

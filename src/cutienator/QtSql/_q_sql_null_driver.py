@@ -141,7 +141,7 @@ class QSqlNullDriver(QSqlDriver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setOpen(self, a0: bool) -> None:
+  def setOpen(self, open: bool) -> None:
     """
     Calls Qt's 'void QSqlNullDriver::setOpen(bool a0)'.
 
@@ -150,17 +150,17 @@ class QSqlNullDriver(QSqlDriver):
     Parameters
     ----------
 
-    a0 : bool
+    open : bool
       Passed on as it is.
     """
     #  void QSqlNullDriver::setOpen(bool a0)
     ritual = 'ritual_ZN14QSqlNullDriver7setOpenEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullDriver7setOpenEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, open)
 
   @overload(bool)
-  def setOpenError(self, a0: bool) -> None:
+  def setOpenError(self, error: bool) -> None:
     """
     Calls Qt's 'void QSqlNullDriver::setOpenError(bool a0)'.
 
@@ -169,17 +169,17 @@ class QSqlNullDriver(QSqlDriver):
     Parameters
     ----------
 
-    a0 : bool
+    error : bool
       Passed on as it is.
     """
     #  void QSqlNullDriver::setOpenError(bool a0)
     ritual = 'ritual_ZN14QSqlNullDriver12setOpenErrorEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullDriver12setOpenErrorEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, error)
 
   @overload(QSqlError)
-  def setLastError(self, a0: QSqlError) -> None:
+  def setLastError(self, error: QSqlError) -> None:
     """
     Calls Qt's 'void QSqlNullDriver::setLastError(const QSqlError &a0)'.
 
@@ -188,7 +188,7 @@ class QSqlNullDriver(QSqlDriver):
     Parameters
     ----------
 
-    a0 : QSqlError
+    error : QSqlError
       Passed on as a value: Qt reads the C++ QSqlError, which stays Python's
       own.
     """
@@ -196,7 +196,7 @@ class QSqlNullDriver(QSqlDriver):
     ritual = 'ritual_ZN14QSqlNullDriver12setLastErrorERK9QSqlError'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlNullDriver12setLastErrorERK9QSqlError'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(error))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

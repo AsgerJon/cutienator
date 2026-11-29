@@ -222,6 +222,12 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
           'ritual_cast_QQuickSafeArea_QQuickItemChangeListener',
   }
 
+  #  What C++ makes a QQuickSafeArea of, unasked, where a QQuickSafeArea is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickSafeArea is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickSafeArea Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -421,8 +427,8 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
   @overload(NoneType, NoneType)
   def itemTransformChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
+      transformedItem: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickSafeArea::itemTransformChanged(QQuickItem *a0,
@@ -434,11 +440,11 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    transformedItem : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -450,15 +456,17 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
       ritual = (
           'ritual_own_ZN14QQuickSafeArea20itemTransformChangedEP10QQuickIte'
           'mS1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual, self._addressOf(item), self._addressOf(transformedItem),
+    )
 
   @overload(QQuickItem, QQuickGeometryChange, QRectF)
   @overload(NoneType, QQuickGeometryChange, QRectF)
   def itemGeometryChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
-      a2: QRectF,
+      item: Optional[QQuickItem],
+      change: QQuickGeometryChange,
+      oldGeometry: QRectF,
   ) -> None:
     """
     Calls Qt's 'void QQuickSafeArea::itemGeometryChanged(QQuickItem *a0,
@@ -470,15 +478,15 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
-    a2 : QRectF
+    oldGeometry : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
@@ -492,7 +500,9 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
           'ritual_own_ZN14QQuickSafeArea19itemGeometryChangedEP10QQuickItem'
           '20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
-        ritual, self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        ritual,
+        self._addressOf(item), self._valueOf(change),
+        self._valueOf(oldGeometry),
     )
 
   @overload(QQuickItem)

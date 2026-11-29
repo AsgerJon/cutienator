@@ -81,6 +81,12 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTimeLineValue'
 
+  #  What C++ makes a QQuickTimeLineValue of, unasked, where a
+  #  QQuickTimeLineValue is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickTimeLineValue is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('float',)
+
   #  The functions Qt calls itself that QQuickTimeLineValue is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what

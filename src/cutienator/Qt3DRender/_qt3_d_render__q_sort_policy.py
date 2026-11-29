@@ -41,7 +41,7 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
 
   Every function of Qt's Qt3DRender::QSortPolicy that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,17 +57,15 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   - Qt's 'QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const': gives a
     type Python has no way to take yet.
   - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<SortType>
-    &sortTypes)': takes a type Python has no way to hand over yet.
+    &sortTypes)': names 'QList<Qt3DRender::QSortPolicy::SortType>', which has
+    no cute class yet.
   - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
-    &sortTypesInt)': takes a type Python has no way to hand over yet.
+    &sortTypesInt)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
-    QList<SortType> &sortTypes)': takes a type Python has no way to hand over
-    yet.
+    QList<SortType> &sortTypes)': names
+    'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute class yet.
   - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
-    &sortTypes)': takes a type Python has no way to hand over yet.
-  - Qt's 'Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
+    &sortTypes)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func() const':
     takes in Python what 'QSortPolicyPrivate
     *Qt3DRender::QSortPolicy::d_func()' takes.
@@ -248,6 +246,41 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
         self._addressOf(parent),
     ))
 
+  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'])
+  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QSortPolicyPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#QSortPolicy
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QSortPolicyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QSortPolicy::QSortPolicy(QSortPolicyPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QSortPolicy, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Q'
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,17 +324,19 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   def setSortTypes(*__, **_) -> Never:
     """
     - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<SortType>
-      &sortTypes)': takes a type Python has no way to hand over yet.
+      &sortTypes)': names 'QList<Qt3DRender::QSortPolicy::SortType>', which
+      has no cute class yet.
     - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
-      &sortTypesInt)': takes a type Python has no way to hand over yet.
+      &sortTypesInt)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QSortPolicy.setSortTypes' has no cute function yet. "
         "Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const "
-        "QList<SortType> &sortTypes)': takes a type Python has no way to "
-        "hand over yet. Qt's 'void "
-        "Qt3DRender::QSortPolicy::setSortTypes(const QList<int> "
-        "&sortTypesInt)': takes a type Python has no way to hand over yet.")
+        "QList<SortType> &sortTypes)': names "
+        "'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute "
+        "class yet. Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const "
+        "QList<int> &sortTypesInt)': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def sortTypes(*__, **_) -> Never:
@@ -318,18 +353,20 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   def sortTypesChanged(*__, **_) -> Never:
     """
     - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
-      QList<SortType> &sortTypes)': takes a type Python has no way to hand
-      over yet.
+      QList<SortType> &sortTypes)': names
+      'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute class
+      yet.
     - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
-      &sortTypes)': takes a type Python has no way to hand over yet.
+      &sortTypes)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QSortPolicy.sortTypesChanged' has no cute function "
         "yet. Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const "
-        "QList<SortType> &sortTypes)': takes a type Python has no way to "
-        "hand over yet. Qt's 'void "
+        "QList<SortType> &sortTypes)': names "
+        "'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute "
+        "class yet. Qt's 'void "
         "Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int> "
-        "&sortTypes)': takes a type Python has no way to hand over yet.")
+        "&sortTypes)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def sortTypesInt(*__, **_) -> Never:

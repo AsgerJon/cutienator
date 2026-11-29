@@ -65,12 +65,13 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickFlickablePrivate that has a ritual and that
-  Python can call so far, 33 names in all: 'q_func', 'get', 'init', 'flickX',
-  'flickY', 'flickingStarted', 'fixupX', 'fixupY', 'clearTimeline',
-  'updateBeginningEnd', 'isInnermostPressDelay', 'captureDelayedPress',
-  'clearDelayedPress', 'replayDelayedPress', 'setViewportX', 'setViewportY',
-  'overShootDistance', 'itemGeometryChanged', 'draggingStarting',
-  'draggingEnding', 'isViewMoving', 'cancelInteraction', 'addPointerHandler',
+  Python can call so far, 36 names in all: 'q_func', 'get', 'init', 'flickX',
+  'flickY', 'flickingStarted', 'fixupX', 'fixupY', 'fixup',
+  'adjustContentPos', 'resetTimeline', 'clearTimeline', 'updateBeginningEnd',
+  'isInnermostPressDelay', 'captureDelayedPress', 'clearDelayedPress',
+  'replayDelayedPress', 'setViewportX', 'setViewportY', 'overShootDistance',
+  'itemGeometryChanged', 'draggingStarting', 'draggingEnding',
+  'isViewMoving', 'cancelInteraction', 'addPointerHandler',
   'wantsPointerEvent', 'updateVelocity', 'handlePressEvent',
   'handleMoveEvent', 'handleReleaseEvent', 'buttonsAccepted',
   'maybeBeginDrag', 'drag', 'firstPointLocalVelocity', 'computeCurrentTime'.
@@ -86,12 +87,6 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     qreal maxExtent, qreal vSize, QQuickTimeLineCallback::Callback
     fixupCallback, QEvent::Type eventType, qreal velocity)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'void QQuickFlickablePrivate::fixup(AxisData &data, qreal minExtent,
-    qreal maxExtent)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickFlickablePrivate::adjustContentPos(AxisData &data, qreal
-    toPos)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickFlickablePrivate::resetTimeline(AxisData &data)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'void QQuickFlickablePrivate::fixupY_callback(void *a0)': names
     'void', which has no cute class yet.
   - Qt's 'void QQuickFlickablePrivate::fixupX_callback(void *a0)': names
@@ -123,9 +118,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     is as in C++.
   - Python never removes the C++ QQuickFlickablePrivate.
   - Each name of Qt's QQuickFlickablePrivate that has no cute function yet,
-    'adjustContentPos', 'fixup', 'fixupX_callback', 'fixupY_callback',
-    'flick', 'resetTimeline', 'viewportAxisMoved', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'fixupX_callback', 'fixupY_callback', 'flick', 'viewportAxisMoved', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickFlickablePrivate, each a class in here
@@ -407,6 +401,13 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQuickFlickablePrivate::Velocity'
+
+    #  What C++ makes a QQuickFlickablePrivate::Velocity of, unasked, where a
+    #  QQuickFlickablePrivate::Velocity is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQuickFlickablePrivate::Velocity is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QQuickFlickablePrivate',)
 
     #  A C++ QQuickFlickablePrivate::Velocity Python makes is of a C++ class
     #  of ours, in which Python can take functions over. This ritual hands
@@ -898,6 +899,87 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     #  void QQuickFlickablePrivate::fixupY()
     self.uglySide.call('ritual_ZN22QQuickFlickablePrivate6fixupYEv')
 
+  @overload(AxisData, float, float)
+  def fixup(
+      self,
+      data: AxisData,
+      minExtent: float,
+      maxExtent: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickFlickablePrivate::fixup(AxisData &data, qreal
+    minExtent, qreal maxExtent)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickflickableprivate.html#fixup
+
+    Parameters
+    ----------
+
+    data : AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    minExtent : float
+      Passed on as it is.
+
+    maxExtent : float
+      Passed on as it is.
+    """
+    #  void QQuickFlickablePrivate::fixup(AxisData &data, qreal minExtent,
+    #      qreal maxExtent)
+    self.uglySide.call(
+        'ritual_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd',
+        self._addressOf(data), minExtent, maxExtent,
+    )
+
+  @overload(AxisData, float)
+  def adjustContentPos(self, data: AxisData, toPos: float) -> None:
+    """
+    Calls Qt's 'void QQuickFlickablePrivate::adjustContentPos(AxisData &data,
+    qreal toPos)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickflickableprivate.html#adjustContentPos
+
+    Parameters
+    ----------
+
+    data : AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    toPos : float
+      Passed on as it is.
+    """
+    #  void QQuickFlickablePrivate::adjustContentPos(AxisData &data, qreal
+    #      toPos)
+    self.uglySide.call(
+        'ritual_ZN22QQuickFlickablePrivate16adjustContentPosERNS_8AxisDataE'
+        'd',
+        self._addressOf(data), toPos,
+    )
+
+  @overload(AxisData)
+  def resetTimeline(self, data: AxisData) -> None:
+    """
+    Calls Qt's 'void QQuickFlickablePrivate::resetTimeline(AxisData &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickflickableprivate.html#resetTimeline
+
+    Parameters
+    ----------
+
+    data : AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickFlickablePrivate::resetTimeline(AxisData &data)
+    self.uglySide.call(
+        'ritual_ZN22QQuickFlickablePrivate13resetTimelineERNS_8AxisDataE',
+        self._addressOf(data),
+    )
+
   def clearTimeline(self) -> None:
     """
     Calls Qt's 'void QQuickFlickablePrivate::clearTimeline()'.
@@ -983,9 +1065,9 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
   @overload(NoneType, QQuickGeometryChange, QRectF)
   def itemGeometryChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
-      a2: QRectF,
+      item: Optional[QQuickItem],
+      change: QQuickGeometryChange,
+      oldGeom: QRectF,
   ) -> None:
     """
     Calls Qt's 'void QQuickFlickablePrivate::itemGeometryChanged(QQuickItem
@@ -997,15 +1079,15 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
-    a2 : QRectF
+    oldGeom : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
@@ -1019,7 +1101,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
           'ritual_own_ZN22QQuickFlickablePrivate19itemGeometryChangedEP10QQ'
           'uickItem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
-        ritual, self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        ritual,
+        self._addressOf(item), self._valueOf(change), self._valueOf(oldGeom),
     )
 
   def draggingStarting(self) -> None:
@@ -1086,7 +1169,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
 
   @overload(QPointerEvent)
   @overload(NoneType)
-  def wantsPointerEvent(self, a0: Optional[QPointerEvent]) -> bool:
+  def wantsPointerEvent(self, event: Optional[QPointerEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickFlickablePrivate::wantsPointerEvent(const
     QPointerEvent *a0)'.
@@ -1097,7 +1180,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1110,7 +1193,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
       ritual = (
           'ritual_own_ZN22QQuickFlickablePrivate17wantsPointerEventEPK13QPo'
           'interEvent')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   def updateVelocity(self) -> None:
     """
@@ -1124,7 +1207,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
 
   @overload(QPointerEvent)
   @overload(NoneType)
-  def handlePressEvent(self, a0: Optional[QPointerEvent]) -> None:
+  def handlePressEvent(self, event: Optional[QPointerEvent]) -> None:
     """
     Calls Qt's 'void QQuickFlickablePrivate::handlePressEvent(QPointerEvent
     *a0)'.
@@ -1135,7 +1218,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1143,12 +1226,12 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     self.uglySide.call(
         'ritual_ZN22QQuickFlickablePrivate16handlePressEventEP13QPointerEve'
         'nt',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QPointerEvent)
   @overload(NoneType)
-  def handleMoveEvent(self, a0: Optional[QPointerEvent]) -> None:
+  def handleMoveEvent(self, event: Optional[QPointerEvent]) -> None:
     """
     Calls Qt's 'void QQuickFlickablePrivate::handleMoveEvent(QPointerEvent
     *a0)'.
@@ -1159,7 +1242,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1167,12 +1250,12 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     self.uglySide.call(
         'ritual_ZN22QQuickFlickablePrivate15handleMoveEventEP13QPointerEven'
         't',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QPointerEvent)
   @overload(NoneType)
-  def handleReleaseEvent(self, a0: Optional[QPointerEvent]) -> None:
+  def handleReleaseEvent(self, event: Optional[QPointerEvent]) -> None:
     """
     Calls Qt's 'void QQuickFlickablePrivate::handleReleaseEvent(QPointerEvent
     *a0)'.
@@ -1183,7 +1266,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1191,7 +1274,7 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     self.uglySide.call(
         'ritual_ZN22QQuickFlickablePrivate18handleReleaseEventEP13QPointerE'
         'vent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QSinglePointEvent)
@@ -1358,30 +1441,6 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     return QVector2D._cuteOwning(address)
 
   @staticmethod
-  def adjustContentPos(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFlickablePrivate::adjustContentPos(AxisData &data, qreal
-    toPos)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFlickablePrivate.adjustContentPos' has no cute function "
-        "yet. Qt's 'void QQuickFlickablePrivate::adjustContentPos(AxisData "
-        "&data, qreal toPos)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def fixup(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFlickablePrivate::fixup(AxisData &data, qreal minExtent,
-    qreal maxExtent)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFlickablePrivate.fixup' has no cute function yet. Qt's "
-        "'void QQuickFlickablePrivate::fixup(AxisData &data, qreal "
-        "minExtent, qreal maxExtent)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def fixupX_callback(*__, **_) -> Never:
     """
     Qt's 'void QQuickFlickablePrivate::fixupX_callback(void *a0)': names
@@ -1418,17 +1477,6 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
         "QQuickTimeLineCallback::Callback fixupCallback, QEvent::Type "
         "eventType, qreal velocity)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def resetTimeline(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickFlickablePrivate::resetTimeline(AxisData &data)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickFlickablePrivate.resetTimeline' has no cute function yet. "
-        "Qt's 'void QQuickFlickablePrivate::resetTimeline(AxisData &data)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def viewportAxisMoved(*__, **_) -> Never:

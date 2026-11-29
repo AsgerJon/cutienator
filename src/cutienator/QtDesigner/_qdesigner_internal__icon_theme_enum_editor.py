@@ -266,7 +266,7 @@ class IconThemeEnumEditor(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setThemeEnum(self, a0: int) -> None:
+  def setThemeEnum(self, t: int) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::IconThemeEnumEditor::setThemeEnum(int a0)'.
@@ -277,13 +277,13 @@ class IconThemeEnumEditor(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    t : int
       Passed on as it is.
     """
     #  void qdesigner_internal::IconThemeEnumEditor::setThemeEnum(int a0)
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditor12setThemeEnumEi',
-        a0,
+        t,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

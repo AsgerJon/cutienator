@@ -81,6 +81,12 @@ class QFileDialogListView(QListView):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileDialogListView'
 
+  #  What C++ makes a QFileDialogListView of, unasked, where a
+  #  QFileDialogListView is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QFileDialogListView is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  Fallback Variables
 
   #  Private Variables

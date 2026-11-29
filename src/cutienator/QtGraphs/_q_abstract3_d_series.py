@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QGraphsTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QLinearGradient, QQuaternion, QVector3D
@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstract3DSeriesPrivate = WAIT['QtGraphs:QAbstract3DSeriesPrivate']
   QColor = WAIT['QColor']
   QLinearGradient = WAIT['QLinearGradient']
   QQuaternion = WAIT['QQuaternion']
@@ -65,8 +66,8 @@ class QAbstract3DSeries(QObject):
   'baseGradientChanged', 'singleHighlightColorChanged',
   'singleHighlightGradientChanged', 'multiHighlightColorChanged',
   'multiHighlightGradientChanged', 'nameChanged', 'itemLabelChanged',
-  'itemLabelVisibleChanged', 'lightingModeChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'itemLabelVisibleChanged', 'lightingModeChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +81,6 @@ class QAbstract3DSeries(QObject):
     *QAbstract3DSeries::d_func()' takes.
   - Qt's 'void QAbstract3DSeries::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
-  - Qt's 'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QAbstract3DSeries::~QAbstract3DSeries()': the destructor: Python
     never removes a C++ QAbstract3DSeries.
 
@@ -104,9 +103,6 @@ class QAbstract3DSeries(QObject):
   - Qt tells when it has removed the C++ QAbstract3DSeries. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstract3DSeries that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstract3DSeries, each a class in here as in
@@ -928,17 +924,40 @@ class QAbstract3DSeries(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstract3DSeriesPrivate)
+  @overload(QAbstract3DSeriesPrivate, QObject)
+  @overload(QAbstract3DSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QAbstract3DSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstract3dseries.html#QAbstract3DSeries
+
+    Parameters
+    ----------
+
+    d : QAbstract3DSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstract3DSeries.__init__' has no cute function yet. Qt's "
-        "'QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d, "
-        "QObject *parent)': takes a type Python has no way to hand over yet."
-    )
+    #  QAbstract3DSeries::QAbstract3DSeries(QAbstract3DSeriesPrivate &d,
+    #      QObject *parent)
+    self._noteCreation(QAbstract3DSeries, lambda: Rituals.call(
+        'ritual_ZN17QAbstract3DSeriesC1ER24QAbstract3DSeriesPrivateP7QObjec'
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

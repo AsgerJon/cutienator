@@ -323,7 +323,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   @overload(NoneType)
   def createRenderContext(
       self,
-      a0: Optional[QSGContext],
+      sg: Optional[QSGContext],
   ) -> Optional[QSGRenderContext]:
     """
     Calls Qt's 'QSGRenderContext
@@ -335,7 +335,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QSGContext]
+    sg : Optional[QSGContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -355,7 +355,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
       ritual = (
           'ritual_own_ZNK21QSGSoftwareRenderLoop19createRenderContextEP10QS'
           'GContext')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(sg))
     from . import QSGRenderContext
     return QSGRenderContext._cuteAt(address)
 
@@ -578,7 +578,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def handleUpdateRequest(self, a0: Optional[QQuickWindow]) -> None:
+  def handleUpdateRequest(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QSGSoftwareRenderLoop::handleUpdateRequest(QQuickWindow
     *a0)'.
@@ -589,7 +589,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -597,7 +597,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     self.uglySide.call(
         'ritual_ZN21QSGSoftwareRenderLoop19handleUpdateRequestEP12QQuickWin'
         'dow',
-        self._addressOf(a0),
+        self._addressOf(window),
     )
 
   @overload(QQuickWindow)

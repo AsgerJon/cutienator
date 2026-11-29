@@ -43,8 +43,8 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorSpace that has a ritual and that Python can
-  call so far, 24 names in all: 'primaries', 'transferFunction', 'gamma',
-  'description', 'setDescription', 'setTransferFunction',
+  call so far, 25 names in all: 'swap', 'primaries', 'transferFunction',
+  'gamma', 'description', 'setDescription', 'setTransferFunction',
   'withTransferFunction', 'setPrimaries', 'setWhitePoint', 'whitePoint',
   'setPrimaryPoints', 'primaryPoints', 'transformModel', 'colorModel',
   'detach', 'isValid', 'isValidTarget', '__eq__', '__ne__', 'fromIccProfile',
@@ -55,21 +55,21 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QColorSpace::QColorSpace(QPointF whitePoint, const QList<uint16_t>
-    &transferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'QColorSpace::QColorSpace(Primaries primaries, const QList<uint16_t>
-    &transferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
     &redPoint, const QPointF &greenPoint, const QPointF &bluePoint, const
-    QList<uint16_t> &transferFunctionTable)': takes a type Python has no way
-    to hand over yet.
+    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
+    has no cute class yet.
   - Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
     &redPoint, const QPointF &greenPoint, const QPointF &bluePoint, const
     QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'QColorSpace::~QColorSpace()': the destructor: Python removes its
     C++ QColorSpace by it, and has no other use for it.
   - Qt's 'QColorSpace &QColorSpace::operator=(const QColorSpace
@@ -79,24 +79,22 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QColorSpace &QColorSpace::operator=(QColorSpace &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QColorSpace::swap(QColorSpace &colorSpace)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QColorSpace::setTransferFunction(const QList<uint16_t>
-    &transferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'void QColorSpace::setTransferFunctions(const QList<uint16_t>
     &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'QColorSpace QColorSpace::withTransferFunction(const QList<uint16_t>
-    &transferFunctionTable) const': takes a type Python has no way to hand
-    over yet.
+    &transferFunctionTable) const': names 'QList<uint16_t>', which has no
+    cute class yet.
   - Qt's 'QColorSpace QColorSpace::withTransferFunctions(const
     QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable) const': takes a type Python has no way to
-    hand over yet.
+    &blueTransferFunctionTable) const': names 'QList<uint16_t>', which has no
+    cute class yet.
   - Qt's 'QVariant QColorSpace::operator QVariant() const': an operator
     Python has no name for.
 
@@ -118,8 +116,8 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   - A function giving a QColorSpace back gives a copy the ritual made for
     Python, in a new cute QColorSpace.
   - Each name of Qt's QColorSpace that has no cute function yet,
-    'setTransferFunctions', 'swap', 'withTransferFunctions', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setTransferFunctions', 'withTransferFunctions', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorSpace, each a class in here as in C++,
@@ -371,6 +369,12 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColorSpace'
+
+  #  What C++ makes a QColorSpace of, unasked, where a QColorSpace is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QColorSpace is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QColorSpace.NamedColorSpace',)
 
   #  Qt's '~QColorSpace()'. Naming it makes this a value class: Python owns
   #  every C++ QColorSpace behind a cute one, and removes it by this ritual.
@@ -1174,6 +1178,25 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, colorSpace: QColorSpace) -> None:
+    """
+    Calls Qt's 'void QColorSpace::swap(QColorSpace &colorSpace)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#swap
+
+    Parameters
+    ----------
+
+    colorSpace : QColorSpace
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QColorSpace::swap(QColorSpace &colorSpace)
+    self.uglySide.call(
+        'ritual_ZN11QColorSpace4swapERS_', self._addressOf(colorSpace),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QColorSpace::detach()'.
@@ -1189,27 +1212,16 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     Qt's 'void QColorSpace::setTransferFunctions(const QList<uint16_t>
     &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QColorSpace.setTransferFunctions' has no cute function yet. Qt's "
         "'void QColorSpace::setTransferFunctions(const QList<uint16_t> "
         "&redTransferFunctionTable, const QList<uint16_t> "
         "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QColorSpace::swap(QColorSpace &colorSpace)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QColorSpace.swap' has no cute function yet. Qt's 'void "
-        "QColorSpace::swap(QColorSpace &colorSpace)': takes a type Python "
-        "has no way to hand over yet.")
+        "&blueTransferFunctionTable)': names 'QList<uint16_t>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def withTransferFunctions(*__, **_) -> Never:
@@ -1217,13 +1229,13 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     Qt's 'QColorSpace QColorSpace::withTransferFunctions(const
     QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable) const': takes a type Python has no way to
-    hand over yet.
+    &blueTransferFunctionTable) const': names 'QList<uint16_t>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QColorSpace.withTransferFunctions' has no cute function yet. Qt's "
         "'QColorSpace QColorSpace::withTransferFunctions(const "
         "QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t> "
         "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable) const': takes a type Python has no way "
-        "to hand over yet.")
+        "&blueTransferFunctionTable) const': names 'QList<uint16_t>', which "
+        "has no cute class yet.")

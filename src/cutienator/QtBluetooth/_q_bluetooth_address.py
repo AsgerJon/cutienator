@@ -75,7 +75,7 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QDebug, THIS)
-  def streamingOperator(a0: QDebug, address: QBluetoothAddress) -> QDebug:
+  def streamingOperator(debug: QDebug, address: QBluetoothAddress) -> QDebug:
     """
     Calls Qt's 'QDebug QBluetoothAddress::streamingOperator(QDebug a0, const
     QBluetoothAddress &address)'.
@@ -86,7 +86,7 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDebug
+    debug : QDebug
       Passed on as a value: Qt reads the C++ QDebug, which stays Python's
       own.
 
@@ -104,7 +104,7 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #      QBluetoothAddress &address)
     address = Rituals.call(
         'ritual_ZN17QBluetoothAddress17streamingOperatorE6QDebugRKS_',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(address),
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(address),
     )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)

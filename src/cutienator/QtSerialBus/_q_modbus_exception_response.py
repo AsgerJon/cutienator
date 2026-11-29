@@ -32,13 +32,11 @@ class QModbusExceptionResponse(QModbusResponse):
 
   Every function of Qt's QModbusExceptionResponse that has a ritual and that
   Python can call so far, 2 names in all: 'setFunctionCode',
-  'setExceptionCode'. It can be made from Python, in 2 ways; see '__init__'.
+  'setExceptionCode'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
-    &pdu)': takes a type Python has no way to hand over yet.
   - Qt's 'QModbusExceptionResponse::~QModbusExceptionResponse()': the
     destructor: Python removes its C++ QModbusExceptionResponse by it, and
     has no other use for it.
@@ -68,6 +66,12 @@ class QModbusExceptionResponse(QModbusResponse):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusExceptionResponse'
+
+  #  What C++ makes a QModbusExceptionResponse of, unasked, where a
+  #  QModbusExceptionResponse is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QModbusExceptionResponse is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModbusPdu',)
 
   #  A C++ QModbusExceptionResponse Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -167,6 +171,30 @@ class QModbusExceptionResponse(QModbusResponse):
     #  QModbusExceptionResponse::QModbusExceptionResponse()
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.call(
         'ritual_ZN24QModbusExceptionResponseC1Ev',
+    ))
+
+  @overload(QModbusPdu)
+  def __init__(self, pdu: QModbusPdu) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
+    &pdu)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusexceptionresponse.html
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
+    #      &pdu)
+    self._noteCreation(QModbusExceptionResponse, lambda: Rituals.call(
+        'ritual_ZN24QModbusExceptionResponseC1ERK10QModbusPdu',
+        self._addressOf(pdu),
     ))
 
   @overload(QModbusPdu.FunctionCode, QModbusPdu.ExceptionCode)

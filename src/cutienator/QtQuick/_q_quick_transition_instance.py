@@ -217,8 +217,8 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   def animationStateChanged(
       self,
       a0: Optional[QAbstractAnimationJob],
-      a1: QAbstractAnimationJob.State,
-      a2: QAbstractAnimationJob.State,
+      newState: QAbstractAnimationJob.State,
+      State: QAbstractAnimationJob.State,
   ) -> None:
     """
     Calls Qt's 'void
@@ -235,10 +235,10 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QAbstractAnimationJob.State
+    newState : QAbstractAnimationJob.State
       Passed on as its number.
 
-    a2 : QAbstractAnimationJob.State
+    State : QAbstractAnimationJob.State
       Passed on as its number.
     """
     #  void QQuickTransitionInstance::animationStateChanged(
@@ -247,7 +247,8 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
     self.uglySide.call(
         'ritual_ZN24QQuickTransitionInstance21animationStateChangedEP21QAbs'
         'tractAnimationJobNS0_5StateES2_',
-        self._addressOf(a0, 'QAbstractAnimationJob'), a1.value, a2.value,
+        self._addressOf(a0, 'QAbstractAnimationJob'), newState.value,
+        State.value,
     )
 
   def removeStateChangeListener(self) -> None:

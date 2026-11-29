@@ -34,9 +34,9 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPropertyBindingPrivatePtr that has a ritual and
-  that Python can call so far, 8 names in all: 'data', 'get', 'constData',
-  'take', 'destroyAndFreeMemory', '__bool__', '__eq__', '__ne__'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 9 names in all: 'data', 'get', 'constData',
+  'take', 'destroyAndFreeMemory', '__bool__', 'swap', '__eq__', '__ne__'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,16 +71,18 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'bool QPropertyBindingPrivatePtr::operator!() const': an operator
     Python has no name for.
-  - Qt's 'void QPropertyBindingPrivatePtr::swap(QPropertyBindingPrivatePtr
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'bool operator==(const QPropertyBindingPrivatePtr &lhs, T *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QPropertyBindingPrivatePtr::T *const', which has no cute
+    class yet.
   - Qt's 'bool operator!=(const QPropertyBindingPrivatePtr &lhs, T *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QPropertyBindingPrivatePtr::T *const', which has no cute
+    class yet.
   - Qt's 'bool operator==(T *const &lhs, const QPropertyBindingPrivatePtr
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QPropertyBindingPrivatePtr::T *const', which has no cute
+    class yet.
   - Qt's 'bool operator!=(T *const &lhs, const QPropertyBindingPrivatePtr
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'QPropertyBindingPrivatePtr::T *const', which has no cute
+    class yet.
   - Qt's 'bool operator==(const QPropertyBindingPrivatePtr &lhs, const
     std::nullptr_t &rhs)': an operator Python has no name for.
   - Qt's 'bool operator!=(const QPropertyBindingPrivatePtr &lhs, const
@@ -103,8 +105,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   - A function giving a QPropertyBindingPrivatePtr back gives a copy the
     ritual made for Python, in a new cute QPropertyBindingPrivatePtr.
   - Each name of Qt's QPropertyBindingPrivatePtr that has no cute function
-    yet, 'reset', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'reset', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,6 +378,29 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QPropertyBindingPrivatePtr20destroyAndFreeMemoryEv',
     )
 
+  @overload(THIS)
+  def swap(self, other: QPropertyBindingPrivatePtr) -> None:
+    """
+    Calls Qt's 'void
+    QPropertyBindingPrivatePtr::swap(QPropertyBindingPrivatePtr &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingprivateptr.html#swap
+
+    Parameters
+    ----------
+
+    other : QPropertyBindingPrivatePtr
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPropertyBindingPrivatePtr::swap(QPropertyBindingPrivatePtr
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN26QPropertyBindingPrivatePtr4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def reset(*__, **_) -> Never:
     """
@@ -386,14 +411,3 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
         "'QPropertyBindingPrivatePtr.reset' has no cute function yet. Qt's "
         "'void QPropertyBindingPrivatePtr::reset(T *ptr)': names "
         "'QPropertyBindingPrivatePtr::T', which has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPropertyBindingPrivatePtr::swap(QPropertyBindingPrivatePtr
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPropertyBindingPrivatePtr.swap' has no cute function yet. Qt's "
-        "'void QPropertyBindingPrivatePtr::swap(QPropertyBindingPrivatePtr "
-        "&other)': takes a type Python has no way to hand over yet.")

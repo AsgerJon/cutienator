@@ -24,7 +24,7 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QAbstractSeries, QBarCategoryAxis, QBoxPlotSeries
   from . import QBoxSet, QLegend, QLegendMarker
@@ -37,6 +37,7 @@ else:
   QBarCategoryAxis = WAIT['QtCharts:QBarCategoryAxis']
   QBoxPlotSeries = WAIT['QBoxPlotSeries']
   QBoxSet = WAIT['QBoxSet']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
 
@@ -58,14 +59,14 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QBoxPlotSeriesPrivate that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'tr',
+  Python can call so far, 28 names in all: 'metaObject', 'tr',
   'initializeGraphics', 'initializeDomain', 'initializeAxes',
-  'initializeTheme', 'createLegendMarkers', 'defaultAxisType',
-  'createDefaultAxis', 'append', 'remove', 'insert', 'boxSetAt', 'max',
-  'min', 'populateCategories', 'updated', 'clicked', 'pressed', 'released',
-  'doubleClicked', 'updatedBoxes', 'updatedLayout', 'restructuredBoxes',
-  'handleSeriesChange', 'handleSeriesRemove', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'initializeAnimations', 'initializeTheme', 'createLegendMarkers',
+  'defaultAxisType', 'createDefaultAxis', 'append', 'remove', 'insert',
+  'boxSetAt', 'max', 'min', 'populateCategories', 'updated', 'clicked',
+  'pressed', 'released', 'doubleClicked', 'updatedBoxes', 'updatedLayout',
+  'restructuredBoxes', 'handleSeriesChange', 'handleSeriesRemove', 'q_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,10 +77,6 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QBoxPlotSeriesPrivate::~QBoxPlotSeriesPrivate()': the destructor:
     Python never removes a C++ QBoxPlotSeriesPrivate.
-  - Qt's 'void
-    QBoxPlotSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QBoxPlotSeries *QBoxPlotSeriesPrivate::q_func() const': takes
     in Python what 'QBoxPlotSeries *QBoxPlotSeriesPrivate::q_func()' takes.
 
@@ -158,6 +155,12 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBoxPlotSeriesPrivate'
+
+  #  What C++ makes a QBoxPlotSeriesPrivate of, unasked, where a
+  #  QBoxPlotSeriesPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QBoxPlotSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBoxPlotSeries',)
 
   #  A C++ QBoxPlotSeriesPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -390,6 +393,42 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QBoxPlotSeriesPrivate14initializeAxesEv'
     self.uglySide.call(ritual)
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QBoxPlotSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qboxplotseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBoxPlotSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN21QBoxPlotSeriesPrivate20initializeAnimationsE6QFlagsIN6Q'
+        'Chart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(int, ChartTheme)
   @overload(int, NoneType)

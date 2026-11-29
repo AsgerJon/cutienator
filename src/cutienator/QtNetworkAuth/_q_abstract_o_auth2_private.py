@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDateTime, QLatin1String, QObject, QUrl, QVariant
+  from ..QtNetwork import QNetworkRequest
   from . import QAbstractOAuth2
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +33,7 @@ else:
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
   QLatin1String = WAIT['QLatin1String']
+  QNetworkRequest = WAIT['QNetworkRequest']
   QObject = WAIT['QObject']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
@@ -54,12 +56,13 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   -----------
 
   Every function of Qt's QAbstractOAuth2Private that has a ritual and that
-  Python can call so far, 12 names in all: 'q_func', 'setExpiresAt',
+  Python can call so far, 13 names in all: 'q_func', 'setExpiresAt',
   'generateRandomState', 'generateNonce', 'authorizationShouldIncludeNonce',
   'setIdToken', '_q_tokenRequestFailed', 'handleRfcErrorResponseIfPresent',
   'createRefreshRequestAndBody', 'logAuthorizationStageWarning',
-  'logTokenStageWarning', 'verifyThreadAffinity'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'logTokenStageWarning', 'callNetworkRequestModifier',
+  'verifyThreadAffinity'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,22 +72,18 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     takes.
   - Qt's 'QAbstractOAuth2Private::QAbstractOAuth2Private(const
     std::pair<QString, QString> &clientCredentials, const QUrl
-    &authorizationUrl, QNetworkAccessManager *manager)': takes a type Python
-    has no way to hand over yet.
+    &authorizationUrl, QNetworkAccessManager *manager)': names
+    'std::pair<QString, QString>', which has no cute class yet.
   - Qt's 'QAbstractOAuth2Private::~QAbstractOAuth2Private()': the destructor:
     Python never removes a C++ QAbstractOAuth2Private.
   - Qt's 'void QAbstractOAuth2Private::setGrantedScopeTokens(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
   - Qt's 'QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
-    &scopeTokens)': takes a type Python has no way to hand over yet.
+    &scopeTokens)': names 'QSet<QByteArray>', which has no cute class yet.
   - Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl url,
     const QVariantMap *parameters)': names 'QVariantMap', which has no cute
     class yet.
-  - Qt's 'void
-    QAbstractOAuth2Private::callNetworkRequestModifier(QNetworkRequest
-    &request, QAbstractOAuth::Stage stage)': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
@@ -105,12 +104,11 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     is as in C++.
   - Python never removes the C++ QAbstractOAuth2Private.
   - Each name of Qt's QAbstractOAuth2Private that has no cute function yet,
-    '__init__', '_q_tokenRequestFinished', 'callNetworkRequestModifier',
-    'checkRequestedScopeTokenValid', 'checkRequestedScopeTokensValid',
-    'createRequest', 'initializeRefreshHandling', 'joinedScope',
-    'setGrantedScopeTokens', 'splitScope', 'updateRefreshTimer',
-    'warnOnInvalidScopeToken', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', '_q_tokenRequestFinished', 'checkRequestedScopeTokenValid',
+    'checkRequestedScopeTokensValid', 'createRequest',
+    'initializeRefreshHandling', 'joinedScope', 'setGrantedScopeTokens',
+    'splitScope', 'updateRefreshTimer', 'warnOnInvalidScopeToken', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractOAuth2Private, each a class in
@@ -446,15 +444,15 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     """
     Qt's 'QAbstractOAuth2Private::QAbstractOAuth2Private(const
     std::pair<QString, QString> &clientCredentials, const QUrl
-    &authorizationUrl, QNetworkAccessManager *manager)': takes a type Python
-    has no way to hand over yet.
+    &authorizationUrl, QNetworkAccessManager *manager)': names
+    'std::pair<QString, QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2Private.__init__' has no cute function yet. Qt's "
         "'QAbstractOAuth2Private::QAbstractOAuth2Private(const "
         "std::pair<QString, QString> &clientCredentials, const QUrl "
-        "&authorizationUrl, QNetworkAccessManager *manager)': takes a type "
-        "Python has no way to hand over yet.")
+        "&authorizationUrl, QNetworkAccessManager *manager)': names "
+        "'std::pair<QString, QString>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -669,6 +667,39 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
         self._valueOf(message),
     )
 
+  @overload(QNetworkRequest, QAbstractOAuth.Stage)
+  def callNetworkRequestModifier(
+      self,
+      request: QNetworkRequest,
+      stage: QAbstractOAuth.Stage,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractOAuth2Private::callNetworkRequestModifier(QNetworkRequest
+    &request, QAbstractOAuth::Stage stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2private.html
+
+    Parameters
+    ----------
+
+    request : QNetworkRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    stage : QAbstractOAuth.Stage
+      Passed on as its number.
+    """
+    #  void
+    #      QAbstractOAuth2Private::callNetworkRequestModifier(QNetworkRequest
+    #      &request, QAbstractOAuth::Stage stage)
+    self.uglySide.call(
+        'ritual_ZN22QAbstractOAuth2Private26callNetworkRequestModifierER15Q'
+        'NetworkRequestN14QAbstractOAuth5StageE',
+        self._addressOf(request), stage.value,
+    )
+
   @overload(QObject)
   @overload(NoneType)
   def verifyThreadAffinity(self, contextObject: Optional[QObject]) -> bool:
@@ -710,21 +741,6 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
         "'QAbstractOAuth2Private::warnOnInvalidScopeToken(QStringView)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def callNetworkRequestModifier(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractOAuth2Private::callNetworkRequestModifier(QNetworkRequest
-    &request, QAbstractOAuth::Stage stage)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2Private.callNetworkRequestModifier' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractOAuth2Private::callNetworkRequestModifier(QNetworkRequest "
-        "&request, QAbstractOAuth::Stage stage)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def checkRequestedScopeTokenValid(*__, **_) -> Never:
@@ -794,27 +810,27 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   def joinedScope(*__, **_) -> Never:
     """
     Qt's 'QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
-    &scopeTokens)': takes a type Python has no way to hand over yet.
+    &scopeTokens)': names 'QSet<QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2Private.joinedScope' has no cute function yet. "
         "Qt's 'QString QAbstractOAuth2Private::joinedScope(const "
-        "QSet<QByteArray> &scopeTokens)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSet<QByteArray> &scopeTokens)': names 'QSet<QByteArray>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setGrantedScopeTokens(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth2Private::setGrantedScopeTokens(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2Private.setGrantedScopeTokens' has no cute "
         "function yet. Qt's 'void "
         "QAbstractOAuth2Private::setGrantedScopeTokens(const "
-        "QSet<QByteArray> &tokens)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def splitScope(*__, **_) -> Never:

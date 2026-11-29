@@ -12,6 +12,7 @@ QQmlCustomParser binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..QtCore import QHash, QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QQmlError, QQmlTypeLoader
@@ -40,9 +41,9 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlCustomParser that has a ritual and that Python
-  can call so far, 6 names in all: 'clearErrors', 'flags', 'errors', 'error',
-  'resolveType', 'typeLoader'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  can call so far, 7 names in all: 'clearErrors', 'flags', 'errors', 'error',
+  'evaluateEnum', 'resolveType', 'typeLoader'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,14 +52,14 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     never removes a C++ QQmlCustomParser.
   - Qt's 'void QQmlCustomParser::verifyBindings(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &a0, const QList<const
-    QV4::CompiledData::Binding *> &a1)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *> &a1)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void QQmlCustomParser::applyBindings(QObject *a0, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const QList<const
-    QV4::CompiledData::Binding *> &a2)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'int QQmlCustomParser::evaluateEnum(const QString &a0, bool *ok)
-    const': takes a number to change where it is.
+    QV4::CompiledData::Binding *> &a2)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -79,8 +80,8 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlCustomParser.
   - Each name of Qt's QQmlCustomParser that has no cute function yet,
-    '__init__', 'applyBindings', 'evaluateEnum', 'verifyBindings', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'applyBindings', 'verifyBindings', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlCustomParser, each a class in here as in
@@ -174,7 +175,35 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     return QList[QQmlError]._cuteOwning(address)
 
   @overload(str)
-  def resolveType(self, a0: str) -> Optional[QMetaObject]:
+  def evaluateEnum(self, script: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QQmlCustomParser::evaluateEnum(const QString &a0, bool
+    *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlcustomparser.html#evaluateEnum
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QQmlCustomParser::evaluateEnum(const QString &a0, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK16QQmlCustomParser12evaluateEnumERK7QStringPb',
+        script, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def resolveType(self, name: str) -> Optional[QMetaObject]:
     """
     Calls Qt's 'const QMetaObject *QQmlCustomParser::resolveType(const
     QString &a0) const'.
@@ -184,7 +213,7 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -197,7 +226,7 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     #  const QMetaObject *QQmlCustomParser::resolveType(const QString &a0)
     #      const
     address = self.uglySide.call(
-        'ritual_ZNK16QQmlCustomParser11resolveTypeERK7QString', a0,
+        'ritual_ZNK16QQmlCustomParser11resolveTypeERK7QString', name,
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
@@ -382,41 +411,34 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlCustomParser::applyBindings(QObject *a0, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const QList<const
-    QV4::CompiledData::Binding *> &a2)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *> &a2)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlCustomParser.applyBindings' has no cute function yet. Qt's "
         "'void QQmlCustomParser::applyBindings(QObject *a0, const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const "
-        "QList<const QV4::CompiledData::Binding *> &a2)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def evaluateEnum(*__, **_) -> Never:
-    """
-    Qt's 'int QQmlCustomParser::evaluateEnum(const QString &a0, bool *ok)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlCustomParser.evaluateEnum' has no cute function yet. Qt's "
-        "'int QQmlCustomParser::evaluateEnum(const QString &a0, bool *ok) "
-        "const': takes a number to change where it is.")
+        "QList<const QV4::CompiledData::Binding *> &a2)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def verifyBindings(*__, **_) -> Never:
     """
     Qt's 'void QQmlCustomParser::verifyBindings(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &a0, const QList<const
-    QV4::CompiledData::Binding *> &a1)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *> &a1)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlCustomParser.verifyBindings' has no cute function yet. Qt's "
         "'void QQmlCustomParser::verifyBindings(const "
         "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &a0, const "
-        "QList<const QV4::CompiledData::Binding *> &a1)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<const QV4::CompiledData::Binding *> &a1)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")
 
 
 #  Qt's 'QHash<int, QQmlCustomParser *>': the QHash from a number to

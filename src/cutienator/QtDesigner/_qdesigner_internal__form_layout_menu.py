@@ -66,8 +66,9 @@ class FormLayoutMenu(QObject):
     qdesigner_internal::FormLayoutMenu::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &actions)': takes a type
-    Python has no way to hand over yet.
+    QDesignerFormWindowInterface *fw, ActionList &actions)': names
+    'qdesigner_internal::FormLayoutMenu::ActionList', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -307,12 +308,14 @@ class FormLayoutMenu(QObject):
   def populate(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &actions)': takes a type
-    Python has no way to hand over yet.
+    QDesignerFormWindowInterface *fw, ActionList &actions)': names
+    'qdesigner_internal::FormLayoutMenu::ActionList', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.FormLayoutMenu.populate' has no cute function "
         "yet. Qt's 'void "
         "qdesigner_internal::FormLayoutMenu::populate(QWidget *w, "
-        "QDesignerFormWindowInterface *fw, ActionList &actions)': takes a "
-        "type Python has no way to hand over yet.")
+        "QDesignerFormWindowInterface *fw, ActionList &actions)': names "
+        "'qdesigner_internal::FormLayoutMenu::ActionList', which has no "
+        "cute class yet.")

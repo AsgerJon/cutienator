@@ -23,7 +23,7 @@ from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLatin1String, QObject
 else:
@@ -51,7 +51,7 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectFactory that has a ritual and that
-  Python can call so far, 3 names in all: 'availableFactories',
+  Python can call so far, 4 names in all: 'swap', 'availableFactories',
   'createAspect', 'aspectName'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -66,8 +66,6 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QAspectFactory &Qt3DCore::QAspectFactory::operator=(QAspectFactory
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void Qt3DCore::QAspectFactory::swap(QAspectFactory &other)': takes
-    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -81,9 +79,6 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DCore::QAspectFactory back gives a copy the ritual
     made for Python, in a new cute Qt3DCore::QAspectFactory.
-  - Each name of Qt's Qt3DCore::QAspectFactory that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,13 +283,22 @@ class QAspectFactory(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QAspectFactory) -> None:
     """
-    Qt's 'void Qt3DCore::QAspectFactory::swap(QAspectFactory &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void Qt3DCore::QAspectFactory::swap(QAspectFactory &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qaspectfactory.html#swap
+
+    Parameters
+    ----------
+
+    other : QAspectFactory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectFactory.swap' has no cute function yet. Qt's "
-        "'void Qt3DCore::QAspectFactory::swap(QAspectFactory &other)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void Qt3DCore::QAspectFactory::swap(QAspectFactory &other)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore14QAspectFactory4swapERS0_',
+        self._addressOf(other),
+    )

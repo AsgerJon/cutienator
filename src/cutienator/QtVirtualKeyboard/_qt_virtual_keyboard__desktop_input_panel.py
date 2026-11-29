@@ -454,7 +454,7 @@ class DesktopInputPanel(QtVirtualKeyboard.AppInputPanel):
 
   @overload(QScreen)
   @overload(NoneType)
-  def screenChanged(self, a0: Optional[QScreen]) -> None:
+  def screenChanged(self, screen: Optional[QScreen]) -> None:
     """
     Calls Qt's 'void
     QtVirtualKeyboard::DesktopInputPanel::screenChanged(QScreen *a0)'.
@@ -465,7 +465,7 @@ class DesktopInputPanel(QtVirtualKeyboard.AppInputPanel):
     Parameters
     ----------
 
-    a0 : Optional[QScreen]
+    screen : Optional[QScreen]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -473,7 +473,7 @@ class DesktopInputPanel(QtVirtualKeyboard.AppInputPanel):
     self.uglySide.call(
         'ritual_ZN17QtVirtualKeyboard17DesktopInputPanel13screenChangedEP7Q'
         'Screen',
-        self._addressOf(a0),
+        self._addressOf(screen),
     )
 
   def updateInputRegion(self) -> None:

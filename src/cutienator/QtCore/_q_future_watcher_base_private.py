@@ -49,7 +49,7 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   -----------
 
   Every function of Qt's QFutureWatcherBasePrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'q_func',
+  Python can call so far, 4 names in all: 'q_func', 'postCallOutEvent',
   'callOutInterfaceDisconnected', 'sendCallOutEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
@@ -59,9 +59,6 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   - Qt's 'const QFutureWatcherBase *QFutureWatcherBasePrivate::q_func()
     const': takes in Python what 'QFutureWatcherBase
     *QFutureWatcherBasePrivate::q_func()' takes.
-  - Qt's 'void QFutureWatcherBasePrivate::postCallOutEvent(const
-    QFutureCallOutEvent &callOutEvent)': takes a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -196,6 +193,30 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
     )
     from . import QFutureWatcherBase
     return QFutureWatcherBase._cuteAt(address)
+
+  @overload(QFutureCallOutEvent)
+  def postCallOutEvent(self, callOutEvent: QFutureCallOutEvent) -> None:
+    """
+    Calls Qt's 'void QFutureWatcherBasePrivate::postCallOutEvent(const
+    QFutureCallOutEvent &callOutEvent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfuturewatcherbaseprivate.html#postCallOutEvent
+
+    Parameters
+    ----------
+
+    callOutEvent : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFutureWatcherBasePrivate::postCallOutEvent(const
+    #      QFutureCallOutEvent &callOutEvent)
+    self.uglySide.call(
+        'ritual_ZN25QFutureWatcherBasePrivate16postCallOutEventERK19QFuture'
+        'CallOutEvent',
+        self._addressOf(callOutEvent),
+    )
 
   def callOutInterfaceDisconnected(self) -> None:
     """

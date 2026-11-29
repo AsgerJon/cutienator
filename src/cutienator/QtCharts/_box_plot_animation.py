@@ -21,15 +21,17 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
-  from . import BoxWhiskers, ChartAnimation
+  from ..QtCore import QEasingCurve, QMetaObject
+  from . import BoxPlotChartItem, BoxWhiskers, ChartAnimation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  BoxPlotChartItem = WAIT['BoxPlotChartItem']
   BoxWhiskers = WAIT['BoxWhiskers']
+  QEasingCurve = WAIT['QEasingCurve']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,8 +52,7 @@ class BoxPlotAnimation(QObject):
   Every function of Qt's BoxPlotAnimation that has a ritual and that Python
   can call so far, 8 names in all: 'metaObject', 'tr', 'addBox',
   'boxAnimation', 'boxChangeAnimation', 'setAnimationStart', 'stopAll',
-  'removeBoxAnimation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'removeBoxAnimation'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +61,6 @@ class BoxPlotAnimation(QObject):
     own inner workings.
   - Qt's 'int BoxPlotAnimation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int
-    duration, QEasingCurve &curve)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'BoxPlotAnimation::~BoxPlotAnimation()': the destructor: Python
     never removes a C++ BoxPlotAnimation.
 
@@ -85,9 +83,6 @@ class BoxPlotAnimation(QObject):
   - Qt tells when it has removed the C++ BoxPlotAnimation. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's BoxPlotAnimation that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,18 +215,42 @@ class BoxPlotAnimation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(BoxPlotChartItem, int, QEasingCurve)
+  @overload(NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      item: Optional[BoxPlotChartItem],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int
-    duration, QEasingCurve &curve)': takes a type Python has no way to hand
-    over yet.
+    Notes what was given, for Qt's
+    'BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int duration,
+    QEasingCurve &curve)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/boxplotanimation.html#BoxPlotAnimation
+
+    Parameters
+    ----------
+
+    item : Optional[BoxPlotChartItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'BoxPlotAnimation.__init__' has no cute function yet. Qt's "
-        "'BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int "
-        "duration, QEasingCurve &curve)': takes a type Python has no way to "
-        "hand over yet.")
+    #  BoxPlotAnimation::BoxPlotAnimation(BoxPlotChartItem *item, int
+    #      duration, QEasingCurve &curve)
+    self._noteCreation(BoxPlotAnimation, lambda: Rituals.call(
+        'ritual_ZN16BoxPlotAnimationC1EP16BoxPlotChartItemiR12QEasingCurve',
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

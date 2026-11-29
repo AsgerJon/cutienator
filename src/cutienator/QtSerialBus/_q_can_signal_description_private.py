@@ -58,7 +58,8 @@ class QCanSignalDescriptionPrivate(QSharedData):
 
   - Qt's 'bool QCanSignalDescriptionPrivate::muxValueInRange(const QVariant
     &value, const QCanSignalDescription::MultiplexValues &ranges) const':
-    takes a type Python has no way to hand over yet.
+    names 'QCanSignalDescription::MultiplexValues', which has no cute class
+    yet.
   - Qt's 'QCanSignalDescriptionPrivate::~QCanSignalDescriptionPrivate()': the
     destructor: Python removes its C++ QCanSignalDescriptionPrivate by it,
     and has no other use for it.
@@ -197,11 +198,13 @@ class QCanSignalDescriptionPrivate(QSharedData):
     """
     Qt's 'bool QCanSignalDescriptionPrivate::muxValueInRange(const QVariant
     &value, const QCanSignalDescription::MultiplexValues &ranges) const':
-    takes a type Python has no way to hand over yet.
+    names 'QCanSignalDescription::MultiplexValues', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QCanSignalDescriptionPrivate.muxValueInRange' has no cute "
         "function yet. Qt's 'bool "
         "QCanSignalDescriptionPrivate::muxValueInRange(const QVariant "
         "&value, const QCanSignalDescription::MultiplexValues &ranges) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QCanSignalDescription::MultiplexValues', which has "
+        "no cute class yet.")

@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from ..QtGui import QColor
   from ..QtQml import QJSValue
@@ -42,10 +40,10 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphsLine that has a ritual and that Python can
-  call so far, 14 names in all: 'create', 'mainColor', 'setMainColor',
-  'subColor', 'setSubColor', 'mainWidth', 'setMainWidth', 'subWidth',
-  'setSubWidth', 'labelTextColor', 'setLabelTextColor', 'detach', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 15 names in all: 'create', 'swap', 'mainColor',
+  'setMainColor', 'subColor', 'setSubColor', 'mainWidth', 'setMainWidth',
+  'subWidth', 'setSubWidth', 'labelTextColor', 'setLabelTextColor', 'detach',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +54,6 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
     C++ QGraphsLine by it, and has no other use for it.
   - Qt's 'QGraphsLine &QGraphsLine::operator=(const QGraphsLine &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGraphsLine::swap(QGraphsLine &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QGraphsLine &QGraphsLine::operator=(QGraphsLine &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGraphsLine::operator QVariant() const': an operator
@@ -80,9 +76,6 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGraphsLine back gives a copy the ritual made for
     Python, in a new cute QGraphsLine.
-  - Each name of Qt's QGraphsLine that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,6 +425,25 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QGraphsLine) -> None:
+    """
+    Calls Qt's 'void QGraphsLine::swap(QGraphsLine &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphsline.html#swap
+
+    Parameters
+    ----------
+
+    other : QGraphsLine
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGraphsLine::swap(QGraphsLine &other)
+    self.uglySide.call(
+        'ritual_ZN11QGraphsLine4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QGraphsLine::detach()'.
@@ -440,14 +452,3 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
     """
     #  void QGraphsLine::detach()
     self.uglySide.call('ritual_ZN11QGraphsLine6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphsLine::swap(QGraphsLine &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGraphsLine.swap' has no cute function yet. Qt's 'void "
-        "QGraphsLine::swap(QGraphsLine &other)': takes a type Python has no "
-        "way to hand over yet.")

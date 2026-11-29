@@ -17,8 +17,6 @@ from ..occult import Rituals
 from . import QRegularExpression
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QRegularExpressionMatch
 
 
@@ -36,9 +34,9 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegularExpressionMatchIterator that has a ritual
-  and that Python can call so far, 7 names in all: 'isValid', 'hasNext',
-  'next', 'peekNext', 'regularExpression', 'matchType', 'matchOptions'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  and that Python can call so far, 8 names in all: 'swap', 'isValid',
+  'hasNext', 'next', 'peekNext', 'regularExpression', 'matchType',
+  'matchOptions'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +56,9 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     &QRegularExpressionMatchIterator::operator=(
     QRegularExpressionMatchIterator &&iterator)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'void
-    QRegularExpressionMatchIterator::swap(QRegularExpressionMatchIterator
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QRegularExpressionMatchIterator::QRegularExpressionMatchIterator(
-    QRegularExpressionMatchIteratorPrivate &dd)': takes a type Python has no
-    way to hand over yet.
+    QRegularExpressionMatchIteratorPrivate &dd)': names
+    'QRegularExpressionMatchIteratorPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -77,9 +72,6 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRegularExpressionMatchIterator back gives a copy the
     ritual made for Python, in a new cute QRegularExpressionMatchIterator.
-  - Each name of Qt's QRegularExpressionMatchIterator that has no cute
-    function yet, 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +290,30 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QRegularExpressionMatchIterator) -> None:
+    """
+    Calls Qt's 'void
+    QRegularExpressionMatchIterator::swap(QRegularExpressionMatchIterator
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qregularexpressionmatchiterator.html#swap
+
+    Parameters
+    ----------
+
+    other : QRegularExpressionMatchIterator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QRegularExpressionMatchIterator::swap(
+    #      QRegularExpressionMatchIterator &other)
+    self.uglySide.call(
+        'ritual_ZN31QRegularExpressionMatchIterator4swapERS_',
+        self._addressOf(other),
+    )
+
   def next(self) -> QRegularExpressionMatch:
     """
     Calls Qt's 'QRegularExpressionMatch
@@ -319,16 +335,3 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     )
     from . import QRegularExpressionMatch
     return QRegularExpressionMatch._cuteOwning(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRegularExpressionMatchIterator::swap(QRegularExpressionMatchIterator
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRegularExpressionMatchIterator.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QRegularExpressionMatchIterator::swap(QRegularExpressionMatchIterat"
-        "or &other)': takes a type Python has no way to hand over yet.")

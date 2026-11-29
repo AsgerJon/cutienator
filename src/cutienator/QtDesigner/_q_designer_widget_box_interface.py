@@ -171,6 +171,13 @@ class QDesignerWidgetBoxInterface(QWidget):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDesignerWidgetBoxInterface::Category'
 
+    #  What C++ makes a QDesignerWidgetBoxInterface::Category of, unasked,
+    #  where a QDesignerWidgetBoxInterface::Category is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QDesignerWidgetBoxInterface::Category is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('str',)
+
     #  Qt's '~QDesignerWidgetBoxInterface::Category()'. Naming it makes this
     #  a value class: Python owns every C++
     #  QDesignerWidgetBoxInterface::Category behind a cute one, and removes
@@ -488,6 +495,13 @@ class QDesignerWidgetBoxInterface(QWidget):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDesignerWidgetBoxInterface::Widget'
+
+    #  What C++ makes a QDesignerWidgetBoxInterface::Widget of, unasked,
+    #  where a QDesignerWidgetBoxInterface::Widget is taken: the one argument
+    #  of each constructor Qt does not declare 'explicit'. A call given one
+    #  of these where a QDesignerWidgetBoxInterface::Widget is taken makes
+    #  one of it; see 'CuteSpace'.
+    __implicit_from__ = ('str',)
 
     #  Qt's '~QDesignerWidgetBoxInterface::Widget()'. Naming it makes this a
     #  value class: Python owns every C++ QDesignerWidgetBoxInterface::Widget

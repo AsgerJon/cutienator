@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,7 +45,7 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlMetaObjectPointer that has a ritual and that
   Python can call so far, 4 names in all: 'setSharedOnce', 'metaObject',
-  'isShared', 'isNull'. It can be made from Python, in 2 ways; see
+  'isShared', 'isNull'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -52,9 +53,6 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlMetaObjectPointer::~QQmlMetaObjectPointer()': the destructor:
     Python never removes a C++ QQmlMetaObjectPointer.
-  - Qt's 'QQmlMetaObjectPointer::QQmlMetaObjectPointer(const
-    QQmlMetaObjectPointer &other)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -216,6 +214,29 @@ class QQmlMetaObjectPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.call(
         'ritual_ZN21QQmlMetaObjectPointerC1EPK11QMetaObject',
         self._addressOf(staticMetaObject, 'QMetaObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlMetaObjectPointer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlMetaObjectPointer::QQmlMetaObjectPointer(const QQmlMetaObjectPointer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetaobjectpointer.html#QQmlMetaObjectPointer
+
+    Parameters
+    ----------
+
+    other : QQmlMetaObjectPointer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQmlMetaObjectPointer::QQmlMetaObjectPointer(const
+    #      QQmlMetaObjectPointer &other)
+    self._noteCreation(QQmlMetaObjectPointer, lambda: Rituals.call(
+        'ritual_ZN21QQmlMetaObjectPointerC1ERKS_', self._addressOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

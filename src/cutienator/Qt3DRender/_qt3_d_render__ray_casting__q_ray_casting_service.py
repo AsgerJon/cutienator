@@ -46,7 +46,7 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
 
   Every function of Qt's Qt3DRender::RayCasting::QRayCastingService that has
   a ritual and that Python can call so far, 3 names in all: 'query',
-  'fetchResult', 'd_func'. It can be made from Python, in 1 way; see
+  'fetchResult', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -55,9 +55,6 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
   - Qt's 'QList<QCollisionQueryResult>
     Qt3DRender::RayCasting::QRayCastingService::fetchAllResults() const':
     gives a type Python has no way to take yet.
-  - Qt's 'Qt3DRender::RayCasting::QRayCastingService::QRayCastingService(
-    QRayCastingServicePrivate &dd)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QRayCastingServicePrivate
     *Qt3DRender::RayCasting::QRayCastingService::d_func() const': takes in
     Python what 'QRayCastingServicePrivate
@@ -96,6 +93,13 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::RayCasting::QRayCastingService'
+
+  #  What C++ makes a Qt3DRender::RayCasting::QRayCastingService of, unasked,
+  #  where a Qt3DRender::RayCasting::QRayCastingService is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DRender::RayCasting::QRayCastingService is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.RayCasting.QRayCastingServicePrivate',)
 
   #  Fallback Variables
 
@@ -138,6 +142,34 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     #  Qt3DRender::RayCasting::QRayCastingService::QRayCastingService()
     self._noteCreation(QRayCastingService, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1Ev',
+    ))
+
+  @overload(WAIT['Qt3DRender.RayCasting.QRayCastingServicePrivate'])
+  def __init__(
+      self,
+      dd: Qt3DRender.RayCasting.QRayCastingServicePrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::RayCasting::QRayCastingService::QRayCastingService(
+    QRayCastingServicePrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingservice.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.RayCasting.QRayCastingServicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DRender::RayCasting::QRayCastingService::QRayCastingService(
+    #      QRayCastingServicePrivate &dd)
+    self._noteCreation(QRayCastingService, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1ERNS0_25QRa'
+        'yCastingServicePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

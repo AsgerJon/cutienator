@@ -137,6 +137,15 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  The class of Qt this class stands for.
     __qt_class__ = 'qdesigner_internal::RemoveActionCommand::ActionDataItem'
 
+    #  What C++ makes a
+    #  qdesigner_internal::RemoveActionCommand::ActionDataItem of, unasked,
+    #  where a qdesigner_internal::RemoveActionCommand::ActionDataItem is
+    #  taken: the one argument of each constructor Qt does not declare
+    #  'explicit'. A call given one of these where a
+    #  qdesigner_internal::RemoveActionCommand::ActionDataItem is taken makes
+    #  one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QAction',)
+
     #  Qt's '~qdesigner_internal::RemoveActionCommand::ActionDataItem()'.
     #  Naming it makes this a value class: Python owns every C++
     #  qdesigner_internal::RemoveActionCommand::ActionDataItem behind a cute

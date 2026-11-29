@@ -19,11 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
+  from ..QtProtobuf import QProtobufMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +44,9 @@ class QGrpcBidiStream(QGrpcOperation):
   -----------
 
   Every function of Qt's QGrpcBidiStream that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'writesDone',
-  'messageReceived', 'event'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'writeMessage',
+  'writesDone', 'messageReceived', 'event'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +61,6 @@ class QGrpcBidiStream(QGrpcOperation):
     takes a type Python has no way to hand over yet.
   - Qt's 'QGrpcBidiStream::~QGrpcBidiStream()': the destructor: Python never
     removes a C++ QGrpcBidiStream.
-  - Qt's 'void QGrpcBidiStream::writeMessage(const QProtobufMessage
-    &message)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -221,6 +221,27 @@ class QGrpcBidiStream(QGrpcOperation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QProtobufMessage)
+  def writeMessage(self, message: QProtobufMessage) -> None:
+    """
+    Calls Qt's 'void QGrpcBidiStream::writeMessage(const QProtobufMessage
+    &message)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcbidistream.html#writeMessage
+
+    Parameters
+    ----------
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcBidiStream::writeMessage(const QProtobufMessage &message)
+    self.uglySide.call(
+        'ritual_ZN15QGrpcBidiStream12writeMessageERK16QProtobufMessage',
+        self._addressOf(message),
+    )
 
   def writesDone(self) -> None:
     """

@@ -148,8 +148,8 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QTypeRevision)
   def __init__(
       self,
-      a0: Optional[QQmlTypeModule],
-      a1: QTypeRevision,
+      module: Optional[QQmlTypeModule],
+      version: QTypeRevision,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -162,11 +162,11 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlTypeModule]
+    module : Optional[QQmlTypeModule]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QTypeRevision
+    version : QTypeRevision
       Passed on as a value: Qt reads the C++ QTypeRevision, which stays
       Python's own.
     """
@@ -175,11 +175,11 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.call(
         'ritual_ZN21QQmlTypeModuleVersionC1EP14QQmlTypeModule13QTypeRevisio'
         'n',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(module), self._valueOf(version),
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QQmlTypeModuleVersion) -> None:
+  def __init__(self, o: QQmlTypeModuleVersion) -> None:
     """
     Notes what was given, for Qt's
     'QQmlTypeModuleVersion::QQmlTypeModuleVersion(const QQmlTypeModuleVersion
@@ -191,14 +191,14 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlTypeModuleVersion
+    o : QQmlTypeModuleVersion
       Passed on as a value: Qt reads the C++ QQmlTypeModuleVersion, which
       stays Python's own.
     """
     #  QQmlTypeModuleVersion::QQmlTypeModuleVersion(const
     #      QQmlTypeModuleVersion &a0)
     self._noteCreation(QQmlTypeModuleVersion, lambda: Rituals.call(
-        'ritual_ZN21QQmlTypeModuleVersionC1ERKS_', self._valueOf(a0),
+        'ritual_ZN21QQmlTypeModuleVersionC1ERKS_', self._valueOf(o),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

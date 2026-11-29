@@ -63,8 +63,9 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   ------------------------------------------
 
   - Qt's 'const QVector<Channel>
-    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives a type
-    Python has no way to take yet.
+    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
+    'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -533,14 +534,16 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   def channels(*__, **_) -> Never:
     """
     Qt's 'const QVector<Channel>
-    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives a type
-    Python has no way to take yet.
+    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
+    'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.AnimationClip.channels' has no cute "
         "function yet. Qt's 'const QVector<Channel> "
         "&Qt3DAnimation::Animation::AnimationClip::channels() const': gives "
-        "a type Python has no way to take yet.")
+        "'QVector<Qt3DAnimation::Animation::Channel>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def loadAnimation(*__, **_) -> Never:

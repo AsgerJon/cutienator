@@ -228,7 +228,7 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QScxmlError) -> None:
+  def __init__(self, other: QScxmlError) -> None:
     """
     Notes what was given, for Qt's 'QScxmlError::QScxmlError(const
     QScxmlError &a0)', which is called at the first use.
@@ -238,13 +238,13 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QScxmlError
+    other : QScxmlError
       Passed on as a value: Qt reads the C++ QScxmlError, which stays
       Python's own.
     """
     #  QScxmlError::QScxmlError(const QScxmlError &a0)
     self._noteCreation(QScxmlError, lambda: Rituals.call(
-        'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(a0),
+        'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

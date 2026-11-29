@@ -105,6 +105,12 @@ class QSGRenderer(QSGAbstractRenderer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGRenderer'
 
+  #  What C++ makes a QSGRenderer of, unasked, where a QSGRenderer is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSGRenderer is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QSGRenderContext',)
+
   #  A C++ QSGRenderer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -492,7 +498,7 @@ class QSGRenderer(QSGAbstractRenderer):
     )
 
   @overload(QByteArray)
-  def setVisualizationMode(self, a0: QByteArray) -> None:
+  def setVisualizationMode(self, mode: QByteArray) -> None:
     """
     Calls Qt's 'void QSGRenderer::setVisualizationMode(const QByteArray
     &a0)'.
@@ -503,7 +509,7 @@ class QSGRenderer(QSGAbstractRenderer):
     Parameters
     ----------
 
-    a0 : QByteArray
+    mode : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
@@ -512,7 +518,7 @@ class QSGRenderer(QSGAbstractRenderer):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN11QSGRenderer20setVisualizationModeERK10QByteArray')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(mode))
 
   @overload(QSGRenderTarget)
   def setRenderTarget(self, rt: QSGRenderTarget) -> None:

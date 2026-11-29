@@ -400,7 +400,7 @@ class QSGSoftwareImageNode(QSGImageNode):
     self.uglySide.call(ritual, a0.value)
 
   @overload(QSGTexture.AnisotropyLevel)
-  def setAnisotropyLevel(self, a0: QSGTexture.AnisotropyLevel) -> None:
+  def setAnisotropyLevel(self, level: QSGTexture.AnisotropyLevel) -> None:
     """
     Calls Qt's 'void
     QSGSoftwareImageNode::setAnisotropyLevel(QSGTexture::AnisotropyLevel
@@ -412,7 +412,7 @@ class QSGSoftwareImageNode(QSGImageNode):
     Parameters
     ----------
 
-    a0 : QSGTexture.AnisotropyLevel
+    level : QSGTexture.AnisotropyLevel
       Passed on as its number.
     """
     #  void QSGSoftwareImageNode::setAnisotropyLevel(QSGTexture::
@@ -424,7 +424,7 @@ class QSGSoftwareImageNode(QSGImageNode):
       ritual = (
           'ritual_own_ZN20QSGSoftwareImageNode18setAnisotropyLevelEN10QSGTe'
           'xture15AnisotropyLevelE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, level.value)
 
   @overload(QSGImageNode.TextureCoordinatesTransformMode)
   def setTextureCoordinatesTransform(

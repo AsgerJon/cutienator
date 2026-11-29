@@ -50,11 +50,11 @@ class QNetworkReplyImpl(QNetworkReply):
   -----------
 
   Every function of Qt's QNetworkReplyImpl that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'abort', 'close',
+  can call so far, 11 names in all: 'metaObject', 'abort', 'close',
   'bytesAvailable', 'setReadBufferSize', 'event', 'd_func',
-  'setSslConfigurationImplementation', 'ignoreSslErrors',
-  'ignoreSslErrorsImplementation'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'sslConfigurationImplementation', 'setSslConfigurationImplementation',
+  'ignoreSslErrors', 'ignoreSslErrorsImplementation'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,6 @@ class QNetworkReplyImpl(QNetworkReply):
   - Qt's 'const QNetworkReplyImplPrivate *QNetworkReplyImpl::d_func() const':
     takes in Python what 'QNetworkReplyImplPrivate
     *QNetworkReplyImpl::d_func()' takes.
-  - Qt's 'void
-    QNetworkReplyImpl::sslConfigurationImplementation(QSslConfiguration
-    &configuration) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -283,7 +280,7 @@ class QNetworkReplyImpl(QNetworkReply):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QNetworkReplyImpl::event(QEvent *a0)'.
 
@@ -292,13 +289,13 @@ class QNetworkReplyImpl(QNetworkReply):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QNetworkReplyImpl::event(QEvent *a0)
     return self.uglySide.call(
-        'ritual_ZN17QNetworkReplyImpl5eventEP6QEvent', self._addressOf(a0),
+        'ritual_ZN17QNetworkReplyImpl5eventEP6QEvent', self._addressOf(e),
     )
 
   def d_func(self) -> Optional[QNetworkReplyImplPrivate]:
@@ -318,6 +315,34 @@ class QNetworkReplyImpl(QNetworkReply):
     address = self.uglySide.call('ritual_ZN17QNetworkReplyImpl6d_funcEv')
     from . import QNetworkReplyImplPrivate
     return QNetworkReplyImplPrivate._cuteAt(address)
+
+  @overload(QSslConfiguration)
+  def sslConfigurationImplementation(
+      self,
+      configuration: QSslConfiguration,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkReplyImpl::sslConfigurationImplementation(QSslConfiguration
+    &configuration) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyimpl.html
+
+    Parameters
+    ----------
+
+    configuration : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkReplyImpl::sslConfigurationImplementation(
+    #      QSslConfiguration &configuration) const
+    self.uglySide.call(
+        'ritual_ZNK17QNetworkReplyImpl30sslConfigurationImplementationER17Q'
+        'SslConfiguration',
+        self._addressOf(configuration),
+    )
 
   def ignoreSslErrors(self) -> None:
     """

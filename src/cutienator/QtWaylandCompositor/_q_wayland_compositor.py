@@ -95,11 +95,11 @@ class QWaylandCompositor(QWaylandObject):
   - Qt's 'QVector<ShmFormat> QWaylandCompositor::additionalShmFormats()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
-    QVector<ShmFormat> &additionalShmFormats)': takes a type Python has no
-    way to hand over yet.
+    QVector<ShmFormat> &additionalShmFormats)': names
+    'QVector<QWaylandCompositor::ShmFormat>', which has no cute class yet.
   - Qt's 'QWaylandCompositor::QWaylandCompositor(QWaylandCompositorPrivate
-    &dptr, QObject *parent)': takes a type Python has no way to hand over
-    yet.
+    &dptr, QObject *parent)': names 'QWaylandCompositorPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -204,6 +204,12 @@ class QWaylandCompositor(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandCompositor'
+
+  #  What C++ makes a QWaylandCompositor of, unasked, where a
+  #  QWaylandCompositor is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QWaylandCompositor is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QWaylandCompositor Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1384,11 +1390,12 @@ class QWaylandCompositor(QWaylandObject):
   def setAdditionalShmFormats(*__, **_) -> Never:
     """
     Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
-    QVector<ShmFormat> &additionalShmFormats)': takes a type Python has no
-    way to hand over yet.
+    QVector<ShmFormat> &additionalShmFormats)': names
+    'QVector<QWaylandCompositor::ShmFormat>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWaylandCompositor.setAdditionalShmFormats' has no cute function "
         "yet. Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const "
-        "QVector<ShmFormat> &additionalShmFormats)': takes a type Python "
-        "has no way to hand over yet.")
+        "QVector<ShmFormat> &additionalShmFormats)': names "
+        "'QVector<QWaylandCompositor::ShmFormat>', which has no cute class "
+        "yet.")

@@ -33,7 +33,7 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerConfiguration that has a ritual and that
-  Python can call so far, 18 names in all: 'setRateLimitPerSecond',
+  Python can call so far, 19 names in all: 'swap', 'setRateLimitPerSecond',
   'rateLimitPerSecond', 'setMaximumConnectionsPerHost',
   'maximumConnectionsPerHost', 'setMaximumConnections', 'maximumConnections',
   'setMaximumUrlSize', 'maximumUrlSize', 'setMaximumTotalHeaderSize',
@@ -54,8 +54,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpServerConfiguration
     &QHttpServerConfiguration::operator=(QHttpServerConfiguration &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHttpServerConfiguration::swap(QHttpServerConfiguration
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpServerConfiguration::~QHttpServerConfiguration()': the
     destructor: Python removes its C++ QHttpServerConfiguration by it, and
     has no other use for it.
@@ -91,7 +89,7 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QHttpServerConfiguration.
   - Each name of Qt's QHttpServerConfiguration that has no cute function yet,
     'blacklist', 'keepAliveTimeout', 'setBlacklist', 'setKeepAliveTimeout',
-    'setWhitelist', 'swap', 'whitelist', holds a function that raises
+    'setWhitelist', 'whitelist', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -543,6 +541,27 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QHttpServerConfiguration) -> None:
+    """
+    Calls Qt's 'void QHttpServerConfiguration::swap(QHttpServerConfiguration
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverconfiguration.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpServerConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpServerConfiguration::swap(QHttpServerConfiguration &other)
+    self.uglySide.call(
+        'ritual_ZN24QHttpServerConfiguration4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def blacklist(*__, **_) -> Never:
     """
@@ -606,17 +625,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QHttpServerConfiguration::setWhitelist(QSpan<const "
         "std::pair<QHostAddress, int>> subnetList)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerConfiguration::swap(QHttpServerConfiguration
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerConfiguration.swap' has no cute function yet. Qt's "
-        "'void QHttpServerConfiguration::swap(QHttpServerConfiguration "
-        "&other)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def whitelist(*__, **_) -> Never:

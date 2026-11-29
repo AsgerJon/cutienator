@@ -198,7 +198,7 @@ class QQuickListView(QQuickItemView):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickListViewAttached]:
     """
     Calls Qt's 'QQuickListViewAttached
@@ -210,7 +210,7 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -225,7 +225,7 @@ class QQuickListView(QQuickItemView):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN14QQuickListView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     from . import QQuickListViewAttached
     return QQuickListViewAttached._cuteAt(address)
@@ -237,6 +237,12 @@ class QQuickListView(QQuickItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickListView'
+
+  #  What C++ makes a QQuickListView of, unasked, where a QQuickListView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickListView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickListView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -455,7 +461,7 @@ class QQuickListView(QQuickItemView):
     self.uglySide.call('ritual_ZN14QQuickListView10setSpacingEd', spacing)
 
   @overload(Orientation)
-  def setOrientation(self, a0: Orientation) -> None:
+  def setOrientation(self, orientation: Orientation) -> None:
     """
     Calls Qt's 'void QQuickListView::setOrientation(Orientation a0)'.
 
@@ -464,17 +470,17 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Orientation
+    orientation : Orientation
       Passed on as its number.
     """
     #  void QQuickListView::setOrientation(Orientation a0)
     self.uglySide.call(
         'ritual_ZN14QQuickListView14setOrientationENS_11OrientationE',
-        a0.value,
+        orientation.value,
     )
 
   @overload(bool)
-  def setHighlightFollowsCurrentItem(self, a0: bool) -> None:
+  def setHighlightFollowsCurrentItem(self, autoHighlight: bool) -> None:
     """
     Calls Qt's 'void QQuickListView::setHighlightFollowsCurrentItem(bool
     a0)'.
@@ -485,7 +491,7 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : bool
+    autoHighlight : bool
       Passed on as it is.
     """
     #  void QQuickListView::setHighlightFollowsCurrentItem(bool a0)
@@ -493,10 +499,10 @@ class QQuickListView(QQuickItemView):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickListView30setHighlightFollowsCurrentItemEb')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, autoHighlight)
 
   @overload(float)
-  def setHighlightMoveVelocity(self, a0: float) -> None:
+  def setHighlightMoveVelocity(self, speed: float) -> None:
     """
     Calls Qt's 'void QQuickListView::setHighlightMoveVelocity(qreal a0)'.
 
@@ -506,16 +512,16 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : float
+    speed : float
       Passed on as it is.
     """
     #  void QQuickListView::setHighlightMoveVelocity(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickListView24setHighlightMoveVelocityEd', a0,
+        'ritual_ZN14QQuickListView24setHighlightMoveVelocityEd', speed,
     )
 
   @overload(float)
-  def setHighlightResizeVelocity(self, a0: float) -> None:
+  def setHighlightResizeVelocity(self, speed: float) -> None:
     """
     Calls Qt's 'void QQuickListView::setHighlightResizeVelocity(qreal a0)'.
 
@@ -525,16 +531,16 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : float
+    speed : float
       Passed on as it is.
     """
     #  void QQuickListView::setHighlightResizeVelocity(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickListView26setHighlightResizeVelocityEd', a0,
+        'ritual_ZN14QQuickListView26setHighlightResizeVelocityEd', speed,
     )
 
   @overload(int)
-  def setHighlightResizeDuration(self, a0: int) -> None:
+  def setHighlightResizeDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickListView::setHighlightResizeDuration(int a0)'.
 
@@ -544,16 +550,16 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickListView::setHighlightResizeDuration(int a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickListView26setHighlightResizeDurationEi', a0,
+        'ritual_ZN14QQuickListView26setHighlightResizeDurationEi', duration,
     )
 
   @overload(int)
-  def setHighlightMoveDuration(self, a0: int) -> None:
+  def setHighlightMoveDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickListView::setHighlightMoveDuration(int a0)'.
 
@@ -563,14 +569,14 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickListView::setHighlightMoveDuration(int a0)
     ritual = 'ritual_ZN14QQuickListView24setHighlightMoveDurationEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickListView24setHighlightMoveDurationEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, duration)
 
   @overload(SnapMode)
   def setSnapMode(self, mode: SnapMode) -> None:
@@ -855,7 +861,7 @@ class QQuickListView(QQuickItemView):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickListView::keyPressEvent(QKeyEvent *a0)'.
 
@@ -864,7 +870,7 @@ class QQuickListView(QQuickItemView):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -872,7 +878,7 @@ class QQuickListView(QQuickItemView):
     ritual = 'ritual_ZN14QQuickListView13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickListView13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QRectF, QRectF)
   def geometryChange(self, newGeometry: QRectF, oldGeometry: QRectF) -> None:

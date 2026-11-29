@@ -208,7 +208,7 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def init(self, a0: bool) -> None:
+  def init(self, str: bool) -> None:
     """
     Calls Qt's 'void QV4::Heap::StringObject::init(bool a0)'.
 
@@ -217,11 +217,11 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
     Parameters
     ----------
 
-    a0 : bool
+    str : bool
       Passed on as it is.
     """
     #  void QV4::Heap::StringObject::init(bool a0)
-    self.uglySide.call('ritual_ZN3QV44Heap12StringObject4initEb', a0)
+    self.uglySide.call('ritual_ZN3QV44Heap12StringObject4initEb', str)
 
   @overload(WAIT['QV4.String'])
   @overload(NoneType)

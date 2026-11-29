@@ -52,13 +52,13 @@ class UrlSearchParamsObject(QV4.Object):
   ------------------------------------------
 
   - Qt's 'void QV4::UrlSearchParamsObject::initializeParams(ScopedArrayObject
-    &params)': takes a type Python has no way to hand over yet.
+    &params)': names 'QV4::ScopedArrayObject', which has no cute class yet.
   - Qt's 'void QV4::UrlSearchParamsObject::initializeParams(ScopedObject
-    &params)': takes a type Python has no way to hand over yet.
+    &params)': names 'QV4::ScopedObject', which has no cute class yet.
   - Qt's 'QList<QStringList> QV4::UrlSearchParamsObject::params() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QV4::UrlSearchParamsObject::setParams(const QList<QStringList>
-    &params)': takes a type Python has no way to hand over yet.
+    &params)': names 'QList<QStringList>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -640,10 +640,10 @@ class UrlSearchParamsObject(QV4.Object):
   def setParams(*__, **_) -> Never:
     """
     Qt's 'void QV4::UrlSearchParamsObject::setParams(const QList<QStringList>
-    &params)': takes a type Python has no way to hand over yet.
+    &params)': names 'QList<QStringList>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.UrlSearchParamsObject.setParams' has no cute function yet. "
         "Qt's 'void QV4::UrlSearchParamsObject::setParams(const "
-        "QList<QStringList> &params)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<QStringList> &params)': names 'QList<QStringList>', which "
+        "has no cute class yet.")

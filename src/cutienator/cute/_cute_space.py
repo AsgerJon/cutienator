@@ -5,6 +5,7 @@ CuteSpace is the namespace the body of a cute class runs in.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import importlib
 import threading
 from typing import TYPE_CHECKING
 
@@ -15,6 +16,8 @@ from worktoy.waitaminute import TypeException
 from worktoy.waitaminute.dispatch import DuplicateSignature
 from worktoy.waitaminute.dispatch import DispatchException
 from worktoy.waitaminute.meta import OverloadConflict, ReboundOverload
+
+from ..occult import Rituals
 
 from . import DoorNumber, CuteFlags, CuteNum
 from . import WAIT, WaitingOverload, WaitingSignature
@@ -720,6 +723,10 @@ class CuteSpace(BaseSpace):
 
     def door(*args: Any, **kwargs: Any) -> Any:
       owner = space.getCuteClass()
+      #  A signature that waits for a late class takes no call, and
+      #  converts nothing, until the late class is made: it is made now,
+      #  which builds the dispatcher again.
+      CuteSpace.makeLateClasses(owner, methodName)
       dispatcher = owner.__dict__[methodName]
       if doorKind is staticmethod:
         receiver, given = owner, args
@@ -753,18 +760,156 @@ class CuteSpace(BaseSpace):
         raise DispatchException(dispatcher, given, kwargs)
       passing.add(mark)
       try:
-        return function(receiver, *swapped, **kwargs)
-      except DispatchException as dispatchException:
-        if dispatchException.dispatch is not dispatcher:
-          if dispatchException.dispatch is not getattr(
-              dispatcher, '__class_dispatcher__', None):
-            raise
+        try:
+          return function(receiver, *swapped, **kwargs)
+        except DispatchException as dispatchException:
+          if dispatchException.dispatch is not dispatcher:
+            if dispatchException.dispatch is not getattr(
+                dispatcher, '__class_dispatcher__', None):
+              raise
+        #  Last, what C++ would convert unasked: see 'findImplicit'.
+        converted = CuteSpace.findImplicit(dispatcher, given)
+        if converted is not None:
+          return function(receiver, *converted, **kwargs)
       finally:
         passing.discard(mark)
       #  The refusal names the call as it was written, members and all.
       raise DispatchException(dispatcher, given, kwargs)
 
     return door
+
+  @staticmethod
+  def makeLateClasses(owner: type, methodName: str) -> bool:
+    """
+    Makes the late classes that the waiting signatures of a name still
+    wait for, on a class and on the classes it is built on, and tells
+    whether it made one.
+
+    A late class is made when something first asks for it. A call may
+    come before that: a cursor shape given to 'setCursor', whose only
+    signature waits for 'QCursor', which C++ would make of the shape.
+    The signature takes the call, as it is or converted, only once
+    'QCursor' is made; the door makes it then, from the first part of Qt
+    that has a class of the name, which builds again the dispatchers of
+    the class waiting and of every class built on it.
+
+    Parameters
+    ----------
+
+    owner : type
+      The class the name is called on.
+
+    methodName : str
+      The name called, as 'setCursor'.
+    """
+    lateNames = set()
+    for cls in owner.__mro__:
+      space = cls.__dict__.get('__namespace__')
+      if not isinstance(space, CuteSpace):
+        continue
+      for name, waiting in space.getWaitingSignatures():
+        if name != methodName:
+          continue
+        for entry in waiting.getSignatureEntries():
+          if isinstance(entry, WAIT):
+            lateNames.add(entry.getWaitingName())
+    made = False
+    for lateName in sorted(lateNames):
+      made = CuteSpace._bringLateClass(lateName) or made
+    return made
+
+  @staticmethod
+  def _bringLateClass(lateName: str) -> bool:
+    """Asks the parts of Qt, in their order, for a class of a name,
+    which makes it; tells whether one had it."""
+    for partName in Rituals.getComponents():
+      part = importlib.import_module('..%s' % partName, __package__)
+      try:
+        getattr(part, lateName)
+      except AttributeError:
+        continue
+      return True
+    return False
+
+  @staticmethod
+  def findImplicit(dispatcher: Any, given: Tuple) -> Optional[List]:
+    """
+    Gives the arguments of a call no signature takes as C++ would make
+    them fit one, or None. Where a signature takes a class and is given
+    something else, C++ makes an object of the class by a constructor
+    Qt does not declare 'explicit', as a QBrush of a QColor: each such
+    class names what it is made of so in '__implicit_from__', and the
+    argument is made one by calling the class with it. C++ makes one
+    such object for an argument at most, and so does this. The first
+    signature, in the order the dispatcher has them, that every
+    argument then fits is the one taken.
+
+    Parameters
+    ----------
+
+    dispatcher : Any
+      The dispatcher of the name called.
+
+    given : Tuple
+      The arguments, as the call wrote them.
+    """
+    for signature in dispatcher._getDeclaredSigs():
+      types = tuple(signature)
+      if len(types) != len(given):
+        continue
+      made, changed = [], False
+      for wanted, arg in zip(types, given):
+        fitting = CuteSpace._fitImplicit(wanted, arg)
+        if fitting is None:
+          break
+        made.append(fitting[0])
+        changed = changed or fitting[1]
+      else:
+        if changed:
+          return made
+    return None
+
+  @staticmethod
+  def _fitImplicit(wanted: Any, arg: Any) -> Optional[Tuple[Any, bool]]:
+    """
+    Gives what an argument is where a signature takes a type, and
+    whether it was made anew, or None when it does not fit: itself when
+    it is of the type or the type takes it as it is, as a number Qt gave
+    a name where an enum is taken; else an object of the type made of
+    it, when the type names it in '__implicit_from__'.
+    """
+    if isinstance(arg, wanted):
+      return arg, False
+    if wanted is float and type(arg) is int:
+      return arg, False
+    cast = getattr(wanted, '__cast_as__', None)
+    if cast is not None:
+      value = cast(arg)
+      if value is not NotImplemented:
+        return value, False
+    sources = wanted.__dict__.get('__implicit_from__', ())
+    if CuteSpace._isImplicitSource(arg, sources):
+      return wanted(arg), True
+    return None
+
+  @staticmethod
+  def _isImplicitSource(arg: Any, sources: Tuple[str, ...]) -> bool:
+    """
+    Tells whether an argument is of one of the sources a class names in
+    '__implicit_from__': a class by the name Qt has for it, an enum by
+    its name with dots, or a number or text by its Python type. A
+    whole number fits where a number with a fraction does, as in C++.
+    """
+    if not sources:
+      return False
+    for cls in type(arg).__mro__:
+      if cls.__module__ == 'builtins' and cls.__name__ in sources:
+        return True
+      if cls.__dict__.get('__qt_class__', None) in sources:
+        return True
+    if isinstance(arg, (CuteNum, CuteFlags)):
+      return type(arg).__qualname__ in sources
+    return type(arg) is int and 'float' in sources
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,6 +99,13 @@ class RequiredPropertiesAndTarget(RequiredProperties):
   #  The class of Qt this class stands for.
   __qt_class__ = 'RequiredPropertiesAndTarget'
 
+  #  What C++ makes a RequiredPropertiesAndTarget of, unasked, where a
+  #  RequiredPropertiesAndTarget is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a RequiredPropertiesAndTarget is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Qt's '~RequiredPropertiesAndTarget()'. Naming it makes this a value
   #  class: Python owns every C++ RequiredPropertiesAndTarget behind a cute
   #  one, and removes it by this ritual.

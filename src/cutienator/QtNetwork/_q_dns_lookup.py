@@ -605,7 +605,7 @@ class QDnsLookup(QObject):
     self.uglySide.call('ritual_ZN10QDnsLookup7setNameERK7QString', name)
 
   @overload(Type)
-  def setType(self, a0: Type) -> None:
+  def setType(self, type: Type) -> None:
     """
     Calls Qt's 'void QDnsLookup::setType(QDnsLookup::Type a0)'.
 
@@ -614,11 +614,11 @@ class QDnsLookup(QObject):
     Parameters
     ----------
 
-    a0 : Type
+    type : Type
       Passed on as its number.
     """
     #  void QDnsLookup::setType(QDnsLookup::Type a0)
-    self.uglySide.call('ritual_ZN10QDnsLookup7setTypeENS_4TypeE', a0.value)
+    self.uglySide.call('ritual_ZN10QDnsLookup7setTypeENS_4TypeE', type.value)
 
   @overload(QHostAddress)
   def setNameserver(self, nameserver: QHostAddress) -> None:

@@ -62,12 +62,12 @@ class QQuick3DXrSpatialAnchor(QObject):
   - Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const QSet<QUuid>
-    &newRoomLayoutUuids)': takes a type Python has no way to hand over yet.
+    &newRoomLayoutUuids)': names 'QSet<QUuid>', which has no cute class yet.
   - Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::spaceContainerUuids() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const
-    QSet<QUuid> &newSpaceContainerUuids)': takes a type Python has no way to
-    hand over yet.
+    QSet<QUuid> &newSpaceContainerUuids)': names 'QSet<QUuid>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -714,13 +714,13 @@ class QQuick3DXrSpatialAnchor(QObject):
   def setRoomLayoutUuids(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const QSet<QUuid>
-    &newRoomLayoutUuids)': takes a type Python has no way to hand over yet.
+    &newRoomLayoutUuids)': names 'QSet<QUuid>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DXrSpatialAnchor.setRoomLayoutUuids' has no cute function "
         "yet. Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const "
-        "QSet<QUuid> &newRoomLayoutUuids)': takes a type Python has no way "
-        "to hand over yet.")
+        "QSet<QUuid> &newRoomLayoutUuids)': names 'QSet<QUuid>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setRotation(*__, **_) -> Never:
@@ -742,15 +742,15 @@ class QQuick3DXrSpatialAnchor(QObject):
   def setSpaceContainerUuids(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const
-    QSet<QUuid> &newSpaceContainerUuids)': takes a type Python has no way to
-    hand over yet.
+    QSet<QUuid> &newSpaceContainerUuids)': names 'QSet<QUuid>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DXrSpatialAnchor.setSpaceContainerUuids' has no cute "
         "function yet. Qt's 'void "
         "QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const QSet<QUuid> "
-        "&newSpaceContainerUuids)': takes a type Python has no way to hand "
-        "over yet.")
+        "&newSpaceContainerUuids)': names 'QSet<QUuid>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def spaceContainerUuids(*__, **_) -> Never:

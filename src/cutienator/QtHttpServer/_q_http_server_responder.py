@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -17,17 +18,19 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QJsonDocument
   from ..QtNetwork import QHttpHeaders
-  from . import QHttpServerResponderPrivate, QHttpServerStream
+  from . import QHttpServerResponderPrivate, QHttpServerResponse
+  from . import QHttpServerStream
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QHttpHeaders = WAIT['QHttpHeaders']
+  QHttpServerResponse = WAIT['QHttpServerResponse']
   QHttpServerStream = WAIT['QHttpServerStream']
   QIODevice = WAIT['QIODevice']
   QJsonDocument = WAIT['QJsonDocument']
@@ -46,9 +49,9 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerResponder that has a ritual and that
-  Python can call so far, 6 names in all: 'd_func', 'write',
-  'writeBeginChunked', 'writeChunk', 'writeEndChunked', 'isResponseCanceled'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'd_func', 'swap', 'write',
+  'sendResponse', 'writeBeginChunked', 'writeChunk', 'writeEndChunked',
+  'isResponseCanceled'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +66,6 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHttpServerResponder::~QHttpServerResponder()': the destructor:
     Python never removes a C++ QHttpServerResponder.
-  - Qt's 'void QHttpServerResponder::swap(QHttpServerResponder &other)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QHttpServerResponder::sendResponse(const QHttpServerResponse
-    &response)': takes a type Python has no way to hand over yet.
   - Qt's 'void QHttpServerResponder::writeBeginChunked(const QHttpHeaders
     &headers, QList<QHttpHeaders::WellKnownHeader> trailerNames, StatusCode
     status)': takes a type Python has no way to hand over yet.
@@ -87,9 +86,6 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHttpServerResponder.
-  - Each name of Qt's QHttpServerResponder that has no cute function yet,
-    'sendResponse', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerResponder, each a class in here as
@@ -277,6 +273,26 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QHttpServerResponder6d_funcEv')
     from . import QHttpServerResponderPrivate
     return QHttpServerResponderPrivate._cuteAt(address)
+
+  @overload(THIS)
+  def swap(self, other: QHttpServerResponder) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponder::swap(QHttpServerResponder
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverresponder.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpServerResponder::swap(QHttpServerResponder &other)
+    self.uglySide.call(
+        'ritual_ZN20QHttpServerResponder4swapERS_', self._addressOf(other),
+    )
 
   @overload(QIODevice, QHttpHeaders)
   @overload(NoneType, QHttpHeaders)
@@ -552,6 +568,30 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
         status.value,
     )
 
+  @overload(QHttpServerResponse)
+  def sendResponse(self, response: QHttpServerResponse) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponder::sendResponse(const
+    QHttpServerResponse &response)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponder.html#sendResponse
+
+    Parameters
+    ----------
+
+    response : QHttpServerResponse
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpServerResponder::sendResponse(const QHttpServerResponse
+    #      &response)
+    self.uglySide.call(
+        'ritual_ZN20QHttpServerResponder12sendResponseERK19QHttpServerRespo'
+        'nse',
+        self._addressOf(response),
+    )
+
   @overload(QHttpHeaders)
   @overload(QHttpHeaders, StatusCode)
   def writeBeginChunked(
@@ -693,25 +733,3 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QHttpServerResponder15writeEndChunkedERK10QByteArray',
         self._valueOf(data),
     )
-
-  @staticmethod
-  def sendResponse(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponder::sendResponse(const QHttpServerResponse
-    &response)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponder.sendResponse' has no cute function yet. Qt's "
-        "'void QHttpServerResponder::sendResponse(const QHttpServerResponse "
-        "&response)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponder::swap(QHttpServerResponder &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponder.swap' has no cute function yet. Qt's 'void "
-        "QHttpServerResponder::swap(QHttpServerResponder &other)': takes a "
-        "type Python has no way to hand over yet.")

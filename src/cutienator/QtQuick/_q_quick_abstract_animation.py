@@ -34,6 +34,7 @@ else:
   #  see 'WAIT'.
   QAbstractAnimationJob = WAIT['QAbstractAnimationJob']
   QQmlProperty = WAIT['QQmlProperty']
+  QQuickAbstractAnimationPrivate = WAIT['QQuickAbstractAnimationPrivate']
   QQuickAnimationGroup = WAIT['QQuickAnimationGroup']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -67,7 +68,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
   'runningChanged', 'pausedChanged', 'alwaysRunToEndChanged',
   'loopCountChanged', 'finished', 'restart', 'start', 'pause', 'resume',
   'stop', 'complete', 'initInstance', 'qtAnimation', 'setTarget',
-  'notifyRunningChanged'. It can be made from Python, in 1 way; see
+  'notifyRunningChanged'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -85,13 +86,11 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Qt's own inner workings.
   - Qt's 'QQuickAbstractAnimation::~QQuickAbstractAnimation()': the
     destructor: Python never removes a C++ QQuickAbstractAnimation.
-  - Qt's 'QQuickAbstractAnimation::QQuickAbstractAnimation(
-    QQuickAbstractAnimationPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QAbstractAnimationJob
     *QQuickAbstractAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -213,6 +212,12 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
       'QQmlParserStatus':
           'ritual_cast_QQuickAbstractAnimation_QQmlParserStatus',
   }
+
+  #  What C++ makes a QQuickAbstractAnimation of, unasked, where a
+  #  QQuickAbstractAnimation is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickAbstractAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickAbstractAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -394,7 +399,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setRunning(self, a0: bool) -> None:
+  def setRunning(self, r: bool) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setRunning(bool a0)'.
 
@@ -404,16 +409,14 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : bool
+    r : bool
       Passed on as it is.
     """
     #  void QQuickAbstractAnimation::setRunning(bool a0)
-    self.uglySide.call(
-        'ritual_ZN23QQuickAbstractAnimation10setRunningEb', a0,
-    )
+    self.uglySide.call('ritual_ZN23QQuickAbstractAnimation10setRunningEb', r)
 
   @overload(bool)
-  def setPaused(self, a0: bool) -> None:
+  def setPaused(self, p: bool) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setPaused(bool a0)'.
 
@@ -423,14 +426,14 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : bool
+    p : bool
       Passed on as it is.
     """
     #  void QQuickAbstractAnimation::setPaused(bool a0)
-    self.uglySide.call('ritual_ZN23QQuickAbstractAnimation9setPausedEb', a0)
+    self.uglySide.call('ritual_ZN23QQuickAbstractAnimation9setPausedEb', p)
 
   @overload(bool)
-  def setAlwaysRunToEnd(self, a0: bool) -> None:
+  def setAlwaysRunToEnd(self, f: bool) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setAlwaysRunToEnd(bool a0)'.
 
@@ -440,16 +443,16 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : bool
+    f : bool
       Passed on as it is.
     """
     #  void QQuickAbstractAnimation::setAlwaysRunToEnd(bool a0)
     self.uglySide.call(
-        'ritual_ZN23QQuickAbstractAnimation17setAlwaysRunToEndEb', a0,
+        'ritual_ZN23QQuickAbstractAnimation17setAlwaysRunToEndEb', f,
     )
 
   @overload(int)
-  def setLoops(self, a0: int) -> None:
+  def setLoops(self, loops: int) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setLoops(int a0)'.
 
@@ -459,14 +462,16 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : int
+    loops : int
       Passed on as it is.
     """
     #  void QQuickAbstractAnimation::setLoops(int a0)
-    self.uglySide.call('ritual_ZN23QQuickAbstractAnimation8setLoopsEi', a0)
+    self.uglySide.call(
+        'ritual_ZN23QQuickAbstractAnimation8setLoopsEi', loops,
+    )
 
   @overload(int)
-  def setCurrentTime(self, a0: int) -> None:
+  def setCurrentTime(self, time: int) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setCurrentTime(int a0)'.
 
@@ -476,12 +481,12 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : int
+    time : int
       Passed on as it is.
     """
     #  void QQuickAbstractAnimation::setCurrentTime(int a0)
     self.uglySide.call(
-        'ritual_ZN23QQuickAbstractAnimation14setCurrentTimeEi', a0,
+        'ritual_ZN23QQuickAbstractAnimation14setCurrentTimeEi', time,
     )
 
   @overload(QQuickAnimationGroup)
@@ -490,7 +495,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
   @overload(NoneType, int)
   def setGroup(
       self,
-      a0: Optional[QQuickAnimationGroup],
+      g: Optional[QQuickAnimationGroup],
       index: int = -1,
   ) -> None:
     """
@@ -503,7 +508,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : Optional[QQuickAnimationGroup]
+    g : Optional[QQuickAnimationGroup]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -515,11 +520,11 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     self.uglySide.call(
         'ritual_ZN23QQuickAbstractAnimation8setGroupEP20QQuickAnimationGrou'
         'pi',
-        self._addressOf(a0), index,
+        self._addressOf(g), index,
     )
 
   @overload(QQmlProperty)
-  def setDefaultTarget(self, a0: QQmlProperty) -> None:
+  def setDefaultTarget(self, p: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setDefaultTarget(const
     QQmlProperty &a0)'.
@@ -530,7 +535,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    p : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -538,7 +543,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     self.uglySide.call(
         'ritual_ZN23QQuickAbstractAnimation16setDefaultTargetERK12QQmlPrope'
         'rty',
-        self._valueOf(a0),
+        self._valueOf(p),
     )
 
   def setDisableUserControl(self) -> None:
@@ -566,7 +571,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     )
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, p: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQuickAbstractAnimation::setTarget(const QQmlProperty
     &a0)'.
@@ -577,7 +582,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    p : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -587,7 +592,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
       ritual = (
           'ritual_own_ZN23QQuickAbstractAnimation9setTargetERK12QQmlPropert'
           'y')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(p))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,6 +629,41 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.call(
         'ritual_ZN23QQuickAbstractAnimationC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickAbstractAnimationPrivate, QObject)
+  @overload(QQuickAbstractAnimationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickAbstractAnimationPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickAbstractAnimation::QQuickAbstractAnimation(
+    QQuickAbstractAnimationPrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractanimation.html
+
+    Parameters
+    ----------
+
+    dd : QQuickAbstractAnimationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickAbstractAnimation::QQuickAbstractAnimation(
+    #      QQuickAbstractAnimationPrivate &dd, QObject *parent)
+    self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.call(
+        'ritual_ZN23QQuickAbstractAnimationC1ER30QQuickAbstractAnimationPri'
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -958,11 +998,13 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     Qt's 'QAbstractAnimationJob
     *QQuickAbstractAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuickAbstractAnimation.transition' has no cute function yet. "
         "Qt's 'QAbstractAnimationJob "
         "*QQuickAbstractAnimation::transition(QQuickStateActions &actions, "
         "QQmlProperties &modified, TransitionDirection direction, QObject "
-        "*defaultTarget)': takes a type Python has no way to hand over yet.")
+        "*defaultTarget)': names 'QQuickStateActions', which has no cute "
+        "class yet.")

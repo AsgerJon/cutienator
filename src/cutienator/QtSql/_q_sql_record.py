@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from . import QSqlField
 else:
@@ -41,11 +39,11 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlRecord that has a ritual and that Python can
-  call so far, 22 names in all: '__eq__', '__ne__', 'value', 'setValue',
-  'setNull', 'isNull', 'indexOf', 'fieldName', 'field', 'isGenerated',
-  'setGenerated', 'append', 'replace', 'insert', 'remove', 'isEmpty',
-  'contains', 'clear', 'clearValues', 'count', 'keyValues', 'detach'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 23 names in all: 'swap', '__eq__', '__ne__', 'value',
+  'setValue', 'setNull', 'isNull', 'indexOf', 'fieldName', 'field',
+  'isGenerated', 'setGenerated', 'append', 'replace', 'insert', 'remove',
+  'isEmpty', 'contains', 'clear', 'clearValues', 'count', 'keyValues',
+  'detach'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +56,6 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlRecord::~QSqlRecord()': the destructor: Python removes its C++
     QSqlRecord by it, and has no other use for it.
-  - Qt's 'void QSqlRecord::swap(QSqlRecord &other)': takes a type Python has
-    no way to hand over yet.
 
   What to expect
   --------------
@@ -72,8 +68,6 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSqlRecord back gives a copy the ritual made for
     Python, in a new cute QSqlRecord.
-  - Each name of Qt's QSqlRecord that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,6 +618,25 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSqlRecord) -> None:
+    """
+    Calls Qt's 'void QSqlRecord::swap(QSqlRecord &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlrecord.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlRecord::swap(QSqlRecord &other)
+    self.uglySide.call(
+        'ritual_ZN10QSqlRecord4swapERS_', self._addressOf(other),
+    )
+
   @overload(QSqlField)
   def append(self, field: QSqlField) -> None:
     """
@@ -731,14 +744,3 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlRecord::detach()
     self.uglySide.call('ritual_ZN10QSqlRecord6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlRecord::swap(QSqlRecord &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlRecord.swap' has no cute function yet. Qt's 'void "
-        "QSqlRecord::swap(QSqlRecord &other)': takes a type Python has no "
-        "way to hand over yet.")

@@ -146,6 +146,13 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticlePointRotator'
 
+  #  What C++ makes a QQuick3DParticlePointRotator of, unasked, where a
+  #  QQuick3DParticlePointRotator is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuick3DParticlePointRotator is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  Fallback Variables
 
   #  Private Variables

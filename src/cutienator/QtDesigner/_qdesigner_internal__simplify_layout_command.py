@@ -13,23 +13,25 @@ qdesigner_internal::SimplifyLayoutCommand binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtWidgets import QWidget
-  from . import QDesignerFormWindowInterface
+  from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
   QWidget = WAIT['QWidget']
 
@@ -53,8 +55,9 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   -----------
 
   Every function of Qt's qdesigner_internal::SimplifyLayoutCommand that has a
-  ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 4 names in all: 'init',
+  'canSimplify', 'redo', 'undo'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +66,6 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     'qdesigner_internal::SimplifyLayoutCommand::~SimplifyLayoutCommand()':
     the destructor: Python never removes a C++
     qdesigner_internal::SimplifyLayoutCommand.
-  - Qt's 'bool qdesigner_internal::SimplifyLayoutCommand::canSimplify(
-    QDesignerFormEditorInterface *core, const QWidget *w, int *layoutType)':
-    takes a number to change where it is.
 
   What to expect
   --------------
@@ -78,14 +78,56 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ qdesigner_internal::SimplifyLayoutCommand.
-  - Each name of Qt's qdesigner_internal::SimplifyLayoutCommand that has no
-    cute function yet, 'canSimplify', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QWidget)
+  @overload(QDesignerFormEditorInterface, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  def canSimplify(
+      core: Optional[QDesignerFormEditorInterface],
+      w: Optional[QWidget],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool qdesigner_internal::SimplifyLayoutCommand::canSimplify(
+    QDesignerFormEditorInterface *core, const QWidget *w, int *layoutType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-simplifylayoutcommand.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'layoutType'.
+    """
+    #  bool qdesigner_internal::SimplifyLayoutCommand::canSimplify(
+    #      QDesignerFormEditorInterface *core, const QWidget *w, int
+    #      *layoutType)
+    layoutType = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN18qdesigner_internal21SimplifyLayoutCommand11canSimplifyE'
+        'P28QDesignerFormEditorInterfacePK7QWidgetPi',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+        ctypes.addressof(layoutType),
+    )
+    return given, layoutType.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,17 +272,3 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
       ritual = (
           'ritual_own_ZN18qdesigner_internal21SimplifyLayoutCommand4undoEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def canSimplify(*__, **_) -> Never:
-    """
-    Qt's 'bool qdesigner_internal::SimplifyLayoutCommand::canSimplify(
-    QDesignerFormEditorInterface *core, const QWidget *w, int *layoutType)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SimplifyLayoutCommand.canSimplify' has no cute "
-        "function yet. Qt's 'bool "
-        "qdesigner_internal::SimplifyLayoutCommand::canSimplify(QDesignerFor"
-        "mEditorInterface *core, const QWidget *w, int *layoutType)': takes "
-        "a number to change where it is.")

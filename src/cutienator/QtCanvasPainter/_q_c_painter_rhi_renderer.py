@@ -12,6 +12,7 @@ QCPainterRhiRenderer binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,8 +22,9 @@ from ..occult import Rituals
 from ..QtGui import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
+  from ..QtCore import QSize
   from ..QtGui import QMatrix4x4
   from . import QCPainterEngine
 else:
@@ -30,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
+  QSize = WAIT['QSize']
 
 
 class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
@@ -41,16 +44,9 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCPainterRhiRenderer that has a ritual and that
-  Python can call so far, 4 names in all: 'isValid', 'engine',
-  'setCustomMatrix', 'resetDebugCounters'. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format
-    format, QSize size, quint32 *bpl, quint32 *byteSize, quint32
-    *bytesPerPixel)': takes a number to change where it is.
+  Python can call so far, 5 names in all: 'isValid', 'engine',
+  'setCustomMatrix', 'resetDebugCounters', 'textureFormatInfo'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -88,7 +84,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     'renderTextFill', 'renderTextFillCustom', 'renderUpdateNativeTexture',
     'renderUpdateTexture', 'resetForNewFrame', 'resetForPass',
     'resourceUpdateBatch', 'sampler', 'setFlag', 'setViewport',
-    'syncDebugCounters', 'testFlag', 'textureFormatInfo', 'transferFillGeom',
+    'syncDebugCounters', 'testFlag', 'transferFillGeom',
     'transferPathsFromCachedPathGroup', 'transferStrokeGeom', 'uniformPtr',
     'updateVertUniforms', holds a function that raises 'NotImplementedError',
     and its docstring says why.
@@ -117,6 +113,49 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QRhiTexture.Format, QSize)
+  def textureFormatInfo(
+      format: QRhiTexture.Format,
+      size: QSize,
+  ) -> Tuple[int, int, int]:
+    """
+    Calls Qt's 'void
+    QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format format, QSize
+    size, quint32 *bpl, quint32 *byteSize, quint32 *bytesPerPixel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcpainterrhirenderer.html#textureFormatInfo
+
+    Parameters
+    ----------
+
+    format : QRhiTexture.Format
+      Passed on as its number.
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, int, int]
+      What Qt left in 'bpl', 'byteSize' and 'bytesPerPixel', in that order.
+    """
+    #  void QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format
+    #      format, QSize size, quint32 *bpl, quint32 *byteSize, quint32
+    #      *bytesPerPixel)
+    bpl = ctypes.c_uint()
+    byteSize = ctypes.c_uint()
+    bytesPerPixel = ctypes.c_uint()
+    Rituals.call(
+        'ritual_ZN20QCPainterRhiRenderer17textureFormatInfoEN11QRhiTexture6'
+        'FormatE5QSizePjS3_S3_',
+        format.value, CuteMixin._valueOf(size), ctypes.addressof(bpl),
+        ctypes.addressof(byteSize), ctypes.addressof(bytesPerPixel),
+    )
+    return bpl.value, byteSize.value, bytesPerPixel.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1226,20 +1265,6 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: member access into incomplete type "
         "'QCRHIContext'.")
-
-  @staticmethod
-  def textureFormatInfo(*__, **_) -> Never:
-    """
-    Qt's 'void QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format
-    format, QSize size, quint32 *bpl, quint32 *byteSize, quint32
-    *bytesPerPixel)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCPainterRhiRenderer.textureFormatInfo' has no cute function yet. "
-        "Qt's 'void "
-        "QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format "
-        "format, QSize size, quint32 *bpl, quint32 *byteSize, quint32 "
-        "*bytesPerPixel)': takes a number to change where it is.")
 
   @staticmethod
   def transferFillGeom(*__, **_) -> Never:

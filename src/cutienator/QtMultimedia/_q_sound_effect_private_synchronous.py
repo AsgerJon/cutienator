@@ -25,12 +25,15 @@ from . import QAudio, QSoundEffect, QSoundEffectPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAudioDevice
+  from ..QtCore import QUrl
+  from . import QAudioDevice, QSampleCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioDevice = WAIT['QAudioDevice']
+  QSampleCache = WAIT['QSampleCache']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,13 +55,13 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
   -----------
 
   Every function of Qt's QSoundEffectPrivateSynchronous that has a ritual and
-  that Python can call so far, 24 names in all: 'writeData', 'size',
+  that Python can call so far, 25 names in all: 'writeData', 'size',
   'bytesAvailable', 'isSequential', 'atEnd', 'setLoopsRemaining',
   'setStatus', 'setPlaying', 'updateAudioOutput', 'decoderError',
   'loopCount', 'setLoopCount', 'loopsRemaining', 'volume', 'setVolume',
-  'muted', 'setMuted', 'play', 'stop', 'playing', 'setAudioDevice', 'status',
-  'audioDevice', 'stateChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'muted', 'setMuted', 'play', 'stop', 'playing', 'setAudioDevice',
+  'setSource', 'status', 'audioDevice', 'stateChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +73,6 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     len)': names 'char', which has no cute class yet.
   - Qt's 'void QSoundEffectPrivateSynchronous::sampleReady(SharedSamplePtr
     a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSoundEffectPrivateSynchronous::setSource(QUrl a0,
-    QSampleCache &a1)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -455,6 +456,33 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
           'QAudioDevice')
     return self.uglySide.call(ritual, self._valueOf(device))
 
+  @overload(QUrl, QSampleCache)
+  def setSource(self, url: QUrl, sampleCache: QSampleCache) -> None:
+    """
+    Calls Qt's 'void QSoundEffectPrivateSynchronous::setSource(QUrl a0,
+    QSampleCache &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsoundeffectprivatesynchronous.html#setSource
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    sampleCache : QSampleCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSoundEffectPrivateSynchronous::setSource(QUrl a0, QSampleCache
+    #      &a1)
+    self.uglySide.call(
+        'ritual_ZN30QSoundEffectPrivateSynchronous9setSourceE4QUrlR12QSampl'
+        'eCache',
+        self._valueOf(url), self._addressOf(sampleCache),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,7 +627,7 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     self.uglySide.call(ritual)
 
   @overload(QAudio.State)
-  def stateChanged(self, a0: QAudio.State) -> None:
+  def stateChanged(self, state: QAudio.State) -> None:
     """
     Calls Qt's 'void
     QSoundEffectPrivateSynchronous::stateChanged(QAudio::State a0)'.
@@ -610,14 +638,14 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     Parameters
     ----------
 
-    a0 : QAudio.State
+    state : QAudio.State
       Passed on as its number.
     """
     #  void QSoundEffectPrivateSynchronous::stateChanged(QAudio::State a0)
     self.uglySide.call(
         'ritual_ZN30QSoundEffectPrivateSynchronous12stateChangedEN6QAudio5S'
         'tateE',
-        a0.value,
+        state.value,
     )
 
   @staticmethod

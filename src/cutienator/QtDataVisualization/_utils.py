@@ -24,13 +24,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QByteArray, QPoint
-  from ..QtGui import QColor, QQuaternion, QVector3D, QVector4D
+  from ..QtGui import QColor, QImage, QLinearGradient, QQuaternion, QVector3D
+  from ..QtGui import QVector4D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
+  QLinearGradient = WAIT['QLinearGradient']
   QPoint = WAIT['QPoint']
   QVector3D = WAIT['QVector3D']
   QVector4D = WAIT['QVector4D']
@@ -49,20 +51,18 @@ class Utils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Utils that has a ritual and that Python can call so
-  far, 8 names in all: 'getNearestPowerOfTwo', 'vectorFromColor',
-  'colorFromVector', 'getSelection', 'formatLabelSprintf',
-  'defaultLabelFormat', 'wrapValue', 'calculateRotation'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  far, 9 names in all: 'getNearestPowerOfTwo', 'vectorFromColor',
+  'colorFromVector', 'getSelection', 'getGradientImage',
+  'formatLabelSprintf', 'defaultLabelFormat', 'wrapValue',
+  'calculateRotation'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QImage Utils::getGradientImage(QLinearGradient &gradient)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'ParamType Utils::preParseFormat(const QString &format, QString
-    &preStr, QString &postStr, int &precision, char &formatSpec)': takes a
-    type Python has no way to hand over yet.
+    &preStr, QString &postStr, int &precision, char &formatSpec)': names
+    'char', which has no cute class yet.
   - Qt's 'QString Utils::formatLabelLocalized(ParamType paramType, qreal
     value, const QLocale &locale, const QString &preStr, const QString
     &postStr, int precision, char formatSpec, const QByteArray &format)':
@@ -90,10 +90,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
   - A function giving a Utils back gives a copy the ritual made for Python,
     in a new cute Utils.
   - Each name of Qt's Utils that has no cute function yet,
-    'formatLabelLocalized', 'getGradientImage', 'isOpenGLES',
-    'mapFormatCharToParamType', 'preParseFormat', 'printTextToImage',
-    'resolveStatics', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'formatLabelLocalized', 'isOpenGLES', 'mapFormatCharToParamType',
+    'preParseFormat', 'printTextToImage', 'resolveStatics', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Utils, each a class in here as in C++, and
@@ -246,6 +245,35 @@ class Utils(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QVector4D
     return QVector4D._cuteOwning(address)
+
+  @staticmethod
+  @overload(QLinearGradient)
+  def getGradientImage(gradient: QLinearGradient) -> QImage:
+    """
+    Calls Qt's 'QImage Utils::getGradientImage(QLinearGradient &gradient)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/utils.html#getGradientImage
+
+    Parameters
+    ----------
+
+    gradient : QLinearGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage Utils::getGradientImage(QLinearGradient &gradient)
+    address = Rituals.call(
+        'ritual_ZN5Utils16getGradientImageER15QLinearGradient',
+        CuteMixin._addressOf(gradient),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
 
   @staticmethod
   @overload(QByteArray, ParamType, float)
@@ -431,17 +459,6 @@ class Utils(CuteMixin, metaclass=MetaCute):
         "&format)': takes a single letter as C has it.")
 
   @staticmethod
-  def getGradientImage(*__, **_) -> Never:
-    """
-    Qt's 'QImage Utils::getGradientImage(QLinearGradient &gradient)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Utils.getGradientImage' has no cute function yet. Qt's 'QImage "
-        "Utils::getGradientImage(QLinearGradient &gradient)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
   def isOpenGLES(*__, **_) -> Never:
     """
     Qt's 'bool Utils::isOpenGLES()': Qt's library has no name for it, and its
@@ -469,14 +486,14 @@ class Utils(CuteMixin, metaclass=MetaCute):
   def preParseFormat(*__, **_) -> Never:
     """
     Qt's 'ParamType Utils::preParseFormat(const QString &format, QString
-    &preStr, QString &postStr, int &precision, char &formatSpec)': takes a
-    type Python has no way to hand over yet.
+    &preStr, QString &postStr, int &precision, char &formatSpec)': names
+    'char', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Utils.preParseFormat' has no cute function yet. Qt's 'ParamType "
         "Utils::preParseFormat(const QString &format, QString &preStr, "
-        "QString &postStr, int &precision, char &formatSpec)': takes a type "
-        "Python has no way to hand over yet.")
+        "QString &postStr, int &precision, char &formatSpec)': names "
+        "'char', which has no cute class yet.")
 
   @staticmethod
   def printTextToImage(*__, **_) -> Never:

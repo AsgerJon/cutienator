@@ -45,8 +45,10 @@ class CuteFlags(metaclass=MetaCuteFlags):
   - 'NULL' is the value of no flag at all, in every flags class. Where
     Qt names it, as 'NoModifier', both names hold it.
   - '|', '&' and '^' take two values of one class and give a value of
-    that class; '~' gives the value of every other bit. A value of
-    another class, or a bare number, is refused.
+    that class; '~' gives the value of every other bit. A value or a
+    member of another class gives a plain number, as C++ does: 'Qt.
+    AlignCenter | Qt.TextWordWrap' is the 'int' a parameter of 'int'
+    takes. A bare number is refused.
   - 'AlignmentFlag.AlignTop in both' says whether every bit of the
     first is set in the second. A value is truthy unless it is 'NULL'.
   - Calling the class gives a value: of a number, of a name, or 'NULL'
@@ -338,20 +340,32 @@ class CuteFlags(metaclass=MetaCuteFlags):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _findMixed(other: Any) -> Any:
+    """Gives the number of a value of another flags class or a member
+    of an enum, which C++ joins with a value as plain numbers; or None
+    for anything else."""
+    if isinstance(other, CuteFlags) or isinstance(type(other), KeeMeta):
+      return other.value
+    return None
+
   def __or__(self, other: Any) -> Any:
-    if type(other) is not type(self):
-      return NotImplemented
-    return type(self)(self.value | other.value)
+    if type(other) is type(self):
+      return type(self)(self.value | other.value)
+    number = self._findMixed(other)
+    return NotImplemented if number is None else self.value | number
 
   def __and__(self, other: Any) -> Any:
-    if type(other) is not type(self):
-      return NotImplemented
-    return type(self)(self.value & other.value)
+    if type(other) is type(self):
+      return type(self)(self.value & other.value)
+    number = self._findMixed(other)
+    return NotImplemented if number is None else self.value & number
 
   def __xor__(self, other: Any) -> Any:
-    if type(other) is not type(self):
-      return NotImplemented
-    return type(self)(self.value ^ other.value)
+    if type(other) is type(self):
+      return type(self)(self.value ^ other.value)
+    number = self._findMixed(other)
+    return NotImplemented if number is None else self.value ^ number
 
   def __invert__(self) -> Any:
     return type(self)(~self.value)

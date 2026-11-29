@@ -16,8 +16,6 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QDebug, QUrl, QUrlQuery
   from ..QtNetwork import QHostAddress, QHttpHeaders, QSslConfiguration
   from . import QHttpServerParser
@@ -45,8 +43,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRequest that has a ritual and that Python
-  can call so far, 13 names in all: 'value', 'url', 'query', 'method',
-  'headers', 'body', 'remoteAddress', 'remotePort', 'localAddress',
+  can call so far, 14 names in all: 'swap', 'value', 'url', 'query',
+  'method', 'headers', 'body', 'remoteAddress', 'remotePort', 'localAddress',
   'localPort', 'sslConfiguration', '__rlshift__', 'create'. It can be made
   from Python, in 4 ways; see '__init__'.
 
@@ -63,8 +61,6 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QHttpServerRequest::~QHttpServerRequest()': the destructor: Python
     removes its C++ QHttpServerRequest by it, and has no other use for it.
-  - Qt's 'void QHttpServerRequest::swap(QHttpServerRequest &other)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,9 +79,6 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHttpServerRequest back gives a copy the ritual made
     for Python, in a new cute QHttpServerRequest.
-  - Each name of Qt's QHttpServerRequest that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerRequest, each a class in here as
@@ -614,13 +607,21 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QHttpServerRequest) -> None:
     """
-    Qt's 'void QHttpServerRequest::swap(QHttpServerRequest &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QHttpServerRequest::swap(QHttpServerRequest &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpServerRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHttpServerRequest.swap' has no cute function yet. Qt's 'void "
-        "QHttpServerRequest::swap(QHttpServerRequest &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QHttpServerRequest::swap(QHttpServerRequest &other)
+    self.uglySide.call(
+        'ritual_ZN18QHttpServerRequest4swapERS_', self._addressOf(other),
+    )

@@ -27,7 +27,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow
-  from . import QQuick3DNode, QQuick3DObject
+  from ..QtQuick3DRuntimeRender import QSSGBufferManager
+  from . import QQuick3DNode, QQuick3DObject, QQuick3DWindowAttachment
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +36,7 @@ else:
   QQuick3DNode = WAIT['QQuick3DNode']
   QQuick3DObject = WAIT['QQuick3DObject']
   QQuickWindow = WAIT['QQuickWindow']
+  QSSGBufferManager = WAIT['QSSGBufferManager']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,14 +55,15 @@ class QQuick3DSceneManager(QObject):
   -----------
 
   Every function of Qt's QQuick3DSceneManager that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'tr', 'setWindow',
+  Python can call so far, 26 names in all: 'metaObject', 'tr', 'setWindow',
   'window', 'dirtyItem', 'requestUpdate', 'cleanup', 'polishItems',
   'forcePolish', 'sync', 'preSync', 'cleanupNodes',
   'updateDirtyResourceNodes', 'updateDirtySpatialNodes',
   'updateDiryExtensions', 'updateDirtyResourceSecondPass',
-  'updateDirtyResource', 'updateDirtySpatialNode', 'lookUpNode',
-  'resourceListIndex', 'nodeListIndex', 'extensionListIndex', 'needsUpdate',
-  'windowChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'updateDirtyResource', 'updateDirtySpatialNode', 'updateBoundingBoxes',
+  'lookUpNode', 'resourceListIndex', 'nodeListIndex', 'extensionListIndex',
+  'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,11 +74,6 @@ class QQuick3DSceneManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DSceneManager::~QQuick3DSceneManager()': the destructor:
     Python never removes a C++ QQuick3DSceneManager.
-  - Qt's 'void QQuick3DSceneManager::updateBoundingBoxes(QSSGBufferManager
-    &mgr)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQuick3DWindowAttachment
-    *QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow &window)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'SyncResult QQuick3DSceneManager::updateResources(QQuick3DObject
     **listHead)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuick3DSceneManager::updateNodes(QQuick3DObject **listHead)':
@@ -103,9 +101,8 @@ class QQuick3DSceneManager(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DSceneManager that has no cute function yet,
-    'getOrSetWindowAttachment', 'updateBoundingBoxes', 'updateExtensions',
-    'updateNodes', 'updateResources', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'updateExtensions', 'updateNodes', 'updateResources', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DSceneManager, each a class in here as
@@ -379,6 +376,43 @@ class QQuick3DSceneManager(QObject):
         'raphObject4TypeE',
         type.value,
     )
+
+  @staticmethod
+  @overload(QQuickWindow)
+  def getOrSetWindowAttachment(
+      window: QQuickWindow,
+  ) -> Optional[QQuick3DWindowAttachment]:
+    """
+    Calls Qt's 'QQuick3DWindowAttachment
+    *QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow &window)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenemanager.html#getOrSetWindowAttachment
+
+    Parameters
+    ----------
+
+    window : QQuickWindow
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQuick3DWindowAttachment]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuick3DWindowAttachment
+    #      *QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow
+    #      &window)
+    address = Rituals.call(
+        'ritual_ZN20QQuick3DSceneManager24getOrSetWindowAttachmentER12QQuic'
+        'kWindow',
+        CuteMixin._addressOf(window),
+    )
+    from . import QQuick3DWindowAttachment
+    return QQuick3DWindowAttachment._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,6 +807,29 @@ class QQuick3DSceneManager(QObject):
         self._addressOf(spatialNode),
     )
 
+  @overload(QSSGBufferManager)
+  def updateBoundingBoxes(self, mgr: QSSGBufferManager) -> None:
+    """
+    Calls Qt's 'void
+    QQuick3DSceneManager::updateBoundingBoxes(QSSGBufferManager &mgr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenemanager.html#updateBoundingBoxes
+
+    Parameters
+    ----------
+
+    mgr : QSSGBufferManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DSceneManager::updateBoundingBoxes(QSSGBufferManager &mgr)
+    self.uglySide.call(
+        'ritual_ZN20QQuick3DSceneManager19updateBoundingBoxesER17QSSGBuffer'
+        'Manager',
+        self._addressOf(mgr),
+    )
+
   def needsUpdate(self) -> None:
     """
     Calls Qt's 'void QQuick3DSceneManager::needsUpdate()'.
@@ -792,31 +849,6 @@ class QQuick3DSceneManager(QObject):
     """
     #  void QQuick3DSceneManager::windowChanged()
     self.uglySide.call('ritual_ZN20QQuick3DSceneManager13windowChangedEv')
-
-  @staticmethod
-  def getOrSetWindowAttachment(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DWindowAttachment
-    *QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow &window)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneManager.getOrSetWindowAttachment' has no cute "
-        "function yet. Qt's 'QQuick3DWindowAttachment "
-        "*QQuick3DSceneManager::getOrSetWindowAttachment(QQuickWindow "
-        "&window)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def updateBoundingBoxes(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSceneManager::updateBoundingBoxes(QSSGBufferManager
-    &mgr)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneManager.updateBoundingBoxes' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DSceneManager::updateBoundingBoxes(QSSGBufferManager "
-        "&mgr)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def updateExtensions(*__, **_) -> Never:

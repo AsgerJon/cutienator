@@ -66,7 +66,7 @@ class QGrpcOperationPrivate(QObjectPrivate):
     &&status)': takes a type Python has no way to hand over yet.
   - Qt's 'std::optional<QByteArray>
     QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
-    &message)': takes a type Python has no way to hand over yet.
+    &message)': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -225,11 +225,11 @@ class QGrpcOperationPrivate(QObjectPrivate):
     """
     Qt's 'std::optional<QByteArray>
     QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage
-    &message)': takes a type Python has no way to hand over yet.
+    &message)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QGrpcOperationPrivate.serializeInitialMessage' has no cute "
         "function yet. Qt's 'std::optional<QByteArray> "
         "QGrpcOperationPrivate::serializeInitialMessage(const "
-        "QProtobufMessage &message)': takes a type Python has no way to "
-        "hand over yet.")
+        "QProtobufMessage &message)': gives a type Python has no way to "
+        "take yet.")

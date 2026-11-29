@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAbstractSocket, QHostAddress
@@ -21,6 +21,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QTcpSocketPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTcpSocketPrivate = WAIT['QTcpSocketPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,7 +45,7 @@ class QTcpSocket(QAbstractSocket):
 
   Every function of Qt's QTcpSocket that has a ritual and that Python can
   call so far, 4 names in all: 'metaObject', 'tr', 'bind', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,11 +56,6 @@ class QTcpSocket(QAbstractSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTcpSocket::~QTcpSocket()': the destructor: Python never removes a
     C++ QTcpSocket.
-  - Qt's 'QTcpSocket::QTcpSocket(QTcpSocketPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QTcpSocket::QTcpSocket(QAbstractSocket::SocketType socketType,
-    QTcpSocketPrivate &dd, QObject *parent)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'const QTcpSocketPrivate *QTcpSocket::d_func() const': takes in
     Python what 'QTcpSocketPrivate *QTcpSocket::d_func()' takes.
 
@@ -133,6 +133,12 @@ class QTcpSocket(QAbstractSocket):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTcpSocket'
 
+  #  What C++ makes a QTcpSocket of, unasked, where a QTcpSocket is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QTcpSocket is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QTcpSocketPrivate',)
+
   #  A C++ QTcpSocket Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -205,6 +211,77 @@ class QTcpSocket(QAbstractSocket):
     self._noteCreation(QTcpSocket, lambda: Rituals.call(
         'ritual_ZN10QTcpSocketC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QTcpSocketPrivate)
+  @overload(QTcpSocketPrivate, QObject)
+  @overload(QTcpSocketPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QTcpSocketPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTcpSocket::QTcpSocket(QTcpSocketPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcpsocket.html#QTcpSocket
+
+    Parameters
+    ----------
+
+    dd : QTcpSocketPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QTcpSocket::QTcpSocket(QTcpSocketPrivate &dd, QObject *parent)
+    self._noteCreation(QTcpSocket, lambda: Rituals.call(
+        'ritual_ZN10QTcpSocketC1ER17QTcpSocketPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractSocket.SocketType, QTcpSocketPrivate)
+  @overload(QAbstractSocket.SocketType, QTcpSocketPrivate, QObject)
+  @overload(QAbstractSocket.SocketType, QTcpSocketPrivate, NoneType)
+  def __init__(
+      self,
+      socketType: QAbstractSocket.SocketType,
+      dd: QTcpSocketPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTcpSocket::QTcpSocket(QAbstractSocket::SocketType socketType,
+    QTcpSocketPrivate &dd, QObject *parent)', which is called at the first
+    use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcpsocket.html#QTcpSocket
+
+    Parameters
+    ----------
+
+    socketType : QAbstractSocket.SocketType
+      Passed on as its number.
+
+    dd : QTcpSocketPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QTcpSocket::QTcpSocket(QAbstractSocket::SocketType socketType,
+    #      QTcpSocketPrivate &dd, QObject *parent)
+    self._noteCreation(QTcpSocket, lambda: Rituals.call(
+        'ritual_ZN10QTcpSocketC1EN15QAbstractSocket10SocketTypeER17QTcpSock'
+        'etPrivateP7QObject',
+        socketType.value, self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

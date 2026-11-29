@@ -141,6 +141,12 @@ class QFocusFrame(QWidget):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFocusFrame'
 
+  #  What C++ makes a QFocusFrame of, unasked, where a QFocusFrame is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QFocusFrame is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  A C++ QFocusFrame Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -311,7 +317,7 @@ class QFocusFrame(QWidget):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QFocusFrame::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -320,11 +326,11 @@ class QFocusFrame(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -333,7 +339,7 @@ class QFocusFrame(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFocusFrame11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(QPaintEvent)

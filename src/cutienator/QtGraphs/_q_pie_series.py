@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from . import QAbstractSeries, QPieSlice
@@ -22,6 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtCharts import QPieSeriesPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPieSeriesPrivate = WAIT['QPieSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,12 +45,12 @@ class QPieSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QPieSeries that has a ritual and that Python can
-  call so far, 57 names in all: 'metaObject', 'tr', 'type', 'append',
+  call so far, 58 names in all: 'metaObject', 'tr', 'type', 'append',
   'insert', 'remove', 'clear', 'at', 'find', 'replace', 'removeMultiple',
-  'take', 'slices', 'count', 'isEmpty', 'sum', 'setHorizontalPosition',
-  'horizontalPosition', 'setVerticalPosition', 'verticalPosition',
-  'setPieSize', 'pieSize', 'setStartAngle', 'startAngle', 'setEndAngle',
-  'endAngle', 'setHoleSize', 'holeSize', 'setLabelsVisible',
+  'take', '__lshift__', 'slices', 'count', 'isEmpty', 'sum',
+  'setHorizontalPosition', 'horizontalPosition', 'setVerticalPosition',
+  'verticalPosition', 'setPieSize', 'pieSize', 'setStartAngle', 'startAngle',
+  'setEndAngle', 'endAngle', 'setHoleSize', 'holeSize', 'setLabelsVisible',
   'setLabelsPosition', 'angleSpanVisibleLimit', 'setAngleSpanVisibleLimit',
   'angleSpanLabelVisibility', 'setAngleSpanLabelVisibility', 'sliceLabels',
   'setSliceLabels', 'handleSliceChange', 'componentComplete', 'added',
@@ -54,7 +59,7 @@ class QPieSeries(QAbstractSeries):
   'verticalPositionChanged', 'holeSizeChanged', 'clicked', 'doubleClicked',
   'pressed', 'released', 'angleSpanVisibleLimitChanged',
   'angleSpanLabelVisibilityChanged', 'sliceLabelsChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,16 +70,12 @@ class QPieSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSeries::~QPieSeries()': the destructor: Python never removes a
     C++ QPieSeries.
-  - Qt's 'QPieSeries &QPieSeries::operator<<(QPieSlice *slice)': gives a type
-    Python has no way to take yet.
   - Qt's 'QList<qreal> QPieSeries::sliceData() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QPieSeries::setSliceData(const QList<qreal> &newSliceData)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QPieSeries::QPieSeries(QPieSeriesPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QPieSeriesPrivate *QPieSeries::d_func() const': takes in
     Python what 'QPieSeriesPrivate *QPieSeries::d_func()' takes.
 
@@ -171,6 +172,12 @@ class QPieSeries(QAbstractSeries):
   __qt_class__ = 'QPieSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QPieSeries of, unasked, where a QPieSeries is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QPieSeries is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPieSeriesPrivate',)
 
   #  A C++ QPieSeries Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -598,9 +605,77 @@ class QPieSeries(QAbstractSeries):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPieSlice)
+  @overload(NoneType)
+  def __lshift__(self, slice: Optional[QPieSlice]) -> Optional[QPieSeries]:
+    """
+    Calls Qt's 'QPieSeries &QPieSeries::operator<<(QPieSlice *slice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#operator<<
+
+    Parameters
+    ----------
+
+    slice : Optional[QPieSlice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QPieSeries]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QPieSeries &QPieSeries::operator<<(QPieSlice *slice)
+    address = self.uglySide.call(
+        'ritual_ZN10QPieSerieslsEP9QPieSlice', self._addressOf(slice),
+    )
+    return QPieSeries._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPieSeriesPrivate)
+  @overload(QPieSeriesPrivate, QObject)
+  @overload(QPieSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QPieSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QPieSeries::QPieSeries(QPieSeriesPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#QPieSeries
+
+    Parameters
+    ----------
+
+    dd : QPieSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QPieSeries::QPieSeries(QPieSeriesPrivate &dd, QObject *parent)
+    self._noteCreation(QPieSeries, lambda: Rituals.call(
+        'ritual_ZN10QPieSeriesC1ER17QPieSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -1281,12 +1356,12 @@ class QPieSeries(QAbstractSeries):
   def setSliceData(*__, **_) -> Never:
     """
     Qt's 'void QPieSeries::setSliceData(const QList<qreal> &newSliceData)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPieSeries.setSliceData' has no cute function yet. Qt's 'void "
-        "QPieSeries::setSliceData(const QList<qreal> &newSliceData)': takes "
-        "a type Python has no way to hand over yet.")
+        "QPieSeries::setSliceData(const QList<qreal> &newSliceData)': names "
+        "'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def sliceData(*__, **_) -> Never:
@@ -1303,9 +1378,9 @@ class QPieSeries(QAbstractSeries):
   def sliceDataChanged(*__, **_) -> Never:
     """
     Qt's 'void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPieSeries.sliceDataChanged' has no cute function yet. Qt's 'void "
         "QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qreal>', which has no cute class yet.")

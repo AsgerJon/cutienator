@@ -13,6 +13,7 @@ QQuickDesignerCustomObjectData binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QObject, QVariant
   from ..QtQml import QQmlAnyBinding, QQmlContext
@@ -50,19 +51,15 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickDesignerCustomObjectData that has a ritual and
-  that Python can call so far, 8 names in all: 'populateResetHashes',
+  that Python can call so far, 9 names in all: 'populateResetHashes',
   'object', 'getResetValue', 'doResetProperty', 'hasValidResetBinding',
-  'getResetBinding', 'setPropertyBinding', 'keepBindingFromGettingDeleted'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'getResetBinding', 'hasBindingForProperty', 'setPropertyBinding',
+  'keepBindingFromGettingDeleted'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QQuickDesignerCustomObjectData::hasBindingForProperty(QQmlContext
-    *context, const QQuickDesignerSupport::PropertyName &propertyName, bool
-    *hasChanged) const': takes a number to change where it is.
   - Qt's 'QQuickDesignerCustomObjectData::~QQuickDesignerCustomObjectData()':
     the destructor: Python removes its C++ QQuickDesignerCustomObjectData by
     it, and has no other use for it.
@@ -87,9 +84,8 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickDesignerCustomObjectData back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerCustomObjectData.
   - Each name of Qt's QQuickDesignerCustomObjectData that has no cute
-    function yet, '__init__', 'get', 'handleDestroyed',
-    'hasBindingForProperty', 'registerData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'get', 'handleDestroyed', 'registerData', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +227,51 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
     )
     from ..QtQml import QQmlAnyBinding
     return QQmlAnyBinding._cuteOwning(address)
+
+  @overload(QQmlContext, QByteArray)
+  @overload(NoneType, QByteArray)
+  def hasBindingForProperty(
+      self,
+      context: Optional[QQmlContext],
+      propertyName: QByteArray,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QQuickDesignerCustomObjectData::hasBindingForProperty(QQmlContext
+    *context, const QQuickDesignerSupport::PropertyName &propertyName, bool
+    *hasChanged) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignercustomobjectdata.html
+
+    Parameters
+    ----------
+
+    context : Optional[QQmlContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'hasChanged'.
+    """
+    #  bool QQuickDesignerCustomObjectData::hasBindingForProperty(QQmlContext
+    #      *context, const QQuickDesignerSupport::PropertyName &propertyName,
+    #      bool *hasChanged) const
+    hasChanged = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK30QQuickDesignerCustomObjectData21hasBindingForPropertyE'
+        'P11QQmlContextRK10QByteArrayPb',
+        self._addressOf(context), self._valueOf(propertyName),
+        ctypes.addressof(hasChanged),
+    )
+    return given, hasChanged.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,36 +478,6 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
         "has no name for it, and its code in Qt's source does not compile "
         "apart from its file: use of undeclared identifier "
         "'s_designerObjectToDataHash'.")
-
-  @staticmethod
-  def hasBindingForProperty(*__, **_) -> Never:
-    """
-    - Qt's 'bool
-      QQuickDesignerCustomObjectData::hasBindingForProperty(QQmlContext
-      *context, const QQuickDesignerSupport::PropertyName &propertyName, bool
-      *hasChanged) const': takes a number to change where it is.
-    - Qt's 'bool
-      QQuickDesignerCustomObjectData::hasBindingForProperty(QObject *object,
-      QQmlContext *context, const QQuickDesignerSupport::PropertyName
-      &propertyName, bool *hasChanged)': leans on
-      'QQuickDesignerCustomObjectData::get(QObject*)', which Qt's source does
-      not mark for use from outside Qt and has no code for that could be
-      taken.
-    """
-    raise NotImplementedError(
-        "'QQuickDesignerCustomObjectData.hasBindingForProperty' has no cute "
-        "function yet. Qt's 'bool "
-        "QQuickDesignerCustomObjectData::hasBindingForProperty(QQmlContext "
-        "*context, const QQuickDesignerSupport::PropertyName &propertyName, "
-        "bool *hasChanged) const': takes a number to change where it is. "
-        "Qt's 'bool "
-        "QQuickDesignerCustomObjectData::hasBindingForProperty(QObject "
-        "*object, QQmlContext *context, const "
-        "QQuickDesignerSupport::PropertyName &propertyName, bool "
-        "*hasChanged)': leans on "
-        "'QQuickDesignerCustomObjectData::get(QObject*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
 
   @staticmethod
   def registerData(*__, **_) -> Never:

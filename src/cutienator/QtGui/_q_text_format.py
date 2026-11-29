@@ -18,9 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QVariant
+  from ..QtCore import QDataStream, QVariant
   from . import QBrush, QColor, QPen, QTextBlockFormat, QTextCharFormat
   from . import QTextFrameFormat, QTextImageFormat, QTextLength
   from . import QTextListFormat, QTextTableCellFormat, QTextTableFormat
@@ -29,6 +29,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
   QTextLength = WAIT['QTextLength']
   QVariant = WAIT['QVariant']
 
@@ -46,8 +47,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextFormat that has a ritual and that Python can
-  call so far, 47 names in all: 'merge', 'isValid', 'isEmpty', 'type',
-  'objectIndex', 'setObjectIndex', 'property', 'setProperty',
+  call so far, 49 names in all: 'swap', 'merge', 'isValid', 'isEmpty',
+  'type', 'objectIndex', 'setObjectIndex', 'property', 'setProperty',
   'clearProperty', 'hasProperty', 'boolProperty', 'intProperty',
   'doubleProperty', 'stringProperty', 'colorProperty', 'penProperty',
   'brushProperty', 'lengthProperty', 'lengthVectorProperty', 'properties',
@@ -57,8 +58,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   'toListFormat', 'toTableFormat', 'toFrameFormat', 'toImageFormat',
   'toTableCellFormat', '__eq__', '__ne__', 'setLayoutDirection',
   'layoutDirection', 'setBackground', 'background', 'clearBackground',
-  'setForeground', 'foreground', 'clearForeground'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'setForeground', 'foreground', 'clearForeground', '__rlshift__'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,12 +68,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextFormat::~QTextFormat()': the destructor: Python removes its
     C++ QTextFormat by it, and has no other use for it.
-  - Qt's 'void QTextFormat::swap(QTextFormat &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVariant QTextFormat::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QTextFormat &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTextFormat &a1)': an
     operator between other classes, written inside this one.
 
@@ -93,9 +90,6 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextFormat back gives a copy the ritual made for
     Python, in a new cute QTextFormat.
-  - Each name of Qt's QTextFormat that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QTextFormat, each a class in here as in C++,
@@ -1076,6 +1070,45 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QTextFormat
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextformat.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QTextFormat &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK11QTextFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1153,6 +1186,25 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
+  def swap(self, other: QTextFormat) -> None:
+    """
+    Calls Qt's 'void QTextFormat::swap(QTextFormat &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextformat.html#swap
+
+    Parameters
+    ----------
+
+    other : QTextFormat
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTextFormat::swap(QTextFormat &other)
+    self.uglySide.call(
+        'ritual_ZN11QTextFormat4swapERS_', self._addressOf(other),
+    )
+
+  @overload(THIS)
   def merge(self, other: QTextFormat) -> None:
     """
     Calls Qt's 'void QTextFormat::merge(const QTextFormat &other)'.
@@ -1204,17 +1256,6 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextFormat::clearForeground()
     self.uglySide.call('ritual_ZN11QTextFormat15clearForegroundEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTextFormat::swap(QTextFormat &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextFormat.swap' has no cute function yet. Qt's 'void "
-        "QTextFormat::swap(QTextFormat &other)': takes a type Python has no "
-        "way to hand over yet.")
 
 
 #  Qt's 'QList<QTextFormat>': the list of QTextFormat, which

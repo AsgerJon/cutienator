@@ -14,10 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
@@ -32,15 +40,12 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::ScopedStackFrame yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::ScopedStackFrame yet. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope,
-    ExecutionContext *context)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QV4::ScopedStackFrame::~ScopedStackFrame()': the destructor: Python
     removes its C++ QV4::ScopedStackFrame by it, and has no other use for it.
 
@@ -56,9 +61,6 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::ScopedStackFrame back gives a copy the ritual
     made for Python, in a new cute QV4::ScopedStackFrame.
-  - Each name of Qt's QV4::ScopedStackFrame that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,18 +108,39 @@ class ScopedStackFrame(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.ExecutionContext'])
+  @overload(WAIT['QV4.Scope'], NoneType)
+  def __init__(
+      self,
+      scope: QV4.Scope,
+      context: Optional[QV4.ExecutionContext],
+  ) -> None:
     """
-    Qt's 'QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope,
-    ExecutionContext *context)': takes a type Python has no way to hand over
-    yet.
+    Notes what was given, for Qt's
+    'QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope,
+    ExecutionContext *context)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedstackframe.html#ScopedStackFrame
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    context : Optional[QV4.ExecutionContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QV4.ScopedStackFrame.__init__' has no cute function yet. Qt's "
-        "'QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope, "
-        "ExecutionContext *context)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QV4::ScopedStackFrame::ScopedStackFrame(const Scope &scope,
+    #      ExecutionContext *context)
+    self._noteCreation(ScopedStackFrame, lambda: Rituals.call(
+        'ritual_ZN3QV416ScopedStackFrameC1ERKNS_5ScopeEPNS_16ExecutionConte'
+        'xtE',
+        self._addressOf(scope), self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

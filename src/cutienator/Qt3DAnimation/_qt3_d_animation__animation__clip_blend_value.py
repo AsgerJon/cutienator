@@ -60,12 +60,15 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
   - Qt's 'QList<Qt3DCore::QNodeId>
     Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds() const':
     gives a type Python has no way to take yet.
-  - Qt's 'ClipFormat
+  - Qt's 'const ClipFormat
     &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::QNodeId
-    animatorId)': gives a type Python has no way to take yet.
+    animatorId) const': takes in Python what 'ClipFormat
+    &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::QNodeId
+    animatorId)' takes.
   - Qt's 'ClipResults Qt3DAnimation::Animation::ClipBlendValue::doBlend(const
-    QList<ClipResults> &blendData) const': takes a type Python has no way to
-    hand over yet.
+    QList<ClipResults> &blendData) const': names
+    'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -146,43 +149,6 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
           'ritual_own_ZNK13Qt3DAnimation9Animation14ClipBlendValue8duration'
           'Ev')
     return self.uglySide.call(ritual)
-
-  @overload(WAIT['Qt3DCore.QNodeId'])
-  def clipFormat(
-      self,
-      animatorId: Qt3DCore.QNodeId,
-  ) -> Qt3DAnimation.Animation.ClipFormat:
-    """
-    Calls Qt's 'const ClipFormat
-    &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::QNodeId
-    animatorId) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendvalue.html
-
-    Parameters
-    ----------
-
-    animatorId : Qt3DCore.QNodeId
-      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
-      Python's own.
-
-    Returns
-    -------
-
-    Qt3DAnimation.Animation.ClipFormat
-      A new cute Qt3DAnimation::Animation::ClipFormat around the copy Qt gave
-      back. Python owns it.
-    """
-    #  const ClipFormat
-    #      &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::
-    #      QNodeId animatorId) const
-    address = self.uglySide.call(
-        'ritual_ZNK13Qt3DAnimation9Animation14ClipBlendValue10clipFormatEN8'
-        'Qt3DCore7QNodeIdE',
-        self._valueOf(animatorId),
-    )
-    return Qt3DAnimation.Animation.ClipFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,3 +296,40 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
           'ritual_own_ZN13Qt3DAnimation9Animation14ClipBlendValue16syncFrom'
           'FrontEndEPKN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
+
+  @overload(WAIT['Qt3DCore.QNodeId'])
+  def clipFormat(
+      self,
+      animatorId: Qt3DCore.QNodeId,
+  ) -> Optional[Qt3DAnimation.Animation.ClipFormat]:
+    """
+    Calls Qt's 'ClipFormat
+    &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::QNodeId
+    animatorId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendvalue.html
+
+    Parameters
+    ----------
+
+    animatorId : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[Qt3DAnimation.Animation.ClipFormat]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ClipFormat
+    #      &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::
+    #      QNodeId animatorId)
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation14ClipBlendValue10clipFormatEN8Q'
+        't3DCore7QNodeIdE',
+        self._valueOf(animatorId),
+    )
+    return Qt3DAnimation.Animation.ClipFormat._cuteAt(address)

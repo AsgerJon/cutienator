@@ -21,15 +21,17 @@ from ..occult import Rituals
 from . import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF
   from ..QtGui import QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from . import QQuick3DNodePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DNodePrivate = WAIT['QQuick3DNodePrivate']
   QRectF = WAIT['QRectF']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QVector3D = WAIT['QVector3D']
@@ -56,9 +58,8 @@ class QQuick3DCamera(QQuick3DNode):
   'frustumCullingEnabled', 'lookAtNode', 'levelOfDetailBias',
   'setFrustumCullingEnabled', 'setLookAtNode', 'setLevelOfDetailBias',
   'frustumCullingEnabledChanged', 'lookAtNodeChanged',
-  'levelOfDetailBiasChanged', 'updateSpatialNode', 'updateLookAt'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'levelOfDetailBiasChanged', 'updateSpatialNode', 'updateLookAt'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QQuick3DCamera(QQuick3DNode):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuick3DCamera::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'QQuick3DCamera::QQuick3DCamera(QQuick3DNodePrivate &dd,
-    QQuick3DNode *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -91,9 +90,6 @@ class QQuick3DCamera(QQuick3DNode):
   - Qt tells when it has removed the C++ QQuick3DCamera. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DCamera that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,17 +442,38 @@ class QQuick3DCamera(QQuick3DNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuick3DNodePrivate)
+  @overload(QQuick3DNodePrivate, QQuick3DNode)
+  @overload(QQuick3DNodePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DNodePrivate,
+      parent: Optional[QQuick3DNode] = None,
+  ) -> None:
     """
-    Qt's 'QQuick3DCamera::QQuick3DCamera(QQuick3DNodePrivate &dd,
-    QQuick3DNode *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQuick3DCamera::QQuick3DCamera(QQuick3DNodePrivate &dd, QQuick3DNode
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dcamera.html#QQuick3DCamera
+
+    Parameters
+    ----------
+
+    dd : QQuick3DNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuick3DCamera.__init__' has no cute function yet. Qt's "
-        "'QQuick3DCamera::QQuick3DCamera(QQuick3DNodePrivate &dd, "
-        "QQuick3DNode *parent)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QQuick3DCamera::QQuick3DCamera(QQuick3DNodePrivate &dd, QQuick3DNode
+    #      *parent)
+    self._noteCreation(QQuick3DCamera, lambda: Rituals.call(
+        'ritual_ZN14QQuick3DCameraC1ER19QQuick3DNodePrivateP12QQuick3DNode',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

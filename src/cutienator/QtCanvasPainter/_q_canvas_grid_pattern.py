@@ -17,9 +17,9 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QDebug, QPointF, QSizeF
+  from ..QtCore import QDataStream, QDebug, QPointF, QSizeF
   from ..QtGui import QColor
   from . import QCanvasGridPatternPrivate
 else:
@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QCanvasGridPatternPrivate = WAIT['QCanvasGridPatternPrivate']
   QColor = WAIT['QColor']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
   QSizeF = WAIT['QSizeF']
@@ -50,11 +51,12 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasGridPattern that has a ritual and that Python
-  can call so far, 18 names in all: 'startPosition', 'setStartPosition',
+  can call so far, 19 names in all: 'startPosition', 'setStartPosition',
   'cellSize', 'setCellSize', 'lineWidth', 'setLineWidth', 'feather',
   'setFeather', 'rotation', 'setRotation', 'lineColor', 'setLineColor',
-  'backgroundColor', 'setBackgroundColor', '__eq__', '__ne__', 'detach',
-  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
+  'backgroundColor', 'setBackgroundColor', 'swap', '__eq__', '__ne__',
+  'detach', '__rlshift__'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +75,6 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QVariant QCanvasGridPattern::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'void QCanvasGridPattern::swap(QCanvasGridPattern &other)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasGridPattern &a1)':
     an operator between other classes, written inside this one.
 
@@ -92,9 +90,6 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasGridPattern back gives a copy the ritual made
     for Python, in a new cute QCanvasGridPattern.
-  - Each name of Qt's QCanvasGridPattern that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,6 +483,36 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasGridPattern &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgridpattern.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK18QCanvasGridPattern',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -611,7 +636,7 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QCanvasGridPattern) -> None:
+  def __init__(self, p: QCanvasGridPattern) -> None:
     """
     Notes what was given, for Qt's
     'QCanvasGridPattern::QCanvasGridPattern(const QCanvasGridPattern &a0)',
@@ -623,13 +648,13 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QCanvasGridPattern
+    p : QCanvasGridPattern
       Passed on as a value: Qt reads the C++ QCanvasGridPattern, which stays
       Python's own.
     """
     #  QCanvasGridPattern::QCanvasGridPattern(const QCanvasGridPattern &a0)
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.call(
-        'ritual_ZN18QCanvasGridPatternC1ERKS_', self._valueOf(a0),
+        'ritual_ZN18QCanvasGridPatternC1ERKS_', self._valueOf(p),
     ))
 
   @overload(QCanvasGridPatternPrivate)
@@ -676,6 +701,25 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasGridPattern) -> None:
+    """
+    Calls Qt's 'void QCanvasGridPattern::swap(QCanvasGridPattern &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasgridpattern.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasGridPattern
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasGridPattern::swap(QCanvasGridPattern &other)
+    self.uglySide.call(
+        'ritual_ZN18QCanvasGridPattern4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QCanvasGridPattern::detach()'.
@@ -684,14 +728,3 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasGridPattern::detach()
     self.uglySide.call('ritual_ZN18QCanvasGridPattern6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasGridPattern::swap(QCanvasGridPattern &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasGridPattern.swap' has no cute function yet. Qt's 'void "
-        "QCanvasGridPattern::swap(QCanvasGridPattern &other)': takes a type "
-        "Python has no way to hand over yet.")

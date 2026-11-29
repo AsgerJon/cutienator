@@ -21,10 +21,10 @@ from ..occult import Rituals
 from . import QTextLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
-  from . import QFixed, QTextEngine
+  from . import QFixed, QScriptItem, QTextEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,15 +51,13 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextLineItemIterator that has a ritual and that
-  Python can call so far, 4 names in all: 'atEnd', 'atBeginning',
+  Python can call so far, 5 names in all: 'atEnd', 'atBeginning', 'next',
   'getSelectionBounds', 'isOutsideSelection'. It can be made from Python, in
   1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QScriptItem &QTextLineItemIterator::next()': gives a type Python
-    has no way to take yet.
   - Qt's 'QTextLineItemIterator::~QTextLineItemIterator()': the destructor:
     Python removes its C++ QTextLineItemIterator by it, and has no other use
     for it.
@@ -76,9 +74,6 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextLineItemIterator back gives a copy the ritual
     made for Python, in a new cute QTextLineItemIterator.
-  - Each name of Qt's QTextLineItemIterator that has no cute function yet,
-    'next', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,13 +263,20 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def next(*__, **_) -> Never:
+  def next(self) -> Optional[QScriptItem]:
     """
-    Qt's 'QScriptItem &QTextLineItemIterator::next()': gives a type Python
-    has no way to take yet.
+    Calls Qt's 'QScriptItem &QTextLineItemIterator::next()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextlineitemiterator.html#next
+
+    Returns
+    -------
+
+    Optional[QScriptItem]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QTextLineItemIterator.next' has no cute function yet. Qt's "
-        "'QScriptItem &QTextLineItemIterator::next()': gives a type Python "
-        "has no way to take yet.")
+    #  QScriptItem &QTextLineItemIterator::next()
+    address = self.uglySide.call('ritual_ZN21QTextLineItemIterator4nextEv')
+    from . import QScriptItem
+    return QScriptItem._cuteAt(address)

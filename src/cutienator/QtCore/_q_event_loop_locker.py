@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -38,7 +39,8 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QEventLoopLocker yet. It can be made from Python, in 3
+  Every function of Qt's QEventLoopLocker that has a ritual and that Python
+  can call so far, 1 name in all: 'swap'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -50,8 +52,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QEventLoopLocker &QEventLoopLocker::operator=(QEventLoopLocker
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QEventLoopLocker::swap(QEventLoopLocker &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'Type QEventLoopLocker::type() const': gives the enum
     'QEventLoopLocker::Type', whose class cannot be named here.
   - Qt's 'void *QEventLoopLocker::pointer() const': gives 'void', which has
@@ -75,7 +75,7 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QEventLoopLocker.
   - Each name of Qt's QEventLoopLocker that has no cute function yet,
-    'pointer', 'swap', 'type', 'visit', holds a function that raises
+    'pointer', 'type', 'visit', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -198,6 +198,25 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QEventLoopLocker) -> None:
+    """
+    Calls Qt's 'void QEventLoopLocker::swap(QEventLoopLocker &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeventlooplocker.html#swap
+
+    Parameters
+    ----------
+
+    other : QEventLoopLocker
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QEventLoopLocker::swap(QEventLoopLocker &other)
+    self.uglySide.call(
+        'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def pointer(*__, **_) -> Never:
     """
@@ -208,17 +227,6 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         "'QEventLoopLocker.pointer' has no cute function yet. Qt's 'void "
         "*QEventLoopLocker::pointer() const': gives 'void', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QEventLoopLocker::swap(QEventLoopLocker &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QEventLoopLocker.swap' has no cute function yet. Qt's 'void "
-        "QEventLoopLocker::swap(QEventLoopLocker &other)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def type(*__, **_) -> Never:

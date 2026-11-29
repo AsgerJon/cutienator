@@ -69,7 +69,7 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   - Qt's 'QAbstractItemModelReplica::QAbstractItemModelReplica(
     QAbstractItemModelReplicaImplementation *rep,
     QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -651,15 +651,15 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     Qt's 'QAbstractItemModelReplica::QAbstractItemModelReplica(
     QAbstractItemModelReplicaImplementation *rep,
     QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplica.__init__' has no cute function yet. "
         "Qt's "
         "'QAbstractItemModelReplica::QAbstractItemModelReplica(QAbstractItem"
         "ModelReplicaImplementation *rep, QtRemoteObjects::InitialAction "
-        "action, const QList<int> &rolesHint)': takes a type Python has no "
-        "way to hand over yet.")
+        "action, const QList<int> &rolesHint)': names 'QList<int>', which "
+        "has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

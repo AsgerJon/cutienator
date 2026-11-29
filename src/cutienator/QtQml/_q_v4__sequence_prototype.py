@@ -156,7 +156,7 @@ class SequencePrototype(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_valueOf(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -172,7 +172,7 @@ class SequencePrototype(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -193,7 +193,7 @@ class SequencePrototype(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV417SequencePrototype14method_valueOfEPKNS_14FunctionOb'
         'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -209,8 +209,8 @@ class SequencePrototype(QV4.Object):
   def method_shift(
       b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
-      a2: Optional[QV4.Value],
-      a3: int,
+      argv: Optional[QV4.Value],
+      argc: int,
   ) -> int:
     """
     Calls Qt's 'ReturnedValue QV4::SequencePrototype::method_shift(const
@@ -230,11 +230,11 @@ class SequencePrototype(QV4.Object):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QV4.Value]
+    argv : Optional[QV4.Value]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a3 : int
+    argc : int
       Passed on as it is.
     """
     #  ReturnedValue QV4::SequencePrototype::method_shift(const
@@ -244,7 +244,7 @@ class SequencePrototype(QV4.Object):
         'ritual_ZN3QV417SequencePrototype12method_shiftEPKNS_14FunctionObje'
         'ctEPKNS_5ValueES6_i',
         CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(a2), a3,
+        CuteMixin._addressOf(argv), argc,
     )
 
   @staticmethod

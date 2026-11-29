@@ -104,17 +104,17 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   - Qt's 'ChartAxisElement::~ChartAxisElement()': the destructor: Python
     never removes a C++ ChartAxisElement.
   - Qt's 'void ChartAxisElement::setLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QList<qreal> &ChartAxisElement::layout()': gives a type Python has
-    no way to take yet.
+    names 'QList<qreal>', which has no cute class yet.
+  - Qt's 'QList<qreal> &ChartAxisElement::layout()': gives 'QList<qreal>',
+    which has no cute class yet.
   - Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const QList<qreal>
-    &layout)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives a
-    type Python has no way to take yet.
+    &layout)': names 'QList<qreal>', which has no cute class yet.
+  - Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives
+    'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const': gives a
     type Python has no way to take yet.
   - Qt's 'void ChartAxisElement::updateLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1026,9 +1026,9 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   @overload(NoneType, NoneType, NoneType)
   def paint(
       self,
-      a0: Optional[QPainter],
-      a1: Optional[QStyleOptionGraphicsItem],
-      a2: Optional[QWidget],
+      painter: Optional[QPainter],
+      option: Optional[QStyleOptionGraphicsItem],
+      widget: Optional[QWidget],
   ) -> None:
     """
     Calls Qt's 'void ChartAxisElement::paint(QPainter *a0, const
@@ -1039,15 +1039,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QStyleOptionGraphicsItem]
+    option : Optional[QStyleOptionGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1062,7 +1062,8 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
           'GraphicsItemP7QWidget')
     self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._addressOf(a1), self._addressOf(a2),
+        self._addressOf(painter), self._addressOf(option),
+        self._addressOf(widget),
     )
 
   def gridItems(self) -> QList[QGraphicsItem]:
@@ -1943,59 +1944,59 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   @staticmethod
   def dynamicMinorTicklayout(*__, **_) -> Never:
     """
-    Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives a
-    type Python has no way to take yet.
+    Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives
+    'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartAxisElement.dynamicMinorTicklayout' has no cute function "
         "yet. Qt's 'QList<qreal> "
-        "&ChartAxisElement::dynamicMinorTicklayout()': gives a type Python "
-        "has no way to take yet.")
+        "&ChartAxisElement::dynamicMinorTicklayout()': gives "
+        "'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def layout(*__, **_) -> Never:
     """
-    Qt's 'QList<qreal> &ChartAxisElement::layout()': gives a type Python has
-    no way to take yet.
+    Qt's 'QList<qreal> &ChartAxisElement::layout()': gives 'QList<qreal>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartAxisElement.layout' has no cute function yet. Qt's "
-        "'QList<qreal> &ChartAxisElement::layout()': gives a type Python "
-        "has no way to take yet.")
+        "'QList<qreal> &ChartAxisElement::layout()': gives 'QList<qreal>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setDynamicMinorTickLayout(*__, **_) -> Never:
     """
     Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const QList<qreal>
-    &layout)': takes a type Python has no way to hand over yet.
+    &layout)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartAxisElement.setDynamicMinorTickLayout' has no cute function "
         "yet. Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const "
-        "QList<qreal> &layout)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<qreal> &layout)': names 'QList<qreal>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setLayout(*__, **_) -> Never:
     """
     Qt's 'void ChartAxisElement::setLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartAxisElement.setLayout' has no cute function yet. Qt's 'void "
-        "ChartAxisElement::setLayout(const QList<qreal> &layout)': takes a "
-        "type Python has no way to hand over yet.")
+        "ChartAxisElement::setLayout(const QList<qreal> &layout)': names "
+        "'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def updateLayout(*__, **_) -> Never:
     """
     Qt's 'void ChartAxisElement::updateLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartAxisElement.updateLayout' has no cute function yet. Qt's "
         "'void ChartAxisElement::updateLayout(const QList<qreal> &layout)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qreal>', which has no cute class yet.")
 
 
 #  Qt's 'QList<ChartAxisElement *>': the list of ChartAxisElement, which

@@ -79,6 +79,12 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCanvasPixmap'
 
+  #  What C++ makes a QQuickCanvasPixmap of, unasked, where a
+  #  QQuickCanvasPixmap is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickCanvasPixmap is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QImage', 'QQuickPixmap',)
+
   #  Fallback Variables
 
   #  Private Variables

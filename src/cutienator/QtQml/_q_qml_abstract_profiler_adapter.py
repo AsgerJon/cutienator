@@ -72,8 +72,8 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   - Qt's 'QQmlAbstractProfilerAdapter::~QQmlAbstractProfilerAdapter()': the
     destructor: Python never removes a C++ QQmlAbstractProfilerAdapter.
   - Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 until,
-    QList<QByteArray> &messages)': takes a type Python has no way to hand
-    over yet.
+    QList<QByteArray> &messages)': names 'QList<QByteArray>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -520,11 +520,11 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   def sendMessages(*__, **_) -> Never:
     """
     Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 until,
-    QList<QByteArray> &messages)': takes a type Python has no way to hand
-    over yet.
+    QList<QByteArray> &messages)': names 'QList<QByteArray>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlAbstractProfilerAdapter.sendMessages' has no cute function "
         "yet. Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 "
-        "until, QList<QByteArray> &messages)': takes a type Python has no "
-        "way to hand over yet.")
+        "until, QList<QByteArray> &messages)': names 'QList<QByteArray>', "
+        "which has no cute class yet.")

@@ -19,11 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QMetaObject
+  from ..QtProtobuf import QProtobufMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +44,9 @@ class QGrpcClientStream(QGrpcOperation):
   -----------
 
   Every function of Qt's QGrpcClientStream that has a ritual and that Python
-  can call so far, 4 names in all: 'metaObject', 'tr', 'writesDone', 'event'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 5 names in all: 'metaObject', 'tr', 'writeMessage',
+  'writesDone', 'event'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +61,6 @@ class QGrpcClientStream(QGrpcOperation):
     takes a type Python has no way to hand over yet.
   - Qt's 'QGrpcClientStream::~QGrpcClientStream()': the destructor: Python
     never removes a C++ QGrpcClientStream.
-  - Qt's 'void QGrpcClientStream::writeMessage(const QProtobufMessage
-    &message)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -223,6 +223,28 @@ class QGrpcClientStream(QGrpcOperation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QProtobufMessage)
+  def writeMessage(self, message: QProtobufMessage) -> None:
+    """
+    Calls Qt's 'void QGrpcClientStream::writeMessage(const QProtobufMessage
+    &message)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcclientstream.html#writeMessage
+
+    Parameters
+    ----------
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcClientStream::writeMessage(const QProtobufMessage &message)
+    self.uglySide.call(
+        'ritual_ZN17QGrpcClientStream12writeMessageERK16QProtobufMessage',
+        self._addressOf(message),
+    )
 
   def writesDone(self) -> None:
     """

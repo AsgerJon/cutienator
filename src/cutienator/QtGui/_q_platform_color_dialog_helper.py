@@ -58,11 +58,11 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
   - Qt's 'int QPlatformColorDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'const QSharedPointer<QColorDialogOptions>
-    &QPlatformColorDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformColorDialogHelper::options() const': gives
+    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
   - Qt's 'void QPlatformColorDialogHelper::setOptions(const
-    QSharedPointer<QColorDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QColorDialogOptions> &options)': names
+    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -325,24 +325,26 @@ class QPlatformColorDialogHelper(QPlatformDialogHelper):
   def options(*__, **_) -> Never:
     """
     Qt's 'const QSharedPointer<QColorDialogOptions>
-    &QPlatformColorDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformColorDialogHelper::options() const': gives
+    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformColorDialogHelper.options' has no cute function yet. "
         "Qt's 'const QSharedPointer<QColorDialogOptions> "
-        "&QPlatformColorDialogHelper::options() const': gives a type Python "
-        "has no way to take yet.")
+        "&QPlatformColorDialogHelper::options() const': gives "
+        "'QSharedPointer<QColorDialogOptions>', which has no cute class yet."
+    )
 
   @staticmethod
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QPlatformColorDialogHelper::setOptions(const
-    QSharedPointer<QColorDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QColorDialogOptions> &options)': names
+    'QSharedPointer<QColorDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformColorDialogHelper.setOptions' has no cute function yet. "
         "Qt's 'void QPlatformColorDialogHelper::setOptions(const "
-        "QSharedPointer<QColorDialogOptions> &options)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<QColorDialogOptions> &options)': names "
+        "'QSharedPointer<QColorDialogOptions>', which has no cute class yet."
+    )

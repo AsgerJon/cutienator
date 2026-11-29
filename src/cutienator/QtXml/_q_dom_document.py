@@ -7,6 +7,7 @@ QDomDocument binding of the Qt C++
 #  6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,9 +18,9 @@ from ..occult import Rituals
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QByteArray, QIODevice, QXmlStreamReader
+  from ..QtCore import QByteArray, QIODevice, QString, QXmlStreamReader
   from . import QDomAttr, QDomCDATASection, QDomComment, QDomDocumentFragment
   from . import QDomDocumentPrivate, QDomDocumentType, QDomElement
   from . import QDomEntityReference, QDomImplementation, QDomNodeList
@@ -32,6 +33,7 @@ else:
   QDomDocumentPrivate = WAIT['QDomDocumentPrivate']
   QDomDocumentType = WAIT['QDomDocumentType']
   QIODevice = WAIT['QIODevice']
+  QString = WAIT['QString']
   QXmlStreamReader = WAIT['QXmlStreamReader']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -70,26 +72,6 @@ class QDomDocument(QDomNode):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDomDocument::~QDomDocument()': the destructor: Python removes its
     C++ QDomDocument by it, and has no other use for it.
-  - Qt's 'bool QDomDocument::setContent(const QByteArray &text, bool
-    namespaceProcessing, QString *errorMsg, int *errorLine, int
-    *errorColumn)': takes a number to change where it is.
-  - Qt's 'bool QDomDocument::setContent(const QString &text, bool
-    namespaceProcessing, QString *errorMsg, int *errorLine, int
-    *errorColumn)': takes a number to change where it is.
-  - Qt's 'bool QDomDocument::setContent(QIODevice *dev, bool
-    namespaceProcessing, QString *errorMsg, int *errorLine, int
-    *errorColumn)': takes a number to change where it is.
-  - Qt's 'bool QDomDocument::setContent(const QByteArray &text, QString
-    *errorMsg, int *errorLine, int *errorColumn)': takes a number to change
-    where it is.
-  - Qt's 'bool QDomDocument::setContent(const QString &text, QString
-    *errorMsg, int *errorLine, int *errorColumn)': takes a number to change
-    where it is.
-  - Qt's 'bool QDomDocument::setContent(QIODevice *dev, QString *errorMsg,
-    int *errorLine, int *errorColumn)': takes a number to change where it is.
-  - Qt's 'bool QDomDocument::setContent(QXmlStreamReader *reader, bool
-    namespaceProcessing, QString *errorMsg, int *errorLine, int
-    *errorColumn)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -255,6 +237,12 @@ class QDomDocument(QDomNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomDocument'
+
+  #  What C++ makes a QDomDocument of, unasked, where a QDomDocument is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDomDocument is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomDocumentPrivate',)
 
   #  Qt's '~QDomDocument()'. Naming it makes this a value class: Python owns
   #  every C++ QDomDocument behind a cute one, and removes it by this ritual.
@@ -430,6 +418,326 @@ class QDomDocument(QDomNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QByteArray, bool)
+  @overload(QByteArray, bool, QString)
+  @overload(QByteArray, bool, NoneType)
+  def setContent(
+      self,
+      text: QByteArray,
+      namespaceProcessing: bool,
+      errorMsg: Optional[QString] = None,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(const QByteArray &text, bool
+    namespaceProcessing, QString *errorMsg, int *errorLine, int
+    *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    text : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    namespaceProcessing : bool
+      Passed on as it is.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(const QByteArray &text, bool
+    #      namespaceProcessing, QString *errorMsg, int *errorLine, int
+    #      *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentERK10QByteArraybP7QStringPiS5_',
+        self._valueOf(text), namespaceProcessing, self._addressOf(errorMsg),
+        ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(str, bool)
+  @overload(str, bool, QString)
+  @overload(str, bool, NoneType)
+  def setContent(
+      self,
+      text: str,
+      namespaceProcessing: bool,
+      errorMsg: Optional[QString] = None,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(const QString &text, bool
+    namespaceProcessing, QString *errorMsg, int *errorLine, int
+    *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    namespaceProcessing : bool
+      Passed on as it is.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(const QString &text, bool
+    #      namespaceProcessing, QString *errorMsg, int *errorLine, int
+    #      *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentERK7QStringbPS0_PiS4_',
+        text, namespaceProcessing, self._addressOf(errorMsg),
+        ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(QIODevice, bool)
+  @overload(NoneType, bool)
+  @overload(QIODevice, bool, QString)
+  @overload(QIODevice, bool, NoneType)
+  @overload(NoneType, bool, QString)
+  @overload(NoneType, bool, NoneType)
+  def setContent(
+      self,
+      dev: Optional[QIODevice],
+      namespaceProcessing: bool,
+      errorMsg: Optional[QString] = None,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(QIODevice *dev, bool
+    namespaceProcessing, QString *errorMsg, int *errorLine, int
+    *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    dev : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    namespaceProcessing : bool
+      Passed on as it is.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(QIODevice *dev, bool
+    #      namespaceProcessing, QString *errorMsg, int *errorLine, int
+    #      *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentEP9QIODevicebP7QStringPiS4_',
+        self._addressOf(dev), namespaceProcessing, self._addressOf(errorMsg),
+        ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(QByteArray, QString)
+  @overload(QByteArray, NoneType)
+  def setContent(
+      self,
+      text: QByteArray,
+      errorMsg: Optional[QString],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(const QByteArray &text, QString
+    *errorMsg, int *errorLine, int *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    text : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(const QByteArray &text, QString
+    #      *errorMsg, int *errorLine, int *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentERK10QByteArrayP7QStringPiS5_',
+        self._valueOf(text), self._addressOf(errorMsg),
+        ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(str, QString)
+  @overload(str, NoneType)
+  def setContent(
+      self,
+      text: str,
+      errorMsg: Optional[QString],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(const QString &text, QString
+    *errorMsg, int *errorLine, int *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(const QString &text, QString *errorMsg,
+    #      int *errorLine, int *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentERK7QStringPS0_PiS4_',
+        text, self._addressOf(errorMsg), ctypes.addressof(errorLine),
+        ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(QIODevice, QString)
+  @overload(QIODevice, NoneType)
+  @overload(NoneType, QString)
+  @overload(NoneType, NoneType)
+  def setContent(
+      self,
+      dev: Optional[QIODevice],
+      errorMsg: Optional[QString],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(QIODevice *dev, QString
+    *errorMsg, int *errorLine, int *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    dev : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(QIODevice *dev, QString *errorMsg, int
+    #      *errorLine, int *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentEP9QIODeviceP7QStringPiS4_',
+        self._addressOf(dev), self._addressOf(errorMsg),
+        ctypes.addressof(errorLine), ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
+
+  @overload(QXmlStreamReader, bool)
+  @overload(QXmlStreamReader, bool, QString)
+  @overload(QXmlStreamReader, bool, NoneType)
+  def setContent(
+      self,
+      reader: Optional[QXmlStreamReader],
+      namespaceProcessing: bool,
+      errorMsg: Optional[QString] = None,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QDomDocument::setContent(QXmlStreamReader *reader, bool
+    namespaceProcessing, QString *errorMsg, int *errorLine, int
+    *errorColumn)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    reader : Optional[QXmlStreamReader]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    namespaceProcessing : bool
+      Passed on as it is.
+
+    errorMsg : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'errorLine' and 'errorColumn'.
+    """
+    #  bool QDomDocument::setContent(QXmlStreamReader *reader, bool
+    #      namespaceProcessing, QString *errorMsg, int *errorLine, int
+    #      *errorColumn)
+    errorLine = ctypes.c_int()
+    errorColumn = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentEP16QXmlStreamReaderbP7QStringP'
+        'iS4_',
+        self._addressOf(reader), namespaceProcessing,
+        self._addressOf(errorMsg), ctypes.addressof(errorLine),
+        ctypes.addressof(errorColumn),
+    )
+    return given, errorLine.value, errorColumn.value
 
   @overload(str)
   @overload(str, ParseOptions)

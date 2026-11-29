@@ -48,13 +48,11 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
   'minimumPhysicalPageSize', 'maximumPhysicalPageSize', 'defaultDuplexMode',
   'defaultColorMode', 'availablePrinterNames', 'availablePrinters',
   'defaultPrinterName', 'defaultPrinter', 'printerInfo', '__rlshift__'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPrinterInfo::QPrinterInfo(const QPrinter &printer)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QPrinterInfo::~QPrinterInfo()': the destructor: Python removes its
     C++ QPrinterInfo by it, and has no other use for it.
   - Qt's 'QPrinterInfo &QPrinterInfo::operator=(const QPrinterInfo &other)':
@@ -536,6 +534,26 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     #  QPrinterInfo::QPrinterInfo(const QPrinterInfo &other)
     self._noteCreation(QPrinterInfo, lambda: Rituals.call(
         'ritual_ZN12QPrinterInfoC1ERKS_', self._valueOf(other),
+    ))
+
+  @overload(QPrinter)
+  def __init__(self, printer: QPrinter) -> None:
+    """
+    Notes what was given, for Qt's 'QPrinterInfo::QPrinterInfo(const QPrinter
+    &printer)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprinterinfo.html#QPrinterInfo
+
+    Parameters
+    ----------
+
+    printer : QPrinter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPrinterInfo::QPrinterInfo(const QPrinter &printer)
+    self._noteCreation(QPrinterInfo, lambda: Rituals.call(
+        'ritual_ZN12QPrinterInfoC1ERK8QPrinter', self._addressOf(printer),
     ))
 
   @overload(str)

@@ -54,11 +54,11 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     QOpcUaContentFilterElementResult::operandStatusCodes() const': gives a
     type Python has no way to take yet.
   - Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives a type
-    Python has no way to take yet.
+    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
   - Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': takes a type Python
-    has no way to hand over yet.
+    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
 
   What to expect
   --------------
@@ -187,7 +187,7 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
         ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaContentFilterElementResult) -> None:
+  def __init__(self, rhs: QOpcUaContentFilterElementResult) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaContentFilterElementResult::QOpcUaContentFilterElementResult(const
@@ -199,7 +199,7 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaContentFilterElementResult
+    rhs : QOpcUaContentFilterElementResult
       Passed on as a value: Qt reads the C++
       QOpcUaContentFilterElementResult, which stays Python's own.
     """
@@ -209,7 +209,7 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaContentFilterElementResult, lambda: Rituals.call(
             'ritual_ZN32QOpcUaContentFilterElementResultC1ERKS_',
-            self._valueOf(a0),
+            self._valueOf(rhs),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,28 +249,28 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   def operandStatusCodesRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUa::UaStatusCode>
-    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives a type
-    Python has no way to take yet.
+    &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaContentFilterElementResult.operandStatusCodesRef' has no "
         "cute function yet. Qt's 'QList<QOpcUa::UaStatusCode> "
         "&QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives "
-        "a type Python has no way to take yet.")
+        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
 
   @staticmethod
   def setOperandStatusCodes(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': takes a type Python
-    has no way to hand over yet.
+    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names
+    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaContentFilterElementResult.setOperandStatusCodes' has no "
         "cute function yet. Qt's 'void "
         "QOpcUaContentFilterElementResult::setOperandStatusCodes(const "
-        "QList<QOpcUa::UaStatusCode> &operandStatusCodes)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names "
+        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaContentFilterElementResult>': the list of

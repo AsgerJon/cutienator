@@ -16,10 +16,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from . import QSvgNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QRectF
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,24 +49,19 @@ class QSvgStructureNode(QSvgNode):
   -----------
 
   Every function of Qt's QSvgStructureNode that has a ritual and that Python
-  can call so far, 2 names in all: 'previousSiblingNode',
-  'releaseDescendants'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  can call so far, 4 names in all: 'internalBounds',
+  'decoratedInternalBounds', 'previousSiblingNode', 'releaseDescendants'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgStructureNode::~QSvgStructureNode()': the destructor: Python
     never removes a C++ QSvgStructureNode.
-  - Qt's 'QRectF QSvgStructureNode::internalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QRectF QSvgStructureNode::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const std::list<std::unique_ptr<QSvgNode>>
-    &QSvgStructureNode::renderers() const': gives a type Python has no way to
-    take yet.
+    &QSvgStructureNode::renderers() const': gives
+    'std::list<std::unique_ptr<QSvgNode>>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -108,6 +114,88 @@ class QSvgStructureNode(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgStructureNode::internalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstructurenode.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgStructureNode::internalBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QSvgStructureNode14internalBoundsEP8QPainterR15QSvgExt'
+        'raStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedInternalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgStructureNode::decoratedInternalBounds(QPainter
+    *p, QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstructurenode.html#decoratedInternalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgStructureNode::decoratedInternalBounds(QPainter *p,
+    #      QSvgExtraStates &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK17QSvgStructureNode23decoratedInternalBoundsEP8QPainterR'
+        '15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   @overload(QSvgNode)
   @overload(NoneType)
@@ -218,11 +306,12 @@ class QSvgStructureNode(QSvgNode):
   def renderers(*__, **_) -> Never:
     """
     Qt's 'const std::list<std::unique_ptr<QSvgNode>>
-    &QSvgStructureNode::renderers() const': gives a type Python has no way to
-    take yet.
+    &QSvgStructureNode::renderers() const': gives
+    'std::list<std::unique_ptr<QSvgNode>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgStructureNode.renderers' has no cute function yet. Qt's "
         "'const std::list<std::unique_ptr<QSvgNode>> "
-        "&QSvgStructureNode::renderers() const': gives a type Python has no "
-        "way to take yet.")
+        "&QSvgStructureNode::renderers() const': gives "
+        "'std::list<std::unique_ptr<QSvgNode>>', which has no cute class "
+        "yet.")

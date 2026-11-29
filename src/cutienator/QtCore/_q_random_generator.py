@@ -42,8 +42,8 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
     qsizetype len)': names 'quint32', which has no cute class yet.
-  - Qt's 'QRandomGenerator::QRandomGenerator(std::seed_seq &sseq)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QRandomGenerator::QRandomGenerator(std::seed_seq &sseq)': names
+    'std::seed_seq', which has no cute class yet.
   - Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *begin, const
     quint32 *end)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator &QRandomGenerator::operator=(const
@@ -79,9 +79,9 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     highest)': takes in Python what 'quint32
     QRandomGenerator::bounded(quint32 lowest, quint32 highest)' takes.
   - Qt's 'void QRandomGenerator::generate(quint32 *begin, quint32 *end)':
-    takes a number to change where it is.
-  - Qt's 'void QRandomGenerator::seed(std::seed_seq &sseq)': takes a type
-    Python has no way to hand over yet.
+    takes in Python what 'quint32 QRandomGenerator::generate()' takes.
+  - Qt's 'void QRandomGenerator::seed(std::seed_seq &sseq)': names
+    'std::seed_seq', which has no cute class yet.
   - Qt's 'QRandomGenerator::QRandomGenerator(System a0)': names the enum
     'QRandomGenerator::System', whose class cannot be named here.
   - Qt's 'quint64 QRandomGenerator::_fillRange(void *buffer, qptrdiff
@@ -195,6 +195,12 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRandomGenerator'
+
+  #  What C++ makes a QRandomGenerator of, unasked, where a QRandomGenerator
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QRandomGenerator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
 
   #  Qt's '~QRandomGenerator()'. Naming it makes this a value class: Python
   #  owns every C++ QRandomGenerator behind a cute one, and removes it by

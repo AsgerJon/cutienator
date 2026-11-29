@@ -12,6 +12,7 @@ QCss::Declaration binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import Qt, QSharedData
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QRect, QSize
   from . import QBrush, QColor, QIcon, QPalette
@@ -52,23 +53,21 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Declaration that has a ritual and that Python
-  can call so far, 17 names in all: 'isEmpty', 'colorValue', 'colorValues',
+  can call so far, 19 names in all: 'isEmpty', 'colorValue', 'colorValues',
   'brushValue', 'brushValues', 'styleValue', 'originValue', 'repeatValue',
   'alignmentValue', 'positionValue', 'attachmentValue', 'styleFeaturesValue',
-  'sizeValue', 'rectValue', 'uriValue', 'iconValue', 'borderCollapseValue'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'intValue', 'realValue', 'sizeValue', 'rectValue', 'uriValue', 'iconValue',
+  'borderCollapseValue'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QCss::Declaration::styleValues(BorderStyle *s) const': names
     'QCss::BorderStyle', which has no cute class yet.
-  - Qt's 'bool QCss::Declaration::intValue(int *i, const char *unit) const':
-    takes a number to change where it is.
-  - Qt's 'bool QCss::Declaration::realValue(qreal *r, const char *unit)
-    const': takes a number to change where it is.
   - Qt's 'void QCss::Declaration::borderImageValue(QString *image, int *cuts,
-    TileMode *h, TileMode *v) const': takes a number to change where it is.
+    TileMode *h, TileMode *v) const': names 'QCss::TileMode', which has no
+    cute class yet.
   - Qt's 'QList<qreal> QCss::Declaration::dashArray() const': gives a type
     Python has no way to take yet.
   - Qt's 'QCss::Declaration::~Declaration()': the destructor: Python removes
@@ -87,9 +86,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   - A function giving a QCss::Declaration back gives a copy the ritual made
     for Python, in a new cute QCss::Declaration.
   - Each name of Qt's QCss::Declaration that has no cute function yet,
-    'borderImageValue', 'dashArray', 'intValue', 'realValue', 'styleValues',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'borderImageValue', 'dashArray', 'styleValues', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCss::Declaration, each a class in here as
@@ -257,7 +255,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
 
   @overload()
   @overload(QPalette)
-  def colorValue(self, a0: Optional[QPalette] = None) -> QColor:
+  def colorValue(self, pal: Optional[QPalette] = None) -> QColor:
     """
     Calls Qt's 'QColor QCss::Declaration::colorValue(const QPalette &a0)
     const'.
@@ -267,7 +265,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPalette]
+    pal : Optional[QPalette]
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own. May be left out, as in Qt: a new 'QPalette()' is then passed on.
 
@@ -278,19 +276,19 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       A new cute QColor around the copy Qt gave back. Python owns it.
     """
     #  QColor QCss::Declaration::colorValue(const QPalette &a0) const
-    if a0 is None:
+    if pal is None:
       from . import QPalette
-      a0 = QPalette()
+      pal = QPalette()
     address = self.uglySide.call(
         'ritual_ZNK4QCss11Declaration10colorValueERK8QPalette',
-        self._valueOf(a0),
+        self._valueOf(pal),
     )
     from . import QColor
     return QColor._cuteOwning(address)
 
   @overload()
   @overload(QPalette)
-  def brushValue(self, a0: Optional[QPalette] = None) -> QBrush:
+  def brushValue(self, pal: Optional[QPalette] = None) -> QBrush:
     """
     Calls Qt's 'QBrush QCss::Declaration::brushValue(const QPalette &a0)
     const'.
@@ -300,7 +298,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPalette]
+    pal : Optional[QPalette]
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own. May be left out, as in Qt: a new 'QPalette()' is then passed on.
 
@@ -311,12 +309,12 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       A new cute QBrush around the copy Qt gave back. Python owns it.
     """
     #  QBrush QCss::Declaration::brushValue(const QPalette &a0) const
-    if a0 is None:
+    if pal is None:
       from . import QPalette
-      a0 = QPalette()
+      pal = QPalette()
     address = self.uglySide.call(
         'ritual_ZNK4QCss11Declaration10brushValueERK8QPalette',
-        self._valueOf(a0),
+        self._valueOf(pal),
     )
     from . import QBrush
     return QBrush._cuteOwning(address)
@@ -447,6 +445,68 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK4QCss11Declaration18styleFeaturesValueEv',
     )
+
+  @overload()
+  @overload(str)
+  @overload(NoneType)
+  def intValue(self, unit: Optional[str] = None) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QCss::Declaration::intValue(int *i, const char *unit)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#intValue
+
+    Parameters
+    ----------
+
+    unit : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'i'.
+    """
+    #  bool QCss::Declaration::intValue(int *i, const char *unit) const
+    i = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK4QCss11Declaration8intValueEPiPKc',
+        ctypes.addressof(i), self._bytesOf(unit),
+    )
+    return given, i.value
+
+  @overload()
+  @overload(str)
+  @overload(NoneType)
+  def realValue(self, unit: Optional[str] = None) -> Tuple[bool, float]:
+    """
+    Calls Qt's 'bool QCss::Declaration::realValue(qreal *r, const char *unit)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#realValue
+
+    Parameters
+    ----------
+
+    unit : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[bool, float]
+      What Qt gave back. Then what Qt left in 'r'.
+    """
+    #  bool QCss::Declaration::realValue(qreal *r, const char *unit) const
+    r = ctypes.c_double()
+    given = self.uglySide.call(
+        'ritual_ZNK4QCss11Declaration9realValueEPdPKc',
+        ctypes.addressof(r), self._bytesOf(unit),
+    )
+    return given, r.value
 
   def sizeValue(self) -> QSize:
     """
@@ -582,7 +642,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   def colorValues(
       self,
       c: Optional[QColor],
-      a1: Optional[QPalette] = None,
+      pal: Optional[QPalette] = None,
   ) -> None:
     """
     Calls Qt's 'void QCss::Declaration::colorValues(QColor *c, const QPalette
@@ -597,18 +657,18 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QPalette]
+    pal : Optional[QPalette]
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own. May be left out, as in Qt: a new 'QPalette()' is then passed on.
     """
     #  void QCss::Declaration::colorValues(QColor *c, const QPalette &a1)
     #      const
-    if a1 is None:
+    if pal is None:
       from . import QPalette
-      a1 = QPalette()
+      pal = QPalette()
     self.uglySide.call(
         'ritual_ZNK4QCss11Declaration11colorValuesEP6QColorRK8QPalette',
-        self._addressOf(c), self._valueOf(a1),
+        self._addressOf(c), self._valueOf(pal),
     )
 
   @overload(QBrush)
@@ -618,7 +678,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   def brushValues(
       self,
       c: Optional[QBrush],
-      a1: Optional[QPalette] = None,
+      pal: Optional[QPalette] = None,
   ) -> None:
     """
     Calls Qt's 'void QCss::Declaration::brushValues(QBrush *c, const QPalette
@@ -633,31 +693,32 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QPalette]
+    pal : Optional[QPalette]
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own. May be left out, as in Qt: a new 'QPalette()' is then passed on.
     """
     #  void QCss::Declaration::brushValues(QBrush *c, const QPalette &a1)
     #      const
-    if a1 is None:
+    if pal is None:
       from . import QPalette
-      a1 = QPalette()
+      pal = QPalette()
     self.uglySide.call(
         'ritual_ZNK4QCss11Declaration11brushValuesEP6QBrushRK8QPalette',
-        self._addressOf(c), self._valueOf(a1),
+        self._addressOf(c), self._valueOf(pal),
     )
 
   @staticmethod
   def borderImageValue(*__, **_) -> Never:
     """
     Qt's 'void QCss::Declaration::borderImageValue(QString *image, int *cuts,
-    TileMode *h, TileMode *v) const': takes a number to change where it is.
+    TileMode *h, TileMode *v) const': names 'QCss::TileMode', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QCss.Declaration.borderImageValue' has no cute function yet. Qt's "
         "'void QCss::Declaration::borderImageValue(QString *image, int "
-        "*cuts, TileMode *h, TileMode *v) const': takes a number to change "
-        "where it is.")
+        "*cuts, TileMode *h, TileMode *v) const': names 'QCss::TileMode', "
+        "which has no cute class yet.")
 
   @staticmethod
   def dashArray(*__, **_) -> Never:
@@ -669,28 +730,6 @@ class Declaration(CuteMixin, metaclass=MetaCute):
         "'QCss.Declaration.dashArray' has no cute function yet. Qt's "
         "'QList<qreal> QCss::Declaration::dashArray() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def intValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Declaration::intValue(int *i, const char *unit) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.Declaration.intValue' has no cute function yet. Qt's 'bool "
-        "QCss::Declaration::intValue(int *i, const char *unit) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def realValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::Declaration::realValue(qreal *r, const char *unit)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.Declaration.realValue' has no cute function yet. Qt's 'bool "
-        "QCss::Declaration::realValue(qreal *r, const char *unit) const': "
-        "takes a number to change where it is.")
 
   @staticmethod
   def styleValues(*__, **_) -> Never:

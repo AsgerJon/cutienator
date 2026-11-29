@@ -270,7 +270,7 @@ class QQuickTimeline(QObject, QQmlParserStatus):
     self.uglySide.call('ritual_ZN14QQuickTimeline10setEnabledEb', enabled)
 
   @overload(float)
-  def setStartFrame(self, a0: float) -> None:
+  def setStartFrame(self, frame: float) -> None:
     """
     Calls Qt's 'void QQuickTimeline::setStartFrame(qreal a0)'.
 
@@ -279,14 +279,14 @@ class QQuickTimeline(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    frame : float
       Passed on as it is.
     """
     #  void QQuickTimeline::setStartFrame(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickTimeline13setStartFrameEd', a0)
+    self.uglySide.call('ritual_ZN14QQuickTimeline13setStartFrameEd', frame)
 
   @overload(float)
-  def setEndFrame(self, a0: float) -> None:
+  def setEndFrame(self, frame: float) -> None:
     """
     Calls Qt's 'void QQuickTimeline::setEndFrame(qreal a0)'.
 
@@ -295,14 +295,14 @@ class QQuickTimeline(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    frame : float
       Passed on as it is.
     """
     #  void QQuickTimeline::setEndFrame(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickTimeline11setEndFrameEd', a0)
+    self.uglySide.call('ritual_ZN14QQuickTimeline11setEndFrameEd', frame)
 
   @overload(float)
-  def setCurrentFrame(self, a0: float) -> None:
+  def setCurrentFrame(self, frame: float) -> None:
     """
     Calls Qt's 'void QQuickTimeline::setCurrentFrame(qreal a0)'.
 
@@ -312,11 +312,11 @@ class QQuickTimeline(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : float
+    frame : float
       Passed on as it is.
     """
     #  void QQuickTimeline::setCurrentFrame(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickTimeline15setCurrentFrameEd', a0)
+    self.uglySide.call('ritual_ZN14QQuickTimeline15setCurrentFrameEd', frame)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

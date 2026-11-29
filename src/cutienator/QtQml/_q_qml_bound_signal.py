@@ -239,7 +239,7 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
 
   @overload(QQmlBoundSignalExpression)
   @overload(NoneType)
-  def takeExpression(self, a0: Optional[QQmlBoundSignalExpression]) -> None:
+  def takeExpression(self, e: Optional[QQmlBoundSignalExpression]) -> None:
     """
     Calls Qt's 'void
     QQmlBoundSignal::takeExpression(QQmlBoundSignalExpression *a0)'.
@@ -250,7 +250,7 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
     Parameters
     ----------
 
-    a0 : Optional[QQmlBoundSignalExpression]
+    e : Optional[QQmlBoundSignalExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -258,7 +258,7 @@ class QQmlBoundSignal(QQmlNotifierEndpoint):
     self.uglySide.call(
         'ritual_ZN15QQmlBoundSignal14takeExpressionEP25QQmlBoundSignalExpre'
         'ssion',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @overload(QObject)

@@ -7,6 +7,7 @@ QPaintEngine binding of the Qt C++
 #  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF, QSize
   from . import QImage, QPaintDevice, QPaintEnginePrivate, QPaintEngineState
@@ -30,6 +31,7 @@ else:
   QLine = WAIT['QLine']
   QLineF = WAIT['QLineF']
   QPaintDevice = WAIT['QPaintDevice']
+  QPaintEnginePrivate = WAIT['QPaintEnginePrivate']
   QPaintEngineState = WAIT['QPaintEngineState']
   QPainterPath = WAIT['QPainterPath']
   QPixmap = WAIT['QPixmap']
@@ -55,15 +57,15 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPaintEngine that has a ritual and that Python can
-  call so far, 35 names in all: 'd_func', 'isActive', 'setActive', 'begin',
+  call so far, 36 names in all: 'd_func', 'isActive', 'setActive', 'begin',
   'end', 'updateState', 'drawRects', 'drawLines', 'drawEllipse', 'drawPath',
   'drawPoints', 'drawPolygon', 'drawPixmap', 'drawTextItem',
   'drawTiledPixmap', 'drawImage', 'setPaintDevice', 'paintDevice',
   'setSystemClip', 'systemClip', 'setSystemRect', 'systemRect',
-  'coordinateOffset', 'type', 'testDirty', 'setDirty', 'clearDirty',
-  'hasFeature', 'painter', 'syncState', 'isExtended', 'createPixmap',
-  'createPixmapFromImage', 'setAutoDestruct', 'autoDestruct'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'coordinateOffset', 'type', 'fix_neg_rect', 'testDirty', 'setDirty',
+  'clearDirty', 'hasFeature', 'painter', 'syncState', 'isExtended',
+  'createPixmap', 'createPixmapFromImage', 'setAutoDestruct', 'autoDestruct'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +74,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     Python what 'QPaintEnginePrivate *QPaintEngine::d_func()' takes.
   - Qt's 'QPaintEngine::~QPaintEngine()': the destructor: Python never
     removes a C++ QPaintEngine.
-  - Qt's 'void QPaintEngine::fix_neg_rect(int *x, int *y, int *w, int *h)':
-    takes a number to change where it is.
-  - Qt's 'QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
-    PaintEngineFeatures devcaps)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -94,9 +91,6 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPaintEngine.
-  - Each name of Qt's QPaintEngine that has no cute function yet,
-    'fix_neg_rect', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QPaintEngine, each a class in here as in C++,
@@ -203,6 +197,12 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngine'
+
+  #  What C++ makes a QPaintEngine of, unasked, where a QPaintEngine is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPaintEngine is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPaintEnginePrivate',)
 
   #  A C++ QPaintEngine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -696,6 +696,39 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPaintEngine, lambda: Rituals.call(
         'ritual_ZN12QPaintEngineC1E6QFlagsINS_18PaintEngineFeatureEE',
         features.value,
+    ))
+
+  @overload(QPaintEnginePrivate)
+  @overload(QPaintEnginePrivate, PaintEngineFeatures)
+  def __init__(
+      self,
+      data: QPaintEnginePrivate,
+      devcaps: PaintEngineFeatures = PaintEngineFeatures(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
+    PaintEngineFeatures devcaps)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#QPaintEngine
+
+    Parameters
+    ----------
+
+    data : QPaintEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    devcaps : PaintEngineFeatures
+      Passed on as its number. May be left out, as in Qt: it is then
+      PaintEngineFeatures().
+    """
+    #  QPaintEngine::QPaintEngine(QPaintEnginePrivate &data,
+    #      PaintEngineFeatures devcaps)
+    self._noteCreation(QPaintEngine, lambda: Rituals.call(
+        'ritual_ZN12QPaintEngineC1ER19QPaintEnginePrivate6QFlagsINS_18Paint'
+        'EngineFeatureEE',
+        self._addressOf(data), devcaps.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1218,6 +1251,31 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
         self._valueOf(r), self._valueOf(pm), self._valueOf(sr), flags.value,
     )
 
+  def fix_neg_rect(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QPaintEngine::fix_neg_rect(int *x, int *y, int *w, int
+    *h)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#fix_neg_rect
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'x', 'y', 'w' and 'h', in that order.
+    """
+    #  void QPaintEngine::fix_neg_rect(int *x, int *y, int *w, int *h)
+    x = ctypes.c_int()
+    y = ctypes.c_int()
+    w = ctypes.c_int()
+    h = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN12QPaintEngine12fix_neg_rectEPiS0_S0_S0_',
+        ctypes.addressof(x), ctypes.addressof(y), ctypes.addressof(w),
+        ctypes.addressof(h),
+    )
+    return x.value, y.value, w.value, h.value
+
   @overload(DirtyFlags)
   def testDirty(self, df: DirtyFlags) -> bool:
     """
@@ -1335,14 +1393,3 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(ritual, self._valueOf(image), flags.value)
     from . import QPixmap
     return QPixmap._cuteOwning(address)
-
-  @staticmethod
-  def fix_neg_rect(*__, **_) -> Never:
-    """
-    Qt's 'void QPaintEngine::fix_neg_rect(int *x, int *y, int *w, int *h)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QPaintEngine.fix_neg_rect' has no cute function yet. Qt's 'void "
-        "QPaintEngine::fix_neg_rect(int *x, int *y, int *w, int *h)': takes "
-        "a number to change where it is.")

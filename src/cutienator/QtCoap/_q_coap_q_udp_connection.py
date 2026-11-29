@@ -169,7 +169,7 @@ class QCoapQUdpConnection(QCoapConnection):
   @overload(QAbstractSocket.SocketOption, QVariant)
   def setSocketOption(
       self,
-      a0: QAbstractSocket.SocketOption,
+      option: QAbstractSocket.SocketOption,
       value: QVariant,
   ) -> None:
     """
@@ -183,7 +183,7 @@ class QCoapQUdpConnection(QCoapConnection):
     Parameters
     ----------
 
-    a0 : QAbstractSocket.SocketOption
+    option : QAbstractSocket.SocketOption
       Passed on as its number.
 
     value : QVariant
@@ -196,7 +196,7 @@ class QCoapQUdpConnection(QCoapConnection):
     self.uglySide.call(
         'ritual_ZN19QCoapQUdpConnection15setSocketOptionEN15QAbstractSocket'
         '12SocketOptionERK8QVariant',
-        a0.value, self._valueOf(value),
+        option.value, self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,7 @@ BarInstancing binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
   from . import BarItemHolder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,9 +46,10 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's BarInstancing that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'dataArray',
+  call so far, 9 names in all: 'metaObject', 'tr', 'dataArray',
   'setDataArray', 'markDataDirty', 'transparency', 'setTransparency',
-  'clearDataArray'. It can be made from Python, in 1 way; see '__init__'.
+  'clearDataArray', 'getInstanceBuffer'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +60,6 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'BarInstancing::~BarInstancing()': the destructor: Python never
     removes a C++ BarInstancing.
-  - Qt's 'QByteArray BarInstancing::getInstanceBuffer(int *instanceCount)':
-    takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -306,3 +306,28 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
     """
     #  void BarInstancing::clearDataArray()
     self.uglySide.call('ritual_ZN13BarInstancing14clearDataArrayEv')
+
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray BarInstancing::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/barinstancing.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray BarInstancing::getInstanceBuffer(int *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN13BarInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value

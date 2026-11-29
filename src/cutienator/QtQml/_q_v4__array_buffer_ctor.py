@@ -84,7 +84,7 @@ class ArrayBufferCtor(QV4.SharedArrayBufferCtor):
       f: Optional[QV4.FunctionObject],
       argv: Optional[QV4.Value],
       argc: int,
-      a3: Optional[QV4.Value],
+      newTarget: Optional[QV4.Value],
   ) -> int:
     """
     Calls Qt's 'ReturnedValue
@@ -108,7 +108,7 @@ class ArrayBufferCtor(QV4.SharedArrayBufferCtor):
     argc : int
       Passed on as it is.
 
-    a3 : Optional[QV4.Value]
+    newTarget : Optional[QV4.Value]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -118,7 +118,7 @@ class ArrayBufferCtor(QV4.SharedArrayBufferCtor):
         'ritual_ZN3QV415ArrayBufferCtor24virtualCallAsConstructorEPKNS_14Fu'
         'nctionObjectEPKNS_5ValueEiS6_',
         CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(newTarget),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

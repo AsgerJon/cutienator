@@ -19,12 +19,14 @@ from . import Qt, QHash, QList, QRangeModelDetails
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QCollator, QMetaObject, QMetaProperty, QMimeData
-  from . import QModelIndex, QObject, QRangeModel, QVariant
+  from . import QAbstractItemModel, QByteArray, QCollator, QMetaObject
+  from . import QMetaProperty, QMimeData, QModelIndex, QObject, QRangeModel
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractItemModel = WAIT['QAbstractItemModel']
   QCollator = WAIT['QCollator']
   QMetaObject = WAIT['QMetaObject']
   QMetaProperty = WAIT['QMetaProperty']
@@ -48,17 +50,18 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRangeModelImplBase that has a ritual and that
-  Python can call so far, 33 names in all: 'roleNames', 'getImplementation',
+  Python can call so far, 36 names in all: 'roleNames', 'getImplementation',
   'persistentIndexList', 'changePersistentIndex', 'beginResetModel',
   'endResetModel', 'beginInsertColumns', 'endInsertColumns',
   'beginRemoveColumns', 'endRemoveColumns', 'beginMoveColumns',
   'endMoveColumns', 'beginInsertRows', 'endInsertRows', 'beginRemoveRows',
   'endRemoveRows', 'beginMoveRows', 'endMoveRows', 'beginLayoutChange',
-  'endLayoutChange', 'autoConnectPolicy', 'compareData',
-  'roleNamesForSimpleType', 'columnProperties', 'connectProperty',
-  'connectPropertyConst', 'connectProperties', 'connectPropertiesConst',
-  'sortRole', 'sortCollator', 'convertMatchValue', 'matchValue',
-  'dropDataOnItem'. It can be made from Python, in 1 way; see '__init__'.
+  'endLayoutChange', 'autoConnectPolicy', 'compareData', 'itemModel',
+  'roleNamesForMetaObject', 'roleNamesForSimpleType', 'roleProperties',
+  'columnProperties', 'connectProperty', 'connectPropertyConst',
+  'connectProperties', 'connectPropertiesConst', 'sortRole', 'sortCollator',
+  'convertMatchValue', 'matchValue', 'dropDataOnItem'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,22 +73,14 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QModelIndex QRangeModelImplBase::createIndex(int row, int column,
     const void *ptr) const': names 'void', which has no cute class yet.
   - Qt's 'void QRangeModelImplBase::dataChanged(const QModelIndex &from,
-    const QModelIndex &to, const QList<int> &roles)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QAbstractItemModel &QRangeModelImplBase::itemModel()': gives a type
-    Python has no way to take yet.
+    const QModelIndex &to, const QList<int> &roles)': names 'QList<int>',
+    which has no cute class yet.
   - Qt's 'const QAbstractItemModel &QRangeModelImplBase::itemModel() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QHash<int, QByteArray>
-    QRangeModelImplBase::roleNamesForMetaObject(const QAbstractItemModel
-    &model, const QMetaObject &metaObject)': takes a type Python has no way
-    to hand over yet.
+    takes in Python what 'QAbstractItemModel
+    &QRangeModelImplBase::itemModel()' takes.
   - Qt's 'QScopedValueRollback<bool>
     QRangeModelImplBase::blockDataChangedDispatch()': gives a type Python has
     no way to take yet.
-  - Qt's 'QHash<int, QMetaProperty> QRangeModelImplBase::roleProperties(const
-    QAbstractItemModel &model, const QMetaObject &metaObject)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -109,12 +104,11 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     'blockDataChangedDispatch', 'canDropMimeData', 'clearItemData',
     'columnCount', 'createIndex', 'data', 'dataChanged', 'dropMimeData',
     'flags', 'headerData', 'index', 'insertColumns', 'insertRows',
-    'interfaceVersion', 'invalidateCaches', 'itemData', 'itemModel', 'match',
-    'mimeData', 'mimeTypes', 'moveColumns', 'moveRows', 'multiData',
-    'parent', 'removeColumns', 'removeRows', 'roleNamesForMetaObject',
-    'roleProperties', 'rowCount', 'setAutoConnectPolicy', 'setData',
-    'setHeaderData', 'setItemData', 'sibling', 'sort', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'interfaceVersion', 'invalidateCaches', 'itemData', 'match', 'mimeData',
+    'mimeTypes', 'moveColumns', 'moveRows', 'multiData', 'parent',
+    'removeColumns', 'removeRows', 'rowCount', 'setAutoConnectPolicy',
+    'setData', 'setHeaderData', 'setItemData', 'sibling', 'sort', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRangeModelImplBase, each a class in here as
@@ -232,6 +226,49 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
+  @overload(QAbstractItemModel, QMetaObject)
+  def roleNamesForMetaObject(
+      model: QAbstractItemModel,
+      metaObject: QMetaObject,
+  ) -> QHash[int, QByteArray]:
+    """
+    Calls Qt's 'QHash<int, QByteArray>
+    QRangeModelImplBase::roleNamesForMetaObject(const QAbstractItemModel
+    &model, const QMetaObject &metaObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodelimplbase.html#roleNamesForMetaObject
+
+    Parameters
+    ----------
+
+    model : QAbstractItemModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    metaObject : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QHash[int, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<int, QByteArray>
+    #      QRangeModelImplBase::roleNamesForMetaObject(const
+    #      QAbstractItemModel &model, const QMetaObject &metaObject)
+    address = Rituals.call(
+        'ritual_ZN19QRangeModelImplBase22roleNamesForMetaObjectERK18QAbstra'
+        'ctItemModelRK11QMetaObject',
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
+        'QMetaObject'),
+    )
+    from . import QByteArray
+    return QHash[int, QByteArray]._cuteOwning(address)
+
+  @staticmethod
   def roleNamesForSimpleType() -> QHash[int, QByteArray]:
     """
     Calls Qt's 'QHash<int, QByteArray>
@@ -252,6 +289,48 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
+
+  @staticmethod
+  @overload(QAbstractItemModel, QMetaObject)
+  def roleProperties(
+      model: QAbstractItemModel,
+      metaObject: QMetaObject,
+  ) -> QHash[int, QMetaProperty]:
+    """
+    Calls Qt's 'QHash<int, QMetaProperty>
+    QRangeModelImplBase::roleProperties(const QAbstractItemModel &model,
+    const QMetaObject &metaObject)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodelimplbase.html#roleProperties
+
+    Parameters
+    ----------
+
+    model : QAbstractItemModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    metaObject : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QHash[int, QMetaProperty]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<int, QMetaProperty> QRangeModelImplBase::roleProperties(const
+    #      QAbstractItemModel &model, const QMetaObject &metaObject)
+    address = Rituals.call(
+        'ritual_ZN19QRangeModelImplBase14rolePropertiesERK18QAbstractItemMo'
+        'delRK11QMetaObject',
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
+        'QMetaObject'),
+    )
+    from . import QMetaProperty
+    return QHash[int, QMetaProperty]._cuteOwning(address)
 
   @staticmethod
   @overload(QMetaObject)
@@ -1162,6 +1241,26 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     #  void QRangeModelImplBase::endLayoutChange()
     self.uglySide.call('ritual_ZN19QRangeModelImplBase15endLayoutChangeEv')
 
+  def itemModel(self) -> Optional[QAbstractItemModel]:
+    """
+    Calls Qt's 'QAbstractItemModel &QRangeModelImplBase::itemModel()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrangemodelimplbase.html#itemModel
+
+    Returns
+    -------
+
+    Optional[QAbstractItemModel]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QAbstractItemModel &QRangeModelImplBase::itemModel()
+    address = self.uglySide.call(
+        'ritual_ZN19QRangeModelImplBase9itemModelEv',
+    )
+    from . import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
   @overload(QMimeData, QModelIndex)
   @overload(NoneType, QModelIndex)
   def dropDataOnItem(
@@ -1362,14 +1461,14 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   def dataChanged(*__, **_) -> Never:
     """
     Qt's 'void QRangeModelImplBase::dataChanged(const QModelIndex &from,
-    const QModelIndex &to, const QList<int> &roles)': takes a type Python has
-    no way to hand over yet.
+    const QModelIndex &to, const QList<int> &roles)': names 'QList<int>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRangeModelImplBase.dataChanged' has no cute function yet. Qt's "
         "'void QRangeModelImplBase::dataChanged(const QModelIndex &from, "
-        "const QModelIndex &to, const QList<int> &roles)': takes a type "
-        "Python has no way to hand over yet.")
+        "const QModelIndex &to, const QList<int> &roles)': names "
+        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def dropMimeData(*__, **_) -> Never:
@@ -1568,21 +1667,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def itemModel(*__, **_) -> Never:
-    """
-    - Qt's 'QAbstractItemModel &QRangeModelImplBase::itemModel()': gives a
-      type Python has no way to take yet.
-    - Qt's 'const QAbstractItemModel &QRangeModelImplBase::itemModel()
-      const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.itemModel' has no cute function yet. Qt's "
-        "'QAbstractItemModel &QRangeModelImplBase::itemModel()': gives a "
-        "type Python has no way to take yet. Qt's 'const QAbstractItemModel "
-        "&QRangeModelImplBase::itemModel() const': gives a type Python has "
-        "no way to take yet.")
 
   @staticmethod
   def match(*__, **_) -> Never:
@@ -1786,35 +1870,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def roleNamesForMetaObject(*__, **_) -> Never:
-    """
-    Qt's 'QHash<int, QByteArray>
-    QRangeModelImplBase::roleNamesForMetaObject(const QAbstractItemModel
-    &model, const QMetaObject &metaObject)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.roleNamesForMetaObject' has no cute function "
-        "yet. Qt's 'QHash<int, QByteArray> "
-        "QRangeModelImplBase::roleNamesForMetaObject(const "
-        "QAbstractItemModel &model, const QMetaObject &metaObject)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def roleProperties(*__, **_) -> Never:
-    """
-    Qt's 'QHash<int, QMetaProperty> QRangeModelImplBase::roleProperties(const
-    QAbstractItemModel &model, const QMetaObject &metaObject)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.roleProperties' has no cute function yet. "
-        "Qt's 'QHash<int, QMetaProperty> "
-        "QRangeModelImplBase::roleProperties(const QAbstractItemModel "
-        "&model, const QMetaObject &metaObject)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def rowCount(*__, **_) -> Never:

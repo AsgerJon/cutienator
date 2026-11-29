@@ -21,7 +21,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from ..QtWidgets import QGraphicsSceneMouseEvent
@@ -46,18 +46,16 @@ class Scroller(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Scroller that has a ritual and that Python can call
-  so far, 10 names in all: 'setOffset', 'offset', 'move', 'scrollTo',
+  so far, 11 names in all: 'setOffset', 'offset', 'move', 'scrollTo',
   'handleMousePressEvent', 'handleMouseMoveEvent', 'handleMouseReleaseEvent',
-  'scrollTick', 'startTicker', 'stopTicker'. It can be made from Python, in 1
-  way; see '__init__'.
+  'scrollTick', 'startTicker', 'stopTicker', 'lowerSpeed'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Scroller::~Scroller()': the destructor: Python never removes a C++
     Scroller.
-  - Qt's 'void Scroller::lowerSpeed(QPointF &speed, qreal maxSpeed)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -74,9 +72,6 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Scroller.
-  - Each name of Qt's Scroller that has no cute function yet, 'lowerSpeed',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside Scroller, each a class in here as in C++, and
@@ -382,13 +377,26 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     #  void Scroller::stopTicker()
     self._callAs('Scroller', 'ritual_ZN8Scroller10stopTickerEv')
 
-  @staticmethod
-  def lowerSpeed(*__, **_) -> Never:
+  @overload(QPointF)
+  @overload(QPointF, float)
+  def lowerSpeed(self, speed: QPointF, maxSpeed: float = 100.0) -> None:
     """
-    Qt's 'void Scroller::lowerSpeed(QPointF &speed, qreal maxSpeed)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void Scroller::lowerSpeed(QPointF &speed, qreal maxSpeed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/scroller.html#lowerSpeed
+
+    Parameters
+    ----------
+
+    speed : QPointF
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxSpeed : float
+      Passed on as it is. May be left out, as in Qt: it is then 100.0.
     """
-    raise NotImplementedError(
-        "'Scroller.lowerSpeed' has no cute function yet. Qt's 'void "
-        "Scroller::lowerSpeed(QPointF &speed, qreal maxSpeed)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void Scroller::lowerSpeed(QPointF &speed, qreal maxSpeed)
+    self._callAs(
+        'Scroller', 'ritual_ZN8Scroller10lowerSpeedER7QPointFd',
+        self._addressOf(speed, 'QPointF'), maxSpeed,
+    )

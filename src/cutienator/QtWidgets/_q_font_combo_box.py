@@ -341,7 +341,7 @@ class QFontComboBox(QComboBox):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QFontDatabase.WritingSystem)
-  def setWritingSystem(self, a0: QFontDatabase.WritingSystem) -> None:
+  def setWritingSystem(self, script: QFontDatabase.WritingSystem) -> None:
     """
     Calls Qt's 'void
     QFontComboBox::setWritingSystem(QFontDatabase::WritingSystem a0)'.
@@ -352,14 +352,14 @@ class QFontComboBox(QComboBox):
     Parameters
     ----------
 
-    a0 : QFontDatabase.WritingSystem
+    script : QFontDatabase.WritingSystem
       Passed on as its number.
     """
     #  void QFontComboBox::setWritingSystem(QFontDatabase::WritingSystem a0)
     self.uglySide.call(
         'ritual_ZN13QFontComboBox16setWritingSystemEN13QFontDatabase13Writi'
         'ngSystemE',
-        a0.value,
+        script.value,
     )
 
   @overload(FontFilters)

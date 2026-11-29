@@ -61,11 +61,11 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   - Qt's 'int QPlatformFileDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'const QSharedPointer<QFileDialogOptions>
-    &QPlatformFileDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformFileDialogHelper::options() const': gives
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
   - Qt's 'void QPlatformFileDialogHelper::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -658,24 +658,24 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   def options(*__, **_) -> Never:
     """
     Qt's 'const QSharedPointer<QFileDialogOptions>
-    &QPlatformFileDialogHelper::options() const': gives a type Python has no
-    way to take yet.
+    &QPlatformFileDialogHelper::options() const': gives
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformFileDialogHelper.options' has no cute function yet. Qt's "
         "'const QSharedPointer<QFileDialogOptions> "
-        "&QPlatformFileDialogHelper::options() const': gives a type Python "
-        "has no way to take yet.")
+        "&QPlatformFileDialogHelper::options() const': gives "
+        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")
 
   @staticmethod
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QPlatformFileDialogHelper::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformFileDialogHelper.setOptions' has no cute function yet. "
         "Qt's 'void QPlatformFileDialogHelper::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QFileDialogOptions> &options)': names "
+        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")

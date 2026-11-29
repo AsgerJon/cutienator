@@ -167,7 +167,7 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setWindowTitle(self, a0: str) -> None:
+  def setWindowTitle(self, title: str) -> None:
     """
     Calls Qt's 'void QFontDialogOptions::setWindowTitle(const QString &a0)'.
 
@@ -177,12 +177,12 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    title : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFontDialogOptions::setWindowTitle(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QFontDialogOptions14setWindowTitleERK7QString', a0,
+        'ritual_ZN18QFontDialogOptions14setWindowTitleERK7QString', title,
     )
 
   @overload(FontDialogOption)

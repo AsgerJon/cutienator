@@ -43,7 +43,7 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
   Python can call so far, 9 names in all: 'metaObject', 'tr',
   'createPhysicalDevice', 'availablePhysicalDevices', 'onRegistered',
   'onUnregistered', 'onEngineStartup', 'jobsDone', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
   - Qt's 'const QInputAspectPrivate *Qt3DInput::QInputAspect::d_func()
     const': takes in Python what 'QInputAspectPrivate
     *Qt3DInput::QInputAspect::d_func()' takes.
-  - Qt's 'Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -238,6 +236,40 @@ class QInputAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QInputAspect, lambda: Rituals.call(
         'ritual_ZN9Qt3DInput12QInputAspectC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(WAIT['Qt3DInput.QInputAspectPrivate'], QObject)
+  @overload(WAIT['Qt3DInput.QInputAspectPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DInput.QInputAspectPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputaspect.html#QInputAspect
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QInputAspectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DInput::QInputAspect::QInputAspect(QInputAspectPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QInputAspect, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput12QInputAspectC1ERNS_19QInputAspectPrivateEP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

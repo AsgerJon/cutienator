@@ -21,14 +21,15 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomCustomWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   DomCustomWidget = WAIT['DomCustomWidget']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 
 class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
@@ -40,7 +41,7 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomCustomWidgets that has a ritual and that Python
-  can call so far, 2 names in all: 'elementCustomWidget',
+  can call so far, 4 names in all: 'read', 'write', 'elementCustomWidget',
   'setElementCustomWidget'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -49,11 +50,6 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'DomCustomWidgets::~DomCustomWidgets()': the destructor: Python
     never removes a C++ DomCustomWidgets.
-  - Qt's 'void DomCustomWidgets::read(QXmlStreamReader &reader)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void DomCustomWidgets::write(QXmlStreamWriter &writer, const
-    QString &tagName) const': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -71,9 +67,6 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomCustomWidgets.
-  - Each name of Qt's DomCustomWidgets that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,25 +189,49 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
     """
-    Qt's 'void DomCustomWidgets::read(QXmlStreamReader &reader)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomCustomWidgets.read' has no cute function yet. Qt's 'void "
-        "DomCustomWidgets::read(QXmlStreamReader &reader)': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void DomCustomWidgets::read(QXmlStreamReader &reader)'.
 
-  @staticmethod
-  def write(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/domcustomwidgets.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void DomCustomWidgets::write(QXmlStreamWriter &writer, const
-    QString &tagName) const': takes a type Python has no way to hand over
-    yet.
+    #  void DomCustomWidgets::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN16DomCustomWidgets4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
     """
-    raise NotImplementedError(
-        "'DomCustomWidgets.write' has no cute function yet. Qt's 'void "
-        "DomCustomWidgets::write(QXmlStreamWriter &writer, const QString "
-        "&tagName) const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void DomCustomWidgets::write(QXmlStreamWriter &writer, const
+    QString &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domcustomwidgets.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomCustomWidgets::write(QXmlStreamWriter &writer, const QString
+    #      &tagName) const
+    self.uglySide.call(
+        'ritual_ZNK16DomCustomWidgets5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )

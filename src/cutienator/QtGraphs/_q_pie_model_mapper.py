@@ -25,6 +25,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
+  QPieModelMapperPrivate = WAIT['QtGraphs:QPieModelMapperPrivate']
   QPieSeries = WAIT['QtGraphs:QPieSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +51,7 @@ class QPieModelMapper(QObject):
   'setOrientation', 'model', 'setModel', 'seriesChanged', 'modelChanged',
   'valuesSectionChanged', 'labelsSectionChanged', 'firstChanged',
   'countChanged', 'orientationChanged', 'onSliceLabelChanged',
-  'onSliceValueChanged'. It can be made from Python, in 1 way; see
+  'onSliceValueChanged'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -65,8 +66,6 @@ class QPieModelMapper(QObject):
     takes.
   - Qt's 'QPieModelMapper::~QPieModelMapper()': the destructor: Python never
     removes a C++ QPieModelMapper.
-  - Qt's 'QPieModelMapper::QPieModelMapper(QPieModelMapperPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +144,12 @@ class QPieModelMapper(QObject):
   __qt_class__ = 'QPieModelMapper'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QPieModelMapper of, unasked, where a QPieModelMapper is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPieModelMapper is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPieModelMapperPrivate',)
 
   #  A C++ QPieModelMapper Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -445,6 +450,40 @@ class QPieModelMapper(QObject):
     self._noteCreation(QPieModelMapper, lambda: Rituals.call(
         'ritual_ZN15QPieModelMapperC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QPieModelMapperPrivate)
+  @overload(QPieModelMapperPrivate, QObject)
+  @overload(QPieModelMapperPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QPieModelMapperPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPieModelMapper::QPieModelMapper(QPieModelMapperPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpiemodelmapper.html#QPieModelMapper
+
+    Parameters
+    ----------
+
+    dd : QPieModelMapperPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QPieModelMapper::QPieModelMapper(QPieModelMapperPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QPieModelMapper, lambda: Rituals.call(
+        'ritual_ZN15QPieModelMapperC1ER22QPieModelMapperPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

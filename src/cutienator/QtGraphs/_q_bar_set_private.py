@@ -12,6 +12,7 @@ QBarSetPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from . import QBarSet
@@ -44,10 +45,10 @@ class QBarSetPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QBarSetPrivate that has a ritual and that Python can
-  call so far, 12 names in all: 'q_func', 'append', 'insert', 'remove',
+  call so far, 13 names in all: 'q_func', 'append', 'insert', 'remove',
   'replace', 'pos', 'value', 'setVisualsDirty', 'visualsDirty',
-  'setLabelsDirty', 'labelsDirty', 'isBarSelected'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'setLabelsDirty', 'labelsDirty', 'setBarSelected', 'isBarSelected'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,10 +57,8 @@ class QBarSetPrivate(QObjectPrivate):
     what 'QBarSet *QBarSetPrivate::q_func()' takes.
   - Qt's 'QBarSetPrivate::~QBarSetPrivate()': the destructor: Python never
     removes a C++ QBarSetPrivate.
-  - Qt's 'void QBarSetPrivate::append(const QList<qreal> &values)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QBarSetPrivate::setBarSelected(qsizetype index, bool selected,
-    bool &callSignal)': takes a number to change where it is.
+  - Qt's 'void QBarSetPrivate::append(const QList<qreal> &values)': names
+    'QList<qreal>', which has no cute class yet.
 
   What to expect
   --------------
@@ -72,9 +71,6 @@ class QBarSetPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBarSetPrivate.
-  - Each name of Qt's QBarSetPrivate that has no cute function yet,
-    'setBarSelected', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,6 +86,12 @@ class QBarSetPrivate(QObjectPrivate):
   __qt_class__ = 'QBarSetPrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QBarSetPrivate of, unasked, where a QBarSetPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBarSetPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Fallback Variables
 
@@ -207,6 +209,47 @@ class QBarSetPrivate(QObjectPrivate):
     """
     #  void QBarSetPrivate::setLabelsDirty(bool dirty)
     self.uglySide.call('ritual_ZN14QBarSetPrivate14setLabelsDirtyEb', dirty)
+
+  @overload(int, bool, bool)
+  def setBarSelected(
+      self,
+      index: int,
+      selected: bool,
+      callSignal: bool,
+  ) -> bool:
+    """
+    Calls Qt's 'void QBarSetPrivate::setBarSelected(qsizetype index, bool
+    selected, bool &callSignal)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarsetprivate.html#setBarSelected
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    selected : bool
+      Passed on as it is.
+
+    callSignal : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'callSignal', in that order.
+    """
+    #  void QBarSetPrivate::setBarSelected(qsizetype index, bool selected,
+    #      bool &callSignal)
+    callSignal = ctypes.c_bool(callSignal)
+    self.uglySide.call(
+        'ritual_ZN14QBarSetPrivate14setBarSelectedExbRb',
+        index, selected, ctypes.addressof(callSignal),
+    )
+    return callSignal.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,15 +443,3 @@ class QBarSetPrivate(QObjectPrivate):
     """
     #  void QBarSetPrivate::replace(qsizetype index, qreal value)
     self.uglySide.call('ritual_ZN14QBarSetPrivate7replaceExd', index, value)
-
-  @staticmethod
-  def setBarSelected(*__, **_) -> Never:
-    """
-    Qt's 'void QBarSetPrivate::setBarSelected(qsizetype index, bool selected,
-    bool &callSignal)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBarSetPrivate.setBarSelected' has no cute function yet. Qt's "
-        "'void QBarSetPrivate::setBarSelected(qsizetype index, bool "
-        "selected, bool &callSignal)': takes a number to change where it is."
-    )

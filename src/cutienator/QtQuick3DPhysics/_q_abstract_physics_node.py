@@ -71,21 +71,21 @@ class QAbstractPhysicsNode(QQuick3DNode):
     QAbstractPhysicsNode::collisionShapes()': gives a type Python has no way
     to take yet.
   - Qt's 'const QVector<QAbstractCollisionShape *>
-    &QAbstractPhysicsNode::getCollisionShapesList() const': gives a type
-    Python has no way to take yet.
+    &QAbstractPhysicsNode::getCollisionShapesList() const': gives
+    'QVector<QAbstractCollisionShape *>', which has no cute class yet.
   - Qt's 'void QAbstractPhysicsNode::updateFromPhysicsTransform(const
-    physx::PxTransform &transform)': takes a type Python has no way to hand
-    over yet.
+    physx::PxTransform &transform)': names 'physx::PxTransform', which has no
+    cute class yet.
   - Qt's 'void QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode
     *body, const QVector<QVector3D> &positions, const QVector<QVector3D>
-    &impulses, const QVector<QVector3D> &normals)': takes a type Python has
-    no way to hand over yet.
+    &impulses, const QVector<QVector3D> &normals)': names
+    'QVector<QVector3D>', which has no cute class yet.
   - Qt's 'QAbstractPhysXNode *QAbstractPhysicsNode::createPhysXBackend()':
     gives 'QAbstractPhysXNode', which has no cute class yet.
   - Qt's 'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode *body,
     const QVector<QVector3D> &positions, const QVector<QVector3D> &impulses,
-    const QVector<QVector3D> &normals)': takes a type Python has no way to
-    hand over yet.
+    const QVector<QVector3D> &normals)': names 'QVector<QVector3D>', which
+    has no cute class yet.
   - Qt's 'void QAbstractPhysicsNode::qmlAppendShape(
     QQmlListProperty<QAbstractCollisionShape> *list, QAbstractCollisionShape
     *shape)': names 'QQmlListProperty<QAbstractCollisionShape>', which has no
@@ -712,15 +712,15 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     Qt's 'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode *body,
     const QVector<QVector3D> &positions, const QVector<QVector3D> &impulses,
-    const QVector<QVector3D> &normals)': takes a type Python has no way to
-    hand over yet.
+    const QVector<QVector3D> &normals)': names 'QVector<QVector3D>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractPhysicsNode.bodyContact' has no cute function yet. Qt's "
         "'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode "
         "*body, const QVector<QVector3D> &positions, const "
         "QVector<QVector3D> &impulses, const QVector<QVector3D> &normals)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVector<QVector3D>', which has no cute class yet.")
 
   @staticmethod
   def collisionShapes(*__, **_) -> Never:
@@ -751,14 +751,14 @@ class QAbstractPhysicsNode(QQuick3DNode):
   def getCollisionShapesList(*__, **_) -> Never:
     """
     Qt's 'const QVector<QAbstractCollisionShape *>
-    &QAbstractPhysicsNode::getCollisionShapesList() const': gives a type
-    Python has no way to take yet.
+    &QAbstractPhysicsNode::getCollisionShapesList() const': gives
+    'QVector<QAbstractCollisionShape *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractPhysicsNode.getCollisionShapesList' has no cute function "
         "yet. Qt's 'const QVector<QAbstractCollisionShape *> "
-        "&QAbstractPhysicsNode::getCollisionShapesList() const': gives a "
-        "type Python has no way to take yet.")
+        "&QAbstractPhysicsNode::getCollisionShapesList() const': gives "
+        "'QVector<QAbstractCollisionShape *>', which has no cute class yet.")
 
   @staticmethod
   def qmlAppendShape(*__, **_) -> Never:
@@ -826,27 +826,27 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     Qt's 'void QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode
     *body, const QVector<QVector3D> &positions, const QVector<QVector3D>
-    &impulses, const QVector<QVector3D> &normals)': takes a type Python has
-    no way to hand over yet.
+    &impulses, const QVector<QVector3D> &normals)': names
+    'QVector<QVector3D>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractPhysicsNode.registerContact' has no cute function yet. "
         "Qt's 'void "
         "QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode *body, "
         "const QVector<QVector3D> &positions, const QVector<QVector3D> "
-        "&impulses, const QVector<QVector3D> &normals)': takes a type "
-        "Python has no way to hand over yet.")
+        "&impulses, const QVector<QVector3D> &normals)': names "
+        "'QVector<QVector3D>', which has no cute class yet.")
 
   @staticmethod
   def updateFromPhysicsTransform(*__, **_) -> Never:
     """
     Qt's 'void QAbstractPhysicsNode::updateFromPhysicsTransform(const
-    physx::PxTransform &transform)': takes a type Python has no way to hand
-    over yet.
+    physx::PxTransform &transform)': names 'physx::PxTransform', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractPhysicsNode.updateFromPhysicsTransform' has no cute "
         "function yet. Qt's 'void "
         "QAbstractPhysicsNode::updateFromPhysicsTransform(const "
-        "physx::PxTransform &transform)': takes a type Python has no way to "
-        "hand over yet.")
+        "physx::PxTransform &transform)': names 'physx::PxTransform', which "
+        "has no cute class yet.")

@@ -23,7 +23,7 @@ from ..QtCore import QStringList
 from . import QtFontStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QFontDef, QFontEngine, QFontPrivate, QtFontFamily
@@ -53,21 +53,19 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontDatabasePrivate that has a ritual and that
-  Python can call so far, 16 names in all: 'clearFamilies', 'family',
+  Python can call so far, 17 names in all: 'clearFamilies', 'family',
   'addAppFont', 'isApplicationFont', 'setApplicationFallbackFontFamilies',
   'applicationFallbackFontFamilies', 'removeApplicationFallbackFontFamily',
-  'addApplicationFallbackFontFamily', 'instance', 'resolveFontFamilyAlias',
-  'findFont', 'load', 'ensureFontDatabase', 'invalidate', 'loadSingleEngine',
-  'loadEngine'. It can be made from Python, in 1 way; see '__init__'.
+  'addApplicationFallbackFontFamily', 'instance', 'parseFontName',
+  'resolveFontFamilyAlias', 'findFont', 'load', 'ensureFontDatabase',
+  'invalidate', 'loadSingleEngine', 'loadEngine'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontDatabasePrivate::~QFontDatabasePrivate()': the destructor:
     Python never removes a C++ QFontDatabasePrivate.
-  - Qt's 'void QFontDatabasePrivate::parseFontName(const QString &name,
-    QString &foundry, QString &family)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'int QFontDatabasePrivate::match(int script, const QFontDef
     &request, const QString &family_name, const QString &foundry_name,
     QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned int
@@ -90,7 +88,7 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFontDatabasePrivate.
   - Each name of Qt's QFontDatabasePrivate that has no cute function yet,
-    'bestFoundry', 'match', 'parseFontName', holds a function that raises
+    'bestFoundry', 'match', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -391,6 +389,46 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  QFontDatabasePrivate *QFontDatabasePrivate::instance()
     address = Rituals.call('ritual_ZN20QFontDatabasePrivate8instanceEv')
     return QFontDatabasePrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(str, str, str)
+  def parseFontName(name: str, foundry: str, family: str) -> Tuple[str, str]:
+    """
+    Calls Qt's 'void QFontDatabasePrivate::parseFontName(const QString &name,
+    QString &foundry, QString &family)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdatabaseprivate.html#parseFontName
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    foundry : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    family : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      What Qt left in 'foundry' and 'family', in that order.
+    """
+    #  void QFontDatabasePrivate::parseFontName(const QString &name, QString
+    #      &foundry, QString &family)
+    foundry = Rituals.holdText(foundry)
+    family = Rituals.holdText(family)
+    Rituals.call(
+        'ritual_ZN20QFontDatabasePrivate13parseFontNameERK7QStringRS0_S3_',
+        name, foundry, family,
+    )
+    return Rituals.releaseText(foundry), Rituals.releaseText(family)
 
   @staticmethod
   @overload(str)
@@ -1018,16 +1056,3 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
         "QtFontDesc *desc, const QList<int> &blacklistedFamilies, unsigned "
         "int *resultingScore)': names 'QtFontDesc', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def parseFontName(*__, **_) -> Never:
-    """
-    Qt's 'void QFontDatabasePrivate::parseFontName(const QString &name,
-    QString &foundry, QString &family)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabasePrivate.parseFontName' has no cute function yet. "
-        "Qt's 'void QFontDatabasePrivate::parseFontName(const QString "
-        "&name, QString &foundry, QString &family)': takes a type Python "
-        "has no way to hand over yet.")

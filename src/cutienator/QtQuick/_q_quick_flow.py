@@ -63,7 +63,7 @@ class QQuickFlow(QQuickBasePositioner):
   - Qt's 'int QQuickFlow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickFlow::QQuickFlow(QQuickFlowPrivate &dd, QQuickItem *parent)':
-    takes a type Python has no way to hand over yet.
+    names 'QQuickFlowPrivate', which has no cute class yet.
   - Qt's 'QQuickFlowPrivate *QQuickFlow::d_func()': gives
     'QQuickFlowPrivate', which has no cute class yet.
   - Qt's 'const QQuickFlowPrivate *QQuickFlow::d_func() const': gives
@@ -151,6 +151,12 @@ class QQuickFlow(QQuickBasePositioner):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlow'
+
+  #  What C++ makes a QQuickFlow of, unasked, where a QQuickFlow is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickFlow is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  Fallback Variables
 
@@ -245,7 +251,7 @@ class QQuickFlow(QQuickBasePositioner):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Flow)
-  def setFlow(self, a0: Flow) -> None:
+  def setFlow(self, flow: Flow) -> None:
     """
     Calls Qt's 'void QQuickFlow::setFlow(Flow a0)'.
 
@@ -254,14 +260,14 @@ class QQuickFlow(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : Flow
+    flow : Flow
       Passed on as its number.
     """
     #  void QQuickFlow::setFlow(Flow a0)
-    self.uglySide.call('ritual_ZN10QQuickFlow7setFlowENS_4FlowE', a0.value)
+    self.uglySide.call('ritual_ZN10QQuickFlow7setFlowENS_4FlowE', flow.value)
 
   @overload(Qt.LayoutDirection)
-  def setLayoutDirection(self, a0: Qt.LayoutDirection) -> None:
+  def setLayoutDirection(self, layoutDirection: Qt.LayoutDirection) -> None:
     """
     Calls Qt's 'void QQuickFlow::setLayoutDirection(Qt::LayoutDirection a0)'.
 
@@ -270,13 +276,13 @@ class QQuickFlow(QQuickBasePositioner):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    layoutDirection : Qt.LayoutDirection
       Passed on as its number.
     """
     #  void QQuickFlow::setLayoutDirection(Qt::LayoutDirection a0)
     self.uglySide.call(
         'ritual_ZN10QQuickFlow18setLayoutDirectionEN2Qt15LayoutDirectionE',
-        a0.value,
+        layoutDirection.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

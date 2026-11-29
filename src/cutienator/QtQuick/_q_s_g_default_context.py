@@ -114,6 +114,12 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
           'ritual_cast_QSGDefaultContext_QSGRendererInterface',
   }
 
+  #  What C++ makes a QSGDefaultContext of, unasked, where a
+  #  QSGDefaultContext is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSGDefaultContext is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QSGDefaultContext Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

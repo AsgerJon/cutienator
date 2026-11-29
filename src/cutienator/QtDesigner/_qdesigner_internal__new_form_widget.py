@@ -25,8 +25,8 @@ from . import QDesignerNewFormWidgetInterface, qdesigner_internal
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QSize, QString
-  from ..QtGui import QPixmap
+  from ..QtCore import QIODevice, QMetaObject, QSize, QString
+  from ..QtGui import QImage, QPixmap
   from ..QtWidgets import QTreeWidgetItem
   from . import QDesignerFormEditorInterface
 else:
@@ -34,6 +34,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
+  QIODevice = WAIT['QIODevice']
   QSize = WAIT['QSize']
   QString = WAIT['QString']
   QTreeWidgetItem = WAIT['QTreeWidgetItem']
@@ -56,9 +57,9 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::NewFormWidget that has a ritual
-  and that Python can call so far, 18 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 19 names in all: 'metaObject', 'tr',
   'hasCurrentTemplate', 'currentTemplate', 'isEmbeddedGroupBoxVisible',
-  'setEmbeddedGroupBoxVisible', 'treeWidgetItemActivated',
+  'setEmbeddedGroupBoxVisible', 'grabForm', 'treeWidgetItemActivated',
   'treeWidgetCurrentItemChanged', 'treeWidgetItemPressed',
   'slotDeviceProfileIndexChanged', 'formPreviewPixmap', 'itemToTemplate',
   'currentTemplateI', 'templateSize', 'setTemplateSize', 'profileComboIndex',
@@ -75,15 +76,6 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::NewFormWidget::~NewFormWidget()': the
     destructor: Python never removes a C++ qdesigner_internal::NewFormWidget.
-  - Qt's 'QImage
-    qdesigner_internal::NewFormWidget::grabForm(QDesignerFormEditorInterface
-    *core, QIODevice &file, const QString &workingDir, const
-    qdesigner_internal::DeviceProfile &dp)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QPixmap
-    qdesigner_internal::NewFormWidget::formPreviewPixmap(QIODevice &file,
-    const QString &workingDir) const': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -106,7 +98,7 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::NewFormWidget that has no cute
-    function yet, 'grabForm', 'loadFrom', holds a function that raises
+    function yet, 'loadFrom', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -158,6 +150,65 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
         'ritual_ZN18qdesigner_internal13NewFormWidget2trEPKcS2_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(
+      QDesignerFormEditorInterface, QIODevice, str,
+      WAIT['qdesigner_internal.DeviceProfile'],
+  )
+  @overload(
+      NoneType, QIODevice, str, WAIT['qdesigner_internal.DeviceProfile'],
+  )
+  def grabForm(
+      core: Optional[QDesignerFormEditorInterface],
+      file: QIODevice,
+      workingDir: str,
+      dp: qdesigner_internal.DeviceProfile,
+  ) -> QImage:
+    """
+    Calls Qt's 'QImage
+    qdesigner_internal::NewFormWidget::grabForm(QDesignerFormEditorInterface
+    *core, QIODevice &file, const QString &workingDir, const
+    qdesigner_internal::DeviceProfile &dp)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-newformwidget.html#grabForm
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    file : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    workingDir : str
+      Passed on as it is: a QString is made of it for the call.
+
+    dp : qdesigner_internal.DeviceProfile
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::DeviceProfile, which stays Python's own.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage qdesigner_internal::NewFormWidget::grabForm(
+    #      QDesignerFormEditorInterface *core, QIODevice &file, const QString
+    #      &workingDir, const qdesigner_internal::DeviceProfile &dp)
+    address = Rituals.call(
+        'ritual_ZN18qdesigner_internal13NewFormWidget8grabFormEP28QDesigner'
+        'FormEditorInterfaceR9QIODeviceRK7QStringRKNS_13DeviceProfileE',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(file), workingDir,
+        CuteMixin._valueOf(dp),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,6 +319,48 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
         'ritual_ZNK18qdesigner_internal13NewFormWidget17formPreviewPixmapER'
         'K7QString',
         fileName,
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteOwning(address)
+
+  @overload(QIODevice)
+  @overload(QIODevice, str)
+  def formPreviewPixmap(
+      self,
+      file: QIODevice,
+      workingDir: str = '',
+  ) -> QPixmap:
+    """
+    Calls Qt's 'QPixmap
+    qdesigner_internal::NewFormWidget::formPreviewPixmap(QIODevice &file,
+    const QString &workingDir) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-newformwidget.html
+
+    Parameters
+    ----------
+
+    file : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    workingDir : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    Returns
+    -------
+
+    QPixmap
+      A new cute QPixmap around the copy Qt gave back. Python owns it.
+    """
+    #  QPixmap qdesigner_internal::NewFormWidget::formPreviewPixmap(QIODevice
+    #      &file, const QString &workingDir) const
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal13NewFormWidget17formPreviewPixmapER'
+        '9QIODeviceRK7QString',
+        self._addressOf(file), workingDir,
     )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
@@ -711,23 +804,6 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
         'ritual_ZN18qdesigner_internal13NewFormWidget21showCurrentItemPixma'
         'pEv',
     )
-
-  @staticmethod
-  def grabForm(*__, **_) -> Never:
-    """
-    Qt's 'QImage
-    qdesigner_internal::NewFormWidget::grabForm(QDesignerFormEditorInterface
-    *core, QIODevice &file, const QString &workingDir, const
-    qdesigner_internal::DeviceProfile &dp)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.NewFormWidget.grabForm' has no cute function "
-        "yet. Qt's 'QImage "
-        "qdesigner_internal::NewFormWidget::grabForm(QDesignerFormEditorInte"
-        "rface *core, QIODevice &file, const QString &workingDir, const "
-        "qdesigner_internal::DeviceProfile &dp)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def loadFrom(*__, **_) -> Never:

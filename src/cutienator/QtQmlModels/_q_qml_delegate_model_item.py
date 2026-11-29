@@ -28,7 +28,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDynamicMetaObjectData, QMetaObject
   from ..QtCore import QPersistentModelIndex, QVariant
   from ..QtQml import QQmlComponent
-  from . import QQDMIncubationTask, QQmlDelegateModelAttached
+  from . import QQDMIncubationTask, QQmlAdaptorModel
+  from . import QQmlDelegateModelAttached
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +37,7 @@ else:
   QDynamicMetaObjectData = WAIT['QDynamicMetaObjectData']
   QPersistentModelIndex = WAIT['QPersistentModelIndex']
   QQDMIncubationTask = WAIT['QQDMIncubationTask']
+  QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
   QQmlComponent = WAIT['QQmlComponent']
   QVariant = WAIT['QVariant']
 
@@ -56,15 +58,15 @@ class QQmlDelegateModelItem(QObject):
   -----------
 
   Every function of Qt's QQmlDelegateModelItem that has a ritual and that
-  Python can call so far, 52 names in all: 'metaObject', 'tr',
+  Python can call so far, 53 names in all: 'metaObject', 'tr',
   'referenceObjectWeak', 'releaseObjectWeak', 'clearObjectWeakReferences',
   'isObjectReferenced', 'childContextObjectDestroyed', 'isScriptReferenced',
   'dispose', 'modelObject', 'destroyObject', 'destroyObjectLater',
   'dataForObject', 'modelRow', 'modelColumn', 'modelIndex',
   'hasValidModelIndex', 'setModelIndex', 'setPersistentModelIndex',
   'persistentModelIndex', 'usesStructuredModelData', 'get', 'setValue',
-  'get_model', 'get_groups', 'set_groups', 'get_member', 'set_member',
-  'get_index', 'attached', 'disableStructuredModelData',
+  'resolveIndex', 'get_model', 'get_groups', 'set_groups', 'get_member',
+  'set_member', 'get_index', 'attached', 'disableStructuredModelData',
   'exchangeMetaObject', 'incubationTask', 'clearIncubationTask',
   'setIncubationTask', 'objectStrongRef', 'objectWeakRef', 'scriptRef',
   'object', 'setObject', 'delegate', 'setDelegate', 'groups', 'setGroups',
@@ -83,25 +85,25 @@ class QQmlDelegateModelItem(QObject):
   - Qt's 'QQmlDelegateModelItem::QQmlDelegateModelItem(const
     QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType,
     QQmlAdaptorModel::Accessors *accessor, int modelIndex, int row, int
-    column)': takes a type Python has no way to hand over yet.
+    column)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which
+    has no cute class yet.
   - Qt's 'QQmlDelegateModelItem::~QQmlDelegateModelItem()': the destructor:
     Python never removes a C++ QQmlDelegateModelItem.
   - Qt's 'int QQmlDelegateModelItem::groupIndex(Compositor::Group group)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQmlDelegateModelItem::resolveIndex(const QQmlAdaptorModel
-    &a0, int a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlRefPointer<QQmlContextData>
     QQmlDelegateModelItem::initProxy()': gives a type Python has no way to
     take yet.
   - Qt's 'const QQmlRefPointer<QQmlContextData>
-    &QQmlDelegateModelItem::contextData() const': gives a type Python has no
-    way to take yet.
+    &QQmlDelegateModelItem::contextData() const': gives
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlDelegateModelItem::setContextData(const
-    QQmlRefPointer<QQmlContextData> &contextData)': takes a type Python has
-    no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &contextData)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'const QQmlRefPointer<QQmlDelegateModelItemMetaType>
-    &QQmlDelegateModelItem::metaType() const': gives a type Python has no way
-    to take yet.
+    &QQmlDelegateModelItem::metaType() const': gives
+    'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -124,8 +126,8 @@ class QQmlDelegateModelItem(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlDelegateModelItem that has no cute function yet,
     '__init__', 'contextData', 'groupIndex', 'initProxy', 'metaType',
-    'resolveIndex', 'setContextData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setContextData', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlDelegateModelItem, each a class in here
@@ -185,6 +187,13 @@ class QQmlDelegateModelItem(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlDelegateModelItem::ObjectReference'
+
+    #  What C++ makes a QQmlDelegateModelItem::ObjectReference of, unasked,
+    #  where a QQmlDelegateModelItem::ObjectReference is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QQmlDelegateModelItem::ObjectReference is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQmlDelegateModelItem',)
 
     #  Fallback Variables
 
@@ -436,6 +445,13 @@ class QQmlDelegateModelItem(QObject):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlDelegateModelItem::ScriptReference'
 
+    #  What C++ makes a QQmlDelegateModelItem::ScriptReference of, unasked,
+    #  where a QQmlDelegateModelItem::ScriptReference is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QQmlDelegateModelItem::ScriptReference is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQmlDelegateModelItem',)
+
     #  Fallback Variables
 
     #  Private Variables
@@ -626,7 +642,7 @@ class QQmlDelegateModelItem(QObject):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def get_model(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -642,7 +658,7 @@ class QQmlDelegateModelItem(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -663,7 +679,7 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.call(
         'ritual_ZN21QQmlDelegateModelItem9get_modelEPKN3QV414FunctionObject'
         'EPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -679,7 +695,7 @@ class QQmlDelegateModelItem(QObject):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def get_groups(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -695,7 +711,7 @@ class QQmlDelegateModelItem(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -716,7 +732,7 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.call(
         'ritual_ZN21QQmlDelegateModelItem10get_groupsEPKN3QV414FunctionObje'
         'ctEPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -732,7 +748,7 @@ class QQmlDelegateModelItem(QObject):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def set_groups(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -748,7 +764,7 @@ class QQmlDelegateModelItem(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -769,7 +785,7 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.call(
         'ritual_ZN21QQmlDelegateModelItem10set_groupsEPKN3QV414FunctionObje'
         'ctEPKNS0_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1419,14 +1435,17 @@ class QQmlDelegateModelItem(QObject):
     Qt's 'QQmlDelegateModelItem::QQmlDelegateModelItem(const
     QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType,
     QQmlAdaptorModel::Accessors *accessor, int modelIndex, int row, int
-    column)': takes a type Python has no way to hand over yet.
+    column)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelItem.__init__' has no cute function yet. Qt's "
         "'QQmlDelegateModelItem::QQmlDelegateModelItem(const "
         "QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, "
         "QQmlAdaptorModel::Accessors *accessor, int modelIndex, int row, "
-        "int column)': takes a type Python has no way to hand over yet.")
+        "int column)': names "
+        "'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1583,6 +1602,33 @@ class QQmlDelegateModelItem(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QQmlDelegateModelItem3getEv'
     return self.uglySide.call(ritual)
+
+  @overload(QQmlAdaptorModel, int)
+  def resolveIndex(self, a0: QQmlAdaptorModel, idx: int) -> bool:
+    """
+    Calls Qt's 'bool QQmlDelegateModelItem::resolveIndex(const
+    QQmlAdaptorModel &a0, int a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelitem.html#resolveIndex
+
+    Parameters
+    ----------
+
+    a0 : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    idx : int
+      Passed on as it is.
+    """
+    #  bool QQmlDelegateModelItem::resolveIndex(const QQmlAdaptorModel &a0,
+    #      int a1)
+    return self.uglySide.call(
+        'ritual_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdaptorMode'
+        'li',
+        self._addressOf(a0), idx,
+    )
 
   def disableStructuredModelData(self) -> None:
     """
@@ -1753,14 +1799,14 @@ class QQmlDelegateModelItem(QObject):
   def contextData(*__, **_) -> Never:
     """
     Qt's 'const QQmlRefPointer<QQmlContextData>
-    &QQmlDelegateModelItem::contextData() const': gives a type Python has no
-    way to take yet.
+    &QQmlDelegateModelItem::contextData() const': gives
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelItem.contextData' has no cute function yet. Qt's "
         "'const QQmlRefPointer<QQmlContextData> "
-        "&QQmlDelegateModelItem::contextData() const': gives a type Python "
-        "has no way to take yet.")
+        "&QQmlDelegateModelItem::contextData() const': gives "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def groupIndex(*__, **_) -> Never:
@@ -1790,39 +1836,29 @@ class QQmlDelegateModelItem(QObject):
   def metaType(*__, **_) -> Never:
     """
     Qt's 'const QQmlRefPointer<QQmlDelegateModelItemMetaType>
-    &QQmlDelegateModelItem::metaType() const': gives a type Python has no way
-    to take yet.
+    &QQmlDelegateModelItem::metaType() const': gives
+    'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelItem.metaType' has no cute function yet. Qt's "
         "'const QQmlRefPointer<QQmlDelegateModelItemMetaType> "
-        "&QQmlDelegateModelItem::metaType() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def resolveIndex(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlDelegateModelItem::resolveIndex(const QQmlAdaptorModel
-    &a0, int a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModelItem.resolveIndex' has no cute function yet. "
-        "Qt's 'bool QQmlDelegateModelItem::resolveIndex(const "
-        "QQmlAdaptorModel &a0, int a1)': takes a type Python has no way to "
-        "hand over yet.")
+        "&QQmlDelegateModelItem::metaType() const': gives "
+        "'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setContextData(*__, **_) -> Never:
     """
     Qt's 'void QQmlDelegateModelItem::setContextData(const
-    QQmlRefPointer<QQmlContextData> &contextData)': takes a type Python has
-    no way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &contextData)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelItem.setContextData' has no cute function yet. "
         "Qt's 'void QQmlDelegateModelItem::setContextData(const "
-        "QQmlRefPointer<QQmlContextData> &contextData)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> &contextData)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QQmlDelegateModelItem *>': the list of QQmlDelegateModelItem,

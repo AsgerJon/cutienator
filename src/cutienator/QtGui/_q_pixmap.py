@@ -61,16 +61,16 @@ class QPixmap(QPaintDevice):
   -----------
 
   Every function of Qt's QPixmap that has a ritual and that Python can call
-  so far, 41 names in all: 'isNull', 'devType', 'width', 'height', 'size',
-  'rect', 'depth', 'defaultDepth', 'fill', 'mask', 'setMask',
+  so far, 43 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
+  'size', 'rect', 'depth', 'defaultDepth', 'fill', 'mask', 'setMask',
   'devicePixelRatio', 'setDevicePixelRatio', 'deviceIndependentSize',
   'hasAlpha', 'hasAlphaChannel', 'createHeuristicMask',
   'createMaskFromColor', 'scaled', 'scaledToWidth', 'scaledToHeight',
   'transformed', 'trueMatrix', 'toImage', 'fromImage', 'fromImageReader',
   'load', 'loadFromData', 'save', 'convertFromImage', 'copy', 'scroll',
   'cacheKey', 'isDetached', 'detach', 'isQBitmap', 'paintEngine', 'metric',
-  'doImageIO', 'doInit', 'handle'. It can be made from Python, in 7 ways; see
-  '__init__'.
+  'fromImageInPlace', 'doImageIO', 'doInit', 'handle'. It can be made from
+  Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +85,6 @@ class QPixmap(QPaintDevice):
     binds a name and has no operator for it.
   - Qt's 'QPixmap &QPixmap::operator=(QPixmap &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QPixmap::swap(QPixmap &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QVariant QPixmap::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QPixmap QPixmap::fromImage(QImage &&image, Qt::ImageConversionFlags
@@ -96,13 +94,11 @@ class QPixmap(QPaintDevice):
     cute class yet.
   - Qt's 'bool QPixmap::operator!() const': an operator Python has no name
     for.
-  - Qt's 'QPixmap QPixmap::fromImageInPlace(QImage &image,
-    Qt::ImageConversionFlags flags)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPixmap &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'DataPtr &QPixmap::data_ptr()': gives a type Python has no way to
-    take yet.
+  - Qt's 'DataPtr &QPixmap::data_ptr()': gives
+    'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -121,8 +117,8 @@ class QPixmap(QPaintDevice):
   - A function giving a QPixmap back gives a copy the ritual made for Python,
     in a new cute QPixmap.
   - Each name of Qt's QPixmap that has no cute function yet, 'data_ptr',
-    'fromImageInPlace', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +251,45 @@ class QPixmap(QPaintDevice):
     )
     return QPixmap._cuteOwning(address)
 
+  @staticmethod
+  @overload(QImage)
+  @overload(QImage, Qt.ImageConversionFlags)
+  def fromImageInPlace(
+      image: QImage,
+      flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
+  ) -> QPixmap:
+    """
+    Calls Qt's 'QPixmap QPixmap::fromImageInPlace(QImage &image,
+    Qt::ImageConversionFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#fromImageInPlace
+
+    Parameters
+    ----------
+
+    image : QImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.ImageConversionFlags.AutoColor.
+
+    Returns
+    -------
+
+    QPixmap
+      A new cute QPixmap around the copy Qt gave back. Python owns it.
+    """
+    #  QPixmap QPixmap::fromImageInPlace(QImage &image,
+    #      Qt::ImageConversionFlags flags)
+    address = Rituals.call(
+        'ritual_ZN7QPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageCon'
+        'versionFlagEE',
+        CuteMixin._addressOf(image), flags.value,
+    )
+    return QPixmap._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +297,12 @@ class QPixmap(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPixmap'
+
+  #  What C++ makes a QPixmap of, unasked, where a QPixmap is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPixmap is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  A C++ QPixmap Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -665,7 +706,7 @@ class QPixmap(QPaintDevice):
   @overload(QTransform, Qt.TransformationMode)
   def transformed(
       self,
-      a0: QTransform,
+      transform: QTransform,
       mode: Qt.TransformationMode = Qt.TransformationMode.FastTransformation,
   ) -> QPixmap:
     """
@@ -677,7 +718,7 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QTransform
+    transform : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
 
@@ -696,7 +737,7 @@ class QPixmap(QPaintDevice):
     address = self.uglySide.call(
         'ritual_ZNK7QPixmap11transformedERK10QTransformN2Qt18Transformation'
         'ModeE',
-        self._valueOf(a0), mode.value,
+        self._valueOf(transform), mode.value,
     )
     return QPixmap._cuteOwning(address)
 
@@ -911,7 +952,7 @@ class QPixmap(QPaintDevice):
     return QPaintEngine._cuteAt(address)
 
   @overload(QPaintDevice.PaintDeviceMetric)
-  def metric(self, a0: QPaintDevice.PaintDeviceMetric) -> int:
+  def metric(self, metric: QPaintDevice.PaintDeviceMetric) -> int:
     """
     Calls Qt's 'int QPixmap::metric(PaintDeviceMetric a0) const'.
 
@@ -920,7 +961,7 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPaintDevice.PaintDeviceMetric
+    metric : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
     #  int QPixmap::metric(PaintDeviceMetric a0) const
@@ -929,7 +970,7 @@ class QPixmap(QPaintDevice):
       ritual = (
           'ritual_own_ZNK7QPixmap6metricEN12QPaintDevice17PaintDeviceMetric'
           'E')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, metric.value)
 
   @overload(QImageWriter, int)
   @overload(NoneType, int)
@@ -979,7 +1020,7 @@ class QPixmap(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QBitmap)
-  def setMask(self, a0: QBitmap) -> None:
+  def setMask(self, mask: QBitmap) -> None:
     """
     Calls Qt's 'void QPixmap::setMask(const QBitmap &a0)'.
 
@@ -988,13 +1029,13 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    a0 : QBitmap
+    mask : QBitmap
       Passed on as a value: Qt reads the C++ QBitmap, which stays Python's
       own.
     """
     #  void QPixmap::setMask(const QBitmap &a0)
     self.uglySide.call(
-        'ritual_ZN7QPixmap7setMaskERK7QBitmap', self._valueOf(a0),
+        'ritual_ZN7QPixmap7setMaskERK7QBitmap', self._valueOf(mask),
     )
 
   @overload(float)
@@ -1203,6 +1244,23 @@ class QPixmap(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QPixmap) -> None:
+    """
+    Calls Qt's 'void QPixmap::swap(QPixmap &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#swap
+
+    Parameters
+    ----------
+
+    other : QPixmap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPixmap::swap(QPixmap &other)
+    self.uglySide.call('ritual_ZN7QPixmap4swapERS_', self._addressOf(other))
 
   @overload()
   @overload(QColor)
@@ -1439,7 +1497,7 @@ class QPixmap(QPaintDevice):
     self.uglySide.call('ritual_ZN7QPixmap6detachEv')
 
   @overload(int, int, int)
-  def doInit(self, a0: int, a1: int, a2: int) -> None:
+  def doInit(self, w: int, h: int, type: int) -> None:
     """
     Calls Qt's 'void QPixmap::doInit(int a0, int a1, int a2)'.
 
@@ -1448,47 +1506,27 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
 
-    a1 : int
+    h : int
       Passed on as it is.
 
-    a2 : int
+    type : int
       Passed on as it is.
     """
     #  void QPixmap::doInit(int a0, int a1, int a2)
-    self.uglySide.call('ritual_ZN7QPixmap6doInitEiii', a0, a1, a2)
+    self.uglySide.call('ritual_ZN7QPixmap6doInitEiii', w, h, type)
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QPixmap::data_ptr()': gives a type Python has no way to
-    take yet.
+    Qt's 'DataPtr &QPixmap::data_ptr()': gives
+    'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QPixmap.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QPixmap::data_ptr()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def fromImageInPlace(*__, **_) -> Never:
-    """
-    Qt's 'QPixmap QPixmap::fromImageInPlace(QImage &image,
-    Qt::ImageConversionFlags flags)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QPixmap.fromImageInPlace' has no cute function yet. Qt's 'QPixmap "
-        "QPixmap::fromImageInPlace(QImage &image, Qt::ImageConversionFlags "
-        "flags)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPixmap::swap(QPixmap &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPixmap.swap' has no cute function yet. Qt's 'void "
-        "QPixmap::swap(QPixmap &other)': takes a type Python has no way to "
-        "hand over yet.")
+        "&QPixmap::data_ptr()': gives "
+        "'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute "
+        "class yet.")

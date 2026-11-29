@@ -13,6 +13,7 @@ Qt3DRender::QShaderProgramPrivate binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
 else:
@@ -56,10 +57,6 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
   - Qt's 'const QShaderProgram *Qt3DRender::QShaderProgramPrivate::q_func()
     const': takes in Python what 'QShaderProgram
     *Qt3DRender::QShaderProgramPrivate::q_func()' takes.
-  - Qt's 'QByteArray
-    Qt3DRender::QShaderProgramPrivate::resolveAutoBindingIndices(const
-    QByteArray &content, int &currentBinding, int &currentInputLocation, int
-    &currentOutputLocation)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -146,6 +143,71 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(QByteArray, int, int, int)
+  def resolveAutoBindingIndices(
+      content: QByteArray,
+      currentBinding: int,
+      currentInputLocation: int,
+      currentOutputLocation: int,
+  ) -> Tuple[QByteArray, int, int, int]:
+    """
+    Calls Qt's 'QByteArray
+    Qt3DRender::QShaderProgramPrivate::resolveAutoBindingIndices(const
+    QByteArray &content, int &currentBinding, int &currentInputLocation, int
+    &currentOutputLocation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderprogramprivate.html
+
+    Parameters
+    ----------
+
+    content : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    currentBinding : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    currentInputLocation : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    currentOutputLocation : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int, int, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'currentBinding', 'currentInputLocation' and
+      'currentOutputLocation'.
+    """
+    #  QByteArray
+    #      Qt3DRender::QShaderProgramPrivate::resolveAutoBindingIndices(const
+    #      QByteArray &content, int &currentBinding, int
+    #      &currentInputLocation, int &currentOutputLocation)
+    currentBinding = ctypes.c_int(currentBinding)
+    currentInputLocation = ctypes.c_int(currentInputLocation)
+    currentOutputLocation = ctypes.c_int(currentOutputLocation)
+    address = Rituals.call(
+        'ritual_ZN10Qt3DRender21QShaderProgramPrivate25resolveAutoBindingIn'
+        'dicesERK10QByteArrayRiS4_S4_',
+        CuteMixin._valueOf(content), ctypes.addressof(currentBinding),
+        ctypes.addressof(currentInputLocation),
+        ctypes.addressof(currentOutputLocation),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return (
+        given, currentBinding.value, currentInputLocation.value,
+        currentOutputLocation.value
+    )
 
   @staticmethod
   @overload(QByteArray)

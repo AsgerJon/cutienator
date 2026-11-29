@@ -175,6 +175,12 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQmlBind_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQmlBind of, unasked, where a QQmlBind is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QQmlBind is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlBind Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -301,7 +307,7 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setWhen(self, a0: bool) -> None:
+  def setWhen(self, v: bool) -> None:
     """
     Calls Qt's 'void QQmlBind::setWhen(bool a0)'.
 
@@ -310,15 +316,15 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    v : bool
       Passed on as it is.
     """
     #  void QQmlBind::setWhen(bool a0)
-    self.uglySide.call('ritual_ZN8QQmlBind7setWhenEb', a0)
+    self.uglySide.call('ritual_ZN8QQmlBind7setWhenEb', v)
 
   @overload(QObject)
   @overload(NoneType)
-  def setObject(self, a0: Optional[QObject]) -> None:
+  def setObject(self, obj: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlBind::setObject(QObject *a0)'.
 
@@ -327,18 +333,18 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlBind::setObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN8QQmlBind9setObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(obj, 'QObject'),
     )
 
   @overload(str)
-  def setProperty(self, a0: str) -> None:
+  def setProperty(self, p: str) -> None:
     """
     Calls Qt's 'void QQmlBind::setProperty(const QString &a0)'.
 
@@ -347,14 +353,14 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    p : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlBind::setProperty(const QString &a0)
-    self.uglySide.call('ritual_ZN8QQmlBind11setPropertyERK7QString', a0)
+    self.uglySide.call('ritual_ZN8QQmlBind11setPropertyERK7QString', p)
 
   @overload(QVariant)
-  def setValue(self, a0: QVariant) -> None:
+  def setValue(self, v: QVariant) -> None:
     """
     Calls Qt's 'void QQmlBind::setValue(const QVariant &a0)'.
 
@@ -363,17 +369,17 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QVariant
+    v : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQmlBind::setValue(const QVariant &a0)
     self.uglySide.call(
-        'ritual_ZN8QQmlBind8setValueERK8QVariant', self._valueOf(a0),
+        'ritual_ZN8QQmlBind8setValueERK8QVariant', self._valueOf(v),
     )
 
   @overload(bool)
-  def setDelayed(self, a0: bool) -> None:
+  def setDelayed(self, delayed: bool) -> None:
     """
     Calls Qt's 'void QQmlBind::setDelayed(bool a0)'.
 
@@ -382,14 +388,14 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : bool
+    delayed : bool
       Passed on as it is.
     """
     #  void QQmlBind::setDelayed(bool a0)
-    self.uglySide.call('ritual_ZN8QQmlBind10setDelayedEb', a0)
+    self.uglySide.call('ritual_ZN8QQmlBind10setDelayedEb', delayed)
 
   @overload(RestorationMode)
-  def setRestoreMode(self, a0: RestorationMode) -> None:
+  def setRestoreMode(self, newMode: RestorationMode) -> None:
     """
     Calls Qt's 'void QQmlBind::setRestoreMode(RestorationMode a0)'.
 
@@ -398,16 +404,17 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : RestorationMode
+    newMode : RestorationMode
       Passed on as its number.
     """
     #  void QQmlBind::setRestoreMode(RestorationMode a0)
     self.uglySide.call(
-        'ritual_ZN8QQmlBind14setRestoreModeENS_15RestorationModeE', a0.value,
+        'ritual_ZN8QQmlBind14setRestoreModeENS_15RestorationModeE',
+        newMode.value,
     )
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, p: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQmlBind::setTarget(const QQmlProperty &a0)'.
 
@@ -416,7 +423,7 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    p : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -424,7 +431,7 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     ritual = 'ritual_ZN8QQmlBind9setTargetERK12QQmlProperty'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QQmlBind9setTargetERK12QQmlProperty'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(p))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

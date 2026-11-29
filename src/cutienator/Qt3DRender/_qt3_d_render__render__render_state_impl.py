@@ -15,13 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,7 +38,7 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::RenderStateImpl that has a
-  ritual and that Python can call so far, 2 names in all: 'mask',
+  ritual and that Python can call so far, 3 names in all: 'mask', 'equalTo',
   'updateProperties'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -47,9 +48,6 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Render::RenderStateImpl::~RenderStateImpl()': the
     destructor: Python never removes a C++
     Qt3DRender::Render::RenderStateImpl.
-  - Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const
-    RenderStateImpl &renderState) const': takes a type Python has no way to
-    hand over yet.
 
   What to expect
   --------------
@@ -62,9 +60,6 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RenderStateImpl.
-  - Each name of Qt's Qt3DRender::Render::RenderStateImpl that has no cute
-    function yet, 'equalTo', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +143,29 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK10Qt3DRender6Render15RenderStateImpl4maskEv',
     ))
 
+  @overload(THIS)
+  def equalTo(self, renderState: RenderStateImpl) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const
+    RenderStateImpl &renderState) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderstateimpl.html#equalTo
+
+    Parameters
+    ----------
+
+    renderState : RenderStateImpl
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DRender::Render::RenderStateImpl::equalTo(const
+    #      RenderStateImpl &renderState) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render15RenderStateImpl7equalToERKS1_',
+        self._addressOf(renderState),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,16 +230,3 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN10Qt3DRender6Render15RenderStateImpl16updatePropert'
           'iesEPKNS_12QRenderStateE')
     self.uglySide.call(ritual, self._addressOf(a0))
-
-  @staticmethod
-  def equalTo(*__, **_) -> Never:
-    """
-    Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const
-    RenderStateImpl &renderState) const': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderStateImpl.equalTo' has no cute function "
-        "yet. Qt's 'bool Qt3DRender::Render::RenderStateImpl::equalTo(const "
-        "RenderStateImpl &renderState) const': takes a type Python has no "
-        "way to hand over yet.")

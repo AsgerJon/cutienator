@@ -157,6 +157,12 @@ class QTimerPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTimerPrivate'
 
+  #  What C++ makes a QTimerPrivate of, unasked, where a QTimerPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QTimerPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTimer',)
+
   #  Fallback Variables
 
   #  Private Variables

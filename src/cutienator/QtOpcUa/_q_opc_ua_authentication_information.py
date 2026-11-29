@@ -295,7 +295,7 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaAuthenticationInformation) -> None:
+  def __init__(self, rhs: QOpcUaAuthenticationInformation) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaAuthenticationInformation::QOpcUaAuthenticationInformation(const
@@ -307,7 +307,7 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaAuthenticationInformation
+    rhs : QOpcUaAuthenticationInformation
       Passed on as a value: Qt reads the C++ QOpcUaAuthenticationInformation,
       which stays Python's own.
     """
@@ -315,7 +315,7 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
     #      QOpcUaAuthenticationInformation &a0)
     self._noteCreation(QOpcUaAuthenticationInformation, lambda: Rituals.call(
         'ritual_ZN31QOpcUaAuthenticationInformationC1ERKS_',
-        self._valueOf(a0),
+        self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -78,6 +78,12 @@ class QIpPacketHeader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIpPacketHeader'
 
+  #  What C++ makes a QIpPacketHeader of, unasked, where a QIpPacketHeader is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QIpPacketHeader is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHostAddress',)
+
   #  Qt's '~QIpPacketHeader()'. Naming it makes this a value class: Python
   #  owns every C++ QIpPacketHeader behind a cute one, and removes it by this
   #  ritual.

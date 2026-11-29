@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborValue = WAIT['QCborValue']
   QCborValueConstRef = WAIT['QCborValueConstRef']
   QJsonArray = WAIT['QJsonArray']
@@ -48,15 +49,15 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborArray that has a ritual and that Python can
-  call so far, 41 names in all: 'toCborValue', 'size', 'isEmpty', 'clear',
-  'at', 'first', 'last', '__getitem__', 'insert', 'prepend', 'append',
-  'extract', 'removeAt', 'takeAt', 'removeFirst', 'removeLast', 'takeFirst',
-  'takeLast', 'contains', 'compare', 'push_back', 'push_front', 'pop_front',
-  'pop_back', 'empty', '__add__', '__iadd__', 'fromStringList',
-  'fromVariantList', 'fromJsonArray', 'toVariantList', 'toJsonArray',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  call so far, 43 names in all: 'swap', 'toCborValue', 'size', 'isEmpty',
+  'clear', 'at', 'first', 'last', '__getitem__', 'insert', 'prepend',
+  'append', 'extract', 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
+  'takeFirst', 'takeLast', 'contains', 'compare', 'push_back', 'push_front',
+  'pop_front', 'pop_back', 'empty', '__add__', '__iadd__', '__lshift__',
+  'fromStringList', 'fromVariantList', 'fromJsonArray', 'toVariantList',
+  'toJsonArray', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
   'comparesEqual_helper', 'compareThreeWay_helper', 'detach'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +72,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QCborArray::~QCborArray()': the destructor: Python removes its C++
     QCborArray by it, and has no other use for it.
-  - Qt's 'void QCborArray::swap(QCborArray &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QCborValueRef QCborArray::first()': takes in Python what
     'QCborValue QCborArray::first() const' takes.
   - Qt's 'QCborValueRef QCborArray::last()': takes in Python what 'QCborValue
@@ -109,8 +108,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     no way to take yet.
   - Qt's 'iterator QCborArray::erase(const_iterator it)': gives a type Python
     has no way to take yet.
-  - Qt's 'QCborArray &QCborArray::operator<<(const QCborValue &v)': gives a
-    type Python has no way to take yet.
   - Qt's 'QCborArray QCborArray::fromJsonArray(QJsonArray &&array)': takes a
     type Python has no way to hand over yet.
   - Qt's 'bool operator==(const QCborValue &lhs, const QCborArray &rhs)':
@@ -149,8 +146,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const QCborValueConstRef &lhs, const QCborArray
     &rhs)': takes in Python what 'bool operator<=(const QCborArray &lhs,
     const QCborValueConstRef &rhs)' takes.
-  - Qt's 'QCborArray::QCborArray(QCborContainerPrivate &dd)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -164,8 +159,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   - A function giving a QCborArray back gives a copy the ritual made for
     Python, in a new cute QCborArray.
   - Each name of Qt's QCborArray that has no cute function yet, 'begin',
-    'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'cbegin', 'cend', 'constBegin', 'constEnd', 'end', 'erase', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCborArray, each a class in here as in C++.
@@ -1992,6 +1987,42 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QCborValue)
+  def __lshift__(self, v: QCborValue) -> Optional[QCborArray]:
+    """
+    Calls Qt's 'QCborArray &QCborArray::operator<<(const QCborValue &v)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#operator<<
+
+    Parameters
+    ----------
+
+    v : QCborValue
+      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QCborArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QCborArray &QCborArray::operator<<(const QCborValue &v)
+    address = self.uglySide.call(
+        'ritual_ZN10QCborArraylsERK10QCborValue', self._valueOf(v),
+    )
+    return QCborArray._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   @overload(THIS)
   def __eq__(self, rhs: QCborArray) -> bool:
     """
@@ -2461,6 +2492,28 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QCborArrayC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QCborContainerPrivate)
+  def __init__(self, dd: QCborContainerPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCborArray::QCborArray(QCborContainerPrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#QCborArray
+
+    Parameters
+    ----------
+
+    dd : QCborContainerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCborArray::QCborArray(QCborContainerPrivate &dd)
+    self._noteCreation(QCborArray, lambda: Rituals.call(
+        'ritual_ZN10QCborArrayC1ER21QCborContainerPrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2480,6 +2533,25 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCborArray) -> None:
+    """
+    Calls Qt's 'void QCborArray::swap(QCborArray &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#swap
+
+    Parameters
+    ----------
+
+    other : QCborArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCborArray::swap(QCborArray &other)
+    self.uglySide.call(
+        'ritual_ZN10QCborArray4swapERS_', self._addressOf(other),
+    )
 
   def clear(self) -> None:
     """
@@ -2857,17 +2929,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
         "QCborArray::erase(iterator it)': gives a type Python has no way to "
         "take yet. Qt's 'iterator QCborArray::erase(const_iterator it)': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCborArray::swap(QCborArray &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborArray.swap' has no cute function yet. Qt's 'void "
-        "QCborArray::swap(QCborArray &other)': takes a type Python has no "
-        "way to hand over yet.")
 
 
 #  Qt's 'QList<QCborArray>': the list of QCborArray, which

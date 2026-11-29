@@ -13,6 +13,7 @@ QDBusMenuRegistrarInterface binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
@@ -51,8 +52,8 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
     type Python has no way to take yet.
   - Qt's 'QDBusReply<QString>
     QDBusMenuRegistrarInterface::GetMenuForWindow(uint windowId,
-    QDBusObjectPath &menuObjectPath)': takes a type Python has no way to hand
-    over yet.
+    QDBusObjectPath &menuObjectPath)': gives a type Python has no way to take
+    yet.
   - Qt's 'QDBusPendingReply<>
     QDBusMenuRegistrarInterface::RegisterWindow(uint windowId, const
     QDBusObjectPath &menuObjectPath)': gives a type Python has no way to take
@@ -110,7 +111,7 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
     chars = Rituals.call(
         'ritual_ZN27QDBusMenuRegistrarInterface19staticInterfaceNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,8 +224,8 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
       type Python has no way to take yet.
     - Qt's 'QDBusReply<QString>
       QDBusMenuRegistrarInterface::GetMenuForWindow(uint windowId,
-      QDBusObjectPath &menuObjectPath)': takes a type Python has no way to
-      hand over yet.
+      QDBusObjectPath &menuObjectPath)': gives a type Python has no way to
+      take yet.
     """
     raise NotImplementedError(
         "'QDBusMenuRegistrarInterface.GetMenuForWindow' has no cute "
@@ -233,8 +234,8 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
         "gives a type Python has no way to take yet. Qt's "
         "'QDBusReply<QString> "
         "QDBusMenuRegistrarInterface::GetMenuForWindow(uint windowId, "
-        "QDBusObjectPath &menuObjectPath)': takes a type Python has no way "
-        "to hand over yet.")
+        "QDBusObjectPath &menuObjectPath)': gives a type Python has no way "
+        "to take yet.")
 
   @staticmethod
   def RegisterWindow(*__, **_) -> Never:

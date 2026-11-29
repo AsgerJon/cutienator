@@ -529,8 +529,8 @@ class QPlatformAudioDevices(QObject):
   @overload(QAudioFormat, QAudioDevice, NoneType)
   def audioInputDevice(
       self,
-      a0: QAudioFormat,
-      a1: QAudioDevice,
+      format: QAudioFormat,
+      deviceInfo: QAudioDevice,
       parent: Optional[QObject],
   ) -> Optional[QPlatformAudioSource]:
     """
@@ -544,11 +544,11 @@ class QPlatformAudioDevices(QObject):
     Parameters
     ----------
 
-    a0 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
-    a1 : QAudioDevice
+    deviceInfo : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
@@ -569,8 +569,8 @@ class QPlatformAudioDevices(QObject):
     address = self.uglySide.call(
         'ritual_ZN21QPlatformAudioDevices16audioInputDeviceE12QAudioFormatR'
         'K12QAudioDeviceP7QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
-        'QObject'),
+        self._valueOf(format), self._valueOf(deviceInfo),
+        self._addressOf(parent, 'QObject'),
     )
     from . import QPlatformAudioSource
     return QPlatformAudioSource._cuteAt(address)
@@ -579,8 +579,8 @@ class QPlatformAudioDevices(QObject):
   @overload(QAudioFormat, QAudioDevice, NoneType)
   def audioOutputDevice(
       self,
-      a0: QAudioFormat,
-      a1: QAudioDevice,
+      format: QAudioFormat,
+      deviceInfo: QAudioDevice,
       parent: Optional[QObject],
   ) -> Optional[QPlatformAudioSink]:
     """
@@ -594,11 +594,11 @@ class QPlatformAudioDevices(QObject):
     Parameters
     ----------
 
-    a0 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
-    a1 : QAudioDevice
+    deviceInfo : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
@@ -619,8 +619,8 @@ class QPlatformAudioDevices(QObject):
     address = self.uglySide.call(
         'ritual_ZN21QPlatformAudioDevices17audioOutputDeviceE12QAudioFormat'
         'RK12QAudioDeviceP7QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
-        'QObject'),
+        self._valueOf(format), self._valueOf(deviceInfo),
+        self._addressOf(parent, 'QObject'),
     )
     from . import QPlatformAudioSink
     return QPlatformAudioSink._cuteAt(address)

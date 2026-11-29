@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QPlaceUser(CuteMixin, metaclass=MetaCute):
   """
@@ -32,9 +29,9 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceUser that has a ritual and that Python can
-  call so far, 7 names in all: '__eq__', '__ne__', 'userId', 'setUserId',
-  'name', 'setName', 'isEqual'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  call so far, 8 names in all: 'swap', '__eq__', '__ne__', 'userId',
+  'setUserId', 'name', 'setName', 'isEqual'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +44,6 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceUser &QPlaceUser::operator=(QPlaceUser &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceUser::swap(QPlaceUser &other)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -66,8 +61,6 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceUser back gives a copy the ritual made for
     Python, in a new cute QPlaceUser.
-  - Each name of Qt's QPlaceUser that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,13 +303,21 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPlaceUser) -> None:
     """
-    Qt's 'void QPlaceUser::swap(QPlaceUser &other)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QPlaceUser::swap(QPlaceUser &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceuser.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceUser
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPlaceUser.swap' has no cute function yet. Qt's 'void "
-        "QPlaceUser::swap(QPlaceUser &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QPlaceUser::swap(QPlaceUser &other)
+    self.uglySide.call(
+        'ritual_ZN10QPlaceUser4swapERS_', self._addressOf(other),
+    )

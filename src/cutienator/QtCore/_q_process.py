@@ -7,6 +7,7 @@ QProcess binding of the Qt C++
 #  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from . import QIODevice, QIODeviceBase, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QMetaObject, QProcessEnvironment, QProcessPrivate
 else:
@@ -44,23 +45,24 @@ class QProcess(QIODevice):
   -----------
 
   Every function of Qt's QProcess that has a ritual and that Python can call
-  so far, 59 names in all: 'metaObject', 'tr', 'start', 'startCommand',
-  'open', 'program', 'setProgram', 'arguments', 'setArguments',
-  'processChannelMode', 'setProcessChannelMode', 'inputChannelMode',
-  'setInputChannelMode', 'readChannel', 'setReadChannel', 'closeReadChannel',
-  'closeWriteChannel', 'setStandardInputFile', 'setStandardOutputFile',
-  'setStandardErrorFile', 'setStandardOutputProcess',
-  'failChildProcessModifier', 'unixProcessParameters',
-  'setUnixProcessParameters', 'workingDirectory', 'setWorkingDirectory',
-  'setEnvironment', 'environment', 'setProcessEnvironment',
-  'processEnvironment', 'error', 'state', 'processId', 'waitForStarted',
-  'waitForReadyRead', 'waitForBytesWritten', 'waitForFinished',
-  'readAllStandardOutput', 'readAllStandardError', 'exitCode', 'exitStatus',
-  'bytesToWrite', 'isSequential', 'close', 'execute', 'systemEnvironment',
-  'nullDevice', 'splitCommand', 'terminate', 'kill', 'started', 'finished',
-  'errorOccurred', 'stateChanged', 'readyReadStandardOutput',
-  'readyReadStandardError', 'setProcessState', 'writeData', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  so far, 60 names in all: 'metaObject', 'tr', 'start', 'startCommand',
+  'startDetached', 'open', 'program', 'setProgram', 'arguments',
+  'setArguments', 'processChannelMode', 'setProcessChannelMode',
+  'inputChannelMode', 'setInputChannelMode', 'readChannel', 'setReadChannel',
+  'closeReadChannel', 'closeWriteChannel', 'setStandardInputFile',
+  'setStandardOutputFile', 'setStandardErrorFile',
+  'setStandardOutputProcess', 'failChildProcessModifier',
+  'unixProcessParameters', 'setUnixProcessParameters', 'workingDirectory',
+  'setWorkingDirectory', 'setEnvironment', 'environment',
+  'setProcessEnvironment', 'processEnvironment', 'error', 'state',
+  'processId', 'waitForStarted', 'waitForReadyRead', 'waitForBytesWritten',
+  'waitForFinished', 'readAllStandardOutput', 'readAllStandardError',
+  'exitCode', 'exitStatus', 'bytesToWrite', 'isSequential', 'close',
+  'execute', 'systemEnvironment', 'nullDevice', 'splitCommand', 'terminate',
+  'kill', 'started', 'finished', 'errorOccurred', 'stateChanged',
+  'readyReadStandardOutput', 'readyReadStandardError', 'setProcessState',
+  'writeData', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,15 +73,10 @@ class QProcess(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QProcess::~QProcess()': the destructor: Python never removes a C++
     QProcess.
-  - Qt's 'bool QProcess::startDetached(qint64 *pid)': takes a number to
-    change where it is.
   - Qt's 'std::function<void ()> QProcess::childProcessModifier() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
-    &modifier)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QProcess::startDetached(const QString &program, const
-    QStringList &arguments, const QString &workingDirectory, qint64 *pid)':
-    takes a number to change where it is.
+    &modifier)': names 'std::function<void ()>', which has no cute class yet.
   - Qt's 'qint64 QProcess::readData(char *data, qint64 maxlen)': names
     'char', which has no cute class yet.
   - Qt's 'const QProcessPrivate *QProcess::d_func() const': takes in Python
@@ -107,8 +104,8 @@ class QProcess(QIODevice):
     and nothing reaches C++.
   - Each name of Qt's QProcess that has no cute function yet,
     'childProcessModifier', 'setChildProcessModifier', 'setupChildProcess',
-    'startDetached', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QProcess, each a class in here as in C++, and
@@ -1223,6 +1220,71 @@ class QProcess(QIODevice):
     )
 
   @overload()
+  def startDetached(self) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QProcess::startDetached(qint64 *pid)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocess.html#startDetached
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'pid'.
+    """
+    #  bool QProcess::startDetached(qint64 *pid)
+    pid = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN8QProcess13startDetachedEPx', ctypes.addressof(pid),
+    )
+    return given, pid.value
+
+  @staticmethod
+  @overload(str, QStringList)
+  @overload(str, QStringList, str)
+  def startDetached(
+      program: str,
+      arguments: QStringList,
+      workingDirectory: str = '',
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QProcess::startDetached(const QString &program, const
+    QStringList &arguments, const QString &workingDirectory, qint64 *pid)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprocess.html#startDetached
+
+    Parameters
+    ----------
+
+    program : str
+      Passed on as it is: a QString is made of it for the call.
+
+    arguments : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    workingDirectory : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'pid'.
+    """
+    #  bool QProcess::startDetached(const QString &program, const QStringList
+    #      &arguments, const QString &workingDirectory, qint64 *pid)
+    pid = ctypes.c_longlong()
+    given = Rituals.call(
+        'ritual_ZN8QProcess13startDetachedERK7QStringRK5QListIS0_ES2_Px',
+        program, CuteMixin._valueOf(arguments), workingDirectory,
+        ctypes.addressof(pid),
+    )
+    return given, pid.value
+
+  @overload()
   @overload(QIODeviceBase.OpenMode)
   def open(
       self,
@@ -1609,12 +1671,13 @@ class QProcess(QIODevice):
   def setChildProcessModifier(*__, **_) -> Never:
     """
     Qt's 'void QProcess::setChildProcessModifier(const std::function<void ()>
-    &modifier)': takes a type Python has no way to hand over yet.
+    &modifier)': names 'std::function<void ()>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QProcess.setChildProcessModifier' has no cute function yet. Qt's "
         "'void QProcess::setChildProcessModifier(const std::function<void "
-        "()> &modifier)': takes a type Python has no way to hand over yet.")
+        "()> &modifier)': names 'std::function<void ()>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setupChildProcess(*__, **_) -> Never:
@@ -1627,20 +1690,3 @@ class QProcess(QIODevice):
         "'Use_setChildProcessModifier_Instead "
         "QProcess::setupChildProcess()': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def startDetached(*__, **_) -> Never:
-    """
-    - Qt's 'bool QProcess::startDetached(qint64 *pid)': takes a number to
-      change where it is.
-    - Qt's 'bool QProcess::startDetached(const QString &program, const
-      QStringList &arguments, const QString &workingDirectory, qint64 *pid)':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QProcess.startDetached' has no cute function yet. Qt's 'bool "
-        "QProcess::startDetached(qint64 *pid)': takes a number to change "
-        "where it is. Qt's 'bool QProcess::startDetached(const QString "
-        "&program, const QStringList &arguments, const QString "
-        "&workingDirectory, qint64 *pid)': takes a number to change where "
-        "it is.")

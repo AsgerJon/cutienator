@@ -24,11 +24,12 @@ from ..QtCore import QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QRect
+  from ..QtCore import QMetaObject, QObjectPrivate, QRect
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObjectPrivate = WAIT['QObjectPrivate']
   QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +52,7 @@ class AbstractInputPanel(QObject):
   Every function of Qt's QtVirtualKeyboard::AbstractInputPanel that has a
   ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'show', 'hide', 'isVisible', 'setInputRect', 'createView', 'destroyView'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +62,6 @@ class AbstractInputPanel(QObject):
   - Qt's 'int
     QtVirtualKeyboard::AbstractInputPanel::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's
-    'QtVirtualKeyboard::AbstractInputPanel::AbstractInputPanel(QObjectPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QtVirtualKeyboard::AbstractInputPanel::~AbstractInputPanel()': the
     destructor: Python never removes a C++
     QtVirtualKeyboard::AbstractInputPanel.
@@ -146,6 +144,13 @@ class AbstractInputPanel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::AbstractInputPanel'
+
+  #  What C++ makes a QtVirtualKeyboard::AbstractInputPanel of, unasked,
+  #  where a QtVirtualKeyboard::AbstractInputPanel is taken: the one argument
+  #  of each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a QtVirtualKeyboard::AbstractInputPanel is taken makes one
+  #  of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObjectPrivate',)
 
   #  A C++ QtVirtualKeyboard::AbstractInputPanel Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -282,6 +287,42 @@ class AbstractInputPanel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtVirtualKeyboard::AbstractInputPanel::AbstractInputPanel(QObjectPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-abstractinputpanel.html
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QtVirtualKeyboard::AbstractInputPanel::AbstractInputPanel(
+    #      QObjectPrivate &dd, QObject *parent)
+    self._noteCreation(AbstractInputPanel, lambda: Rituals.call(
+        'ritual_ZN17QtVirtualKeyboard18AbstractInputPanelC1ER14QObjectPriva'
+        'teP7QObject',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload()
   @overload(QObject)

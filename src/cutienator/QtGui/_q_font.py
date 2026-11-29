@@ -20,12 +20,13 @@ from ..QtCore import QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QDebug
+  from ..QtCore import QByteArray, QDataStream, QDebug
   from . import QFontPrivate, QPaintDevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QFontPrivate = WAIT['QFontPrivate']
   QPaintDevice = WAIT['QPaintDevice']
@@ -48,25 +49,26 @@ class QFont(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFont that has a ritual and that Python can call so
-  far, 80 names in all: 'family', 'setFamily', 'families', 'setFamilies',
-  'styleName', 'setStyleName', 'pointSize', 'setPointSize', 'pointSizeF',
-  'setPointSizeF', 'pixelSize', 'setPixelSize', 'weight', 'setWeight',
-  'bold', 'setBold', 'setStyle', 'style', 'italic', 'setItalic', 'underline',
-  'setUnderline', 'overline', 'setOverline', 'strikeOut', 'setStrikeOut',
-  'fixedPitch', 'setFixedPitch', 'kerning', 'setKerning', 'styleHint',
-  'styleStrategy', 'setStyleHint', 'setStyleStrategy', 'stretch',
-  'setStretch', 'letterSpacing', 'letterSpacingType', 'setLetterSpacing',
-  'wordSpacing', 'setWordSpacing', 'setCapitalization', 'capitalization',
-  'setHintingPreference', 'hintingPreference', 'setFeature', 'unsetFeature',
-  'featureValue', 'isFeatureSet', 'clearFeatures', 'setVariableAxis',
-  'unsetVariableAxis', 'isVariableAxisSet', 'variableAxisValue',
-  'clearVariableAxes', 'exactMatch', '__eq__', '__ne__', '__lt__',
-  'isCopyOf', 'key', 'toString', 'fromString', 'substitute', 'substitutes',
-  'substitutions', 'insertSubstitution', 'insertSubstitutions',
-  'removeSubstitutions', 'initialize', 'cleanup', 'cacheStatistics',
-  'defaultFamily', 'resolve', 'resolveMask', 'setResolveMask',
-  'setLegacyWeight', 'legacyWeight', 'detach', '__rlshift__'. It can be made
-  from Python, in 6 ways; see '__init__'.
+  far, 81 names in all: 'swap', 'family', 'setFamily', 'families',
+  'setFamilies', 'styleName', 'setStyleName', 'pointSize', 'setPointSize',
+  'pointSizeF', 'setPointSizeF', 'pixelSize', 'setPixelSize', 'weight',
+  'setWeight', 'bold', 'setBold', 'setStyle', 'style', 'italic', 'setItalic',
+  'underline', 'setUnderline', 'overline', 'setOverline', 'strikeOut',
+  'setStrikeOut', 'fixedPitch', 'setFixedPitch', 'kerning', 'setKerning',
+  'styleHint', 'styleStrategy', 'setStyleHint', 'setStyleStrategy',
+  'stretch', 'setStretch', 'letterSpacing', 'letterSpacingType',
+  'setLetterSpacing', 'wordSpacing', 'setWordSpacing', 'setCapitalization',
+  'capitalization', 'setHintingPreference', 'hintingPreference',
+  'setFeature', 'unsetFeature', 'featureValue', 'isFeatureSet',
+  'clearFeatures', 'setVariableAxis', 'unsetVariableAxis',
+  'isVariableAxisSet', 'variableAxisValue', 'clearVariableAxes',
+  'exactMatch', '__eq__', '__ne__', '__lt__', 'isCopyOf', 'key', 'toString',
+  'fromString', 'substitute', 'substitutes', 'substitutions',
+  'insertSubstitution', 'insertSubstitutions', 'removeSubstitutions',
+  'initialize', 'cleanup', 'cacheStatistics', 'defaultFamily', 'resolve',
+  'resolveMask', 'setResolveMask', 'setLegacyWeight', 'legacyWeight',
+  'detach', '__rlshift__'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +77,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     over yet.
   - Qt's 'QFont::~QFont()': the destructor: Python removes its C++ QFont by
     it, and has no other use for it.
-  - Qt's 'void QFont::swap(QFont &other)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QList<Tag> QFont::featureTags() const': gives a type Python has no
     way to take yet.
   - Qt's 'QList<Tag> QFont::variableAxisTags() const': gives a type Python
@@ -87,8 +87,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     no name for.
   - Qt's 'QFont &QFont::operator=(QFont &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QFont &a1)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QFont &a1)': an operator
     between other classes, written inside this one.
 
@@ -109,8 +107,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
   - A function giving a QFont back gives a copy the ritual made for Python,
     in a new cute QFont.
   - Each name of Qt's QFont that has no cute function yet, 'featureTags',
-    'swap', 'variableAxisTags', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'variableAxisTags', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFont, each a class in here as in C++, and
@@ -274,8 +272,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
       type Python has no way to take yet.
     - Qt's 'std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)':
       gives a type Python has no way to take yet.
-    - Qt's 'QDataStream &operator<<(QDataStream &a0, Tag a1)': takes a type
-      Python has no way to hand over yet.
     - Qt's 'QDataStream &operator>>(QDataStream &a0, Tag &a1)': an operator
       between other classes, written inside this one.
     - Qt's 'QFont::Tag::~Tag()': the destructor: Python removes its C++
@@ -307,6 +303,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #  until it is made; see 'WAIT'. A type checker reads the imports at the
     #  top of the file instead.
     if not TYPE_CHECKING:
+      QDataStream = WAIT['QDataStream']
       QDebug = WAIT['QDebug']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,6 +380,35 @@ class QFont(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(QDataStream)
+    def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+      """
+      Calls Qt's 'QDataStream &operator<<(QDataStream &a0, Tag a1)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#operator<<
+
+      Parameters
+      ----------
+
+      a0 : QDataStream
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      Returns
+      -------
+
+      Optional[QDataStream]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  QDataStream &operator<<(QDataStream &a0, Tag a1)
+      address = Rituals.call(
+          'ritual_ZlsR11QDataStreamN5QFont3TagE',
+          CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+      )
+      from ..QtCore import QDataStream
+      return QDataStream._cuteAt(address)
 
     @overload(QDebug)
     def __rlshift__(self, debug: QDebug) -> QDebug:
@@ -666,7 +692,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def substitute(a0: str) -> str:
+  def substitute(familyName: str) -> str:
     """
     Calls Qt's 'QString QFont::substitute(const QString &a0)'.
 
@@ -675,7 +701,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    familyName : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -685,11 +711,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QFont::substitute(const QString &a0)
-    return Rituals.call('ritual_ZN5QFont10substituteERK7QString', a0)
+    return Rituals.call('ritual_ZN5QFont10substituteERK7QString', familyName)
 
   @staticmethod
   @overload(str)
-  def substitutes(a0: str) -> QStringList:
+  def substitutes(familyName: str) -> QStringList:
     """
     Calls Qt's 'QStringList QFont::substitutes(const QString &a0)'.
 
@@ -698,7 +724,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    familyName : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -708,7 +734,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFont::substitutes(const QString &a0)
-    address = Rituals.call('ritual_ZN5QFont11substitutesERK7QString', a0)
+    address = Rituals.call(
+        'ritual_ZN5QFont11substitutesERK7QString', familyName,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -730,7 +758,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str, str)
-  def insertSubstitution(a0: str, a1: str) -> None:
+  def insertSubstitution(familyName: str, substituteName: str) -> None:
     """
     Calls Qt's 'void QFont::insertSubstitution(const QString &a0, const
     QString &a1)'.
@@ -740,18 +768,24 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    familyName : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : str
+    substituteName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::insertSubstitution(const QString &a0, const QString &a1)
-    Rituals.call('ritual_ZN5QFont18insertSubstitutionERK7QStringS2_', a0, a1)
+    Rituals.call(
+        'ritual_ZN5QFont18insertSubstitutionERK7QStringS2_',
+        familyName, substituteName,
+    )
 
   @staticmethod
   @overload(str, QStringList)
-  def insertSubstitutions(a0: str, a1: QStringList) -> None:
+  def insertSubstitutions(
+      familyName: str,
+      substituteNames: QStringList,
+  ) -> None:
     """
     Calls Qt's 'void QFont::insertSubstitutions(const QString &a0, const
     QStringList &a1)'.
@@ -761,10 +795,10 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    familyName : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QStringList
+    substituteNames : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -773,12 +807,12 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #      &a1)
     Rituals.call(
         'ritual_ZN5QFont19insertSubstitutionsERK7QStringRK5QListIS0_E',
-        a0, CuteMixin._valueOf(a1),
+        familyName, CuteMixin._valueOf(substituteNames),
     )
 
   @staticmethod
   @overload(str)
-  def removeSubstitutions(a0: str) -> None:
+  def removeSubstitutions(familyName: str) -> None:
     """
     Calls Qt's 'void QFont::removeSubstitutions(const QString &a0)'.
 
@@ -787,11 +821,13 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    familyName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::removeSubstitutions(const QString &a0)
-    Rituals.call('ritual_ZN5QFont19removeSubstitutionsERK7QString', a0)
+    Rituals.call(
+        'ritual_ZN5QFont19removeSubstitutionsERK7QString', familyName,
+    )
 
   @staticmethod
   def initialize() -> None:
@@ -830,6 +866,12 @@ class QFont(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFont'
+
+  #  What C++ makes a QFont of, unasked, where a QFont is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QFont is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QFont()'. Naming it makes this a value class: Python owns every
   #  C++ QFont behind a cute one, and removes it by this ritual.
@@ -1222,7 +1264,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK5QFont10exactMatchEv')
 
   @overload(THIS)
-  def isCopyOf(self, a0: QFont) -> bool:
+  def isCopyOf(self, f: QFont) -> bool:
     """
     Calls Qt's 'bool QFont::isCopyOf(const QFont &a0) const'.
 
@@ -1231,12 +1273,12 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    f : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  bool QFont::isCopyOf(const QFont &a0) const
     return self.uglySide.call(
-        'ritual_ZNK5QFont8isCopyOfERKS_', self._valueOf(a0),
+        'ritual_ZNK5QFont8isCopyOfERKS_', self._valueOf(f),
     )
 
   def key(self) -> str:
@@ -1285,7 +1327,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK5QFont13defaultFamilyEv')
 
   @overload(THIS)
-  def resolve(self, a0: QFont) -> QFont:
+  def resolve(self, other: QFont) -> QFont:
     """
     Calls Qt's 'QFont QFont::resolve(const QFont &a0) const'.
 
@@ -1294,7 +1336,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    other : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
 
     Returns
@@ -1305,7 +1347,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     """
     #  QFont QFont::resolve(const QFont &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK5QFont7resolveERKS_', self._valueOf(a0),
+        'ritual_ZNK5QFont7resolveERKS_', self._valueOf(other),
     )
     return QFont._cuteOwning(address)
 
@@ -1332,7 +1374,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFamily(self, a0: str) -> None:
+  def setFamily(self, family: str) -> None:
     """
     Calls Qt's 'void QFont::setFamily(const QString &a0)'.
 
@@ -1341,14 +1383,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    family : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::setFamily(const QString &a0)
-    self.uglySide.call('ritual_ZN5QFont9setFamilyERK7QString', a0)
+    self.uglySide.call('ritual_ZN5QFont9setFamilyERK7QString', family)
 
   @overload(QStringList)
-  def setFamilies(self, a0: QStringList) -> None:
+  def setFamilies(self, families: QStringList) -> None:
     """
     Calls Qt's 'void QFont::setFamilies(const QStringList &a0)'.
 
@@ -1357,18 +1399,19 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QStringList
+    families : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
     #  void QFont::setFamilies(const QStringList &a0)
     self.uglySide.call(
-        'ritual_ZN5QFont11setFamiliesERK5QListI7QStringE', self._valueOf(a0),
+        'ritual_ZN5QFont11setFamiliesERK5QListI7QStringE',
+        self._valueOf(families),
     )
 
   @overload(str)
-  def setStyleName(self, a0: str) -> None:
+  def setStyleName(self, styleName: str) -> None:
     """
     Calls Qt's 'void QFont::setStyleName(const QString &a0)'.
 
@@ -1377,14 +1420,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    styleName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFont::setStyleName(const QString &a0)
-    self.uglySide.call('ritual_ZN5QFont12setStyleNameERK7QString', a0)
+    self.uglySide.call('ritual_ZN5QFont12setStyleNameERK7QString', styleName)
 
   @overload(int)
-  def setPointSize(self, a0: int) -> None:
+  def setPointSize(self, pointSize: int) -> None:
     """
     Calls Qt's 'void QFont::setPointSize(int a0)'.
 
@@ -1393,14 +1436,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    pointSize : int
       Passed on as it is.
     """
     #  void QFont::setPointSize(int a0)
-    self.uglySide.call('ritual_ZN5QFont12setPointSizeEi', a0)
+    self.uglySide.call('ritual_ZN5QFont12setPointSizeEi', pointSize)
 
   @overload(float)
-  def setPointSizeF(self, a0: float) -> None:
+  def setPointSizeF(self, pointSize: float) -> None:
     """
     Calls Qt's 'void QFont::setPointSizeF(qreal a0)'.
 
@@ -1409,14 +1452,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    pointSize : float
       Passed on as it is.
     """
     #  void QFont::setPointSizeF(qreal a0)
-    self.uglySide.call('ritual_ZN5QFont13setPointSizeFEd', a0)
+    self.uglySide.call('ritual_ZN5QFont13setPointSizeFEd', pointSize)
 
   @overload(int)
-  def setPixelSize(self, a0: int) -> None:
+  def setPixelSize(self, pixelSize: int) -> None:
     """
     Calls Qt's 'void QFont::setPixelSize(int a0)'.
 
@@ -1425,11 +1468,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    pixelSize : int
       Passed on as it is.
     """
     #  void QFont::setPixelSize(int a0)
-    self.uglySide.call('ritual_ZN5QFont12setPixelSizeEi', a0)
+    self.uglySide.call('ritual_ZN5QFont12setPixelSizeEi', pixelSize)
 
   @overload(Weight)
   def setWeight(self, weight: Weight) -> None:
@@ -1496,7 +1539,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN5QFont9setItalicEb', b)
 
   @overload(bool)
-  def setUnderline(self, a0: bool) -> None:
+  def setUnderline(self, enable: bool) -> None:
     """
     Calls Qt's 'void QFont::setUnderline(bool a0)'.
 
@@ -1505,14 +1548,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QFont::setUnderline(bool a0)
-    self.uglySide.call('ritual_ZN5QFont12setUnderlineEb', a0)
+    self.uglySide.call('ritual_ZN5QFont12setUnderlineEb', enable)
 
   @overload(bool)
-  def setOverline(self, a0: bool) -> None:
+  def setOverline(self, enable: bool) -> None:
     """
     Calls Qt's 'void QFont::setOverline(bool a0)'.
 
@@ -1521,14 +1564,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QFont::setOverline(bool a0)
-    self.uglySide.call('ritual_ZN5QFont11setOverlineEb', a0)
+    self.uglySide.call('ritual_ZN5QFont11setOverlineEb', enable)
 
   @overload(bool)
-  def setStrikeOut(self, a0: bool) -> None:
+  def setStrikeOut(self, enable: bool) -> None:
     """
     Calls Qt's 'void QFont::setStrikeOut(bool a0)'.
 
@@ -1537,14 +1580,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QFont::setStrikeOut(bool a0)
-    self.uglySide.call('ritual_ZN5QFont12setStrikeOutEb', a0)
+    self.uglySide.call('ritual_ZN5QFont12setStrikeOutEb', enable)
 
   @overload(bool)
-  def setFixedPitch(self, a0: bool) -> None:
+  def setFixedPitch(self, enable: bool) -> None:
     """
     Calls Qt's 'void QFont::setFixedPitch(bool a0)'.
 
@@ -1553,14 +1596,14 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QFont::setFixedPitch(bool a0)
-    self.uglySide.call('ritual_ZN5QFont13setFixedPitchEb', a0)
+    self.uglySide.call('ritual_ZN5QFont13setFixedPitchEb', enable)
 
   @overload(bool)
-  def setKerning(self, a0: bool) -> None:
+  def setKerning(self, enable: bool) -> None:
     """
     Calls Qt's 'void QFont::setKerning(bool a0)'.
 
@@ -1569,18 +1612,18 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QFont::setKerning(bool a0)
-    self.uglySide.call('ritual_ZN5QFont10setKerningEb', a0)
+    self.uglySide.call('ritual_ZN5QFont10setKerningEb', enable)
 
   @overload(StyleHint)
   @overload(StyleHint, StyleStrategy)
   def setStyleHint(
       self,
-      a0: StyleHint,
-      a1: StyleStrategy = StyleStrategy.PreferDefault,
+      hint: StyleHint,
+      strategy: StyleStrategy = StyleStrategy.PreferDefault,
   ) -> None:
     """
     Calls Qt's 'void QFont::setStyleHint(StyleHint a0, StyleStrategy a1)'.
@@ -1590,17 +1633,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : StyleHint
+    hint : StyleHint
       Passed on as its number.
 
-    a1 : StyleStrategy
+    strategy : StyleStrategy
       Passed on as its number. May be left out, as in Qt: it is then
       StyleStrategy.PreferDefault.
     """
     #  void QFont::setStyleHint(StyleHint a0, StyleStrategy a1)
     self.uglySide.call(
         'ritual_ZN5QFont12setStyleHintENS_9StyleHintENS_13StyleStrategyE',
-        a0.value, a1.value,
+        hint.value, strategy.value,
     )
 
   @overload(StyleStrategy)
@@ -1622,7 +1665,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def setStretch(self, a0: int) -> None:
+  def setStretch(self, factor: int) -> None:
     """
     Calls Qt's 'void QFont::setStretch(int a0)'.
 
@@ -1631,11 +1674,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    factor : int
       Passed on as it is.
     """
     #  void QFont::setStretch(int a0)
-    self.uglySide.call('ritual_ZN5QFont10setStretchEi', a0)
+    self.uglySide.call('ritual_ZN5QFont10setStretchEi', factor)
 
   @overload(SpacingType, float)
   def setLetterSpacing(self, type: SpacingType, spacing: float) -> None:
@@ -1677,7 +1720,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN5QFont14setWordSpacingEd', spacing)
 
   @overload(Capitalization)
-  def setCapitalization(self, a0: Capitalization) -> None:
+  def setCapitalization(self, caps: Capitalization) -> None:
     """
     Calls Qt's 'void QFont::setCapitalization(Capitalization a0)'.
 
@@ -1686,12 +1729,13 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Capitalization
+    caps : Capitalization
       Passed on as its number.
     """
     #  void QFont::setCapitalization(Capitalization a0)
     self.uglySide.call(
-        'ritual_ZN5QFont17setCapitalizationENS_14CapitalizationE', a0.value,
+        'ritual_ZN5QFont17setCapitalizationENS_14CapitalizationE',
+        caps.value,
     )
 
   @overload(HintingPreference)
@@ -1803,7 +1847,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QFont) -> bool:
+  def __eq__(self, f: QFont) -> bool:
     """
     Calls Qt's 'bool QFont::operator==(const QFont &a0) const'.
 
@@ -1812,11 +1856,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    f : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  bool QFont::operator==(const QFont &a0) const
-    return self.uglySide.call('ritual_ZNK5QFonteqERKS_', self._valueOf(a0))
+    return self.uglySide.call('ritual_ZNK5QFonteqERKS_', self._valueOf(f))
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1828,7 +1872,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QFont) -> bool:
+  def __ne__(self, f: QFont) -> bool:
     """
     Calls Qt's 'bool QFont::operator!=(const QFont &a0) const'.
 
@@ -1837,11 +1881,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    f : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  bool QFont::operator!=(const QFont &a0) const
-    return self.uglySide.call('ritual_ZNK5QFontneERKS_', self._valueOf(a0))
+    return self.uglySide.call('ritual_ZNK5QFontneERKS_', self._valueOf(f))
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1853,7 +1897,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __lt__(self, a0: QFont) -> bool:
+  def __lt__(self, f: QFont) -> bool:
     """
     Calls Qt's 'bool QFont::operator<(const QFont &a0) const'.
 
@@ -1862,11 +1906,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    f : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  bool QFont::operator<(const QFont &a0) const
-    return self.uglySide.call('ritual_ZNK5QFontltERKS_', self._valueOf(a0))
+    return self.uglySide.call('ritual_ZNK5QFontltERKS_', self._valueOf(f))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1876,6 +1920,35 @@ class QFont(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QFont &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfont.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QFont &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK5QFont',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
@@ -2094,6 +2167,23 @@ class QFont(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QFont) -> None:
+    """
+    Calls Qt's 'void QFont::swap(QFont &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfont.html#swap
+
+    Parameters
+    ----------
+
+    other : QFont
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFont::swap(QFont &other)
+    self.uglySide.call('ritual_ZN5QFont4swapERS_', self._addressOf(other))
+
   @overload(Tag)
   def unsetFeature(self, tag: Tag) -> None:
     """
@@ -2151,7 +2241,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN5QFont17clearVariableAxesEv')
 
   @overload(str)
-  def fromString(self, a0: str) -> bool:
+  def fromString(self, descrip: str) -> bool:
     """
     Calls Qt's 'bool QFont::fromString(const QString &a0)'.
 
@@ -2160,11 +2250,13 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    descrip : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QFont::fromString(const QString &a0)
-    return self.uglySide.call('ritual_ZN5QFont10fromStringERK7QString', a0)
+    return self.uglySide.call(
+        'ritual_ZN5QFont10fromStringERK7QString', descrip,
+    )
 
   def detach(self) -> None:
     """
@@ -2185,17 +2277,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
         "'QFont.featureTags' has no cute function yet. Qt's 'QList<Tag> "
         "QFont::featureTags() const': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QFont::swap(QFont &other)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFont.swap' has no cute function yet. Qt's 'void "
-        "QFont::swap(QFont &other)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def variableAxisTags(*__, **_) -> Never:

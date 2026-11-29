@@ -21,14 +21,15 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QColor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,7 +46,7 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ProceduralSkyTextureData that has a ritual and that
-  Python can call so far, 52 names in all: 'metaObject', 'tr', 'skyTopColor',
+  Python can call so far, 53 names in all: 'metaObject', 'tr', 'skyTopColor',
   'skyHorizonColor', 'skyCurve', 'skyEnergy', 'groundBottomColor',
   'groundHorizonColor', 'groundCurve', 'groundEnergy', 'sunColor',
   'sunLatitude', 'sunLongitude', 'sunAngleMin', 'sunAngleMax', 'sunCurve',
@@ -59,8 +60,9 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   'groundHorizonColorChanged', 'groundCurveChanged', 'groundEnergyChanged',
   'sunColorChanged', 'sunLatitudeChanged', 'sunLongitudeChanged',
   'sunAngleMinChanged', 'sunAngleMaxChanged', 'sunCurveChanged',
-  'sunEnergyChanged', 'textureQualityChanged', 'scheduleTextureUpdate'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'sunEnergyChanged', 'textureQualityChanged', 'generateSkyTexture',
+  'scheduleTextureUpdate'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +73,6 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'ProceduralSkyTextureData::~ProceduralSkyTextureData()': the
     destructor: Python never removes a C++ ProceduralSkyTextureData.
-  - Qt's 'QByteArray ProceduralSkyTextureData::generateSkyTexture(int width,
-    int height, QByteArray &imageData, bool isRGBE) const': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -94,9 +93,6 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ ProceduralSkyTextureData. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ProceduralSkyTextureData that has no cute function yet,
-    'generateSkyTexture', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside ProceduralSkyTextureData, each a class in
@@ -450,6 +446,53 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     return ProceduralSkyTextureData.SkyTextureQuality(self.uglySide.call(
         'ritual_ZNK24ProceduralSkyTextureData14textureQualityEv',
     ))
+
+  @overload(int, int, QByteArray, bool)
+  def generateSkyTexture(
+      self,
+      width: int,
+      height: int,
+      imageData: QByteArray,
+      isRGBE: bool,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray ProceduralSkyTextureData::generateSkyTexture(int
+    width, int height, QByteArray &imageData, bool isRGBE) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/proceduralskytexturedata.html#generateSkyTexture
+
+    Parameters
+    ----------
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    imageData : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    isRGBE : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray ProceduralSkyTextureData::generateSkyTexture(int width, int
+    #      height, QByteArray &imageData, bool isRGBE) const
+    address = self.uglySide.call(
+        'ritual_ZNK24ProceduralSkyTextureData18generateSkyTextureEiiR10QByt'
+        'eArrayb',
+        width, height, self._addressOf(imageData), isRGBE,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1209,17 +1252,3 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN24ProceduralSkyTextureData21scheduleTextureUpdateEv',
     )
-
-  @staticmethod
-  def generateSkyTexture(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray ProceduralSkyTextureData::generateSkyTexture(int width,
-    int height, QByteArray &imageData, bool isRGBE) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralSkyTextureData.generateSkyTexture' has no cute function "
-        "yet. Qt's 'QByteArray "
-        "ProceduralSkyTextureData::generateSkyTexture(int width, int "
-        "height, QByteArray &imageData, bool isRGBE) const': takes a type "
-        "Python has no way to hand over yet.")

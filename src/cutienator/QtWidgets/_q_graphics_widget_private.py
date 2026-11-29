@@ -497,7 +497,7 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     )
 
   @overload(float)
-  def setWidth(self, a0: float) -> None:
+  def setWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QGraphicsWidgetPrivate::setWidth(qreal a0)'.
 
@@ -507,17 +507,17 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QGraphicsWidgetPrivate::setWidth(qreal a0)
     ritual = 'ritual_ZN22QGraphicsWidgetPrivate8setWidthEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QGraphicsWidgetPrivate8setWidthEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, w)
 
   @overload(float)
-  def setHeight(self, a0: float) -> None:
+  def setHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QGraphicsWidgetPrivate::setHeight(qreal a0)'.
 
@@ -527,14 +527,14 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QGraphicsWidgetPrivate::setHeight(qreal a0)
     ritual = 'ritual_ZN22QGraphicsWidgetPrivate9setHeightEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QGraphicsWidgetPrivate9setHeightEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, h)
 
   def setGeometryFromSetPos(self) -> None:
     """

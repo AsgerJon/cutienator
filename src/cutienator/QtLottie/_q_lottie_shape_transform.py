@@ -24,12 +24,14 @@ from . import QLottieBase, QLottieBasicTransform
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,15 +55,13 @@ class QLottieShapeTransform(QLottieBasicTransform):
   -----------
 
   Every function of Qt's QLottieShapeTransform that has a ritual and that
-  Python can call so far, 8 names in all: 'clone', 'parse',
-  'updateProperties', 'skew', 'skewAxis', 'shearX', 'shearY', 'shearAngle'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'clone', 'parse',
+  'updateProperties', 'render', 'skew', 'skewAxis', 'shearX', 'shearY',
+  'shearAngle'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieShapeTransform::render(QLottieRenderer &renderer)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QLottieProperty<qreal> QLottieShapeTransform::skewProperty()
     const': gives a type Python has no way to take yet.
   - Qt's 'QLottieProperty<qreal> QLottieShapeTransform::skewAxisProperty()
@@ -98,6 +98,12 @@ class QLottieShapeTransform(QLottieBasicTransform):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieShapeTransform'
+
+  #  What C++ makes a QLottieShapeTransform of, unasked, where a
+  #  QLottieShapeTransform is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QLottieShapeTransform is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieShapeTransform Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -314,6 +320,27 @@ class QLottieShapeTransform(QLottieBasicTransform):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QLottieShapeTransform16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieShapeTransform::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottieshapetransform.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieShapeTransform::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK21QLottieShapeTransform6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @staticmethod
   def skewAxisProperty(*__, **_) -> Never:

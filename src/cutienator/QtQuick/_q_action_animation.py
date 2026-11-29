@@ -89,6 +89,12 @@ class QActionAnimation(QAbstractAnimationJob):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QActionAnimation'
 
+  #  What C++ makes a QActionAnimation of, unasked, where a QActionAnimation
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QActionAnimation is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractAnimationAction',)
+
   #  A C++ QActionAnimation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

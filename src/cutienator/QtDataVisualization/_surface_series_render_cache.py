@@ -77,10 +77,10 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   - Qt's 'SurfaceSeriesRenderCache::~SurfaceSeriesRenderCache()': the
     destructor: Python removes its C++ SurfaceSeriesRenderCache by it, and
     has no other use for it.
-  - Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::dataArray()': gives a
-    type Python has no way to take yet.
+  - Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::dataArray()': gives
+    'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
   - Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::sliceDataArray()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -799,22 +799,23 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def dataArray(*__, **_) -> Never:
     """
-    Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::dataArray()': gives a
-    type Python has no way to take yet.
+    Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::dataArray()': gives
+    'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SurfaceSeriesRenderCache.dataArray' has no cute function yet. "
         "Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::dataArray()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<QList<QSurfaceDataItem> *>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def sliceDataArray(*__, **_) -> Never:
     """
     Qt's 'QSurfaceDataArray &SurfaceSeriesRenderCache::sliceDataArray()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SurfaceSeriesRenderCache.sliceDataArray' has no cute function "
         "yet. Qt's 'QSurfaceDataArray "
-        "&SurfaceSeriesRenderCache::sliceDataArray()': gives a type Python "
-        "has no way to take yet.")
+        "&SurfaceSeriesRenderCache::sliceDataArray()': gives "
+        "'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.")

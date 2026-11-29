@@ -477,7 +477,7 @@ class QQuickSpriteSequence(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -490,7 +490,7 @@ class QQuickSpriteSequence(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -515,7 +515,7 @@ class QQuickSpriteSequence(QQuickItem):
           'ritual_own_ZN20QQuickSpriteSequence15updatePaintNodeEP7QSGNodePN'
           '10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

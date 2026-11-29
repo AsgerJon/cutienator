@@ -64,8 +64,8 @@ class Technique(Qt3DRender.Render.BackendNode):
     Qt3DRender::Render::Technique::renderPasses() const': gives a type Python
     has no way to take yet.
   - Qt's 'bool Qt3DRender::Render::Technique::isCompatibleWithFilters(const
-    Qt3DCore::QNodeIdVector &filterKeyIds)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QNodeIdVector &filterKeyIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -436,15 +436,15 @@ class Technique(Qt3DRender.Render.BackendNode):
   def isCompatibleWithFilters(*__, **_) -> Never:
     """
     Qt's 'bool Qt3DRender::Render::Technique::isCompatibleWithFilters(const
-    Qt3DCore::QNodeIdVector &filterKeyIds)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QNodeIdVector &filterKeyIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Technique.isCompatibleWithFilters' has no cute "
         "function yet. Qt's 'bool "
         "Qt3DRender::Render::Technique::isCompatibleWithFilters(const "
-        "Qt3DCore::QNodeIdVector &filterKeyIds)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QNodeIdVector &filterKeyIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def parameters(*__, **_) -> Never:

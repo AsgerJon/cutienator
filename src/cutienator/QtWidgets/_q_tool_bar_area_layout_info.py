@@ -60,11 +60,11 @@ class QToolBarAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QList<int> QToolBarAreaLayoutInfo::gapIndex(const QPoint &pos, int
-    *maxDistance) const': takes a number to change where it is.
+    *maxDistance) const': gives a type Python has no way to take yet.
   - Qt's 'bool QToolBarAreaLayoutInfo::insertGap(const QList<int> &path,
-    QLayoutItem *item)': takes a type Python has no way to hand over yet.
+    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QRect QToolBarAreaLayoutInfo::itemRect(const QList<int> &path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
   - Qt's 'QToolBarAreaLayoutInfo::~QToolBarAreaLayoutInfo()': the destructor:
     Python removes its C++ QToolBarAreaLayoutInfo by it, and has no other use
     for it.
@@ -102,6 +102,12 @@ class QToolBarAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QToolBarAreaLayoutInfo'
+
+  #  What C++ makes a QToolBarAreaLayoutInfo of, unasked, where a
+  #  QToolBarAreaLayoutInfo is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QToolBarAreaLayoutInfo is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QInternal.DockPosition',)
 
   #  Qt's '~QToolBarAreaLayoutInfo()'. Naming it makes this a value class:
   #  Python owns every C++ QToolBarAreaLayoutInfo behind a cute one, and
@@ -420,35 +426,36 @@ class QToolBarAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   def gapIndex(*__, **_) -> Never:
     """
     Qt's 'QList<int> QToolBarAreaLayoutInfo::gapIndex(const QPoint &pos, int
-    *maxDistance) const': takes a number to change where it is.
+    *maxDistance) const': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayoutInfo.gapIndex' has no cute function yet. Qt's "
         "'QList<int> QToolBarAreaLayoutInfo::gapIndex(const QPoint &pos, "
-        "int *maxDistance) const': takes a number to change where it is.")
+        "int *maxDistance) const': gives a type Python has no way to take "
+        "yet.")
 
   @staticmethod
   def insertGap(*__, **_) -> Never:
     """
     Qt's 'bool QToolBarAreaLayoutInfo::insertGap(const QList<int> &path,
-    QLayoutItem *item)': takes a type Python has no way to hand over yet.
+    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayoutInfo.insertGap' has no cute function yet. Qt's "
         "'bool QToolBarAreaLayoutInfo::insertGap(const QList<int> &path, "
-        "QLayoutItem *item)': takes a type Python has no way to hand over "
+        "QLayoutItem *item)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:
     """
     Qt's 'QRect QToolBarAreaLayoutInfo::itemRect(const QList<int> &path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayoutInfo.itemRect' has no cute function yet. Qt's "
         "'QRect QToolBarAreaLayoutInfo::itemRect(const QList<int> &path) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def moveToolBar(*__, **_) -> Never:

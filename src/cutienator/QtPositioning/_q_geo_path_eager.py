@@ -85,6 +85,12 @@ class QGeoPathEager(QGeoPath):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPathEager'
 
+  #  What C++ makes a QGeoPathEager of, unasked, where a QGeoPathEager is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGeoPathEager is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoPath', 'QGeoShape',)
+
   #  Qt's '~QGeoPathEager()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoPathEager behind a cute one, and removes it by this
   #  ritual.

@@ -12,25 +12,27 @@ QFontDialogPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QDialogPrivate
+from . import QDialogPrivate, QFontDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QFont, QPlatformDialogHelper, QPlatformFontDialogHelper
-  from . import QFontDialog
+  from . import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFont = WAIT['QFont']
   QPlatformDialogHelper = WAIT['QPlatformDialogHelper']
+  QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,10 +51,10 @@ class QFontDialogPrivate(QDialogPrivate):
   -----------
 
   Every function of Qt's QFontDialogPrivate that has a ritual and that Python
-  can call so far, 9 names in all: 'q_func', 'platformFontDialogHelper',
-  'writingSystemHighlighted', 'updateSampleFont', 'retranslateStrings',
-  'canBeNativeDialog', 'setVisible', 'initHelper', 'helperPrepareShow'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 10 names in all: 'q_func', 'platformFontDialogHelper',
+  'getFont', 'writingSystemHighlighted', 'updateSampleFont',
+  'retranslateStrings', 'canBeNativeDialog', 'setVisible', 'initHelper',
+  'helperPrepareShow'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +63,6 @@ class QFontDialogPrivate(QDialogPrivate):
     Python what 'QFontDialog *QFontDialogPrivate::q_func()' takes.
   - Qt's 'QFontDialogPrivate::~QFontDialogPrivate()': the destructor: Python
     never removes a C++ QFontDialogPrivate.
-  - Qt's 'QFont QFontDialogPrivate::getFont(bool *ok, const QFont &initial,
-    QWidget *parent, const QString &title, QFontDialog::FontDialogOptions
-    options)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -84,15 +83,68 @@ class QFontDialogPrivate(QDialogPrivate):
     is as in C++.
   - Python never removes the C++ QFontDialogPrivate.
   - Each name of Qt's QFontDialogPrivate that has no cute function yet,
-    '_q_runNativeAppModalPanel', 'familyHighlighted', 'getFont',
-    'sizeChanged', 'sizeHighlighted', 'styleHighlighted', 'updateFamilies',
-    'updateSample', 'updateSizes', 'updateStyles', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '_q_runNativeAppModalPanel', 'familyHighlighted', 'sizeChanged',
+    'sizeHighlighted', 'styleHighlighted', 'updateFamilies', 'updateSample',
+    'updateSizes', 'updateStyles', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QFont, QWidget, str, QFontDialog.FontDialogOptions)
+  @overload(QFont, NoneType, str, QFontDialog.FontDialogOptions)
+  def getFont(
+      initial: QFont,
+      parent: Optional[QWidget],
+      title: str,
+      options: QFontDialog.FontDialogOptions,
+  ) -> Tuple[QFont, bool]:
+    """
+    Calls Qt's 'QFont QFontDialogPrivate::getFont(bool *ok, const QFont
+    &initial, QWidget *parent, const QString &title,
+    QFontDialog::FontDialogOptions options)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdialogprivate.html#getFont
+
+    Parameters
+    ----------
+
+    initial : QFont
+      Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    options : QFontDialog.FontDialogOptions
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[QFont, bool]
+      A new cute QFont around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QFont QFontDialogPrivate::getFont(bool *ok, const QFont &initial,
+    #      QWidget *parent, const QString &title,
+    #      QFontDialog::FontDialogOptions options)
+    ok = ctypes.c_bool()
+    address = Rituals.call(
+        'ritual_ZN18QFontDialogPrivate7getFontEPbRK5QFontP7QWidgetRK7QStrin'
+        'g6QFlagsIN11QFontDialog16FontDialogOptionEE',
+        ctypes.addressof(ok), CuteMixin._valueOf(initial),
+        CuteMixin._addressOf(parent), title, options.value,
+    )
+    from ..QtGui import QFont
+    given = QFont._cuteOwning(address)
+    return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,11 +292,10 @@ class QFontDialogPrivate(QDialogPrivate):
     """
     #  QFontDialog *QFontDialogPrivate::q_func()
     address = self.uglySide.call('ritual_ZN18QFontDialogPrivate6q_funcEv')
-    from . import QFontDialog
     return QFontDialog._cuteAt(address)
 
   @overload(int)
-  def writingSystemHighlighted(self, a0: int) -> None:
+  def writingSystemHighlighted(self, index: int) -> None:
     """
     Calls Qt's 'void QFontDialogPrivate::writingSystemHighlighted(int a0)'.
 
@@ -254,12 +305,12 @@ class QFontDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QFontDialogPrivate::writingSystemHighlighted(int a0)
     self.uglySide.call(
-        'ritual_ZN18QFontDialogPrivate24writingSystemHighlightedEi', a0,
+        'ritual_ZN18QFontDialogPrivate24writingSystemHighlightedEi', index,
     )
 
   @overload(QFont)
@@ -295,7 +346,7 @@ class QFontDialogPrivate(QDialogPrivate):
 
   @overload(QPlatformDialogHelper)
   @overload(NoneType)
-  def initHelper(self, a0: Optional[QPlatformDialogHelper]) -> None:
+  def initHelper(self, h: Optional[QPlatformDialogHelper]) -> None:
     """
     Calls Qt's 'void QFontDialogPrivate::initHelper(QPlatformDialogHelper
     *a0)'.
@@ -305,7 +356,7 @@ class QFontDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformDialogHelper]
+    h : Optional[QPlatformDialogHelper]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -316,7 +367,7 @@ class QFontDialogPrivate(QDialogPrivate):
       ritual = (
           'ritual_own_ZN18QFontDialogPrivate10initHelperEP21QPlatformDialog'
           'Helper')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(h))
 
   @overload(QPlatformDialogHelper)
   @overload(NoneType)
@@ -380,20 +431,6 @@ class QFontDialogPrivate(QDialogPrivate):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: member access into incomplete type "
         "'QFontListView'.")
-
-  @staticmethod
-  def getFont(*__, **_) -> Never:
-    """
-    Qt's 'QFont QFontDialogPrivate::getFont(bool *ok, const QFont &initial,
-    QWidget *parent, const QString &title, QFontDialog::FontDialogOptions
-    options)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontDialogPrivate.getFont' has no cute function yet. Qt's 'QFont "
-        "QFontDialogPrivate::getFont(bool *ok, const QFont &initial, "
-        "QWidget *parent, const QString &title, "
-        "QFontDialog::FontDialogOptions options)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def sizeChanged(*__, **_) -> Never:

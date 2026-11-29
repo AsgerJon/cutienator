@@ -80,6 +80,12 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaLiteralOperand'
 
+  #  What C++ makes a QOpcUaLiteralOperand of, unasked, where a
+  #  QOpcUaLiteralOperand is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QOpcUaLiteralOperand is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVariant',)
+
   #  Qt's '~QOpcUaLiteralOperand()'. Naming it makes this a value class:
   #  Python owns every C++ QOpcUaLiteralOperand behind a cute one, and
   #  removes it by this ritual.
@@ -268,7 +274,7 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaLiteralOperand) -> None:
+  def __init__(self, rhs: QOpcUaLiteralOperand) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaLiteralOperand::QOpcUaLiteralOperand(const QOpcUaLiteralOperand
@@ -280,14 +286,14 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaLiteralOperand
+    rhs : QOpcUaLiteralOperand
       Passed on as a value: Qt reads the C++ QOpcUaLiteralOperand, which
       stays Python's own.
     """
     #  QOpcUaLiteralOperand::QOpcUaLiteralOperand(const QOpcUaLiteralOperand
     #      &a0)
     self._noteCreation(QOpcUaLiteralOperand, lambda: Rituals.call(
-        'ritual_ZN20QOpcUaLiteralOperandC1ERKS_', self._valueOf(a0),
+        'ritual_ZN20QOpcUaLiteralOperandC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(QVariant)

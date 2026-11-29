@@ -52,7 +52,8 @@ class QPermissionPlugin(QObject):
     never removes a C++ QPermissionPlugin.
   - Qt's 'void QPermissionPlugin::requestPermission(const QPermission
     &permission, const QPermissions::Private::PermissionCallback &callback)':
-    takes a type Python has no way to hand over yet.
+    names 'QPermissions::Private::PermissionCallback', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -199,10 +200,12 @@ class QPermissionPlugin(QObject):
     """
     Qt's 'void QPermissionPlugin::requestPermission(const QPermission
     &permission, const QPermissions::Private::PermissionCallback &callback)':
-    takes a type Python has no way to hand over yet.
+    names 'QPermissions::Private::PermissionCallback', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QPermissionPlugin.requestPermission' has no cute function yet. "
         "Qt's 'void QPermissionPlugin::requestPermission(const QPermission "
         "&permission, const QPermissions::Private::PermissionCallback "
-        "&callback)': takes a type Python has no way to hand over yet.")
+        "&callback)': names 'QPermissions::Private::PermissionCallback', "
+        "which has no cute class yet.")

@@ -31,6 +31,7 @@ else:
   QApplication = WAIT['QApplication']
   QEvent = WAIT['QEvent']
   QPainter = WAIT['QPainter']
+  QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
   QSize = WAIT['QSize']
   QStyleHintReturn = WAIT['QStyleHintReturn']
@@ -74,8 +75,6 @@ class QStyleKitStyle(QCommonStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QStyleKitStyle::~QStyleKitStyle()': the destructor: Python never
     removes a C++ QStyleKitStyle.
-  - Qt's 'void QStyleKitStyle::polish(QPalette &palette)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QStyleKitStylePrivate *QStyleKitStyle::d_func() const': takes
     in Python what 'QStyleKitStylePrivate *QStyleKitStyle::d_func()' takes.
 
@@ -945,6 +944,26 @@ class QStyleKitStyle(QCommonStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStyleKitStyle6polishEP12QApplication'
     self.uglySide.call(ritual, self._addressOf(application))
+
+  @overload(QPalette)
+  def polish(self, palette: QPalette) -> None:
+    """
+    Calls Qt's 'void QStyleKitStyle::polish(QPalette &palette)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstylekitstyle.html#polish
+
+    Parameters
+    ----------
+
+    palette : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStyleKitStyle::polish(QPalette &palette)
+    self.uglySide.call(
+        'ritual_ZN14QStyleKitStyle6polishER8QPalette',
+        self._addressOf(palette),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

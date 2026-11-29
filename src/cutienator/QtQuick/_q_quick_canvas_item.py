@@ -666,8 +666,8 @@ class QQuickCanvasItem(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickCanvasItem::itemChange(QQuickItem::ItemChange a0,
@@ -678,10 +678,10 @@ class QQuickCanvasItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -694,7 +694,7 @@ class QQuickCanvasItem(QQuickItem):
       ritual = (
           'ritual_own_ZN16QQuickCanvasItem10itemChangeEN10QQuickItem10ItemC'
           'hangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def updatePolish(self) -> None:
     """
@@ -711,7 +711,7 @@ class QQuickCanvasItem(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -724,7 +724,7 @@ class QQuickCanvasItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -744,7 +744,7 @@ class QQuickCanvasItem(QQuickItem):
     address = self.uglySide.call(
         'ritual_ZN16QQuickCanvasItem15updatePaintNodeEP7QSGNodePN10QQuickIt'
         'em19UpdatePaintNodeDataE',
-        self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

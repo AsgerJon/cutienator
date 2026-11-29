@@ -56,15 +56,15 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslConfiguration that has a ritual and that Python
-  can call so far, 59 names in all: '__eq__', '__ne__', 'isNull', 'protocol',
-  'setProtocol', 'peerVerifyMode', 'setPeerVerifyMode', 'peerVerifyDepth',
-  'setPeerVerifyDepth', 'localCertificateChain', 'setLocalCertificateChain',
-  'localCertificate', 'setLocalCertificate', 'peerCertificate',
-  'peerCertificateChain', 'sessionCipher', 'sessionProtocol', 'privateKey',
-  'setPrivateKey', 'ciphers', 'setCiphers', 'supportedCiphers',
-  'caCertificates', 'setCaCertificates', 'addCaCertificates',
-  'addCaCertificate', 'systemCaCertificates', 'setSslOption',
-  'testSslOption', 'sessionTicket', 'setSessionTicket',
+  can call so far, 60 names in all: 'swap', '__eq__', '__ne__', 'isNull',
+  'protocol', 'setProtocol', 'peerVerifyMode', 'setPeerVerifyMode',
+  'peerVerifyDepth', 'setPeerVerifyDepth', 'localCertificateChain',
+  'setLocalCertificateChain', 'localCertificate', 'setLocalCertificate',
+  'peerCertificate', 'peerCertificateChain', 'sessionCipher',
+  'sessionProtocol', 'privateKey', 'setPrivateKey', 'ciphers', 'setCiphers',
+  'supportedCiphers', 'caCertificates', 'setCaCertificates',
+  'addCaCertificates', 'addCaCertificate', 'systemCaCertificates',
+  'setSslOption', 'testSslOption', 'sessionTicket', 'setSessionTicket',
   'sessionTicketLifeTimeHint', 'ephemeralServerKey', 'ellipticCurves',
   'setEllipticCurves', 'supportedEllipticCurves', 'preSharedKeyIdentityHint',
   'setPreSharedKeyIdentityHint', 'diffieHellmanParameters',
@@ -89,14 +89,12 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslConfiguration &QSslConfiguration::operator=(const
     QSslConfiguration &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'void QSslConfiguration::swap(QSslConfiguration &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QMap<QByteArray, QVariant>
     QSslConfiguration::backendConfiguration() const': gives a type Python has
     no way to take yet.
   - Qt's 'void QSslConfiguration::setBackendConfiguration(const
-    QMap<QByteArray, QVariant> &backendConfiguration)': takes a type Python
-    has no way to hand over yet.
+    QMap<QByteArray, QVariant> &backendConfiguration)': names
+    'QMap<QByteArray, QVariant>', which has no cute class yet.
   - Qt's 'std::optional<QSslKeyingMaterial>
     QSslConfiguration::takeKeyingMaterial(const QSslKeyingMaterial
     &material)': gives a type Python has no way to take yet.
@@ -114,8 +112,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   - A function giving a QSslConfiguration back gives a copy the ritual made
     for Python, in a new cute QSslConfiguration.
   - Each name of Qt's QSslConfiguration that has no cute function yet,
-    'backendConfiguration', 'setBackendConfiguration', 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'backendConfiguration', 'setBackendConfiguration', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSslConfiguration, each a class in here as in
@@ -297,6 +295,12 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSslConfiguration'
+
+  #  What C++ makes a QSslConfiguration of, unasked, where a
+  #  QSslConfiguration is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSslConfiguration is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSslConfigurationPrivate',)
 
   #  Qt's '~QSslConfiguration()'. Naming it makes this a value class: Python
   #  owns every C++ QSslConfiguration behind a cute one, and removes it by
@@ -1455,6 +1459,25 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSslConfiguration) -> None:
+    """
+    Calls Qt's 'void QSslConfiguration::swap(QSslConfiguration &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslconfiguration.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSslConfiguration::swap(QSslConfiguration &other)
+    self.uglySide.call(
+        'ritual_ZN17QSslConfiguration4swapERS_', self._addressOf(other),
+    )
+
   @overload(str)
   @overload(str, QSsl.EncodingFormat)
   @overload(str, QSsl.EncodingFormat, QSslCertificate.PatternSyntax)
@@ -1582,22 +1605,11 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   def setBackendConfiguration(*__, **_) -> Never:
     """
     Qt's 'void QSslConfiguration::setBackendConfiguration(const
-    QMap<QByteArray, QVariant> &backendConfiguration)': takes a type Python
-    has no way to hand over yet.
+    QMap<QByteArray, QVariant> &backendConfiguration)': names
+    'QMap<QByteArray, QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSslConfiguration.setBackendConfiguration' has no cute function "
         "yet. Qt's 'void QSslConfiguration::setBackendConfiguration(const "
-        "QMap<QByteArray, QVariant> &backendConfiguration)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSslConfiguration::swap(QSslConfiguration &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSslConfiguration.swap' has no cute function yet. Qt's 'void "
-        "QSslConfiguration::swap(QSslConfiguration &other)': takes a type "
-        "Python has no way to hand over yet.")
+        "QMap<QByteArray, QVariant> &backendConfiguration)': names "
+        "'QMap<QByteArray, QVariant>', which has no cute class yet.")

@@ -12,6 +12,7 @@ QV4::QObjectWrapper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QObject
   from . import QQmlPropertyData
@@ -50,15 +51,15 @@ class QObjectWrapper(QV4.Object):
   -----------
 
   Every function of Qt's QV4::QObjectWrapper that has a ritual and that
-  Python can call so far, 25 names in all: '__dataTest', 'd_unchecked', 'd',
+  Python can call so far, 26 names in all: '__dataTest', 'd_unchecked', 'd',
   'virtualDestroy', 'initializeBindings', 'metaObject', 'object', 'wrap',
   'wrapConst', 'ensureWrapper', 'markWrapper', 'setProperty',
   'destroyObject', 'getProperty', 'virtualResolveLookupGetter',
   'virtualResolveLookupSetter', 'objectToString', 'virtualIsEqualTo',
-  'create', 'virtualPut', 'virtualGetOwnProperty', 'method_connect',
-  'method_disconnect', 'wrap_slowPath', 'wrapConst_slowPath'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'create', 'virtualGet', 'virtualPut', 'virtualGetOwnProperty',
+  'method_connect', 'method_disconnect', 'wrap_slowPath',
+  'wrapConst_slowPath'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,17 +68,17 @@ class QObjectWrapper(QV4.Object):
     'QV4::VTable', which has no cute class yet.
   - Qt's 'ReturnedValue QV4::QObjectWrapper::getQmlProperty(const
     QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags flags,
-    bool *hasProperty) const': takes a type Python has no way to hand over
-    yet.
+    bool *hasProperty) const': names 'QQmlRefPointer<QQmlContextData>', which
+    has no cute class yet.
   - Qt's 'ReturnedValue QV4::QObjectWrapper::getQmlProperty(ExecutionEngine
     *engine, const QQmlRefPointer<QQmlContextData> &qmlContext, Heap::Object
     *wrapper, QObject *object, String *name, Flags flags, bool *hasProperty,
-    const QQmlPropertyData **property)': takes a type Python has no way to
-    hand over yet.
+    const QQmlPropertyData **property)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'bool QV4::QObjectWrapper::setQmlProperty(ExecutionEngine *engine,
     const QQmlRefPointer<QQmlContextData> &qmlContext, QObject *object,
-    String *name, Flags flags, const Value &value)': takes a type Python has
-    no way to hand over yet.
+    String *name, Flags flags, const Value &value)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'OwnPropertyKeyIterator
     *QV4::QObjectWrapper::virtualOwnPropertyKeys(const Object *m, Value
     *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
@@ -87,15 +88,12 @@ class QObjectWrapper(QV4.Object):
     way to hand over yet.
   - Qt's 'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(QObject
     *o, const QQmlRefPointer<QQmlContextData> &qmlContext, String *name,
-    Flags flags, QQmlPropertyData *local)': takes a type Python has no way to
-    hand over yet.
+    Flags flags, QQmlPropertyData *local)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(const
     QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags flags,
-    QQmlPropertyData *local) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'ReturnedValue QV4::QObjectWrapper::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
+    QQmlPropertyData *local) const': names 'QQmlRefPointer<QQmlContextData>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -777,6 +775,54 @@ class QObjectWrapper(QV4.Object):
     )
 
   @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::QObjectWrapper::virtualGet(const Managed
+    *m, PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-qobjectwrapper.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::QObjectWrapper::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV414QObjectWrapper10virtualGetEPKNS_7ManagedENS_11Prope'
+        'rtyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
+
+  @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, NoneType)
   @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -881,7 +927,7 @@ class QObjectWrapper(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_connect(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -897,7 +943,7 @@ class QObjectWrapper(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -917,7 +963,7 @@ class QObjectWrapper(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV414QObjectWrapper14method_connectEPKNS_14FunctionObjec'
         'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -931,7 +977,7 @@ class QObjectWrapper(QV4.Object):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_disconnect(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -947,7 +993,7 @@ class QObjectWrapper(QV4.Object):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -968,7 +1014,7 @@ class QObjectWrapper(QV4.Object):
     return Rituals.call(
         'ritual_ZN3QV414QObjectWrapper17method_disconnectEPKNS_14FunctionOb'
         'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -1210,48 +1256,50 @@ class QObjectWrapper(QV4.Object):
     """
     - Qt's 'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(QObject
       *o, const QQmlRefPointer<QQmlContextData> &qmlContext, String *name,
-      Flags flags, QQmlPropertyData *local)': takes a type Python has no way
-      to hand over yet.
+      Flags flags, QQmlPropertyData *local)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     - Qt's 'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(const
       QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags flags,
-      QQmlPropertyData *local) const': takes a type Python has no way to hand
-      over yet.
+      QQmlPropertyData *local) const': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.QObjectWrapper.findProperty' has no cute function yet. Qt's "
         "'const QQmlPropertyData *QV4::QObjectWrapper::findProperty(QObject "
         "*o, const QQmlRefPointer<QQmlContextData> &qmlContext, String "
-        "*name, Flags flags, QQmlPropertyData *local)': takes a type Python "
-        "has no way to hand over yet. Qt's 'const QQmlPropertyData "
+        "*name, Flags flags, QQmlPropertyData *local)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet. "
+        "Qt's 'const QQmlPropertyData "
         "*QV4::QObjectWrapper::findProperty(const "
         "QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags "
-        "flags, QQmlPropertyData *local) const': takes a type Python has no "
-        "way to hand over yet.")
+        "flags, QQmlPropertyData *local) const': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def getQmlProperty(*__, **_) -> Never:
     """
     - Qt's 'ReturnedValue QV4::QObjectWrapper::getQmlProperty(const
       QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags flags,
-      bool *hasProperty) const': takes a type Python has no way to hand over
-      yet.
+      bool *hasProperty) const': names 'QQmlRefPointer<QQmlContextData>',
+      which has no cute class yet.
     - Qt's 'ReturnedValue QV4::QObjectWrapper::getQmlProperty(ExecutionEngine
       *engine, const QQmlRefPointer<QQmlContextData> &qmlContext,
       Heap::Object *wrapper, QObject *object, String *name, Flags flags, bool
-      *hasProperty, const QQmlPropertyData **property)': takes a type Python
-      has no way to hand over yet.
+      *hasProperty, const QQmlPropertyData **property)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.QObjectWrapper.getQmlProperty' has no cute function yet. Qt's "
         "'ReturnedValue QV4::QObjectWrapper::getQmlProperty(const "
         "QQmlRefPointer<QQmlContextData> &qmlContext, String *name, Flags "
-        "flags, bool *hasProperty) const': takes a type Python has no way "
-        "to hand over yet. Qt's 'ReturnedValue "
+        "flags, bool *hasProperty) const': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet. "
+        "Qt's 'ReturnedValue "
         "QV4::QObjectWrapper::getQmlProperty(ExecutionEngine *engine, const "
         "QQmlRefPointer<QQmlContextData> &qmlContext, Heap::Object "
         "*wrapper, QObject *object, String *name, Flags flags, bool "
-        "*hasProperty, const QQmlPropertyData **property)': takes a type "
-        "Python has no way to hand over yet.")
+        "*hasProperty, const QQmlPropertyData **property)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def lookupMethodGetterImpl(*__, **_) -> Never:
@@ -1280,12 +1328,12 @@ class QObjectWrapper(QV4.Object):
     """
     Qt's 'bool QV4::QObjectWrapper::setQmlProperty(ExecutionEngine *engine,
     const QQmlRefPointer<QQmlContextData> &qmlContext, QObject *object,
-    String *name, Flags flags, const Value &value)': takes a type Python has
-    no way to hand over yet.
+    String *name, Flags flags, const Value &value)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.QObjectWrapper.setQmlProperty' has no cute function yet. Qt's "
         "'bool QV4::QObjectWrapper::setQmlProperty(ExecutionEngine *engine, "
         "const QQmlRefPointer<QQmlContextData> &qmlContext, QObject "
-        "*object, String *name, Flags flags, const Value &value)': takes a "
-        "type Python has no way to hand over yet.")
+        "*object, String *name, Flags flags, const Value &value)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")

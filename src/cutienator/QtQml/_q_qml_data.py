@@ -76,7 +76,9 @@ class QQmlData(QAbstractDeclarativeData):
   - Qt's 'void QQmlData::deferData(int objectIndex, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const
     QQmlRefPointer<QQmlContextData> &a2, const QString
-    &inlineComponentName)': takes a type Python has no way to hand over yet.
+    &inlineComponentName)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QHash<QQmlAttachedPropertiesFunc, QObject *>
     *QQmlData::attachedProperties() const': gives
     'QHash<QQmlAttachedPropertiesFunc, QObject *>', which has no cute class
@@ -256,8 +258,8 @@ class QQmlData(QAbstractDeclarativeData):
   @overload(NoneType, QObject)
   @overload(NoneType, NoneType)
   def destroyed(
-      a0: Optional[QAbstractDeclarativeData],
-      a1: Optional[QObject],
+      d: Optional[QAbstractDeclarativeData],
+      o: Optional[QObject],
   ) -> None:
     """
     Calls Qt's 'void QQmlData::destroyed(QAbstractDeclarativeData *a0,
@@ -268,23 +270,23 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractDeclarativeData]
+    d : Optional[QAbstractDeclarativeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlData::destroyed(QAbstractDeclarativeData *a0, QObject *a1)
     Rituals.call(
         'ritual_ZN8QQmlData9destroyedEP24QAbstractDeclarativeDataP7QObject',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1, 'QObject'),
+        CuteMixin._addressOf(d), CuteMixin._addressOf(o, 'QObject'),
     )
 
   @overload(QObject)
   @overload(NoneType)
-  def destroyed(self, a0: Optional[QObject]) -> None:
+  def destroyed(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlData::destroyed(QObject *a0)'.
 
@@ -293,14 +295,14 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlData::destroyed(QObject *a0)
     self.uglySide.call(
         'ritual_ZN8QQmlData9destroyedEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @staticmethod
@@ -309,9 +311,9 @@ class QQmlData(QAbstractDeclarativeData):
   @overload(NoneType, QObject, int)
   @overload(NoneType, NoneType, int)
   def receivers(
-      a0: Optional[QAbstractDeclarativeData],
+      d: Optional[QAbstractDeclarativeData],
       a1: Optional[QObject],
-      a2: int,
+      index: int,
   ) -> int:
     """
     Calls Qt's 'int QQmlData::receivers(QAbstractDeclarativeData *a0, const
@@ -322,7 +324,7 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractDeclarativeData]
+    d : Optional[QAbstractDeclarativeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -330,7 +332,7 @@ class QQmlData(QAbstractDeclarativeData):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : int
+    index : int
       Passed on as it is.
     """
     #  int QQmlData::receivers(QAbstractDeclarativeData *a0, const QObject
@@ -338,7 +340,7 @@ class QQmlData(QAbstractDeclarativeData):
     return Rituals.call(
         'ritual_ZN8QQmlData9receiversEP24QAbstractDeclarativeDataPK7QObject'
         'i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1, 'QObject'), a2,
+        CuteMixin._addressOf(d), CuteMixin._addressOf(a1, 'QObject'), index,
     )
 
   @staticmethod
@@ -347,9 +349,9 @@ class QQmlData(QAbstractDeclarativeData):
   @overload(NoneType, QObject, int)
   @overload(NoneType, NoneType, int)
   def isSignalConnected(
-      a0: Optional[QAbstractDeclarativeData],
+      d: Optional[QAbstractDeclarativeData],
       a1: Optional[QObject],
-      a2: int,
+      index: int,
   ) -> bool:
     """
     Calls Qt's 'bool QQmlData::isSignalConnected(QAbstractDeclarativeData
@@ -360,7 +362,7 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractDeclarativeData]
+    d : Optional[QAbstractDeclarativeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -368,7 +370,7 @@ class QQmlData(QAbstractDeclarativeData):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : int
+    index : int
       Passed on as it is.
     """
     #  bool QQmlData::isSignalConnected(QAbstractDeclarativeData *a0, const
@@ -376,7 +378,7 @@ class QQmlData(QAbstractDeclarativeData):
     return Rituals.call(
         'ritual_ZN8QQmlData17isSignalConnectedEP24QAbstractDeclarativeDataP'
         'K7QObjecti',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1, 'QObject'), a2,
+        CuteMixin._addressOf(d), CuteMixin._addressOf(a1, 'QObject'), index,
     )
 
   @staticmethod
@@ -638,7 +640,7 @@ class QQmlData(QAbstractDeclarativeData):
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def markAsDeleted(a0: Optional[QObject]) -> None:
+  def markAsDeleted(o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlData::markAsDeleted(QObject *a0)'.
 
@@ -647,20 +649,20 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlData::markAsDeleted(QObject *a0)
     Rituals.call(
         'ritual_ZN8QQmlData13markAsDeletedEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(o, 'QObject'),
     )
 
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def setQueuedForDeletion(a0: Optional[QObject]) -> None:
+  def setQueuedForDeletion(object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlData::setQueuedForDeletion(QObject *a0)'.
 
@@ -669,14 +671,14 @@ class QQmlData(QAbstractDeclarativeData):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlData::setQueuedForDeletion(QObject *a0)
     Rituals.call(
         'ritual_ZN8QQmlData20setQueuedForDeletionEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(object, 'QObject'),
     )
 
   @staticmethod
@@ -862,6 +864,12 @@ class QQmlData(QAbstractDeclarativeData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlData'
+
+  #  What C++ makes a QQmlData of, unasked, where a QQmlData is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QQmlData is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlData.Ownership',)
 
   #  Fallback Variables
 
@@ -1119,7 +1127,7 @@ class QQmlData(QAbstractDeclarativeData):
   def addNotify(
       self,
       index: int,
-      a1: Optional[QQmlNotifierEndpoint],
+      endpoint: Optional[QQmlNotifierEndpoint],
   ) -> None:
     """
     Calls Qt's 'void QQmlData::addNotify(int index, QQmlNotifierEndpoint
@@ -1133,14 +1141,14 @@ class QQmlData(QAbstractDeclarativeData):
     index : int
       Passed on as it is.
 
-    a1 : Optional[QQmlNotifierEndpoint]
+    endpoint : Optional[QQmlNotifierEndpoint]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlData::addNotify(int index, QQmlNotifierEndpoint *a1)
     self.uglySide.call(
         'ritual_ZN8QQmlData9addNotifyEiP20QQmlNotifierEndpoint',
-        index, self._addressOf(a1, 'QQmlNotifierEndpoint'),
+        index, self._addressOf(endpoint, 'QQmlNotifierEndpoint'),
     )
 
   @overload(int)
@@ -1294,15 +1302,18 @@ class QQmlData(QAbstractDeclarativeData):
     Qt's 'void QQmlData::deferData(int objectIndex, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const
     QQmlRefPointer<QQmlContextData> &a2, const QString
-    &inlineComponentName)': takes a type Python has no way to hand over yet.
+    &inlineComponentName)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlData.deferData' has no cute function yet. Qt's 'void "
         "QQmlData::deferData(int objectIndex, const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const "
         "QQmlRefPointer<QQmlContextData> &a2, const QString "
-        "&inlineComponentName)': takes a type Python has no way to hand "
-        "over yet.")
+        "&inlineComponentName)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def growBits(*__, **_) -> Never:

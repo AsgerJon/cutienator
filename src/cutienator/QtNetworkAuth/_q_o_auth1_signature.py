@@ -44,23 +44,24 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOAuth1Signature that has a ritual and that Python
-  can call so far, 18 names in all: 'httpRequestMethod',
+  can call so far, 19 names in all: 'httpRequestMethod',
   'setHttpRequestMethod', 'customMethodString', 'setCustomMethodString',
   'url', 'setUrl', 'addRequestBody', 'insert', 'keys', 'take', 'value',
   'clientSharedKey', 'setClientSharedKey', 'tokenSecret', 'setTokenSecret',
-  'hmacSha1', 'rsaSha1', 'plainText'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'hmacSha1', 'rsaSha1', 'plainText', 'swap'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url,
     HttpRequestMethod method, const QMultiMap<QString, QVariant>
-    &parameters)': takes a type Python has no way to hand over yet.
+    &parameters)': names 'QMultiMap<QString, QVariant>', which has no cute
+    class yet.
   - Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url, const QString
     &clientSharedKey, const QString &tokenSecret, HttpRequestMethod method,
-    const QMultiMap<QString, QVariant> &parameters)': takes a type Python has
-    no way to hand over yet.
+    const QMultiMap<QString, QVariant> &parameters)': names
+    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'QOAuth1Signature::QOAuth1Signature(QOAuth1Signature &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QOAuth1Signature::~QOAuth1Signature()': the destructor: Python
@@ -68,9 +69,8 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMultiMap<QString, QVariant> QOAuth1Signature::parameters() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QOAuth1Signature::setParameters(const QMultiMap<QString,
-    QVariant> &parameters)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QOAuth1Signature::swap(QOAuth1Signature &other)': takes a type
-    Python has no way to hand over yet.
+    QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', which has
+    no cute class yet.
   - Qt's 'QOAuth1Signature &QOAuth1Signature::operator=(const
     QOAuth1Signature &other)': assignment: Python binds a name and has no
     operator for it.
@@ -90,7 +90,7 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   - A function giving a QOAuth1Signature back gives a copy the ritual made
     for Python, in a new cute QOAuth1Signature.
   - Each name of Qt's QOAuth1Signature that has no cute function yet,
-    'parameters', 'setParameters', 'swap', holds a function that raises
+    'parameters', 'setParameters', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -606,6 +606,25 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(THIS)
+  def swap(self, other: QOAuth1Signature) -> None:
+    """
+    Calls Qt's 'void QOAuth1Signature::swap(QOAuth1Signature &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoauth1signature.html#swap
+
+    Parameters
+    ----------
+
+    other : QOAuth1Signature
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOAuth1Signature::swap(QOAuth1Signature &other)
+    self.uglySide.call(
+        'ritual_ZN16QOAuth1Signature4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def parameters(*__, **_) -> Never:
     """
@@ -621,21 +640,11 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   def setParameters(*__, **_) -> Never:
     """
     Qt's 'void QOAuth1Signature::setParameters(const QMultiMap<QString,
-    QVariant> &parameters)': takes a type Python has no way to hand over yet.
+    QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QOAuth1Signature.setParameters' has no cute function yet. Qt's "
         "'void QOAuth1Signature::setParameters(const QMultiMap<QString, "
-        "QVariant> &parameters)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOAuth1Signature::swap(QOAuth1Signature &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1Signature.swap' has no cute function yet. Qt's 'void "
-        "QOAuth1Signature::swap(QOAuth1Signature &other)': takes a type "
-        "Python has no way to hand over yet.")
+        "QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', "
+        "which has no cute class yet.")

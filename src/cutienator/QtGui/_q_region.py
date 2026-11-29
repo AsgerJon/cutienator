@@ -50,13 +50,13 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegion that has a ritual and that Python can call
-  so far, 32 names in all: 'isEmpty', 'isNull', 'begin', 'cbegin', 'end',
-  'cend', 'contains', 'translate', 'translated', 'united', 'intersected',
-  'subtracted', 'xored', 'intersects', 'boundingRect', 'setRects',
-  'rectCount', '__or__', '__add__', '__and__', '__sub__', '__xor__',
-  '__ior__', '__iadd__', '__iand__', '__isub__', '__ixor__', '__eq__',
-  '__ne__', 'copy', 'detach', 'exec'. It can be made from Python, in 6 ways;
-  see '__init__'.
+  so far, 34 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
+  'end', 'cend', 'contains', 'translate', 'translated', 'united',
+  'intersected', 'subtracted', 'xored', 'intersects', 'boundingRect',
+  'setRects', 'rectCount', '__or__', '__add__', '__and__', '__sub__',
+  '__xor__', '__ior__', '__iadd__', '__iand__', '__isub__', '__ixor__',
+  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec'. It can be made
+  from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +69,6 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QRegion &QRegion::operator=(QRegion &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QRegion::swap(QRegion &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'const_reverse_iterator QRegion::rbegin() const': gives a type
     Python has no way to take yet.
   - Qt's 'const_reverse_iterator QRegion::crbegin() const': gives a type
@@ -85,8 +83,6 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     no way to take yet.
   - Qt's 'QVariant QRegion::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QRegion &a1)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QRegion &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'void QRegion::cleanUp(QRegionData *x)': names
@@ -104,8 +100,8 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   - A function giving a QRegion back gives a copy the ritual made for Python,
     in a new cute QRegion.
   - Each name of Qt's QRegion that has no cute function yet, 'cleanUp',
-    'crbegin', 'crend', 'rbegin', 'rects', 'rend', 'swap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'crbegin', 'crend', 'rbegin', 'rects', 'rend', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRegion, each a class in here as in C++, and
@@ -130,6 +126,12 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRegion'
+
+  #  What C++ makes a QRegion of, unasked, where a QRegion is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QRegion is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRect', 'QPolygon', 'QBitmap',)
 
   #  Qt's '~QRegion()'. Naming it makes this a value class: Python owns every
   #  C++ QRegion behind a cute one, and removes it by this ritual.
@@ -1040,6 +1042,43 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QRegion &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregion.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QRegion &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK7QRegion',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1212,6 +1251,23 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QRegion) -> None:
+    """
+    Calls Qt's 'void QRegion::swap(QRegion &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregion.html#swap
+
+    Parameters
+    ----------
+
+    other : QRegion
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QRegion::swap(QRegion &other)
+    self.uglySide.call('ritual_ZN7QRegion4swapERS_', self._addressOf(other))
+
   @overload(int, int)
   def translate(self, dx: int, dy: int) -> None:
     """
@@ -1360,14 +1416,3 @@ class QRegion(CuteMixin, metaclass=MetaCute):
         "'QRegion.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QRegion::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QRegion::swap(QRegion &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRegion.swap' has no cute function yet. Qt's 'void "
-        "QRegion::swap(QRegion &other)': takes a type Python has no way to "
-        "hand over yet.")

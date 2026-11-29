@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QQuickImageProviderOptions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice, QObject, QRect, QSize, QUrl
   from ..QtGui import QColorSpace, QImage
@@ -54,11 +55,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickPixmap that has a ritual and that Python can
-  call so far, 28 names in all: 'tr', 'isNull', 'isReady', 'isError',
+  call so far, 29 names in all: 'tr', 'isNull', 'isReady', 'isError',
   'isLoading', 'status', 'error', 'url', 'implicitSize', 'requestRegion',
   'requestSize', 'autoTransform', 'frameCount', 'image', 'setImage',
-  'colorSpace', 'textureFactory', 'rect', 'width', 'height', 'load',
-  'loadImageFromDevice', 'clear', 'connectFinished',
+  'setPixmap', 'colorSpace', 'textureFactory', 'rect', 'width', 'height',
+  'load', 'loadImageFromDevice', 'clear', 'connectFinished',
   'connectDownloadProgress', 'purgeCache', 'isCached',
   'isScalableImageFormat'. It can be made from Python, in 5 ways; see
   '__init__'.
@@ -68,8 +69,6 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickPixmap::~QQuickPixmap()': the destructor: Python never
     removes a C++ QQuickPixmap.
-  - Qt's 'void QQuickPixmap::setPixmap(const QQuickPixmap &other)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +86,6 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickPixmap.
-  - Each name of Qt's QQuickPixmap that has no cute function yet,
-    'setPixmap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickPixmap, each a class in here as in C++,
@@ -526,7 +522,7 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QImage)
-  def setImage(self, a0: QImage) -> None:
+  def setImage(self, p: QImage) -> None:
     """
     Calls Qt's 'void QQuickPixmap::setImage(const QImage &a0)'.
 
@@ -535,13 +531,32 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QImage
+    p : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
     #  void QQuickPixmap::setImage(const QImage &a0)
     self.uglySide.call(
-        'ritual_ZN12QQuickPixmap8setImageERK6QImage', self._valueOf(a0),
+        'ritual_ZN12QQuickPixmap8setImageERK6QImage', self._valueOf(p),
+    )
+
+  @overload(THIS)
+  def setPixmap(self, other: QQuickPixmap) -> None:
+    """
+    Calls Qt's 'void QQuickPixmap::setPixmap(const QQuickPixmap &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpixmap.html#setPixmap
+
+    Parameters
+    ----------
+
+    other : QQuickPixmap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickPixmap::setPixmap(const QQuickPixmap &other)
+    self.uglySide.call(
+        'ritual_ZN12QQuickPixmap9setPixmapERKS_', self._addressOf(other),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,8 +613,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QUrl, Options)
   def __init__(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       options: Options,
   ) -> None:
     """
@@ -611,11 +626,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     options : Options
@@ -625,17 +640,17 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #      options)
     self._noteCreation(QQuickPixmap, lambda: Rituals.call(
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl6QFlagsINS_6OptionEE',
-        self._addressOf(a0), self._valueOf(a1), options.value,
+        self._addressOf(engine), self._valueOf(url), options.value,
     ))
 
   @overload(QQmlEngine, QUrl, QRect, QSize)
   @overload(NoneType, QUrl, QRect, QSize)
   def __init__(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       region: QRect,
-      a3: QSize,
+      size: QSize,
   ) -> None:
     """
     Notes what was given, for Qt's 'QQuickPixmap::QQuickPixmap(QQmlEngine
@@ -647,25 +662,25 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     region : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
-    a3 : QSize
+    size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  QQuickPixmap::QQuickPixmap(QQmlEngine *a0, const QUrl &a1, const QRect
     #      &region, const QSize &a3)
     self._noteCreation(QQuickPixmap, lambda: Rituals.call(
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrlRK5QRectRK5QSize',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(region),
-        self._valueOf(a3),
+        self._addressOf(engine), self._valueOf(url), self._valueOf(region),
+        self._valueOf(size),
     ))
 
   @overload(QUrl, QImage)
@@ -714,7 +729,7 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
-  def load(self, a0: Optional[QQmlEngine], a1: QUrl) -> None:
+  def load(self, engine: Optional[QQmlEngine], url: QUrl) -> None:
     """
     Calls Qt's 'void QQuickPixmap::load(QQmlEngine *a0, const QUrl &a1)'.
 
@@ -723,25 +738,25 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQuickPixmap::load(QQmlEngine *a0, const QUrl &a1)
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap4loadEP10QQmlEngineRK4QUrl',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(engine), self._valueOf(url),
     )
 
   @overload(QQmlEngine, QUrl, Options)
   @overload(NoneType, QUrl, Options)
   def load(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       options: Options,
   ) -> None:
     """
@@ -753,11 +768,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     options : Options
@@ -768,15 +783,15 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap4loadEP10QQmlEngineRK4QUrl6QFlagsINS_6Optio'
         'nEE',
-        self._addressOf(a0), self._valueOf(a1), options.value,
+        self._addressOf(engine), self._valueOf(url), options.value,
     )
 
   @overload(QQmlEngine, QUrl, QRect, QSize)
   @overload(NoneType, QUrl, QRect, QSize)
   def load(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       requestRegion: QRect,
       requestSize: QSize,
   ) -> None:
@@ -789,11 +804,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     requestRegion : QRect
@@ -806,16 +821,16 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #      &requestRegion, const QSize &requestSize)
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap4loadEP10QQmlEngineRK4QUrlRK5QRectRK5QSize',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(requestRegion),
-        self._valueOf(requestSize),
+        self._addressOf(engine), self._valueOf(url),
+        self._valueOf(requestRegion), self._valueOf(requestSize),
     )
 
   @overload(QQmlEngine, QUrl, QRect, QSize, Options)
   @overload(NoneType, QUrl, QRect, QSize, Options)
   def load(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       requestRegion: QRect,
       requestSize: QSize,
       options: Options,
@@ -830,11 +845,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     requestRegion : QRect
@@ -852,8 +867,9 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap4loadEP10QQmlEngineRK4QUrlRK5QRectRK5QSize6'
         'QFlagsINS_6OptionEE',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(requestRegion),
-        self._valueOf(requestSize), options.value,
+        self._addressOf(engine), self._valueOf(url),
+        self._valueOf(requestRegion), self._valueOf(requestSize),
+        options.value,
     )
 
   @overload(
@@ -887,8 +903,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   )
   def load(
       self,
-      a0: Optional[QQmlEngine],
-      a1: QUrl,
+      engine: Optional[QQmlEngine],
+      url: QUrl,
       requestRegion: QRect,
       requestSize: QSize,
       options: Options,
@@ -908,11 +924,11 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     requestRegion : QRect
@@ -944,9 +960,10 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap4loadEP10QQmlEngineRK4QUrlRK5QRectRK5QSize6'
         'QFlagsINS_6OptionEERK26QQuickImageProviderOptionsiid',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(requestRegion),
-        self._valueOf(requestSize), options.value,
-        self._valueOf(providerOptions), frame, frameCount, devicePixelRatio,
+        self._addressOf(engine), self._valueOf(url),
+        self._valueOf(requestRegion), self._valueOf(requestSize),
+        options.value, self._valueOf(providerOptions), frame, frameCount,
+        devicePixelRatio,
     )
 
   @overload(
@@ -1067,7 +1084,7 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  def clear(self, a0: Optional[QObject]) -> None:
+  def clear(self, obj: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuickPixmap::clear(QObject *a0)'.
 
@@ -1076,14 +1093,14 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPixmap::clear(QObject *a0)
     self.uglySide.call(
         'ritual_ZN12QQuickPixmap5clearEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(obj, 'QObject'),
     )
 
   @overload(QObject, str)
@@ -1092,8 +1109,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def connectFinished(
       self,
-      a0: Optional[QObject],
-      a1: Optional[str],
+      object: Optional[QObject],
+      method: Optional[str],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickPixmap::connectFinished(QObject *a0, const char
@@ -1104,22 +1121,22 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    method : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  bool QQuickPixmap::connectFinished(QObject *a0, const char *a1)
     return self.uglySide.call(
         'ritual_ZN12QQuickPixmap15connectFinishedEP7QObjectPKc',
-        self._addressOf(a0, 'QObject'), self._bytesOf(a1),
+        self._addressOf(object, 'QObject'), self._bytesOf(method),
     )
 
   @overload(QObject, int)
   @overload(NoneType, int)
-  def connectFinished(self, a0: Optional[QObject], a1: int) -> bool:
+  def connectFinished(self, object: Optional[QObject], method: int) -> bool:
     """
     Calls Qt's 'bool QQuickPixmap::connectFinished(QObject *a0, int a1)'.
 
@@ -1128,17 +1145,17 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : int
+    method : int
       Passed on as it is.
     """
     #  bool QQuickPixmap::connectFinished(QObject *a0, int a1)
     return self.uglySide.call(
         'ritual_ZN12QQuickPixmap15connectFinishedEP7QObjecti',
-        self._addressOf(a0, 'QObject'), a1,
+        self._addressOf(object, 'QObject'), method,
     )
 
   @overload(QObject, str)
@@ -1147,8 +1164,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def connectDownloadProgress(
       self,
-      a0: Optional[QObject],
-      a1: Optional[str],
+      object: Optional[QObject],
+      method: Optional[str],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickPixmap::connectDownloadProgress(QObject *a0, const
@@ -1160,23 +1177,27 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    method : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  bool QQuickPixmap::connectDownloadProgress(QObject *a0, const char
     #      *a1)
     return self.uglySide.call(
         'ritual_ZN12QQuickPixmap23connectDownloadProgressEP7QObjectPKc',
-        self._addressOf(a0, 'QObject'), self._bytesOf(a1),
+        self._addressOf(object, 'QObject'), self._bytesOf(method),
     )
 
   @overload(QObject, int)
   @overload(NoneType, int)
-  def connectDownloadProgress(self, a0: Optional[QObject], a1: int) -> bool:
+  def connectDownloadProgress(
+      self,
+      object: Optional[QObject],
+      method: int,
+  ) -> bool:
     """
     Calls Qt's 'bool QQuickPixmap::connectDownloadProgress(QObject *a0, int
     a1)'.
@@ -1187,26 +1208,15 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : int
+    method : int
       Passed on as it is.
     """
     #  bool QQuickPixmap::connectDownloadProgress(QObject *a0, int a1)
     return self.uglySide.call(
         'ritual_ZN12QQuickPixmap23connectDownloadProgressEP7QObjecti',
-        self._addressOf(a0, 'QObject'), a1,
+        self._addressOf(object, 'QObject'), method,
     )
-
-  @staticmethod
-  def setPixmap(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPixmap::setPixmap(const QQuickPixmap &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPixmap.setPixmap' has no cute function yet. Qt's 'void "
-        "QQuickPixmap::setPixmap(const QQuickPixmap &other)': takes a type "
-        "Python has no way to hand over yet.")

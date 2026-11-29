@@ -23,12 +23,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF
+  from ..QtGui import QVectorPath
   from . import QOpenGLPoint, QOpenGLRect
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
+  QVectorPath = WAIT['QVectorPath']
 
 
 class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
@@ -40,18 +42,10 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGL2PEXVertexArray that has a ritual and that
-  Python can call so far, 10 names in all: 'addRect', 'addQuad', 'addVertex',
-  'clear', 'data', 'stopCount', 'boundingRect', 'vertexCount', 'lineToArray',
-  'addClosingLine'. It can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QOpenGL2PEXVertexArray::addPath(const QVectorPath &path,
-    GLfloat curveInverseScale, bool outline)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath &path,
-    int subPathIndex)': takes a type Python has no way to hand over yet.
+  Python can call so far, 12 names in all: 'addRect', 'addQuad', 'addVertex',
+  'addPath', 'clear', 'data', 'stopCount', 'boundingRect', 'vertexCount',
+  'lineToArray', 'addClosingLine', 'addCentroid'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -71,8 +65,8 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QOpenGL2PEXVertexArray.
   - Each name of Qt's QOpenGL2PEXVertexArray that has no cute function yet,
-    'addCentroid', 'addPath', 'stops', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'stops', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,6 +254,41 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QOpenGL2PEXVertexArray9addVertexEff', x, y,
     )
 
+  @overload(QVectorPath, float)
+  @overload(QVectorPath, float, bool)
+  def addPath(
+      self,
+      path: QVectorPath,
+      curveInverseScale: float,
+      outline: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGL2PEXVertexArray::addPath(const QVectorPath &path,
+    GLfloat curveInverseScale, bool outline)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2pexvertexarray.html#addPath
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    curveInverseScale : float
+      Passed on as it is.
+
+    outline : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QOpenGL2PEXVertexArray::addPath(const QVectorPath &path, GLfloat
+    #      curveInverseScale, bool outline)
+    self.uglySide.call(
+        'ritual_ZN22QOpenGL2PEXVertexArray7addPathERK11QVectorPathfb',
+        self._addressOf(path), curveInverseScale, outline,
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QOpenGL2PEXVertexArray::clear()'.
@@ -330,30 +359,31 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QOpenGL2PEXVertexArray14addClosingLineEi', index,
     )
 
-  @staticmethod
-  def addCentroid(*__, **_) -> Never:
+  @overload(QVectorPath, int)
+  def addCentroid(self, path: QVectorPath, subPathIndex: int) -> None:
     """
-    Qt's 'void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath &path,
-    int subPathIndex)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PEXVertexArray.addCentroid' has no cute function yet. "
-        "Qt's 'void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath "
-        "&path, int subPathIndex)': takes a type Python has no way to hand "
-        "over yet.")
+    Calls Qt's 'void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath
+    &path, int subPathIndex)'.
 
-  @staticmethod
-  def addPath(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2pexvertexarray.html#addCentroid
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    subPathIndex : int
+      Passed on as it is.
     """
-    Qt's 'void QOpenGL2PEXVertexArray::addPath(const QVectorPath &path,
-    GLfloat curveInverseScale, bool outline)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PEXVertexArray.addPath' has no cute function yet. Qt's "
-        "'void QOpenGL2PEXVertexArray::addPath(const QVectorPath &path, "
-        "GLfloat curveInverseScale, bool outline)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QOpenGL2PEXVertexArray::addCentroid(const QVectorPath &path, int
+    #      subPathIndex)
+    self.uglySide.call(
+        'ritual_ZN22QOpenGL2PEXVertexArray11addCentroidERK11QVectorPathi',
+        self._addressOf(path), subPathIndex,
+    )
 
   @staticmethod
   def stops(*__, **_) -> Never:

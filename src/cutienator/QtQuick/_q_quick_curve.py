@@ -16,15 +16,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickPathElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QPainterPath
+  from . import QQuickPathData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
+  QQuickPathData = WAIT['QQuickPathData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,10 +51,11 @@ class QQuickCurve(QQuickPathElement):
   -----------
 
   Every function of Qt's QQuickCurve that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'x', 'setX', 'hasX', 'y',
+  call so far, 19 names in all: 'metaObject', 'tr', 'x', 'setX', 'hasX', 'y',
   'setY', 'hasY', 'relativeX', 'setRelativeX', 'hasRelativeX', 'relativeY',
-  'setRelativeY', 'hasRelativeY', 'xChanged', 'yChanged', 'relativeXChanged',
-  'relativeYChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'setRelativeY', 'hasRelativeY', 'addToPath', 'xChanged', 'yChanged',
+  'relativeXChanged', 'relativeYChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +66,6 @@ class QQuickCurve(QQuickPathElement):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickCurve::qt_qmlMarker_anonymous()': one of Qt's own inner
     workings.
-  - Qt's 'void QQuickCurve::addToPath(QPainterPath &a0, const QQuickPathData
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDebug operator<<(QDebug debug, const QQuickCurve *curve)': an
     operator between other classes, written inside this one.
 
@@ -81,9 +88,6 @@ class QQuickCurve(QQuickPathElement):
   - Qt tells when it has removed the C++ QQuickCurve. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQuickCurve that has no cute function yet, 'addToPath',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +144,12 @@ class QQuickCurve(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickCurve'
+
+  #  What C++ makes a QQuickCurve of, unasked, where a QQuickCurve is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickCurve is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  The functions Qt calls itself that QQuickCurve is the first to declare
   #  and that cannot be handed to Python yet, each as Qt declares it. A class
@@ -377,6 +387,32 @@ class QQuickCurve(QQuickPathElement):
     #  bool QQuickCurve::hasRelativeY()
     return self.uglySide.call('ritual_ZN11QQuickCurve12hasRelativeYEv')
 
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, data: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QQuickCurve::addToPath(QPainterPath &a0, const
+    QQuickPathData &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcurve.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QQuickCurve::addToPath(QPainterPath &a0, const QQuickPathData
+    #      &a1)
+    self.uglySide.call(
+        'ritual_ZN11QQuickCurve9addToPathER12QPainterPathRK14QQuickPathData',
+        self._addressOf(path), self._valueOf(data),
+    )
+
   def xChanged(self) -> None:
     """
     Calls Qt's 'void QQuickCurve::xChanged()'.
@@ -412,14 +448,3 @@ class QQuickCurve(QQuickPathElement):
     """
     #  void QQuickCurve::relativeYChanged()
     self.uglySide.call('ritual_ZN11QQuickCurve16relativeYChangedEv')
-
-  @staticmethod
-  def addToPath(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickCurve::addToPath(QPainterPath &a0, const QQuickPathData
-    &a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickCurve.addToPath' has no cute function yet. Qt's 'void "
-        "QQuickCurve::addToPath(QPainterPath &a0, const QQuickPathData "
-        "&a1)': takes a type Python has no way to hand over yet.")

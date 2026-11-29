@@ -13,9 +13,19 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class QSizePolicy(CuteMixin, metaclass=MetaCute):
@@ -31,22 +41,20 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSizePolicy that has a ritual and that Python can
-  call so far, 22 names in all: 'horizontalPolicy', 'verticalPolicy',
+  call so far, 23 names in all: 'horizontalPolicy', 'verticalPolicy',
   'controlType', 'setHorizontalPolicy', 'setVerticalPolicy',
   'setControlType', 'expandingDirections', 'setHeightForWidth',
   'hasHeightForWidth', 'setWidthForHeight', 'hasWidthForHeight', '__eq__',
   '__ne__', 'horizontalStretch', 'verticalStretch', 'setHorizontalStretch',
   'setVerticalStretch', 'retainSizeWhenHidden', 'setRetainSizeWhenHidden',
-  'transpose', 'transposed', 'toControlTypeFieldValue'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'transpose', 'transposed', '__rlshift__', 'toControlTypeFieldValue'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVariant QSizePolicy::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QSizePolicy &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QSizePolicy &a1)': an
     operator between other classes, written inside this one.
   - Qt's 'QSizePolicy::QSizePolicy(Bits b)': takes a type Python has no way
@@ -158,6 +166,12 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSizePolicy'
+
+  #  What C++ makes a QSizePolicy of, unasked, where a QSizePolicy is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSizePolicy is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('int',)
 
   #  Qt's '~QSizePolicy()'. Naming it makes this a value class: Python owns
   #  every C++ QSizePolicy behind a cute one, and removes it by this ritual.
@@ -518,6 +532,45 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QSizePolicy
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizepolicy.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QSizePolicy &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK11QSizePolicy',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

@@ -266,7 +266,7 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QQmlJSFixSuggestion) -> bool:
+  def __eq__(self, other: QQmlJSFixSuggestion) -> bool:
     """
     Calls Qt's 'bool QQmlJSFixSuggestion::operator==(const
     QQmlJSFixSuggestion &a0) const'.
@@ -277,14 +277,14 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSFixSuggestion
+    other : QQmlJSFixSuggestion
       Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
       Python's own.
     """
     #  bool QQmlJSFixSuggestion::operator==(const QQmlJSFixSuggestion &a0)
     #      const
     return self.uglySide.call(
-        'ritual_ZNK19QQmlJSFixSuggestioneqERKS_', self._valueOf(a0),
+        'ritual_ZNK19QQmlJSFixSuggestioneqERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -297,7 +297,7 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QQmlJSFixSuggestion) -> bool:
+  def __ne__(self, other: QQmlJSFixSuggestion) -> bool:
     """
     Calls Qt's 'bool QQmlJSFixSuggestion::operator!=(const
     QQmlJSFixSuggestion &a0) const'.
@@ -308,14 +308,14 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSFixSuggestion
+    other : QQmlJSFixSuggestion
       Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
       Python's own.
     """
     #  bool QQmlJSFixSuggestion::operator!=(const QQmlJSFixSuggestion &a0)
     #      const
     return self.uglySide.call(
-        'ritual_ZNK19QQmlJSFixSuggestionneERKS_', self._valueOf(a0),
+        'ritual_ZNK19QQmlJSFixSuggestionneERKS_', self._valueOf(other),
     )
 
   @overload.fallback

@@ -62,8 +62,8 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     over yet.
   - Qt's 'void
     QPropertyObserverPointer::evaluateBindings(PendingBindingObserverList
-    &bindingObservers, QBindingStatus *status)': takes a type Python has no
-    way to hand over yet.
+    &bindingObservers, QBindingStatus *status)': names
+    'PendingBindingObserverList', which has no cute class yet.
   - Qt's 'QPropertyObserverPointer::~QPropertyObserverPointer()': the
     destructor: Python removes its C++ QPropertyObserverPointer by it, and
     has no other use for it.
@@ -370,15 +370,15 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     QPropertyObserverPointer::evaluateBindings(PendingBindingObserverList
-    &bindingObservers, QBindingStatus *status)': takes a type Python has no
-    way to hand over yet.
+    &bindingObservers, QBindingStatus *status)': names
+    'PendingBindingObserverList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPropertyObserverPointer.evaluateBindings' has no cute function "
         "yet. Qt's 'void "
         "QPropertyObserverPointer::evaluateBindings(PendingBindingObserverLi"
-        "st &bindingObservers, QBindingStatus *status)': takes a type "
-        "Python has no way to hand over yet.")
+        "st &bindingObservers, QBindingStatus *status)': names "
+        "'PendingBindingObserverList', which has no cute class yet.")
 
   @staticmethod
   def observeProperty(*__, **_) -> Never:

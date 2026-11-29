@@ -203,6 +203,12 @@ class QMediaRecorder(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaRecorder'
 
+  #  What C++ makes a QMediaRecorder of, unasked, where a QMediaRecorder is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMediaRecorder is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QMediaRecorder Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -629,7 +635,7 @@ class QMediaRecorder(QObject):
     )
 
   @overload(EncodingMode)
-  def setEncodingMode(self, a0: EncodingMode) -> None:
+  def setEncodingMode(self, mode: EncodingMode) -> None:
     """
     Calls Qt's 'void QMediaRecorder::setEncodingMode(EncodingMode a0)'.
 
@@ -639,13 +645,13 @@ class QMediaRecorder(QObject):
     Parameters
     ----------
 
-    a0 : EncodingMode
+    mode : EncodingMode
       Passed on as its number.
     """
     #  void QMediaRecorder::setEncodingMode(EncodingMode a0)
     self.uglySide.call(
         'ritual_ZN14QMediaRecorder15setEncodingModeENS_12EncodingModeE',
-        a0.value,
+        mode.value,
     )
 
   @overload(Quality)
@@ -667,7 +673,7 @@ class QMediaRecorder(QObject):
     )
 
   @overload(QSize)
-  def setVideoResolution(self, a0: QSize) -> None:
+  def setVideoResolution(self, size: QSize) -> None:
     """
     Calls Qt's 'void QMediaRecorder::setVideoResolution(const QSize &a0)'.
 
@@ -677,13 +683,13 @@ class QMediaRecorder(QObject):
     Parameters
     ----------
 
-    a0 : QSize
+    size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QMediaRecorder::setVideoResolution(const QSize &a0)
     self.uglySide.call(
         'ritual_ZN14QMediaRecorder18setVideoResolutionERK5QSize',
-        self._valueOf(a0),
+        self._valueOf(size),
     )
 
   @overload(int, int)

@@ -26,6 +26,7 @@ else:
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QItemSelection = WAIT['QItemSelection']
+  QItemSelectionModelPrivate = WAIT['QItemSelectionModelPrivate']
   QModelIndex = WAIT['QModelIndex']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,7 @@ class QItemSelectionModel(QObject):
   'setModel', 'setCurrentIndex', 'select', 'clear', 'reset',
   'clearSelection', 'clearCurrentIndex', 'selectionChanged',
   'currentChanged', 'currentRowChanged', 'currentColumnChanged',
-  'modelChanged', 'emitSelectionChanged'. It can be made from Python, in 2
+  'modelChanged', 'emitSelectionChanged'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -73,9 +74,6 @@ class QItemSelectionModel(QObject):
   - Qt's 'QBindable<QAbstractItemModel *>
     QItemSelectionModel::bindableModel()': gives a type Python has no way to
     take yet.
-  - Qt's 'QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate
-    &dd, QAbstractItemModel *model)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -708,6 +706,40 @@ class QItemSelectionModel(QObject):
     self._noteCreation(QItemSelectionModel, lambda: Rituals.call(
         'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModelP7QObject',
         self._addressOf(model), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QItemSelectionModelPrivate, QAbstractItemModel)
+  @overload(QItemSelectionModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QItemSelectionModelPrivate,
+      model: Optional[QAbstractItemModel],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate &dd,
+    QAbstractItemModel *model)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionmodel.html#QItemSelectionModel
+
+    Parameters
+    ----------
+
+    dd : QItemSelectionModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    model : Optional[QAbstractItemModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QItemSelectionModel::QItemSelectionModel(QItemSelectionModelPrivate
+    #      &dd, QAbstractItemModel *model)
+    self._noteCreation(QItemSelectionModel, lambda: Rituals.call(
+        'ritual_ZN19QItemSelectionModelC1ER26QItemSelectionModelPrivateP18Q'
+        'AbstractItemModel',
+        self._addressOf(dd), self._addressOf(model),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

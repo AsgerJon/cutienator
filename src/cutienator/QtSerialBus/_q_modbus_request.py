@@ -44,13 +44,11 @@ class QModbusRequest(QModbusPdu):
 
   Every function of Qt's QModbusRequest that has a ritual and that Python can
   call so far, 2 names in all: 'minimumDataSize', 'calculateDataSize'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModbusRequest::QModbusRequest(const QModbusPdu &pdu)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QModbusRequest::~QModbusRequest()': the destructor: Python removes
     its C++ QModbusRequest by it, and has no other use for it.
   - Qt's 'void QModbusRequest::registerDataSizeCalculator(FunctionCode fc,
@@ -136,6 +134,12 @@ class QModbusRequest(QModbusPdu):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusRequest'
 
+  #  What C++ makes a QModbusRequest of, unasked, where a QModbusRequest is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QModbusRequest is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModbusPdu',)
+
   #  A C++ QModbusRequest Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -185,6 +189,26 @@ class QModbusRequest(QModbusPdu):
     #  QModbusRequest::QModbusRequest()
     self._noteCreation(QModbusRequest, lambda: Rituals.call(
         'ritual_ZN14QModbusRequestC1Ev',
+    ))
+
+  @overload(QModbusPdu)
+  def __init__(self, pdu: QModbusPdu) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusRequest::QModbusRequest(const
+    QModbusPdu &pdu)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusrequest.html#QModbusRequest
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QModbusRequest::QModbusRequest(const QModbusPdu &pdu)
+    self._noteCreation(QModbusRequest, lambda: Rituals.call(
+        'ritual_ZN14QModbusRequestC1ERK10QModbusPdu', self._addressOf(pdu),
     ))
 
   @overload(QModbusPdu.FunctionCode)

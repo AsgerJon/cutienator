@@ -29,8 +29,8 @@ class For(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::For that has a ritual and that Python
-  can call so far, 1 name in all: '__rshift__'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  can call so far, 2 names in all: 'swap', '__rshift__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,8 +39,6 @@ class For(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::For::For(For &&other)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void QtTaskTree::For::swap(For &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -61,8 +59,8 @@ class For(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::For.
   - Each name of Qt's QtTaskTree::For that has no cute function yet,
-    'iterator', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'iterator', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,6 +219,25 @@ class For(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: For) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::For::swap(For &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-for.html#swap
+
+    Parameters
+    ----------
+
+    other : For
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::For::swap(For &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree3For4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def iterator(*__, **_) -> Never:
     """
@@ -235,14 +252,3 @@ class For(CuteMixin, metaclass=MetaCute):
         "it, and its code in Qt's source does not compile apart from its "
         "file: member access into incomplete type 'constT' (aka "
         "'QtTaskTree::ForPrivate').")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::For::swap(For &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.For.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::For::swap(For &other)': takes a type Python has no way "
-        "to hand over yet.")

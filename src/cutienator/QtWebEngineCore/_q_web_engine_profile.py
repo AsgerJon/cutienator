@@ -537,7 +537,7 @@ class QWebEngineProfile(QObject):
   @overload(QByteArray)
   def urlSchemeHandler(
       self,
-      a0: QByteArray,
+      scheme: QByteArray,
   ) -> Optional[QWebEngineUrlSchemeHandler]:
     """
     Calls Qt's 'const QWebEngineUrlSchemeHandler
@@ -549,7 +549,7 @@ class QWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : QByteArray
+    scheme : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
@@ -564,7 +564,7 @@ class QWebEngineProfile(QObject):
     #      *QWebEngineProfile::urlSchemeHandler(const QByteArray &a0) const
     address = self.uglySide.call(
         'ritual_ZNK17QWebEngineProfile16urlSchemeHandlerERK10QByteArray',
-        self._valueOf(a0),
+        self._valueOf(scheme),
     )
     from . import QWebEngineUrlSchemeHandler
     return QWebEngineUrlSchemeHandler._cuteAt(address)
@@ -871,7 +871,7 @@ class QWebEngineProfile(QObject):
     )
 
   @overload(HttpCacheType)
-  def setHttpCacheType(self, a0: HttpCacheType) -> None:
+  def setHttpCacheType(self, httpCacheType: HttpCacheType) -> None:
     """
     Calls Qt's 'void
     QWebEngineProfile::setHttpCacheType(QWebEngineProfile::HttpCacheType
@@ -883,14 +883,14 @@ class QWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : HttpCacheType
+    httpCacheType : HttpCacheType
       Passed on as its number.
     """
     #  void QWebEngineProfile::setHttpCacheType(QWebEngineProfile::
     #      HttpCacheType a0)
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile16setHttpCacheTypeENS_13HttpCacheTypeE',
-        a0.value,
+        httpCacheType.value,
     )
 
   @overload(str)
@@ -916,7 +916,10 @@ class QWebEngineProfile(QObject):
     )
 
   @overload(PersistentCookiesPolicy)
-  def setPersistentCookiesPolicy(self, a0: PersistentCookiesPolicy) -> None:
+  def setPersistentCookiesPolicy(
+      self,
+      newPersistentCookiesPolicy: PersistentCookiesPolicy,
+  ) -> None:
     """
     Calls Qt's 'void
     QWebEngineProfile::setPersistentCookiesPolicy(QWebEngineProfile::
@@ -928,7 +931,7 @@ class QWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : PersistentCookiesPolicy
+    newPersistentCookiesPolicy : PersistentCookiesPolicy
       Passed on as its number.
     """
     #  void QWebEngineProfile::setPersistentCookiesPolicy(QWebEngineProfile::
@@ -936,13 +939,13 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile26setPersistentCookiesPolicyENS_23Pers'
         'istentCookiesPolicyE',
-        a0.value,
+        newPersistentCookiesPolicy.value,
     )
 
   @overload(PersistentPermissionsPolicy)
   def setPersistentPermissionsPolicy(
       self,
-      a0: PersistentPermissionsPolicy,
+      newPersistentPermissionsPolicy: PersistentPermissionsPolicy,
   ) -> None:
     """
     Calls Qt's 'void
@@ -955,7 +958,7 @@ class QWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : PersistentPermissionsPolicy
+    newPersistentPermissionsPolicy : PersistentPermissionsPolicy
       Passed on as its number.
     """
     #  void QWebEngineProfile::setPersistentPermissionsPolicy(
@@ -963,7 +966,7 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile30setPersistentPermissionsPolicyENS_27'
         'PersistentPermissionsPolicyE',
-        a0.value,
+        newPersistentPermissionsPolicy.value,
     )
 
   @overload(int)
@@ -1243,7 +1246,7 @@ class QWebEngineProfile(QObject):
   def installUrlSchemeHandler(
       self,
       scheme: QByteArray,
-      a1: Optional[QWebEngineUrlSchemeHandler],
+      handler: Optional[QWebEngineUrlSchemeHandler],
   ) -> None:
     """
     Calls Qt's 'void QWebEngineProfile::installUrlSchemeHandler(const
@@ -1259,7 +1262,7 @@ class QWebEngineProfile(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    a1 : Optional[QWebEngineUrlSchemeHandler]
+    handler : Optional[QWebEngineUrlSchemeHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1268,7 +1271,7 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile23installUrlSchemeHandlerERK10QByteArr'
         'ayP26QWebEngineUrlSchemeHandler',
-        self._valueOf(scheme), self._addressOf(a1),
+        self._valueOf(scheme), self._addressOf(handler),
     )
 
   @overload(QByteArray)
@@ -1297,7 +1300,7 @@ class QWebEngineProfile(QObject):
   @overload(NoneType)
   def removeUrlSchemeHandler(
       self,
-      a0: Optional[QWebEngineUrlSchemeHandler],
+      handler: Optional[QWebEngineUrlSchemeHandler],
   ) -> None:
     """
     Calls Qt's 'void
@@ -1310,7 +1313,7 @@ class QWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QWebEngineUrlSchemeHandler]
+    handler : Optional[QWebEngineUrlSchemeHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1319,7 +1322,7 @@ class QWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN17QWebEngineProfile22removeUrlSchemeHandlerEP26QWebEngine'
         'UrlSchemeHandler',
-        self._addressOf(a0),
+        self._addressOf(handler),
     )
 
   def removeAllUrlSchemeHandlers(self) -> None:

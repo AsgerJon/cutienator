@@ -36,6 +36,7 @@ else:
   #  see 'WAIT'.
   QMetaMethod = WAIT['QMetaMethod']
   QQuaternion = WAIT['QQuaternion']
+  QQuick3DNodePrivate = WAIT['QQuick3DNodePrivate']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QVector3D = WAIT['QVector3D']
 
@@ -72,7 +73,7 @@ class QQuick3DNode(QQuick3DObject):
   'rightChanged', 'sceneTransformChanged', 'scenePositionChanged',
   'sceneRotationChanged', 'sceneScaleChanged', 'staticFlagsChanged',
   'layersChanged', 'updateSpatialNode', 'itemChange', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,8 +84,6 @@ class QQuick3DNode(QQuick3DObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DNode::~QQuick3DNode()': the destructor: Python never
     removes a C++ QQuick3DNode.
-  - Qt's 'QQuick3DNode::QQuick3DNode(QQuick3DNodePrivate &dd, QQuick3DNode
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuick3DNodePrivate *QQuick3DNode::d_func() const': takes in
     Python what 'QQuick3DNodePrivate *QQuick3DNode::d_func()' takes.
 
@@ -184,6 +183,12 @@ class QQuick3DNode(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DNode'
+
+  #  What C++ makes a QQuick3DNode of, unasked, where a QQuick3DNode is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuick3DNode is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNodePrivate',)
 
   #  A C++ QQuick3DNode Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1043,6 +1048,39 @@ class QQuick3DNode(QQuick3DObject):
         'ritual_ZN12QQuick3DNodeC1EPS_', self._addressOf(parent),
     ))
 
+  @overload(QQuick3DNodePrivate)
+  @overload(QQuick3DNodePrivate, THIS)
+  @overload(QQuick3DNodePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DNodePrivate,
+      parent: Optional[QQuick3DNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DNode::QQuick3DNode(QQuick3DNodePrivate &dd, QQuick3DNode
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dnode.html#QQuick3DNode
+
+    Parameters
+    ----------
+
+    dd : QQuick3DNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DNode::QQuick3DNode(QQuick3DNodePrivate &dd, QQuick3DNode
+    #      *parent)
+    self._noteCreation(QQuick3DNode, lambda: Rituals.call(
+        'ritual_ZN12QQuick3DNodeC1ER19QQuick3DNodePrivatePS_',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1384,7 +1422,7 @@ class QQuick3DNode(QQuick3DObject):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
+      change: QQuick3DObject.ItemChange,
       a1: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
@@ -1396,7 +1434,7 @@ class QQuick3DNode(QQuick3DObject):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
     a1 : QQuick3DObject.ItemChangeData
@@ -1411,7 +1449,7 @@ class QQuick3DNode(QQuick3DObject):
       ritual = (
           'ritual_own_ZN12QQuick3DNode10itemChangeEN14QQuick3DObject10ItemC'
           'hangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(a1))
 
   def d_func(self) -> Optional[QQuick3DNodePrivate]:
     """

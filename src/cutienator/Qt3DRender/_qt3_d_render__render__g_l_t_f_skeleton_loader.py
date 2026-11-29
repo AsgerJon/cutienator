@@ -60,11 +60,13 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'SkeletonData
     Qt3DRender::Render::GLTFSkeletonLoader::createSkeletonFromSkin(const Skin
-    &skin) const': takes a type Python has no way to hand over yet.
+    &skin) const': names 'Qt3DRender::Render::GLTFSkeletonLoader::Skin',
+    which has no cute class yet.
   - Qt's 'QMatrix4x4
     Qt3DRender::Render::GLTFSkeletonLoader::inverseBindMatrix(const Skin
-    &skin, int jointIndex) const': takes a type Python has no way to hand
-    over yet.
+    &skin, int jointIndex) const': names
+    'Qt3DRender::Render::GLTFSkeletonLoader::Skin', which has no cute class
+    yet.
   - Qt's 'RawData Qt3DRender::Render::GLTFSkeletonLoader::accessorData(int
     accessorIndex, int index) const': gives a type Python has no way to take
     yet.
@@ -454,29 +456,33 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'SkeletonData
     Qt3DRender::Render::GLTFSkeletonLoader::createSkeletonFromSkin(const Skin
-    &skin) const': takes a type Python has no way to hand over yet.
+    &skin) const': names 'Qt3DRender::Render::GLTFSkeletonLoader::Skin',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.GLTFSkeletonLoader.createSkeletonFromSkin' has "
         "no cute function yet. Qt's 'SkeletonData "
         "Qt3DRender::Render::GLTFSkeletonLoader::createSkeletonFromSkin(cons"
-        "t Skin &skin) const': takes a type Python has no way to hand over "
-        "yet.")
+        "t Skin &skin) const': names "
+        "'Qt3DRender::Render::GLTFSkeletonLoader::Skin', which has no cute "
+        "class yet.")
 
   @staticmethod
   def inverseBindMatrix(*__, **_) -> Never:
     """
     Qt's 'QMatrix4x4
     Qt3DRender::Render::GLTFSkeletonLoader::inverseBindMatrix(const Skin
-    &skin, int jointIndex) const': takes a type Python has no way to hand
-    over yet.
+    &skin, int jointIndex) const': names
+    'Qt3DRender::Render::GLTFSkeletonLoader::Skin', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.GLTFSkeletonLoader.inverseBindMatrix' has no "
         "cute function yet. Qt's 'QMatrix4x4 "
         "Qt3DRender::Render::GLTFSkeletonLoader::inverseBindMatrix(const "
-        "Skin &skin, int jointIndex) const': takes a type Python has no way "
-        "to hand over yet.")
+        "Skin &skin, int jointIndex) const': names "
+        "'Qt3DRender::Render::GLTFSkeletonLoader::Skin', which has no cute "
+        "class yet.")
 
   @staticmethod
   def load(*__, **_) -> Never:

@@ -12,6 +12,7 @@ Surface3DRenderer binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QStringList
 from . import Abstract3DRenderer, QAbstract3DAxis, QAbstract3DGraph
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPoint, QPointF
   from ..QtGui import QMatrix4x4, QVector3D
@@ -60,22 +61,23 @@ class Surface3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Surface3DRenderer that has a ritual and that Python
-  can call so far, 45 names in all: 'metaObject', 'tr', 'updateData',
+  can call so far, 50 names in all: 'metaObject', 'tr', 'updateData',
   'updateSeries', 'updateSurfaceTextures', 'createNewCache', 'cleanCache',
   'updateSelectionMode', 'updateScene', 'updateSlicingActive',
   'updateSelectedPoint', 'updateFlipHorizontalGrid', 'clickedPosition',
   'resetClickedStatus', 'convertPositionToTranslation', 'updateAxisLabels',
   'updateAxisTitleVisibility', 'updateMargin', 'render', 'contextCleanup',
-  'initializeOpenGL', 'flatShadingSupportedChanged', 'checkFlatSupport',
-  'updateObjects', 'updateSliceDataModel', 'mapCoordsToSampleSpace',
-  'updateSliceObject', 'updateShadowQuality', 'updateTextures',
-  'initShaders', 'loadBackgroundMesh', 'drawSlicedScene', 'drawScene',
-  'drawLabels', 'calculateSceneScalingFactors', 'initBackgroundShaders',
+  'initializeOpenGL', 'fixCameraTarget', 'getVisibleItemBounds',
+  'flatShadingSupportedChanged', 'checkFlatSupport', 'updateObjects',
+  'updateSliceDataModel', 'mapCoordsToSampleSpace', 'updateSliceObject',
+  'updateShadowQuality', 'updateTextures', 'initShaders',
+  'loadBackgroundMesh', 'drawSlicedScene', 'drawScene', 'drawLabels',
+  'calculateSceneScalingFactors', 'initBackgroundShaders',
   'initSelectionShaders', 'initSurfaceShaders', 'initSelectionBuffer',
-  'initDepthShader', 'updateSelectionTextures', 'surfacePointSelected',
-  'updateSelectionPoint', 'selectionIdToSurfacePoint', 'updateDepthBuffer'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'initDepthShader', 'updateSelectionTextures', 'createSelectionTexture',
+  'idToRGBA', 'fillIdCorner', 'surfacePointSelected', 'updateSelectionPoint',
+  'selectionIdToSurfacePoint', 'updateDepthBuffer'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,31 +89,20 @@ class Surface3DRenderer(Abstract3DRenderer):
   - Qt's 'Surface3DRenderer::~Surface3DRenderer()': the destructor: Python
     never removes a C++ Surface3DRenderer.
   - Qt's 'void Surface3DRenderer::updateRows(const
-    QList<Surface3DController::ChangeRow> &rows)': takes a type Python has no
-    way to hand over yet.
+    QList<Surface3DController::ChangeRow> &rows)': names
+    'QList<Surface3DController::ChangeRow>', which has no cute class yet.
   - Qt's 'void Surface3DRenderer::updateItems(const
-    QList<Surface3DController::ChangeItem> &points)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void Surface3DRenderer::fixCameraTarget(QVector3D &target)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void Surface3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    QVector3D &maxBounds)': takes a type Python has no way to hand over yet.
+    QList<Surface3DController::ChangeItem> &points)': names
+    'QList<Surface3DController::ChangeItem>', which has no cute class yet.
   - Qt's 'void Surface3DRenderer::findMatchingRow(float z, int &sample, int
-    direction, QSurfaceDataArray &dataArray)': takes a number to change where
-    it is.
+    direction, QSurfaceDataArray &dataArray)': names 'QSurfaceDataArray',
+    which has no cute class yet.
   - Qt's 'void Surface3DRenderer::findMatchingColumn(float x, int &sample,
-    int direction, QSurfaceDataArray &dataArray)': takes a number to change
-    where it is.
+    int direction, QSurfaceDataArray &dataArray)': names 'QSurfaceDataArray',
+    which has no cute class yet.
   - Qt's 'QRect Surface3DRenderer::calculateSampleRect(const
-    QSurfaceDataArray &array)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void
-    Surface3DRenderer::createSelectionTexture(SurfaceSeriesRenderCache
-    *cache, uint &lastSelectionId)': takes a number to change where it is.
-  - Qt's 'void Surface3DRenderer::idToRGBA(uint id, uchar *r, uchar *g, uchar
-    *b, uchar *a)': takes a number to change where it is.
-  - Qt's 'void Surface3DRenderer::fillIdCorner(uchar *p, uchar r, uchar g,
-    uchar b, uchar a)': takes a number to change where it is.
+    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -134,10 +125,9 @@ class Surface3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Surface3DRenderer that has no cute function yet,
-    '__init__', 'calculateSampleRect', 'createSelectionTexture',
-    'fillIdCorner', 'findMatchingColumn', 'findMatchingRow', 'idToRGBA',
-    'updateItems', 'updateRows', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'calculateSampleRect', 'findMatchingColumn',
+    'findMatchingRow', 'updateItems', 'updateRows', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -740,6 +730,58 @@ class Surface3DRenderer(Abstract3DRenderer):
       ritual = 'ritual_own_ZN17Surface3DRenderer16initializeOpenGLEv'
     self.uglySide.call(ritual)
 
+  @overload(QVector3D)
+  def fixCameraTarget(self, target: QVector3D) -> None:
+    """
+    Calls Qt's 'void Surface3DRenderer::fixCameraTarget(QVector3D &target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surface3drenderer.html#fixCameraTarget
+
+    Parameters
+    ----------
+
+    target : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Surface3DRenderer::fixCameraTarget(QVector3D &target)
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer15fixCameraTargetER9QVector3D',
+        self._addressOf(target),
+    )
+
+  @overload(QVector3D, QVector3D)
+  def getVisibleItemBounds(
+      self,
+      minBounds: QVector3D,
+      maxBounds: QVector3D,
+  ) -> None:
+    """
+    Calls Qt's 'void Surface3DRenderer::getVisibleItemBounds(QVector3D
+    &minBounds, QVector3D &maxBounds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surface3drenderer.html#getVisibleItemBounds
+
+    Parameters
+    ----------
+
+    minBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Surface3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
+    #      QVector3D &maxBounds)
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
+        self._addressOf(minBounds), self._addressOf(maxBounds),
+    )
+
   @overload(bool)
   def flatShadingSupportedChanged(self, supported: bool) -> None:
     """
@@ -1171,6 +1213,121 @@ class Surface3DRenderer(Abstract3DRenderer):
         'ritual_ZN17Surface3DRenderer23updateSelectionTexturesEv',
     )
 
+  @overload(SurfaceSeriesRenderCache, int)
+  @overload(NoneType, int)
+  def createSelectionTexture(
+      self,
+      cache: Optional[SurfaceSeriesRenderCache],
+      lastSelectionId: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    Surface3DRenderer::createSelectionTexture(SurfaceSeriesRenderCache
+    *cache, uint &lastSelectionId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surface3drenderer.html#createSelectionTexture
+
+    Parameters
+    ----------
+
+    cache : Optional[SurfaceSeriesRenderCache]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    lastSelectionId : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'lastSelectionId', in that order.
+    """
+    #  void
+    #      Surface3DRenderer::createSelectionTexture(SurfaceSeriesRenderCache
+    #      *cache, uint &lastSelectionId)
+    lastSelectionId = ctypes.c_uint(lastSelectionId)
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer22createSelectionTextureEP24SurfaceSer'
+        'iesRenderCacheRj',
+        self._addressOf(cache), ctypes.addressof(lastSelectionId),
+    )
+    return lastSelectionId.value
+
+  @overload(int)
+  def idToRGBA(self, id: int) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void Surface3DRenderer::idToRGBA(uint id, uchar *r, uchar *g,
+    uchar *b, uchar *a)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/surface3drenderer.html#idToRGBA
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'r', 'g', 'b' and 'a', in that order.
+    """
+    #  void Surface3DRenderer::idToRGBA(uint id, uchar *r, uchar *g, uchar
+    #      *b, uchar *a)
+    r = ctypes.c_ubyte()
+    g = ctypes.c_ubyte()
+    b = ctypes.c_ubyte()
+    a = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer8idToRGBAEjPhS0_S0_S0_',
+        id, ctypes.addressof(r), ctypes.addressof(g), ctypes.addressof(b),
+        ctypes.addressof(a),
+    )
+    return r.value, g.value, b.value, a.value
+
+  @overload(int, int, int, int)
+  def fillIdCorner(self, r: int, g: int, b: int, a: int) -> int:
+    """
+    Calls Qt's 'void Surface3DRenderer::fillIdCorner(uchar *p, uchar r, uchar
+    g, uchar b, uchar a)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surface3drenderer.html#fillIdCorner
+
+    Parameters
+    ----------
+
+    r : int
+      Passed on as it is.
+
+    g : int
+      Passed on as it is.
+
+    b : int
+      Passed on as it is.
+
+    a : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'p', in that order.
+    """
+    #  void Surface3DRenderer::fillIdCorner(uchar *p, uchar r, uchar g, uchar
+    #      b, uchar a)
+    p = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer12fillIdCornerEPhhhhh',
+        ctypes.addressof(p), r, g, b, a,
+    )
+    return p.value
+
   @overload(QPoint)
   def surfacePointSelected(self, point: QPoint) -> None:
     """
@@ -1276,99 +1433,65 @@ class Surface3DRenderer(Abstract3DRenderer):
   def calculateSampleRect(*__, **_) -> Never:
     """
     Qt's 'QRect Surface3DRenderer::calculateSampleRect(const
-    QSurfaceDataArray &array)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Surface3DRenderer.calculateSampleRect' has no cute function yet. "
         "Qt's 'QRect Surface3DRenderer::calculateSampleRect(const "
-        "QSurfaceDataArray &array)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def createSelectionTexture(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Surface3DRenderer::createSelectionTexture(SurfaceSeriesRenderCache
-    *cache, uint &lastSelectionId)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'Surface3DRenderer.createSelectionTexture' has no cute function "
-        "yet. Qt's 'void "
-        "Surface3DRenderer::createSelectionTexture(SurfaceSeriesRenderCache "
-        "*cache, uint &lastSelectionId)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def fillIdCorner(*__, **_) -> Never:
-    """
-    Qt's 'void Surface3DRenderer::fillIdCorner(uchar *p, uchar r, uchar g,
-    uchar b, uchar a)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'Surface3DRenderer.fillIdCorner' has no cute function yet. Qt's "
-        "'void Surface3DRenderer::fillIdCorner(uchar *p, uchar r, uchar g, "
-        "uchar b, uchar a)': takes a number to change where it is.")
+        "QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has "
+        "no cute class yet.")
 
   @staticmethod
   def findMatchingColumn(*__, **_) -> Never:
     """
     Qt's 'void Surface3DRenderer::findMatchingColumn(float x, int &sample,
-    int direction, QSurfaceDataArray &dataArray)': takes a number to change
-    where it is.
+    int direction, QSurfaceDataArray &dataArray)': names 'QSurfaceDataArray',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Surface3DRenderer.findMatchingColumn' has no cute function yet. "
         "Qt's 'void Surface3DRenderer::findMatchingColumn(float x, int "
-        "&sample, int direction, QSurfaceDataArray &dataArray)': takes a "
-        "number to change where it is.")
+        "&sample, int direction, QSurfaceDataArray &dataArray)': names "
+        "'QSurfaceDataArray', which has no cute class yet.")
 
   @staticmethod
   def findMatchingRow(*__, **_) -> Never:
     """
     Qt's 'void Surface3DRenderer::findMatchingRow(float z, int &sample, int
-    direction, QSurfaceDataArray &dataArray)': takes a number to change where
-    it is.
+    direction, QSurfaceDataArray &dataArray)': names 'QSurfaceDataArray',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Surface3DRenderer.findMatchingRow' has no cute function yet. Qt's "
         "'void Surface3DRenderer::findMatchingRow(float z, int &sample, int "
-        "direction, QSurfaceDataArray &dataArray)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def idToRGBA(*__, **_) -> Never:
-    """
-    Qt's 'void Surface3DRenderer::idToRGBA(uint id, uchar *r, uchar *g, uchar
-    *b, uchar *a)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'Surface3DRenderer.idToRGBA' has no cute function yet. Qt's 'void "
-        "Surface3DRenderer::idToRGBA(uint id, uchar *r, uchar *g, uchar *b, "
-        "uchar *a)': takes a number to change where it is.")
+        "direction, QSurfaceDataArray &dataArray)': names "
+        "'QSurfaceDataArray', which has no cute class yet.")
 
   @staticmethod
   def updateItems(*__, **_) -> Never:
     """
     Qt's 'void Surface3DRenderer::updateItems(const
-    QList<Surface3DController::ChangeItem> &points)': takes a type Python has
-    no way to hand over yet.
+    QList<Surface3DController::ChangeItem> &points)': names
+    'QList<Surface3DController::ChangeItem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Surface3DRenderer.updateItems' has no cute function yet. Qt's "
         "'void Surface3DRenderer::updateItems(const "
-        "QList<Surface3DController::ChangeItem> &points)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<Surface3DController::ChangeItem> &points)': names "
+        "'QList<Surface3DController::ChangeItem>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updateRows(*__, **_) -> Never:
     """
     Qt's 'void Surface3DRenderer::updateRows(const
-    QList<Surface3DController::ChangeRow> &rows)': takes a type Python has no
-    way to hand over yet.
+    QList<Surface3DController::ChangeRow> &rows)': names
+    'QList<Surface3DController::ChangeRow>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Surface3DRenderer.updateRows' has no cute function yet. Qt's "
         "'void Surface3DRenderer::updateRows(const "
-        "QList<Surface3DController::ChangeRow> &rows)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<Surface3DController::ChangeRow> &rows)': names "
+        "'QList<Surface3DController::ChangeRow>', which has no cute class "
+        "yet.")

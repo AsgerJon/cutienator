@@ -60,11 +60,12 @@ class Texture(Qt3DRender.Render.BackendNode):
     Qt3DRender::Render::Texture::textureImageIds() const': gives a type
     Python has no way to take yet.
   - Qt's 'const QTextureGeneratorPtr
-    &Qt3DRender::Render::Texture::dataGenerator() const': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::Texture::dataGenerator() const': gives
+    'QSharedPointer<Qt3DRender::QTextureGenerator>', which has no cute class
+    yet.
   - Qt's 'void Qt3DRender::Render::Texture::setDataGenerator(const
-    QTextureGeneratorPtr &generator)': takes a type Python has no way to hand
-    over yet.
+    QTextureGeneratorPtr &generator)': names
+    'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
 
   What to expect
   --------------
@@ -506,28 +507,30 @@ class Texture(Qt3DRender.Render.BackendNode):
   def dataGenerator(*__, **_) -> Never:
     """
     Qt's 'const QTextureGeneratorPtr
-    &Qt3DRender::Render::Texture::dataGenerator() const': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::Texture::dataGenerator() const': gives
+    'QSharedPointer<Qt3DRender::QTextureGenerator>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Texture.dataGenerator' has no cute function "
         "yet. Qt's 'const QTextureGeneratorPtr "
-        "&Qt3DRender::Render::Texture::dataGenerator() const': gives a type "
-        "Python has no way to take yet.")
+        "&Qt3DRender::Render::Texture::dataGenerator() const': gives "
+        "'QSharedPointer<Qt3DRender::QTextureGenerator>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setDataGenerator(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::Texture::setDataGenerator(const
-    QTextureGeneratorPtr &generator)': takes a type Python has no way to hand
-    over yet.
+    QTextureGeneratorPtr &generator)': names
+    'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Texture.setDataGenerator' has no cute function "
         "yet. Qt's 'void "
         "Qt3DRender::Render::Texture::setDataGenerator(const "
-        "QTextureGeneratorPtr &generator)': takes a type Python has no way "
-        "to hand over yet.")
+        "QTextureGeneratorPtr &generator)': names "
+        "'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.")
 
   @staticmethod
   def takePendingTextureDataUpdates(*__, **_) -> Never:

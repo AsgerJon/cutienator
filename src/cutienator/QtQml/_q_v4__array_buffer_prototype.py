@@ -77,7 +77,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_get_byteLength(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -93,7 +93,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -114,7 +114,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.call(
         'ritual_ZN3QV420ArrayBufferPrototype21method_get_byteLengthEPKNS_14'
         'FunctionObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -128,7 +128,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_slice(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -144,7 +144,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -165,7 +165,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.call(
         'ritual_ZN3QV420ArrayBufferPrototype12method_sliceEPKNS_14FunctionO'
         'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -179,7 +179,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_toString(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -195,7 +195,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -216,7 +216,7 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.call(
         'ritual_ZN3QV420ArrayBufferPrototype15method_toStringEPKNS_14Functi'
         'onObjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

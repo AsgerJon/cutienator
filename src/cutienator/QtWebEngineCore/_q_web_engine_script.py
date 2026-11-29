@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,11 +39,11 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineScript that has a ritual and that Python
-  can call so far, 14 names in all: 'name', 'setName', 'sourceUrl',
+  can call so far, 15 names in all: 'name', 'setName', 'sourceUrl',
   'setSourceUrl', 'sourceCode', 'setSourceCode', 'injectionPoint',
   'setInjectionPoint', 'worldId', 'setWorldId', 'runsOnSubFrames',
-  'setRunsOnSubFrames', '__eq__', '__ne__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setRunsOnSubFrames', '__eq__', '__ne__', 'swap'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,11 +53,9 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineScript &QWebEngineScript::operator=(const
     QWebEngineScript &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'void QWebEngineScript::swap(QWebEngineScript &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QWebEngineScript::QWebEngineScript(const
-    QtWebEngineCore::UserScript &a0)': takes a type Python has no way to hand
-    over yet.
+    QtWebEngineCore::UserScript &a0)': names 'QtWebEngineCore::UserScript',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,9 +74,6 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineScript back gives a copy the ritual made
     for Python, in a new cute QWebEngineScript.
-  - Each name of Qt's QWebEngineScript that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QWebEngineScript, each a class in here as in
@@ -228,7 +221,7 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setName(self, a0: str) -> None:
+  def setName(self, scriptName: str) -> None:
     """
     Calls Qt's 'void QWebEngineScript::setName(const QString &a0)'.
 
@@ -237,11 +230,13 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    scriptName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineScript::setName(const QString &a0)
-    self.uglySide.call('ritual_ZN16QWebEngineScript7setNameERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN16QWebEngineScript7setNameERK7QString', scriptName,
+    )
 
   @overload(QUrl)
   def setSourceUrl(self, url: QUrl) -> None:
@@ -263,7 +258,7 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str)
-  def setSourceCode(self, a0: str) -> None:
+  def setSourceCode(self, scriptSource: str) -> None:
     """
     Calls Qt's 'void QWebEngineScript::setSourceCode(const QString &a0)'.
 
@@ -273,16 +268,17 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    scriptSource : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWebEngineScript::setSourceCode(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QWebEngineScript13setSourceCodeERK7QString', a0,
+        'ritual_ZN16QWebEngineScript13setSourceCodeERK7QString',
+        scriptSource,
     )
 
   @overload(InjectionPoint)
-  def setInjectionPoint(self, a0: InjectionPoint) -> None:
+  def setInjectionPoint(self, p: InjectionPoint) -> None:
     """
     Calls Qt's 'void QWebEngineScript::setInjectionPoint(InjectionPoint a0)'.
 
@@ -292,18 +288,18 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : InjectionPoint
+    p : InjectionPoint
       Passed on as its number.
     """
     #  void QWebEngineScript::setInjectionPoint(InjectionPoint a0)
     self.uglySide.call(
         'ritual_ZN16QWebEngineScript17setInjectionPointENS_14InjectionPoint'
         'E',
-        a0.value,
+        p.value,
     )
 
   @overload(int)
-  def setWorldId(self, a0: int) -> None:
+  def setWorldId(self, id: int) -> None:
     """
     Calls Qt's 'void QWebEngineScript::setWorldId(quint32 a0)'.
 
@@ -312,11 +308,11 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QWebEngineScript::setWorldId(quint32 a0)
-    self.uglySide.call('ritual_ZN16QWebEngineScript10setWorldIdEj', a0)
+    self.uglySide.call('ritual_ZN16QWebEngineScript10setWorldIdEj', id)
 
   @overload(bool)
   def setRunsOnSubFrames(self, on: bool) -> None:
@@ -462,16 +458,24 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QWebEngineScript) -> None:
     """
-    Qt's 'void QWebEngineScript::swap(QWebEngineScript &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QWebEngineScript::swap(QWebEngineScript &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginescript.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineScript
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWebEngineScript.swap' has no cute function yet. Qt's 'void "
-        "QWebEngineScript::swap(QWebEngineScript &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QWebEngineScript::swap(QWebEngineScript &other)
+    self.uglySide.call(
+        'ritual_ZN16QWebEngineScript4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QWebEngineScript>': the list of QWebEngineScript, which

@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QFramePrivate = WAIT['QFramePrivate']
   QPaintEvent = WAIT['QPaintEvent']
   QPainter = WAIT['QPainter']
   QRect = WAIT['QRect']
@@ -55,7 +56,7 @@ class QFrame(QWidget):
   'setFrameShadow', 'lineWidth', 'setLineWidth', 'midLineWidth',
   'setMidLineWidth', 'frameRect', 'setFrameRect', 'event', 'paintEvent',
   'changeEvent', 'drawFrame', 'initStyleOption', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +67,6 @@ class QFrame(QWidget):
     one of Qt's own inner workings.
   - Qt's 'QFrame::~QFrame()': the destructor: Python never removes a C++
     QFrame.
-  - Qt's 'QFrame::QFrame(QFramePrivate &dd, QWidget *parent, Qt::WindowFlags
-    f)': takes a type Python has no way to hand over yet.
   - Qt's 'const QFramePrivate *QFrame::d_func() const': takes in Python what
     'QFramePrivate *QFrame::d_func()' takes.
 
@@ -173,6 +172,12 @@ class QFrame(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFrame'
+
+  #  What C++ makes a QFrame of, unasked, where a QFrame is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QFrame is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QFramePrivate',)
 
   #  A C++ QFrame Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -337,7 +342,7 @@ class QFrame(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setFrameStyle(self, a0: int) -> None:
+  def setFrameStyle(self, style: int) -> None:
     """
     Calls Qt's 'void QFrame::setFrameStyle(int a0)'.
 
@@ -346,14 +351,14 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    style : int
       Passed on as it is.
     """
     #  void QFrame::setFrameStyle(int a0)
-    self.uglySide.call('ritual_ZN6QFrame13setFrameStyleEi', a0)
+    self.uglySide.call('ritual_ZN6QFrame13setFrameStyleEi', style)
 
   @overload(Shape)
-  def setFrameShape(self, a0: Shape) -> None:
+  def setFrameShape(self, s: Shape) -> None:
     """
     Calls Qt's 'void QFrame::setFrameShape(Shape a0)'.
 
@@ -362,16 +367,14 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : Shape
+    s : Shape
       Passed on as its number.
     """
     #  void QFrame::setFrameShape(Shape a0)
-    self.uglySide.call(
-        'ritual_ZN6QFrame13setFrameShapeENS_5ShapeE', a0.value,
-    )
+    self.uglySide.call('ritual_ZN6QFrame13setFrameShapeENS_5ShapeE', s.value)
 
   @overload(Shadow)
-  def setFrameShadow(self, a0: Shadow) -> None:
+  def setFrameShadow(self, s: Shadow) -> None:
     """
     Calls Qt's 'void QFrame::setFrameShadow(Shadow a0)'.
 
@@ -380,16 +383,16 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : Shadow
+    s : Shadow
       Passed on as its number.
     """
     #  void QFrame::setFrameShadow(Shadow a0)
     self.uglySide.call(
-        'ritual_ZN6QFrame14setFrameShadowENS_6ShadowE', a0.value,
+        'ritual_ZN6QFrame14setFrameShadowENS_6ShadowE', s.value,
     )
 
   @overload(int)
-  def setLineWidth(self, a0: int) -> None:
+  def setLineWidth(self, w: int) -> None:
     """
     Calls Qt's 'void QFrame::setLineWidth(int a0)'.
 
@@ -398,14 +401,14 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  void QFrame::setLineWidth(int a0)
-    self.uglySide.call('ritual_ZN6QFrame12setLineWidthEi', a0)
+    self.uglySide.call('ritual_ZN6QFrame12setLineWidthEi', w)
 
   @overload(int)
-  def setMidLineWidth(self, a0: int) -> None:
+  def setMidLineWidth(self, w: int) -> None:
     """
     Calls Qt's 'void QFrame::setMidLineWidth(int a0)'.
 
@@ -414,14 +417,14 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  void QFrame::setMidLineWidth(int a0)
-    self.uglySide.call('ritual_ZN6QFrame15setMidLineWidthEi', a0)
+    self.uglySide.call('ritual_ZN6QFrame15setMidLineWidthEi', w)
 
   @overload(QRect)
-  def setFrameRect(self, a0: QRect) -> None:
+  def setFrameRect(self, r: QRect) -> None:
     """
     Calls Qt's 'void QFrame::setFrameRect(const QRect &a0)'.
 
@@ -430,12 +433,12 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QFrame::setFrameRect(const QRect &a0)
     self.uglySide.call(
-        'ritual_ZN6QFrame12setFrameRectERK5QRect', self._valueOf(a0),
+        'ritual_ZN6QFrame12setFrameRectERK5QRect', self._valueOf(r),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,6 +484,45 @@ class QFrame(QWidget):
     self._noteCreation(QFrame, lambda: Rituals.call(
         'ritual_ZN6QFrameC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
         self._addressOf(parent), f.value,
+    ))
+
+  @overload(QFramePrivate)
+  @overload(QFramePrivate, QWidget)
+  @overload(QFramePrivate, NoneType)
+  @overload(QFramePrivate, QWidget, Qt.WindowFlags)
+  @overload(QFramePrivate, NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      dd: QFramePrivate,
+      parent: Optional[QWidget] = None,
+      f: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QFrame::QFrame(QFramePrivate &dd, QWidget
+    *parent, Qt::WindowFlags f)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qframe.html#QFrame
+
+    Parameters
+    ----------
+
+    dd : QFramePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    f : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+    """
+    #  QFrame::QFrame(QFramePrivate &dd, QWidget *parent, Qt::WindowFlags f)
+    self._noteCreation(QFrame, lambda: Rituals.call(
+        'ritual_ZN6QFrameC1ER13QFramePrivateP7QWidget6QFlagsIN2Qt10WindowTy'
+        'peEE',
+        self._addressOf(dd), self._addressOf(parent), f.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,7 +589,7 @@ class QFrame(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QFrame::changeEvent(QEvent *a0)'.
 
@@ -556,7 +598,7 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -564,11 +606,11 @@ class QFrame(QWidget):
     ritual = 'ritual_ZN6QFrame11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QFrame11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QPainter)
   @overload(NoneType)
-  def drawFrame(self, a0: Optional[QPainter]) -> None:
+  def drawFrame(self, p: Optional[QPainter]) -> None:
     """
     Calls Qt's 'void QFrame::drawFrame(QPainter *a0)'.
 
@@ -577,13 +619,13 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QFrame::drawFrame(QPainter *a0)
     self.uglySide.call(
-        'ritual_ZN6QFrame9drawFrameEP8QPainter', self._addressOf(a0),
+        'ritual_ZN6QFrame9drawFrameEP8QPainter', self._addressOf(p),
     )
 
   @overload(QStyleOptionFrame)

@@ -49,18 +49,19 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
-    setLayerFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': takes
-    a type Python has no way to hand over yet.
+    setLayerFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'void
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::setLayerIds(
     const Qt3DCore::QNodeIdVector &layerIds, QAbstractRayCaster::FilterMode
-    mode)': takes a type Python has no way to hand over yet.
+    mode)': names 'Qt3DCore::QNodeIdVector', which has no cute class yet.
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::hits()
     const': gives a type Python has no way to take yet.
   - Qt's 'const std::vector<Entity *>
     &Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::entities()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<Qt3DRender::Render::Entity *>', which has no
+    cute class yet.
   - Qt's 'QHash<Qt3DCore::QNodeId, int>
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
     entityToPriorityTable() const': gives a type Python has no way to take
@@ -225,13 +226,15 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const std::vector<Entity *>
     &Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::entities()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<Qt3DRender::Render::Entity *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickingUtils.HierarchicalEntityPicker.entities' "
         "has no cute function yet. Qt's 'const std::vector<Entity *> "
         "&Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::entiti"
-        "es() const': gives a type Python has no way to take yet.")
+        "es() const': gives 'std::vector<Qt3DRender::Render::Entity *>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def entityToPriorityTable(*__, **_) -> Never:
@@ -266,15 +269,15 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
   def setLayerFilterIds(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::
-    setLayerFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': takes
-    a type Python has no way to hand over yet.
+    setLayerFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': names
+    'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickingUtils.HierarchicalEntityPicker.setLayerFi"
         "lterIds' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::setLaye"
-        "rFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': takes "
-        "a type Python has no way to hand over yet.")
+        "rFilterIds(const Qt3DCore::QNodeIdVector &layerFilterIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")
 
   @staticmethod
   def setLayerIds(*__, **_) -> Never:
@@ -282,12 +285,12 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::setLayerIds(
     const Qt3DCore::QNodeIdVector &layerIds, QAbstractRayCaster::FilterMode
-    mode)': takes a type Python has no way to hand over yet.
+    mode)': names 'Qt3DCore::QNodeIdVector', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickingUtils.HierarchicalEntityPicker.setLayerId"
         "s' has no cute function yet. Qt's 'void "
         "Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::setLaye"
         "rIds(const Qt3DCore::QNodeIdVector &layerIds, "
-        "QAbstractRayCaster::FilterMode mode)': takes a type Python has no "
-        "way to hand over yet.")
+        "QAbstractRayCaster::FilterMode mode)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

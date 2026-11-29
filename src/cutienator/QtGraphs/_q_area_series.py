@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAreaSeriesPrivate = WAIT['QAreaSeriesPrivate']
   QColor = WAIT['QColor']
   QPoint = WAIT['QPoint']
   QQuickShapeGradient = WAIT['QQuickShapeGradient']
@@ -60,7 +61,8 @@ class QAreaSeries(QAbstractSeries):
   'selectedBorderColorChanged', 'borderWidthChanged', 'selectedChanged',
   'upperSeriesChanged', 'lowerSeriesChanged', 'gradientChanged',
   'selectedGradientChanged', 'clicked', 'doubleClicked', 'pressed',
-  'released', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'released', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +73,6 @@ class QAreaSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAreaSeries::~QAreaSeries()': the destructor: Python never removes
     a C++ QAreaSeries.
-  - Qt's 'QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QAreaSeriesPrivate *QAreaSeries::d_func() const': takes in
     Python what 'QAreaSeriesPrivate *QAreaSeries::d_func()' takes.
 
@@ -153,6 +153,12 @@ class QAreaSeries(QAbstractSeries):
   __qt_class__ = 'QAreaSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QAreaSeries of, unasked, where a QAreaSeries is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QAreaSeries is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QAreaSeriesPrivate',)
 
   #  A C++ QAreaSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -594,6 +600,38 @@ class QAreaSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QAreaSeriesPrivate)
+  @overload(QAreaSeriesPrivate, QObject)
+  @overload(QAreaSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAreaSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qareaseries.html#QAreaSeries
+
+    Parameters
+    ----------
+
+    dd : QAreaSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAreaSeries::QAreaSeries(QAreaSeriesPrivate &dd, QObject *parent)
+    self._noteCreation(QAreaSeries, lambda: Rituals.call(
+        'ritual_ZN11QAreaSeriesC1ER18QAreaSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)

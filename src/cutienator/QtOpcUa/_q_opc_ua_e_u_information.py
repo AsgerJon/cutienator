@@ -316,7 +316,7 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaEUInformation) -> None:
+  def __init__(self, rhs: QOpcUaEUInformation) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaEUInformation::QOpcUaEUInformation(const QOpcUaEUInformation
@@ -328,14 +328,14 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaEUInformation
+    rhs : QOpcUaEUInformation
       Passed on as a value: Qt reads the C++ QOpcUaEUInformation, which stays
       Python's own.
     """
     #  QOpcUaEUInformation::QOpcUaEUInformation(const QOpcUaEUInformation
     #      &a0)
     self._noteCreation(QOpcUaEUInformation, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaEUInformationC1ERKS_', self._valueOf(a0),
+        'ritual_ZN19QOpcUaEUInformationC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(str, int, QOpcUaLocalizedText, QOpcUaLocalizedText)

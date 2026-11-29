@@ -101,6 +101,13 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
           'ritual_cast_QAccessibleQuickApplicationWindow_QAccessibleAttributesInterface',
   }
 
+  #  What C++ makes a QAccessibleQuickApplicationWindow of, unasked, where a
+  #  QAccessibleQuickApplicationWindow is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QAccessibleQuickApplicationWindow is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickApplicationWindow',)
+
   #  Fallback Variables
 
   #  Private Variables

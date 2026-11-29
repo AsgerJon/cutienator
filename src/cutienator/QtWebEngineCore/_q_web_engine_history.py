@@ -146,6 +146,12 @@ class QWebEngineHistory(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistory'
 
+  #  What C++ makes a QWebEngineHistory of, unasked, where a
+  #  QWebEngineHistory is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QWebEngineHistory is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWebEngineHistoryPrivate',)
+
   #  Fallback Variables
 
   #  Private Variables

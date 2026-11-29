@@ -97,6 +97,13 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemViewTransitionableItem'
 
+  #  What C++ makes a QQuickItemViewTransitionableItem of, unasked, where a
+  #  QQuickItemViewTransitionableItem is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickItemViewTransitionableItem is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Qt's '~QQuickItemViewTransitionableItem()'. Naming it makes this a value
   #  class: Python owns every C++ QQuickItemViewTransitionableItem behind a
   #  cute one, and removes it by this ritual.
@@ -201,7 +208,7 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   @overload(QQuickItemViewTransitioner.TransitionType, bool)
   def setNextTransition(
       self,
-      a0: QQuickItemViewTransitioner.TransitionType,
+      type: QQuickItemViewTransitioner.TransitionType,
       isTargetItem: bool,
   ) -> None:
     """
@@ -214,7 +221,7 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQuickItemViewTransitioner.TransitionType
+    type : QQuickItemViewTransitioner.TransitionType
       Passed on as its number.
 
     isTargetItem : bool
@@ -225,7 +232,7 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN32QQuickItemViewTransitionableItem17setNextTransitionEN26'
         'QQuickItemViewTransitioner14TransitionTypeEb',
-        a0.value, isTargetItem,
+        type.value, isTargetItem,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

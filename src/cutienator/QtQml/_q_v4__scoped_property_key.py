@@ -18,10 +18,8 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
@@ -37,17 +35,12 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::ScopedPropertyKey that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', '__ne__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope, const
-    PropertyKey &v)': takes a type Python has no way to hand over yet.
   - Qt's 'ScopedPropertyKey &QV4::ScopedPropertyKey::operator=(const
     PropertyKey &other)': assignment: Python binds a name and has no operator
     for it.
@@ -71,9 +64,6 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::ScopedPropertyKey back gives a copy the ritual
     made for Python, in a new cute QV4::ScopedPropertyKey.
-  - Each name of Qt's QV4::ScopedPropertyKey that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +77,12 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::ScopedPropertyKey'
+
+  #  What C++ makes a QV4::ScopedPropertyKey of, unasked, where a
+  #  QV4::ScopedPropertyKey is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QV4::ScopedPropertyKey is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.Scope',)
 
   #  Qt's '~QV4::ScopedPropertyKey()'. Naming it makes this a value class:
   #  Python owns every C++ QV4::ScopedPropertyKey behind a cute one, and
@@ -229,22 +225,56 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QV4.Scope'])
+  def __init__(self, scope: QV4.Scope) -> None:
     """
-    - Qt's 'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)':
-      takes a type Python has no way to hand over yet.
-    - Qt's 'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope,
-      const PropertyKey &v)': takes a type Python has no way to hand over
-      yet.
+    Notes what was given, for Qt's
+    'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedpropertykey.html#ScopedPropertyKey
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QV4.ScopedPropertyKey.__init__' has no cute function yet. Qt's "
-        "'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)': "
-        "takes a type Python has no way to hand over yet. Qt's "
-        "'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope, "
-        "const PropertyKey &v)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)
+    self._noteCreation(ScopedPropertyKey, lambda: Rituals.call(
+        'ritual_ZN3QV417ScopedPropertyKeyC1ERKNS_5ScopeE',
+        self._addressOf(scope),
+    ))
+
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.PropertyKey'])
+  def __init__(self, scope: QV4.Scope, v: QV4.PropertyKey) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope, const
+    PropertyKey &v)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedpropertykey.html#ScopedPropertyKey
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    v : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+    """
+    #  QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope, const
+    #      PropertyKey &v)
+    self._noteCreation(ScopedPropertyKey, lambda: Rituals.call(
+        'ritual_ZN3QV417ScopedPropertyKeyC1ERKNS_5ScopeERKNS_11PropertyKeyE',
+        self._addressOf(scope), self._valueOf(v),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

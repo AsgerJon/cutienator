@@ -65,8 +65,8 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   - Qt's 'QAbstractOAuthPrivate::~QAbstractOAuthPrivate()': the destructor:
     Python never removes a C++ QAbstractOAuthPrivate.
   - Qt's 'QUrlQuery QAbstractOAuthPrivate::createQuery(const
-    QMultiMap<QString, QVariant> &parameters)': takes a type Python has no
-    way to hand over yet.
+    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
+    QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -372,11 +372,11 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   def createQuery(*__, **_) -> Never:
     """
     Qt's 'QUrlQuery QAbstractOAuthPrivate::createQuery(const
-    QMultiMap<QString, QVariant> &parameters)': takes a type Python has no
-    way to hand over yet.
+    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
+    QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuthPrivate.createQuery' has no cute function yet. Qt's "
         "'QUrlQuery QAbstractOAuthPrivate::createQuery(const "
-        "QMultiMap<QString, QVariant> &parameters)': takes a type Python "
-        "has no way to hand over yet.")
+        "QMultiMap<QString, QVariant> &parameters)': names "
+        "'QMultiMap<QString, QVariant>', which has no cute class yet.")

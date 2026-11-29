@@ -224,6 +224,13 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLEngineSharedShaders'
 
+  #  What C++ makes a QOpenGLEngineSharedShaders of, unasked, where a
+  #  QOpenGLEngineSharedShaders is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpenGLEngineSharedShaders is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QOpenGLContext',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -259,7 +259,7 @@ class QScrollBar(QAbstractSlider):
   @overload(Qt.Orientation, NoneType)
   def __init__(
       self,
-      a0: Qt.Orientation,
+      orientation: Qt.Orientation,
       parent: Optional[QWidget] = None,
   ) -> None:
     """
@@ -271,7 +271,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
     parent : Optional[QWidget]
@@ -281,7 +281,7 @@ class QScrollBar(QAbstractSlider):
     #  QScrollBar::QScrollBar(Qt::Orientation a0, QWidget *parent)
     self._noteCreation(QScrollBar, lambda: Rituals.call(
         'ritual_ZN10QScrollBarC1EN2Qt11OrientationEP7QWidget',
-        a0.value, self._addressOf(parent),
+        orientation.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +358,7 @@ class QScrollBar(QAbstractSlider):
 
   @overload(QWheelEvent)
   @overload(NoneType)
-  def wheelEvent(self, a0: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, event: Optional[QWheelEvent]) -> None:
     """
     Calls Qt's 'void QScrollBar::wheelEvent(QWheelEvent *a0)'.
 
@@ -367,7 +367,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Optional[QWheelEvent]
+    event : Optional[QWheelEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -375,7 +375,7 @@ class QScrollBar(QAbstractSlider):
     ritual = 'ritual_ZN10QScrollBar10wheelEventEP11QWheelEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QScrollBar10wheelEventEP11QWheelEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPaintEvent)
   @overload(NoneType)
@@ -400,7 +400,7 @@ class QScrollBar(QAbstractSlider):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QScrollBar::mousePressEvent(QMouseEvent *a0)'.
 
@@ -409,7 +409,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -417,11 +417,11 @@ class QScrollBar(QAbstractSlider):
     ritual = 'ritual_ZN10QScrollBar15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QScrollBar15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QScrollBar::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -430,7 +430,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -438,11 +438,11 @@ class QScrollBar(QAbstractSlider):
     ritual = 'ritual_ZN10QScrollBar17mouseReleaseEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QScrollBar17mouseReleaseEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QScrollBar::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -451,7 +451,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -459,7 +459,7 @@ class QScrollBar(QAbstractSlider):
     ritual = 'ritual_ZN10QScrollBar14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QScrollBar14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QHideEvent)
   @overload(NoneType)
@@ -484,7 +484,7 @@ class QScrollBar(QAbstractSlider):
 
   @overload(QContextMenuEvent)
   @overload(NoneType)
-  def contextMenuEvent(self, a0: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
     """
     Calls Qt's 'void QScrollBar::contextMenuEvent(QContextMenuEvent *a0)'.
 
@@ -493,7 +493,7 @@ class QScrollBar(QAbstractSlider):
     Parameters
     ----------
 
-    a0 : Optional[QContextMenuEvent]
+    event : Optional[QContextMenuEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -502,7 +502,7 @@ class QScrollBar(QAbstractSlider):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN10QScrollBar16contextMenuEventEP17QContextMenuEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QStyleOptionSlider)
   @overload(NoneType)

@@ -114,7 +114,7 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(KeyUsage)
-  def keyUsage(self, a0: KeyUsage) -> bool:
+  def keyUsage(self, keyUsage: KeyUsage) -> bool:
     """
     Calls Qt's 'bool QOpcUaX509ExtensionExtendedKeyUsage::keyUsage(KeyUsage
     a0) const'.
@@ -125,14 +125,14 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : KeyUsage
+    keyUsage : KeyUsage
       Passed on as its number.
     """
     #  bool QOpcUaX509ExtensionExtendedKeyUsage::keyUsage(KeyUsage a0) const
     return self.uglySide.call(
         'ritual_ZNK35QOpcUaX509ExtensionExtendedKeyUsage8keyUsageENS_8KeyUs'
         'ageE',
-        a0.value,
+        keyUsage.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,7 +228,7 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
         ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaX509ExtensionExtendedKeyUsage) -> None:
+  def __init__(self, rhs: QOpcUaX509ExtensionExtendedKeyUsage) -> None:
     """
     Notes what was given, for Qt's 'QOpcUaX509ExtensionExtendedKeyUsage::
     QOpcUaX509ExtensionExtendedKeyUsage(const
@@ -241,7 +241,7 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : QOpcUaX509ExtensionExtendedKeyUsage
+    rhs : QOpcUaX509ExtensionExtendedKeyUsage
       Passed on as a value: Qt reads the C++
       QOpcUaX509ExtensionExtendedKeyUsage, which stays Python's own.
     """
@@ -251,7 +251,7 @@ class QOpcUaX509ExtensionExtendedKeyUsage(QOpcUaX509Extension):
     self._noteCreation(
         QOpcUaX509ExtensionExtendedKeyUsage, lambda: Rituals.call(
             'ritual_ZN35QOpcUaX509ExtensionExtendedKeyUsageC1ERKS_',
-            self._valueOf(a0),
+            self._valueOf(rhs),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

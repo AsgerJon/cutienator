@@ -12,6 +12,7 @@ QQmlNotifierEndpoint binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
   from . import QQmlNotifier
@@ -50,10 +51,11 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlNotifierEndpoint that has a ritual and that
-  Python can call so far, 11 names in all: 'isConnected', 'disconnect',
-  'isNotifying', 'cancelNotify', 'signalIndex', 'callbackType',
-  'nextEndpoint', 'sender', 'setSender', 'senderAsObject',
-  'senderAsNotifier'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 13 names in all: 'isConnected', 'disconnect',
+  'isNotifying', 'startNotifying', 'stopNotifying', 'cancelNotify',
+  'signalIndex', 'callbackType', 'nextEndpoint', 'sender', 'setSender',
+  'senderAsObject', 'senderAsNotifier'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +63,6 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlNotifierEndpoint::~QQmlNotifierEndpoint()': the destructor:
     Python removes its C++ QQmlNotifierEndpoint by it, and has no other use
     for it.
-  - Qt's 'void QQmlNotifierEndpoint::startNotifying(qintptr
-    *originalSenderPtr)': takes a number to change where it is.
-  - Qt's 'void QQmlNotifierEndpoint::stopNotifying(qintptr
-    *originalSenderPtr)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -78,9 +76,6 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlNotifierEndpoint back gives a copy the ritual
     made for Python, in a new cute QQmlNotifierEndpoint.
-  - Each name of Qt's QQmlNotifierEndpoint that has no cute function yet,
-    'startNotifying', 'stopNotifying', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlNotifierEndpoint, each a class in here as
@@ -111,6 +106,12 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlNotifierEndpoint'
+
+  #  What C++ makes a QQmlNotifierEndpoint of, unasked, where a
+  #  QQmlNotifierEndpoint is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlNotifierEndpoint is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlNotifierEndpoint.Callback',)
 
   #  Qt's '~QQmlNotifierEndpoint()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlNotifierEndpoint behind a cute one, and
@@ -414,6 +415,52 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QQmlNotifierEndpoint10disconnectEv',
     )
 
+  def startNotifying(self) -> int:
+    """
+    Calls Qt's 'void QQmlNotifierEndpoint::startNotifying(qintptr
+    *originalSenderPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlnotifierendpoint.html#startNotifying
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'originalSenderPtr', in that order.
+    """
+    #  void QQmlNotifierEndpoint::startNotifying(qintptr *originalSenderPtr)
+    originalSenderPtr = ctypes.c_longlong()
+    self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_ZN20QQmlNotifierEndpoint14startNotifyingEPx',
+        ctypes.addressof(originalSenderPtr),
+    )
+    return originalSenderPtr.value
+
+  def stopNotifying(self) -> int:
+    """
+    Calls Qt's 'void QQmlNotifierEndpoint::stopNotifying(qintptr
+    *originalSenderPtr)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlnotifierendpoint.html#stopNotifying
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'originalSenderPtr', in that order.
+    """
+    #  void QQmlNotifierEndpoint::stopNotifying(qintptr *originalSenderPtr)
+    originalSenderPtr = ctypes.c_longlong()
+    self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_ZN20QQmlNotifierEndpoint13stopNotifyingEPx',
+        ctypes.addressof(originalSenderPtr),
+    )
+    return originalSenderPtr.value
+
   def cancelNotify(self) -> None:
     """
     Calls Qt's 'void QQmlNotifierEndpoint::cancelNotify()'.
@@ -426,25 +473,3 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
         'QQmlNotifierEndpoint',
         'ritual_ZN20QQmlNotifierEndpoint12cancelNotifyEv',
     )
-
-  @staticmethod
-  def startNotifying(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlNotifierEndpoint::startNotifying(qintptr
-    *originalSenderPtr)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlNotifierEndpoint.startNotifying' has no cute function yet. "
-        "Qt's 'void QQmlNotifierEndpoint::startNotifying(qintptr "
-        "*originalSenderPtr)': takes a number to change where it is.")
-
-  @staticmethod
-  def stopNotifying(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlNotifierEndpoint::stopNotifying(qintptr
-    *originalSenderPtr)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlNotifierEndpoint.stopNotifying' has no cute function yet. "
-        "Qt's 'void QQmlNotifierEndpoint::stopNotifying(qintptr "
-        "*originalSenderPtr)': takes a number to change where it is.")

@@ -79,7 +79,7 @@ class QWizard(QDialog):
   - Qt's 'QList<int> QWizard::pageIds() const': gives a type Python has no
     way to take yet.
   - Qt's 'void QWizard::setButtonLayout(const QList<WizardButton> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QWizard::WizardButton>', which has no cute class yet.
   - Qt's 'QWizardPrivate *QWizard::d_func()': gives 'QWizardPrivate', which
     has no cute class yet.
   - Qt's 'const QWizardPrivate *QWizard::d_func() const': gives
@@ -1302,12 +1302,12 @@ class QWizard(QDialog):
   def setButtonLayout(*__, **_) -> Never:
     """
     Qt's 'void QWizard::setButtonLayout(const QList<WizardButton> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QWizard::WizardButton>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWizard.setButtonLayout' has no cute function yet. Qt's 'void "
         "QWizard::setButtonLayout(const QList<WizardButton> &layout)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<QWizard::WizardButton>', which has no cute class yet.")
 
   @staticmethod
   def visitedIds(*__, **_) -> Never:

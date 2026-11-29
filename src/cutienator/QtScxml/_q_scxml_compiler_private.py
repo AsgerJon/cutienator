@@ -12,6 +12,7 @@ QScxmlCompilerPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,9 +23,10 @@ from ..QtCore import QList, QStringList
 from . import DocumentModel, QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QString, QXmlStreamAttributes, QXmlStreamReader
+  from ..QtCore import QByteArray, QString, QXmlStreamAttributes
+  from ..QtCore import QXmlStreamReader
   from . import QScxmlError, QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -49,9 +51,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScxmlCompilerPrivate that has a ritual and that
-  Python can call so far, 76 names in all: 'get', 'verifyDocument',
+  Python can call so far, 77 names in all: 'get', 'verifyDocument',
   'scxmlDocument', 'fileName', 'setFileName', 'loader', 'setLoader',
-  'readDocument', 'parseSubDocument', 'parseSubElement', 'errors',
+  'readDocument', 'parseSubDocument', 'parseSubElement', 'load', 'errors',
   'addError', 'instantiateStateMachine', 'instantiateDataModel',
   'currentParent', 'xmlLocation', 'maybeId', 'lastIf', 'checkAttributes',
   'preReadElementScxml', 'preReadElementState', 'preReadElementParallel',
@@ -79,17 +81,15 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QByteArray QScxmlCompilerPrivate::load(const QString &name, bool
-    *ok)': takes a number to change where it is.
   - Qt's 'bool QScxmlCompilerPrivate::checkAttributes(const
     QXmlStreamAttributes &attributes,
     QScxmlCompilerPrivate::ParserState::Kind kind)': names the enum
     'QScxmlCompilerPrivate::ParserState::Kind', whose class cannot be named
     here.
-  - Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives a type Python
-    has no way to take yet.
-  - Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives a type
-    Python has no way to take yet.
+  - Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives
+    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
+  - Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives
+    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
 
   What to expect
   --------------
@@ -103,7 +103,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QScxmlCompilerPrivate.
   - Each name of Qt's QScxmlCompilerPrivate that has no cute function yet,
-    'current', 'load', 'previous', holds a function that raises
+    'current', 'previous', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -279,6 +279,12 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlCompilerPrivate'
+
+  #  What C++ makes a QScxmlCompilerPrivate of, unasked, where a
+  #  QScxmlCompilerPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QScxmlCompilerPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QXmlStreamReader',)
 
   #  Fallback Variables
 
@@ -654,6 +660,37 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
         'l6InvokeEP16QXmlStreamReaderRK7QString',
         self._addressOf(parentInvoke), self._addressOf(reader), fileName,
     )
+
+  @overload(str)
+  def load(self, name: str) -> Tuple[QByteArray, bool]:
+    """
+    Calls Qt's 'QByteArray QScxmlCompilerPrivate::load(const QString &name,
+    bool *ok)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlcompilerprivate.html#load
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[QByteArray, bool]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'ok'.
+    """
+    #  QByteArray QScxmlCompilerPrivate::load(const QString &name, bool *ok)
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN21QScxmlCompilerPrivate4loadERK7QStringPb',
+        name, ctypes.addressof(ok),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, ok.value
 
   @overload(str)
   def addError(self, msg: str) -> None:
@@ -1500,32 +1537,21 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def current(*__, **_) -> Never:
     """
-    Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives a type Python
-    has no way to take yet.
+    Qt's 'ParserState &QScxmlCompilerPrivate::current()': gives
+    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlCompilerPrivate.current' has no cute function yet. Qt's "
-        "'ParserState &QScxmlCompilerPrivate::current()': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def load(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QScxmlCompilerPrivate::load(const QString &name, bool
-    *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QScxmlCompilerPrivate.load' has no cute function yet. Qt's "
-        "'QByteArray QScxmlCompilerPrivate::load(const QString &name, bool "
-        "*ok)': takes a number to change where it is.")
+        "'ParserState &QScxmlCompilerPrivate::current()': gives "
+        "'QScxmlCompilerPrivate::ParserState', which has no cute class yet.")
 
   @staticmethod
   def previous(*__, **_) -> Never:
     """
-    Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives a type
-    Python has no way to take yet.
+    Qt's 'ParserState &QScxmlCompilerPrivate::previous()': gives
+    'QScxmlCompilerPrivate::ParserState', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlCompilerPrivate.previous' has no cute function yet. Qt's "
-        "'ParserState &QScxmlCompilerPrivate::previous()': gives a type "
-        "Python has no way to take yet.")
+        "'ParserState &QScxmlCompilerPrivate::previous()': gives "
+        "'QScxmlCompilerPrivate::ParserState', which has no cute class yet.")

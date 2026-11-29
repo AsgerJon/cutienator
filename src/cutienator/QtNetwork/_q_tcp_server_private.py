@@ -332,8 +332,8 @@ class QTcpServerPrivate(QObjectPrivate, QAbstractSocketEngineReceiver):
   @overload(QNetworkProxy, NoneType)
   def proxyAuthenticationRequired(
       self,
-      a0: QNetworkProxy,
-      a1: Optional[QAuthenticator],
+      proxy: QNetworkProxy,
+      authenticator: Optional[QAuthenticator],
   ) -> None:
     """
     Calls Qt's 'void QTcpServerPrivate::proxyAuthenticationRequired(const
@@ -345,11 +345,11 @@ class QTcpServerPrivate(QObjectPrivate, QAbstractSocketEngineReceiver):
     Parameters
     ----------
 
-    a0 : QNetworkProxy
+    proxy : QNetworkProxy
       Passed on as a value: Qt reads the C++ QNetworkProxy, which stays
       Python's own.
 
-    a1 : Optional[QAuthenticator]
+    authenticator : Optional[QAuthenticator]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -362,4 +362,6 @@ class QTcpServerPrivate(QObjectPrivate, QAbstractSocketEngineReceiver):
       ritual = (
           'ritual_own_ZN17QTcpServerPrivate27proxyAuthenticationRequiredERK'
           '13QNetworkProxyP14QAuthenticator')
-    self.uglySide.call(ritual, self._valueOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual, self._valueOf(proxy), self._addressOf(authenticator),
+    )

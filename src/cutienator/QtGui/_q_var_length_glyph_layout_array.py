@@ -79,6 +79,13 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
       'QGlyphLayout': 'ritual_cast_QVarLengthGlyphLayoutArray_QGlyphLayout',
   }
 
+  #  What C++ makes a QVarLengthGlyphLayoutArray of, unasked, where a
+  #  QVarLengthGlyphLayoutArray is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QVarLengthGlyphLayoutArray is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QVarLengthGlyphLayoutArray()'. Naming it makes this a value
   #  class: Python owns every C++ QVarLengthGlyphLayoutArray behind a cute
   #  one, and removes it by this ritual.

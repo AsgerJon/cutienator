@@ -13,6 +13,7 @@ QProtobufSelfcheckIterator binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -75,11 +76,11 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     QProtobufSelfcheckIterator::operator--(int a0)': an operator Python has
     no name for.
   - Qt's 'bool operator==(const QProtobufSelfcheckIterator &lhs, const
-    QByteArray::const_iterator &other)': takes a type Python has no way to
-    hand over yet.
+    QByteArray::const_iterator &other)': names 'QByteArray::const_iterator',
+    which has no cute class yet.
   - Qt's 'bool operator!=(const QProtobufSelfcheckIterator &lhs, const
-    QByteArray::const_iterator &other)': takes a type Python has no way to
-    hand over yet.
+    QByteArray::const_iterator &other)': names 'QByteArray::const_iterator',
+    which has no cute class yet.
   - Qt's 'QProtobufSelfcheckIterator::~QProtobufSelfcheckIterator()': the
     destructor: Python removes its C++ QProtobufSelfcheckIterator by it, and
     has no other use for it.
@@ -188,7 +189,7 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call(
         'ritual_ZNK26QProtobufSelfcheckIterator4dataEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def bytesLeft(self) -> int:
     """

@@ -14,10 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QSSGRenderItem2D
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderItem2D = WAIT['QSSGRenderItem2D']
 
 
 class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
@@ -29,15 +38,16 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderItem2DData that has a ritual and that
-  Python can call so far, 1 name in all: 'releaseAll'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 2 names in all: 'releaseRenderData', 'releaseAll'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderItem2DData::QSSGRenderItem2DData(const
-    QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python has no
-    way to hand over yet.
+    QSSGGlobalRenderNodeDataPtr &globalNodeData)': names
+    'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.
   - Qt's 'QSSGRenderItem2DData::~QSSGRenderItem2DData()': the destructor:
     Python never removes a C++ QSSGRenderItem2DData.
   - Qt's 'ModelViewProjections
@@ -45,15 +55,13 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
     const': takes a type Python has no way to hand over yet.
   - Qt's 'ModelViewProjections
     QSSGRenderItem2DData::getModelViewProjection(const QSSGRenderItem2D
-    &item) const': takes a type Python has no way to hand over yet.
+    &item) const': gives a type Python has no way to take yet.
   - Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
-    QSSGRenderItem2D &item) const': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderItem2D &item) const': gives a type Python has no way to take
+    yet.
   - Qt's 'const QSSGGlobalRenderNodeDataPtr
-    &QSSGRenderItem2DData::globalNodeData() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'void QSSGRenderItem2DData::releaseRenderData(const QSSGRenderItem2D
-    &item)': takes a type Python has no way to hand over yet.
+    &QSSGRenderItem2DData::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -74,8 +82,8 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QSSGRenderItem2DData.
   - Each name of Qt's QSSGRenderItem2DData that has no cute function yet,
     '__init__', 'getItem2DRenderer', 'getModelViewProjection',
-    'globalNodeData', 'releaseRenderData', 'updateItem2DData', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'globalNodeData', 'updateItem2DData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,14 +130,14 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSSGRenderItem2DData::QSSGRenderItem2DData(const
-    QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python has no
-    way to hand over yet.
+    QSSGGlobalRenderNodeDataPtr &globalNodeData)': names
+    'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderItem2DData.__init__' has no cute function yet. Qt's "
         "'QSSGRenderItem2DData::QSSGRenderItem2DData(const "
-        "QSSGGlobalRenderNodeDataPtr &globalNodeData)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSSGGlobalRenderNodeDataPtr &globalNodeData)': names "
+        "'QSSGGlobalRenderNodeDataPtr', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +159,30 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderItem2D)
+  def releaseRenderData(self, item: QSSGRenderItem2D) -> None:
+    """
+    Calls Qt's 'void QSSGRenderItem2DData::releaseRenderData(const
+    QSSGRenderItem2D &item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderitem2ddata.html#releaseRenderData
+
+    Parameters
+    ----------
+
+    item : QSSGRenderItem2D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderItem2DData::releaseRenderData(const QSSGRenderItem2D
+    #      &item)
+    self.uglySide.call(
+        'ritual_ZN20QSSGRenderItem2DData17releaseRenderDataERK16QSSGRenderI'
+        'tem2D',
+        self._addressOf(item),
+    )
+
   def releaseAll(self) -> None:
     """
     Calls Qt's 'void QSSGRenderItem2DData::releaseAll()'.
@@ -165,14 +197,14 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   def getItem2DRenderer(*__, **_) -> Never:
     """
     Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const
-    QSSGRenderItem2D &item) const': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderItem2D &item) const': gives a type Python has no way to take
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderItem2DData.getItem2DRenderer' has no cute function yet. "
         "Qt's 'Item2DRenderer QSSGRenderItem2DData::getItem2DRenderer(const "
-        "QSSGRenderItem2D &item) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGRenderItem2D &item) const': gives a type Python has no way to "
+        "take yet.")
 
   @staticmethod
   def getModelViewProjection(*__, **_) -> Never:
@@ -182,7 +214,7 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
       const': takes a type Python has no way to hand over yet.
     - Qt's 'ModelViewProjections
       QSSGRenderItem2DData::getModelViewProjection(const QSSGRenderItem2D
-      &item) const': takes a type Python has no way to hand over yet.
+      &item) const': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRenderItem2DData.getModelViewProjection' has no cute function "
@@ -191,33 +223,22 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
         "h) const': takes a type Python has no way to hand over yet. Qt's "
         "'ModelViewProjections "
         "QSSGRenderItem2DData::getModelViewProjection(const "
-        "QSSGRenderItem2D &item) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGRenderItem2D &item) const': gives a type Python has no way to "
+        "take yet.")
 
   @staticmethod
   def globalNodeData(*__, **_) -> Never:
     """
     Qt's 'const QSSGGlobalRenderNodeDataPtr
-    &QSSGRenderItem2DData::globalNodeData() const': gives a type Python has
-    no way to take yet.
+    &QSSGRenderItem2DData::globalNodeData() const': gives
+    'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderItem2DData.globalNodeData' has no cute function yet. "
         "Qt's 'const QSSGGlobalRenderNodeDataPtr "
-        "&QSSGRenderItem2DData::globalNodeData() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def releaseRenderData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderItem2DData::releaseRenderData(const QSSGRenderItem2D
-    &item)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderItem2DData.releaseRenderData' has no cute function yet. "
-        "Qt's 'void QSSGRenderItem2DData::releaseRenderData(const "
-        "QSSGRenderItem2D &item)': takes a type Python has no way to hand "
-        "over yet.")
+        "&QSSGRenderItem2DData::globalNodeData() const': gives "
+        "'std::shared_ptr<QSSGGlobalRenderNodeData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def updateItem2DData(*__, **_) -> Never:

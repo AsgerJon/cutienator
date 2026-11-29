@@ -17,14 +17,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QIOOperationPrivate, QMetaObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIOOperationPrivate = WAIT['QIOOperationPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,8 +50,7 @@ class QIOOperation(QObject):
   Every function of Qt's QIOOperation that has a ritual and that Python can
   call so far, 9 names in all: 'metaObject', 'tr', 'type', 'error',
   'isFinished', 'finished', 'errorOccurred', 'ensureCompleteOrCanceled',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +61,6 @@ class QIOOperation(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QIOOperation::~QIOOperation()': the destructor: Python never
     removes a C++ QIOOperation.
-  - Qt's 'QIOOperation::QIOOperation(QIOOperationPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QIOOperationPrivate *QIOOperation::d_func() const': takes in
     Python what 'QIOOperationPrivate *QIOOperation::d_func()' takes.
 
@@ -81,9 +83,6 @@ class QIOOperation(QObject):
   - Qt tells when it has removed the C++ QIOOperation. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QIOOperation that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QIOOperation, each a class in here as in C++,
@@ -269,16 +268,37 @@ class QIOOperation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QIOOperationPrivate)
+  @overload(QIOOperationPrivate, QObject)
+  @overload(QIOOperationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QIOOperationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QIOOperation::QIOOperation(QIOOperationPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QIOOperation::QIOOperation(QIOOperationPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiooperation.html#QIOOperation
+
+    Parameters
+    ----------
+
+    dd : QIOOperationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QIOOperation.__init__' has no cute function yet. Qt's "
-        "'QIOOperation::QIOOperation(QIOOperationPrivate &dd, QObject "
-        "*parent)': takes a type Python has no way to hand over yet.")
+    #  QIOOperation::QIOOperation(QIOOperationPrivate &dd, QObject *parent)
+    self._noteCreation(QIOOperation, lambda: Rituals.call(
+        'ritual_ZN12QIOOperationC1ER19QIOOperationPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

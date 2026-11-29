@@ -12,6 +12,7 @@ QListViewPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,15 +23,17 @@ from ..QtCore import QItemSelectionModel, QList
 from . import QAbstractItemViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QItemSelection, QModelIndex, QPoint, QRect, QSize
+  from ..QtGui import QDropEvent
   from . import QItemViewPaintPair, QListView, QListViewItem
   from . import QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDropEvent = WAIT['QDropEvent']
   QListViewItem = WAIT['QListViewItem']
   QModelIndex = WAIT['QModelIndex']
   QPoint = WAIT['QPoint']
@@ -56,13 +59,13 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QListViewPrivate that has a ritual and that Python
-  can call so far, 38 names in all: 'q_func', 'clear', 'prepareItemsLayout',
+  can call so far, 39 names in all: 'q_func', 'clear', 'prepareItemsLayout',
   'doItemsLayout', 'intersectingSet', 'resetBatchStartRow', 'batchStartRow',
   'contentsSize', 'setContentsSize', 'flipX', 'viewItemRect',
   'indexToListViewItem', 'listViewItemToIndex', 'hasRectForIndex',
   'rectForIndex', 'cellRectForIndex', 'viewUpdateGeometries',
   'mapToViewport', 'closestIndex', 'itemSize', 'selectionAllowed',
-  'selection', 'selectAll', 'accessibleChildIndex', 'setGridSize',
+  'selection', 'selectAll', 'dropOn', 'accessibleChildIndex', 'setGridSize',
   'gridSize', 'setWrapping', 'isWrapping', 'setSpacing', 'spacing',
   'setSelectionRectVisible', 'isSelectionRectVisible', 'modelIndex',
   'isHidden', 'isHiddenOrDisabled', 'scrollElasticBandBy',
@@ -87,8 +90,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     QModelIndex &idx) const': gives the enum
     'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
     here.
-  - Qt's 'bool QListViewPrivate::dropOn(QDropEvent *event, int *row, int
-    *col, QModelIndex *index)': takes a number to change where it is.
   - Qt's 'QList<int> QListViewPrivate::hiddenRowIds() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex>
@@ -1061,6 +1062,50 @@ class QListViewPrivate(QAbstractItemViewPrivate):
           'ritual_own_ZN16QListViewPrivate9selectAllE6QFlagsIN19QItemSelect'
           'ionModel13SelectionFlagEE')
     self.uglySide.call(ritual, command.value)
+
+  @overload(QDropEvent, QModelIndex)
+  @overload(QDropEvent, NoneType)
+  @overload(NoneType, QModelIndex)
+  @overload(NoneType, NoneType)
+  def dropOn(
+      self,
+      event: Optional[QDropEvent],
+      index: Optional[QModelIndex],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QListViewPrivate::dropOn(QDropEvent *event, int *row,
+    int *col, QModelIndex *index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistviewprivate.html#dropOn
+
+    Parameters
+    ----------
+
+    event : Optional[QDropEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : Optional[QModelIndex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'row' and 'col'.
+    """
+    #  bool QListViewPrivate::dropOn(QDropEvent *event, int *row, int *col,
+    #      QModelIndex *index)
+    row = ctypes.c_int()
+    col = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN16QListViewPrivate6dropOnEP10QDropEventPiS2_P11QModelInde'
+        'x',
+        self._addressOf(event), ctypes.addressof(row), ctypes.addressof(col),
+        self._addressOf(index),
+    )
+    return given, row.value, col.value
 
   @overload(int, int)
   def scrollElasticBandBy(self, dx: int, dy: int) -> None:

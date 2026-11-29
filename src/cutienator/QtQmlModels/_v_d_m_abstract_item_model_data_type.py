@@ -18,17 +18,20 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
-from ..QtCore import QAbstractDynamicMetaObject
+from ..QtCore import QAbstractDynamicMetaObject, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QObject
+  from ..QtCore import QByteArray, QObject, QVariant
+  from . import QQmlAdaptorModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QObject = WAIT['QObject']
+  QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,7 +47,9 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   -----------
 
   Every function of Qt's VDMAbstractItemModelDataType that has a ritual and
-  that Python can call so far, 1 name in all: 'objectDestroyed'. None can be
+  that Python can call so far, 9 names in all: 'replaceWatchedRoles',
+  'objectDestroyed', 'rowCount', 'columnCount', 'cleanup',
+  'parentModelIndex', 'modelIndex', 'canFetchMore', 'fetchMore'. None can be
   made from Python: one comes out of a function of another class that gives
   one back.
 
@@ -53,30 +58,9 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
 
   - Qt's 'void VDMAbstractItemModelDataType::notifyItems(const
     QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>> &guardedItems,
-    int index, QQmlDelegateModel::DelegateModelAccess access) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void
-    VDMAbstractItemModelDataType::replaceWatchedRoles(QQmlAdaptorModel &a0,
-    const QList<QByteArray> &oldRoles, const QList<QByteArray> &newRoles)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'int VDMAbstractItemModelDataType::rowCount(const QQmlAdaptorModel
-    &model) const': takes a type Python has no way to hand over yet.
-  - Qt's 'int VDMAbstractItemModelDataType::columnCount(const
-    QQmlAdaptorModel &model) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void VDMAbstractItemModelDataType::cleanup(QQmlAdaptorModel &a0)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant VDMAbstractItemModelDataType::parentModelIndex(const
-    QQmlAdaptorModel &model) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QVariant VDMAbstractItemModelDataType::modelIndex(const
-    QQmlAdaptorModel &model, int index) const': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool VDMAbstractItemModelDataType::canFetchMore(const
-    QQmlAdaptorModel &model) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void VDMAbstractItemModelDataType::fetchMore(QQmlAdaptorModel
-    &model) const': takes a type Python has no way to hand over yet.
+    int index, QQmlDelegateModel::DelegateModelAccess access) const': names
+    'QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -134,6 +118,145 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlAdaptorModel)
+  def rowCount(self, model: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMAbstractItemModelDataType::rowCount(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#rowCount
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMAbstractItemModelDataType::rowCount(const QQmlAdaptorModel
+    #      &model) const
+    return self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType8rowCountERK16QQmlAdaptorM'
+        'odel',
+        self._addressOf(model),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def columnCount(self, model: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMAbstractItemModelDataType::columnCount(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#columnCount
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMAbstractItemModelDataType::columnCount(const QQmlAdaptorModel
+    #      &model) const
+    return self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType11columnCountERK16QQmlAdap'
+        'torModel',
+        self._addressOf(model),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def parentModelIndex(self, model: QQmlAdaptorModel) -> QVariant:
+    """
+    Calls Qt's 'QVariant VDMAbstractItemModelDataType::parentModelIndex(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#parentModelIndex
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant VDMAbstractItemModelDataType::parentModelIndex(const
+    #      QQmlAdaptorModel &model) const
+    address = self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType16parentModelIndexERK16QQm'
+        'lAdaptorModel',
+        self._addressOf(model),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QQmlAdaptorModel, int)
+  def modelIndex(self, model: QQmlAdaptorModel, index: int) -> QVariant:
+    """
+    Calls Qt's 'QVariant VDMAbstractItemModelDataType::modelIndex(const
+    QQmlAdaptorModel &model, int index) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#modelIndex
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant VDMAbstractItemModelDataType::modelIndex(const
+    #      QQmlAdaptorModel &model, int index) const
+    address = self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType10modelIndexERK16QQmlAdapt'
+        'orModeli',
+        self._addressOf(model), index,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
+  @overload(QQmlAdaptorModel)
+  def canFetchMore(self, model: QQmlAdaptorModel) -> bool:
+    """
+    Calls Qt's 'bool VDMAbstractItemModelDataType::canFetchMore(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#canFetchMore
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool VDMAbstractItemModelDataType::canFetchMore(const QQmlAdaptorModel
+    #      &model) const
+    return self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType12canFetchMoreERK16QQmlAda'
+        'ptorModel',
+        self._addressOf(model),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +310,50 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlAdaptorModel, QList[QByteArray], QList[QByteArray])
+  def replaceWatchedRoles(
+      self,
+      a0: QQmlAdaptorModel,
+      oldRoles: QList[QByteArray],
+      newRoles: QList[QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    VDMAbstractItemModelDataType::replaceWatchedRoles(QQmlAdaptorModel &a0,
+    const QList<QByteArray> &oldRoles, const QList<QByteArray> &newRoles)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html
+
+    Parameters
+    ----------
+
+    a0 : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    oldRoles : QList[QByteArray]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    newRoles : QList[QByteArray]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void
+    #      VDMAbstractItemModelDataType::replaceWatchedRoles(QQmlAdaptorModel
+    #      &a0, const QList<QByteArray> &oldRoles, const QList<QByteArray>
+    #      &newRoles) const
+    self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType19replaceWatchedRolesER16Q'
+        'QmlAdaptorModelRK5QListI10QByteArrayES6_',
+        self._addressOf(a0), self._valueOf(oldRoles),
+        self._valueOf(newRoles),
+    )
+
   @overload(QObject)
   @overload(NoneType)
   def objectDestroyed(self, a0: Optional[QObject]) -> None:
@@ -208,6 +375,53 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
     self.uglySide.call(
         'ritual_ZN28VDMAbstractItemModelDataType15objectDestroyedEP7QObject',
         self._addressOf(a0, 'QObject'),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def cleanup(self, a0: QQmlAdaptorModel) -> None:
+    """
+    Calls Qt's 'void VDMAbstractItemModelDataType::cleanup(QQmlAdaptorModel
+    &a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#cleanup
+
+    Parameters
+    ----------
+
+    a0 : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void VDMAbstractItemModelDataType::cleanup(QQmlAdaptorModel &a0) const
+    self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType7cleanupER16QQmlAdaptorMod'
+        'el',
+        self._addressOf(a0),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def fetchMore(self, model: QQmlAdaptorModel) -> None:
+    """
+    Calls Qt's 'void VDMAbstractItemModelDataType::fetchMore(QQmlAdaptorModel
+    &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmabstractitemmodeldatatype.html#fetchMore
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void VDMAbstractItemModelDataType::fetchMore(QQmlAdaptorModel &model)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK28VDMAbstractItemModelDataType9fetchMoreER16QQmlAdaptorM'
+        'odel',
+        self._addressOf(model),
     )
 
   @staticmethod
@@ -269,12 +483,15 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
     """
     Qt's 'void VDMAbstractItemModelDataType::notifyItems(const
     QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>> &guardedItems,
-    int index, QQmlDelegateModel::DelegateModelAccess access) const': takes a
-    type Python has no way to hand over yet.
+    int index, QQmlDelegateModel::DelegateModelAccess access) const': names
+    'QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'VDMAbstractItemModelDataType.notifyItems' has no cute function "
         "yet. Qt's 'void VDMAbstractItemModelDataType::notifyItems(const "
         "QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>> "
         "&guardedItems, int index, QQmlDelegateModel::DelegateModelAccess "
-        "access) const': takes a type Python has no way to hand over yet.")
+        "access) const': names "
+        "'QVarLengthArray<QQmlGuard<QQmlDMAbstractItemModelData>>', which "
+        "has no cute class yet.")

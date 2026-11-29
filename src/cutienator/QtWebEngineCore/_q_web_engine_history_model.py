@@ -155,6 +155,12 @@ class QWebEngineHistoryModel(QAbstractListModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistoryModel'
 
+  #  What C++ makes a QWebEngineHistoryModel of, unasked, where a
+  #  QWebEngineHistoryModel is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QWebEngineHistoryModel is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWebEngineHistoryModelPrivate',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -290,7 +296,7 @@ class QWebEngineHistoryModel(QAbstractListModel):
 
   @overload(QWebEngineHistoryModelPrivate)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QWebEngineHistoryModelPrivate]) -> None:
+  def __init__(self, d: Optional[QWebEngineHistoryModelPrivate]) -> None:
     """
     Notes what was given, for Qt's
     'QWebEngineHistoryModel::QWebEngineHistoryModel(
@@ -302,7 +308,7 @@ class QWebEngineHistoryModel(QAbstractListModel):
     Parameters
     ----------
 
-    a0 : Optional[QWebEngineHistoryModelPrivate]
+    d : Optional[QWebEngineHistoryModelPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -311,7 +317,7 @@ class QWebEngineHistoryModel(QAbstractListModel):
     self._noteCreation(QWebEngineHistoryModel, lambda: Rituals.call(
         'ritual_ZN22QWebEngineHistoryModelC1EP29QWebEngineHistoryModelPriva'
         'te',
-        self._addressOf(a0),
+        self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

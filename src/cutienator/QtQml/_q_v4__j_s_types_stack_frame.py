@@ -12,6 +12,7 @@ QV4::JSTypesStackFrame binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -260,7 +261,7 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     """
     #  const char *QV4::JSTypesStackFrame::yield() const
     chars = self.uglySide.call('ritual_ZNK3QV417JSTypesStackFrame5yieldEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def yieldIsIterator(self) -> bool:
     """

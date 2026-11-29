@@ -57,11 +57,11 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   ------------------------------------------
 
   - Qt's 'void DeclarativeAbstractRenderNode::setSeriesData(bool mapDirty,
-    const GLXYDataMap &dataMap)': takes a type Python has no way to hand over
-    yet.
+    const GLXYDataMap &dataMap)': names 'GLXYDataMap', which has no cute
+    class yet.
   - Qt's 'void DeclarativeAbstractRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': takes a type Python has no way to
-    hand over yet.
+    QList<MouseEventResponse> &responses)': names
+    'QList<MouseEventResponse>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -338,25 +338,25 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   def setSeriesData(*__, **_) -> Never:
     """
     Qt's 'void DeclarativeAbstractRenderNode::setSeriesData(bool mapDirty,
-    const GLXYDataMap &dataMap)': takes a type Python has no way to hand over
-    yet.
+    const GLXYDataMap &dataMap)': names 'GLXYDataMap', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'DeclarativeAbstractRenderNode.setSeriesData' has no cute function "
         "yet. Qt's 'void DeclarativeAbstractRenderNode::setSeriesData(bool "
-        "mapDirty, const GLXYDataMap &dataMap)': takes a type Python has no "
-        "way to hand over yet.")
+        "mapDirty, const GLXYDataMap &dataMap)': names 'GLXYDataMap', which "
+        "has no cute class yet.")
 
   @staticmethod
   def takeMouseEventResponses(*__, **_) -> Never:
     """
     Qt's 'void DeclarativeAbstractRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': takes a type Python has no way to
-    hand over yet.
+    QList<MouseEventResponse> &responses)': names
+    'QList<MouseEventResponse>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'DeclarativeAbstractRenderNode.takeMouseEventResponses' has no "
         "cute function yet. Qt's 'void "
         "DeclarativeAbstractRenderNode::takeMouseEventResponses(QList<MouseE"
-        "ventResponse> &responses)': takes a type Python has no way to hand "
-        "over yet.")
+        "ventResponse> &responses)': names 'QList<MouseEventResponse>', "
+        "which has no cute class yet.")

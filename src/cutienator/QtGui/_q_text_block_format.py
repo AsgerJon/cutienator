@@ -12,13 +12,20 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QTextFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class QTextBlockFormat(QTextFormat):
@@ -37,25 +44,23 @@ class QTextBlockFormat(QTextFormat):
   -----------
 
   Every function of Qt's QTextBlockFormat that has a ritual and that Python
-  can call so far, 26 names in all: 'isValid', 'setAlignment', 'alignment',
+  can call so far, 27 names in all: 'isValid', 'setAlignment', 'alignment',
   'setTopMargin', 'topMargin', 'setBottomMargin', 'bottomMargin',
   'setLeftMargin', 'leftMargin', 'setRightMargin', 'rightMargin',
   'setTextIndent', 'textIndent', 'setIndent', 'indent', 'setHeadingLevel',
   'headingLevel', 'setLineHeight', 'lineHeight', 'lineHeightType',
   'setNonBreakableLines', 'nonBreakableLines', 'setPageBreakPolicy',
-  'pageBreakPolicy', 'setMarker', 'marker'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'pageBreakPolicy', 'setMarker', 'marker', '__rlshift__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QTextBlockFormat::setTabPositions(const
-    QList<QTextOption::Tab> &tabs)': takes a type Python has no way to hand
-    over yet.
+    QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', which
+    has no cute class yet.
   - Qt's 'QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QTextBlockFormat
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTextBlockFormat &a1)': an
     operator between other classes, written inside this one.
   - Qt's 'QTextBlockFormat::~QTextBlockFormat()': the destructor: Python
@@ -560,6 +565,45 @@ class QTextBlockFormat(QTextFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QTextBlockFormat &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextblockformat.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QTextBlockFormat &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK16QTextBlockFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,14 +667,14 @@ class QTextBlockFormat(QTextFormat):
   def setTabPositions(*__, **_) -> Never:
     """
     Qt's 'void QTextBlockFormat::setTabPositions(const
-    QList<QTextOption::Tab> &tabs)': takes a type Python has no way to hand
-    over yet.
+    QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextBlockFormat.setTabPositions' has no cute function yet. Qt's "
         "'void QTextBlockFormat::setTabPositions(const "
-        "QList<QTextOption::Tab> &tabs)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def tabPositions(*__, **_) -> Never:

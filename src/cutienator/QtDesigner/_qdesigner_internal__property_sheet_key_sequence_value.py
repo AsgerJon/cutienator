@@ -57,11 +57,12 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
   - Qt's 'qdesigner_internal::PropertySheetKeySequenceValue::
     PropertySheetKeySequenceValue(const QKeySequence::StandardKey
     &standardKey, bool translatable, const QString &disambiguation, const
-    QString &comment)': takes a type Python has no way to hand over yet.
+    QString &comment)': names 'QKeySequence::StandardKey', which has no cute
+    class yet.
   - Qt's 'void
     qdesigner_internal::PropertySheetKeySequenceValue::setStandardKey(const
-    QKeySequence::StandardKey &standardKey)': takes a type Python has no way
-    to hand over yet.
+    QKeySequence::StandardKey &standardKey)': names
+    'QKeySequence::StandardKey', which has no cute class yet.
   - Qt's 'qdesigner_internal::PropertySheetKeySequenceValue::
     ~PropertySheetKeySequenceValue()': the destructor: Python removes its C++
     qdesigner_internal::PropertySheetKeySequenceValue by it, and has no other
@@ -97,6 +98,14 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::PropertySheetKeySequenceValue'
+
+  #  What C++ makes a qdesigner_internal::PropertySheetKeySequenceValue of,
+  #  unasked, where a qdesigner_internal::PropertySheetKeySequenceValue is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a
+  #  qdesigner_internal::PropertySheetKeySequenceValue is taken makes one of
+  #  it; see 'CuteSpace'.
+  __implicit_from__ = ('QKeySequence',)
 
   #  Qt's '~qdesigner_internal::PropertySheetKeySequenceValue()'. Naming it
   #  makes this a value class: Python owns every C++
@@ -367,12 +376,12 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     """
     Qt's 'void
     qdesigner_internal::PropertySheetKeySequenceValue::setStandardKey(const
-    QKeySequence::StandardKey &standardKey)': takes a type Python has no way
-    to hand over yet.
+    QKeySequence::StandardKey &standardKey)': names
+    'QKeySequence::StandardKey', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.PropertySheetKeySequenceValue.setStandardKey' "
         "has no cute function yet. Qt's 'void "
         "qdesigner_internal::PropertySheetKeySequenceValue::setStandardKey(c"
-        "onst QKeySequence::StandardKey &standardKey)': takes a type Python "
-        "has no way to hand over yet.")
+        "onst QKeySequence::StandardKey &standardKey)': names "
+        "'QKeySequence::StandardKey', which has no cute class yet.")

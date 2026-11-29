@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QSGTexture
 
@@ -19,6 +19,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from . import QSGTexturePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGTexturePrivate = WAIT['QSGTexturePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -38,7 +44,7 @@ class QSGDynamicTexture(QSGTexture):
 
   Every function of Qt's QSGDynamicTexture that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'tr', 'updateTexture'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +55,6 @@ class QSGDynamicTexture(QSGTexture):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSGDynamicTexture::~QSGDynamicTexture()': the destructor: Python
     never removes a C++ QSGDynamicTexture.
-  - Qt's 'QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -127,6 +131,12 @@ class QSGDynamicTexture(QSGTexture):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDynamicTexture'
+
+  #  What C++ makes a QSGDynamicTexture of, unasked, where a
+  #  QSGDynamicTexture is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSGDynamicTexture is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGTexturePrivate',)
 
   #  A C++ QSGDynamicTexture Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -205,6 +215,29 @@ class QSGDynamicTexture(QSGTexture):
     #  QSGDynamicTexture::QSGDynamicTexture()
     self._noteCreation(QSGDynamicTexture, lambda: Rituals.call(
         'ritual_ZN17QSGDynamicTextureC1Ev',
+    ))
+
+  @overload(QSGTexturePrivate)
+  def __init__(self, dd: QSGTexturePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdynamictexture.html#QSGDynamicTexture
+
+    Parameters
+    ----------
+
+    dd : QSGTexturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)
+    self._noteCreation(QSGDynamicTexture, lambda: Rituals.call(
+        'ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

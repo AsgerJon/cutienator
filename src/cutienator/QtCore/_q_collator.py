@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QChar, QCollatorSortKey, QLocale
 else:
@@ -45,7 +45,7 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCollator that has a ritual and that Python can call
-  so far, 16 names in all: 'setLocale', 'locale', 'caseSensitivity',
+  so far, 17 names in all: 'swap', 'setLocale', 'locale', 'caseSensitivity',
   'setCaseSensitivity', 'setNumericMode', 'numericMode',
   'setIgnorePunctuation', 'ignorePunctuation', 'compare', '__call__',
   'sortKey', 'defaultCompare', 'defaultSortKey', '__eq__', '__ne__',
@@ -62,8 +62,6 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     no way to hand over yet.
   - Qt's 'QCollator &QCollator::operator=(QCollator &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QCollator::swap(QCollator &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'int QCollator::compare(QStringView s1, QStringView s2) const':
     takes in Python what 'int QCollator::compare(const QString &s1, const
     QString &s2) const' takes.
@@ -82,8 +80,6 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCollator back gives a copy the ritual made for
     Python, in a new cute QCollator.
-  - Each name of Qt's QCollator that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,6 +544,25 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCollator) -> None:
+    """
+    Calls Qt's 'void QCollator::swap(QCollator &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcollator.html#swap
+
+    Parameters
+    ----------
+
+    other : QCollator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCollator::swap(QCollator &other)
+    self.uglySide.call(
+        'ritual_ZN9QCollator4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QCollator::detach()'.
@@ -556,14 +571,3 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  void QCollator::detach()
     self.uglySide.call('ritual_ZN9QCollator6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCollator::swap(QCollator &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCollator.swap' has no cute function yet. Qt's 'void "
-        "QCollator::swap(QCollator &other)': takes a type Python has no way "
-        "to hand over yet.")

@@ -55,12 +55,12 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlAnyBinding that has a ritual and that Python can
-  call so far, 17 names in all: 'ofProperty', 'takeFrom',
+  call so far, 18 names in all: 'ofProperty', 'takeFrom',
   'createFromScriptString', 'removeBindingFrom', 'installOn', 'hasError',
   'isSticky', 'setSticky', '__bool__', 'isAbstractPropertyBinding',
   'isUntypedPropertyBinding', 'asUntypedPropertyBinding',
-  'asAbstractBinding', 'refresh', '__eq__', '__ne__', 'clear'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'asAbstractBinding', 'refresh', 'swap', '__eq__', '__ne__', 'clear'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,16 +70,18 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlAnyBinding QQmlAnyBinding::createFromFunction(const
     QQmlProperty &prop, QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QQmlAnyBinding QQmlAnyBinding::createFromCodeString(const
     QQmlProperty &prop, const QString &code, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16
-    lineNumber)': takes a type Python has no way to hand over yet.
+    lineNumber)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
   - Qt's 'QQmlAnyBinding QQmlAnyBinding::createTranslationBinding(const
     QQmlProperty &prop, const QQmlRefPointer<QV4::ExecutableCompilationUnit>
     &compilationUnit, const QV4::CompiledData::Binding *translationBinding,
-    QObject *scopeObject, QQmlRefPointer<QQmlContextData> context)': takes a
-    type Python has no way to hand over yet.
+    QObject *scopeObject, QQmlRefPointer<QQmlContextData> context)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlAnyBinding &QQmlAnyBinding::operator=(std::nullptr_t a0)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlAnyBinding &QQmlAnyBinding::operator=(QQmlAbstractBinding
@@ -99,8 +101,6 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QQmlAnyBinding &QQmlAnyBinding::operator=(QQmlAnyBinding &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QQmlAnyBinding::swap(QQmlAnyBinding &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQmlAnyBinding &QQmlAnyBinding::operator=(const QQmlAnyBinding
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlAnyBinding::~QQmlAnyBinding()': the destructor: Python removes
@@ -120,8 +120,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QQmlAnyBinding.
   - Each name of Qt's QQmlAnyBinding that has no cute function yet,
     'createFromCodeString', 'createFromFunction', 'createTranslationBinding',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQmlAnyBinding, each a class in here as in
@@ -622,6 +622,25 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     #  void QQmlAnyBinding::refresh()
     self.uglySide.call('ritual_ZN14QQmlAnyBinding7refreshEv')
 
+  @overload(THIS)
+  def swap(self, other: QQmlAnyBinding) -> None:
+    """
+    Calls Qt's 'void QQmlAnyBinding::swap(QQmlAnyBinding &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlanybinding.html#swap
+
+    Parameters
+    ----------
+
+    other : QQmlAnyBinding
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlAnyBinding::swap(QQmlAnyBinding &other)
+    self.uglySide.call(
+        'ritual_ZN14QQmlAnyBinding4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QQmlAnyBinding::clear()'.
@@ -637,14 +656,16 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlAnyBinding QQmlAnyBinding::createFromCodeString(const
     QQmlProperty &prop, const QString &code, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16
-    lineNumber)': takes a type Python has no way to hand over yet.
+    lineNumber)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlAnyBinding.createFromCodeString' has no cute function yet. "
         "Qt's 'QQmlAnyBinding QQmlAnyBinding::createFromCodeString(const "
         "QQmlProperty &prop, const QString &code, QObject *obj, const "
         "QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16 "
-        "lineNumber)': takes a type Python has no way to hand over yet.")
+        "lineNumber)': names 'QQmlRefPointer<QQmlContextData>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def createFromFunction(*__, **_) -> Never:
@@ -652,14 +673,15 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlAnyBinding QQmlAnyBinding::createFromFunction(const
     QQmlProperty &prop, QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlAnyBinding.createFromFunction' has no cute function yet. Qt's "
         "'QQmlAnyBinding QQmlAnyBinding::createFromFunction(const "
         "QQmlProperty &prop, QV4::Function *function, QObject *obj, const "
         "QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext "
-        "*scope)': takes a type Python has no way to hand over yet.")
+        "*scope)': names 'QQmlRefPointer<QQmlContextData>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createTranslationBinding(*__, **_) -> Never:
@@ -667,8 +689,9 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlAnyBinding QQmlAnyBinding::createTranslationBinding(const
     QQmlProperty &prop, const QQmlRefPointer<QV4::ExecutableCompilationUnit>
     &compilationUnit, const QV4::CompiledData::Binding *translationBinding,
-    QObject *scopeObject, QQmlRefPointer<QQmlContextData> context)': takes a
-    type Python has no way to hand over yet.
+    QObject *scopeObject, QQmlRefPointer<QQmlContextData> context)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlAnyBinding.createTranslationBinding' has no cute function "
@@ -677,16 +700,6 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
         "const QQmlRefPointer<QV4::ExecutableCompilationUnit> "
         "&compilationUnit, const QV4::CompiledData::Binding "
         "*translationBinding, QObject *scopeObject, "
-        "QQmlRefPointer<QQmlContextData> context)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlAnyBinding::swap(QQmlAnyBinding &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAnyBinding.swap' has no cute function yet. Qt's 'void "
-        "QQmlAnyBinding::swap(QQmlAnyBinding &other)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlRefPointer<QQmlContextData> context)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")

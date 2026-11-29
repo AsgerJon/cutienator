@@ -74,10 +74,11 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     removes a C++ QAbstractItemModelReplicaImplementation.
   - Qt's 'const QList<int>
     &QAbstractItemModelReplicaImplementation::availableRoles() const': gives
-    a type Python has no way to take yet.
+    'QList<int>', which has no cute class yet.
   - Qt's 'bool QAbstractItemModelReplicaImplementation::clearCache(const
     QtPrivate::IndexList &start, const QtPrivate::IndexList &end, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QtPrivate::IndexList', which has no cute
+    class yet.
   - Qt's 'void
     QAbstractItemModelReplicaImplementation::dataChanged(QtPrivate::IndexList
     topLeft, QtPrivate::IndexList bottomRight, QList<int> roles)': takes a
@@ -108,17 +109,18 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     type Python has no way to hand over yet.
   - Qt's 'void QAbstractItemModelReplicaImplementation::onDataChanged(const
     QtPrivate::IndexList &start, const QtPrivate::IndexList &end, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QtPrivate::IndexList', which has no cute
+    class yet.
   - Qt's 'void QAbstractItemModelReplicaImplementation::onRowsInserted(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
   - Qt's 'void QAbstractItemModelReplicaImplementation::onRowsRemoved(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
   - Qt's 'void
     QAbstractItemModelReplicaImplementation::onColumnsInserted(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
   - Qt's 'void
     QAbstractItemModelReplicaImplementation::onRowsMoved(QtPrivate::IndexList
     srcParent, int srcRow, int count, QtPrivate::IndexList destParent, int
@@ -128,22 +130,22 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     IndexList current, QtPrivate::IndexList previous)': takes a type Python
     has no way to hand over yet.
   - Qt's 'void QAbstractItemModelReplicaImplementation::fillCache(const
-    QtPrivate::IndexValuePair &pair, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    QtPrivate::IndexValuePair &pair, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'void QAbstractItemModelReplicaImplementation::onLayoutChanged(const
     QtPrivate::IndexList &parents, QAbstractItemModel::LayoutChangeHint
-    hint)': takes a type Python has no way to hand over yet.
+    hint)': names 'QtPrivate::IndexList', which has no cute class yet.
   - Qt's 'CacheData *QAbstractItemModelReplicaImplementation::cacheData(const
-    QtPrivate::IndexList &index) const': takes a type Python has no way to
-    hand over yet.
+    QtPrivate::IndexList &index) const': names 'QtPrivate::IndexList', which
+    has no cute class yet.
   - Qt's 'CacheData
     *QAbstractItemModelReplicaImplementation::createCacheData(const
-    QtPrivate::IndexList &index) const': takes a type Python has no way to
-    hand over yet.
+    QtPrivate::IndexList &index) const': names 'QtPrivate::IndexList', which
+    has no cute class yet.
   - Qt's 'CacheEntry
     *QAbstractItemModelReplicaImplementation::cacheEntry(const
-    QtPrivate::IndexList &index) const': takes a type Python has no way to
-    hand over yet.
+    QtPrivate::IndexList &index) const': names 'QtPrivate::IndexList', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -492,7 +494,7 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
   @overload(NoneType)
   def requestedData(
       self,
-      a0: Optional[QRemoteObjectPendingCallWatcher],
+      qobject: Optional[QRemoteObjectPendingCallWatcher],
   ) -> None:
     """
     Calls Qt's 'void QAbstractItemModelReplicaImplementation::requestedData(
@@ -504,7 +506,7 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectPendingCallWatcher]
+    qobject : Optional[QRemoteObjectPendingCallWatcher]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -513,14 +515,14 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     self.uglySide.call(
         'ritual_ZN39QAbstractItemModelReplicaImplementation13requestedDataE'
         'P31QRemoteObjectPendingCallWatcher',
-        self._addressOf(a0),
+        self._addressOf(qobject),
     )
 
   @overload(QRemoteObjectPendingCallWatcher)
   @overload(NoneType)
   def requestedHeaderData(
       self,
-      a0: Optional[QRemoteObjectPendingCallWatcher],
+      qobject: Optional[QRemoteObjectPendingCallWatcher],
   ) -> None:
     """
     Calls Qt's 'void
@@ -533,7 +535,7 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectPendingCallWatcher]
+    qobject : Optional[QRemoteObjectPendingCallWatcher]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -542,7 +544,7 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     self.uglySide.call(
         'ritual_ZN39QAbstractItemModelReplicaImplementation19requestedHeade'
         'rDataEP31QRemoteObjectPendingCallWatcher',
-        self._addressOf(a0),
+        self._addressOf(qobject),
     )
 
   def init(self) -> None:
@@ -708,28 +710,29 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     """
     Qt's 'const QList<int>
     &QAbstractItemModelReplicaImplementation::availableRoles() const': gives
-    a type Python has no way to take yet.
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.availableRoles' has no "
         "cute function yet. Qt's 'const QList<int> "
         "&QAbstractItemModelReplicaImplementation::availableRoles() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def clearCache(*__, **_) -> Never:
     """
     Qt's 'bool QAbstractItemModelReplicaImplementation::clearCache(const
     QtPrivate::IndexList &start, const QtPrivate::IndexList &end, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QtPrivate::IndexList', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.clearCache' has no cute "
         "function yet. Qt's 'bool "
         "QAbstractItemModelReplicaImplementation::clearCache(const "
         "QtPrivate::IndexList &start, const QtPrivate::IndexList &end, "
-        "const QList<int> &roles)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QList<int> &roles)': names 'QtPrivate::IndexList', which has "
+        "no cute class yet.")
 
   @staticmethod
   def columnsInserted(*__, **_) -> Never:
@@ -751,15 +754,15 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     """
     Qt's 'CacheData
     *QAbstractItemModelReplicaImplementation::createCacheData(const
-    QtPrivate::IndexList &index) const': takes a type Python has no way to
-    hand over yet.
+    QtPrivate::IndexList &index) const': names 'QtPrivate::IndexList', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.createCacheData' has no "
         "cute function yet. Qt's 'CacheData "
         "*QAbstractItemModelReplicaImplementation::createCacheData(const "
-        "QtPrivate::IndexList &index) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QtPrivate::IndexList &index) const': names 'QtPrivate::IndexList', "
+        "which has no cute class yet.")
 
   @staticmethod
   def currentChanged(*__, **_) -> Never:
@@ -812,15 +815,15 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
   def fillCache(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::fillCache(const
-    QtPrivate::IndexValuePair &pair, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    QtPrivate::IndexValuePair &pair, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.fillCache' has no cute "
         "function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::fillCache(const "
-        "QtPrivate::IndexValuePair &pair, const QList<int> &roles)': takes "
-        "a type Python has no way to hand over yet.")
+        "QtPrivate::IndexValuePair &pair, const QList<int> &roles)': names "
+        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def initializeModelConnections(*__, **_) -> Never:
@@ -860,15 +863,15 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     """
     Qt's 'void
     QAbstractItemModelReplicaImplementation::onColumnsInserted(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.onColumnsInserted' has no "
         "cute function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::onColumnsInserted(const "
-        "QtPrivate::IndexList &parent, int start, int end)': takes a type "
-        "Python has no way to hand over yet.")
+        "QtPrivate::IndexList &parent, int start, int end)': names "
+        "'QtPrivate::IndexList', which has no cute class yet.")
 
   @staticmethod
   def onCurrentChanged(*__, **_) -> Never:
@@ -890,44 +893,45 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::onDataChanged(const
     QtPrivate::IndexList &start, const QtPrivate::IndexList &end, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QtPrivate::IndexList', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.onDataChanged' has no "
         "cute function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::onDataChanged(const "
         "QtPrivate::IndexList &start, const QtPrivate::IndexList &end, "
-        "const QList<int> &roles)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QList<int> &roles)': names 'QtPrivate::IndexList', which has "
+        "no cute class yet.")
 
   @staticmethod
   def onLayoutChanged(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::onLayoutChanged(const
     QtPrivate::IndexList &parents, QAbstractItemModel::LayoutChangeHint
-    hint)': takes a type Python has no way to hand over yet.
+    hint)': names 'QtPrivate::IndexList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.onLayoutChanged' has no "
         "cute function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::onLayoutChanged(const "
         "QtPrivate::IndexList &parents, "
-        "QAbstractItemModel::LayoutChangeHint hint)': takes a type Python "
-        "has no way to hand over yet.")
+        "QAbstractItemModel::LayoutChangeHint hint)': names "
+        "'QtPrivate::IndexList', which has no cute class yet.")
 
   @staticmethod
   def onRowsInserted(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::onRowsInserted(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.onRowsInserted' has no "
         "cute function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::onRowsInserted(const "
-        "QtPrivate::IndexList &parent, int start, int end)': takes a type "
-        "Python has no way to hand over yet.")
+        "QtPrivate::IndexList &parent, int start, int end)': names "
+        "'QtPrivate::IndexList', which has no cute class yet.")
 
   @staticmethod
   def onRowsMoved(*__, **_) -> Never:
@@ -949,15 +953,15 @@ class QAbstractItemModelReplicaImplementation(QRemoteObjectReplica):
   def onRowsRemoved(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModelReplicaImplementation::onRowsRemoved(const
-    QtPrivate::IndexList &parent, int start, int end)': takes a type Python
-    has no way to hand over yet.
+    QtPrivate::IndexList &parent, int start, int end)': names
+    'QtPrivate::IndexList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelReplicaImplementation.onRowsRemoved' has no "
         "cute function yet. Qt's 'void "
         "QAbstractItemModelReplicaImplementation::onRowsRemoved(const "
-        "QtPrivate::IndexList &parent, int start, int end)': takes a type "
-        "Python has no way to hand over yet.")
+        "QtPrivate::IndexList &parent, int start, int end)': names "
+        "'QtPrivate::IndexList', which has no cute class yet.")
 
   @staticmethod
   def registerMetatypes(*__, **_) -> Never:

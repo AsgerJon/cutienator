@@ -96,6 +96,13 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::EntityVisitor'
 
+  #  What C++ makes a Qt3DRender::Render::EntityVisitor of, unasked, where a
+  #  Qt3DRender::Render::EntityVisitor is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::Render::EntityVisitor is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.Render.NodeManagers',)
+
   #  A C++ Qt3DRender::Render::EntityVisitor Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

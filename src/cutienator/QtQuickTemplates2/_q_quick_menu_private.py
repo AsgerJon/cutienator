@@ -1098,7 +1098,7 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   @overload(NoneType, QQuickGeometryChange, QRectF)
   def itemGeometryChanged(
       self,
-      a0: Optional[QQuickItem],
+      item: Optional[QQuickItem],
       change: QQuickGeometryChange,
       diff: QRectF,
   ) -> None:
@@ -1112,7 +1112,7 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1135,7 +1135,7 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
           'tem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._valueOf(change), self._valueOf(diff),
+        self._addressOf(item), self._valueOf(change), self._valueOf(diff),
     )
 
   def getPositioner(self) -> Optional[QQuickPopupPositioner]:

@@ -287,7 +287,7 @@ class PropertyLineEdit(QLineEdit):
     )
 
   @overload(str)
-  def insertText(self, a0: str) -> None:
+  def insertText(self, text: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::PropertyLineEdit::insertText(const
     QString &a0)'.
@@ -298,7 +298,7 @@ class PropertyLineEdit(QLineEdit):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::PropertyLineEdit::insertText(const QString
@@ -306,5 +306,5 @@ class PropertyLineEdit(QLineEdit):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal16PropertyLineEdit10insertTextERK7QSt'
         'ring',
-        a0,
+        text,
     )

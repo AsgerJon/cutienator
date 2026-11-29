@@ -55,15 +55,13 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasGridPatternPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'clone', 'createPaint', 'get',
-  'create', 'getFromCanvasBrush', 'createGridPattern'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'clone', 'equals', 'createPaint',
+  'get', 'create', 'getFromCanvasBrush', 'createGridPattern'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCanvasGridPatternPrivate::equals(const QCanvasBrushPrivate
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'const QCanvasGridPatternPrivate
     *QCanvasGridPatternPrivate::get(const QCanvasGridPattern *brush)': takes
     in Python what 'QCanvasGridPatternPrivate
@@ -222,6 +220,30 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCanvasBrushPrivate)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasGridPatternPrivate::equals(const
+    QCanvasBrushPrivate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgridpatternprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasGridPatternPrivate::equals(const QCanvasBrushPrivate
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK25QCanvasGridPatternPrivate6equalsERK19QCanvasBrushPriva'
+        'te',
+        self._addressOf(other),
+    )
 
   @overload(QCanvasPainter)
   @overload(NoneType)

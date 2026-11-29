@@ -125,6 +125,12 @@ class QQuickColorValueType(QColor):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorValueType'
 
+  #  What C++ makes a QQuickColorValueType of, unasked, where a
+  #  QQuickColorValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickColorValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QColor', 'str',)
+
   #  Qt's '~QQuickColorValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickColorValueType behind a cute one, and
   #  removes it by this ritual.
@@ -384,7 +390,7 @@ class QQuickColorValueType(QColor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setR(self, a0: float) -> None:
+  def setR(self, r: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setR(qreal a0)'.
 
@@ -393,14 +399,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    r : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setR(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType4setREd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType4setREd', r)
 
   @overload(float)
-  def setG(self, a0: float) -> None:
+  def setG(self, g: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setG(qreal a0)'.
 
@@ -409,14 +415,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    g : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setG(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType4setGEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType4setGEd', g)
 
   @overload(float)
-  def setB(self, a0: float) -> None:
+  def setB(self, b: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setB(qreal a0)'.
 
@@ -425,14 +431,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    b : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setB(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType4setBEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType4setBEd', b)
 
   @overload(float)
-  def setA(self, a0: float) -> None:
+  def setA(self, a: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setA(qreal a0)'.
 
@@ -441,14 +447,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    a : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setA(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType4setAEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType4setAEd', a)
 
   @overload(float)
-  def setHsvHue(self, a0: float) -> None:
+  def setHsvHue(self, hsvHue: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHsvHue(qreal a0)'.
 
@@ -458,14 +464,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hsvHue : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHsvHue(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType9setHsvHueEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType9setHsvHueEd', hsvHue)
 
   @overload(float)
-  def setHsvSaturation(self, a0: float) -> None:
+  def setHsvSaturation(self, hsvSaturation: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHsvSaturation(qreal a0)'.
 
@@ -475,16 +481,16 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hsvSaturation : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHsvSaturation(qreal a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickColorValueType16setHsvSaturationEd', a0,
+        'ritual_ZN20QQuickColorValueType16setHsvSaturationEd', hsvSaturation,
     )
 
   @overload(float)
-  def setHsvValue(self, a0: float) -> None:
+  def setHsvValue(self, hsvValue: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHsvValue(qreal a0)'.
 
@@ -494,14 +500,16 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hsvValue : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHsvValue(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType11setHsvValueEd', a0)
+    self.uglySide.call(
+        'ritual_ZN20QQuickColorValueType11setHsvValueEd', hsvValue,
+    )
 
   @overload(float)
-  def setHslHue(self, a0: float) -> None:
+  def setHslHue(self, hslHue: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHslHue(qreal a0)'.
 
@@ -511,14 +519,14 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hslHue : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHslHue(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickColorValueType9setHslHueEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickColorValueType9setHslHueEd', hslHue)
 
   @overload(float)
-  def setHslSaturation(self, a0: float) -> None:
+  def setHslSaturation(self, hslSaturation: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHslSaturation(qreal a0)'.
 
@@ -528,16 +536,16 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hslSaturation : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHslSaturation(qreal a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickColorValueType16setHslSaturationEd', a0,
+        'ritual_ZN20QQuickColorValueType16setHslSaturationEd', hslSaturation,
     )
 
   @overload(float)
-  def setHslLightness(self, a0: float) -> None:
+  def setHslLightness(self, hslLightness: float) -> None:
     """
     Calls Qt's 'void QQuickColorValueType::setHslLightness(qreal a0)'.
 
@@ -547,12 +555,12 @@ class QQuickColorValueType(QColor):
     Parameters
     ----------
 
-    a0 : float
+    hslLightness : float
       Passed on as it is.
     """
     #  void QQuickColorValueType::setHslLightness(qreal a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickColorValueType15setHslLightnessEd', a0,
+        'ritual_ZN20QQuickColorValueType15setHslLightnessEd', hslLightness,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

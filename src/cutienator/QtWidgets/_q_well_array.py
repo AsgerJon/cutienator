@@ -575,10 +575,10 @@ class QWellArray(QWidget):
   @overload(NoneType, int, int, QRect)
   def paintCell(
       self,
-      a0: Optional[QPainter],
+      p: Optional[QPainter],
       row: int,
       col: int,
-      a3: QRect,
+      rect: QRect,
   ) -> None:
     """
     Calls Qt's 'void QWellArray::paintCell(QPainter *a0, int row, int col,
@@ -589,7 +589,7 @@ class QWellArray(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -599,7 +599,7 @@ class QWellArray(QWidget):
     col : int
       Passed on as it is.
 
-    a3 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWellArray::paintCell(QPainter *a0, int row, int col, const QRect
@@ -608,17 +608,17 @@ class QWellArray(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QWellArray9paintCellEP8QPainteriiRK5QRect'
     self.uglySide.call(
-        ritual, self._addressOf(a0), row, col, self._valueOf(a3),
+        ritual, self._addressOf(p), row, col, self._valueOf(rect),
     )
 
   @overload(QPainter, int, int, QRect)
   @overload(NoneType, int, int, QRect)
   def paintCellContents(
       self,
-      a0: Optional[QPainter],
+      p: Optional[QPainter],
       row: int,
       col: int,
-      a3: QRect,
+      r: QRect,
   ) -> None:
     """
     Calls Qt's 'void QWellArray::paintCellContents(QPainter *a0, int row, int
@@ -629,7 +629,7 @@ class QWellArray(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -639,7 +639,7 @@ class QWellArray(QWidget):
     col : int
       Passed on as it is.
 
-    a3 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWellArray::paintCellContents(QPainter *a0, int row, int col,
@@ -650,12 +650,12 @@ class QWellArray(QWidget):
           'ritual_own_ZN10QWellArray17paintCellContentsEP8QPainteriiRK5QRec'
           't')
     self.uglySide.call(
-        ritual, self._addressOf(a0), row, col, self._valueOf(a3),
+        ritual, self._addressOf(p), row, col, self._valueOf(r),
     )
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QWellArray::mousePressEvent(QMouseEvent *a0)'.
 
@@ -664,7 +664,7 @@ class QWellArray(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -672,7 +672,7 @@ class QWellArray(QWidget):
     ritual = 'ritual_ZN10QWellArray15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QWellArray15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
@@ -697,7 +697,7 @@ class QWellArray(QWidget):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QWellArray::keyPressEvent(QKeyEvent *a0)'.
 
@@ -706,7 +706,7 @@ class QWellArray(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -714,7 +714,7 @@ class QWellArray(QWidget):
     ritual = 'ritual_ZN10QWellArray13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QWellArray13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QFocusEvent)
   @overload(NoneType)
@@ -760,7 +760,7 @@ class QWellArray(QWidget):
 
   @overload(QPaintEvent)
   @overload(NoneType)
-  def paintEvent(self, a0: Optional[QPaintEvent]) -> None:
+  def paintEvent(self, e: Optional[QPaintEvent]) -> None:
     """
     Calls Qt's 'void QWellArray::paintEvent(QPaintEvent *a0)'.
 
@@ -769,7 +769,7 @@ class QWellArray(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPaintEvent]
+    e : Optional[QPaintEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -777,7 +777,7 @@ class QWellArray(QWidget):
     ritual = 'ritual_ZN10QWellArray10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QWellArray10paintEventEP11QPaintEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   def sendAccessibleChildFocusEvent(self) -> None:
     """

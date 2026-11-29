@@ -80,7 +80,8 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickPathAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -172,6 +173,12 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAnimation'
+
+  #  What C++ makes a QQuickPathAnimation of, unasked, where a
+  #  QQuickPathAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPathAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickPathAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -354,7 +361,7 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setDuration(self, a0: int) -> None:
+  def setDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setDuration(int a0)'.
 
@@ -364,14 +371,16 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickPathAnimation::setDuration(int a0)
-    self.uglySide.call('ritual_ZN19QQuickPathAnimation11setDurationEi', a0)
+    self.uglySide.call(
+        'ritual_ZN19QQuickPathAnimation11setDurationEi', duration,
+    )
 
   @overload(QEasingCurve)
-  def setEasing(self, a0: QEasingCurve) -> None:
+  def setEasing(self, e: QEasingCurve) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setEasing(const QEasingCurve &a0)'.
 
@@ -380,19 +389,19 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : QEasingCurve
+    e : QEasingCurve
       Passed on as a value: Qt reads the C++ QEasingCurve, which stays
       Python's own.
     """
     #  void QQuickPathAnimation::setEasing(const QEasingCurve &a0)
     self.uglySide.call(
         'ritual_ZN19QQuickPathAnimation9setEasingERK12QEasingCurve',
-        self._valueOf(a0),
+        self._valueOf(e),
     )
 
   @overload(QQuickPath)
   @overload(NoneType)
-  def setPath(self, a0: Optional[QQuickPath]) -> None:
+  def setPath(self, path: Optional[QQuickPath]) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setPath(QQuickPath *a0)'.
 
@@ -401,19 +410,19 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : Optional[QQuickPath]
+    path : Optional[QQuickPath]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPathAnimation::setPath(QQuickPath *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickPathAnimation7setPathEP10QQuickPath',
-        self._addressOf(a0),
+        self._addressOf(path),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setTargetObject(self, a0: Optional[QQuickItem]) -> None:
+  def setTargetObject(self, target: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setTargetObject(QQuickItem *a0)'.
 
@@ -423,14 +432,14 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    target : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPathAnimation::setTargetObject(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickPathAnimation15setTargetObjectEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(target),
     )
 
   @overload(Orientation)
@@ -477,7 +486,7 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     )
 
   @overload(int)
-  def setOrientationEntryDuration(self, a0: int) -> None:
+  def setOrientationEntryDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setOrientationEntryDuration(int
     a0)'.
@@ -488,16 +497,17 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickPathAnimation::setOrientationEntryDuration(int a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickPathAnimation27setOrientationEntryDurationEi', a0,
+        'ritual_ZN19QQuickPathAnimation27setOrientationEntryDurationEi',
+        duration,
     )
 
   @overload(int)
-  def setOrientationExitDuration(self, a0: int) -> None:
+  def setOrientationExitDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setOrientationExitDuration(int
     a0)'.
@@ -508,16 +518,17 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickPathAnimation::setOrientationExitDuration(int a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickPathAnimation26setOrientationExitDurationEi', a0,
+        'ritual_ZN19QQuickPathAnimation26setOrientationExitDurationEi',
+        duration,
     )
 
   @overload(float)
-  def setEndRotation(self, a0: float) -> None:
+  def setEndRotation(self, rotation: float) -> None:
     """
     Calls Qt's 'void QQuickPathAnimation::setEndRotation(qreal a0)'.
 
@@ -527,12 +538,12 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : float
+    rotation : float
       Passed on as it is.
     """
     #  void QQuickPathAnimation::setEndRotation(qreal a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickPathAnimation14setEndRotationEd', a0,
+        'ritual_ZN19QQuickPathAnimation14setEndRotationEd', rotation,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

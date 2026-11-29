@@ -58,8 +58,8 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   - Qt's 'QModbusPdu QModbusSerialAdu::pdu() const': gives a type Python has
     no way to take yet.
   - Qt's 'QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
-    const QModbusPdu &pdu, char delimiter)': takes a type Python has no way
-    to hand over yet.
+    const QModbusPdu &pdu, char delimiter)': takes a single letter as C has
+    it.
   - Qt's 'QModbusSerialAdu::~QModbusSerialAdu()': the destructor: Python
     removes its C++ QModbusSerialAdu by it, and has no other use for it.
 
@@ -350,14 +350,14 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   def create(*__, **_) -> Never:
     """
     Qt's 'QByteArray QModbusSerialAdu::create(Type type, int serverAddress,
-    const QModbusPdu &pdu, char delimiter)': takes a type Python has no way
-    to hand over yet.
+    const QModbusPdu &pdu, char delimiter)': takes a single letter as C has
+    it.
     """
     raise NotImplementedError(
         "'QModbusSerialAdu.create' has no cute function yet. Qt's "
         "'QByteArray QModbusSerialAdu::create(Type type, int serverAddress, "
-        "const QModbusPdu &pdu, char delimiter)': takes a type Python has "
-        "no way to hand over yet.")
+        "const QModbusPdu &pdu, char delimiter)': takes a single letter as "
+        "C has it.")
 
   @staticmethod
   def pdu(*__, **_) -> Never:

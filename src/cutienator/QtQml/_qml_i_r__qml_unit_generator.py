@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -39,8 +39,8 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QmlIR::QmlUnitGenerator::generate(Document &output, const
-    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': takes a type
-    Python has no way to hand over yet.
+    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
   - Qt's 'QmlIR::QmlUnitGenerator::~QmlUnitGenerator()': the destructor:
     Python removes its C++ QmlIR::QmlUnitGenerator by it, and has no other
     use for it.
@@ -137,14 +137,15 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
   def generate(*__, **_) -> Never:
     """
     Qt's 'void QmlIR::QmlUnitGenerator::generate(Document &output, const
-    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': takes a type
-    Python has no way to hand over yet.
+    QV4::CompiledData::DependentTypesHasher &dependencyHasher)': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QmlIR.QmlUnitGenerator.generate' has no cute function yet. Qt's "
         "'void QmlIR::QmlUnitGenerator::generate(Document &output, const "
-        "QV4::CompiledData::DependentTypesHasher &dependencyHasher)': takes "
-        "a type Python has no way to hand over yet.")
+        "QV4::CompiledData::DependentTypesHasher &dependencyHasher)': names "
+        "'QV4::CompiledData::DependentTypesHasher', which has no cute class "
+        "yet.")
 
   @staticmethod
   def writeBindings(*__, **_) -> Never:

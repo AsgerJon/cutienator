@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QPainter = WAIT['QPainter']
+  QQuickPaintedItemPrivate = WAIT['QQuickPaintedItemPrivate']
   QRect = WAIT['QRect']
   QSGNode = WAIT['QSGNode']
   QSize = WAIT['QSize']
@@ -59,8 +60,8 @@ class QQuickPaintedItem(QQuickItem):
   'isTextureProvider', 'textureProvider', 'fillColorChanged',
   'contentsSizeChanged', 'contentsScaleChanged', 'renderTargetChanged',
   'textureSizeChanged', 'updatePaintNode', 'releaseResources', 'itemChange',
-  'invalidateSceneGraph', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'invalidateSceneGraph', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QQuickPaintedItem(QQuickItem):
     own inner workings.
   - Qt's 'QQuickPaintedItem::~QQuickPaintedItem()': the destructor: Python
     never removes a C++ QQuickPaintedItem.
-  - Qt's 'QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickPaintedItemPrivate *QQuickPaintedItem::d_func() const':
     takes in Python what 'QQuickPaintedItemPrivate
     *QQuickPaintedItem::d_func()' takes.
@@ -178,6 +177,12 @@ class QQuickPaintedItem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPaintedItem'
+
+  #  What C++ makes a QQuickPaintedItem of, unasked, where a
+  #  QQuickPaintedItem is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQuickPaintedItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickPaintedItemPrivate',)
 
   #  A C++ QQuickPaintedItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -538,7 +543,7 @@ class QQuickPaintedItem(QQuickItem):
     )
 
   @overload(QSize)
-  def setContentsSize(self, a0: QSize) -> None:
+  def setContentsSize(self, size: QSize) -> None:
     """
     Calls Qt's 'void QQuickPaintedItem::setContentsSize(const QSize &a0)'.
 
@@ -548,17 +553,17 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : QSize
+    size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QQuickPaintedItem::setContentsSize(const QSize &a0)
     self.uglySide.call(
         'ritual_ZN17QQuickPaintedItem15setContentsSizeERK5QSize',
-        self._valueOf(a0),
+        self._valueOf(size),
     )
 
   @overload(float)
-  def setContentsScale(self, a0: float) -> None:
+  def setContentsScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QQuickPaintedItem::setContentsScale(qreal a0)'.
 
@@ -568,12 +573,12 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QQuickPaintedItem::setContentsScale(qreal a0)
     self.uglySide.call(
-        'ritual_ZN17QQuickPaintedItem16setContentsScaleEd', a0,
+        'ritual_ZN17QQuickPaintedItem16setContentsScaleEd', scale,
     )
 
   @overload(QSize)
@@ -597,7 +602,7 @@ class QQuickPaintedItem(QQuickItem):
     )
 
   @overload(QColor)
-  def setFillColor(self, a0: QColor) -> None:
+  def setFillColor(self, c: QColor) -> None:
     """
     Calls Qt's 'void QQuickPaintedItem::setFillColor(const QColor &a0)'.
 
@@ -607,14 +612,14 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : QColor
+    c : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
     #  void QQuickPaintedItem::setFillColor(const QColor &a0)
     self.uglySide.call(
         'ritual_ZN17QQuickPaintedItem12setFillColorERK6QColor',
-        self._valueOf(a0),
+        self._valueOf(c),
     )
 
   @overload(RenderTarget)
@@ -673,6 +678,41 @@ class QQuickPaintedItem(QQuickItem):
     self._noteCreation(QQuickPaintedItem, lambda: Rituals.call(
         'ritual_ZN17QQuickPaintedItemC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickPaintedItemPrivate)
+  @overload(QQuickPaintedItemPrivate, QQuickItem)
+  @overload(QQuickPaintedItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPaintedItemPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
+    QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpainteditem.html#QQuickPaintedItem
+
+    Parameters
+    ----------
+
+    dd : QQuickPaintedItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickPaintedItem::QQuickPaintedItem(QQuickPaintedItemPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickPaintedItem, lambda: Rituals.call(
+        'ritual_ZN17QQuickPaintedItemC1ER24QQuickPaintedItemPrivateP10QQuic'
+        'kItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -807,8 +847,8 @@ class QQuickPaintedItem(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickPaintedItem::updatePaintNode(QSGNode *a0,
@@ -820,11 +860,11 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -845,7 +885,7 @@ class QQuickPaintedItem(QQuickItem):
           'ritual_own_ZN17QQuickPaintedItem15updatePaintNodeEP7QSGNodePN10Q'
           'QuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -866,8 +906,8 @@ class QQuickPaintedItem(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickPaintedItem::itemChange(ItemChange a0, const
@@ -878,10 +918,10 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -894,7 +934,7 @@ class QQuickPaintedItem(QQuickItem):
       ritual = (
           'ritual_own_ZN17QQuickPaintedItem10itemChangeEN10QQuickItem10Item'
           'ChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def invalidateSceneGraph(self) -> None:
     """

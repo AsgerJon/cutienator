@@ -73,11 +73,11 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
     'struct VkPhysicalDevice_T', which has no cute class yet.
   - Qt's 'void QPlatformVulkanInstance::setDebugFilters(const
-    QList<QVulkanInstance::DebugFilter> &filters)': takes a type Python has
-    no way to hand over yet.
+    QList<QVulkanInstance::DebugFilter> &filters)': names
+    'QList<QVulkanInstance::DebugFilter>', which has no cute class yet.
   - Qt's 'void QPlatformVulkanInstance::setDebugUtilsFilters(const
-    QList<QVulkanInstance::DebugUtilsFilter> &filters)': takes a type Python
-    has no way to hand over yet.
+    QList<QVulkanInstance::DebugUtilsFilter> &filters)': names
+    'QList<QVulkanInstance::DebugUtilsFilter>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -505,28 +505,30 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   def setDebugFilters(*__, **_) -> Never:
     """
     Qt's 'void QPlatformVulkanInstance::setDebugFilters(const
-    QList<QVulkanInstance::DebugFilter> &filters)': takes a type Python has
-    no way to hand over yet.
+    QList<QVulkanInstance::DebugFilter> &filters)': names
+    'QList<QVulkanInstance::DebugFilter>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformVulkanInstance.setDebugFilters' has no cute function "
         "yet. Qt's 'void QPlatformVulkanInstance::setDebugFilters(const "
-        "QList<QVulkanInstance::DebugFilter> &filters)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QVulkanInstance::DebugFilter> &filters)': names "
+        "'QList<QVulkanInstance::DebugFilter>', which has no cute class yet."
+    )
 
   @staticmethod
   def setDebugUtilsFilters(*__, **_) -> Never:
     """
     Qt's 'void QPlatformVulkanInstance::setDebugUtilsFilters(const
-    QList<QVulkanInstance::DebugUtilsFilter> &filters)': takes a type Python
-    has no way to hand over yet.
+    QList<QVulkanInstance::DebugUtilsFilter> &filters)': names
+    'QList<QVulkanInstance::DebugUtilsFilter>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformVulkanInstance.setDebugUtilsFilters' has no cute "
         "function yet. Qt's 'void "
         "QPlatformVulkanInstance::setDebugUtilsFilters(const "
-        "QList<QVulkanInstance::DebugUtilsFilter> &filters)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QVulkanInstance::DebugUtilsFilter> &filters)': names "
+        "'QList<QVulkanInstance::DebugUtilsFilter>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def supportedExtensions(*__, **_) -> Never:

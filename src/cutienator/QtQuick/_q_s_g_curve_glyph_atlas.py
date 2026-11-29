@@ -60,7 +60,7 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSGCurveGlyphAtlas::~QSGCurveGlyphAtlas()': the destructor: Python
     removes its C++ QSGCurveGlyphAtlas by it, and has no other use for it.
   - Qt's 'void QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGCurveGlyphAtlas::addStroke(QSGCurveStrokeNode *node,
     glyph_t glyph, const QPointF &position) const': names
     'QSGCurveStrokeNode', which has no cute class yet.
@@ -93,6 +93,12 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGCurveGlyphAtlas'
+
+  #  What C++ makes a QSGCurveGlyphAtlas of, unasked, where a
+  #  QSGCurveGlyphAtlas is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSGCurveGlyphAtlas is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRawFont',)
 
   #  Qt's '~QSGCurveGlyphAtlas()'. Naming it makes this a value class: Python
   #  owns every C++ QSGCurveGlyphAtlas behind a cute one, and removes it by
@@ -236,9 +242,9 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   def populate(*__, **_) -> Never:
     """
     Qt's 'void QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<glyph_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGCurveGlyphAtlas.populate' has no cute function yet. Qt's 'void "
-        "QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)': takes "
-        "a type Python has no way to hand over yet.")
+        "QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)': names "
+        "'QList<glyph_t>', which has no cute class yet.")

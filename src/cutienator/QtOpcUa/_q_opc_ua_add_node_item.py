@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QOpcUaExpandedNodeId, QOpcUaNodeCreationAttributes
   from . import QOpcUaQualifiedName
@@ -43,11 +43,12 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaAddNodeItem that has a ritual and that Python
-  can call so far, 13 names in all: 'parentNodeId', 'setParentNodeId',
+  can call so far, 14 names in all: 'parentNodeId', 'setParentNodeId',
   'referenceTypeId', 'setReferenceTypeId', 'requestedNewNodeId',
   'setRequestedNewNodeId', 'browseName', 'setBrowseName', 'nodeClass',
-  'nodeAttributes', 'setNodeAttributes', 'typeDefinition',
-  'setTypeDefinition'. It can be made from Python, in 2 ways; see '__init__'.
+  'nodeAttributes', 'nodeAttributesRef', 'setNodeAttributes',
+  'typeDefinition', 'setTypeDefinition'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +59,7 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaAddNodeItem::~QOpcUaAddNodeItem()': the destructor: Python
     removes its C++ QOpcUaAddNodeItem by it, and has no other use for it.
   - Qt's 'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
-    &nodeClass)': takes a type Python has no way to hand over yet.
-  - Qt's 'QOpcUaNodeCreationAttributes
-    &QOpcUaAddNodeItem::nodeAttributesRef()': gives a type Python has no way
-    to take yet.
+    &nodeClass)': names 'QOpcUa::NodeClass', which has no cute class yet.
 
   What to expect
   --------------
@@ -76,8 +74,8 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaAddNodeItem back gives a copy the ritual made
     for Python, in a new cute QOpcUaAddNodeItem.
   - Each name of Qt's QOpcUaAddNodeItem that has no cute function yet,
-    'nodeAttributesRef', 'setNodeClass', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setNodeClass', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,7 +431,7 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaAddNodeItem) -> None:
+  def __init__(self, other: QOpcUaAddNodeItem) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaAddNodeItem::QOpcUaAddNodeItem(const QOpcUaAddNodeItem &a0)',
@@ -445,13 +443,13 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaAddNodeItem
+    other : QOpcUaAddNodeItem
       Passed on as a value: Qt reads the C++ QOpcUaAddNodeItem, which stays
       Python's own.
     """
     #  QOpcUaAddNodeItem::QOpcUaAddNodeItem(const QOpcUaAddNodeItem &a0)
     self._noteCreation(QOpcUaAddNodeItem, lambda: Rituals.call(
-        'ritual_ZN17QOpcUaAddNodeItemC1ERKS_', self._valueOf(a0),
+        'ritual_ZN17QOpcUaAddNodeItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,26 +472,36 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def nodeAttributesRef(*__, **_) -> Never:
+  def nodeAttributesRef(self) -> Optional[QOpcUaNodeCreationAttributes]:
     """
-    Qt's 'QOpcUaNodeCreationAttributes
-    &QOpcUaAddNodeItem::nodeAttributesRef()': gives a type Python has no way
-    to take yet.
+    Calls Qt's 'QOpcUaNodeCreationAttributes
+    &QOpcUaAddNodeItem::nodeAttributesRef()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaaddnodeitem.html#nodeAttributesRef
+
+    Returns
+    -------
+
+    Optional[QOpcUaNodeCreationAttributes]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QOpcUaAddNodeItem.nodeAttributesRef' has no cute function yet. "
-        "Qt's 'QOpcUaNodeCreationAttributes "
-        "&QOpcUaAddNodeItem::nodeAttributesRef()': gives a type Python has "
-        "no way to take yet.")
+    #  QOpcUaNodeCreationAttributes &QOpcUaAddNodeItem::nodeAttributesRef()
+    address = self.uglySide.call(
+        'ritual_ZN17QOpcUaAddNodeItem17nodeAttributesRefEv',
+    )
+    from . import QOpcUaNodeCreationAttributes
+    return QOpcUaNodeCreationAttributes._cuteAt(address)
 
   @staticmethod
   def setNodeClass(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass
-    &nodeClass)': takes a type Python has no way to hand over yet.
+    &nodeClass)': names 'QOpcUa::NodeClass', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaAddNodeItem.setNodeClass' has no cute function yet. Qt's "
         "'void QOpcUaAddNodeItem::setNodeClass(const QOpcUa::NodeClass "
-        "&nodeClass)': takes a type Python has no way to hand over yet.")
+        "&nodeClass)': names 'QOpcUa::NodeClass', which has no cute class "
+        "yet.")

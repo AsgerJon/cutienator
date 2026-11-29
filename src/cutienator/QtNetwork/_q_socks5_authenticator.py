@@ -12,6 +12,7 @@ QSocks5Authenticator binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QTcpSocket
@@ -49,8 +50,9 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSocks5Authenticator that has a ritual and that
-  Python can call so far, 3 names in all: 'seal', 'unSeal', 'errorString'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'beginAuthenticate',
+  'continueAuthenticate', 'seal', 'unSeal', 'errorString'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +62,6 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'char QSocks5Authenticator::methodId()': gives a single letter as C
     has it.
-  - Qt's 'bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket,
-    bool *completed)': takes a number to change where it is.
-  - Qt's 'bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket,
-    bool *completed)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -78,8 +76,8 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   - A function giving a QSocks5Authenticator back gives a copy the ritual
     made for Python, in a new cute QSocks5Authenticator.
   - Each name of Qt's QSocks5Authenticator that has no cute function yet,
-    'beginAuthenticate', 'continueAuthenticate', 'methodId', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'methodId', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +197,77 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def beginAuthenticate(
+      self,
+      socket: Optional[QTcpSocket],
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSocks5Authenticator::beginAuthenticate(QTcpSocket
+    *socket, bool *completed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5authenticator.html#beginAuthenticate
+
+    Parameters
+    ----------
+
+    socket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'completed'.
+    """
+    #  bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket, bool
+    #      *completed)
+    completed = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb',
+        self._addressOf(socket), ctypes.addressof(completed),
+    )
+    return given, completed.value
+
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def continueAuthenticate(
+      self,
+      socket: Optional[QTcpSocket],
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSocks5Authenticator::continueAuthenticate(QTcpSocket
+    *socket, bool *completed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5authenticator.html#continueAuthenticate
+
+    Parameters
+    ----------
+
+    socket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'completed'.
+    """
+    #  bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket,
+    #      bool *completed)
+    completed = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocke'
+        'tPb',
+        self._addressOf(socket), ctypes.addressof(completed),
+    )
+    return given, completed.value
+
   @overload(QByteArray, QByteArray)
   @overload(QByteArray, NoneType)
   def seal(self, buf: QByteArray, sealedBuf: Optional[QByteArray]) -> bool:
@@ -304,29 +373,6 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QSocks5Authenticator11errorStringEv'
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def beginAuthenticate(*__, **_) -> Never:
-    """
-    Qt's 'bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket,
-    bool *completed)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSocks5Authenticator.beginAuthenticate' has no cute function yet. "
-        "Qt's 'bool QSocks5Authenticator::beginAuthenticate(QTcpSocket "
-        "*socket, bool *completed)': takes a number to change where it is.")
-
-  @staticmethod
-  def continueAuthenticate(*__, **_) -> Never:
-    """
-    Qt's 'bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket,
-    bool *completed)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSocks5Authenticator.continueAuthenticate' has no cute function "
-        "yet. Qt's 'bool "
-        "QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket, "
-        "bool *completed)': takes a number to change where it is.")
 
   @staticmethod
   def methodId(*__, **_) -> Never:

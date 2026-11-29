@@ -22,15 +22,16 @@ from ..QtCore import QObject
 from . import QQuickPathElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from ..QtGui import QFont
+  from ..QtGui import QFont, QPainterPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFont = WAIT['QFont']
+  QPainterPath = WAIT['QPainterPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,10 +50,10 @@ class QQuickPathText(QQuickPathElement):
   -----------
 
   Every function of Qt's QQuickPathText that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'x', 'y', 'text', 'font',
-  'setX', 'setY', 'setText', 'setFont', 'width', 'height', 'xChanged',
-  'yChanged', 'textChanged', 'fontChanged', 'invalidate', 'updatePath'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 19 names in all: 'metaObject', 'tr', 'addToPath', 'x', 'y',
+  'text', 'font', 'setX', 'setY', 'setText', 'setFont', 'width', 'height',
+  'xChanged', 'yChanged', 'textChanged', 'fontChanged', 'invalidate',
+  'updatePath'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QQuickPathText(QQuickPathElement):
     inner workings.
   - Qt's 'int QQuickPathText::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPathText::addToPath(QPainterPath &path)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,9 +82,6 @@ class QQuickPathText(QQuickPathElement):
   - Qt tells when it has removed the C++ QQuickPathText. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickPathText that has no cute function yet,
-    'addToPath', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +138,12 @@ class QQuickPathText(QQuickPathElement):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathText'
+
+  #  What C++ makes a QQuickPathText of, unasked, where a QQuickPathText is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPathText is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -366,6 +368,26 @@ class QQuickPathText(QQuickPathElement):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainterPath)
+  def addToPath(self, path: QPainterPath) -> None:
+    """
+    Calls Qt's 'void QQuickPathText::addToPath(QPainterPath &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpathtext.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickPathText::addToPath(QPainterPath &path)
+    self.uglySide.call(
+        'ritual_ZN14QQuickPathText9addToPathER12QPainterPath',
+        self._addressOf(path),
+    )
+
   def xChanged(self) -> None:
     """
     Calls Qt's 'void QQuickPathText::xChanged()'.
@@ -419,14 +441,3 @@ class QQuickPathText(QQuickPathElement):
     """
     #  void QQuickPathText::updatePath() const
     self.uglySide.call('ritual_ZNK14QQuickPathText10updatePathEv')
-
-  @staticmethod
-  def addToPath(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPathText::addToPath(QPainterPath &path)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPathText.addToPath' has no cute function yet. Qt's 'void "
-        "QQuickPathText::addToPath(QPainterPath &path)': takes a type "
-        "Python has no way to hand over yet.")

@@ -21,13 +21,18 @@ from ..occult import Rituals
 from . import QtSvg, QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QSvgRectF
+  from ..QtCore import QRectF
+  from ..QtGui import QImage, QPainter
+  from . import QSvgExtraStates, QSvgRectF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgRectF = WAIT['QSvgRectF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,24 +52,15 @@ class QSvgMask(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgMask that has a ritual and that Python can call
-  so far, 3 names in all: 'type', 'rect', 'contentUnits'. It can be made from
-  Python, in 1 way; see '__init__'.
+  so far, 6 names in all: 'drawCommand', 'shouldDrawNode', 'type',
+  'createMask', 'rect', 'contentUnits'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgMask::~QSvgMask()': the destructor: Python never removes a C++
     QSvgMask.
-  - Qt's 'void QSvgMask::drawCommand(QPainter *a0, QSvgExtraStates &a1)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgMask::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
-    QSvgNode *targetNode, QRectF *globalRect) const': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
-    const QRectF &localRect, QRectF *globalRect) const': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -76,9 +72,6 @@ class QSvgMask(QSvgStructureNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgMask.
-  - Each name of Qt's QSvgMask that has no cute function yet, 'createMask',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +103,36 @@ class QSvgMask(QSvgStructureNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      a0: Optional[QPainter],
+      a1: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgMask::shouldDrawNode(QPainter *a0, QSvgExtraStates
+    &a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmask.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgMask::shouldDrawNode(QPainter *a0, QSvgExtraStates &a1) const
+    return self.uglySide.call(
+        'ritual_ZNK8QSvgMask14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
+        self._addressOf(a0), self._addressOf(a1),
+    )
+
   def type(self) -> QSvgNode.Type:
     """
     Calls Qt's 'Type QSvgMask::type() const'.
@@ -129,6 +152,116 @@ class QSvgMask(QSvgStructureNode):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK8QSvgMask4typeEv'
     return QSvgNode.Type(self.uglySide.call(ritual))
+
+  @overload(QPainter, QSvgExtraStates, QSvgNode, QRectF)
+  @overload(QPainter, QSvgExtraStates, QSvgNode, NoneType)
+  @overload(QPainter, QSvgExtraStates, NoneType, QRectF)
+  @overload(QPainter, QSvgExtraStates, NoneType, NoneType)
+  @overload(NoneType, QSvgExtraStates, QSvgNode, QRectF)
+  @overload(NoneType, QSvgExtraStates, QSvgNode, NoneType)
+  @overload(NoneType, QSvgExtraStates, NoneType, QRectF)
+  @overload(NoneType, QSvgExtraStates, NoneType, NoneType)
+  def createMask(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      targetNode: Optional[QSvgNode],
+      globalRect: Optional[QRectF],
+  ) -> QImage:
+    """
+    Calls Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates
+    &states, QSvgNode *targetNode, QRectF *globalRect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmask.html#createMask
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    targetNode : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    globalRect : Optional[QRectF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
+    #      QSvgNode *targetNode, QRectF *globalRect) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgMask10createMaskEP8QPainterR15QSvgExtraStatesP8QSvg'
+        'NodeP6QRectF',
+        self._addressOf(p), self._addressOf(states),
+        self._addressOf(targetNode), self._addressOf(globalRect),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates, QRectF, QRectF)
+  @overload(QPainter, QSvgExtraStates, QRectF, NoneType)
+  @overload(NoneType, QSvgExtraStates, QRectF, QRectF)
+  @overload(NoneType, QSvgExtraStates, QRectF, NoneType)
+  def createMask(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      localRect: QRectF,
+      globalRect: Optional[QRectF],
+  ) -> QImage:
+    """
+    Calls Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates
+    &states, const QRectF &localRect, QRectF *globalRect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmask.html#createMask
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    localRect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    globalRect : Optional[QRectF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
+    #      const QRectF &localRect, QRectF *globalRect) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgMask10createMaskEP8QPainterR15QSvgExtraStatesRK6QRe'
+        'ctFPS4_',
+        self._addressOf(p), self._addressOf(states),
+        self._valueOf(localRect), self._addressOf(globalRect),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
 
   def rect(self) -> QSvgRectF:
     """
@@ -238,21 +371,32 @@ class QSvgMask(QSvgStructureNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def createMask(*__, **_) -> Never:
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
     """
-    - Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
-      QSvgNode *targetNode, QRectF *globalRect) const': takes a type Python
-      has no way to hand over yet.
-    - Qt's 'QImage QSvgMask::createMask(QPainter *p, QSvgExtraStates &states,
-      const QRectF &localRect, QRectF *globalRect) const': takes a type
-      Python has no way to hand over yet.
+    Calls Qt's 'void QSvgMask::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmask.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSvgMask.createMask' has no cute function yet. Qt's 'QImage "
-        "QSvgMask::createMask(QPainter *p, QSvgExtraStates &states, "
-        "QSvgNode *targetNode, QRectF *globalRect) const': takes a type "
-        "Python has no way to hand over yet. Qt's 'QImage "
-        "QSvgMask::createMask(QPainter *p, QSvgExtraStates &states, const "
-        "QRectF &localRect, QRectF *globalRect) const': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QSvgMask::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN8QSvgMask11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

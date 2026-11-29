@@ -76,6 +76,12 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'icutils::Node'
 
+  #  What C++ makes a icutils::Node of, unasked, where a icutils::Node is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a icutils::Node is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~icutils::Node()'. Naming it makes this a value class: Python owns
   #  every C++ icutils::Node behind a cute one, and removes it by this
   #  ritual.

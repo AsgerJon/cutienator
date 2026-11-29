@@ -9,10 +9,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtProtobuf import QProtobufMessage
+  from . import QGrpcInterceptionContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 
 class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
@@ -23,18 +32,16 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcWriteMessageInterceptor yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Every function of Qt's QGrpcWriteMessageInterceptor that has a ritual and
+  that Python can call so far, 1 name in all: 'onWriteMessage'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGrpcWriteMessageInterceptor::~QGrpcWriteMessageInterceptor()': the
     destructor: Python never removes a C++ QGrpcWriteMessageInterceptor.
-  - Qt's 'void
-    QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionContext
-    &context, QProtobufMessage &message)': takes a type Python has no way to
-    hand over yet.
 
   What to expect
   --------------
@@ -47,9 +54,6 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcWriteMessageInterceptor.
-  - Each name of Qt's QGrpcWriteMessageInterceptor that has no cute function
-    yet, 'onWriteMessage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,17 +129,35 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onWriteMessage(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext, QProtobufMessage)
+  def onWriteMessage(
+      self,
+      context: QGrpcInterceptionContext,
+      message: QProtobufMessage,
+  ) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionContext
-    &context, QProtobufMessage &message)': takes a type Python has no way to
-    hand over yet.
+    &context, QProtobufMessage &message)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcwritemessageinterceptor.html#onWriteMessage
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcWriteMessageInterceptor.onWriteMessage' has no cute function "
-        "yet. Qt's 'void "
-        "QGrpcWriteMessageInterceptor::onWriteMessage(QGrpcInterceptionConte"
-        "xt &context, QProtobufMessage &message)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QGrpcWriteMessageInterceptor::onWriteMessage(
+    #      QGrpcInterceptionContext &context, QProtobufMessage &message)
+    self.uglySide.call(
+        'ritual_ZN28QGrpcWriteMessageInterceptor14onWriteMessageER24QGrpcIn'
+        'terceptionContextR16QProtobufMessage',
+        self._addressOf(context), self._addressOf(message),
+    )

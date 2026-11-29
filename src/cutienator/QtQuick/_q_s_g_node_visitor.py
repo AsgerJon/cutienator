@@ -221,7 +221,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
 
   @overload(QSGTransformNode)
   @overload(NoneType)
-  def enterTransformNode(self, a0: Optional[QSGTransformNode]) -> None:
+  def enterTransformNode(self, t: Optional[QSGTransformNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::enterTransformNode(QSGTransformNode
     *a0)'.
@@ -232,7 +232,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGTransformNode]
+    t : Optional[QSGTransformNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -243,11 +243,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor18enterTransformNodeEP16QSGTransfor'
           'mNode')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QSGTransformNode'))
+    self.uglySide.call(ritual, self._addressOf(t, 'QSGTransformNode'))
 
   @overload(QSGTransformNode)
   @overload(NoneType)
-  def leaveTransformNode(self, a0: Optional[QSGTransformNode]) -> None:
+  def leaveTransformNode(self, t: Optional[QSGTransformNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::leaveTransformNode(QSGTransformNode
     *a0)'.
@@ -258,7 +258,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGTransformNode]
+    t : Optional[QSGTransformNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -269,11 +269,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor18leaveTransformNodeEP16QSGTransfor'
           'mNode')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QSGTransformNode'))
+    self.uglySide.call(ritual, self._addressOf(t, 'QSGTransformNode'))
 
   @overload(QSGClipNode)
   @overload(NoneType)
-  def enterClipNode(self, a0: Optional[QSGClipNode]) -> None:
+  def enterClipNode(self, c: Optional[QSGClipNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::enterClipNode(QSGClipNode *a0)'.
 
@@ -282,7 +282,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGClipNode]
+    c : Optional[QSGClipNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -290,11 +290,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN14QSGNodeVisitor13enterClipNodeEP11QSGClipNode'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSGNodeVisitor13enterClipNodeEP11QSGClipNode'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(c))
 
   @overload(QSGClipNode)
   @overload(NoneType)
-  def leaveClipNode(self, a0: Optional[QSGClipNode]) -> None:
+  def leaveClipNode(self, c: Optional[QSGClipNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::leaveClipNode(QSGClipNode *a0)'.
 
@@ -303,7 +303,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGClipNode]
+    c : Optional[QSGClipNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -311,11 +311,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN14QSGNodeVisitor13leaveClipNodeEP11QSGClipNode'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSGNodeVisitor13leaveClipNodeEP11QSGClipNode'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(c))
 
   @overload(QSGGeometryNode)
   @overload(NoneType)
-  def enterGeometryNode(self, a0: Optional[QSGGeometryNode]) -> None:
+  def enterGeometryNode(self, g: Optional[QSGGeometryNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::enterGeometryNode(QSGGeometryNode *a0)'.
 
@@ -325,7 +325,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGGeometryNode]
+    g : Optional[QSGGeometryNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -336,11 +336,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor17enterGeometryNodeEP15QSGGeometryN'
           'ode')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QSGGeometryNode'))
+    self.uglySide.call(ritual, self._addressOf(g, 'QSGGeometryNode'))
 
   @overload(QSGGeometryNode)
   @overload(NoneType)
-  def leaveGeometryNode(self, a0: Optional[QSGGeometryNode]) -> None:
+  def leaveGeometryNode(self, g: Optional[QSGGeometryNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::leaveGeometryNode(QSGGeometryNode *a0)'.
 
@@ -350,7 +350,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGGeometryNode]
+    g : Optional[QSGGeometryNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -361,11 +361,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor17leaveGeometryNodeEP15QSGGeometryN'
           'ode')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QSGGeometryNode'))
+    self.uglySide.call(ritual, self._addressOf(g, 'QSGGeometryNode'))
 
   @overload(QSGOpacityNode)
   @overload(NoneType)
-  def enterOpacityNode(self, a0: Optional[QSGOpacityNode]) -> None:
+  def enterOpacityNode(self, o: Optional[QSGOpacityNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::enterOpacityNode(QSGOpacityNode *a0)'.
 
@@ -375,7 +375,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGOpacityNode]
+    o : Optional[QSGOpacityNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -385,11 +385,11 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor16enterOpacityNodeEP14QSGOpacityNod'
           'e')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(o))
 
   @overload(QSGOpacityNode)
   @overload(NoneType)
-  def leaveOpacityNode(self, a0: Optional[QSGOpacityNode]) -> None:
+  def leaveOpacityNode(self, o: Optional[QSGOpacityNode]) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::leaveOpacityNode(QSGOpacityNode *a0)'.
 
@@ -399,7 +399,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSGOpacityNode]
+    o : Optional[QSGOpacityNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -409,7 +409,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN14QSGNodeVisitor16leaveOpacityNodeEP14QSGOpacityNod'
           'e')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(o))
 
   @overload(QSGNode)
   @overload(NoneType)

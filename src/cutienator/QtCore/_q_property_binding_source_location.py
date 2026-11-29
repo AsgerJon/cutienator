@@ -36,8 +36,8 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
 
   - Qt's
     'QPropertyBindingSourceLocation::QPropertyBindingSourceLocation(const
-    std::experimental::source_location &cppLocation)': takes a type Python
-    has no way to hand over yet.
+    std::experimental::source_location &cppLocation)': names
+    'std::experimental::source_location', which has no cute class yet.
   - Qt's 'QPropertyBindingSourceLocation::~QPropertyBindingSourceLocation()':
     the destructor: Python removes its C++ QPropertyBindingSourceLocation by
     it, and has no other use for it.

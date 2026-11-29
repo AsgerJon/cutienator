@@ -84,6 +84,12 @@ class QCompleterItemDelegate(QStyledItemDelegate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCompleterItemDelegate'
 
+  #  What C++ makes a QCompleterItemDelegate of, unasked, where a
+  #  QCompleterItemDelegate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QCompleterItemDelegate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractItemView',)
+
   #  Fallback Variables
 
   #  Private Variables

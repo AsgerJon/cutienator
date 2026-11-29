@@ -38,6 +38,7 @@ else:
   QRegularExpression = WAIT['QRegularExpression']
   QSizeF = WAIT['QSizeF']
   QTextCursor = WAIT['QTextCursor']
+  QTextDocumentPrivate = WAIT['QTextDocumentPrivate']
   QTextFormat = WAIT['QTextFormat']
   QTextOption = WAIT['QTextOption']
   QUrl = WAIT['QUrl']
@@ -84,7 +85,7 @@ class QTextDocument(QObject):
   'undoAvailable', 'redoAvailable', 'undoCommandAdded',
   'modificationChanged', 'cursorPositionChanged', 'blockCountChanged',
   'baseUrlChanged', 'documentLayoutChanged', 'appendUndoItem', 'setModified',
-  'createObject', 'loadResource', 'd_func'. It can be made from Python, in 2
+  'createObject', 'loadResource', 'd_func'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -99,15 +100,14 @@ class QTextDocument(QObject):
   - Qt's 'QTextDocument::ResourceProvider QTextDocument::resourceProvider()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QTextDocument::setResourceProvider(const ResourceProvider
-    &provider)': takes a type Python has no way to hand over yet.
+    &provider)': names 'QTextDocument::ResourceProvider', which has no cute
+    class yet.
   - Qt's 'QTextDocument::ResourceProvider
     QTextDocument::defaultResourceProvider()': gives a type Python has no way
     to take yet.
   - Qt's 'void QTextDocument::setDefaultResourceProvider(const
-    ResourceProvider &provider)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    ResourceProvider &provider)': names 'QTextDocument::ResourceProvider',
+    which has no cute class yet.
   - Qt's 'const QTextDocumentPrivate *QTextDocument::d_func() const': takes
     in Python what 'QTextDocumentPrivate *QTextDocument::d_func()' takes.
 
@@ -817,7 +817,7 @@ class QTextDocument(QObject):
     return QTextObject._cuteAt(address)
 
   @overload(QTextFormat)
-  def objectForFormat(self, a0: QTextFormat) -> Optional[QTextObject]:
+  def objectForFormat(self, f: QTextFormat) -> Optional[QTextObject]:
     """
     Calls Qt's 'QTextObject *QTextDocument::objectForFormat(const QTextFormat
     &a0) const'.
@@ -827,7 +827,7 @@ class QTextDocument(QObject):
     Parameters
     ----------
 
-    a0 : QTextFormat
+    f : QTextFormat
       Passed on as a value: Qt reads the C++ QTextFormat, which stays
       Python's own.
 
@@ -842,7 +842,7 @@ class QTextDocument(QObject):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK13QTextDocument15objectForFormatERK11QTextFormat',
-        self._valueOf(a0),
+        self._valueOf(f),
     )
     from . import QTextObject
     return QTextObject._cuteAt(address)
@@ -1371,7 +1371,7 @@ class QTextDocument(QObject):
     )
 
   @overload(MetaInformation, str)
-  def setMetaInformation(self, info: MetaInformation, a1: str) -> None:
+  def setMetaInformation(self, info: MetaInformation, string: str) -> None:
     """
     Calls Qt's 'void QTextDocument::setMetaInformation(MetaInformation info,
     const QString &a1)'.
@@ -1385,7 +1385,7 @@ class QTextDocument(QObject):
     info : MetaInformation
       Passed on as its number.
 
-    a1 : str
+    string : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QTextDocument::setMetaInformation(MetaInformation info, const
@@ -1393,7 +1393,7 @@ class QTextDocument(QObject):
     self.uglySide.call(
         'ritual_ZN13QTextDocument18setMetaInformationENS_15MetaInformationE'
         'RK7QString',
-        info.value, a1,
+        info.value, string,
     )
 
   @overload(str)
@@ -1822,6 +1822,38 @@ class QTextDocument(QObject):
         text, self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QTextDocumentPrivate, QObject)
+  @overload(QTextDocumentPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QTextDocumentPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextdocument.html#QTextDocument
+
+    Parameters
+    ----------
+
+    dd : QTextDocumentPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTextDocument::QTextDocument(QTextDocumentPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QTextDocument, lambda: Rituals.call(
+        'ritual_ZN13QTextDocumentC1ER20QTextDocumentPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2230,7 +2262,7 @@ class QTextDocument(QObject):
 
   @overload(QAbstractUndoItem)
   @overload(NoneType)
-  def appendUndoItem(self, a0: Optional[QAbstractUndoItem]) -> None:
+  def appendUndoItem(self, item: Optional[QAbstractUndoItem]) -> None:
     """
     Calls Qt's 'void QTextDocument::appendUndoItem(QAbstractUndoItem *a0)'.
 
@@ -2239,14 +2271,14 @@ class QTextDocument(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractUndoItem]
+    item : Optional[QAbstractUndoItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QTextDocument::appendUndoItem(QAbstractUndoItem *a0)
     self.uglySide.call(
         'ritual_ZN13QTextDocument14appendUndoItemEP17QAbstractUndoItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QTextFormat)
@@ -2356,22 +2388,24 @@ class QTextDocument(QObject):
   def setDefaultResourceProvider(*__, **_) -> Never:
     """
     Qt's 'void QTextDocument::setDefaultResourceProvider(const
-    ResourceProvider &provider)': takes a type Python has no way to hand over
-    yet.
+    ResourceProvider &provider)': names 'QTextDocument::ResourceProvider',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextDocument.setDefaultResourceProvider' has no cute function "
         "yet. Qt's 'void QTextDocument::setDefaultResourceProvider(const "
-        "ResourceProvider &provider)': takes a type Python has no way to "
-        "hand over yet.")
+        "ResourceProvider &provider)': names "
+        "'QTextDocument::ResourceProvider', which has no cute class yet.")
 
   @staticmethod
   def setResourceProvider(*__, **_) -> Never:
     """
     Qt's 'void QTextDocument::setResourceProvider(const ResourceProvider
-    &provider)': takes a type Python has no way to hand over yet.
+    &provider)': names 'QTextDocument::ResourceProvider', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QTextDocument.setResourceProvider' has no cute function yet. Qt's "
         "'void QTextDocument::setResourceProvider(const ResourceProvider "
-        "&provider)': takes a type Python has no way to hand over yet.")
+        "&provider)': names 'QTextDocument::ResourceProvider', which has no "
+        "cute class yet.")

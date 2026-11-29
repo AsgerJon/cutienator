@@ -38,7 +38,8 @@ class UntilIterator(QtTaskTree.Iterator):
   ------------------------------------------
 
   - Qt's 'QtTaskTree::UntilIterator::UntilIterator(const Condition
-    &condition)': takes a type Python has no way to hand over yet.
+    &condition)': names 'QtTaskTree::Iterator::Condition', which has no cute
+    class yet.
   - Qt's 'QtTaskTree::UntilIterator::~UntilIterator()': the destructor:
     Python removes its C++ QtTaskTree::UntilIterator by it, and has no other
     use for it.
@@ -109,12 +110,14 @@ class UntilIterator(QtTaskTree.Iterator):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QtTaskTree::UntilIterator::UntilIterator(const Condition
-    &condition)': takes a type Python has no way to hand over yet.
+    &condition)': names 'QtTaskTree::Iterator::Condition', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.UntilIterator.__init__' has no cute function yet. Qt's "
         "'QtTaskTree::UntilIterator::UntilIterator(const Condition "
-        "&condition)': takes a type Python has no way to hand over yet.")
+        "&condition)': names 'QtTaskTree::Iterator::Condition', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

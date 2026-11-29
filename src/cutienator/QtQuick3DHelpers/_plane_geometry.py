@@ -65,7 +65,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'PlaneGeometry::~PlaneGeometry()': the destructor: Python never
     removes a C++ PlaneGeometry.
   - Qt's 'void PlaneGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'PlaneGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'PlaneGeometry::GeometryData
     PlaneGeometry::generatePlaneGeometry(float width, float height, QSize
     meshResolution, Plane plane, bool reversed, bool mirrored)': gives a type
@@ -73,8 +74,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'void
     PlaneGeometry::generatePlaneGeometryAsync(QPromise<PlaneGeometry::
     GeometryData> &promise, float width, float height, QSize meshResolution,
-    Plane plane, bool reversed, bool mirrored)': takes a type Python has no
-    way to hand over yet.
+    Plane plane, bool reversed, bool mirrored)': names
+    'QPromise<PlaneGeometry::GeometryData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -622,24 +623,27 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     PlaneGeometry::generatePlaneGeometryAsync(QPromise<PlaneGeometry::
     GeometryData> &promise, float width, float height, QSize meshResolution,
-    Plane plane, bool reversed, bool mirrored)': takes a type Python has no
-    way to hand over yet.
+    Plane plane, bool reversed, bool mirrored)': names
+    'QPromise<PlaneGeometry::GeometryData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'PlaneGeometry.generatePlaneGeometryAsync' has no cute function "
         "yet. Qt's 'void "
         "PlaneGeometry::generatePlaneGeometryAsync(QPromise<PlaneGeometry::G"
         "eometryData> &promise, float width, float height, QSize "
-        "meshResolution, Plane plane, bool reversed, bool mirrored)': takes "
-        "a type Python has no way to hand over yet.")
+        "meshResolution, Plane plane, bool reversed, bool mirrored)': names "
+        "'QPromise<PlaneGeometry::GeometryData>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void PlaneGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'PlaneGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'PlaneGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void PlaneGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'PlaneGeometry::GeometryData', which has no "
+        "cute class yet.")

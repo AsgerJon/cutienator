@@ -24,10 +24,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QTimerEvent
+  from . import QNmeaSatelliteInfoUpdate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QNmeaSatelliteInfoUpdate = WAIT['QNmeaSatelliteInfoUpdate']
   QTimerEvent = WAIT['QTimerEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,12 +49,12 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
   -----------
 
   Every function of Qt's QNmeaSatelliteInfoSourcePrivate that has a ritual
-  and that Python can call so far, 13 names in all: 'metaObject',
+  and that Python can call so far, 14 names in all: 'metaObject',
   'startUpdates', 'stopUpdates', 'requestUpdate', 'notifyNewUpdate',
   'readyRead', 'emitPendingUpdate', 'sourceDataClosed',
   'updateRequestTimeout', 'openSourceDevice', 'initialize',
-  'prepareSourceDevice', 'timerEvent'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'prepareSourceDevice', 'emitUpdated', 'timerEvent'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +67,6 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
     'QNmeaSatelliteInfoSourcePrivate::~QNmeaSatelliteInfoSourcePrivate()':
     the destructor: Python never removes a C++
     QNmeaSatelliteInfoSourcePrivate.
-  - Qt's 'bool
-    QNmeaSatelliteInfoSourcePrivate::emitUpdated(QNmeaSatelliteInfoUpdate
-    &update, bool fromRequestUpdate)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -92,8 +90,8 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNmeaSatelliteInfoSourcePrivate that has no cute
-    function yet, '__init__', 'emitUpdated', 'processNmeaData', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'processNmeaData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +342,38 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
         'ritual_ZN31QNmeaSatelliteInfoSourcePrivate19prepareSourceDeviceEv',
     )
 
+  @overload(QNmeaSatelliteInfoUpdate, bool)
+  def emitUpdated(
+      self,
+      update: QNmeaSatelliteInfoUpdate,
+      fromRequestUpdate: bool,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QNmeaSatelliteInfoSourcePrivate::emitUpdated(QNmeaSatelliteInfoUpdate
+    &update, bool fromRequestUpdate)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliteinfosourceprivate.html#emitUpdated
+
+    Parameters
+    ----------
+
+    update : QNmeaSatelliteInfoUpdate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    fromRequestUpdate : bool
+      Passed on as it is.
+    """
+    #  bool QNmeaSatelliteInfoSourcePrivate::emitUpdated(
+    #      QNmeaSatelliteInfoUpdate &update, bool fromRequestUpdate)
+    return self.uglySide.call(
+        'ritual_ZN31QNmeaSatelliteInfoSourcePrivate11emitUpdatedER24QNmeaSa'
+        'telliteInfoUpdateb',
+        self._addressOf(update), fromRequestUpdate,
+    )
+
   @overload(QTimerEvent)
   @overload(NoneType)
   def timerEvent(self, event: Optional[QTimerEvent]) -> None:
@@ -370,21 +400,6 @@ class QNmeaSatelliteInfoSourcePrivate(QObject):
           'ritual_own_ZN31QNmeaSatelliteInfoSourcePrivate10timerEventEP11QT'
           'imerEvent')
     self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def emitUpdated(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QNmeaSatelliteInfoSourcePrivate::emitUpdated(QNmeaSatelliteInfoUpdate
-    &update, bool fromRequestUpdate)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QNmeaSatelliteInfoSourcePrivate.emitUpdated' has no cute function "
-        "yet. Qt's 'bool "
-        "QNmeaSatelliteInfoSourcePrivate::emitUpdated(QNmeaSatelliteInfoUpda"
-        "te &update, bool fromRequestUpdate)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def processNmeaData(*__, **_) -> Never:

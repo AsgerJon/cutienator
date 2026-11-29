@@ -13,6 +13,7 @@ QRemoteObjectPackets::QDataStreamCodec binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,12 +25,13 @@ from . import QRemoteObjectPackets
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QVariant
+  from ..QtCore import QByteArray, QDataStream, QVariant
   from . import QRemoteObjectRootSource, QRemoteObjectSourceBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QRemoteObjectRootSource = WAIT['QRemoteObjectRootSource']
   QRemoteObjectSourceBase = WAIT['QRemoteObjectSourceBase']
   QVariant = WAIT['QVariant']
@@ -53,45 +55,37 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   -----------
 
   Every function of Qt's QRemoteObjectPackets::QDataStreamCodec that has a
-  ritual and that Python can call so far, 14 names in all:
+  ritual and that Python can call so far, 17 names in all:
   'serializeInitPacket', 'serializeInitDynamicPacket',
-  'serializePropertyChangePacket', 'serializeProperty',
-  'serializePingPacket', 'serializePongPacket', 'serializeInvokePacket',
-  'serializeInvokeReplyPacket', 'serializeHandshakePacket',
-  'serializeRemoveObjectPacket', 'serializeAddObjectPacket', 'getPayload',
-  'reset', 'serializeProperties'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'serializePropertyChangePacket', 'deserializePropertyChangePacket',
+  'serializeProperty', 'serializePingPacket', 'serializePongPacket',
+  'serializeInvokePacket', 'serializeInvokeReplyPacket',
+  'serializeHandshakePacket', 'serializeRemoveObjectPacket',
+  'serializeAddObjectPacket', 'deserializeAddObjectPacket',
+  'deserializeInvokeReplyPacket', 'getPayload', 'reset',
+  'serializeProperties'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::serializeObjectListPacket(const
-    ObjectInfoList &a0)': takes a type Python has no way to hand over yet.
+    ObjectInfoList &a0)': names 'QRemoteObjectPackets::ObjectInfoList', which
+    has no cute class yet.
   - Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::deserializeObjectListPacket(
-    QDataStream &in, ObjectInfoList &a1)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void
-    QRemoteObjectPackets::QDataStreamCodec::deserializePropertyChangePacket(
-    QDataStream &in, int &index, QVariant &value)': takes a type Python has
-    no way to hand over yet.
+    QDataStream &in, ObjectInfoList &a1)': names
+    'QRemoteObjectPackets::ObjectInfoList', which has no cute class yet.
   - Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::deserializeInvokePacket(
     QDataStream &in, int &call, int &index, QVariantList &args, int
-    &serialId, int &propertyIndex)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void
-    QRemoteObjectPackets::QDataStreamCodec::deserializeAddObjectPacket(
-    QDataStream &a0, bool &isDynamic)': takes a type Python has no way to
-    hand over yet.
+    &serialId, int &propertyIndex)': names 'QVariantList', which has no cute
+    class yet.
   - Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::deserializeInitPacket(QDataStream
-    &a0, QVariantList &a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QRemoteObjectPackets::QDataStreamCodec::deserializeInvokeReplyPacket(
-    QDataStream &in, int &ackedSerialId, QVariant &value)': takes a type
-    Python has no way to hand over yet.
+    &a0, QVariantList &a1)': names 'QVariantList', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -182,7 +176,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   @overload(NoneType)
   def serializeInitPacket(
       self,
-      a0: Optional[QRemoteObjectRootSource],
+      source: Optional[QRemoteObjectRootSource],
   ) -> None:
     """
     Calls Qt's 'void
@@ -195,7 +189,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectRootSource]
+    source : Optional[QRemoteObjectRootSource]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -208,13 +202,13 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
       ritual = (
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec19serialize'
           'InitPacketEPK23QRemoteObjectRootSource')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(source))
 
   @overload(QRemoteObjectRootSource)
   @overload(NoneType)
   def serializeInitDynamicPacket(
       self,
-      a0: Optional[QRemoteObjectRootSource],
+      source: Optional[QRemoteObjectRootSource],
   ) -> None:
     """
     Calls Qt's 'void
@@ -227,7 +221,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectRootSource]
+    source : Optional[QRemoteObjectRootSource]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -236,7 +230,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec26serializeInitDy'
         'namicPacketEPK23QRemoteObjectRootSource',
-        self._addressOf(a0),
+        self._addressOf(source),
     )
 
   @overload(QRemoteObjectSourceBase, int)
@@ -275,6 +269,54 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec29serialize'
           'PropertyChangePacketEP23QRemoteObjectSourceBasei')
     self.uglySide.call(ritual, self._addressOf(source), signalIndex)
+
+  @overload(QDataStream, int, QVariant)
+  def deserializePropertyChangePacket(
+      self,
+      in_: QDataStream,
+      index: int,
+      value: QVariant,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QRemoteObjectPackets::QDataStreamCodec::deserializePropertyChangePacket(
+    QDataStream &in, int &index, QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qdatastreamcodec.html
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    index : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    value : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'index', in that order.
+    """
+    #  void QRemoteObjectPackets::QDataStreamCodec::
+    #      deserializePropertyChangePacket(QDataStream &in, int &index,
+    #      QVariant &value)
+    index = ctypes.c_int(index)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec31deserializeProp'
+        'ertyChangePacketER11QDataStreamRiR8QVariant',
+        self._addressOf(in_), ctypes.addressof(index),
+        self._addressOf(value),
+    )
+    return index.value
 
   @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
@@ -531,6 +573,95 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec24serialize'
           'AddObjectPacketERK7QStringb')
     self.uglySide.call(ritual, name, isDynamic)
+
+  @overload(QDataStream, bool)
+  def deserializeAddObjectPacket(
+      self,
+      ds: QDataStream,
+      isDynamic: bool,
+  ) -> bool:
+    """
+    Calls Qt's 'void
+    QRemoteObjectPackets::QDataStreamCodec::deserializeAddObjectPacket(
+    QDataStream &a0, bool &isDynamic)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qdatastreamcodec.html
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    isDynamic : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'isDynamic', in that order.
+    """
+    #  void QRemoteObjectPackets::QDataStreamCodec::
+    #      deserializeAddObjectPacket(QDataStream &a0, bool &isDynamic)
+    isDynamic = ctypes.c_bool(isDynamic)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec26deserializeAddO'
+        'bjectPacketER11QDataStreamRb',
+        self._addressOf(ds), ctypes.addressof(isDynamic),
+    )
+    return isDynamic.value
+
+  @overload(QDataStream, int, QVariant)
+  def deserializeInvokeReplyPacket(
+      self,
+      in_: QDataStream,
+      ackedSerialId: int,
+      value: QVariant,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QRemoteObjectPackets::QDataStreamCodec::deserializeInvokeReplyPacket(
+    QDataStream &in, int &ackedSerialId, QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qdatastreamcodec.html
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ackedSerialId : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    value : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'ackedSerialId', in that order.
+    """
+    #  void QRemoteObjectPackets::QDataStreamCodec::
+    #      deserializeInvokeReplyPacket(QDataStream &in, int &ackedSerialId,
+    #      QVariant &value)
+    ackedSerialId = ctypes.c_int(ackedSerialId)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec28deserializeInvo'
+        'keReplyPacketER11QDataStreamRiR8QVariant',
+        self._addressOf(in_), ctypes.addressof(ackedSerialId),
+        self._addressOf(value),
+    )
+    return ackedSerialId.value
 
   def getPayload(self) -> QByteArray:
     """

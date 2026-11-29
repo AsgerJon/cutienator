@@ -7,6 +7,7 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  QtDesigner/abstractformwindow.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import QObject, QStringList
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDir, QIODevice, QMetaObject, QPoint, QString
   from ..QtGui import QUndoStack
@@ -52,10 +53,10 @@ class QDesignerFormWindowInterface(QWidget):
   -----------
 
   Every function of Qt's QDesignerFormWindowInterface that has a ritual and
-  that Python can call so far, 72 names in all: 'metaObject', 'tr',
+  that Python can call so far, 74 names in all: 'metaObject', 'tr',
   'fileName', 'absoluteDir', 'contents', 'checkContents', 'setContents',
   'features', 'hasFeature', 'author', 'setAuthor', 'comment', 'setComment',
-  'setLayoutDefault', 'layoutFunction', 'setLayoutFunction',
+  'layoutDefault', 'setLayoutDefault', 'layoutFunction', 'setLayoutFunction',
   'pixmapFunction', 'setPixmapFunction', 'exportMacro', 'setExportMacro',
   'includeHints', 'setIncludeHints', 'resourceFileSaveMode',
   'setResourceFileSaveMode', 'resourceSet', 'setResourceSet',
@@ -67,11 +68,12 @@ class QDesignerFormWindowInterface(QWidget):
   'removeResourceFile', 'ensureUniqueObjectName', 'manageWidget',
   'unmanageWidget', 'setFeatures', 'setDirty', 'clearSelection',
   'selectWidget', 'setGrid', 'setFileName', 'editWidgets',
-  'mainContainerChanged', 'toolChanged', 'fileNameChanged', 'featureChanged',
-  'selectionChanged', 'geometryChanged', 'resourceFilesChanged',
-  'widgetManaged', 'widgetUnmanaged', 'aboutToUnmanageWidget', 'activated',
-  'changed', 'widgetRemoved', 'objectRemoved'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'activateResourceFilePaths', 'mainContainerChanged', 'toolChanged',
+  'fileNameChanged', 'featureChanged', 'selectionChanged', 'geometryChanged',
+  'resourceFilesChanged', 'widgetManaged', 'widgetUnmanaged',
+  'aboutToUnmanageWidget', 'activated', 'changed', 'widgetRemoved',
+  'objectRemoved'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,14 +84,9 @@ class QDesignerFormWindowInterface(QWidget):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerFormWindowInterface::~QDesignerFormWindowInterface()': the
     destructor: Python never removes a C++ QDesignerFormWindowInterface.
-  - Qt's 'void QDesignerFormWindowInterface::layoutDefault(int *margin, int
-    *spacing)': takes a number to change where it is.
   - Qt's 'void QDesignerFormWindowInterface::simplifySelection(QList<QWidget
     *> *widgets) const': names 'QList<QWidget *>', which has no cute class
     yet.
-  - Qt's 'void QDesignerFormWindowInterface::activateResourceFilePaths(const
-    QStringList &paths, int *errorCount, QString *errorMessages)': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -113,9 +110,8 @@ class QDesignerFormWindowInterface(QWidget):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDesignerFormWindowInterface that has no cute function
-    yet, '__init__', 'activateResourceFilePaths', 'layoutDefault',
-    'simplifySelection', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, '__init__', 'simplifySelection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerFormWindowInterface, each a class in
@@ -1643,6 +1639,30 @@ class QDesignerFormWindowInterface(QWidget):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def layoutDefault(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QDesignerFormWindowInterface::layoutDefault(int *margin,
+    int *spacing)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#layoutDefault
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'margin' and 'spacing', in that order.
+    """
+    #  void QDesignerFormWindowInterface::layoutDefault(int *margin, int
+    #      *spacing)
+    margin = ctypes.c_int()
+    spacing = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QDesignerFormWindowInterface13layoutDefaultEPiS0_',
+        ctypes.addressof(margin), ctypes.addressof(spacing),
+    )
+    return margin.value, spacing.value
+
   @overload(QString, QString)
   @overload(QString, NoneType)
   @overload(NoneType, QString)
@@ -1933,6 +1953,51 @@ class QDesignerFormWindowInterface(QWidget):
         'ritual_ZN28QDesignerFormWindowInterface11editWidgetsEv',
     )
 
+  @overload(QStringList)
+  @overload(QStringList, QString)
+  @overload(QStringList, NoneType)
+  def activateResourceFilePaths(
+      self,
+      paths: QStringList,
+      errorMessages: Optional[QString] = None,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QDesignerFormWindowInterface::activateResourceFilePaths(const QStringList
+    &paths, int *errorCount, QString *errorMessages)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
+
+    Parameters
+    ----------
+
+    paths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    errorMessages : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'errorCount', in that order.
+    """
+    #  void QDesignerFormWindowInterface::activateResourceFilePaths(const
+    #      QStringList &paths, int *errorCount, QString *errorMessages)
+    errorCount = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QDesignerFormWindowInterface25activateResourceFilePaths'
+        'ERK5QListI7QStringEPiPS1_',
+        self._valueOf(paths), ctypes.addressof(errorCount),
+        self._addressOf(errorMessages),
+    )
+    return errorCount.value
+
   @overload(QWidget)
   @overload(NoneType)
   def mainContainerChanged(self, mainContainer: Optional[QWidget]) -> None:
@@ -2209,31 +2274,6 @@ class QDesignerFormWindowInterface(QWidget):
         'ritual_ZN28QDesignerFormWindowInterface13objectRemovedEP7QObject',
         self._addressOf(o, 'QObject'),
     )
-
-  @staticmethod
-  def activateResourceFilePaths(*__, **_) -> Never:
-    """
-    Qt's 'void QDesignerFormWindowInterface::activateResourceFilePaths(const
-    QStringList &paths, int *errorCount, QString *errorMessages)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDesignerFormWindowInterface.activateResourceFilePaths' has no "
-        "cute function yet. Qt's 'void "
-        "QDesignerFormWindowInterface::activateResourceFilePaths(const "
-        "QStringList &paths, int *errorCount, QString *errorMessages)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def layoutDefault(*__, **_) -> Never:
-    """
-    Qt's 'void QDesignerFormWindowInterface::layoutDefault(int *margin, int
-    *spacing)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDesignerFormWindowInterface.layoutDefault' has no cute function "
-        "yet. Qt's 'void QDesignerFormWindowInterface::layoutDefault(int "
-        "*margin, int *spacing)': takes a number to change where it is.")
 
   @staticmethod
   def simplifySelection(*__, **_) -> Never:

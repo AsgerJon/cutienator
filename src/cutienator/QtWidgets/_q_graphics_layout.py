@@ -7,6 +7,7 @@ QGraphicsLayout binding of the Qt C++
 #  QtWidgets/qgraphicslayout.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from . import QGraphicsLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent
   from . import QGraphicsLayoutPrivate
@@ -25,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QGraphicsLayoutPrivate = WAIT['QGraphicsLayoutPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,23 +45,18 @@ class QGraphicsLayout(QGraphicsLayoutItem):
   -----------
 
   Every function of Qt's QGraphicsLayout that has a ritual and that Python
-  can call so far, 13 names in all: 'setContentsMargins', 'activate',
-  'isActivated', 'invalidate', 'updateGeometry', 'widgetEvent', 'count',
-  'itemAt', 'removeAt', 'setInstantInvalidatePropagation',
-  'instantInvalidatePropagation', 'addChildLayoutItem', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  can call so far, 14 names in all: 'setContentsMargins',
+  'getContentsMargins', 'activate', 'isActivated', 'invalidate',
+  'updateGeometry', 'widgetEvent', 'count', 'itemAt', 'removeAt',
+  'setInstantInvalidatePropagation', 'instantInvalidatePropagation',
+  'addChildLayoutItem', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsLayout::~QGraphicsLayout()': the destructor: Python never
     removes a C++ QGraphicsLayout.
-  - Qt's 'void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top,
-    qreal *right, qreal *bottom) const': takes a number to change where it
-    is.
-  - Qt's 'QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
-    QGraphicsLayoutItem *a1)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QGraphicsLayoutPrivate *QGraphicsLayout::d_func() const':
     takes in Python what 'QGraphicsLayoutPrivate *QGraphicsLayout::d_func()'
     takes.
@@ -128,6 +125,12 @@ class QGraphicsLayout(QGraphicsLayoutItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsLayout'
+
+  #  What C++ makes a QGraphicsLayout of, unasked, where a QGraphicsLayout is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGraphicsLayout is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsLayoutItem',)
 
   #  A C++ QGraphicsLayout Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -304,6 +307,40 @@ class QGraphicsLayout(QGraphicsLayoutItem):
         self._addressOf(parent, 'QGraphicsLayoutItem'),
     ))
 
+  @overload(QGraphicsLayoutPrivate, QGraphicsLayoutItem)
+  @overload(QGraphicsLayoutPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGraphicsLayoutPrivate,
+      parent: Optional[QGraphicsLayoutItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
+    QGraphicsLayoutItem *a1)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayout.html#QGraphicsLayout
+
+    Parameters
+    ----------
+
+    dd : QGraphicsLayoutPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QGraphicsLayoutItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutPrivate &a0,
+    #      QGraphicsLayoutItem *a1)
+    self._noteCreation(QGraphicsLayout, lambda: Rituals.call(
+        'ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphics'
+        'LayoutItem',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsLayoutItem'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,6 +360,33 @@ class QGraphicsLayout(QGraphicsLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getContentsMargins(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QGraphicsLayout::getContentsMargins(qreal *left, qreal
+    *top, qreal *right, qreal *bottom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayout.html#getContentsMargins
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top,
+    #      qreal *right, qreal *bottom) const
+    left = ctypes.c_double()
+    top = ctypes.c_double()
+    right = ctypes.c_double()
+    bottom = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
 
   def activate(self) -> None:
     """

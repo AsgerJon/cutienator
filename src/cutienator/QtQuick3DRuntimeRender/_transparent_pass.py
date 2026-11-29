@@ -47,8 +47,8 @@ class TransparentPass(QSSGRenderPass):
     QSSGLayerRenderData &data, QSSGPassKey passKey,
     QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
     QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedTransparentObjects, bool oit)': takes a type Python has no way to
-    hand over yet.
+    &sortedTransparentObjects, bool oit)': names 'void', which has no cute
+    class yet.
   - Qt's 'TransparentPass::~TransparentPass()': the destructor: Python
     removes its C++ TransparentPass by it, and has no other use for it.
 
@@ -175,8 +175,8 @@ class TransparentPass(QSSGRenderPass):
     QSSGLayerRenderData &data, QSSGPassKey passKey,
     QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
     QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedTransparentObjects, bool oit)': takes a type Python has no way to
-    hand over yet.
+    &sortedTransparentObjects, bool oit)': names 'void', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'TransparentPass.prep' has no cute function yet. Qt's 'void "
@@ -185,7 +185,7 @@ class TransparentPass(QSSGRenderPass):
         "QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures "
         "shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const "
         "QSSGRenderableObjectList &sortedTransparentObjects, bool oit)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'void', which has no cute class yet.")
 
   @staticmethod
   def render(*__, **_) -> Never:

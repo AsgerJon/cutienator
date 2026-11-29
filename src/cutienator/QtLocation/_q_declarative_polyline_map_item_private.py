@@ -18,17 +18,20 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
   from ..QtQuick import QSGNode
+  from . import QDeclarativePolylineMapItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeclarativePolylineMapItem = WAIT['QDeclarativePolylineMapItem']
   QPointF = WAIT['QPointF']
   QSGNode = WAIT['QSGNode']
 
@@ -50,16 +53,11 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
   'markSourceDirtyAndUpdate', 'onMapSet', 'onLinePropertiesChanged',
   'onGeoGeometryChanged', 'onGeoGeometryUpdated', 'onItemGeometryChanged',
   'updatePolish', 'afterViewportChanged', 'updateMapItemPaintNode',
-  'contains'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'contains'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QDeclarativePolylineMapItemPrivate::QDeclarativePolylineMapItemPrivate(
-    QDeclarativePolylineMapItem &poly)': takes a type Python has no way to
-    hand over yet.
   - Qt's
     'QDeclarativePolylineMapItemPrivate::~QDeclarativePolylineMapItemPrivate(
     )': the destructor: Python never removes a C++
@@ -81,9 +79,6 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDeclarativePolylineMapItemPrivate.
-  - Each name of Qt's QDeclarativePolylineMapItemPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +92,13 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePolylineMapItemPrivate'
+
+  #  What C++ makes a QDeclarativePolylineMapItemPrivate of, unasked, where a
+  #  QDeclarativePolylineMapItemPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QDeclarativePolylineMapItemPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDeclarativePolylineMapItem',)
 
   #  A C++ QDeclarativePolylineMapItemPrivate Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -221,20 +223,32 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QDeclarativePolylineMapItem)
+  def __init__(self, poly: QDeclarativePolylineMapItem) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QDeclarativePolylineMapItemPrivate::QDeclarativePolylineMapItemPrivate(
-    QDeclarativePolylineMapItem &poly)': takes a type Python has no way to
-    hand over yet.
+    QDeclarativePolylineMapItem &poly)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativepolylinemapitemprivate.html
+
+    Parameters
+    ----------
+
+    poly : QDeclarativePolylineMapItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDeclarativePolylineMapItemPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QDeclarativePolylineMapItemPrivate::QDeclarativePolylineMapItemPri"
-        "vate(QDeclarativePolylineMapItem &poly)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QDeclarativePolylineMapItemPrivate::
+    #      QDeclarativePolylineMapItemPrivate(QDeclarativePolylineMapItem
+    #      &poly)
+    self._noteCreation(
+        QDeclarativePolylineMapItemPrivate, lambda: Rituals.call(
+            'ritual_ZN34QDeclarativePolylineMapItemPrivateC1ER27QDeclarativ'
+            'ePolylineMapItem',
+            self._addressOf(poly),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

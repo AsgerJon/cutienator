@@ -48,18 +48,16 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   -----------
 
   Every function of Qt's QGeoCirclePrivate that has a ritual and that Python
-  can call so far, 13 names in all: 'isValid', 'isEmpty', 'contains',
+  can call so far, 14 names in all: 'isValid', 'isEmpty', 'contains',
   'center', 'boundingGeoRectangle', 'crossNorthPole', 'crossSouthPole',
   'updateBoundingBox', 'setCenter', 'setRadius', 'extendCircle', 'clone',
-  'hash'. It can be made from Python, in 3 ways; see '__init__'.
+  '__eq__', 'hash'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGeoCirclePrivate::~QGeoCirclePrivate()': the destructor: Python
     removes its C++ QGeoCirclePrivate by it, and has no other use for it.
-  - Qt's 'bool QGeoCirclePrivate::operator==(const QGeoShapePrivate &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -308,6 +306,37 @@ class QGeoCirclePrivate(QGeoShapePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QGeoShapePrivate)
+  def __eq__(self, other: QGeoShapePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoCirclePrivate::operator==(const QGeoShapePrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeocircleprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoCirclePrivate::operator==(const QGeoShapePrivate &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK17QGeoCirclePrivateeqERK16QGeoShapePrivate',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

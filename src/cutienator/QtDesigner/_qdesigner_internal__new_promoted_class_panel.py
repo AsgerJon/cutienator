@@ -285,7 +285,7 @@ class NewPromotedClassPanel(QGroupBox):
     )
 
   @overload(str)
-  def chooseBaseClass(self, a0: str) -> None:
+  def chooseBaseClass(self, baseClass: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::NewPromotedClassPanel::chooseBaseClass(const QString
@@ -297,7 +297,7 @@ class NewPromotedClassPanel(QGroupBox):
     Parameters
     ----------
 
-    a0 : str
+    baseClass : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::NewPromotedClassPanel::chooseBaseClass(const
@@ -305,11 +305,11 @@ class NewPromotedClassPanel(QGroupBox):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal21NewPromotedClassPanel15chooseBaseCl'
         'assERK7QString',
-        a0,
+        baseClass,
     )
 
   @overload(str)
-  def slotNameChanged(self, a0: str) -> None:
+  def slotNameChanged(self, className: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::NewPromotedClassPanel::slotNameChanged(const QString
@@ -321,7 +321,7 @@ class NewPromotedClassPanel(QGroupBox):
     Parameters
     ----------
 
-    a0 : str
+    className : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::NewPromotedClassPanel::slotNameChanged(const
@@ -329,7 +329,7 @@ class NewPromotedClassPanel(QGroupBox):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal21NewPromotedClassPanel15slotNameChan'
         'gedERK7QString',
-        a0,
+        className,
     )
 
   @overload(str)

@@ -141,6 +141,12 @@ class QGnomePortalInterface(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGnomePortalInterface'
 
+  #  What C++ makes a QGnomePortalInterface of, unasked, where a
+  #  QGnomePortalInterface is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGnomePortalInterface is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QGnomePortalInterface Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -520,8 +526,8 @@ class QGnomePortalInterface(QObject):
   @overload(QDBusListener.Provider, QDBusListener.Setting, QVariant)
   def dbusSettingChanged(
       self,
-      a0: QDBusListener.Provider,
-      a1: QDBusListener.Setting,
+      provider: QDBusListener.Provider,
+      setting: QDBusListener.Setting,
       value: QVariant,
   ) -> None:
     """
@@ -535,10 +541,10 @@ class QGnomePortalInterface(QObject):
     Parameters
     ----------
 
-    a0 : QDBusListener.Provider
+    provider : QDBusListener.Provider
       Passed on as its number.
 
-    a1 : QDBusListener.Setting
+    setting : QDBusListener.Setting
       Passed on as its number.
 
     value : QVariant
@@ -550,5 +556,5 @@ class QGnomePortalInterface(QObject):
     self.uglySide.call(
         'ritual_ZN21QGnomePortalInterface18dbusSettingChangedEN13QDBusListe'
         'ner8ProviderENS0_7SettingERK8QVariant',
-        a0.value, a1.value, self._valueOf(value),
+        provider.value, setting.value, self._valueOf(value),
     )

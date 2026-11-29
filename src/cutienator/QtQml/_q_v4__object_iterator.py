@@ -18,10 +18,11 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,14 +43,12 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::ObjectIterator that has a ritual and that
   Python can call so far, 3 names in all: 'next', 'nextPropertyName',
-  'nextPropertyNameAsString'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'nextPropertyNameAsString'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::ObjectIterator::ObjectIterator(Scope &scope, const Object *o,
-    uint flags)': takes a type Python has no way to hand over yet.
   - Qt's 'QV4::ObjectIterator::~ObjectIterator()': the destructor: Python
     removes its C++ QV4::ObjectIterator by it, and has no other use for it.
 
@@ -65,9 +64,6 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::ObjectIterator back gives a copy the ritual made
     for Python, in a new cute QV4::ObjectIterator.
-  - Each name of Qt's QV4::ObjectIterator that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QV4::ObjectIterator, each a class in here as
@@ -128,16 +124,41 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.Object'], int)
+  @overload(WAIT['QV4.Scope'], NoneType, int)
+  def __init__(
+      self,
+      scope: QV4.Scope,
+      o: Optional[QV4.Object],
+      flags: int,
+  ) -> None:
     """
-    Qt's 'QV4::ObjectIterator::ObjectIterator(Scope &scope, const Object *o,
-    uint flags)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QV4::ObjectIterator::ObjectIterator(Scope
+    &scope, const Object *o, uint flags)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-objectiterator.html#ObjectIterator
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    o : Optional[QV4.Object]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QV4.ObjectIterator.__init__' has no cute function yet. Qt's "
-        "'QV4::ObjectIterator::ObjectIterator(Scope &scope, const Object "
-        "*o, uint flags)': takes a type Python has no way to hand over yet.")
+    #  QV4::ObjectIterator::ObjectIterator(Scope &scope, const Object *o,
+    #      uint flags)
+    self._noteCreation(ObjectIterator, lambda: Rituals.call(
+        'ritual_ZN3QV414ObjectIteratorC1ERNS_5ScopeEPKNS_6ObjectEj',
+        self._addressOf(scope), self._addressOf(o), flags,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

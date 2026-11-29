@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractBarSeries = WAIT['QAbstractBarSeries']
+  QBarLegendMarkerPrivate = WAIT['QBarLegendMarkerPrivate']
   QBarSet = WAIT['QtCharts:QBarSet']
   QLegend = WAIT['QLegend']
 
@@ -47,7 +48,7 @@ class QBarLegendMarker(QLegendMarker):
 
   Every function of Qt's QBarLegendMarker that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'type', 'series',
-  'barset', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'barset', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class QBarLegendMarker(QLegendMarker):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QBarLegendMarker::~QBarLegendMarker()': the destructor: Python
     never removes a C++ QBarLegendMarker.
-  - Qt's 'QBarLegendMarker::QBarLegendMarker(QBarLegendMarkerPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QBarLegendMarkerPrivate *QBarLegendMarker::d_func() const':
     takes in Python what 'QBarLegendMarkerPrivate
     *QBarLegendMarker::d_func()' takes.
@@ -139,6 +138,12 @@ class QBarLegendMarker(QLegendMarker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBarLegendMarker'
+
+  #  What C++ makes a QBarLegendMarker of, unasked, where a QBarLegendMarker
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBarLegendMarker is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBarLegendMarkerPrivate',)
 
   #  A C++ QBarLegendMarker Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -259,6 +264,40 @@ class QBarLegendMarker(QLegendMarker):
         'endP7QObject',
         self._addressOf(series), self._addressOf(barset),
         self._addressOf(legend), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QBarLegendMarkerPrivate)
+  @overload(QBarLegendMarkerPrivate, QObject)
+  @overload(QBarLegendMarkerPrivate, NoneType)
+  def __init__(
+      self,
+      d: QBarLegendMarkerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBarLegendMarker::QBarLegendMarker(QBarLegendMarkerPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbarlegendmarker.html#QBarLegendMarker
+
+    Parameters
+    ----------
+
+    d : QBarLegendMarkerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QBarLegendMarker::QBarLegendMarker(QBarLegendMarkerPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QBarLegendMarker, lambda: Rituals.call(
+        'ritual_ZN16QBarLegendMarkerC1ER23QBarLegendMarkerPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

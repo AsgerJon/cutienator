@@ -66,7 +66,8 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickSmoothedAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -157,6 +158,12 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSmoothedAnimation'
+
+  #  What C++ makes a QQuickSmoothedAnimation of, unasked, where a
+  #  QQuickSmoothedAnimation is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickSmoothedAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickSmoothedAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -260,7 +267,7 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(ReversingMode)
-  def setReversingMode(self, a0: ReversingMode) -> None:
+  def setReversingMode(self, m: ReversingMode) -> None:
     """
     Calls Qt's 'void QQuickSmoothedAnimation::setReversingMode(ReversingMode
     a0)'.
@@ -271,18 +278,18 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
     Parameters
     ----------
 
-    a0 : ReversingMode
+    m : ReversingMode
       Passed on as its number.
     """
     #  void QQuickSmoothedAnimation::setReversingMode(ReversingMode a0)
     self.uglySide.call(
         'ritual_ZN23QQuickSmoothedAnimation16setReversingModeENS_13Reversin'
         'gModeE',
-        a0.value,
+        m.value,
     )
 
   @overload(int)
-  def setDuration(self, a0: int) -> None:
+  def setDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickSmoothedAnimation::setDuration(int a0)'.
 
@@ -292,17 +299,17 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickSmoothedAnimation::setDuration(int a0)
     ritual = 'ritual_ZN23QQuickSmoothedAnimation11setDurationEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QQuickSmoothedAnimation11setDurationEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, duration)
 
   @overload(float)
-  def setVelocity(self, a0: float) -> None:
+  def setVelocity(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickSmoothedAnimation::setVelocity(qreal a0)'.
 
@@ -312,16 +319,16 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickSmoothedAnimation::setVelocity(qreal a0)
     self.uglySide.call(
-        'ritual_ZN23QQuickSmoothedAnimation11setVelocityEd', a0,
+        'ritual_ZN23QQuickSmoothedAnimation11setVelocityEd', v,
     )
 
   @overload(int)
-  def setMaximumEasingTime(self, a0: int) -> None:
+  def setMaximumEasingTime(self, v: int) -> None:
     """
     Calls Qt's 'void QQuickSmoothedAnimation::setMaximumEasingTime(int a0)'.
 
@@ -331,12 +338,12 @@ class QQuickSmoothedAnimation(QQuickNumberAnimation):
     Parameters
     ----------
 
-    a0 : int
+    v : int
       Passed on as it is.
     """
     #  void QQuickSmoothedAnimation::setMaximumEasingTime(int a0)
     self.uglySide.call(
-        'ritual_ZN23QQuickSmoothedAnimation20setMaximumEasingTimeEi', a0,
+        'ritual_ZN23QQuickSmoothedAnimation20setMaximumEasingTimeEi', v,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

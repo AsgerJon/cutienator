@@ -22,7 +22,7 @@ from ..QtQuick3DUtils import QSSGMesh
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from ..QtGui import QVector3D
@@ -59,10 +59,10 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
 
   - Qt's 'QSSGRenderGeometry::~QSSGRenderGeometry()': the destructor: Python
     never removes a C++ QSSGRenderGeometry.
-  - Qt's 'QByteArray &QSSGRenderGeometry::vertexBuffer()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QSSGRenderGeometry::indexBuffer()': gives a type Python
-    has no way to take yet.
+  - Qt's 'QByteArray &QSSGRenderGeometry::vertexBuffer()': takes in Python
+    what 'const QByteArray &QSSGRenderGeometry::vertexBuffer() const' takes.
+  - Qt's 'QByteArray &QSSGRenderGeometry::indexBuffer()': takes in Python
+    what 'const QByteArray &QSSGRenderGeometry::indexBuffer() const' takes.
   - Qt's 'QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType()
     const': gives the enum 'QSSGRenderDrawMode', whose class cannot be named
     here.

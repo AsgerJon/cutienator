@@ -24,13 +24,14 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QLottieRepeaterTransform
+  from . import QLottieRenderer, QLottieRepeaterTransform
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,15 +54,13 @@ class QLottieRepeater(QLottieShape):
   -----------
 
   Every function of Qt's QLottieRepeater that has a ritual and that Python
-  can call so far, 6 names in all: 'clone', 'construct', 'updateProperties',
-  'copies', 'offset', 'transform'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  can call so far, 7 names in all: 'clone', 'construct', 'updateProperties',
+  'render', 'copies', 'offset', 'transform'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieRepeater::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieRepeater::~QLottieRepeater()': the destructor: Python
     removes its C++ QLottieRepeater by it, and has no other use for it.
 
@@ -90,6 +89,12 @@ class QLottieRepeater(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieRepeater'
+
+  #  What C++ makes a QLottieRepeater of, unasked, where a QLottieRepeater is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieRepeater is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QJsonObject',)
 
   #  A C++ QLottieRepeater Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -315,3 +320,24 @@ class QLottieRepeater(QLottieShape):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QLottieRepeater16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieRepeater::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottierepeater.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieRepeater::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK15QLottieRepeater6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )

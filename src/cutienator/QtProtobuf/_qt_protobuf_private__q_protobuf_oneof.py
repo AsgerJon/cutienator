@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QMetaType, QVariant
 else:
@@ -41,7 +41,7 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtProtobufPrivate::QProtobufOneof that has a ritual
-  and that Python can call so far, 8 names in all: 'fieldNumber',
+  and that Python can call so far, 9 names in all: 'swap', 'fieldNumber',
   'holdsField', 'ensureMetaType', 'ensureRawValue', '__eq__', '__ne__',
   'setValue', 'rawValue'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -60,10 +60,9 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufOneof
     &QtProtobufPrivate::QProtobufOneof::operator=(QProtobufOneof &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QtProtobufPrivate::QProtobufOneof::swap(QProtobufOneof
-    &other)': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant &QtProtobufPrivate::QProtobufOneof::rawValue()': gives a
-    type Python has no way to take yet.
+  - Qt's 'QVariant &QtProtobufPrivate::QProtobufOneof::rawValue()': takes in
+    Python what 'const QVariant
+    &QtProtobufPrivate::QProtobufOneof::rawValue() const' takes.
 
   What has no ritual
   ------------------
@@ -85,8 +84,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     QtProtobufPrivate::QProtobufOneof.
   - Each name of Qt's QtProtobufPrivate::QProtobufOneof that has no cute
-    function yet, 'd_func', 'isEqual', 'message', 'swap', 'value', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'd_func', 'isEqual', 'message', 'value', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,6 +365,28 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QProtobufOneof) -> None:
+    """
+    Calls Qt's 'void QtProtobufPrivate::QProtobufOneof::swap(QProtobufOneof
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufoneof.html#swap
+
+    Parameters
+    ----------
+
+    other : QProtobufOneof
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtProtobufPrivate::QProtobufOneof::swap(QProtobufOneof &other)
+    self.uglySide.call(
+        'ritual_ZN17QtProtobufPrivate14QProtobufOneof4swapERS0_',
+        self._addressOf(other),
+    )
+
   @overload(QMetaType)
   def ensureRawValue(self, metaType: QMetaType) -> None:
     """
@@ -437,17 +458,6 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
         "'QtProtobufPrivate.QProtobufOneof.message' has no cute function "
         "yet. Qt's 'QtProtobufPrivate::QProtobufOneof::message': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtProtobufPrivate::QProtobufOneof::swap(QProtobufOneof
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtProtobufPrivate.QProtobufOneof.swap' has no cute function yet. "
-        "Qt's 'void QtProtobufPrivate::QProtobufOneof::swap(QProtobufOneof "
-        "&other)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def value(*__, **_) -> Never:

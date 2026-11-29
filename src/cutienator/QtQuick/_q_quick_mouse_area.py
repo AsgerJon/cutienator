@@ -170,6 +170,12 @@ class QQuickMouseArea(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMouseArea'
 
+  #  What C++ makes a QQuickMouseArea of, unasked, where a QQuickMouseArea is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickMouseArea is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickMouseArea Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -376,7 +382,7 @@ class QQuickMouseArea(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, a: bool) -> None:
     """
     Calls Qt's 'void QQuickMouseArea::setEnabled(bool a0)'.
 
@@ -385,14 +391,14 @@ class QQuickMouseArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    a : bool
       Passed on as it is.
     """
     #  void QQuickMouseArea::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickMouseArea10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickMouseArea10setEnabledEb', a)
 
   @overload(bool)
-  def setScrollGestureEnabled(self, a0: bool) -> None:
+  def setScrollGestureEnabled(self, e: bool) -> None:
     """
     Calls Qt's 'void QQuickMouseArea::setScrollGestureEnabled(bool a0)'.
 
@@ -402,12 +408,12 @@ class QQuickMouseArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    e : bool
       Passed on as it is.
     """
     #  void QQuickMouseArea::setScrollGestureEnabled(bool a0)
     self.uglySide.call(
-        'ritual_ZN15QQuickMouseArea23setScrollGestureEnabledEb', a0,
+        'ritual_ZN15QQuickMouseArea23setScrollGestureEnabledEb', e,
     )
 
   @overload(Qt.MouseButtons)
@@ -529,7 +535,7 @@ class QQuickMouseArea(QQuickItem):
     )
 
   @overload(bool)
-  def setHovered(self, a0: bool) -> None:
+  def setHovered(self, h: bool) -> None:
     """
     Calls Qt's 'void QQuickMouseArea::setHovered(bool a0)'.
 
@@ -538,11 +544,11 @@ class QQuickMouseArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    h : bool
       Passed on as it is.
     """
     #  void QQuickMouseArea::setHovered(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickMouseArea10setHoveredEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickMouseArea10setHoveredEb', h)
 
   @overload(Qt.MouseButton, bool, Qt.MouseEventSource)
   def setPressed(
@@ -1374,8 +1380,8 @@ class QQuickMouseArea(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickMouseArea::updatePaintNode(QSGNode *a0,
@@ -1387,11 +1393,11 @@ class QQuickMouseArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1412,7 +1418,7 @@ class QQuickMouseArea(QQuickItem):
           'ritual_own_ZN15QQuickMouseArea15updatePaintNodeEP7QSGNodePN10QQu'
           'ickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

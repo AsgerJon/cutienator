@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
+  QColumnViewPrivate = WAIT['QColumnViewPrivate']
   QItemSelection = WAIT['QItemSelection']
   QModelIndex = WAIT['QModelIndex']
   QPoint = WAIT['QPoint']
@@ -59,7 +60,7 @@ class QColumnView(QAbstractItemView):
   'setSelection', 'visualRegionForSelection', 'horizontalOffset',
   'verticalOffset', 'rowsInserted', 'currentChanged', 'scrollContentsBy',
   'createColumn', 'initializeColumn', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +71,10 @@ class QColumnView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QColumnView::~QColumnView()': the destructor: Python never removes
     a C++ QColumnView.
-  - Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QList<int> QColumnView::columnWidths() const': gives a type Python
     has no way to take yet.
-  - Qt's 'QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QModelIndex QColumnView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -160,6 +159,12 @@ class QColumnView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColumnView'
+
+  #  What C++ makes a QColumnView of, unasked, where a QColumnView is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QColumnView is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QColumnViewPrivate',)
 
   #  A C++ QColumnView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -607,6 +612,38 @@ class QColumnView(QAbstractItemView):
         'ritual_ZN11QColumnViewC1EP7QWidget', self._addressOf(parent),
     ))
 
+  @overload(QColumnViewPrivate)
+  @overload(QColumnViewPrivate, QWidget)
+  @overload(QColumnViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QColumnViewPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#QColumnView
+
+    Parameters
+    ----------
+
+    dd : QColumnViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QColumnView::QColumnView(QColumnViewPrivate &dd, QWidget *parent)
+    self._noteCreation(QColumnView, lambda: Rituals.call(
+        'ritual_ZN11QColumnViewC1ER18QColumnViewPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -887,10 +924,10 @@ class QColumnView(QAbstractItemView):
   @staticmethod
   def setColumnWidths(*__, **_) -> Never:
     """
-    Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QColumnView.setColumnWidths' has no cute function yet. Qt's 'void "
-        "QColumnView::setColumnWidths(const QList<int> &list)': takes a "
-        "type Python has no way to hand over yet.")
+        "QColumnView::setColumnWidths(const QList<int> &list)': names "
+        "'QList<int>', which has no cute class yet.")

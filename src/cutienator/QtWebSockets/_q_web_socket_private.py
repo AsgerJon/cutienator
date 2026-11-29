@@ -16,7 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate, QStringList
 from ..QtNetwork import QAbstractSocket
 from . import QWebSocketProtocol
@@ -24,18 +25,28 @@ from . import QWebSocketProtocol
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QObject
   from ..QtNetwork import QNetworkRequest, QSslConfiguration, QSslError
+  from ..QtNetwork import QTcpSocket
   from . import QWebSocket, QWebSocketHandshakeOptions
+  from . import QWebSocketHandshakeRequest, QWebSocketHandshakeResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QNetworkRequest = WAIT['QNetworkRequest']
+  QObject = WAIT['QObject']
   QSslConfiguration = WAIT['QSslConfiguration']
   QSslError = WAIT['QSslError']
+  QTcpSocket = WAIT['QTcpSocket']
   QWebSocketHandshakeOptions = WAIT['QWebSocketHandshakeOptions']
+  QWebSocketHandshakeRequest = WAIT['QWebSocketHandshakeRequest']
+  QWebSocketHandshakeResponse = WAIT['QWebSocketHandshakeResponse']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebSocketPrivate(QObjectPrivate):
@@ -50,16 +61,16 @@ class QWebSocketPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QWebSocketPrivate that has a ritual and that Python
-  can call so far, 32 names in all: 'q_func', 'abort', 'error',
+  can call so far, 33 names in all: 'q_func', 'abort', 'error',
   'errorString', 'flush', 'version', 'resourceName', 'request', 'origin',
   'handshakeOptions', 'protocol', 'extension', 'closeCode', 'closeReason',
   'ignoreSslErrors', 'continueInterruptedHandshake', 'setSslConfiguration',
   'sslConfiguration', '_q_updateSslConfiguration', 'setVersion',
   'setResourceName', 'setRequest', 'setOrigin', 'setProtocol',
   'setExtension', 'enableMasking', 'requestedSubProtocols',
-  'calculateAcceptKey', 'generateMaskingKey', 'generateKey', 'writeFrames',
-  'writeFrame'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'calculateAcceptKey', 'upgradeFrom', 'generateMaskingKey', 'generateKey',
+  'writeFrames', 'writeFrame'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +79,6 @@ class QWebSocketPrivate(QObjectPrivate):
     Python what 'QWebSocket *QWebSocketPrivate::q_func()' takes.
   - Qt's 'QWebSocketPrivate::~QWebSocketPrivate()': the destructor: Python
     never removes a C++ QWebSocketPrivate.
-  - Qt's 'QWebSocket *QWebSocketPrivate::upgradeFrom(QTcpSocket *tcpSocket,
-    const QWebSocketHandshakeRequest &request, const
-    QWebSocketHandshakeResponse &response, QObject *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -108,13 +115,88 @@ class QWebSocketPrivate(QObjectPrivate):
     'setMaskGenerator', 'setMaxAllowedIncomingFrameSize',
     'setMaxAllowedIncomingMessageSize', 'setOutgoingFrameSize',
     'setPauseMode', 'setProxy', 'setReadBufferSize', 'setSocketState',
-    'socketDestroyed', 'state', 'upgradeFrom', holds a function that raises
+    'socketDestroyed', 'state', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(
+      QTcpSocket, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+  )
+  @overload(
+      NoneType, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+  )
+  @overload(
+      QTcpSocket, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+      QObject,
+  )
+  @overload(
+      QTcpSocket, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+      NoneType,
+  )
+  @overload(
+      NoneType, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+      QObject,
+  )
+  @overload(
+      NoneType, QWebSocketHandshakeRequest, QWebSocketHandshakeResponse,
+      NoneType,
+  )
+  def upgradeFrom(
+      tcpSocket: Optional[QTcpSocket],
+      request: QWebSocketHandshakeRequest,
+      response: QWebSocketHandshakeResponse,
+      parent: Optional[QObject] = None,
+  ) -> Optional[QWebSocket]:
+    """
+    Calls Qt's 'QWebSocket *QWebSocketPrivate::upgradeFrom(QTcpSocket
+    *tcpSocket, const QWebSocketHandshakeRequest &request, const
+    QWebSocketHandshakeResponse &response, QObject *parent)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebsocketprivate.html#upgradeFrom
+
+    Parameters
+    ----------
+
+    tcpSocket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    request : QWebSocketHandshakeRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    response : QWebSocketHandshakeResponse
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QWebSocket]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWebSocket *QWebSocketPrivate::upgradeFrom(QTcpSocket *tcpSocket,
+    #      const QWebSocketHandshakeRequest &request, const
+    #      QWebSocketHandshakeResponse &response, QObject *parent)
+    address = Rituals.call(
+        'ritual_ZN17QWebSocketPrivate11upgradeFromEP10QTcpSocketRK26QWebSoc'
+        'ketHandshakeRequestRK27QWebSocketHandshakeResponseP7QObject',
+        CuteMixin._addressOf(tcpSocket), CuteMixin._addressOf(request),
+        CuteMixin._addressOf(response), CuteMixin._addressOf(parent,
+        'QObject'),
+    )
+    from . import QWebSocket
+    return QWebSocket._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1812,18 +1894,3 @@ class QWebSocketPrivate(QObjectPrivate):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def upgradeFrom(*__, **_) -> Never:
-    """
-    Qt's 'QWebSocket *QWebSocketPrivate::upgradeFrom(QTcpSocket *tcpSocket,
-    const QWebSocketHandshakeRequest &request, const
-    QWebSocketHandshakeResponse &response, QObject *parent)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebSocketPrivate.upgradeFrom' has no cute function yet. Qt's "
-        "'QWebSocket *QWebSocketPrivate::upgradeFrom(QTcpSocket *tcpSocket, "
-        "const QWebSocketHandshakeRequest &request, const "
-        "QWebSocketHandshakeResponse &response, QObject *parent)': takes a "
-        "type Python has no way to hand over yet.")

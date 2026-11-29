@@ -556,7 +556,7 @@ class QProgressBar(QWidget):
     self.uglySide.call('ritual_ZN12QProgressBar8setValueEi', value)
 
   @overload(Qt.Orientation)
-  def setOrientation(self, a0: Qt.Orientation) -> None:
+  def setOrientation(self, orientation: Qt.Orientation) -> None:
     """
     Calls Qt's 'void QProgressBar::setOrientation(Qt::Orientation a0)'.
 
@@ -565,13 +565,13 @@ class QProgressBar(QWidget):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
     """
     #  void QProgressBar::setOrientation(Qt::Orientation a0)
     self.uglySide.call(
         'ritual_ZN12QProgressBar14setOrientationEN2Qt11OrientationE',
-        a0.value,
+        orientation.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

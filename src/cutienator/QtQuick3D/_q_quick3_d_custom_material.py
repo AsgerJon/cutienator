@@ -76,8 +76,8 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   - Qt's 'QQuick3DCustomMaterial::~QQuick3DCustomMaterial()': the destructor:
     Python never removes a C++ QQuick3DCustomMaterial.
   - Qt's 'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial
-    &that, QQuick3DCustomMaterial::Dirty type)': takes a type Python has no
-    way to hand over yet.
+    &that, QQuick3DCustomMaterial::Dirty type)': names the enum
+    'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -937,8 +937,8 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DCustomMaterial::itemChange(ItemChange a0, const
@@ -950,10 +950,10 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -966,7 +966,7 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
       ritual = (
           'ritual_own_ZN22QQuick3DCustomMaterial10itemChangeEN14QQuick3DObj'
           'ect10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def markAllDirty(self) -> None:
     """
@@ -1007,11 +1007,11 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   def markDirty(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial
-    &that, QQuick3DCustomMaterial::Dirty type)': takes a type Python has no
-    way to hand over yet.
+    &that, QQuick3DCustomMaterial::Dirty type)': names the enum
+    'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QQuick3DCustomMaterial.markDirty' has no cute function yet. Qt's "
         "'void QQuick3DCustomMaterial::markDirty(QQuick3DCustomMaterial "
-        "&that, QQuick3DCustomMaterial::Dirty type)': takes a type Python "
-        "has no way to hand over yet.")
+        "&that, QQuick3DCustomMaterial::Dirty type)': names the enum "
+        "'QQuick3DCustomMaterial::Dirty', whose class cannot be named here.")

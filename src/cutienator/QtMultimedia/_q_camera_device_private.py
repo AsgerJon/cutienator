@@ -56,7 +56,8 @@ class QCameraDevicePrivate(QSharedData):
   ------------------------------------------
 
   - Qt's 'QCameraDevicePrivate *QCameraDevicePrivate::handle(QCameraDevice
-    &device)': takes a type Python has no way to hand over yet.
+    &device)': takes in Python what 'const QCameraDevicePrivate
+    *QCameraDevicePrivate::handle(const QCameraDevice &device)' takes.
   - Qt's 'QCameraDevicePrivate::~QCameraDevicePrivate()': the destructor:
     Python removes its C++ QCameraDevicePrivate by it, and has no other use
     for it.

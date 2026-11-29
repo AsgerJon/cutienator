@@ -360,7 +360,7 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRegion)
-  def beginPaint(self, a0: QRegion) -> None:
+  def beginPaint(self, region: QRegion) -> None:
     """
     Calls Qt's 'void QBackingStore::beginPaint(const QRegion &a0)'.
 
@@ -369,13 +369,14 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRegion
+    region : QRegion
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
       own.
     """
     #  void QBackingStore::beginPaint(const QRegion &a0)
     self.uglySide.call(
-        'ritual_ZN13QBackingStore10beginPaintERK7QRegion', self._valueOf(a0),
+        'ritual_ZN13QBackingStore10beginPaintERK7QRegion',
+        self._valueOf(region),
     )
 
   def endPaint(self) -> None:

@@ -17,12 +17,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from . import QCanvasBrush, QCanvasBrushPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QCanvasGradient
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QCanvasGradient = WAIT['QCanvasGradient']
 
 
 class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
@@ -38,20 +45,18 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasGradientBrushPrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'generateGradientKey'. It can
-  be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 3 names in all: 'equals',
+  'generateGradientKey', 'get'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCanvasGradientBrushPrivate::equals(const QCanvasBrushPrivate
-    &other) const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QCanvasGradientBrushPrivate
-    *QCanvasGradientBrushPrivate::get(const QCanvasGradient &gradient)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QCanvasGradientBrushPrivate
-    *QCanvasGradientBrushPrivate::get(QCanvasGradient &gradient)': takes a
-    type Python has no way to hand over yet.
+    *QCanvasGradientBrushPrivate::get(QCanvasGradient &gradient)': takes in
+    Python what 'const QCanvasGradientBrushPrivate
+    *QCanvasGradientBrushPrivate::get(const QCanvasGradient &gradient)'
+    takes.
 
   What has no ritual
   ------------------
@@ -226,6 +231,40 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(QCanvasGradient)
+  def get(
+      gradient: QCanvasGradient,
+  ) -> Optional[QCanvasGradientBrushPrivate]:
+    """
+    Calls Qt's 'const QCanvasGradientBrushPrivate
+    *QCanvasGradientBrushPrivate::get(const QCanvasGradient &gradient)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientbrushprivate.html#get
+
+    Parameters
+    ----------
+
+    gradient : QCanvasGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QCanvasGradientBrushPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QCanvasGradientBrushPrivate
+    #      *QCanvasGradientBrushPrivate::get(const QCanvasGradient &gradient)
+    address = Rituals.call(
+        'ritual_ZN27QCanvasGradientBrushPrivate3getERK15QCanvasGradient',
+        CuteMixin._addressOf(gradient),
+    )
+    return QCanvasGradientBrushPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +272,13 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasGradientBrushPrivate'
+
+  #  What C++ makes a QCanvasGradientBrushPrivate of, unasked, where a
+  #  QCanvasGradientBrushPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QCanvasGradientBrushPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QCanvasBrush.BrushType',)
 
   #  A C++ QCanvasGradientBrushPrivate Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -250,6 +296,30 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCanvasBrushPrivate)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasGradientBrushPrivate::equals(const
+    QCanvasBrushPrivate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientbrushprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasGradientBrushPrivate::equals(const QCanvasBrushPrivate
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBrushPri'
+        'vate',
+        self._addressOf(other),
+    )
 
   def generateGradientKey(self) -> int:
     """

@@ -112,8 +112,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   ------------------------------------------
 
   - Qt's 'State QQmlJSCompilePass::nextStateFromAnnotations(const State
-    &oldState, const InstructionAnnotations &annotations)': takes a type
-    Python has no way to hand over yet.
+    &oldState, const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::InstructionAnnotations', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1904,7 +1904,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     )
 
   @overload(int)
-  def generate_Add(self, a0: int) -> None:
+  def generate_Add(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Add(int a0)'.
 
@@ -1914,17 +1914,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Add(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_AddEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_AddEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_As(self, a0: int) -> None:
+  def generate_As(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_As(int a0)'.
 
@@ -1933,17 +1933,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_As(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass11generate_AsEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass11generate_AsEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_BitAnd(self, a0: int) -> None:
+  def generate_BitAnd(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_BitAnd(int a0)'.
 
@@ -1953,14 +1953,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_BitAnd(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass15generate_BitAndEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass15generate_BitAndEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_BitAndConst(self, a0: int) -> None:
@@ -1983,7 +1983,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual, a0)
 
   @overload(int)
-  def generate_BitOr(self, a0: int) -> None:
+  def generate_BitOr(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_BitOr(int a0)'.
 
@@ -1993,14 +1993,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_BitOr(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_BitOrEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_BitOrEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_BitOrConst(self, a0: int) -> None:
@@ -2023,7 +2023,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual, a0)
 
   @overload(int)
-  def generate_BitXor(self, a0: int) -> None:
+  def generate_BitXor(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_BitXor(int a0)'.
 
@@ -2033,14 +2033,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_BitXor(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass15generate_BitXorEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass15generate_BitXorEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_BitXorConst(self, a0: int) -> None:
@@ -2063,7 +2063,12 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual, a0)
 
   @overload(int, int, int)
-  def generate_CallGlobalLookup(self, a0: int, a1: int, a2: int) -> None:
+  def generate_CallGlobalLookup(
+      self,
+      index: int,
+      argc: int,
+      argv: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallGlobalLookup(int a0, int
     a1, int a2)'.
@@ -2074,13 +2079,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallGlobalLookup(int a0, int a1, int
@@ -2089,10 +2094,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_CallGlobalLookupEiii')
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, index, argc, argv)
 
   @overload(int, int, int)
-  def generate_CallName(self, a0: int, a1: int, a2: int) -> None:
+  def generate_CallName(self, name: int, argc: int, argv: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallName(int a0, int a1, int
     a2)'.
@@ -2103,23 +2108,23 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallName(int a0, int a1, int a2)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_CallNameEiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_CallNameEiii'
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, name, argc, argv)
 
   @overload(int, int)
-  def generate_CallPossiblyDirectEval(self, a0: int, a1: int) -> None:
+  def generate_CallPossiblyDirectEval(self, argc: int, argv: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallPossiblyDirectEval(int
     a0, int a1)'.
@@ -2130,10 +2135,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    argc : int
       Passed on as it is.
 
-    a1 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallPossiblyDirectEval(int a0, int
@@ -2144,15 +2149,15 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass31generate_CallPossiblyDirectEva'
           'lEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, argc, argv)
 
   @overload(int, int, int, int)
   def generate_CallProperty(
       self,
-      a0: int,
+      nameIndex: int,
       a1: int,
-      a2: int,
-      a3: int,
+      argc: int,
+      argv: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallProperty(int a0, int a1,
@@ -2164,16 +2169,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    nameIndex : int
       Passed on as it is.
 
     a1 : int
       Passed on as it is.
 
-    a2 : int
+    argc : int
       Passed on as it is.
 
-    a3 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallProperty(int a0, int a1, int a2,
@@ -2181,15 +2186,15 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     ritual = 'ritual_ZN17QQmlJSCompilePass21generate_CallPropertyEiiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass21generate_CallPropertyEiiii'
-    self.uglySide.call(ritual, a0, a1, a2, a3)
+    self.uglySide.call(ritual, nameIndex, a1, argc, argv)
 
   @overload(int, int, int, int)
   def generate_CallPropertyLookup(
       self,
       a0: int,
-      a1: int,
-      a2: int,
-      a3: int,
+      base: int,
+      argc: int,
+      argv: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallPropertyLookup(int a0,
@@ -2204,13 +2209,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     a0 : int
       Passed on as it is.
 
-    a1 : int
+    base : int
       Passed on as it is.
 
-    a2 : int
+    argc : int
       Passed on as it is.
 
-    a3 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallPropertyLookup(int a0, int a1,
@@ -2220,14 +2225,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass27generate_CallPropertyLookupEii'
           'ii')
-    self.uglySide.call(ritual, a0, a1, a2, a3)
+    self.uglySide.call(ritual, a0, base, argc, argv)
 
   @overload(int, int, int)
   def generate_CallQmlContextPropertyLookup(
       self,
-      a0: int,
-      a1: int,
-      a2: int,
+      index: int,
+      argc: int,
+      argv: int,
   ) -> None:
     """
     Calls Qt's 'void
@@ -2240,13 +2245,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallQmlContextPropertyLookup(int a0,
@@ -2258,10 +2263,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass37generate_CallQmlContextPropert'
           'yLookupEiii')
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, index, argc, argv)
 
   @overload(int, int, int)
-  def generate_CallValue(self, a0: int, a1: int, a2: int) -> None:
+  def generate_CallValue(self, name: int, argc: int, argv: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallValue(int a0, int a1,
     int a2)'.
@@ -2272,28 +2277,28 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallValue(int a0, int a1, int a2)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_CallValueEiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_CallValueEiii'
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, name, argc, argv)
 
   @overload(int, int, int, int)
   def generate_CallWithReceiver(
       self,
-      a0: int,
-      a1: int,
-      a2: int,
-      a3: int,
+      name: int,
+      thisObject: int,
+      argc: int,
+      argv: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallWithReceiver(int a0, int
@@ -2305,16 +2310,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
 
-    a1 : int
+    thisObject : int
       Passed on as it is.
 
-    a2 : int
+    argc : int
       Passed on as it is.
 
-    a3 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallWithReceiver(int a0, int a1, int
@@ -2323,15 +2328,15 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_CallWithReceiverEiiii')
-    self.uglySide.call(ritual, a0, a1, a2, a3)
+    self.uglySide.call(ritual, name, thisObject, argc, argv)
 
   @overload(int, int, int, int)
   def generate_CallWithSpread(
       self,
-      a0: int,
-      a1: int,
-      a2: int,
-      a3: int,
+      func: int,
+      thisObject: int,
+      argc: int,
+      argv: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CallWithSpread(int a0, int
@@ -2343,16 +2348,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    func : int
       Passed on as it is.
 
-    a1 : int
+    thisObject : int
       Passed on as it is.
 
-    a2 : int
+    argc : int
       Passed on as it is.
 
-    a3 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CallWithSpread(int a0, int a1, int
@@ -2361,7 +2366,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass23generate_CallWithSpreadEiiii')
-    self.uglySide.call(ritual, a0, a1, a2, a3)
+    self.uglySide.call(ritual, func, thisObject, argc, argv)
 
   def generate_CheckException(self) -> None:
     """
@@ -2391,7 +2396,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_CmpEq(self, a0: int) -> None:
+  def generate_CmpEq(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpEq(int a0)'.
 
@@ -2401,17 +2406,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpEq(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpEqEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpEqEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpEqInt(self, a0: int) -> None:
+  def generate_CmpEqInt(self, lhsConst: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpEqInt(int a0)'.
 
@@ -2421,14 +2426,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhsConst : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpEqInt(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_CmpEqIntEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_CmpEqIntEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhsConst)
 
   def generate_CmpEqNull(self) -> None:
     """
@@ -2444,7 +2449,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_CmpGe(self, a0: int) -> None:
+  def generate_CmpGe(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpGe(int a0)'.
 
@@ -2454,17 +2459,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpGe(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpGeEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpGeEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpGt(self, a0: int) -> None:
+  def generate_CmpGt(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpGt(int a0)'.
 
@@ -2474,17 +2479,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpGt(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpGtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpGtEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpIn(self, a0: int) -> None:
+  def generate_CmpIn(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpIn(int a0)'.
 
@@ -2494,17 +2499,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpIn(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpInEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpInEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpInstanceOf(self, a0: int) -> None:
+  def generate_CmpInstanceOf(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpInstanceOf(int a0)'.
 
@@ -2514,17 +2519,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpInstanceOf(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass22generate_CmpInstanceOfEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass22generate_CmpInstanceOfEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpLe(self, a0: int) -> None:
+  def generate_CmpLe(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpLe(int a0)'.
 
@@ -2534,17 +2539,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpLe(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpLeEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpLeEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpLt(self, a0: int) -> None:
+  def generate_CmpLt(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpLt(int a0)'.
 
@@ -2554,17 +2559,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpLt(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpLtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpLtEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpNe(self, a0: int) -> None:
+  def generate_CmpNe(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpNe(int a0)'.
 
@@ -2574,17 +2579,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpNe(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass14generate_CmpNeEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass14generate_CmpNeEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpNeInt(self, a0: int) -> None:
+  def generate_CmpNeInt(self, lhsConst: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpNeInt(int a0)'.
 
@@ -2594,14 +2599,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhsConst : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpNeInt(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_CmpNeIntEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_CmpNeIntEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhsConst)
 
   def generate_CmpNeNull(self) -> None:
     """
@@ -2617,7 +2622,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_CmpStrictEqual(self, a0: int) -> None:
+  def generate_CmpStrictEqual(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpStrictEqual(int a0)'.
 
@@ -2627,17 +2632,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpStrictEqual(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass23generate_CmpStrictEqualEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass23generate_CmpStrictEqualEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_CmpStrictNotEqual(self, a0: int) -> None:
+  def generate_CmpStrictNotEqual(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CmpStrictNotEqual(int a0)'.
 
@@ -2647,7 +2652,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CmpStrictNotEqual(int a0)
@@ -2655,10 +2660,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_CmpStrictNotEqualEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int, int, int)
-  def generate_Construct(self, a0: int, a1: int, a2: int) -> None:
+  def generate_Construct(self, func: int, argc: int, argv: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Construct(int a0, int a1,
     int a2)'.
@@ -2669,23 +2674,28 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    func : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Construct(int a0, int a1, int a2)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_ConstructEiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_ConstructEiii'
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, func, argc, argv)
 
   @overload(int, int, int)
-  def generate_ConstructWithSpread(self, a0: int, a1: int, a2: int) -> None:
+  def generate_ConstructWithSpread(
+      self,
+      func: int,
+      argc: int,
+      argv: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_ConstructWithSpread(int a0,
     int a1, int a2)'.
@@ -2696,13 +2706,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    func : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
-    a2 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_ConstructWithSpread(int a0, int a1,
@@ -2712,7 +2722,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass28generate_ConstructWithSpreadEi'
           'ii')
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, func, argc, argv)
 
   def generate_ConvertThisToObject(self) -> None:
     """
@@ -2743,7 +2753,12 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int, int)
-  def generate_CreateClass(self, a0: int, a1: int, a2: int) -> None:
+  def generate_CreateClass(
+      self,
+      classIndex: int,
+      heritage: int,
+      computedNames: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CreateClass(int a0, int a1,
     int a2)'.
@@ -2754,20 +2769,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    classIndex : int
       Passed on as it is.
 
-    a1 : int
+    heritage : int
       Passed on as it is.
 
-    a2 : int
+    computedNames : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CreateClass(int a0, int a1, int a2)
     ritual = 'ritual_ZN17QQmlJSCompilePass20generate_CreateClassEiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass20generate_CreateClassEiii'
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, classIndex, heritage, computedNames)
 
   def generate_CreateMappedArgumentsObject(self) -> None:
     """
@@ -2788,7 +2803,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_CreateRestParameter(self, a0: int) -> None:
+  def generate_CreateRestParameter(self, argIndex: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_CreateRestParameter(int
     a0)'.
@@ -2799,7 +2814,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    argIndex : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_CreateRestParameter(int a0)
@@ -2807,7 +2822,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass28generate_CreateRestParameterEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, argIndex)
 
   def generate_CreateUnmappedArgumentsObject(self) -> None:
     """
@@ -2828,7 +2843,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_DeadTemporalZoneCheck(self, a0: int) -> None:
+  def generate_DeadTemporalZoneCheck(self, name: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DeadTemporalZoneCheck(int
     a0)'.
@@ -2839,7 +2854,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_DeadTemporalZoneCheck(int a0)
@@ -2848,7 +2863,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass30generate_DeadTemporalZoneCheck'
           'Ei')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, name)
 
   def generate_Debug(self) -> None:
     """
@@ -2864,7 +2879,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_DeclareVar(self, a0: int, a1: int) -> None:
+  def generate_DeclareVar(self, varName: int, isDeletable: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DeclareVar(int a0, int a1)'.
 
@@ -2874,17 +2889,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    varName : int
       Passed on as it is.
 
-    a1 : int
+    isDeletable : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_DeclareVar(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_DeclareVarEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_DeclareVarEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, varName, isDeletable)
 
   def generate_Decrement(self) -> None:
     """
@@ -2900,7 +2915,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_DefineArray(self, a0: int, a1: int) -> None:
+  def generate_DefineArray(self, argc: int, a1: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DefineArray(int a0, int
     a1)'.
@@ -2911,7 +2926,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    argc : int
       Passed on as it is.
 
     a1 : int
@@ -2921,10 +2936,15 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     ritual = 'ritual_ZN17QQmlJSCompilePass20generate_DefineArrayEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass20generate_DefineArrayEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, argc, a1)
 
   @overload(int, int, int)
-  def generate_DefineObjectLiteral(self, a0: int, a1: int, a2: int) -> None:
+  def generate_DefineObjectLiteral(
+      self,
+      internalClassId: int,
+      argc: int,
+      a2: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DefineObjectLiteral(int a0,
     int a1, int a2)'.
@@ -2935,10 +2955,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    internalClassId : int
       Passed on as it is.
 
-    a1 : int
+    argc : int
       Passed on as it is.
 
     a2 : int
@@ -2951,10 +2971,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass28generate_DefineObjectLiteralEi'
           'ii')
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, internalClassId, argc, a2)
 
   @overload(int)
-  def generate_DeleteName(self, a0: int) -> None:
+  def generate_DeleteName(self, name: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DeleteName(int a0)'.
 
@@ -2964,17 +2984,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_DeleteName(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_DeleteNameEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_DeleteNameEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, name)
 
   @overload(int, int)
-  def generate_DeleteProperty(self, a0: int, a1: int) -> None:
+  def generate_DeleteProperty(self, base: int, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_DeleteProperty(int a0, int
     a1)'.
@@ -2985,17 +3005,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    base : int
       Passed on as it is.
 
-    a1 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_DeleteProperty(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass23generate_DeletePropertyEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass23generate_DeletePropertyEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, base, index)
 
   def generate_DestructureRestElement(self) -> None:
     """
@@ -3014,7 +3034,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_Div(self, a0: int) -> None:
+  def generate_Div(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Div(int a0)'.
 
@@ -3024,17 +3044,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Div(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_DivEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_DivEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
-  def generate_Exp(self, a0: int) -> None:
+  def generate_Exp(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Exp(int a0)'.
 
@@ -3044,14 +3064,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Exp(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_ExpEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_ExpEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   def generate_GetException(self) -> None:
     """
@@ -3067,7 +3087,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_GetIterator(self, a0: int) -> None:
+  def generate_GetIterator(self, iterator: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_GetIterator(int a0)'.
 
@@ -3077,17 +3097,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    iterator : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_GetIterator(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass20generate_GetIteratorEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass20generate_GetIteratorEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, iterator)
 
   @overload(int)
-  def generate_GetLookup(self, a0: int) -> None:
+  def generate_GetLookup(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_GetLookup(int a0)'.
 
@@ -3097,17 +3117,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_GetLookup(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_GetLookupEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_GetLookupEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int, int)
-  def generate_GetOptionalLookup(self, a0: int, a1: int) -> None:
+  def generate_GetOptionalLookup(self, index: int, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_GetOptionalLookup(int a0,
     int a1)'.
@@ -3118,10 +3138,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_GetOptionalLookup(int a0, int a1)
@@ -3129,10 +3149,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_GetOptionalLookupEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, index, offset)
 
   @overload(int)
-  def generate_GetTemplateObject(self, a0: int) -> None:
+  def generate_GetTemplateObject(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_GetTemplateObject(int a0)'.
 
@@ -3142,7 +3162,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_GetTemplateObject(int a0)
@@ -3150,7 +3170,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_GetTemplateObjectEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   def generate_Increment(self) -> None:
     """
@@ -3168,8 +3188,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   @overload(int, int)
   def generate_InitializeBlockDeadTemporalZone(
       self,
-      a0: int,
-      a1: int,
+      firstReg: int,
+      count: int,
   ) -> None:
     """
     Calls Qt's 'void
@@ -3182,10 +3202,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    firstReg : int
       Passed on as it is.
 
-    a1 : int
+    count : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_InitializeBlockDeadTemporalZone(int
@@ -3197,7 +3217,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass40generate_InitializeBlockDeadTe'
           'mporalZoneEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, firstReg, count)
 
   def generate_IteratorClose(self) -> None:
     """
@@ -3213,7 +3233,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_IteratorNext(self, a0: int, a1: int) -> None:
+  def generate_IteratorNext(self, value: int, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_IteratorNext(int a0, int
     a1)'.
@@ -3224,24 +3244,24 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    value : int
       Passed on as it is.
 
-    a1 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_IteratorNext(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass21generate_IteratorNextEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass21generate_IteratorNextEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, value, offset)
 
   @overload(int, int, int)
   def generate_IteratorNextForYieldStar(
       self,
-      a0: int,
-      a1: int,
-      a2: int,
+      iterator: int,
+      object: int,
+      offset: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_IteratorNextForYieldStar(int
@@ -3253,13 +3273,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    iterator : int
       Passed on as it is.
 
-    a1 : int
+    object : int
       Passed on as it is.
 
-    a2 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_IteratorNextForYieldStar(int a0, int
@@ -3271,10 +3291,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass33generate_IteratorNextForYieldS'
           'tarEiii')
-    self.uglySide.call(ritual, a0, a1, a2)
+    self.uglySide.call(ritual, iterator, object, offset)
 
   @overload(int)
-  def generate_Jump(self, a0: int) -> None:
+  def generate_Jump(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Jump(int a0)'.
 
@@ -3284,17 +3304,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Jump(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass13generate_JumpEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass13generate_JumpEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_JumpFalse(self, a0: int) -> None:
+  def generate_JumpFalse(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_JumpFalse(int a0)'.
 
@@ -3304,17 +3324,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_JumpFalse(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_JumpFalseEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_JumpFalseEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_JumpNoException(self, a0: int) -> None:
+  def generate_JumpNoException(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_JumpNoException(int a0)'.
 
@@ -3324,17 +3344,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_JumpNoException(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass24generate_JumpNoExceptionEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass24generate_JumpNoExceptionEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_JumpNotUndefined(self, a0: int) -> None:
+  def generate_JumpNotUndefined(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_JumpNotUndefined(int a0)'.
 
@@ -3344,7 +3364,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_JumpNotUndefined(int a0)
@@ -3352,10 +3372,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_JumpNotUndefinedEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_JumpTrue(self, a0: int) -> None:
+  def generate_JumpTrue(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_JumpTrue(int a0)'.
 
@@ -3365,17 +3385,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_JumpTrue(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_JumpTrueEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_JumpTrueEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_LoadClosure(self, a0: int) -> None:
+  def generate_LoadClosure(self, value: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadClosure(int a0)'.
 
@@ -3385,17 +3405,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    value : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadClosure(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass20generate_LoadClosureEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass20generate_LoadClosureEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, value)
 
   @overload(int)
-  def generate_LoadConst(self, a0: int) -> None:
+  def generate_LoadConst(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadConst(int a0)'.
 
@@ -3405,17 +3425,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadConst(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_LoadConstEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_LoadConstEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_LoadElement(self, a0: int) -> None:
+  def generate_LoadElement(self, base: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadElement(int a0)'.
 
@@ -3425,14 +3445,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    base : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadElement(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass20generate_LoadElementEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass20generate_LoadElementEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, base)
 
   def generate_LoadFalse(self) -> None:
     """
@@ -3448,7 +3468,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_LoadGlobalLookup(self, a0: int) -> None:
+  def generate_LoadGlobalLookup(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadGlobalLookup(int a0)'.
 
@@ -3458,7 +3478,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadGlobalLookup(int a0)
@@ -3466,10 +3486,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_LoadGlobalLookupEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_LoadImport(self, a0: int) -> None:
+  def generate_LoadImport(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadImport(int a0)'.
 
@@ -3479,17 +3499,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadImport(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_LoadImportEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_LoadImportEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_LoadInt(self, a0: int) -> None:
+  def generate_LoadInt(self, value: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadInt(int a0)'.
 
@@ -3499,17 +3519,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    value : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadInt(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass16generate_LoadIntEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass16generate_LoadIntEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, value)
 
   @overload(int)
-  def generate_LoadLocal(self, a0: int) -> None:
+  def generate_LoadLocal(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadLocal(int a0)'.
 
@@ -3519,17 +3539,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadLocal(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_LoadLocalEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_LoadLocalEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_LoadName(self, a0: int) -> None:
+  def generate_LoadName(self, nameIndex: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadName(int a0)'.
 
@@ -3539,14 +3559,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    nameIndex : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadName(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_LoadNameEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_LoadNameEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, nameIndex)
 
   def generate_LoadNull(self) -> None:
     """
@@ -3562,7 +3582,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_LoadOptionalProperty(self, a0: int, a1: int) -> None:
+  def generate_LoadOptionalProperty(self, name: int, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadOptionalProperty(int a0,
     int a1)'.
@@ -3573,10 +3593,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
 
-    a1 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadOptionalProperty(int a0, int a1)
@@ -3585,10 +3605,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass29generate_LoadOptionalPropertyE'
           'ii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, name, offset)
 
   @overload(int)
-  def generate_LoadProperty(self, a0: int) -> None:
+  def generate_LoadProperty(self, nameIndex: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadProperty(int a0)'.
 
@@ -3598,17 +3618,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    nameIndex : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadProperty(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass21generate_LoadPropertyEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass21generate_LoadPropertyEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, nameIndex)
 
   @overload(int)
-  def generate_LoadQmlContextPropertyLookup(self, a0: int) -> None:
+  def generate_LoadQmlContextPropertyLookup(self, index: int) -> None:
     """
     Calls Qt's 'void
     QQmlJSCompilePass::generate_LoadQmlContextPropertyLookup(int a0)'.
@@ -3619,7 +3639,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadQmlContextPropertyLookup(int a0)
@@ -3630,10 +3650,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass37generate_LoadQmlContextPropert'
           'yLookupEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_LoadReg(self, a0: int) -> None:
+  def generate_LoadReg(self, reg: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadReg(int a0)'.
 
@@ -3643,17 +3663,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    reg : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadReg(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass16generate_LoadRegEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass16generate_LoadRegEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, reg)
 
   @overload(int)
-  def generate_LoadRuntimeString(self, a0: int) -> None:
+  def generate_LoadRuntimeString(self, stringId: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadRuntimeString(int a0)'.
 
@@ -3663,7 +3683,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    stringId : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadRuntimeString(int a0)
@@ -3671,10 +3691,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_LoadRuntimeStringEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, stringId)
 
   @overload(int, int)
-  def generate_LoadScopedLocal(self, a0: int, a1: int) -> None:
+  def generate_LoadScopedLocal(self, scope: int, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadScopedLocal(int a0, int
     a1)'.
@@ -3685,10 +3705,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    scope : int
       Passed on as it is.
 
-    a1 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadScopedLocal(int a0, int a1)
@@ -3696,7 +3716,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass24generate_LoadScopedLocalEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, scope, index)
 
   def generate_LoadSuperConstructor(self) -> None:
     """
@@ -3714,7 +3734,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_LoadSuperProperty(self, a0: int) -> None:
+  def generate_LoadSuperProperty(self, property: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_LoadSuperProperty(int a0)'.
 
@@ -3724,7 +3744,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    property : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_LoadSuperProperty(int a0)
@@ -3732,7 +3752,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_LoadSuperPropertyEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, property)
 
   def generate_LoadTrue(self) -> None:
     """
@@ -3774,7 +3794,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_Mod(self, a0: int) -> None:
+  def generate_Mod(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Mod(int a0)'.
 
@@ -3784,17 +3804,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Mod(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_ModEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_ModEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int, int)
-  def generate_MoveConst(self, a0: int, a1: int) -> None:
+  def generate_MoveConst(self, constIndex: int, destTemp: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_MoveConst(int a0, int a1)'.
 
@@ -3804,20 +3824,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    constIndex : int
       Passed on as it is.
 
-    a1 : int
+    destTemp : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_MoveConst(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_MoveConstEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_MoveConstEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, constIndex, destTemp)
 
   @overload(int, int)
-  def generate_MoveReg(self, a0: int, a1: int) -> None:
+  def generate_MoveReg(self, srcReg: int, destReg: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_MoveReg(int a0, int a1)'.
 
@@ -3827,20 +3847,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    srcReg : int
       Passed on as it is.
 
-    a1 : int
+    destReg : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_MoveReg(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass16generate_MoveRegEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass16generate_MoveRegEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, srcReg, destReg)
 
   @overload(int, int)
-  def generate_MoveRegExp(self, a0: int, a1: int) -> None:
+  def generate_MoveRegExp(self, regExpId: int, destReg: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_MoveRegExp(int a0, int a1)'.
 
@@ -3850,20 +3870,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    regExpId : int
       Passed on as it is.
 
-    a1 : int
+    destReg : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_MoveRegExp(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_MoveRegExpEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_MoveRegExpEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, regExpId, destReg)
 
   @overload(int)
-  def generate_Mul(self, a0: int) -> None:
+  def generate_Mul(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Mul(int a0)'.
 
@@ -3873,14 +3893,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Mul(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_MulEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_MulEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   def generate_PopContext(self) -> None:
     """
@@ -3910,7 +3930,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_PushBlockContext(self, a0: int) -> None:
+  def generate_PushBlockContext(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_PushBlockContext(int a0)'.
 
@@ -3920,7 +3940,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_PushBlockContext(int a0)
@@ -3928,10 +3948,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_PushBlockContextEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int, int)
-  def generate_PushCatchContext(self, a0: int, a1: int) -> None:
+  def generate_PushCatchContext(self, index: int, a1: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_PushCatchContext(int a0, int
     a1)'.
@@ -3942,7 +3962,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     a1 : int
@@ -3953,10 +3973,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_PushCatchContextEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, index, a1)
 
   @overload(int)
-  def generate_PushScriptContext(self, a0: int) -> None:
+  def generate_PushScriptContext(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_PushScriptContext(int a0)'.
 
@@ -3966,7 +3986,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_PushScriptContext(int a0)
@@ -3974,7 +3994,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass26generate_PushScriptContextEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   def generate_PushWithContext(self) -> None:
     """
@@ -4036,7 +4056,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_SetLookup(self, a0: int, a1: int) -> None:
+  def generate_SetLookup(self, index: int, a1: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_SetLookup(int a0, int a1)'.
 
@@ -4046,7 +4066,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     a1 : int
@@ -4056,10 +4076,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     ritual = 'ritual_ZN17QQmlJSCompilePass18generate_SetLookupEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass18generate_SetLookupEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, index, a1)
 
   @overload(int)
-  def generate_SetUnwindHandler(self, a0: int) -> None:
+  def generate_SetUnwindHandler(self, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_SetUnwindHandler(int a0)'.
 
@@ -4069,7 +4089,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_SetUnwindHandler(int a0)
@@ -4077,10 +4097,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_SetUnwindHandlerEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, offset)
 
   @overload(int)
-  def generate_Shl(self, a0: int) -> None:
+  def generate_Shl(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Shl(int a0)'.
 
@@ -4090,14 +4110,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Shl(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_ShlEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_ShlEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_ShlConst(self, a0: int) -> None:
@@ -4120,7 +4140,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual, a0)
 
   @overload(int)
-  def generate_Shr(self, a0: int) -> None:
+  def generate_Shr(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Shr(int a0)'.
 
@@ -4130,14 +4150,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Shr(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_ShrEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_ShrEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_ShrConst(self, a0: int) -> None:
@@ -4160,7 +4180,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual, a0)
 
   @overload(int, int)
-  def generate_StoreElement(self, a0: int, a1: int) -> None:
+  def generate_StoreElement(self, base: int, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreElement(int a0, int
     a1)'.
@@ -4171,20 +4191,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    base : int
       Passed on as it is.
 
-    a1 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreElement(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass21generate_StoreElementEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass21generate_StoreElementEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, base, index)
 
   @overload(int)
-  def generate_StoreLocal(self, a0: int) -> None:
+  def generate_StoreLocal(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreLocal(int a0)'.
 
@@ -4194,17 +4214,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreLocal(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_StoreLocalEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_StoreLocalEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
-  def generate_StoreNameSloppy(self, a0: int) -> None:
+  def generate_StoreNameSloppy(self, nameIndex: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreNameSloppy(int a0)'.
 
@@ -4214,17 +4234,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    nameIndex : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreNameSloppy(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass24generate_StoreNameSloppyEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass24generate_StoreNameSloppyEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, nameIndex)
 
   @overload(int)
-  def generate_StoreNameStrict(self, a0: int) -> None:
+  def generate_StoreNameStrict(self, name: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreNameStrict(int a0)'.
 
@@ -4234,17 +4254,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreNameStrict(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass24generate_StoreNameStrictEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass24generate_StoreNameStrictEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, name)
 
   @overload(int, int)
-  def generate_StoreProperty(self, a0: int, a1: int) -> None:
+  def generate_StoreProperty(self, nameIndex: int, a1: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreProperty(int a0, int
     a1)'.
@@ -4255,7 +4275,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    nameIndex : int
       Passed on as it is.
 
     a1 : int
@@ -4265,10 +4285,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     ritual = 'ritual_ZN17QQmlJSCompilePass22generate_StorePropertyEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass22generate_StorePropertyEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, nameIndex, a1)
 
   @overload(int)
-  def generate_StoreReg(self, a0: int) -> None:
+  def generate_StoreReg(self, reg: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreReg(int a0)'.
 
@@ -4278,17 +4298,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    reg : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreReg(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_StoreRegEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_StoreRegEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, reg)
 
   @overload(int, int)
-  def generate_StoreScopedLocal(self, a0: int, a1: int) -> None:
+  def generate_StoreScopedLocal(self, scope: int, index: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreScopedLocal(int a0, int
     a1)'.
@@ -4299,10 +4319,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    scope : int
       Passed on as it is.
 
-    a1 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreScopedLocal(int a0, int a1)
@@ -4310,10 +4330,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass25generate_StoreScopedLocalEii')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, scope, index)
 
   @overload(int)
-  def generate_StoreSuperProperty(self, a0: int) -> None:
+  def generate_StoreSuperProperty(self, property: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_StoreSuperProperty(int a0)'.
 
@@ -4323,7 +4343,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    property : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_StoreSuperProperty(int a0)
@@ -4331,10 +4351,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN17QQmlJSCompilePass27generate_StoreSuperPropertyEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, property)
 
   @overload(int)
-  def generate_Sub(self, a0: int) -> None:
+  def generate_Sub(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_Sub(int a0)'.
 
@@ -4344,17 +4364,23 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_Sub(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass12generate_SubEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass12generate_SubEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int, int, int, int)
-  def generate_TailCall(self, a0: int, a1: int, a2: int, a3: int) -> None:
+  def generate_TailCall(
+      self,
+      func: int,
+      thisObject: int,
+      argc: int,
+      argv: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_TailCall(int a0, int a1, int
     a2, int a3)'.
@@ -4365,16 +4391,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    func : int
       Passed on as it is.
 
-    a1 : int
+    thisObject : int
       Passed on as it is.
 
-    a2 : int
+    argc : int
       Passed on as it is.
 
-    a3 : int
+    argv : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_TailCall(int a0, int a1, int a2, int
@@ -4382,7 +4408,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     ritual = 'ritual_ZN17QQmlJSCompilePass17generate_TailCallEiiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass17generate_TailCallEiiii'
-    self.uglySide.call(ritual, a0, a1, a2, a3)
+    self.uglySide.call(ritual, func, thisObject, argc, argv)
 
   def generate_ThrowException(self) -> None:
     """
@@ -4427,7 +4453,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_TypeofName(self, a0: int) -> None:
+  def generate_TypeofName(self, name: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_TypeofName(int a0)'.
 
@@ -4437,14 +4463,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    name : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_TypeofName(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass19generate_TypeofNameEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass19generate_TypeofNameEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, name)
 
   def generate_TypeofValue(self) -> None:
     """
@@ -4512,7 +4538,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def generate_UShr(self, a0: int) -> None:
+  def generate_UShr(self, lhs: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_UShr(int a0)'.
 
@@ -4522,14 +4548,14 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    lhs : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_UShr(int a0)
     ritual = 'ritual_ZN17QQmlJSCompilePass13generate_UShrEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass13generate_UShrEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, lhs)
 
   @overload(int)
   def generate_UShrConst(self, a0: int) -> None:
@@ -4565,7 +4591,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def generate_UnwindToLabel(self, a0: int, a1: int) -> None:
+  def generate_UnwindToLabel(self, level: int, offset: int) -> None:
     """
     Calls Qt's 'void QQmlJSCompilePass::generate_UnwindToLabel(int a0, int
     a1)'.
@@ -4576,17 +4602,17 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     Parameters
     ----------
 
-    a0 : int
+    level : int
       Passed on as it is.
 
-    a1 : int
+    offset : int
       Passed on as it is.
     """
     #  void QQmlJSCompilePass::generate_UnwindToLabel(int a0, int a1)
     ritual = 'ritual_ZN17QQmlJSCompilePass22generate_UnwindToLabelEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlJSCompilePass22generate_UnwindToLabelEii'
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, level, offset)
 
   def generate_Yield(self) -> None:
     """
@@ -4618,14 +4644,15 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   def nextStateFromAnnotations(*__, **_) -> Never:
     """
     Qt's 'State QQmlJSCompilePass::nextStateFromAnnotations(const State
-    &oldState, const InstructionAnnotations &annotations)': takes a type
-    Python has no way to hand over yet.
+    &oldState, const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::InstructionAnnotations', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCompilePass.nextStateFromAnnotations' has no cute function "
         "yet. Qt's 'State QQmlJSCompilePass::nextStateFromAnnotations(const "
         "State &oldState, const InstructionAnnotations &annotations)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSCompilePass::InstructionAnnotations', which has no "
+        "cute class yet.")
 
   @staticmethod
   def sourceLocationEntry(*__, **_) -> Never:

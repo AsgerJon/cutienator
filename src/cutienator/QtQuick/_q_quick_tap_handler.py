@@ -21,10 +21,10 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtGui import QPointingDevice
-from . import QQuickSinglePointHandler
+from . import QQuickPointerHandler, QQuickSinglePointHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QTimerEvent
   from ..QtGui import QEventPoint, QPointerEvent
@@ -56,15 +56,16 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   -----------
 
   Every function of Qt's QQuickTapHandler that has a ritual and that Python
-  can call so far, 26 names in all: 'metaObject', 'tr', 'isPressed',
+  can call so far, 29 names in all: 'metaObject', 'tr', 'isPressed',
   'tapCount', 'timeHeld', 'longPressThreshold', 'setLongPressThreshold',
   'resetLongPressThreshold', 'gesturePolicy', 'setGesturePolicy',
   'exclusiveSignals', 'setExclusiveSignals', 'pressedChanged',
   'tapCountChanged', 'timeHeldChanged', 'longPressThresholdChanged',
   'gesturePolicyChanged', 'exclusiveSignalsChanged', 'tapped',
-  'singleTapped', 'doubleTapped', 'longPressed', 'timerEvent',
-  'wantsEventPoint', 'connectPreRenderSignal', 'updateTimeHeld'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'singleTapped', 'doubleTapped', 'longPressed', 'onGrabChanged',
+  'timerEvent', 'wantsEventPoint', 'handleEventPoint', 'setPressed',
+  'connectPreRenderSignal', 'updateTimeHeld'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,14 +74,6 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     own inner workings.
   - Qt's 'int QQuickTapHandler::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickTapHandler::onGrabChanged(QQuickPointerHandler *grabber,
-    QPointingDevice::GrabTransition transition, QPointerEvent *ev,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickTapHandler::handleEventPoint(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickTapHandler::setPressed(bool press, bool cancel,
-    QPointerEvent *event, QEventPoint &point)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -101,9 +94,6 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   - Qt tells when it has removed the C++ QQuickTapHandler. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickTapHandler that has no cute function yet,
-    'setPressed', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickTapHandler, each a class in here as in
@@ -372,6 +362,46 @@ class QQuickTapHandler(QQuickSinglePointHandler):
         newexclusiveSignals.value,
     )
 
+  @overload(bool, bool, QPointerEvent, QEventPoint)
+  @overload(bool, bool, NoneType, QEventPoint)
+  def setPressed(
+      self,
+      press: bool,
+      cancel: bool,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTapHandler::setPressed(bool press, bool cancel,
+    QPointerEvent *event, QEventPoint &point)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktaphandler.html#setPressed
+
+    Parameters
+    ----------
+
+    press : bool
+      Passed on as it is.
+
+    cancel : bool
+      Passed on as it is.
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTapHandler::setPressed(bool press, bool cancel,
+    #      QPointerEvent *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN16QQuickTapHandler10setPressedEbbP13QPointerEventR11QEven'
+        'tPoint',
+        press, cancel, self._addressOf(event), self._addressOf(point),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,6 +629,61 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     #  void QQuickTapHandler::longPressed()
     self.uglySide.call('ritual_ZN16QQuickTapHandler11longPressedEv')
 
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, QPointerEvent,
+      QEventPoint,
+  )
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, NoneType,
+      QEventPoint,
+  )
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      ev: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTapHandler::onGrabChanged(QQuickPointerHandler
+    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent *ev,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktaphandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    ev : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTapHandler::onGrabChanged(QQuickPointerHandler *grabber,
+    #      QPointingDevice::GrabTransition transition, QPointerEvent *ev,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN16QQuickTapHandler13onGrabChangedEP20QQuickPointerHandler'
+        'N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(ev),
+        self._addressOf(point),
+    )
+
   @overload(QTimerEvent)
   @overload(NoneType)
   def timerEvent(self, event: Optional[QTimerEvent]) -> None:
@@ -658,6 +743,39 @@ class QQuickTapHandler(QQuickSinglePointHandler):
         ritual, self._addressOf(event), self._valueOf(point),
     )
 
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTapHandler::handleEventPoint(QPointerEvent *event,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktaphandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickTapHandler::handleEventPoint(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN16QQuickTapHandler16handleEventPointEP13QPointerEventR11Q'
+        'EventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
+
   @overload()
   @overload(bool)
   def connectPreRenderSignal(self, conn: bool = True) -> None:
@@ -687,16 +805,3 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     """
     #  void QQuickTapHandler::updateTimeHeld()
     self.uglySide.call('ritual_ZN16QQuickTapHandler14updateTimeHeldEv')
-
-  @staticmethod
-  def setPressed(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTapHandler::setPressed(bool press, bool cancel,
-    QPointerEvent *event, QEventPoint &point)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTapHandler.setPressed' has no cute function yet. Qt's 'void "
-        "QQuickTapHandler::setPressed(bool press, bool cancel, "
-        "QPointerEvent *event, QEventPoint &point)': takes a type Python "
-        "has no way to hand over yet.")

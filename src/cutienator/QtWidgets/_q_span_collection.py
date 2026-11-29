@@ -53,7 +53,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSet<Span *> QSpanCollection::spansInRect(int x, int y, int w, int
     h) const': gives a type Python has no way to take yet.
   - Qt's 'bool QSpanCollection::cleanSpanSubIndex(SubIndex &subindex, int
-    end, bool update)': takes a type Python has no way to hand over yet.
+    end, bool update)': names 'QSpanCollection::SubIndex', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -524,13 +525,14 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   def cleanSpanSubIndex(*__, **_) -> Never:
     """
     Qt's 'bool QSpanCollection::cleanSpanSubIndex(SubIndex &subindex, int
-    end, bool update)': takes a type Python has no way to hand over yet.
+    end, bool update)': names 'QSpanCollection::SubIndex', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSpanCollection.cleanSpanSubIndex' has no cute function yet. Qt's "
         "'bool QSpanCollection::cleanSpanSubIndex(SubIndex &subindex, int "
-        "end, bool update)': takes a type Python has no way to hand over "
-        "yet.")
+        "end, bool update)': names 'QSpanCollection::SubIndex', which has "
+        "no cute class yet.")
 
   @staticmethod
   def spansInRect(*__, **_) -> Never:

@@ -66,10 +66,10 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   - Qt's 'QQmlTreeModel::~QQmlTreeModel()': the destructor: Python never
     removes a C++ QQmlTreeModel.
   - Qt's 'QModelIndex QQmlTreeModel::index(const std::vector<int> &rowIndex,
-    int column)': takes a type Python has no way to hand over yet.
+    int column)': names 'std::vector<int>', which has no cute class yet.
   - Qt's 'QQmlTreeRow *QQmlTreeModel::getPointerToTreeRow(QModelIndex &index,
-    const std::vector<int> &rowIndex) const': takes a type Python has no way
-    to hand over yet.
+    const std::vector<int> &rowIndex) const': names 'std::vector<int>', which
+    has no cute class yet.
   - Qt's 'bool QQmlTreeModel::validateNewRow(QLatin1StringView functionName,
     const QVariant &row, NewRowOperationFlag a2) const': names the enum
     'QQmlAbstractColumnModel::NewRowOperationFlag', whose class cannot be
@@ -821,11 +821,11 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   def getPointerToTreeRow(*__, **_) -> Never:
     """
     Qt's 'QQmlTreeRow *QQmlTreeModel::getPointerToTreeRow(QModelIndex &index,
-    const std::vector<int> &rowIndex) const': takes a type Python has no way
-    to hand over yet.
+    const std::vector<int> &rowIndex) const': names 'std::vector<int>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTreeModel.getPointerToTreeRow' has no cute function yet. Qt's "
         "'QQmlTreeRow *QQmlTreeModel::getPointerToTreeRow(QModelIndex "
-        "&index, const std::vector<int> &rowIndex) const': takes a type "
-        "Python has no way to hand over yet.")
+        "&index, const std::vector<int> &rowIndex) const': names "
+        "'std::vector<int>', which has no cute class yet.")

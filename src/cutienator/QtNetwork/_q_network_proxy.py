@@ -19,8 +19,6 @@ from ..QtCore import QList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QVariant
   from . import QHttpHeaders
 else:
@@ -45,13 +43,13 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkProxy that has a ritual and that Python can
-  call so far, 26 names in all: '__eq__', '__ne__', 'setType', 'type',
-  'setCapabilities', 'capabilities', 'isCachingProxy', 'isTransparentProxy',
-  'setUser', 'user', 'setPassword', 'password', 'setHostName', 'hostName',
-  'setPort', 'port', 'setApplicationProxy', 'applicationProxy', 'headers',
-  'setHeaders', 'header', 'setHeader', 'hasRawHeader', 'rawHeaderList',
-  'rawHeader', 'setRawHeader'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  call so far, 27 names in all: 'swap', '__eq__', '__ne__', 'setType',
+  'type', 'setCapabilities', 'capabilities', 'isCachingProxy',
+  'isTransparentProxy', 'setUser', 'user', 'setPassword', 'password',
+  'setHostName', 'hostName', 'setPort', 'port', 'setApplicationProxy',
+  'applicationProxy', 'headers', 'setHeaders', 'header', 'setHeader',
+  'hasRawHeader', 'rawHeaderList', 'rawHeader', 'setRawHeader'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +60,6 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QNetworkProxy::~QNetworkProxy()': the destructor: Python removes
     its C++ QNetworkProxy by it, and has no other use for it.
-  - Qt's 'void QNetworkProxy::swap(QNetworkProxy &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QNetworkProxy::setHeaders(QHttpHeaders &&newHeaders)': takes a
     type Python has no way to hand over yet.
 
@@ -84,9 +80,6 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkProxy back gives a copy the ritual made for
     Python, in a new cute QNetworkProxy.
-  - Each name of Qt's QNetworkProxy that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QNetworkProxy, each a class in here as in
@@ -174,6 +167,12 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkProxy'
+
+  #  What C++ makes a QNetworkProxy of, unasked, where a QNetworkProxy is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QNetworkProxy is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QNetworkProxy.ProxyType',)
 
   #  Qt's '~QNetworkProxy()'. Naming it makes this a value class: Python owns
   #  every C++ QNetworkProxy behind a cute one, and removes it by this
@@ -778,16 +777,24 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QNetworkProxy) -> None:
     """
-    Qt's 'void QNetworkProxy::swap(QNetworkProxy &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QNetworkProxy::swap(QNetworkProxy &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkproxy.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkProxy
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QNetworkProxy.swap' has no cute function yet. Qt's 'void "
-        "QNetworkProxy::swap(QNetworkProxy &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QNetworkProxy::swap(QNetworkProxy &other)
+    self.uglySide.call(
+        'ritual_ZN13QNetworkProxy4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QNetworkProxy>': the list of QNetworkProxy, which

@@ -65,8 +65,8 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     QtPrivate::QPropertyBindingData::notifyObserver_helper(
     QUntypedPropertyData *propertyDataPtr, QBindingStorage *storage,
     QPropertyObserverPointer observer, PendingBindingObserverList
-    &bindingObservers) const': takes a type Python has no way to hand over
-    yet.
+    &bindingObservers) const': names 'PendingBindingObserverList', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -460,8 +460,8 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     QtPrivate::QPropertyBindingData::notifyObserver_helper(
     QUntypedPropertyData *propertyDataPtr, QBindingStorage *storage,
     QPropertyObserverPointer observer, PendingBindingObserverList
-    &bindingObservers) const': takes a type Python has no way to hand over
-    yet.
+    &bindingObservers) const': names 'PendingBindingObserverList', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QtPrivate.QPropertyBindingData.notifyObserver_helper' has no cute "
@@ -469,8 +469,8 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
         "QtPrivate::QPropertyBindingData::notifyObserver_helper(QUntypedProp"
         "ertyData *propertyDataPtr, QBindingStorage *storage, "
         "QPropertyObserverPointer observer, PendingBindingObserverList "
-        "&bindingObservers) const': takes a type Python has no way to hand "
-        "over yet.")
+        "&bindingObservers) const': names 'PendingBindingObserverList', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setBinding(*__, **_) -> Never:

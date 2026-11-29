@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from . import QGeoAddress, QGeoCoordinate, QGeoShape
 else:
@@ -44,10 +42,10 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoLocation that has a ritual and that Python can
-  call so far, 12 names in all: '__eq__', '__ne__', 'address', 'setAddress',
-  'coordinate', 'setCoordinate', 'boundingShape', 'setBoundingShape',
-  'extendedAttributes', 'setExtendedAttributes', 'isEmpty', 'equals'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'address',
+  'setAddress', 'coordinate', 'setCoordinate', 'boundingShape',
+  'setBoundingShape', 'extendedAttributes', 'setExtendedAttributes',
+  'isEmpty', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +58,6 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoLocation &QGeoLocation::operator=(QGeoLocation &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoLocation::swap(QGeoLocation &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,9 +71,6 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoLocation back gives a copy the ritual made for
     Python, in a new cute QGeoLocation.
-  - Each name of Qt's QGeoLocation that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,16 +422,24 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGeoLocation) -> None:
     """
-    Qt's 'void QGeoLocation::swap(QGeoLocation &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QGeoLocation::swap(QGeoLocation &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeolocation.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoLocation
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGeoLocation.swap' has no cute function yet. Qt's 'void "
-        "QGeoLocation::swap(QGeoLocation &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QGeoLocation::swap(QGeoLocation &other)
+    self.uglySide.call(
+        'ritual_ZN12QGeoLocation4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QGeoLocation>': the list of QGeoLocation, which

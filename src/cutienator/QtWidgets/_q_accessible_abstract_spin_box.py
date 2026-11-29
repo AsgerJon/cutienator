@@ -13,6 +13,7 @@ QAccessibleAbstractSpinBox binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtGui import QAccessibleValueInterface
 from . import QAccessibleWidgetV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QVariant
   from . import QAbstractSpinBox
@@ -57,14 +58,15 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   -----------
 
   Every function of Qt's QAccessibleAbstractSpinBox that has a ritual and
-  that Python can call so far, 22 names in all: 'state', 'text',
+  that Python can call so far, 27 names in all: 'state', 'text',
   'currentValue', 'setCurrentValue', 'maximumValue', 'minimumValue',
-  'minimumStepSize', 'addSelection', 'cursorPosition', 'characterRect',
-  'selectionCount', 'offsetAtPoint', 'removeSelection', 'setCursorPosition',
-  'setSelection', 'characterCount', 'scrollToSubstring', 'deleteText',
-  'insertText', 'replaceText', 'abstractSpinBox', 'lineEditIface'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'minimumStepSize', 'addSelection', 'attributes', 'cursorPosition',
+  'characterRect', 'selectionCount', 'offsetAtPoint', 'selection',
+  'textBeforeOffset', 'textAfterOffset', 'textAtOffset', 'removeSelection',
+  'setCursorPosition', 'setSelection', 'characterCount', 'scrollToSubstring',
+  'deleteText', 'insertText', 'replaceText', 'abstractSpinBox',
+  'lineEditIface'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,21 +76,6 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   - Qt's 'void
     *QAccessibleAbstractSpinBox::interface_cast(QAccessible::InterfaceType
     t)': gives 'void', which has no cute class yet.
-  - Qt's 'QString QAccessibleAbstractSpinBox::attributes(int offset, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'void QAccessibleAbstractSpinBox::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'QString QAccessibleAbstractSpinBox::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *endOffset, int
-    *startOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleAbstractSpinBox::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleAbstractSpinBox::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -323,6 +310,38 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(int)
+  def attributes(self, offset: int) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleAbstractSpinBox::attributes(int offset,
+    int *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#attributes
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleAbstractSpinBox::attributes(int offset, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK26QAccessibleAbstractSpinBox10attributesEiPiS0_',
+        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
   def cursorPosition(self) -> int:
     """
     Calls Qt's 'int QAccessibleAbstractSpinBox::cursorPosition() const'.
@@ -403,6 +422,135 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
           'ritual_own_ZNK26QAccessibleAbstractSpinBox13offsetAtPointERK6QPo'
           'int')
     return self.uglySide.call(ritual, self._valueOf(point))
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textBeforeOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleAbstractSpinBox::textBeforeOffset(int
+    offset, QAccessible::TextBoundaryType boundaryType, int *endOffset, int
+    *startOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#textBeforeOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'endOffset' and
+      'startOffset'.
+    """
+    #  QString QAccessibleAbstractSpinBox::textBeforeOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *endOffset, int
+    #      *startOffset) const
+    endOffset = ctypes.c_int()
+    startOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK26QAccessibleAbstractSpinBox16textBeforeOffsetEiN11QAcce'
+        'ssible16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(endOffset),
+        ctypes.addressof(startOffset),
+    )
+    return given, endOffset.value, startOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAfterOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleAbstractSpinBox::textAfterOffset(int
+    offset, QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#textAfterOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleAbstractSpinBox::textAfterOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK26QAccessibleAbstractSpinBox15textAfterOffsetEiN11QAcces'
+        'sible16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAtOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleAbstractSpinBox::textAtOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#textAtOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleAbstractSpinBox::textAtOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK26QAccessibleAbstractSpinBox12textAtOffsetEiN11QAccessib'
+        'le16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   def characterCount(self) -> int:
     """
@@ -620,6 +768,38 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN26QAccessibleAbstractSpinBox12addSelectionEii'
     self.uglySide.call(ritual, startOffset, endOffset)
+
+  @overload(int)
+  def selection(self, selectionIndex: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAccessibleAbstractSpinBox::selection(int
+    selectionIndex, int *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html#selection
+
+    Parameters
+    ----------
+
+    selectionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'startOffset' and 'endOffset', in that order.
+    """
+    #  void QAccessibleAbstractSpinBox::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK26QAccessibleAbstractSpinBox9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
 
   @overload(int)
   def removeSelection(self, selectionIndex: int) -> None:

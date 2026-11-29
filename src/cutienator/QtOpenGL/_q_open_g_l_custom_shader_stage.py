@@ -193,7 +193,7 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter)
   @overload(NoneType)
-  def setOnPainter(self, a0: Optional[QPainter]) -> bool:
+  def setOnPainter(self, p: Optional[QPainter]) -> bool:
     """
     Calls Qt's 'bool QOpenGLCustomShaderStage::setOnPainter(QPainter *a0)'.
 
@@ -203,14 +203,14 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QOpenGLCustomShaderStage::setOnPainter(QPainter *a0)
     return self.uglySide.call(
         'ritual_ZN24QOpenGLCustomShaderStage12setOnPainterEP8QPainter',
-        self._addressOf(a0),
+        self._addressOf(p),
     )
 
   def setInactive(self) -> None:
@@ -224,7 +224,7 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN24QOpenGLCustomShaderStage11setInactiveEv')
 
   @overload(QByteArray)
-  def setSource(self, a0: QByteArray) -> None:
+  def setSource(self, s: QByteArray) -> None:
     """
     Calls Qt's 'void QOpenGLCustomShaderStage::setSource(const QByteArray
     &a0)'.
@@ -235,14 +235,14 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QByteArray
+    s : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
     #  void QOpenGLCustomShaderStage::setSource(const QByteArray &a0)
     self.uglySide.call(
         'ritual_ZN24QOpenGLCustomShaderStage9setSourceERK10QByteArray',
-        self._valueOf(a0),
+        self._valueOf(s),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +294,7 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter)
   @overload(NoneType)
-  def removeFromPainter(self, a0: Optional[QPainter]) -> None:
+  def removeFromPainter(self, p: Optional[QPainter]) -> None:
     """
     Calls Qt's 'void QOpenGLCustomShaderStage::removeFromPainter(QPainter
     *a0)'.
@@ -305,14 +305,14 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QOpenGLCustomShaderStage::removeFromPainter(QPainter *a0)
     self.uglySide.call(
         'ritual_ZN24QOpenGLCustomShaderStage17removeFromPainterEP8QPainter',
-        self._addressOf(a0),
+        self._addressOf(p),
     )
 
   @staticmethod

@@ -7,6 +7,7 @@ QMetaObject binding of the Qt C++
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QGenericArgument, QGenericReturnArgument
   from . import QMetaClassInfo, QMetaEnum, QMetaMethod, QMetaProperty
@@ -50,25 +51,23 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObject that has a ritual and that Python can
-  call so far, 36 names in all: 'className', 'superClass', 'inherits',
+  call so far, 37 names in all: 'className', 'superClass', 'inherits',
   'cast', 'tr', 'metaType', 'methodOffset', 'enumeratorOffset',
   'propertyOffset', 'classInfoOffset', 'constructorCount', 'methodCount',
   'enumeratorCount', 'propertyCount', 'classInfoCount', 'indexOfConstructor',
   'indexOfMethod', 'indexOfSignal', 'indexOfSlot', 'indexOfEnumerator',
   'indexOfProperty', 'indexOfClassInfo', 'constructor', 'method',
   'enumerator', 'property', 'classInfo', 'userProperty', 'checkConnectArgs',
-  'normalizedSignature', 'normalizedType', 'disconnect', 'disconnectOne',
-  'connectSlotsByName', 'invokeMethod', 'newInstance'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'normalizedSignature', 'normalizedType', 'connect', 'disconnect',
+  'disconnectOne', 'connectSlotsByName', 'invokeMethod', 'newInstance'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QObject *QMetaObject::cast(const QObject *obj) const': takes
     in Python what 'QObject *QMetaObject::cast(QObject *obj) const' takes.
-  - Qt's 'Connection QMetaObject::connect(const QObject *sender, int
-    signal_index, const QObject *receiver, int method_index, int type, int
-    *types)': takes a number to change where it is.
   - Qt's 'void QMetaObject::activate(QObject *sender, int signal_index, void
     **argv)': takes a type Python has no way to hand over yet.
   - Qt's 'void QMetaObject::activate(QObject *sender, const QMetaObject *a1,
@@ -120,10 +119,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaObject back gives a copy the ritual made for
     Python, in a new cute QMetaObject.
   - Each name of Qt's QMetaObject that has no cute function yet, 'activate',
-    'connect', 'connectImpl', 'invokeMethodCallableHelper',
-    'invokeMethodImpl', 'metacall', 'newInstanceImpl', 'staticMetaObject',
-    'static_metacall', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'connectImpl', 'invokeMethodCallableHelper', 'invokeMethodImpl',
+    'metacall', 'newInstanceImpl', 'staticMetaObject', 'static_metacall',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QMetaObject, each a class in here as in C++,
@@ -162,8 +161,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QMetaObject::Connection that has a ritual and that
-    Python can call so far, 1 name in all: 'isConnected_helper'. It can be
-    made from Python, in 2 ways; see '__init__'.
+    Python can call so far, 2 names in all: 'isConnected_helper', 'swap'. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -182,8 +181,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       type Python has no way to hand over yet.
     - Qt's 'Connection &QMetaObject::Connection::operator=(Connection
       &&other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'void QMetaObject::Connection::swap(Connection &other)': takes a
-      type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -197,9 +194,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QMetaObject::Connection back gives a copy the
       ritual made for Python, in a new cute QMetaObject::Connection.
-    - Each name of Qt's QMetaObject::Connection that has no cute function
-      yet, 'swap', holds a function that raises 'NotImplementedError', and
-      its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,16 +309,25 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def swap(*__, **_) -> Never:
+    @overload(THIS)
+    def swap(self, other: QMetaObject.Connection) -> None:
       """
-      Qt's 'void QMetaObject::Connection::swap(Connection &other)': takes a
-      type Python has no way to hand over yet.
+      Calls Qt's 'void QMetaObject::Connection::swap(Connection &other)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaobject-connection.html#swap
+
+      Parameters
+      ----------
+
+      other : QMetaObject.Connection
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      raise NotImplementedError(
-          "'QMetaObject.Connection.swap' has no cute function yet. Qt's "
-          "'void QMetaObject::Connection::swap(Connection &other)': takes a "
-          "type Python has no way to hand over yet.")
+      #  void QMetaObject::Connection::swap(Connection &other)
+      self.uglySide.call(
+          'ritual_ZN11QMetaObject10Connection4swapERS0_',
+          self._addressOf(other),
+      )
 
   class Data(CuteMixin, metaclass=MetaCute):
     """
@@ -495,6 +498,12 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QMetaObject::SuperData'
+
+    #  What C++ makes a QMetaObject::SuperData of, unasked, where a
+    #  QMetaObject::SuperData is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QMetaObject::SuperData is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QMetaObject',)
 
     #  Qt's '~QMetaObject::SuperData()'. Naming it makes this a value class:
     #  Python owns every C++ QMetaObject::SuperData behind a cute one, and
@@ -721,6 +730,69 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   @overload(QObject, int, NoneType, int)
   @overload(NoneType, int, QObject, int)
   @overload(NoneType, int, NoneType, int)
+  @overload(QObject, int, QObject, int, int)
+  @overload(QObject, int, NoneType, int, int)
+  @overload(NoneType, int, QObject, int, int)
+  @overload(NoneType, int, NoneType, int, int)
+  def connect(
+      sender: Optional[QObject],
+      signal_index: int,
+      receiver: Optional[QObject],
+      method_index: int,
+      type: int = 0,
+  ) -> Tuple[Connection, int]:
+    """
+    Calls Qt's 'Connection QMetaObject::connect(const QObject *sender, int
+    signal_index, const QObject *receiver, int method_index, int type, int
+    *types)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#connect
+
+    Parameters
+    ----------
+
+    sender : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signal_index : int
+      Passed on as it is.
+
+    receiver : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    method_index : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[Connection, int]
+      A new cute QMetaObject::Connection around the copy Qt gave back. Python
+      owns it. Then what Qt left in 'types'.
+    """
+    #  Connection QMetaObject::connect(const QObject *sender, int
+    #      signal_index, const QObject *receiver, int method_index, int type,
+    #      int *types)
+    types = ctypes.c_int()
+    address = Rituals.call(
+        'ritual_ZN11QMetaObject7connectEPK7QObjectiS2_iiPi',
+        CuteMixin._addressOf(sender, 'QObject'), signal_index,
+        CuteMixin._addressOf(receiver, 'QObject'), method_index, type,
+        ctypes.addressof(types),
+    )
+    given = QMetaObject.Connection._cuteOwning(address)
+    return given, types.value
+
+  @staticmethod
+  @overload(QObject, int, QObject, int)
+  @overload(QObject, int, NoneType, int)
+  @overload(NoneType, int, QObject, int)
+  @overload(NoneType, int, NoneType, int)
   def disconnect(
       sender: Optional[QObject],
       signal_index: int,
@@ -851,7 +923,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   def invokeMethod(
       obj: Optional[QObject],
       member: Optional[str],
-      a2: Qt.ConnectionType,
+      type: Qt.ConnectionType,
       ret: QGenericReturnArgument,
       val0: QGenericArgument,
       val1: QGenericArgument,
@@ -884,7 +956,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     member : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
-    a2 : Qt.ConnectionType
+    type : Qt.ConnectionType
       Passed on as its number.
 
     ret : QGenericReturnArgument
@@ -942,7 +1014,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         'ypeE22QGenericReturnArgument16QGenericArgumentS7_S7_S7_S7_S7_S7_S7'
         '_S7_S7_',
         CuteMixin._addressOf(obj, 'QObject'), CuteMixin._bytesOf(member),
-        a2.value, CuteMixin._valueOf(ret), CuteMixin._valueOf(val0),
+        type.value, CuteMixin._valueOf(ret), CuteMixin._valueOf(val0),
         CuteMixin._valueOf(val1), CuteMixin._valueOf(val2),
         CuteMixin._valueOf(val3), CuteMixin._valueOf(val4),
         CuteMixin._valueOf(val5), CuteMixin._valueOf(val6),
@@ -1338,7 +1410,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     chars = self._callAs(
         'QMetaObject', 'ritual_ZNK11QMetaObject9classNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def superClass(self) -> Optional[QMetaObject]:
     """
@@ -2014,22 +2086,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         "local_signal_index, void **argv)': takes a type Python has no way "
         "to hand over yet. Qt's 'QMetaObject::activate': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def connect(*__, **_) -> Never:
-    """
-    - Qt's 'Connection QMetaObject::connect(const QObject *sender, int
-      signal_index, const QObject *receiver, int method_index, int type, int
-      *types)': takes a number to change where it is.
-    - Qt's 'QMetaObject::connect': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.connect' has no cute function yet. Qt's 'Connection "
-        "QMetaObject::connect(const QObject *sender, int signal_index, "
-        "const QObject *receiver, int method_index, int type, int *types)': "
-        "takes a number to change where it is. Qt's 'QMetaObject::connect': "
-        "a template: a pattern and no single function.")
 
   @staticmethod
   def connectImpl(*__, **_) -> Never:

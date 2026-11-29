@@ -33,6 +33,7 @@ else:
   QPaintEvent = WAIT['QPaintEvent']
   QResizeEvent = WAIT['QResizeEvent']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
+  QRhiWidgetPrivate = WAIT['QRhiWidgetPrivate']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -63,7 +64,7 @@ class QRhiWidget(QWidget):
   'paintEvent', 'event', 'frameSubmitted', 'renderFailed',
   'sampleCountChanged', 'colorBufferFormatChanged',
   'fixedColorBufferSizeChanged', 'mirrorVerticallyChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +77,6 @@ class QRhiWidget(QWidget):
     Python what 'QRhiWidgetPrivate *QRhiWidget::d_func()' takes.
   - Qt's 'QRhiWidget::~QRhiWidget()': the destructor: Python never removes a
     C++ QRhiWidget.
-  - Qt's 'QRhiWidget::QRhiWidget(QRhiWidgetPrivate &dd, QWidget *parent,
-    Qt::WindowFlags f)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -668,6 +667,47 @@ class QRhiWidget(QWidget):
     self._noteCreation(QRhiWidget, lambda: Rituals.call(
         'ritual_ZN10QRhiWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
         self._addressOf(parent), f.value,
+    ))
+
+  @overload(QRhiWidgetPrivate)
+  @overload(QRhiWidgetPrivate, QWidget)
+  @overload(QRhiWidgetPrivate, NoneType)
+  @overload(QRhiWidgetPrivate, QWidget, Qt.WindowFlags)
+  @overload(QRhiWidgetPrivate, NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      dd: QRhiWidgetPrivate,
+      parent: Optional[QWidget] = None,
+      f: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiWidget::QRhiWidget(QRhiWidgetPrivate
+    &dd, QWidget *parent, Qt::WindowFlags f)', which is called at the first
+    use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiwidget.html#QRhiWidget
+
+    Parameters
+    ----------
+
+    dd : QRhiWidgetPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    f : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+    """
+    #  QRhiWidget::QRhiWidget(QRhiWidgetPrivate &dd, QWidget *parent,
+    #      Qt::WindowFlags f)
+    self._noteCreation(QRhiWidget, lambda: Rituals.call(
+        'ritual_ZN10QRhiWidgetC1ER17QRhiWidgetPrivateP7QWidget6QFlagsIN2Qt1'
+        '0WindowTypeEE',
+        self._addressOf(dd), self._addressOf(parent), f.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

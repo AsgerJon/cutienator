@@ -12,6 +12,7 @@ QQuickGraphsScatter binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtQuick import QQuickItem
 from . import QtGraphs3D, QAbstract3DAxis, QQuickGraphsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QColor, QVector3D
@@ -59,7 +60,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsScatter that has a ritual and that
-  Python can call so far, 81 names in all: 'metaObject', 'tr', 'setAxisX',
+  Python can call so far, 83 names in all: 'metaObject', 'tr', 'setAxisX',
   'axisX', 'setAxisY', 'axisY', 'setAxisZ', 'axisZ', 'clearSelection',
   'addSeries', 'removeSeries', 'scatterSeriesList', 'selectedSeries',
   'setSelectedItem', 'invalidSelectionIndex', 'setSelectionMode',
@@ -77,11 +78,11 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   'updateLightStrength', 'startRecordingRemovesAndInserts',
   'getSeriesMultiAxis', 'connectSeries', 'disconnectSeries', 'getItemIndex',
   'selectedItemPosition', 'updateItemMaterial', 'updateMaterialProperties',
-  'createTexture', 'createSeriesRoot', 'createDataItem', 'getMeshFileName',
-  'deleteDataItem', 'recreateDataItems', 'sizeDifference',
+  'createTexture', 'createSeriesRoot', 'createDataItem', 'fixMeshFileName',
+  'getMeshFileName', 'deleteDataItem', 'recreateDataItems', 'sizeDifference',
   'handleSeriesChanged', 'selectedItemInSeries', 'isDotPositionInAxisRange',
-  'calculatePointScaleSize', 'updatePointScaleSize', 'handleSplineChanged',
-  'selected', 'setSelected', 'clearSelectionModel',
+  'calculatePointScaleSize', 'updatePointScaleSize', 'calculatePolarXZ',
+  'handleSplineChanged', 'selected', 'setSelected', 'clearSelectionModel',
   'clearAllSelectionInstanced', 'handleItemLabelVisibleChangedBySender',
   'optimizationChanged', 'updateGraph', 'synchData',
   'handleOptimizationHintChange', 'handleSeriesVisibilityChangedBySender',
@@ -127,21 +128,16 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   - Qt's 'void QQuickGraphsScatter::removeDataItems(ScatterModel *graphModel,
     QtGraphs3D::OptimizationHint optimizationHint)': names
     'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatter::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries *series)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
-    &items, qsizetype count)': takes a type Python has no way to hand over
-    yet.
+    &items, qsizetype count)': names 'QList<QQuick3DModel *>', which has no
+    cute class yet.
   - Qt's 'void QQuickGraphsScatter::recreateDataItems(const
-    QList<ScatterModel *> &a0)': takes a type Python has no way to hand over
+    QList<ScatterModel *> &a0)': names
+    'QList<QQuickGraphsScatter::ScatterModel *>', which has no cute class
     yet.
   - Qt's 'void QQuickGraphsScatter::addPointsToScatterModel(ScatterModel
     *graphModel, qsizetype count)': names
     'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
-  - Qt's 'void QQuickGraphsScatter::calculatePolarXZ(const float posX, const
-    float posZ, float &x, float &z) const': takes a number to change where it
-    is.
   - Qt's 'void QQuickGraphsScatter::updateSpline(ScatterModel *model)': names
     'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
   - Qt's 'void QQuickGraphsScatter::createSplineModel(ScatterModel *model)':
@@ -186,9 +182,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickGraphsScatter that has no cute function yet,
     'addPointsToScatterModel', 'appendSeriesFunc', 'atSeriesFunc',
-    'calculatePolarXZ', 'clearSeriesFunc', 'countSeriesFunc',
-    'createSplineModel', 'findGraphModel', 'fixMeshFileName',
-    'generatePointsForScatterModel', 'removeDataItems',
+    'clearSeriesFunc', 'countSeriesFunc', 'createSplineModel',
+    'findGraphModel', 'generatePointsForScatterModel', 'removeDataItems',
     'selectedItemInRange', 'updateInstancedMaterialProperties',
     'updateMaterialReference', 'updateScatterGraphItemPositions',
     'updateScatterGraphItemVisuals', 'updateSpline', holds a function that
@@ -1830,6 +1825,47 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     from ..QtQuick3D import QQuick3DModel
     return QQuick3DModel._cuteAt(address)
 
+  @overload(str, QAbstract3DSeries)
+  @overload(str, NoneType)
+  def fixMeshFileName(
+      self,
+      fileName: str,
+      series: Optional[QAbstract3DSeries],
+  ) -> str:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::fixMeshFileName(QString &fileName,
+    QAbstract3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#fixMeshFileName
+
+    Parameters
+    ----------
+
+    fileName : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    series : Optional[QAbstract3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'fileName', in that order.
+    """
+    #  void QQuickGraphsScatter::fixMeshFileName(QString &fileName,
+    #      QAbstract3DSeries *series)
+    fileName = Rituals.holdText(fileName)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter15fixMeshFileNameER7QStringP17QAbstr'
+        'act3DSeries',
+        fileName, self._addressOf(series),
+    )
+    return Rituals.releaseText(fileName)
+
   @overload(QAbstract3DSeries)
   @overload(NoneType)
   def getMeshFileName(self, series: Optional[QAbstract3DSeries]) -> str:
@@ -2028,6 +2064,54 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     self.uglySide.call(
         'ritual_ZN19QQuickGraphsScatter20updatePointScaleSizeEv',
     )
+
+  @overload(float, float, float, float)
+  def calculatePolarXZ(
+      self,
+      posX: float,
+      posZ: float,
+      x: float,
+      z: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::calculatePolarXZ(const float posX,
+    const float posZ, float &x, float &z) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#calculatePolarXZ
+
+    Parameters
+    ----------
+
+    posX : float
+      Passed on as it is.
+
+    posZ : float
+      Passed on as it is.
+
+    x : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    z : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'x' and 'z', in that order.
+    """
+    #  void QQuickGraphsScatter::calculatePolarXZ(const float posX, const
+    #      float posZ, float &x, float &z) const
+    x = ctypes.c_float(x)
+    z = ctypes.c_float(z)
+    self.uglySide.call(
+        'ritual_ZNK19QQuickGraphsScatter16calculatePolarXZEffRfS0_',
+        posX, posZ, ctypes.addressof(x), ctypes.addressof(z),
+    )
+    return x.value, z.value
 
   def handleSplineChanged(self) -> None:
     """
@@ -2273,19 +2357,6 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         "'QQmlListProperty<QScatter3DSeries>', which has no cute class yet.")
 
   @staticmethod
-  def calculatePolarXZ(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::calculatePolarXZ(const float posX, const
-    float posZ, float &x, float &z) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.calculatePolarXZ' has no cute function yet. "
-        "Qt's 'void QQuickGraphsScatter::calculatePolarXZ(const float posX, "
-        "const float posZ, float &x, float &z) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
   def clearSeriesFunc(*__, **_) -> Never:
     """
     Qt's 'void
@@ -2342,19 +2413,6 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         "yet.")
 
   @staticmethod
-  def fixMeshFileName(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsScatter::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries *series)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsScatter.fixMeshFileName' has no cute function yet. "
-        "Qt's 'void QQuickGraphsScatter::fixMeshFileName(QString &fileName, "
-        "QAbstract3DSeries *series)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def generatePointsForScatterModel(*__, **_) -> Never:
     """
     Qt's 'void
@@ -2376,8 +2434,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       *graphModel, QtGraphs3D::OptimizationHint optimizationHint)': names
       'QQuickGraphsScatter::ScatterModel', which has no cute class yet.
     - Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
-      &items, qsizetype count)': takes a type Python has no way to hand over
-      yet.
+      &items, qsizetype count)': names 'QList<QQuick3DModel *>', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsScatter.removeDataItems' has no cute function yet. "
@@ -2386,8 +2444,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         "names 'QQuickGraphsScatter::ScatterModel', which has no cute class "
         "yet. Qt's 'void "
         "QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *> "
-        "&items, qsizetype count)': takes a type Python has no way to hand "
-        "over yet.")
+        "&items, qsizetype count)': names 'QList<QQuick3DModel *>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def selectedItemInRange(*__, **_) -> Never:

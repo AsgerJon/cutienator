@@ -352,7 +352,7 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
   @overload(NoneType, NoneType)
   def itemChildRemoved(
       self,
-      a0: Optional[QQuickItem],
+      item: Optional[QQuickItem],
       child: Optional[QQuickItem],
   ) -> None:
     """
@@ -365,7 +365,7 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -382,7 +382,7 @@ class QQuickPopupPositioner(QQuickItemChangeListener):
       ritual = (
           'ritual_own_ZN21QQuickPopupPositioner16itemChildRemovedEP10QQuick'
           'ItemS1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(child))
+    self.uglySide.call(ritual, self._addressOf(item), self._addressOf(child))
 
   @overload(QQuickItem)
   @overload(NoneType)

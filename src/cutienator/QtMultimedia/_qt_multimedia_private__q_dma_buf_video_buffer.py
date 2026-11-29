@@ -62,8 +62,8 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
     it.
   - Qt's 'QVideoFrameTexturesUPtr
     QtMultimediaPrivate::QDmaBufVideoBuffer::mapTextures(QRhi &rhi,
-    QVideoFrameTexturesUPtr &oldTextures)': takes a type Python has no way to
-    hand over yet.
+    QVideoFrameTexturesUPtr &oldTextures)': names 'QVideoFrameTexturesUPtr',
+    which has no cute class yet.
 
   What to expect
   --------------

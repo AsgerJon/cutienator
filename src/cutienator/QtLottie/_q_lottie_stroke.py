@@ -24,6 +24,7 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QColor, QPen
 else:
@@ -31,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,15 +55,13 @@ class QLottieStroke(QLottieShape):
   -----------
 
   Every function of Qt's QLottieStroke that has a ritual and that Python can
-  call so far, 7 names in all: 'clone', 'updateProperties', 'parse', 'pen',
-  'opacity', 'getColor', 'updateDashPattern'. It can be made from Python, in
-  2 ways; see '__init__'.
+  call so far, 8 names in all: 'clone', 'updateProperties', 'render',
+  'parse', 'pen', 'opacity', 'getColor', 'updateDashPattern'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieStroke::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QLottieProperty4D<QVector4D> QLottieStroke::colorProperty() const':
     gives a type Python has no way to take yet.
   - Qt's 'QLottieProperty<qreal> QLottieStroke::opacityProperty() const':
@@ -102,6 +102,12 @@ class QLottieStroke(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieStroke'
+
+  #  What C++ makes a QLottieStroke of, unasked, where a QLottieStroke is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieStroke is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieStroke Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -300,6 +306,26 @@ class QLottieStroke(QLottieShape):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QLottieStroke16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieStroke::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiestroke.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieStroke::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK13QLottieStroke6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

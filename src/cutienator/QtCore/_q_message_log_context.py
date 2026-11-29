@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -30,15 +31,9 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QMessageLogContext yet. It can be made from Python, in
-  2 ways; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QMessageLogContext &QMessageLogContext::copyContextFrom(const
-    QMessageLogContext &logContext)': takes a type Python has no way to hand
-    over yet.
+  Every function of Qt's QMessageLogContext that has a ritual and that Python
+  can call so far, 1 name in all: 'copyContextFrom'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has no ritual
   ------------------
@@ -56,9 +51,6 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMessageLogContext.
-  - Each name of Qt's QMessageLogContext that has no cute function yet,
-    'copyContextFrom', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,15 +175,36 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def copyContextFrom(*__, **_) -> Never:
+  @overload(THIS)
+  def copyContextFrom(
+      self,
+      logContext: QMessageLogContext,
+  ) -> Optional[QMessageLogContext]:
     """
-    Qt's 'QMessageLogContext &QMessageLogContext::copyContextFrom(const
-    QMessageLogContext &logContext)': takes a type Python has no way to hand
-    over yet.
+    Calls Qt's 'QMessageLogContext &QMessageLogContext::copyContextFrom(const
+    QMessageLogContext &logContext)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmessagelogcontext.html#copyContextFrom
+
+    Parameters
+    ----------
+
+    logContext : QMessageLogContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QMessageLogContext]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QMessageLogContext.copyContextFrom' has no cute function yet. "
-        "Qt's 'QMessageLogContext "
-        "&QMessageLogContext::copyContextFrom(const QMessageLogContext "
-        "&logContext)': takes a type Python has no way to hand over yet.")
+    #  QMessageLogContext &QMessageLogContext::copyContextFrom(const
+    #      QMessageLogContext &logContext)
+    address = self.uglySide.call(
+        'ritual_ZN18QMessageLogContext15copyContextFromERKS_',
+        self._addressOf(logContext),
+    )
+    return QMessageLogContext._cuteAt(address)

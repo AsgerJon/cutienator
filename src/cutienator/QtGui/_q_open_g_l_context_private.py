@@ -301,7 +301,7 @@ class QOpenGLContextPrivate(QObjectPrivate):
 
   @overload(QPlatformOpenGLContext)
   @overload(NoneType)
-  def adopt(self, a0: Optional[QPlatformOpenGLContext]) -> None:
+  def adopt(self, context: Optional[QPlatformOpenGLContext]) -> None:
     """
     Calls Qt's 'void QOpenGLContextPrivate::adopt(QPlatformOpenGLContext
     *a0)'.
@@ -311,14 +311,14 @@ class QOpenGLContextPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformOpenGLContext]
+    context : Optional[QPlatformOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QOpenGLContextPrivate::adopt(QPlatformOpenGLContext *a0)
     self.uglySide.call(
         'ritual_ZN21QOpenGLContextPrivate5adoptEP22QPlatformOpenGLContext',
-        self._addressOf(a0),
+        self._addressOf(context),
     )
 
   def maxTextureSize(self) -> int:

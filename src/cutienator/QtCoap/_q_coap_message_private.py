@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class QCoapMessagePrivate(QSharedData):
 
   Every function of Qt's QCoapMessagePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'clone'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +48,6 @@ class QCoapMessagePrivate(QSharedData):
   - Qt's 'QList<QCoapOption>::const_iterator
     QCoapMessagePrivate::findOption(QCoapOption::OptionName name) const':
     gives a type Python has no way to take yet.
-  - Qt's 'QCoapMessagePrivate::QCoapMessagePrivate(const QCoapMessagePrivate
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -77,6 +76,12 @@ class QCoapMessagePrivate(QSharedData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoapMessagePrivate'
+
+  #  What C++ makes a QCoapMessagePrivate of, unasked, where a
+  #  QCoapMessagePrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QCoapMessagePrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCoapMessage.Type',)
 
   #  A C++ QCoapMessagePrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -167,6 +172,29 @@ class QCoapMessagePrivate(QSharedData):
     #  QCoapMessagePrivate::QCoapMessagePrivate(QCoapMessage::Type type)
     self._noteCreation(QCoapMessagePrivate, lambda: Rituals.call(
         'ritual_ZN19QCoapMessagePrivateC1EN12QCoapMessage4TypeE', type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCoapMessagePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCoapMessagePrivate::QCoapMessagePrivate(const QCoapMessagePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapmessageprivate.html#QCoapMessagePrivate
+
+    Parameters
+    ----------
+
+    other : QCoapMessagePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCoapMessagePrivate::QCoapMessagePrivate(const QCoapMessagePrivate
+    #      &other)
+    self._noteCreation(QCoapMessagePrivate, lambda: Rituals.call(
+        'ritual_ZN19QCoapMessagePrivateC1ERKS_', self._addressOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

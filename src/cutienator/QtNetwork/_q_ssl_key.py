@@ -45,9 +45,9 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslKey that has a ritual and that Python can call
-  so far, 9 names in all: 'isNull', 'clear', 'length', 'type', 'algorithm',
-  'toPem', 'toDer', '__eq__', '__ne__'. It can be made from Python, in 4
-  ways; see '__init__'.
+  so far, 10 names in all: 'swap', 'isNull', 'clear', 'length', 'type',
+  'algorithm', 'toPem', 'toDer', '__eq__', '__ne__'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +62,6 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSslKey::~QSslKey()': the destructor: Python removes its C++
     QSslKey by it, and has no other use for it.
-  - Qt's 'void QSslKey::swap(QSslKey &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'Qt::HANDLE QSslKey::handle() const': gives 'void', which has no
     cute class yet.
 
@@ -78,9 +76,8 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslKey back gives a copy the ritual made for Python,
     in a new cute QSslKey.
-  - Each name of Qt's QSslKey that has no cute function yet, 'handle',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QSslKey that has no cute function yet, 'handle', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,6 +473,23 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSslKey) -> None:
+    """
+    Calls Qt's 'void QSslKey::swap(QSslKey &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslkey.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSslKey::swap(QSslKey &other)
+    self.uglySide.call('ritual_ZN7QSslKey4swapERS_', self._addressOf(other))
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QSslKey::clear()'.
@@ -495,14 +509,3 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
         "'QSslKey.handle' has no cute function yet. Qt's 'Qt::HANDLE "
         "QSslKey::handle() const': gives 'void', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSslKey::swap(QSslKey &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSslKey.swap' has no cute function yet. Qt's 'void "
-        "QSslKey::swap(QSslKey &other)': takes a type Python has no way to "
-        "hand over yet.")

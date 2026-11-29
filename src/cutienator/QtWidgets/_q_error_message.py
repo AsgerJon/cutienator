@@ -289,7 +289,7 @@ class QErrorMessage(QDialog):
     )
 
   @overload(int)
-  def done(self, a0: int) -> None:
+  def done(self, a: int) -> None:
     """
     Calls Qt's 'void QErrorMessage::done(int a0)'.
 
@@ -298,14 +298,14 @@ class QErrorMessage(QDialog):
     Parameters
     ----------
 
-    a0 : int
+    a : int
       Passed on as it is.
     """
     #  void QErrorMessage::done(int a0)
     ritual = 'ritual_ZN13QErrorMessage4doneEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QErrorMessage4doneEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, a)
 
   @overload(QEvent)
   @overload(NoneType)

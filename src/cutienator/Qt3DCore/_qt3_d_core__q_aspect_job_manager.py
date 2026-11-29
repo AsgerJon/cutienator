@@ -58,8 +58,8 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   - Qt's 'Qt3DCore::QAspectJobManager::~QAspectJobManager()': the destructor:
     Python never removes a C++ Qt3DCore::QAspectJobManager.
   - Qt's 'void Qt3DCore::QAspectJobManager::enqueueJobs(const
-    std::vector<QAspectJobPtr> &jobQueue)': takes a type Python has no way to
-    hand over yet.
+    std::vector<QAspectJobPtr> &jobQueue)': names
+    'std::vector<Qt3DCore::QAspectJobPtr>', which has no cute class yet.
   - Qt's 'void
     Qt3DCore::QAspectJobManager::waitForPerThreadFunction(JobFunction func,
     void *arg)': takes a type Python has no way to hand over yet.

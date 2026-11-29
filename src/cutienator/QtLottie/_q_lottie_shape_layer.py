@@ -24,12 +24,14 @@ from . import QLottieBase, QLottieLayer
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 
 class QLottieShapeLayer(QLottieLayer):
@@ -48,14 +50,12 @@ class QLottieShapeLayer(QLottieLayer):
   -----------
 
   Every function of Qt's QLottieShapeLayer that has a ritual and that Python
-  can call so far, 3 names in all: 'clone', 'updateProperties', 'parse'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'clone', 'updateProperties', 'render',
+  'parse'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieShapeLayer::render(QLottieRenderer &render) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieShapeLayer::~QLottieShapeLayer()': the destructor: Python
     removes its C++ QLottieShapeLayer by it, and has no other use for it.
 
@@ -213,6 +213,27 @@ class QLottieShapeLayer(QLottieLayer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QLottieShapeLayer16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, render: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieShapeLayer::render(QLottieRenderer &render)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottieshapelayer.html#render
+
+    Parameters
+    ----------
+
+    render : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieShapeLayer::render(QLottieRenderer &render) const
+    self.uglySide.call(
+        'ritual_ZNK17QLottieShapeLayer6renderER15QLottieRenderer',
+        self._addressOf(render),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

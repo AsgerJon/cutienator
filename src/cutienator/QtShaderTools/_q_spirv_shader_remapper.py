@@ -51,9 +51,9 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QSpirvShaderRemapper::remapErrorHandler(const std::string
-    &s)': takes a type Python has no way to hand over yet.
+    &s)': names 'std::string', which has no cute class yet.
   - Qt's 'void QSpirvShaderRemapper::remapLogHandler(const std::string &s)':
-    takes a type Python has no way to hand over yet.
+    names 'std::string', which has no cute class yet.
   - Qt's 'QSpirvShaderRemapper::~QSpirvShaderRemapper()': the destructor:
     Python removes its C++ QSpirvShaderRemapper by it, and has no other use
     for it.
@@ -200,20 +200,21 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   def remapErrorHandler(*__, **_) -> Never:
     """
     Qt's 'void QSpirvShaderRemapper::remapErrorHandler(const std::string
-    &s)': takes a type Python has no way to hand over yet.
+    &s)': names 'std::string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSpirvShaderRemapper.remapErrorHandler' has no cute function yet. "
         "Qt's 'void QSpirvShaderRemapper::remapErrorHandler(const "
-        "std::string &s)': takes a type Python has no way to hand over yet.")
+        "std::string &s)': names 'std::string', which has no cute class yet."
+    )
 
   @staticmethod
   def remapLogHandler(*__, **_) -> Never:
     """
     Qt's 'void QSpirvShaderRemapper::remapLogHandler(const std::string &s)':
-    takes a type Python has no way to hand over yet.
+    names 'std::string', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSpirvShaderRemapper.remapLogHandler' has no cute function yet. "
         "Qt's 'void QSpirvShaderRemapper::remapLogHandler(const std::string "
-        "&s)': takes a type Python has no way to hand over yet.")
+        "&s)': names 'std::string', which has no cute class yet.")

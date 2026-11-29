@@ -43,16 +43,13 @@ class BackendNode(Qt3DCore.QBackendNode):
 
   Every function of Qt's Qt3DInput::Input::BackendNode that has a ritual and
   that Python can call so far, 1 name in all: 'syncFromFrontEnd'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DInput::Input::BackendNode::~BackendNode()': the destructor:
     Python never removes a C++ Qt3DInput::Input::BackendNode.
-  - Qt's
-    'Qt3DInput::Input::BackendNode::BackendNode(Qt3DCore::QBackendNodePrivate
-    &dd)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -78,6 +75,13 @@ class BackendNode(Qt3DCore.QBackendNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::Input::BackendNode'
+
+  #  What C++ makes a Qt3DInput::Input::BackendNode of, unasked, where a
+  #  Qt3DInput::Input::BackendNode is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DInput::Input::BackendNode is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QBackendNode.Mode',)
 
   #  A C++ Qt3DInput::Input::BackendNode Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -139,6 +143,31 @@ class BackendNode(Qt3DCore.QBackendNode):
         'ritual_ZN9Qt3DInput5Input11BackendNodeC1EN8Qt3DCore12QBackendNode4'
         'ModeE',
         mode.value,
+    ))
+
+  @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
+  def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::BackendNode::BackendNode(Qt3DCore::QBackendNodePrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-backendnode.html#BackendNode
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QBackendNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DInput::Input::BackendNode::BackendNode(Qt3DCore::
+    #      QBackendNodePrivate &dd)
+    self._noteCreation(BackendNode, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input11BackendNodeC1ERN8Qt3DCore19QBackendNode'
+        'PrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

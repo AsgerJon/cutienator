@@ -61,8 +61,9 @@ class QWebEngineCookieStore(QObject):
   - Qt's 'QWebEngineCookieStore::~QWebEngineCookieStore()': the destructor:
     Python never removes a C++ QWebEngineCookieStore.
   - Qt's 'void QWebEngineCookieStore::setCookieFilter(const
-    std::function<bool (const FilterRequest &)> &filterCallback)': takes a
-    type Python has no way to hand over yet.
+    std::function<bool (const FilterRequest &)> &filterCallback)': names
+    'std::function<bool (const QWebEngineCookieStore::FilterRequest &)>',
+    which has no cute class yet.
   - Qt's 'void QWebEngineCookieStore::setCookieFilter(std::function<bool
     (const FilterRequest &)> &&filterCallback)': takes a type Python has no
     way to hand over yet.
@@ -532,8 +533,9 @@ class QWebEngineCookieStore(QObject):
   def setCookieFilter(*__, **_) -> Never:
     """
     - Qt's 'void QWebEngineCookieStore::setCookieFilter(const
-      std::function<bool (const FilterRequest &)> &filterCallback)': takes a
-      type Python has no way to hand over yet.
+      std::function<bool (const FilterRequest &)> &filterCallback)': names
+      'std::function<bool (const QWebEngineCookieStore::FilterRequest &)>',
+      which has no cute class yet.
     - Qt's 'void QWebEngineCookieStore::setCookieFilter(std::function<bool
       (const FilterRequest &)> &&filterCallback)': takes a type Python has no
       way to hand over yet.
@@ -542,7 +544,9 @@ class QWebEngineCookieStore(QObject):
         "'QWebEngineCookieStore.setCookieFilter' has no cute function yet. "
         "Qt's 'void QWebEngineCookieStore::setCookieFilter(const "
         "std::function<bool (const FilterRequest &)> &filterCallback)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
+        "names 'std::function<bool (const "
+        "QWebEngineCookieStore::FilterRequest &)>', which has no cute class "
+        "yet. Qt's 'void "
         "QWebEngineCookieStore::setCookieFilter(std::function<bool (const "
         "FilterRequest &)> &&filterCallback)': takes a type Python has no "
         "way to hand over yet.")

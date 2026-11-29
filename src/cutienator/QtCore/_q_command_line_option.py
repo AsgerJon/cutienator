@@ -16,9 +16,6 @@ from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
 from . import QList, QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   """
@@ -33,10 +30,10 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCommandLineOption that has a ritual and that Python
-  can call so far, 10 names in all: 'names', 'setValueName', 'valueName',
-  'setDescription', 'description', 'setDefaultValue', 'setDefaultValues',
-  'defaultValues', 'flags', 'setFlags'. It can be made from Python, in 5
-  ways; see '__init__'.
+  can call so far, 11 names in all: 'swap', 'names', 'setValueName',
+  'valueName', 'setDescription', 'description', 'setDefaultValue',
+  'setDefaultValues', 'defaultValues', 'flags', 'setFlags'. It can be made
+  from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +46,6 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCommandLineOption
     &QCommandLineOption::operator=(QCommandLineOption &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QCommandLineOption::swap(QCommandLineOption &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -64,9 +59,6 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCommandLineOption back gives a copy the ritual made
     for Python, in a new cute QCommandLineOption.
-  - Each name of Qt's QCommandLineOption that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QCommandLineOption, each a class in here as
@@ -497,16 +489,24 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QCommandLineOption) -> None:
     """
-    Qt's 'void QCommandLineOption::swap(QCommandLineOption &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QCommandLineOption::swap(QCommandLineOption &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcommandlineoption.html#swap
+
+    Parameters
+    ----------
+
+    other : QCommandLineOption
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QCommandLineOption.swap' has no cute function yet. Qt's 'void "
-        "QCommandLineOption::swap(QCommandLineOption &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QCommandLineOption::swap(QCommandLineOption &other)
+    self.uglySide.call(
+        'ritual_ZN18QCommandLineOption4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QCommandLineOption>': the list of QCommandLineOption, which

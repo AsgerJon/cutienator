@@ -106,6 +106,12 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlIncubator'
 
+  #  What C++ makes a QQmlIncubator of, unasked, where a QQmlIncubator is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlIncubator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlIncubator.IncubationMode',)
+
   #  A C++ QQmlIncubator Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -286,7 +292,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject)
   @overload(NoneType)
-  def setInitialState(self, a0: Optional[QObject]) -> None:
+  def setInitialState(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlIncubator::setInitialState(QObject *a0)'.
 
@@ -295,7 +301,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -303,7 +309,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN13QQmlIncubator15setInitialStateEP7QObject'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQmlIncubator15setInitialStateEP7QObject'
-    self.uglySide.call(ritual, self._addressOf(a0, 'QObject'))
+    self.uglySide.call(ritual, self._addressOf(object, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,7 +327,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
   @overload(IncubationMode)
   def __init__(
       self,
-      a0: IncubationMode = IncubationMode.Asynchronous,
+      mode: IncubationMode = IncubationMode.Asynchronous,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -333,13 +339,13 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : IncubationMode
+    mode : IncubationMode
       Passed on as its number. May be left out, as in Qt: it is then
       IncubationMode.Asynchronous.
     """
     #  QQmlIncubator::QQmlIncubator(IncubationMode a0)
     self._noteCreation(QQmlIncubator, lambda: Rituals.call(
-        'ritual_ZN13QQmlIncubatorC1ENS_14IncubationModeE', a0.value,
+        'ritual_ZN13QQmlIncubatorC1ENS_14IncubationModeE', mode.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,7 +387,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN13QQmlIncubator15forceCompletionEv')
 
   @overload(Status)
-  def statusChanged(self, a0: Status) -> None:
+  def statusChanged(self, status: Status) -> None:
     """
     Calls Qt's 'void QQmlIncubator::statusChanged(Status a0)'.
 
@@ -390,11 +396,11 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Status
+    status : Status
       Passed on as its number.
     """
     #  void QQmlIncubator::statusChanged(Status a0)
     ritual = 'ritual_ZN13QQmlIncubator13statusChangedENS_6StatusE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQmlIncubator13statusChangedENS_6StatusE'
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, status.value)

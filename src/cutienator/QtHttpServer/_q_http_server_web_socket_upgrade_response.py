@@ -18,8 +18,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -42,7 +40,7 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerWebSocketUpgradeResponse that has a
-  ritual and that Python can call so far, 6 names in all: 'type',
+  ritual and that Python can call so far, 7 names in all: 'swap', 'type',
   'denyStatus', 'denyMessage', 'accept', 'deny', 'passToNext'. It can be made
   from Python, in 3 ways; see '__init__'.
 
@@ -64,9 +62,6 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     &QHttpServerWebSocketUpgradeResponse::operator=(
     QHttpServerWebSocketUpgradeResponse &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'void QHttpServerWebSocketUpgradeResponse::swap(
-    QHttpServerWebSocketUpgradeResponse &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +81,6 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpServerWebSocketUpgradeResponse back gives a copy
     the ritual made for Python, in a new cute
     QHttpServerWebSocketUpgradeResponse.
-  - Each name of Qt's QHttpServerWebSocketUpgradeResponse that has no cute
-    function yet, 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerWebSocketUpgradeResponse, each a
@@ -227,6 +219,13 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerWebSocketUpgradeResponse'
+
+  #  What C++ makes a QHttpServerWebSocketUpgradeResponse of, unasked, where
+  #  a QHttpServerWebSocketUpgradeResponse is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QHttpServerWebSocketUpgradeResponse is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QHttpServerWebSocketUpgradeResponse.ResponseType',)
 
   #  Qt's '~QHttpServerWebSocketUpgradeResponse()'. Naming it makes this a
   #  value class: Python owns every C++ QHttpServerWebSocketUpgradeResponse
@@ -427,16 +426,25 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QHttpServerWebSocketUpgradeResponse) -> None:
     """
-    Qt's 'void QHttpServerWebSocketUpgradeResponse::swap(
-    QHttpServerWebSocketUpgradeResponse &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QHttpServerWebSocketUpgradeResponse::swap(
+    QHttpServerWebSocketUpgradeResponse &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverwebsocketupgraderesponse.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpServerWebSocketUpgradeResponse
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHttpServerWebSocketUpgradeResponse.swap' has no cute function "
-        "yet. Qt's 'void "
-        "QHttpServerWebSocketUpgradeResponse::swap(QHttpServerWebSocketUpgra"
-        "deResponse &other)': takes a type Python has no way to hand over "
-        "yet.")
+    #  void QHttpServerWebSocketUpgradeResponse::swap(
+    #      QHttpServerWebSocketUpgradeResponse &other)
+    self.uglySide.call(
+        'ritual_ZN35QHttpServerWebSocketUpgradeResponse4swapERS_',
+        self._addressOf(other),
+    )

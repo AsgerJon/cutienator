@@ -212,7 +212,7 @@ class QSingleShotTimer(QObject):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, event: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QSingleShotTimer::timerEvent(QTimerEvent *a0)'.
 
@@ -221,14 +221,14 @@ class QSingleShotTimer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    event : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QSingleShotTimer::timerEvent(QTimerEvent *a0)
     self.uglySide.call(
         'ritual_ZN16QSingleShotTimer10timerEventEP11QTimerEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @staticmethod

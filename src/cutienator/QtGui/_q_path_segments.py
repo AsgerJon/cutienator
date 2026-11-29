@@ -347,6 +347,12 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPathSegments'
 
+  #  What C++ makes a QPathSegments of, unasked, where a QPathSegments is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPathSegments is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Fallback Variables
 
   #  Private Variables

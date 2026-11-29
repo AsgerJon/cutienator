@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -45,11 +46,11 @@ class QValue3DAxisFormatter(QObject):
   -----------
 
   Every function of Qt's QValue3DAxisFormatter that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  Python can call so far, 16 names in all: 'metaObject', 'tr',
   'setAllowNegatives', 'allowNegatives', 'setAllowZero', 'allowZero',
   'createNewInstance', 'recalculate', 'stringForValue', 'positionAt',
-  'valueAt', 'markDirty', 'axis', 'setLocale', 'locale'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'valueAt', 'populateCopy', 'markDirty', 'axis', 'setLocale', 'locale'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,16 +61,14 @@ class QValue3DAxisFormatter(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QValue3DAxisFormatter::~QValue3DAxisFormatter()': the destructor:
     Python never removes a C++ QValue3DAxisFormatter.
-  - Qt's 'void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
-    &copy) const': takes a type Python has no way to hand over yet.
   - Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': gives
-    a type Python has no way to take yet.
+    'QList<float>', which has no cute class yet.
   - Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<float>', which has no cute class yet.
   - Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives a
-    type Python has no way to take yet.
+    'QList<float>', which has no cute class yet.
+  - Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives
+    'QList<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -91,9 +90,9 @@ class QValue3DAxisFormatter(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QValue3DAxisFormatter that has no cute function yet,
-    'gridPositions', 'labelPositions', 'labelStrings', 'populateCopy',
-    'subGridPositions', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'gridPositions', 'labelPositions', 'labelStrings', 'subGridPositions',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,6 +570,29 @@ class QValue3DAxisFormatter(QObject):
       ritual = 'ritual_own_ZN21QValue3DAxisFormatter11recalculateEv'
     self.uglySide.call(ritual)
 
+  @overload(THIS)
+  def populateCopy(self, copy: QValue3DAxisFormatter) -> None:
+    """
+    Calls Qt's 'void
+    QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatter.html#populateCopy
+
+    Parameters
+    ----------
+
+    copy : QValue3DAxisFormatter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK21QValue3DAxisFormatter12populateCopyERS_',
+        self._addressOf(copy),
+    )
+
   @overload()
   @overload(bool)
   def markDirty(self, labelsChange: bool = False) -> None:
@@ -595,54 +617,42 @@ class QValue3DAxisFormatter(QObject):
   def gridPositions(*__, **_) -> Never:
     """
     Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': gives
-    a type Python has no way to take yet.
+    'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QValue3DAxisFormatter.gridPositions' has no cute function yet. "
         "Qt's 'QList<float> &QValue3DAxisFormatter::gridPositions() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<float>', which has no cute class yet.")
 
   @staticmethod
   def labelPositions(*__, **_) -> Never:
     """
     Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() const': gives
-    a type Python has no way to take yet.
+    'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QValue3DAxisFormatter.labelPositions' has no cute function yet. "
         "Qt's 'QList<float> &QValue3DAxisFormatter::labelPositions() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QList<float>', which has no cute class yet.")
 
   @staticmethod
   def labelStrings(*__, **_) -> Never:
     """
-    Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives a
-    type Python has no way to take yet.
+    Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': gives
+    'QList<QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QValue3DAxisFormatter.labelStrings' has no cute function yet. "
         "Qt's 'QStringList &QValue3DAxisFormatter::labelStrings() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def populateCopy(*__, **_) -> Never:
-    """
-    Qt's 'void QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
-    &copy) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatter.populateCopy' has no cute function yet. "
-        "Qt's 'void "
-        "QValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter &copy) "
-        "const': takes a type Python has no way to hand over yet.")
+        "gives 'QList<QString>', which has no cute class yet.")
 
   @staticmethod
   def subGridPositions(*__, **_) -> Never:
     """
     Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QValue3DAxisFormatter.subGridPositions' has no cute function yet. "
         "Qt's 'QList<float> &QValue3DAxisFormatter::subGridPositions() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QList<float>', which has no cute class yet.")

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtGui import QPalette
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QColor
   from . import QQuickAbstractPaletteProvider
@@ -47,19 +48,11 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickPaletteColorProvider that has a ritual and
-  that Python can call so far, 12 names in all: 'color', 'setColor',
+  that Python can call so far, 13 names in all: 'color', 'setColor',
   'resetColor', 'fromQPalette', 'palette', 'paletteProvider',
-  'setPaletteProvider', 'reset', 'inheritPalette', 'doInheritPalette',
-  'updateInheritedPalette', 'ensureRequestedPalette'. It can be made from
-  Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool
-    QQuickPaletteColorProvider::copyColorGroup(QPalette::ColorGroup cg, const
-    QQuickPaletteColorProvider &p)': takes a type Python has no way to hand
-    over yet.
+  'setPaletteProvider', 'copyColorGroup', 'reset', 'inheritPalette',
+  'doInheritPalette', 'updateInheritedPalette', 'ensureRequestedPalette'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -72,9 +65,6 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickPaletteColorProvider.
-  - Each name of Qt's QQuickPaletteColorProvider that has no cute function
-    yet, 'copyColorGroup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,6 +362,38 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
         self._valueOf(p),
     )
 
+  @overload(QPalette.ColorGroup, THIS)
+  def copyColorGroup(
+      self,
+      cg: QPalette.ColorGroup,
+      p: QQuickPaletteColorProvider,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QQuickPaletteColorProvider::copyColorGroup(QPalette::ColorGroup cg, const
+    QQuickPaletteColorProvider &p)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpalettecolorprovider.html#copyColorGroup
+
+    Parameters
+    ----------
+
+    cg : QPalette.ColorGroup
+      Passed on as its number.
+
+    p : QQuickPaletteColorProvider
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQuickPaletteColorProvider::copyColorGroup(QPalette::ColorGroup
+    #      cg, const QQuickPaletteColorProvider &p)
+    return self.uglySide.call(
+        'ritual_ZN26QQuickPaletteColorProvider14copyColorGroupEN8QPalette10'
+        'ColorGroupERKS_',
+        cg.value, self._addressOf(p),
+    )
+
   def reset(self) -> bool:
     """
     Calls Qt's 'bool QQuickPaletteColorProvider::reset()'.
@@ -454,18 +476,3 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN26QQuickPaletteColorProvider22ensureRequestedPaletteEv',
     )
-
-  @staticmethod
-  def copyColorGroup(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QQuickPaletteColorProvider::copyColorGroup(QPalette::ColorGroup cg, const
-    QQuickPaletteColorProvider &p)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPaletteColorProvider.copyColorGroup' has no cute function "
-        "yet. Qt's 'bool "
-        "QQuickPaletteColorProvider::copyColorGroup(QPalette::ColorGroup "
-        "cg, const QQuickPaletteColorProvider &p)': takes a type Python has "
-        "no way to hand over yet.")

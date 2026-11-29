@@ -62,23 +62,23 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QQmlJS::LoggerCategory> QQmlJSLogger::categories() const':
     gives a type Python has no way to take yet.
   - Qt's 'const QList<QQmlJS::LoggerCategory>
-    &QQmlJSLogger::builtinCategories()': gives a type Python has no way to
-    take yet.
+    &QQmlJSLogger::builtinCategories()': gives
+    'QList<QQmlJS::LoggerCategory>', which has no cute class yet.
   - Qt's 'QQmlJSLogger::~QQmlJSLogger()': the destructor: Python never
     removes a C++ QQmlJSLogger.
   - Qt's 'void QQmlJSLogger::log(const QString &message,
     QQmlJS::LoggerWarningId id, const QQmlJS::SourceLocation &srcLocation,
     bool showContext, bool showFileName, const
     std::optional<QQmlJSFixSuggestion> &suggestion, std::optional<quint32>
-    customLineForDisabling)': takes a type Python has no way to hand over
-    yet.
+    customLineForDisabling)': names 'std::optional<QQmlJSFixSuggestion>',
+    which has no cute class yet.
   - Qt's 'void QQmlJSLogger::processMessages(QSpan<const
     QQmlJS::DiagnosticMessage> messages, const QQmlJS::LoggerWarningId id,
     const QQmlJS::SourceLocation &sourceLocation)': takes a type Python has
     no way to hand over yet.
   - Qt's 'void QQmlJSLogger::ignoreWarnings(uint32_t line, const
-    QSet<QString> &categories)': takes a type Python has no way to hand over
-    yet.
+    QSet<QString> &categories)': names 'QSet<QString>', which has no cute
+    class yet.
   - Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool showContext, bool
     showFileName)': takes a type Python has no way to hand over yet.
 
@@ -838,14 +838,14 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   def builtinCategories(*__, **_) -> Never:
     """
     Qt's 'const QList<QQmlJS::LoggerCategory>
-    &QQmlJSLogger::builtinCategories()': gives a type Python has no way to
-    take yet.
+    &QQmlJSLogger::builtinCategories()': gives
+    'QList<QQmlJS::LoggerCategory>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLogger.builtinCategories' has no cute function yet. Qt's "
         "'const QList<QQmlJS::LoggerCategory> "
-        "&QQmlJSLogger::builtinCategories()': gives a type Python has no "
-        "way to take yet.")
+        "&QQmlJSLogger::builtinCategories()': gives "
+        "'QList<QQmlJS::LoggerCategory>', which has no cute class yet.")
 
   @staticmethod
   def categories(*__, **_) -> Never:
@@ -862,13 +862,13 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   def ignoreWarnings(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSLogger::ignoreWarnings(uint32_t line, const
-    QSet<QString> &categories)': takes a type Python has no way to hand over
-    yet.
+    QSet<QString> &categories)': names 'QSet<QString>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLogger.ignoreWarnings' has no cute function yet. Qt's 'void "
         "QQmlJSLogger::ignoreWarnings(uint32_t line, const QSet<QString> "
-        "&categories)': takes a type Python has no way to hand over yet.")
+        "&categories)': names 'QSet<QString>', which has no cute class yet.")
 
   @staticmethod
   def iterateAllMessages(*__, **_) -> Never:
@@ -899,8 +899,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
       QQmlJS::LoggerWarningId id, const QQmlJS::SourceLocation &srcLocation,
       bool showContext, bool showFileName, const
       std::optional<QQmlJSFixSuggestion> &suggestion, std::optional<quint32>
-      customLineForDisabling)': takes a type Python has no way to hand over
-      yet.
+      customLineForDisabling)': names 'std::optional<QQmlJSFixSuggestion>',
+      which has no cute class yet.
     - Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool showContext, bool
       showFileName)': takes a type Python has no way to hand over yet.
     """
@@ -910,9 +910,10 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
         "id, const QQmlJS::SourceLocation &srcLocation, bool showContext, "
         "bool showFileName, const std::optional<QQmlJSFixSuggestion> "
         "&suggestion, std::optional<quint32> customLineForDisabling)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QQmlJSLogger::log(Message &&diagMsg, bool showContext, bool "
-        "showFileName)': takes a type Python has no way to hand over yet.")
+        "names 'std::optional<QQmlJSFixSuggestion>', which has no cute "
+        "class yet. Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool "
+        "showContext, bool showFileName)': takes a type Python has no way "
+        "to hand over yet.")
 
   @staticmethod
   def processMessages(*__, **_) -> Never:

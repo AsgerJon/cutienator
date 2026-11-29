@@ -82,6 +82,12 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScopedScopeLevelCounter'
 
+  #  What C++ makes a QScopedScopeLevelCounter of, unasked, where a
+  #  QScopedScopeLevelCounter is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QScopedScopeLevelCounter is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QThreadData',)
+
   #  Qt's '~QScopedScopeLevelCounter()'. Naming it makes this a value class:
   #  Python owns every C++ QScopedScopeLevelCounter behind a cute one, and
   #  removes it by this ritual.

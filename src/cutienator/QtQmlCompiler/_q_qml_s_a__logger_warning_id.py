@@ -65,6 +65,12 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSA::LoggerWarningId'
 
+  #  What C++ makes a QQmlSA::LoggerWarningId of, unasked, where a
+  #  QQmlSA::LoggerWarningId is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQmlSA::LoggerWarningId is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QQmlSA::LoggerWarningId()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlSA::LoggerWarningId behind a cute one, and
   #  removes it by this ritual.

@@ -233,7 +233,7 @@ class QSpacerItem(QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, r: QRect) -> None:
     """
     Calls Qt's 'void QSpacerItem::setGeometry(const QRect &a0)'.
 
@@ -242,14 +242,14 @@ class QSpacerItem(QLayoutItem):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QSpacerItem::setGeometry(const QRect &a0)
     ritual = 'ritual_ZN11QSpacerItem11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSpacerItem11setGeometryERK5QRect'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(r))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

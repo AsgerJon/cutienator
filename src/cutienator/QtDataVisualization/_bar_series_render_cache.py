@@ -60,10 +60,10 @@ class BarSeriesRenderCache(SeriesRenderCache):
   - Qt's 'BarSeriesRenderCache::~BarSeriesRenderCache()': the destructor:
     Python removes its C++ BarSeriesRenderCache by it, and has no other use
     for it.
-  - Qt's 'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives a
-    type Python has no way to take yet.
+  - Qt's 'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives
+    'QList<QList<BarRenderItem>>', which has no cute class yet.
   - Qt's 'QList<BarRenderSliceItem> &BarSeriesRenderCache::sliceArray()':
-    gives a type Python has no way to take yet.
+    gives 'QList<BarRenderSliceItem>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -247,21 +247,21 @@ class BarSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def renderArray(*__, **_) -> Never:
     """
-    Qt's 'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives a
-    type Python has no way to take yet.
+    Qt's 'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives
+    'QList<QList<BarRenderItem>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'BarSeriesRenderCache.renderArray' has no cute function yet. Qt's "
-        "'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives a "
-        "type Python has no way to take yet.")
+        "'BarRenderItemArray &BarSeriesRenderCache::renderArray()': gives "
+        "'QList<QList<BarRenderItem>>', which has no cute class yet.")
 
   @staticmethod
   def sliceArray(*__, **_) -> Never:
     """
     Qt's 'QList<BarRenderSliceItem> &BarSeriesRenderCache::sliceArray()':
-    gives a type Python has no way to take yet.
+    gives 'QList<BarRenderSliceItem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'BarSeriesRenderCache.sliceArray' has no cute function yet. Qt's "
         "'QList<BarRenderSliceItem> &BarSeriesRenderCache::sliceArray()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<BarRenderSliceItem>', which has no cute class yet.")

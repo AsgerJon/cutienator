@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -48,14 +49,12 @@ class QWheelEvent(QSinglePointEvent):
   Every function of Qt's QWheelEvent that has a ritual and that Python can
   call so far, 11 names in all: 'clone', 'pixelDelta', 'angleDelta', 'phase',
   'inverted', 'isInverted', 'hasPixelDelta', 'isBeginEvent', 'isUpdateEvent',
-  'isEndEvent', 'source'. It can be made from Python, in 1 way; see
+  'isEndEvent', 'source'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QWheelEvent::QWheelEvent(const QWheelEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QWheelEvent &QWheelEvent::operator=(const QWheelEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QWheelEvent::~QWheelEvent()': the destructor: Python never removes
@@ -278,6 +277,26 @@ class QWheelEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QWheelEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QWheelEvent::QWheelEvent(const
+    QWheelEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwheelevent.html#QWheelEvent
+
+    Parameters
+    ----------
+
+    a0 : QWheelEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWheelEvent::QWheelEvent(const QWheelEvent &a0)
+    self._noteCreation(QWheelEvent, lambda: Rituals.call(
+        'ritual_ZN11QWheelEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QPointF, QPointF, QPoint, QPoint, Qt.MouseButtons,

@@ -367,8 +367,8 @@ class QQuickItemParticle(QQuickParticlePainter):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      n: Optional[QSGNode],
+      d: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickItemParticle::updatePaintNode(QSGNode *a0,
@@ -380,11 +380,11 @@ class QQuickItemParticle(QQuickParticlePainter):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    n : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    d : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -405,7 +405,7 @@ class QQuickItemParticle(QQuickParticlePainter):
           'ritual_own_ZN18QQuickItemParticle15updatePaintNodeEP7QSGNodePN10'
           'QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(n, 'QSGNode'), self._addressOf(d),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)

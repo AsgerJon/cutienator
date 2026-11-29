@@ -66,7 +66,8 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'CapsuleGeometry::~CapsuleGeometry()': the destructor: Python never
     removes a C++ CapsuleGeometry.
   - Qt's 'void CapsuleGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CapsuleGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'CapsuleGeometry::GeometryData
     CapsuleGeometry::generateCapsuleGeometry(bool enableNormals, bool
     enableUV, int longitudes, int latitudes, int rings, float height, float
@@ -76,7 +77,8 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     CapsuleGeometry::generateCapsuleGeometryAsync(QPromise<CapsuleGeometry::
     GeometryData> &promise, bool enableNormals, bool enableUV, int
     longitudes, int latitudes, int rings, float height, float diameter,
-    UVProfile uvProfile)': takes a type Python has no way to hand over yet.
+    UVProfile uvProfile)': names 'QPromise<CapsuleGeometry::GeometryData>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -696,7 +698,8 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
     CapsuleGeometry::generateCapsuleGeometryAsync(QPromise<CapsuleGeometry::
     GeometryData> &promise, bool enableNormals, bool enableUV, int
     longitudes, int latitudes, int rings, float height, float diameter,
-    UVProfile uvProfile)': takes a type Python has no way to hand over yet.
+    UVProfile uvProfile)': names 'QPromise<CapsuleGeometry::GeometryData>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'CapsuleGeometry.generateCapsuleGeometryAsync' has no cute "
@@ -704,16 +707,19 @@ class CapsuleGeometry(CuteMixin, metaclass=MetaCute):
         "CapsuleGeometry::generateCapsuleGeometryAsync(QPromise<CapsuleGeome"
         "try::GeometryData> &promise, bool enableNormals, bool enableUV, "
         "int longitudes, int latitudes, int rings, float height, float "
-        "diameter, UVProfile uvProfile)': takes a type Python has no way to "
-        "hand over yet.")
+        "diameter, UVProfile uvProfile)': names "
+        "'QPromise<CapsuleGeometry::GeometryData>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void CapsuleGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CapsuleGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'CapsuleGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void CapsuleGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'CapsuleGeometry::GeometryData', which has "
+        "no cute class yet.")

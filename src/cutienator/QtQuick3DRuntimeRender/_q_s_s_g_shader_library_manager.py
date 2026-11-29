@@ -42,10 +42,10 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderLibraryManager that has a ritual and that
-  Python can call so far, 6 names in all: 'getShaderCodeLibraryDirectory',
-  'setShaderSource', 'loadPregeneratedShaderInfo', 'getIncludeContents',
-  'getShaderSource', 'getShaderMetaData'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 7 names in all: 'getShaderCodeLibraryDirectory',
+  'setShaderSource', 'loadPregeneratedShaderInfo', 'resolveIncludeFiles',
+  'getIncludeContents', 'getShaderSource', 'getShaderMetaData'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +55,10 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQsbCollection::EntryMap
     QSSGShaderLibraryManager::getParticleShaderEntries() const': gives a type
     Python has no way to take yet.
-  - Qt's 'void QSSGShaderLibraryManager::resolveIncludeFiles(QByteArray
-    &theReadBuffer, const QByteArray &inMaterialInfoString)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool QSSGShaderLibraryManager::compare(const
     QSSGShaderDefaultMaterialKey &key1, const QSSGShaderDefaultMaterialKey
-    &key2)': takes a type Python has no way to hand over yet.
+    &key2)': names 'QSSGShaderDefaultMaterialKey', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -80,9 +78,9 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGShaderLibraryManager.
   - Each name of Qt's QSSGShaderLibraryManager that has no cute function yet,
-    'compare', 'getParticleShaderEntries', 'resolveIncludeFiles',
-    'setShaderCodeLibraryVersion', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'compare', 'getParticleShaderEntries', 'setShaderCodeLibraryVersion',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +238,38 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QSSGShaderLibraryManager26loadPregeneratedShaderInfoEv',
     )
 
+  @overload(QByteArray, QByteArray)
+  def resolveIncludeFiles(
+      self,
+      theReadBuffer: QByteArray,
+      inMaterialInfoString: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGShaderLibraryManager::resolveIncludeFiles(QByteArray
+    &theReadBuffer, const QByteArray &inMaterialInfoString)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderlibrarymanager.html#resolveIncludeFiles
+
+    Parameters
+    ----------
+
+    theReadBuffer : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inMaterialInfoString : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QSSGShaderLibraryManager::resolveIncludeFiles(QByteArray
+    #      &theReadBuffer, const QByteArray &inMaterialInfoString)
+    self.uglySide.call(
+        'ritual_ZN24QSSGShaderLibraryManager19resolveIncludeFilesER10QByteA'
+        'rrayRKS0_',
+        self._addressOf(theReadBuffer), self._valueOf(inMaterialInfoString),
+    )
+
   @overload(QByteArray)
   def getIncludeContents(self, inShaderPathKey: QByteArray) -> QByteArray:
     """
@@ -358,14 +388,15 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QSSGShaderLibraryManager::compare(const
     QSSGShaderDefaultMaterialKey &key1, const QSSGShaderDefaultMaterialKey
-    &key2)': takes a type Python has no way to hand over yet.
+    &key2)': names 'QSSGShaderDefaultMaterialKey', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGShaderLibraryManager.compare' has no cute function yet. Qt's "
         "'bool QSSGShaderLibraryManager::compare(const "
         "QSSGShaderDefaultMaterialKey &key1, const "
-        "QSSGShaderDefaultMaterialKey &key2)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGShaderDefaultMaterialKey &key2)': names "
+        "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
 
   @staticmethod
   def getParticleShaderEntries(*__, **_) -> Never:
@@ -379,20 +410,6 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
         "function yet. Qt's 'QQsbCollection::EntryMap "
         "QSSGShaderLibraryManager::getParticleShaderEntries() const': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def resolveIncludeFiles(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGShaderLibraryManager::resolveIncludeFiles(QByteArray
-    &theReadBuffer, const QByteArray &inMaterialInfoString)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderLibraryManager.resolveIncludeFiles' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGShaderLibraryManager::resolveIncludeFiles(QByteArray "
-        "&theReadBuffer, const QByteArray &inMaterialInfoString)': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def setShaderCodeLibraryVersion(*__, **_) -> Never:

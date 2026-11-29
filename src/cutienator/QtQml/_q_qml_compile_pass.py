@@ -83,6 +83,12 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlCompilePass'
 
+  #  What C++ makes a QQmlCompilePass of, unasked, where a QQmlCompilePass is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlCompilePass is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlTypeCompiler',)
+
   #  Qt's '~QQmlCompilePass()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlCompilePass behind a cute one, and removes it by this
   #  ritual.

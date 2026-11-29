@@ -68,7 +68,8 @@ class QQuick3DProfiler(QObject):
     never removes a C++ QQuick3DProfiler.
   - Qt's 'void QQuick3DProfiler::dataReady(const
     QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
-    &eventData)': takes a type Python has no way to hand over yet.
+    &eventData)': names 'QVector<QQuick3DProfilerData>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -228,6 +229,12 @@ class QQuick3DProfiler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DProfiler'
+
+  #  What C++ makes a QQuick3DProfiler of, unasked, where a QQuick3DProfiler
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuick3DProfiler is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuick3DProfiler Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -423,13 +430,14 @@ class QQuick3DProfiler(QObject):
     """
     Qt's 'void QQuick3DProfiler::dataReady(const
     QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
-    &eventData)': takes a type Python has no way to hand over yet.
+    &eventData)': names 'QVector<QQuick3DProfilerData>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQuick3DProfiler.dataReady' has no cute function yet. Qt's 'void "
         "QQuick3DProfiler::dataReady(const QVector<QQuick3DProfilerData> "
-        "&data, const QHash<int, QByteArray> &eventData)': takes a type "
-        "Python has no way to hand over yet.")
+        "&data, const QHash<int, QByteArray> &eventData)': names "
+        "'QVector<QQuick3DProfilerData>', which has no cute class yet.")
 
   @staticmethod
   def recordSceneGraphTimestamp(*__, **_) -> Never:

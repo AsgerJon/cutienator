@@ -262,7 +262,7 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: DocumentEdit) -> None:
+  def __init__(self, other: DocumentEdit) -> None:
     """
     Notes what was given, for Qt's 'QQmlSA::DocumentEdit::DocumentEdit(const
     DocumentEdit &a0)', which is called at the first use.
@@ -273,13 +273,13 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : DocumentEdit
+    other : DocumentEdit
       Passed on as a value: Qt reads the C++ QQmlSA::DocumentEdit, which
       stays Python's own.
     """
     #  QQmlSA::DocumentEdit::DocumentEdit(const DocumentEdit &a0)
     self._noteCreation(DocumentEdit, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

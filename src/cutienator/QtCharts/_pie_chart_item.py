@@ -332,9 +332,9 @@ class PieChartItem(ChartItem):
   @overload(NoneType, NoneType, NoneType)
   def paint(
       self,
-      a0: Optional[QPainter],
-      a1: Optional[QStyleOptionGraphicsItem],
-      a2: Optional[QWidget],
+      painter: Optional[QPainter],
+      option: Optional[QStyleOptionGraphicsItem],
+      widget: Optional[QWidget],
   ) -> None:
     """
     Calls Qt's 'void PieChartItem::paint(QPainter *a0, const
@@ -345,15 +345,15 @@ class PieChartItem(ChartItem):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QStyleOptionGraphicsItem]
+    option : Optional[QStyleOptionGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -368,7 +368,8 @@ class PieChartItem(ChartItem):
           'hicsItemP7QWidget')
     self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._addressOf(a1), self._addressOf(a2),
+        self._addressOf(painter), self._addressOf(option),
+        self._addressOf(widget),
     )
 
   @overload(QGraphicsSceneHoverEvent)

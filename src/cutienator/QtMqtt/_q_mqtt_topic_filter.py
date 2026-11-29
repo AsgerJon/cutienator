@@ -16,8 +16,6 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QLatin1String
   from . import QMqttTopicName
 else:
@@ -41,7 +39,7 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMqttTopicFilter that has a ritual and that Python
-  can call so far, 8 names in all: 'filter', 'setFilter',
+  can call so far, 9 names in all: 'swap', 'filter', 'setFilter',
   'sharedSubscriptionName', 'isValid', 'match', '__eq__', '__ne__', '__lt__'.
   It can be made from Python, in 3 ways; see '__init__'.
 
@@ -55,8 +53,6 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QMqttTopicFilter &QMqttTopicFilter::operator=(QMqttTopicFilter
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMqttTopicFilter::swap(QMqttTopicFilter &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -70,9 +66,6 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMqttTopicFilter back gives a copy the ritual made
     for Python, in a new cute QMqttTopicFilter.
-  - Each name of Qt's QMqttTopicFilter that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QMqttTopicFilter, each a class in here as in
@@ -101,6 +94,12 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMqttTopicFilter'
+
+  #  What C++ makes a QMqttTopicFilter of, unasked, where a QMqttTopicFilter
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMqttTopicFilter is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str', 'QLatin1String',)
 
   #  Qt's '~QMqttTopicFilter()'. Naming it makes this a value class: Python
   #  owns every C++ QMqttTopicFilter behind a cute one, and removes it by
@@ -405,13 +404,21 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QMqttTopicFilter) -> None:
     """
-    Qt's 'void QMqttTopicFilter::swap(QMqttTopicFilter &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QMqttTopicFilter::swap(QMqttTopicFilter &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmqtttopicfilter.html#swap
+
+    Parameters
+    ----------
+
+    other : QMqttTopicFilter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QMqttTopicFilter.swap' has no cute function yet. Qt's 'void "
-        "QMqttTopicFilter::swap(QMqttTopicFilter &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QMqttTopicFilter::swap(QMqttTopicFilter &other)
+    self.uglySide.call(
+        'ritual_ZN16QMqttTopicFilter4swapERS_', self._addressOf(other),
+    )

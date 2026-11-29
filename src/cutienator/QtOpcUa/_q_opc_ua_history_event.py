@@ -41,9 +41,9 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaHistoryEvent that has a ritual and that Python
-  can call so far, 8 names in all: 'statusCode', 'setStatusCode', 'count',
-  'addEvent', 'nodeId', 'setNodeId', '__eq__', '__ne__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  can call so far, 9 names in all: 'swap', 'statusCode', 'setStatusCode',
+  'count', 'addEvent', 'nodeId', 'setNodeId', '__eq__', '__ne__'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QOpcUaHistoryEvent::~QOpcUaHistoryEvent()': the destructor: Python
     removes its C++ QOpcUaHistoryEvent by it, and has no other use for it.
-  - Qt's 'void QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QList<QVariantList> QOpcUaHistoryEvent::events() const': gives a
     type Python has no way to take yet.
 
@@ -76,8 +74,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaHistoryEvent back gives a copy the ritual made
     for Python, in a new cute QOpcUaHistoryEvent.
   - Each name of Qt's QOpcUaHistoryEvent that has no cute function yet,
-    'events', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'events', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,6 +348,25 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaHistoryEvent) -> None:
+    """
+    Calls Qt's 'void QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuahistoryevent.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaHistoryEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)
+    self.uglySide.call(
+        'ritual_ZN18QOpcUaHistoryEvent4swapERS_', self._addressOf(other),
+    )
+
   @overload(QList[QVariant])
   def addEvent(self, value: QList[QVariant]) -> None:
     """
@@ -382,17 +399,6 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
         "'QOpcUaHistoryEvent.events' has no cute function yet. Qt's "
         "'QList<QVariantList> QOpcUaHistoryEvent::events() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaHistoryEvent.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QOpcUaHistoryEvent>': the list of QOpcUaHistoryEvent, which

@@ -162,7 +162,7 @@ class QCompletionModel(QAbstractProxyModel):
     return self.uglySide.call('ritual_ZNK16QCompletionModel10currentRowEv')
 
   @overload(bool)
-  def currentIndex(self, a0: bool) -> QModelIndex:
+  def currentIndex(self, sourceIndex: bool) -> QModelIndex:
     """
     Calls Qt's 'QModelIndex QCompletionModel::currentIndex(bool a0) const'.
 
@@ -171,7 +171,7 @@ class QCompletionModel(QAbstractProxyModel):
     Parameters
     ----------
 
-    a0 : bool
+    sourceIndex : bool
       Passed on as it is.
 
     Returns
@@ -182,7 +182,7 @@ class QCompletionModel(QAbstractProxyModel):
     """
     #  QModelIndex QCompletionModel::currentIndex(bool a0) const
     address = self.uglySide.call(
-        'ritual_ZNK16QCompletionModel12currentIndexEb', a0,
+        'ritual_ZNK16QCompletionModel12currentIndexEb', sourceIndex,
     )
     from ..QtCore import QModelIndex
     return QModelIndex._cuteOwning(address)
@@ -193,7 +193,7 @@ class QCompletionModel(QAbstractProxyModel):
       self,
       row: int,
       column: int,
-      a2: Optional[QModelIndex] = None,
+      parent: Optional[QModelIndex] = None,
   ) -> QModelIndex:
     """
     Calls Qt's 'QModelIndex QCompletionModel::index(int row, int column,
@@ -210,7 +210,7 @@ class QCompletionModel(QAbstractProxyModel):
     column : int
       Passed on as it is.
 
-    a2 : Optional[QModelIndex]
+    parent : Optional[QModelIndex]
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
@@ -223,13 +223,13 @@ class QCompletionModel(QAbstractProxyModel):
     """
     #  QModelIndex QCompletionModel::index(int row, int column, const
     #      QModelIndex &a2) const
-    if a2 is None:
+    if parent is None:
       from ..QtCore import QModelIndex
-      a2 = QModelIndex()
+      parent = QModelIndex()
     ritual = 'ritual_ZNK16QCompletionModel5indexEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QCompletionModel5indexEiiRK11QModelIndex'
-    address = self.uglySide.call(ritual, row, column, self._valueOf(a2))
+    address = self.uglySide.call(ritual, row, column, self._valueOf(parent))
     from ..QtCore import QModelIndex
     return QModelIndex._cuteOwning(address)
 
@@ -315,7 +315,7 @@ class QCompletionModel(QAbstractProxyModel):
 
   @overload()
   @overload(QModelIndex)
-  def parent(self, a0: Optional[QModelIndex] = None) -> QModelIndex:
+  def parent(self, child: Optional[QModelIndex] = None) -> QModelIndex:
     """
     Calls Qt's 'QModelIndex QCompletionModel::parent(const QModelIndex &a0)
     const'.
@@ -325,7 +325,7 @@ class QCompletionModel(QAbstractProxyModel):
     Parameters
     ----------
 
-    a0 : Optional[QModelIndex]
+    child : Optional[QModelIndex]
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
@@ -337,13 +337,13 @@ class QCompletionModel(QAbstractProxyModel):
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
     #  QModelIndex QCompletionModel::parent(const QModelIndex &a0) const
-    if a0 is None:
+    if child is None:
       from ..QtCore import QModelIndex
-      a0 = QModelIndex()
+      child = QModelIndex()
     ritual = 'ritual_ZNK16QCompletionModel6parentERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QCompletionModel6parentERK11QModelIndex'
-    address = self.uglySide.call(ritual, self._valueOf(a0))
+    address = self.uglySide.call(ritual, self._valueOf(child))
     from ..QtCore import QModelIndex
     return QModelIndex._cuteOwning(address)
 
@@ -449,7 +449,7 @@ class QCompletionModel(QAbstractProxyModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setFiltered(self, a0: bool) -> None:
+  def setFiltered(self, filtered: bool) -> None:
     """
     Calls Qt's 'void QCompletionModel::setFiltered(bool a0)'.
 
@@ -458,11 +458,13 @@ class QCompletionModel(QAbstractProxyModel):
     Parameters
     ----------
 
-    a0 : bool
+    filtered : bool
       Passed on as it is.
     """
     #  void QCompletionModel::setFiltered(bool a0)
-    self.uglySide.call('ritual_ZN16QCompletionModel11setFilteredEb', a0)
+    self.uglySide.call(
+        'ritual_ZN16QCompletionModel11setFilteredEb', filtered,
+    )
 
   @overload(int)
   def setCurrentRow(self, row: int) -> bool:

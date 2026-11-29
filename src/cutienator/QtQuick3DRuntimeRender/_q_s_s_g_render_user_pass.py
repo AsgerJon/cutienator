@@ -17,12 +17,17 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QSSGRenderContextInterface
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
 
 
 class QSSGRenderUserPass(QSSGRenderGraphObject):
@@ -37,18 +42,15 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderUserPass that has a ritual and that Python
-  can call so far, 6 names in all: 'isDirty', 'markDirty', 'clearDirty',
-  'isReady', 'setDependencyIndex', 'resetCommands'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'isDirty', 'markDirty', 'clearDirty',
+  'isReady', 'finalizeShaders', 'setDependencyIndex', 'resetCommands'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderUserPass::~QSSGRenderUserPass()': the destructor: Python
     never removes a C++ QSSGRenderUserPass.
-  - Qt's 'void QSSGRenderUserPass::finalizeShaders(const
-    QSSGRenderContextInterface &ctx)': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -61,9 +63,6 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderUserPass.
-  - Each name of Qt's QSSGRenderUserPass that has no cute function yet,
-    'finalizeShaders', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderUserPass, each a class in here as
@@ -278,6 +277,30 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
         flag.value,
     )
 
+  @overload(QSSGRenderContextInterface)
+  def finalizeShaders(self, ctx: QSSGRenderContextInterface) -> None:
+    """
+    Calls Qt's 'void QSSGRenderUserPass::finalizeShaders(const
+    QSSGRenderContextInterface &ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderuserpass.html#finalizeShaders
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderUserPass::finalizeShaders(const
+    #      QSSGRenderContextInterface &ctx)
+    self.uglySide.call(
+        'ritual_ZN18QSSGRenderUserPass15finalizeShadersERK26QSSGRenderConte'
+        'xtInterface',
+        self._addressOf(ctx),
+    )
+
   def resetCommands(self) -> None:
     """
     Calls Qt's 'void QSSGRenderUserPass::resetCommands()'.
@@ -287,16 +310,3 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
     """
     #  void QSSGRenderUserPass::resetCommands()
     self.uglySide.call('ritual_ZN18QSSGRenderUserPass13resetCommandsEv')
-
-  @staticmethod
-  def finalizeShaders(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderUserPass::finalizeShaders(const
-    QSSGRenderContextInterface &ctx)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderUserPass.finalizeShaders' has no cute function yet. "
-        "Qt's 'void QSSGRenderUserPass::finalizeShaders(const "
-        "QSSGRenderContextInterface &ctx)': takes a type Python has no way "
-        "to hand over yet.")

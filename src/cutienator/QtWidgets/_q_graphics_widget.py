@@ -7,6 +7,7 @@ QGraphicsWidget binding of the Qt C++
 #  QtWidgets/qgraphicswidget.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..QtCore import Qt, QList
 from . import QGraphicsItem, QGraphicsLayoutItem, QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QMarginsF, QMetaObject, QPointF, QRectF
   from ..QtCore import QSizeF, QVariant
@@ -42,6 +43,7 @@ else:
   QGraphicsSceneHoverEvent = WAIT['QGraphicsSceneHoverEvent']
   QGraphicsSceneMoveEvent = WAIT['QGraphicsSceneMoveEvent']
   QGraphicsSceneResizeEvent = WAIT['QGraphicsSceneResizeEvent']
+  QGraphicsWidgetPrivate = WAIT['QGraphicsWidgetPrivate']
   QHideEvent = WAIT['QHideEvent']
   QKeySequence = WAIT['QKeySequence']
   QMarginsF = WAIT['QMarginsF']
@@ -76,27 +78,27 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
   -----------
 
   Every function of Qt's QGraphicsWidget that has a ritual and that Python
-  can call so far, 81 names in all: 'metaObject', 'tr', 'layout',
+  can call so far, 83 names in all: 'metaObject', 'tr', 'layout',
   'setLayout', 'adjustSize', 'layoutDirection', 'setLayoutDirection',
   'unsetLayoutDirection', 'style', 'setStyle', 'font', 'setFont', 'palette',
   'setPalette', 'autoFillBackground', 'setAutoFillBackground', 'resize',
-  'size', 'setGeometry', 'rect', 'setContentsMargins',
-  'setWindowFrameMargins', 'unsetWindowFrameMargins', 'windowFrameGeometry',
-  'windowFrameRect', 'windowFlags', 'windowType', 'setWindowFlags',
-  'isActiveWindow', 'setWindowTitle', 'windowTitle', 'focusPolicy',
-  'setFocusPolicy', 'setTabOrder', 'focusWidget', 'grabShortcut',
-  'releaseShortcut', 'setShortcutEnabled', 'setShortcutAutoRepeat',
-  'addAction', 'addActions', 'insertActions', 'insertAction', 'removeAction',
-  'actions', 'setAttribute', 'testAttribute', 'type', 'paint',
-  'paintWindowFrame', 'boundingRect', 'shape', 'geometryChanged',
-  'layoutChanged', 'close', 'initStyleOption', 'sizeHint', 'updateGeometry',
-  'itemChange', 'propertyChange', 'sceneEvent', 'windowFrameEvent',
-  'windowFrameSectionAt', 'event', 'changeEvent', 'closeEvent',
-  'focusInEvent', 'focusNextPrevChild', 'focusOutEvent', 'hideEvent',
-  'moveEvent', 'polishEvent', 'resizeEvent', 'showEvent', 'hoverMoveEvent',
-  'hoverLeaveEvent', 'grabMouseEvent', 'ungrabMouseEvent',
+  'size', 'setGeometry', 'rect', 'setContentsMargins', 'getContentsMargins',
+  'setWindowFrameMargins', 'getWindowFrameMargins',
+  'unsetWindowFrameMargins', 'windowFrameGeometry', 'windowFrameRect',
+  'windowFlags', 'windowType', 'setWindowFlags', 'isActiveWindow',
+  'setWindowTitle', 'windowTitle', 'focusPolicy', 'setFocusPolicy',
+  'setTabOrder', 'focusWidget', 'grabShortcut', 'releaseShortcut',
+  'setShortcutEnabled', 'setShortcutAutoRepeat', 'addAction', 'addActions',
+  'insertActions', 'insertAction', 'removeAction', 'actions', 'setAttribute',
+  'testAttribute', 'type', 'paint', 'paintWindowFrame', 'boundingRect',
+  'shape', 'geometryChanged', 'layoutChanged', 'close', 'initStyleOption',
+  'sizeHint', 'updateGeometry', 'itemChange', 'propertyChange', 'sceneEvent',
+  'windowFrameEvent', 'windowFrameSectionAt', 'event', 'changeEvent',
+  'closeEvent', 'focusInEvent', 'focusNextPrevChild', 'focusOutEvent',
+  'hideEvent', 'moveEvent', 'polishEvent', 'resizeEvent', 'showEvent',
+  'hoverMoveEvent', 'hoverLeaveEvent', 'grabMouseEvent', 'ungrabMouseEvent',
   'grabKeyboardEvent', 'ungrabKeyboardEvent', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,15 +109,6 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsWidget::~QGraphicsWidget()': the destructor: Python never
     removes a C++ QGraphicsWidget.
-  - Qt's 'void QGraphicsWidget::getContentsMargins(qreal *left, qreal *top,
-    qreal *right, qreal *bottom) const': takes a number to change where it
-    is.
-  - Qt's 'void QGraphicsWidget::getWindowFrameMargins(qreal *left, qreal
-    *top, qreal *right, qreal *bottom) const': takes a number to change where
-    it is.
-  - Qt's 'QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
-    QGraphicsItem *parent, Qt::WindowFlags wFlags)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QGraphicsWidgetPrivate *QGraphicsWidget::d_func() const':
     takes in Python what 'QGraphicsWidgetPrivate *QGraphicsWidget::d_func()'
     takes.
@@ -139,9 +132,6 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
   - Qt tells when it has removed the C++ QGraphicsWidget. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGraphicsWidget that has no cute function yet,
-    'getWindowFrameMargins', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +230,12 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
       'QGraphicsLayoutItem':
           'ritual_cast_QGraphicsWidget_QGraphicsLayoutItem',
   }
+
+  #  What C++ makes a QGraphicsWidget of, unasked, where a QGraphicsWidget is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGraphicsWidget is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem',)
 
   #  A C++ QGraphicsWidget Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1329,6 +1325,49 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
         self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
     ))
 
+  @overload(QGraphicsWidgetPrivate, QGraphicsItem)
+  @overload(QGraphicsWidgetPrivate, NoneType)
+  @overload(QGraphicsWidgetPrivate, QGraphicsItem, Qt.WindowFlags)
+  @overload(QGraphicsWidgetPrivate, NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      dd: QGraphicsWidgetPrivate,
+      parent: Optional[QGraphicsItem],
+      wFlags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
+    QGraphicsItem *parent, Qt::WindowFlags wFlags)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicswidget.html#QGraphicsWidget
+
+    Parameters
+    ----------
+
+    dd : QGraphicsWidgetPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    wFlags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+    """
+    #  QGraphicsWidget::QGraphicsWidget(QGraphicsWidgetPrivate &a0,
+    #      QGraphicsItem *parent, Qt::WindowFlags wFlags)
+    self._noteCreation(QGraphicsWidget, lambda: Rituals.call(
+        'ritual_ZN15QGraphicsWidgetC1ER22QGraphicsWidgetPrivateP13QGraphics'
+        'Item6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
+        wFlags.value,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1405,6 +1444,60 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     """
     #  void QGraphicsWidget::resize(qreal w, qreal h)
     self.uglySide.call('ritual_ZN15QGraphicsWidget6resizeEdd', w, h)
+
+  def getContentsMargins(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QGraphicsWidget::getContentsMargins(qreal *left, qreal
+    *top, qreal *right, qreal *bottom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicswidget.html#getContentsMargins
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QGraphicsWidget::getContentsMargins(qreal *left, qreal *top,
+    #      qreal *right, qreal *bottom) const
+    left = ctypes.c_double()
+    top = ctypes.c_double()
+    right = ctypes.c_double()
+    bottom = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK15QGraphicsWidget18getContentsMarginsEPdS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
+
+  def getWindowFrameMargins(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QGraphicsWidget::getWindowFrameMargins(qreal *left,
+    qreal *top, qreal *right, qreal *bottom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicswidget.html#getWindowFrameMargins
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QGraphicsWidget::getWindowFrameMargins(qreal *left, qreal *top,
+    #      qreal *right, qreal *bottom) const
+    left = ctypes.c_double()
+    top = ctypes.c_double()
+    right = ctypes.c_double()
+    bottom = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK15QGraphicsWidget21getWindowFrameMarginsEPdS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
 
   def unsetWindowFrameMargins(self) -> None:
     """
@@ -2285,16 +2378,3 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     address = self.uglySide.call('ritual_ZN15QGraphicsWidget6d_funcEv')
     from . import QGraphicsWidgetPrivate
     return QGraphicsWidgetPrivate._cuteAt(address)
-
-  @staticmethod
-  def getWindowFrameMargins(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsWidget::getWindowFrameMargins(qreal *left, qreal
-    *top, qreal *right, qreal *bottom) const': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsWidget.getWindowFrameMargins' has no cute function yet. "
-        "Qt's 'void QGraphicsWidget::getWindowFrameMargins(qreal *left, "
-        "qreal *top, qreal *right, qreal *bottom) const': takes a number to "
-        "change where it is.")

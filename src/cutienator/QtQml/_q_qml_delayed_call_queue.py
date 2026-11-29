@@ -65,7 +65,8 @@ class QQmlDelayedCallQueue(QObject):
     Python never removes a C++ QQmlDelayedCallQueue.
   - Qt's 'void QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall
     &dfc, QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDelayedCallQueue::DelayedFunctionCall', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -270,11 +271,13 @@ class QQmlDelayedCallQueue(QObject):
     """
     Qt's 'void QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall
     &dfc, QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine *engine)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDelayedCallQueue::DelayedFunctionCall', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlDelayedCallQueue.storeAnyArguments' has no cute function yet. "
         "Qt's 'void "
         "QQmlDelayedCallQueue::storeAnyArguments(DelayedFunctionCall &dfc, "
         "QQmlV4FunctionPtr args, int offset, QV4::ExecutionEngine "
-        "*engine)': takes a type Python has no way to hand over yet.")
+        "*engine)': names 'QQmlDelayedCallQueue::DelayedFunctionCall', "
+        "which has no cute class yet.")

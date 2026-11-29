@@ -50,8 +50,8 @@ class LoadGeometryJob(Qt3DCore.QAspectJob):
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::LoadGeometryJob::LoadGeometryJob(const
-    HGeometryRenderer &handle)': takes a type Python has no way to hand over
-    yet.
+    HGeometryRenderer &handle)': names
+    'Qt3DRender::Render::HGeometryRenderer', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::LoadGeometryJob::~LoadGeometryJob()': the
     destructor: Python never removes a C++
     Qt3DRender::Render::LoadGeometryJob.
@@ -156,15 +156,16 @@ class LoadGeometryJob(Qt3DCore.QAspectJob):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DRender::Render::LoadGeometryJob::LoadGeometryJob(const
-    HGeometryRenderer &handle)': takes a type Python has no way to hand over
-    yet.
+    HGeometryRenderer &handle)': names
+    'Qt3DRender::Render::HGeometryRenderer', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.LoadGeometryJob.__init__' has no cute function "
         "yet. Qt's "
         "'Qt3DRender::Render::LoadGeometryJob::LoadGeometryJob(const "
-        "HGeometryRenderer &handle)': takes a type Python has no way to "
-        "hand over yet.")
+        "HGeometryRenderer &handle)': names "
+        "'Qt3DRender::Render::HGeometryRenderer', which has no cute class "
+        "yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

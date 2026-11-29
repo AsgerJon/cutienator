@@ -13,6 +13,7 @@ qdesigner_internal::SignatureModel binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -45,9 +46,9 @@ class SignatureModel(QStandardItemModel):
   -----------
 
   Every function of Qt's qdesigner_internal::SignatureModel that has a ritual
-  and that Python can call so far, 2 names in all: 'metaObject', 'setData'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  and that Python can call so far, 3 names in all: 'metaObject', 'setData',
+  'checkSignature'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,6 @@ class SignatureModel(QStandardItemModel):
   - Qt's 'int
     qdesigner_internal::SignatureModel::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void qdesigner_internal::SignatureModel::checkSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -81,7 +80,7 @@ class SignatureModel(QStandardItemModel):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::SignatureModel that has no cute
-    function yet, '__init__', 'checkSignature', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -228,14 +227,33 @@ class SignatureModel(QStandardItemModel):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def checkSignature(*__, **_) -> Never:
+  @overload(str)
+  def checkSignature(self, signature: str) -> bool:
     """
-    Qt's 'void qdesigner_internal::SignatureModel::checkSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
+    Calls Qt's 'void qdesigner_internal::SignatureModel::checkSignature(const
+    QString &signature, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signaturemodel.html
+
+    Parameters
+    ----------
+
+    signature : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignatureModel.checkSignature' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::SignatureModel::checkSignature(const QString "
-        "&signature, bool *ok)': takes a number to change where it is.")
+    #  void qdesigner_internal::SignatureModel::checkSignature(const QString
+    #      &signature, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14SignatureModel14checkSignatureERK7Q'
+        'StringPb',
+        signature, ctypes.addressof(ok),
+    )
+    return ok.value

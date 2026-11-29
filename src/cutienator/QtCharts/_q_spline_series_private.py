@@ -23,7 +23,7 @@ from . import QChart, QLineSeriesPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QSplineSeries
 else:
@@ -31,6 +31,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   ChartTheme = WAIT['ChartTheme']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QSplineSeries = WAIT['QtCharts:QSplineSeries']
 
@@ -51,9 +52,9 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
   -----------
 
   Every function of Qt's QSplineSeriesPrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'initializeTheme', 'initializeGraphics', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'initializeTheme', 'initializeGraphics', 'initializeAnimations', 'q_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,6 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
     Qt's own inner workings.
   - Qt's 'int QSplineSeriesPrivate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    QSplineSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QSplineSeries *QSplineSeriesPrivate::q_func() const': takes
     in Python what 'QSplineSeries *QSplineSeriesPrivate::q_func()' takes.
 
@@ -144,6 +141,12 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSplineSeriesPrivate'
+
+  #  What C++ makes a QSplineSeriesPrivate of, unasked, where a
+  #  QSplineSeriesPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSplineSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSplineSeries',)
 
   #  Fallback Variables
 
@@ -304,6 +307,42 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
           'ritual_own_ZN20QSplineSeriesPrivate18initializeGraphicsEP13QGrap'
           'hicsItem')
     self.uglySide.call(ritual, self._addressOf(parent, 'QGraphicsItem'))
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSplineSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsplineseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSplineSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN20QSplineSeriesPrivate20initializeAnimationsE6QFlagsIN6QC'
+        'hart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   def q_func(self) -> Optional[QSplineSeries]:
     """

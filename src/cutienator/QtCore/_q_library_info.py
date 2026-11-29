@@ -7,6 +7,7 @@ QLibraryInfo binding of the Qt C++
 #  QtCore/qlibraryinfo.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -108,7 +109,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLibraryInfo::build()
     chars = Rituals.call('ritual_ZN12QLibraryInfo5buildEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def isDebugBuild() -> bool:

@@ -164,7 +164,7 @@ class QSGVisitableNode(QSGGeometryNode):
 
   @overload(QSGNodeVisitorEx)
   @overload(NoneType)
-  def accept(self, a0: Optional[QSGNodeVisitorEx]) -> None:
+  def accept(self, action: Optional[QSGNodeVisitorEx]) -> None:
     """
     Calls Qt's 'void QSGVisitableNode::accept(QSGNodeVisitorEx *a0)'.
 
@@ -173,7 +173,7 @@ class QSGVisitableNode(QSGGeometryNode):
     Parameters
     ----------
 
-    a0 : Optional[QSGNodeVisitorEx]
+    action : Optional[QSGNodeVisitorEx]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -181,5 +181,5 @@ class QSGVisitableNode(QSGGeometryNode):
     self._callAs(
         'QSGVisitableNode',
         'ritual_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx',
-        self._addressOf(a0),
+        self._addressOf(action),
     )

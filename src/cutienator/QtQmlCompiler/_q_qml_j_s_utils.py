@@ -61,22 +61,22 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'std::optional<QQmlJSMetaProperty>
     QQmlJSUtils::changeHandlerProperty(const QQmlJSScope::ConstPtr &scope,
-    QStringView signalName)': takes a type Python has no way to hand over
-    yet.
+    QStringView signalName)': names 'QQmlJSScope::ConstPtr', which has no
+    cute class yet.
   - Qt's 'std::optional<QQmlJSMetaProperty>
     QQmlJSUtils::propertyFromChangedHandler(const QQmlJSScope::ConstPtr
-    &scope, QStringView changedHandler)': takes a type Python has no way to
-    hand over yet.
+    &scope, QStringView changedHandler)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'bool QQmlJSUtils::hasCompositeBase(const QQmlJSScope::ConstPtr
-    &scope)': takes a type Python has no way to hand over yet.
+    &scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSTypeResolver
     *typeResolver, const QQmlJSMetaProperty &property, const
     QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor &visitor)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSScopesById
     &idScopes, const QQmlJSMetaProperty &property, const
     QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor &visitor)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'std::optional<QQmlJSFixSuggestion> QQmlJSUtils::didYouMean(const
     QString &userInput, QStringList candidates, const QString &filename,
     const QQmlJS::SourceLocation &location)': gives a type Python has no way
@@ -88,10 +88,10 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   - Qt's 'QStringList QQmlJSUtils::cleanPaths(QStringList &&paths)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QString QQmlJSUtils::getScopeName(const QQmlJSScope::ConstPtr
-    &scope, QQmlJSScope::ScopeType type)': takes a type Python has no way to
-    hand over yet.
+    &scope, QQmlJSScope::ScopeType type)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QString QQmlJSUtils::fileSelectorFor(const QQmlJSScope::ConstPtr
-    &scope1)': takes a type Python has no way to hand over yet.
+    &scope1)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSUtils::~QQmlJSUtils()': the destructor: Python removes its
     C++ QQmlJSUtils by it, and has no other use for it.
 
@@ -589,15 +589,15 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'std::optional<QQmlJSMetaProperty>
     QQmlJSUtils::changeHandlerProperty(const QQmlJSScope::ConstPtr &scope,
-    QStringView signalName)': takes a type Python has no way to hand over
-    yet.
+    QStringView signalName)': names 'QQmlJSScope::ConstPtr', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.changeHandlerProperty' has no cute function yet. Qt's "
         "'std::optional<QQmlJSMetaProperty> "
         "QQmlJSUtils::changeHandlerProperty(const QQmlJSScope::ConstPtr "
-        "&scope, QStringView signalName)': takes a type Python has no way "
-        "to hand over yet.")
+        "&scope, QStringView signalName)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def cleanPaths(*__, **_) -> Never:
@@ -651,51 +651,53 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
   def fileSelectorFor(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSUtils::fileSelectorFor(const QQmlJSScope::ConstPtr
-    &scope1)': takes a type Python has no way to hand over yet.
+    &scope1)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.fileSelectorFor' has no cute function yet. Qt's "
         "'QString QQmlJSUtils::fileSelectorFor(const QQmlJSScope::ConstPtr "
-        "&scope1)': takes a type Python has no way to hand over yet.")
+        "&scope1)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def getScopeName(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSUtils::getScopeName(const QQmlJSScope::ConstPtr
-    &scope, QQmlJSScope::ScopeType type)': takes a type Python has no way to
-    hand over yet.
+    &scope, QQmlJSScope::ScopeType type)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.getScopeName' has no cute function yet. Qt's 'QString "
         "QQmlJSUtils::getScopeName(const QQmlJSScope::ConstPtr &scope, "
-        "QQmlJSScope::ScopeType type)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ScopeType type)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def hasCompositeBase(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSUtils::hasCompositeBase(const QQmlJSScope::ConstPtr
-    &scope)': takes a type Python has no way to hand over yet.
+    &scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.hasCompositeBase' has no cute function yet. Qt's "
         "'bool QQmlJSUtils::hasCompositeBase(const QQmlJSScope::ConstPtr "
-        "&scope)': takes a type Python has no way to hand over yet.")
+        "&scope)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def propertyFromChangedHandler(*__, **_) -> Never:
     """
     Qt's 'std::optional<QQmlJSMetaProperty>
     QQmlJSUtils::propertyFromChangedHandler(const QQmlJSScope::ConstPtr
-    &scope, QStringView changedHandler)': takes a type Python has no way to
-    hand over yet.
+    &scope, QStringView changedHandler)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.propertyFromChangedHandler' has no cute function yet. "
         "Qt's 'std::optional<QQmlJSMetaProperty> "
         "QQmlJSUtils::propertyFromChangedHandler(const "
-        "QQmlJSScope::ConstPtr &scope, QStringView changedHandler)': takes "
-        "a type Python has no way to hand over yet.")
+        "QQmlJSScope::ConstPtr &scope, QStringView changedHandler)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def resolveAlias(*__, **_) -> Never:
@@ -703,22 +705,23 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     - Qt's 'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSTypeResolver
       *typeResolver, const QQmlJSMetaProperty &property, const
       QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor &visitor)':
-      takes a type Python has no way to hand over yet.
+      names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     - Qt's 'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSScopesById
       &idScopes, const QQmlJSMetaProperty &property, const
       QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor &visitor)':
-      takes a type Python has no way to hand over yet.
+      names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSUtils.resolveAlias' has no cute function yet. Qt's "
         "'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSTypeResolver "
         "*typeResolver, const QQmlJSMetaProperty &property, const "
         "QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor "
-        "&visitor)': takes a type Python has no way to hand over yet. Qt's "
-        "'ResolvedAlias QQmlJSUtils::resolveAlias(const QQmlJSScopesById "
-        "&idScopes, const QQmlJSMetaProperty &property, const "
-        "QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor "
-        "&visitor)': takes a type Python has no way to hand over yet.")
+        "&visitor)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet. Qt's 'ResolvedAlias QQmlJSUtils::resolveAlias(const "
+        "QQmlJSScopesById &idScopes, const QQmlJSMetaProperty &property, "
+        "const QQmlJSScope::ConstPtr &owner, const AliasResolutionVisitor "
+        "&visitor)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def searchBaseAndExtensionTypes(*__, **_) -> Never:

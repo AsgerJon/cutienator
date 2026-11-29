@@ -613,7 +613,7 @@ class QUnifiedTimer(QObject):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, event: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QUnifiedTimer::timerEvent(QTimerEvent *a0)'.
 
@@ -622,7 +622,7 @@ class QUnifiedTimer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    event : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -630,7 +630,7 @@ class QUnifiedTimer(QObject):
     ritual = 'ritual_ZN13QUnifiedTimer10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QUnifiedTimer10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   def startTimers(self) -> None:
     """

@@ -234,7 +234,7 @@ class Property(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: Property) -> None:
+  def __init__(self, other: Property) -> None:
     """
     Notes what was given, for Qt's 'QQmlSA::Property::Property(const Property
     &a0)', which is called at the first use.
@@ -244,13 +244,13 @@ class Property(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Property
+    other : Property
       Passed on as a value: Qt reads the C++ QQmlSA::Property, which stays
       Python's own.
     """
     #  QQmlSA::Property::Property(const Property &a0)
     self._noteCreation(Property, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA8PropertyC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA8PropertyC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

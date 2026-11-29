@@ -141,6 +141,12 @@ class QQuickMatrix4x4(QQuickTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMatrix4x4'
 
+  #  What C++ makes a QQuickMatrix4x4 of, unasked, where a QQuickMatrix4x4 is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickMatrix4x4 is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

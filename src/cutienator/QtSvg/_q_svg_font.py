@@ -23,13 +23,19 @@ from . import QSvgNode
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QPainterPath
-  from . import QSvgGlyph
+  from ..QtGui import QPainter, QPainterPath
+  from . import QSvgExtraStates, QSvgGlyph
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
   QPainterPath = WAIT['QPainterPath']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgFont(QSvgNode):
@@ -44,29 +50,29 @@ class QSvgFont(QSvgNode):
   -----------
 
   Every function of Qt's QSvgFont that has a ritual and that Python can call
-  so far, 5 names in all: 'type', 'setUnitsPerEm', 'addGlyph',
-  'addMissingGlyph', 'findFirstGlyphFor'. It can be made from Python, in 1
-  way; see '__init__'.
+  so far, 6 names in all: 'type', 'setUnitsPerEm', 'addGlyph',
+  'addMissingGlyph', 'drawCommand', 'findFirstGlyphFor'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgFont::~QSvgFont()': the destructor: Python never removes a C++
     QSvgFont.
-  - Qt's 'void QSvgFont::drawCommand(QPainter *a0, QSvgExtraStates &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QSvgFont::draw(QPainter *p, const QPointF &point, const
     QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment
-    alignment) const': takes a type Python has no way to hand over yet.
+    alignment) const': names 'QList<const QSvgGlyph *>', which has no cute
+    class yet.
   - Qt's 'QRectF QSvgFont::boundingRect(QPainter *p, const QPointF &point,
     const QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment
-    alignment) const': takes a type Python has no way to hand over yet.
+    alignment) const': names 'QList<const QSvgGlyph *>', which has no cute
+    class yet.
   - Qt's 'QList<const QSvgGlyph *> QSvgFont::toGlyphs(QStringView text)
     const': gives a type Python has no way to take yet.
   - Qt's 'void QSvgFont::draw_helper(QPainter *p, const QPointF &point, const
     QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment
-    alignment, QRectF *boundingRect) const': takes a type Python has no way
-    to hand over yet.
+    alignment, QRectF *boundingRect) const': names 'QList<const QSvgGlyph
+    *>', which has no cute class yet.
 
   What to expect
   --------------
@@ -94,6 +100,12 @@ class QSvgFont(QSvgNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgFont'
+
+  #  What C++ makes a QSvgFont of, unasked, where a QSvgFont is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSvgFont is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('float',)
 
   #  A C++ QSvgFont Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -290,34 +302,65 @@ class QSvgFont(QSvgNode):
         self._valueOf(path), horizAdvX,
     )
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgFont::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgfont.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgFont::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN8QSvgFont11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
   @staticmethod
   def boundingRect(*__, **_) -> Never:
     """
     Qt's 'QRectF QSvgFont::boundingRect(QPainter *p, const QPointF &point,
     const QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment
-    alignment) const': takes a type Python has no way to hand over yet.
+    alignment) const': names 'QList<const QSvgGlyph *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSvgFont.boundingRect' has no cute function yet. Qt's 'QRectF "
         "QSvgFont::boundingRect(QPainter *p, const QPointF &point, const "
         "QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment "
-        "alignment) const': takes a type Python has no way to hand over yet."
-    )
+        "alignment) const': names 'QList<const QSvgGlyph *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def draw_helper(*__, **_) -> Never:
     """
     Qt's 'void QSvgFont::draw_helper(QPainter *p, const QPointF &point, const
     QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment
-    alignment, QRectF *boundingRect) const': takes a type Python has no way
-    to hand over yet.
+    alignment, QRectF *boundingRect) const': names 'QList<const QSvgGlyph
+    *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgFont.draw_helper' has no cute function yet. Qt's 'void "
         "QSvgFont::draw_helper(QPainter *p, const QPointF &point, const "
         "QList<const QSvgGlyph *> &glyphs, qreal pixelSize, Qt::Alignment "
-        "alignment, QRectF *boundingRect) const': takes a type Python has "
-        "no way to hand over yet.")
+        "alignment, QRectF *boundingRect) const': names 'QList<const "
+        "QSvgGlyph *>', which has no cute class yet.")
 
   @staticmethod
   def toGlyphs(*__, **_) -> Never:

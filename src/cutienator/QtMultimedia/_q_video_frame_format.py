@@ -19,7 +19,7 @@ from ..QtGui import QImage
 from . import QtVideo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QRect, QSize
   from ..QtGui import QMatrix4x4
@@ -52,18 +52,18 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoFrameFormat that has a ritual and that Python
-  can call so far, 38 names in all: 'detach', '__eq__', '__ne__', 'isValid',
-  'pixelFormat', 'frameSize', 'setFrameSize', 'frameWidth', 'frameHeight',
-  'planeCount', 'viewport', 'setViewport', 'scanLineDirection',
-  'setScanLineDirection', 'frameRate', 'setFrameRate', 'streamFrameRate',
-  'setStreamFrameRate', 'yCbCrColorSpace', 'setYCbCrColorSpace',
-  'colorSpace', 'setColorSpace', 'colorTransfer', 'setColorTransfer',
-  'colorRange', 'setColorRange', 'isMirrored', 'setMirrored', 'rotation',
-  'setRotation', 'vertexShaderFileName', 'fragmentShaderFileName',
-  'updateUniformData', 'maxLuminance', 'setMaxLuminance',
-  'pixelFormatFromImageFormat', 'imageFormatFromPixelFormat',
-  'pixelFormatToString'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  can call so far, 39 names in all: 'swap', 'detach', '__eq__', '__ne__',
+  'isValid', 'pixelFormat', 'frameSize', 'setFrameSize', 'frameWidth',
+  'frameHeight', 'planeCount', 'viewport', 'setViewport',
+  'scanLineDirection', 'setScanLineDirection', 'frameRate', 'setFrameRate',
+  'streamFrameRate', 'setStreamFrameRate', 'yCbCrColorSpace',
+  'setYCbCrColorSpace', 'colorSpace', 'setColorSpace', 'colorTransfer',
+  'setColorTransfer', 'colorRange', 'setColorRange', 'isMirrored',
+  'setMirrored', 'rotation', 'setRotation', 'vertexShaderFileName',
+  'fragmentShaderFileName', 'updateUniformData', 'maxLuminance',
+  'setMaxLuminance', 'pixelFormatFromImageFormat',
+  'imageFormatFromPixelFormat', 'pixelFormatToString'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +74,6 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QVideoFrameFormat &QVideoFrameFormat::operator=(QVideoFrameFormat
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QVideoFrameFormat::swap(QVideoFrameFormat &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QVideoFrameFormat &QVideoFrameFormat::operator=(const
     QVideoFrameFormat &format)': assignment: Python binds a name and has no
     operator for it.
@@ -97,9 +95,6 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVideoFrameFormat back gives a copy the ritual made
     for Python, in a new cute QVideoFrameFormat.
-  - Each name of Qt's QVideoFrameFormat that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QVideoFrameFormat, each a class in here as in
@@ -1030,6 +1025,25 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QVideoFrameFormat) -> None:
+    """
+    Calls Qt's 'void QVideoFrameFormat::swap(QVideoFrameFormat &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframeformat.html#swap
+
+    Parameters
+    ----------
+
+    other : QVideoFrameFormat
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QVideoFrameFormat::swap(QVideoFrameFormat &other)
+    self.uglySide.call(
+        'ritual_ZN17QVideoFrameFormat4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QVideoFrameFormat::detach()'.
@@ -1083,14 +1097,3 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
         self._addressOf(dst), self._valueOf(frame), self._valueOf(transform),
         opacity,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QVideoFrameFormat::swap(QVideoFrameFormat &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVideoFrameFormat.swap' has no cute function yet. Qt's 'void "
-        "QVideoFrameFormat::swap(QVideoFrameFormat &other)': takes a type "
-        "Python has no way to hand over yet.")

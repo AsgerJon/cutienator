@@ -16,11 +16,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 
 class DomRect(CuteMixin, metaclass=MetaCute):
@@ -32,21 +38,18 @@ class DomRect(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomRect that has a ritual and that Python can call
-  so far, 16 names in all: 'elementX', 'setElementX', 'hasElementX',
-  'clearElementX', 'elementY', 'setElementY', 'hasElementY', 'clearElementY',
-  'elementWidth', 'setElementWidth', 'hasElementWidth', 'clearElementWidth',
-  'elementHeight', 'setElementHeight', 'hasElementHeight',
-  'clearElementHeight'. It can be made from Python, in 1 way; see '__init__'.
+  so far, 18 names in all: 'read', 'write', 'elementX', 'setElementX',
+  'hasElementX', 'clearElementX', 'elementY', 'setElementY', 'hasElementY',
+  'clearElementY', 'elementWidth', 'setElementWidth', 'hasElementWidth',
+  'clearElementWidth', 'elementHeight', 'setElementHeight',
+  'hasElementHeight', 'clearElementHeight'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DomRect::~DomRect()': the destructor: Python never removes a C++
     DomRect.
-  - Qt's 'void DomRect::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void DomRect::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -63,9 +66,6 @@ class DomRect(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomRect.
-  - Each name of Qt's DomRect that has no cute function yet, 'read', 'write',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +277,53 @@ class DomRect(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void DomRect::read(QXmlStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domrect.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DomRect::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN7DomRect4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
+    """
+    Calls Qt's 'void DomRect::write(QXmlStreamWriter &writer, const QString
+    &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domrect.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomRect::write(QXmlStreamWriter &writer, const QString &tagName)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK7DomRect5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )
+
   def clearElementX(self) -> None:
     """
     Calls Qt's 'void DomRect::clearElementX()'.
@@ -312,25 +359,3 @@ class DomRect(CuteMixin, metaclass=MetaCute):
     """
     #  void DomRect::clearElementHeight()
     self.uglySide.call('ritual_ZN7DomRect18clearElementHeightEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void DomRect::read(QXmlStreamReader &reader)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomRect.read' has no cute function yet. Qt's 'void "
-        "DomRect::read(QXmlStreamReader &reader)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void DomRect::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomRect.write' has no cute function yet. Qt's 'void "
-        "DomRect::write(QXmlStreamWriter &writer, const QString &tagName) "
-        "const': takes a type Python has no way to hand over yet.")

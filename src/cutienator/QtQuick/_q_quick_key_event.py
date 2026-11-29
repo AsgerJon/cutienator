@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QEvent, QObject
 from ..QtGui import QKeySequence
@@ -25,6 +25,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QKeyEvent
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QKeyEvent = WAIT['QKeyEvent']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,8 +63,6 @@ class QQuickKeyEvent(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickKeyEvent::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'void QQuickKeyEvent::reset(const QKeyEvent &ke)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -360,6 +364,25 @@ class QQuickKeyEvent(QObject):
         'ritual_ZN14QQuickKeyEvent5resetEN6QEvent4TypeEi6QFlagsIN2Qt16Keybo'
         'ardModifierEERK7QStringbt',
         type.value, key, modifiers.value, text, autorep, count,
+    )
+
+  @overload(QKeyEvent)
+  def reset(self, ke: QKeyEvent) -> None:
+    """
+    Calls Qt's 'void QQuickKeyEvent::reset(const QKeyEvent &ke)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickkeyevent.html#reset
+
+    Parameters
+    ----------
+
+    ke : QKeyEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickKeyEvent::reset(const QKeyEvent &ke)
+    self.uglySide.call(
+        'ritual_ZN14QQuickKeyEvent5resetERK9QKeyEvent', self._addressOf(ke),
     )
 
   def isAccepted(self) -> bool:

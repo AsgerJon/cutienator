@@ -36,7 +36,8 @@ class QGrpcInitialMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     QGrpcInitialMetadataInterceptor.
   - Qt's 'void QGrpcInitialMetadataInterceptor::onInitialMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': takes a type Python has no way to hand over yet.
+    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -132,11 +133,13 @@ class QGrpcInitialMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QGrpcInitialMetadataInterceptor::onInitialMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': takes a type Python has no way to hand over yet.
+    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcInitialMetadataInterceptor.onInitialMetadata' has no cute "
         "function yet. Qt's 'void "
         "QGrpcInitialMetadataInterceptor::onInitialMetadata(QGrpcInterceptio"
         "nContext &context, QMultiHash<QByteArray, QByteArray> &metadata)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QMultiHash<QByteArray, QByteArray>', which has no cute "
+        "class yet.")

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -28,6 +29,7 @@ else:
   QAbstractProtobufSerializer = WAIT['QAbstractProtobufSerializer']
   QByteArrayView = WAIT['QByteArrayView']
   QMetaObject = WAIT['QMetaObject']
+  QProtobufMessagePrivate = WAIT['QProtobufMessagePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,9 +46,9 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufMessage that has a ritual and that Python
-  can call so far, 8 names in all: 'property', 'setProperty',
-  'unknownFieldData', 'serialize', 'deserialize', 'propertyOrdering',
-  'metaObject', 'd_func'. It can be made from Python, in 1 way; see
+  can call so far, 9 names in all: 'property', 'setProperty',
+  'unknownFieldData', 'serialize', 'deserialize', 'propertyOrdering', 'swap',
+  'metaObject', 'd_func'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -58,12 +60,8 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     QString &messageType)': gives a type Python has no way to take yet.
   - Qt's 'QList<qint32> QProtobufMessage::unknownFieldNumbers() const': gives
     a type Python has no way to take yet.
-  - Qt's 'QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QProtobufMessage::~QProtobufMessage()': the destructor: Python
     never removes a C++ QProtobufMessage.
-  - Qt's 'QProtobufMessage::QProtobufMessage(const QProtobufMessage &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QProtobufMessage &QProtobufMessage::operator=(const
     QProtobufMessage &other)': assignment: Python binds a name and has no
     operator for it.
@@ -71,8 +69,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QProtobufMessage &QProtobufMessage::operator=(QProtobufMessage
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QProtobufMessage::swap(QProtobufMessage &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool operator==(const QProtobufMessage &lhs, const QProtobufMessage
     &rhs)': an operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const QProtobufMessage &lhs, const QProtobufMessage
@@ -98,8 +94,8 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QProtobufMessage.
   - Each name of Qt's QProtobufMessage that has no cute function yet,
-    'constructByName', 'swap', 'unknownFieldNumbers', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'constructByName', 'unknownFieldNumbers', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,6 +339,50 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
         self._addressOf(ordering),
     ))
 
+  @overload(QProtobufMessagePrivate)
+  def __init__(self, dd: QProtobufMessagePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessage.html#QProtobufMessage
+
+    Parameters
+    ----------
+
+    dd : QProtobufMessagePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QProtobufMessage::QProtobufMessage(QProtobufMessagePrivate &dd)
+    self._noteCreation(QProtobufMessage, lambda: Rituals.call(
+        'ritual_ZN16QProtobufMessageC1ER23QProtobufMessagePrivate',
+        self._addressOf(dd),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProtobufMessage) -> None:
+    """
+    Notes what was given, for Qt's 'QProtobufMessage::QProtobufMessage(const
+    QProtobufMessage &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessage.html#QProtobufMessage
+
+    Parameters
+    ----------
+
+    other : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QProtobufMessage::QProtobufMessage(const QProtobufMessage &other)
+    self._noteCreation(QProtobufMessage, lambda: Rituals.call(
+        'ritual_ZN16QProtobufMessageC1ERKS_', self._addressOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,6 +436,25 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
         self._addressOf(serializer), self._valueOf(data),
     )
 
+  @overload(THIS)
+  def swap(self, other: QProtobufMessage) -> None:
+    """
+    Calls Qt's 'void QProtobufMessage::swap(QProtobufMessage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprotobufmessage.html#swap
+
+    Parameters
+    ----------
+
+    other : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QProtobufMessage::swap(QProtobufMessage &other)
+    self.uglySide.call(
+        'ritual_ZN16QProtobufMessage4swapERS_', self._addressOf(other),
+    )
+
   def d_func(self) -> Optional[QProtobufMessagePrivate]:
     """
     Calls Qt's 'QProtobufMessagePrivate *QProtobufMessage::d_func()'.
@@ -425,17 +484,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
         "'QProtobufMessagePointer QProtobufMessage::constructByName(const "
         "QString &messageType)': gives a type Python has no way to take yet."
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QProtobufMessage::swap(QProtobufMessage &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufMessage.swap' has no cute function yet. Qt's 'void "
-        "QProtobufMessage::swap(QProtobufMessage &other)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def unknownFieldNumbers(*__, **_) -> Never:

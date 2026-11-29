@@ -46,8 +46,8 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::ParameterInfo::ParameterInfo(const int nameId,
-    const HParameter &handle)': takes a type Python has no way to hand over
-    yet.
+    const HParameter &handle)': names 'Qt3DRender::Render::HParameter', which
+    has no cute class yet.
   - Qt's 'Qt3DRender::Render::ParameterInfo::~ParameterInfo()': the
     destructor: Python removes its C++ Qt3DRender::Render::ParameterInfo by
     it, and has no other use for it.
@@ -172,14 +172,14 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DRender::Render::ParameterInfo::ParameterInfo(const int nameId,
-    const HParameter &handle)': takes a type Python has no way to hand over
-    yet.
+    const HParameter &handle)': names 'Qt3DRender::Render::HParameter', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.ParameterInfo.__init__' has no cute function "
         "yet. Qt's 'Qt3DRender::Render::ParameterInfo::ParameterInfo(const "
-        "int nameId, const HParameter &handle)': takes a type Python has no "
-        "way to hand over yet.")
+        "int nameId, const HParameter &handle)': names "
+        "'Qt3DRender::Render::HParameter', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

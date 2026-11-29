@@ -67,7 +67,7 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
     QDesignerFormEditorInterface *core, QWidget *widget, bool *isManaged,
-    QLayout **layout)': takes a number to change where it is.
+    QLayout **layout)': takes a type Python has no way to hand over yet.
   - Qt's 'qdesigner_internal::LayoutInfo::~LayoutInfo()': the destructor:
     Python removes its C++ qdesigner_internal::LayoutInfo by it, and has no
     other use for it.
@@ -577,15 +577,15 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'Type qdesigner_internal::LayoutInfo::laidoutWidgetType(const
     QDesignerFormEditorInterface *core, QWidget *widget, bool *isManaged,
-    QLayout **layout)': takes a number to change where it is.
+    QLayout **layout)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.LayoutInfo.laidoutWidgetType' has no cute "
         "function yet. Qt's 'Type "
         "qdesigner_internal::LayoutInfo::laidoutWidgetType(const "
         "QDesignerFormEditorInterface *core, QWidget *widget, bool "
-        "*isManaged, QLayout **layout)': takes a number to change where it "
-        "is.")
+        "*isManaged, QLayout **layout)': takes a type Python has no way to "
+        "hand over yet.")
 
   @staticmethod
   def managedLayoutType(*__, **_) -> Never:

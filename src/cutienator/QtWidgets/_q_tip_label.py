@@ -339,7 +339,7 @@ class QTipLabel(QLabel):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QTipLabel::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -348,18 +348,18 @@ class QTipLabel(QLabel):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QTipLabel::eventFilter(QObject *a0, QEvent *a1)
     return self.uglySide.call(
         'ritual_ZN9QTipLabel11eventFilterEP7QObjectP6QEvent',
-        self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(str, int, QPoint)

@@ -108,7 +108,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QModelIndex)
-  def visualRect(self, a0: QModelIndex) -> QRect:
+  def visualRect(self, index: QModelIndex) -> QRect:
     """
     Calls Qt's 'QRect QColumnViewPreviewColumn::visualRect(const QModelIndex
     &a0) const'.
@@ -119,7 +119,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -137,7 +137,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
       ritual = (
           'ritual_own_ZNK24QColumnViewPreviewColumn10visualRectERK11QModelI'
           'ndex')
-    address = self.uglySide.call(ritual, self._valueOf(a0))
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -198,7 +198,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
     return self.uglySide.call(ritual)
 
   @overload(QItemSelection)
-  def visualRegionForSelection(self, a0: QItemSelection) -> QRegion:
+  def visualRegionForSelection(self, selection: QItemSelection) -> QRegion:
     """
     Calls Qt's 'QRegion
     QColumnViewPreviewColumn::visualRegionForSelection(const QItemSelection
@@ -210,7 +210,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
     Parameters
     ----------
 
-    a0 : QItemSelection
+    selection : QItemSelection
       Passed on as a value: Qt reads the C++ QItemSelection, which stays
       Python's own.
 
@@ -229,12 +229,12 @@ class QColumnViewPreviewColumn(QAbstractItemView):
       ritual = (
           'ritual_own_ZNK24QColumnViewPreviewColumn24visualRegionForSelecti'
           'onERK14QItemSelection')
-    address = self.uglySide.call(ritual, self._valueOf(a0))
+    address = self.uglySide.call(ritual, self._valueOf(selection))
     from ..QtGui import QRegion
     return QRegion._cuteOwning(address)
 
   @overload(QModelIndex)
-  def isIndexHidden(self, a0: QModelIndex) -> bool:
+  def isIndexHidden(self, index: QModelIndex) -> bool:
     """
     Calls Qt's 'bool QColumnViewPreviewColumn::isIndexHidden(const
     QModelIndex &a0) const'.
@@ -245,7 +245,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -258,7 +258,7 @@ class QColumnViewPreviewColumn(QAbstractItemView):
       ritual = (
           'ritual_own_ZNK24QColumnViewPreviewColumn13isIndexHiddenERK11QMod'
           'elIndex')
-    return self.uglySide.call(ritual, self._valueOf(a0))
+    return self.uglySide.call(ritual, self._valueOf(index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

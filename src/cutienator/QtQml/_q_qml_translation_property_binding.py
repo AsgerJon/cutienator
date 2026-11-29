@@ -44,13 +44,15 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
   - Qt's 'QUntypedPropertyBinding
     QQmlTranslationPropertyBinding::create(const QQmlPropertyData *pd, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QV4::CompiledData::Binding *binding)': takes a type Python has no way to
-    hand over yet.
+    QV4::CompiledData::Binding *binding)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QUntypedPropertyBinding
     QQmlTranslationPropertyBinding::create(const QMetaType &propertyType,
     const QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
-    const QQmlTranslation &translationData)': takes a type Python has no way
-    to hand over yet.
+    const QQmlTranslation &translationData)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlRefPointer<QV4::ExecutableCompilationUnit>
     QQmlTranslationPropertyBinding::compilationUnit(const
     QPropertyBindingPrivate *priv)': gives a type Python has no way to take
@@ -162,13 +164,15 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
     - Qt's 'QUntypedPropertyBinding
       QQmlTranslationPropertyBinding::create(const QQmlPropertyData *pd,
       const QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
-      const QV4::CompiledData::Binding *binding)': takes a type Python has no
-      way to hand over yet.
+      const QV4::CompiledData::Binding *binding)': names
+      'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+      class yet.
     - Qt's 'QUntypedPropertyBinding
       QQmlTranslationPropertyBinding::create(const QMetaType &propertyType,
       const QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
-      const QQmlTranslation &translationData)': takes a type Python has no
-      way to hand over yet.
+      const QQmlTranslation &translationData)': names
+      'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QQmlTranslationPropertyBinding.create' has no cute function yet. "
@@ -176,10 +180,11 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
         "QQmlTranslationPropertyBinding::create(const QQmlPropertyData *pd, "
         "const QQmlRefPointer<QV4::ExecutableCompilationUnit> "
         "&compilationUnit, const QV4::CompiledData::Binding *binding)': "
-        "takes a type Python has no way to hand over yet. Qt's "
-        "'QUntypedPropertyBinding "
+        "names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has "
+        "no cute class yet. Qt's 'QUntypedPropertyBinding "
         "QQmlTranslationPropertyBinding::create(const QMetaType "
         "&propertyType, const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
-        "const QQmlTranslation &translationData)': takes a type Python has "
-        "no way to hand over yet.")
+        "const QQmlTranslation &translationData)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")

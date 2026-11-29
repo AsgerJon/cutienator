@@ -16,7 +16,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QCborError, QIODevice, qfloat16
 else:
@@ -40,18 +40,21 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborStreamReader that has a ritual and that Python
-  can call so far, 49 names in all: 'setDevice', 'device', 'addData',
+  can call so far, 55 names in all: 'setDevice', 'device', 'addData',
   'reparse', 'clear', 'reset', 'lastError', 'currentOffset', 'isValid',
   'containerDepth', 'parentContainerType', 'hasNext', 'next', 'type',
   'isUnsignedInteger', 'isNegativeInteger', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isSimpleType', 'isFloat16',
   'isFloat', 'isDouble', 'isInvalid', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isLengthKnown', 'length', 'isContainer',
-  'enterContainer', 'leaveContainer', 'currentStringChunkSize', 'toBool',
-  'toUnsignedInteger', 'toFloat16', 'toFloat', 'toDouble', 'toInteger',
-  'readAllString', 'readAllUtf8String', 'readAllByteArray',
-  '_enterContainer_helper', '_currentStringChunkSize'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'enterContainer', 'leaveContainer', 'readAndAppendToString',
+  'readAndAppendToUtf8String', 'readAndAppendToByteArray',
+  'currentStringChunkSize', 'toBool', 'toUnsignedInteger', 'toFloat16',
+  'toFloat', 'toDouble', 'toInteger', 'readAllString', 'readAllUtf8String',
+  'readAllByteArray', '_enterContainer_helper', '_currentStringChunkSize',
+  '_readAndAppendToString_helper', '_readAndAppendToUtf8String_helper',
+  '_readAndAppendToByteArray_helper'. It can be made from Python, in 4 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,25 +67,12 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     len)': names 'quint8', which has no cute class yet.
   - Qt's 'bool QCborStreamReader::isSimpleType(QCborSimpleType st) const':
     names the enum 'QCborSimpleType', whose class cannot be named here.
-  - Qt's 'bool QCborStreamReader::readAndAppendToString(QString &dst)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'bool QCborStreamReader::readAndAppendToUtf8String(QByteArray
-    &dst)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QCborStreamReader::readAndAppendToByteArray(QByteArray &dst)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QCborTag QCborStreamReader::toTag() const': gives the enum
     'QCborTag', whose class cannot be named here.
   - Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() const':
     gives the enum 'QCborNegativeInteger', whose class cannot be named here.
   - Qt's 'QCborSimpleType QCborStreamReader::toSimpleType() const': gives the
     enum 'QCborSimpleType', whose class cannot be named here.
-  - Qt's 'bool QCborStreamReader::_readAndAppendToString_helper(QString
-    &a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool
-    QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray &a0)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray
-    &a0)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -104,11 +94,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCborStreamReader.
   - Each name of Qt's QCborStreamReader that has no cute function yet,
-    '_readAndAppendToByteArray_helper', '_readAndAppendToString_helper',
-    '_readAndAppendToUtf8String_helper', '_readByteArray_helper',
-    '_readString_helper', '_readUtf8String_helper', '_toFloatingPoint',
-    'preparse', 'readAndAppendToByteArray', 'readAndAppendToString',
-    'readAndAppendToUtf8String', 'readByteArray', 'readString',
+    '_readByteArray_helper', '_readString_helper', '_readUtf8String_helper',
+    '_toFloatingPoint', 'preparse', 'readByteArray', 'readString',
     'readStringChunk', 'readUtf8String', 'toNegativeInteger', 'toSimpleType',
     'toTag', holds a function that raises 'NotImplementedError', and its
     docstring says why.
@@ -835,6 +822,80 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QCborStreamReader14leaveContainerEv',
     )
 
+  @overload(str)
+  def readAndAppendToString(self, dst: str) -> Tuple[bool, str]:
+    """
+    Calls Qt's 'bool QCborStreamReader::readAndAppendToString(QString &dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readAndAppendToString
+
+    Parameters
+    ----------
+
+    dst : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, str]
+      What Qt gave back. Then what Qt left in 'dst'.
+    """
+    #  bool QCborStreamReader::readAndAppendToString(QString &dst)
+    dst = Rituals.holdText(dst)
+    given = self.uglySide.call(
+        'ritual_ZN17QCborStreamReader21readAndAppendToStringER7QString', dst,
+    )
+    return given, Rituals.releaseText(dst)
+
+  @overload(QByteArray)
+  def readAndAppendToUtf8String(self, dst: QByteArray) -> bool:
+    """
+    Calls Qt's 'bool QCborStreamReader::readAndAppendToUtf8String(QByteArray
+    &dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readAndAppendToUtf8String
+
+    Parameters
+    ----------
+
+    dst : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCborStreamReader::readAndAppendToUtf8String(QByteArray &dst)
+    return self.uglySide.call(
+        'ritual_ZN17QCborStreamReader25readAndAppendToUtf8StringER10QByteAr'
+        'ray',
+        self._addressOf(dst),
+    )
+
+  @overload(QByteArray)
+  def readAndAppendToByteArray(self, dst: QByteArray) -> bool:
+    """
+    Calls Qt's 'bool QCborStreamReader::readAndAppendToByteArray(QByteArray
+    &dst)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#readAndAppendToByteArray
+
+    Parameters
+    ----------
+
+    dst : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCborStreamReader::readAndAppendToByteArray(QByteArray &dst)
+    return self.uglySide.call(
+        'ritual_ZN17QCborStreamReader24readAndAppendToByteArrayER10QByteArr'
+        'ay',
+        self._addressOf(dst),
+    )
+
   def readAllString(self) -> str:
     """
     Calls Qt's 'QString QCborStreamReader::readAllString()'.
@@ -905,42 +966,84 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QCborStreamReader22_enterContainer_helperEv',
     )
 
-  @staticmethod
-  def _readAndAppendToByteArray_helper(*__, **_) -> Never:
+  @overload(str)
+  def _readAndAppendToString_helper(self, dst: str) -> Tuple[bool, str]:
     """
-    Qt's 'bool QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray
-    &a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader._readAndAppendToByteArray_helper' has no cute "
-        "function yet. Qt's 'bool "
-        "QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray "
-        "&a0)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'bool QCborStreamReader::_readAndAppendToString_helper(QString
+    &a0)'.
 
-  @staticmethod
-  def _readAndAppendToString_helper(*__, **_) -> Never:
-    """
-    Qt's 'bool QCborStreamReader::_readAndAppendToString_helper(QString
-    &a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader._readAndAppendToString_helper' has no cute "
-        "function yet. Qt's 'bool "
-        "QCborStreamReader::_readAndAppendToString_helper(QString &a0)': "
-        "takes a type Python has no way to hand over yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html
 
-  @staticmethod
-  def _readAndAppendToUtf8String_helper(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    dst : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, str]
+      What Qt gave back. Then what Qt left in 'dst'.
     """
-    Qt's 'bool
-    QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray &a0)':
-    takes a type Python has no way to hand over yet.
+    #  bool QCborStreamReader::_readAndAppendToString_helper(QString &a0)
+    dst = Rituals.holdText(dst)
+    given = self.uglySide.call(
+        'ritual_ZN17QCborStreamReader29_readAndAppendToString_helperER7QStr'
+        'ing',
+        dst,
+    )
+    return given, Rituals.releaseText(dst)
+
+  @overload(QByteArray)
+  def _readAndAppendToUtf8String_helper(self, dst: QByteArray) -> bool:
     """
-    raise NotImplementedError(
-        "'QCborStreamReader._readAndAppendToUtf8String_helper' has no cute "
-        "function yet. Qt's 'bool "
-        "QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray "
-        "&a0)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'bool
+    QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html
+
+    Parameters
+    ----------
+
+    dst : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCborStreamReader::_readAndAppendToUtf8String_helper(QByteArray
+    #      &a0)
+    return self.uglySide.call(
+        'ritual_ZN17QCborStreamReader33_readAndAppendToUtf8String_helperER1'
+        '0QByteArray',
+        self._addressOf(dst),
+    )
+
+  @overload(QByteArray)
+  def _readAndAppendToByteArray_helper(self, dst: QByteArray) -> bool:
+    """
+    Calls Qt's 'bool
+    QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html
+
+    Parameters
+    ----------
+
+    dst : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCborStreamReader::_readAndAppendToByteArray_helper(QByteArray
+    #      &a0)
+    return self.uglySide.call(
+        'ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10'
+        'QByteArray',
+        self._addressOf(dst),
+    )
 
   @staticmethod
   def _readByteArray_helper(*__, **_) -> Never:
@@ -1009,41 +1112,6 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         "and its code in Qt's source does not compile apart from its file: "
         "use of undeclared identifier 'CborInvalidType'; did you mean "
         "'QOpenGLDebugMessage::InvalidType'?.")
-
-  @staticmethod
-  def readAndAppendToByteArray(*__, **_) -> Never:
-    """
-    Qt's 'bool QCborStreamReader::readAndAppendToByteArray(QByteArray &dst)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readAndAppendToByteArray' has no cute function "
-        "yet. Qt's 'bool "
-        "QCborStreamReader::readAndAppendToByteArray(QByteArray &dst)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readAndAppendToString(*__, **_) -> Never:
-    """
-    Qt's 'bool QCborStreamReader::readAndAppendToString(QString &dst)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readAndAppendToString' has no cute function "
-        "yet. Qt's 'bool QCborStreamReader::readAndAppendToString(QString "
-        "&dst)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readAndAppendToUtf8String(*__, **_) -> Never:
-    """
-    Qt's 'bool QCborStreamReader::readAndAppendToUtf8String(QByteArray
-    &dst)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.readAndAppendToUtf8String' has no cute function "
-        "yet. Qt's 'bool "
-        "QCborStreamReader::readAndAppendToUtf8String(QByteArray &dst)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def readByteArray(*__, **_) -> Never:

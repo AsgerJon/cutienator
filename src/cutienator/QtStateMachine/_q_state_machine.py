@@ -77,7 +77,7 @@ class QStateMachine(QState):
     std::chrono::milliseconds delay)': takes a type Python has no way to hand
     over yet.
   - Qt's 'QStateMachine::QStateMachine(QStateMachinePrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QStateMachinePrivate', which has no cute class yet.
   - Qt's 'QStateMachinePrivate *QStateMachine::d_func()': gives
     'QStateMachinePrivate', which has no cute class yet.
   - Qt's 'const QStateMachinePrivate *QStateMachine::d_func() const': gives

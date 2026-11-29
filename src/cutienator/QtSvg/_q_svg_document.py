@@ -12,26 +12,29 @@ QSvgDocument binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QtSvg, QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QRectF, QSize
+  from ..QtCore import QIODevice, QRectF, QSize
   from ..QtGui import QPainter, QTransform
-  from . import QSvgFont
+  from . import QSvgExtraStates, QSvgFont
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QIODevice = WAIT['QIODevice']
   QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,15 +53,15 @@ class QSvgDocument(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgDocument that has a ritual and that Python can
-  call so far, 30 names in all: 'type', 'size', 'setWidth', 'setHeight',
-  'width', 'height', 'widthPercent', 'heightPercent', 'preserveAspectRatio',
-  'setPreserveAspectRatio', 'viewBox', 'setViewBox',
-  'isCalculatingImplicitViewBox', 'options', 'draw', 'transformForElement',
-  'boundsOnElement', 'elementExists', 'svgFont', 'addNamedNode', 'namedNode',
-  'restartAnimation', 'currentElapsed', 'animated', 'setAnimated',
-  'animationDuration', 'currentFrame', 'setCurrentFrame',
-  'setFramesPerSecond', 'mapSourceToTarget'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 32 names in all: 'isLikelySvg', 'type', 'size', 'setWidth',
+  'setHeight', 'width', 'height', 'widthPercent', 'heightPercent',
+  'preserveAspectRatio', 'setPreserveAspectRatio', 'viewBox', 'setViewBox',
+  'isCalculatingImplicitViewBox', 'options', 'drawCommand', 'draw',
+  'transformForElement', 'boundsOnElement', 'elementExists', 'svgFont',
+  'addNamedNode', 'namedNode', 'restartAnimation', 'currentElapsed',
+  'animated', 'setAnimated', 'animationDuration', 'currentFrame',
+  'setCurrentFrame', 'setFramesPerSecond', 'mapSourceToTarget'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +75,8 @@ class QSvgDocument(QSvgStructureNode):
   - Qt's 'std::unique_ptr<QSvgDocument> QSvgDocument::load(QXmlStreamReader
     *contents, QtSvg::Options options, QtSvg::AnimatorType type)': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QSvgDocument::isLikelySvg(QIODevice *device, bool
-    *isCompressed)': takes a number to change where it is.
   - Qt's 'QSvgDocument::~QSvgDocument()': the destructor: Python never
     removes a C++ QSvgDocument.
-  - Qt's 'void QSvgDocument::drawCommand(QPainter *a0, QSvgExtraStates &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QSvgDocument::addPaintServer(QSvgPaintServerSharedPtr
     paintServer, const QString &id)': takes a type Python has no way to hand
     over yet.
@@ -104,14 +103,44 @@ class QSvgDocument(QSvgStructureNode):
     is as in C++.
   - Python never removes the C++ QSvgDocument.
   - Each name of Qt's QSvgDocument that has no cute function yet,
-    'addPaintServer', 'addSvgFont', 'animator', 'isLikelySvg', 'load',
-    'paintServer', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'addPaintServer', 'addSvgFont', 'animator', 'load', 'paintServer', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QIODevice)
+  @overload(NoneType)
+  def isLikelySvg(device: Optional[QIODevice]) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSvgDocument::isLikelySvg(QIODevice *device, bool
+    *isCompressed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#isLikelySvg
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'isCompressed'.
+    """
+    #  bool QSvgDocument::isLikelySvg(QIODevice *device, bool *isCompressed)
+    isCompressed = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QSvgDocument11isLikelySvgEP9QIODevicePb',
+        CuteMixin._addressOf(device), ctypes.addressof(isCompressed),
+    )
+    return given, isCompressed.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,7 +561,7 @@ class QSvgDocument(QSvgStructureNode):
     self.uglySide.call('ritual_ZN12QSvgDocument11setAnimatedEb', a)
 
   @overload(int)
-  def setCurrentFrame(self, a0: int) -> None:
+  def setCurrentFrame(self, frame: int) -> None:
     """
     Calls Qt's 'void QSvgDocument::setCurrentFrame(int a0)'.
 
@@ -541,11 +570,11 @@ class QSvgDocument(QSvgStructureNode):
     Parameters
     ----------
 
-    a0 : int
+    frame : int
       Passed on as it is.
     """
     #  void QSvgDocument::setCurrentFrame(int a0)
-    self.uglySide.call('ritual_ZN12QSvgDocument15setCurrentFrameEi', a0)
+    self.uglySide.call('ritual_ZN12QSvgDocument15setCurrentFrameEi', frame)
 
   @overload(int)
   def setFramesPerSecond(self, num: int) -> None:
@@ -624,6 +653,32 @@ class QSvgDocument(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(self, a0: Optional[QPainter], a1: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgDocument::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdocument.html#drawCommand
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgDocument::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN12QSvgDocument11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(a0), self._addressOf(a1),
+    )
 
   @overload(QPainter)
   @overload(NoneType)
@@ -825,17 +880,6 @@ class QSvgDocument(QSvgStructureNode):
         "'QSvgDocument.animator' has no cute function yet. Qt's "
         "'QSharedPointer<QSvgAbstractAnimator> QSvgDocument::animator() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def isLikelySvg(*__, **_) -> Never:
-    """
-    Qt's 'bool QSvgDocument::isLikelySvg(QIODevice *device, bool
-    *isCompressed)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSvgDocument.isLikelySvg' has no cute function yet. Qt's 'bool "
-        "QSvgDocument::isLikelySvg(QIODevice *device, bool *isCompressed)': "
-        "takes a number to change where it is.")
 
   @staticmethod
   def load(*__, **_) -> Never:

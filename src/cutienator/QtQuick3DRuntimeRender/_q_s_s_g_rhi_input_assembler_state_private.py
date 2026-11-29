@@ -43,11 +43,13 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'const InputAssemblerState
     &QSSGRhiInputAssemblerStatePrivate::get(const
-    QSSGRhiGraphicsPipelineState &ps)': gives a type Python has no way to
-    take yet.
+    QSSGRhiGraphicsPipelineState &ps)': gives
+    'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no cute
+    class yet.
   - Qt's 'InputAssemblerState
     &QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineState
-    &ps)': takes a type Python has no way to hand over yet.
+    &ps)': gives 'QSSGRhiGraphicsPipelineState::InputAssemblerState', which
+    has no cute class yet.
   - Qt's
     'QSSGRhiInputAssemblerStatePrivate::~QSSGRhiInputAssemblerStatePrivate(
     )': the destructor: Python removes its C++
@@ -141,17 +143,22 @@ class QSSGRhiInputAssemblerStatePrivate(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'const InputAssemblerState
       &QSSGRhiInputAssemblerStatePrivate::get(const
-      QSSGRhiGraphicsPipelineState &ps)': gives a type Python has no way to
-      take yet.
+      QSSGRhiGraphicsPipelineState &ps)': gives
+      'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no cute
+      class yet.
     - Qt's 'InputAssemblerState
       &QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineState
-      &ps)': takes a type Python has no way to hand over yet.
+      &ps)': gives 'QSSGRhiGraphicsPipelineState::InputAssemblerState', which
+      has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiInputAssemblerStatePrivate.get' has no cute function yet. "
         "Qt's 'const InputAssemblerState "
         "&QSSGRhiInputAssemblerStatePrivate::get(const "
-        "QSSGRhiGraphicsPipelineState &ps)': gives a type Python has no way "
-        "to take yet. Qt's 'InputAssemblerState "
+        "QSSGRhiGraphicsPipelineState &ps)': gives "
+        "'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no "
+        "cute class yet. Qt's 'InputAssemblerState "
         "&QSSGRhiInputAssemblerStatePrivate::get(QSSGRhiGraphicsPipelineStat"
-        "e &ps)': takes a type Python has no way to hand over yet.")
+        "e &ps)': gives "
+        "'QSSGRhiGraphicsPipelineState::InputAssemblerState', which has no "
+        "cute class yet.")

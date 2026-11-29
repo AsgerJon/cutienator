@@ -21,8 +21,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QPointF, QSize, QSizeF
-  from . import QWaylandOutput, QWaylandSeat, QWaylandSurfaceRole
-  from . import QWaylandXdgSurface
+  from . import QWaylandOutput, QWaylandResource, QWaylandSeat
+  from . import QWaylandSurfaceRole, QWaylandXdgSurface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +32,9 @@ else:
   QSize = WAIT['QSize']
   QSizeF = WAIT['QSizeF']
   QWaylandOutput = WAIT['QWaylandOutput']
+  QWaylandResource = WAIT['QWaylandResource']
   QWaylandSeat = WAIT['QWaylandSeat']
+  QWaylandXdgSurface = WAIT['QWaylandXdgSurface']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -60,8 +62,8 @@ class QWaylandXdgToplevel(QObject):
   'startResize', 'statesChanged', 'maximizedChanged', 'fullscreenChanged',
   'resizingChanged', 'activatedChanged', 'showWindowMenu', 'setMaximized',
   'unsetMaximized', 'setFullscreen', 'unsetFullscreen', 'setMinimized',
-  'decorationModeChanged', 'modalChanged', 'setModal'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'decorationModeChanged', 'modalChanged', 'setModal'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,17 +76,15 @@ class QWaylandXdgToplevel(QObject):
     'QWaylandXdgToplevelPrivate', which has no cute class yet.
   - Qt's 'const QWaylandXdgToplevelPrivate *QWaylandXdgToplevel::d_func()
     const': gives 'QWaylandXdgToplevelPrivate', which has no cute class yet.
-  - Qt's 'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
-    *xdgSurface, QWaylandResource &resource)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QWaylandXdgToplevel::~QWaylandXdgToplevel()': the destructor:
     Python never removes a C++ QWaylandXdgToplevel.
   - Qt's 'QList<QWaylandXdgToplevel::State> QWaylandXdgToplevel::states()
     const': gives a type Python has no way to take yet.
   - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-    QList<State> &states)': takes a type Python has no way to hand over yet.
+    QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>', which
+    has no cute class yet.
   - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-    QList<int> &states)': takes a type Python has no way to hand over yet.
+    QList<int> &states)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QWaylandXdgToplevel
     *QWaylandXdgToplevel::fromResource(::wl_resource *resource)': names
     '::wl_resource', which has no cute class yet.
@@ -111,9 +111,8 @@ class QWaylandXdgToplevel(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandXdgToplevel that has no cute function yet,
-    '__init__', 'fromResource', 'sendConfigure', 'states', 'statesAsInts',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'fromResource', 'sendConfigure', 'states', 'statesAsInts', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandXdgToplevel, each a class in here as
@@ -544,18 +543,39 @@ class QWaylandXdgToplevel(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWaylandXdgSurface, QWaylandResource)
+  @overload(NoneType, QWaylandResource)
+  def __init__(
+      self,
+      xdgSurface: Optional[QWaylandXdgSurface],
+      resource: QWaylandResource,
+  ) -> None:
     """
-    Qt's 'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
-    *xdgSurface, QWaylandResource &resource)': takes a type Python has no way
-    to hand over yet.
+    Notes what was given, for Qt's
+    'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface *xdgSurface,
+    QWaylandResource &resource)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#QWaylandXdgToplevel
+
+    Parameters
+    ----------
+
+    xdgSurface : Optional[QWaylandXdgSurface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    resource : QWaylandResource
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWaylandXdgToplevel.__init__' has no cute function yet. Qt's "
-        "'QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface "
-        "*xdgSurface, QWaylandResource &resource)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
+    #      *xdgSurface, QWaylandResource &resource)
+    self._noteCreation(QWaylandXdgToplevel, lambda: Rituals.call(
+        'ritual_ZN19QWaylandXdgToplevelC1EP18QWaylandXdgSurfaceR16QWaylandR'
+        'esource',
+        self._addressOf(xdgSurface), self._addressOf(resource),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -919,18 +939,19 @@ class QWaylandXdgToplevel(QObject):
   def sendConfigure(*__, **_) -> Never:
     """
     - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-      QList<State> &states)': takes a type Python has no way to hand over
-      yet.
+      QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>',
+      which has no cute class yet.
     - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-      QList<int> &states)': takes a type Python has no way to hand over yet.
+      QList<int> &states)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWaylandXdgToplevel.sendConfigure' has no cute function yet. Qt's "
         "'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const "
-        "QList<State> &states)': takes a type Python has no way to hand "
-        "over yet. Qt's 'uint QWaylandXdgToplevel::sendConfigure(const "
-        "QSize &size, const QList<int> &states)': takes a type Python has "
-        "no way to hand over yet.")
+        "QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>', "
+        "which has no cute class yet. Qt's 'uint "
+        "QWaylandXdgToplevel::sendConfigure(const QSize &size, const "
+        "QList<int> &states)': names 'QList<int>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def states(*__, **_) -> Never:

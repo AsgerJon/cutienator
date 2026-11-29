@@ -16,12 +16,16 @@ from ..occult import Rituals
 from . import QTextCharFormat, QTextFormat, QTextFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QDataStream
   from . import QBrush
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
 
 
 class QTextTableCellFormat(QTextCharFormat):
@@ -40,7 +44,7 @@ class QTextTableCellFormat(QTextCharFormat):
   -----------
 
   Every function of Qt's QTextTableCellFormat that has a ritual and that
-  Python can call so far, 37 names in all: 'isValid', 'setTopPadding',
+  Python can call so far, 38 names in all: 'isValid', 'setTopPadding',
   'topPadding', 'setBottomPadding', 'bottomPadding', 'setLeftPadding',
   'leftPadding', 'setRightPadding', 'rightPadding', 'setPadding',
   'setTopBorder', 'topBorder', 'setBottomBorder', 'bottomBorder',
@@ -50,14 +54,12 @@ class QTextTableCellFormat(QTextCharFormat):
   'setRightBorderStyle', 'rightBorderStyle', 'setBorderStyle',
   'setTopBorderBrush', 'topBorderBrush', 'setBottomBorderBrush',
   'bottomBorderBrush', 'setLeftBorderBrush', 'leftBorderBrush',
-  'setRightBorderBrush', 'rightBorderBrush', 'setBorderBrush'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setRightBorderBrush', 'rightBorderBrush', 'setBorderBrush', '__rlshift__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QTextTableCellFormat
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTextTableCellFormat
     &a1)': an operator between other classes, written inside this one.
   - Qt's 'QTextTableCellFormat::~QTextTableCellFormat()': the destructor:
@@ -811,6 +813,47 @@ class QTextTableCellFormat(QTextCharFormat):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QTextTableCellFormat &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexttablecellformat.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QTextTableCellFormat
+    #      &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK20QTextTableCellFormat',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

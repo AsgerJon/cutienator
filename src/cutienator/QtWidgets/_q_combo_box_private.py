@@ -24,7 +24,7 @@ from . import QStyle, QWidgetPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QModelIndex, QPoint, QRect
+  from ..QtCore import QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QIcon
   from . import QComboBox, QStyleOptionViewItem
 else:
@@ -33,6 +33,7 @@ else:
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
   QPoint = WAIT['QPoint']
+  QSize = WAIT['QSize']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,17 +53,17 @@ class QComboBoxPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QComboBoxPrivate that has a ritual and that Python
-  can call so far, 32 names in all: 'q_func', 'init',
+  can call so far, 33 names in all: 'q_func', 'init',
   'updateLineEditGeometry', 'matchFlags', 'editingFinished', 'returnPressed',
   'itemSelected', 'emitActivated', 'emitHighlighted',
   'emitCurrentIndexChanged', 'modelDestroyed', 'updateMicroFocus',
   'completerActivated', 'resetButton', 'updateIndexBeforeChange',
   'updateArrow', 'updateHoverControl', 'trySetValidIndex', 'popupGeometry',
-  'newHoverControl', 'computeWidthHint', 'itemText', 'itemIcon', 'itemRole',
-  'updateLayoutDirection', 'setCurrentIndex', 'initViewItemOption',
-  'updateViewContainerPaletteAndOpacity', 'updateFocusPolicy', 'doHidePopup',
-  'updateCurrentText', 'disconnectModel'. It can be made from Python, in 1
-  way; see '__init__'.
+  'newHoverControl', 'computeWidthHint', 'recomputeSizeHint', 'itemText',
+  'itemIcon', 'itemRole', 'updateLayoutDirection', 'setCurrentIndex',
+  'initViewItemOption', 'updateViewContainerPaletteAndOpacity',
+  'updateFocusPolicy', 'doHidePopup', 'updateCurrentText', 'disconnectModel'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +72,6 @@ class QComboBoxPrivate(QWidgetPrivate):
     what 'QComboBox *QComboBoxPrivate::q_func()' takes.
   - Qt's 'QComboBoxPrivate::~QComboBoxPrivate()': the destructor: Python
     never removes a C++ QComboBoxPrivate.
-  - Qt's 'QSize QComboBoxPrivate::recomputeSizeHint(QSize &sh) const': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -95,9 +94,9 @@ class QComboBoxPrivate(QWidgetPrivate):
   - Each name of Qt's QComboBoxPrivate that has no cute function yet,
     'adjustComboBoxSize', 'complete', 'connectModel', 'contains',
     'dataChanged', 'keyboardSearchString', 'modelChanged', 'modelReset',
-    'recomputeSizeHint', 'rowsInserted', 'rowsRemoved',
-    'showPopupFromMouseEvent', 'updateDelegate', 'viewContainer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'rowsInserted', 'rowsRemoved', 'showPopupFromMouseEvent',
+    'updateDelegate', 'viewContainer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +186,35 @@ class QComboBoxPrivate(QWidgetPrivate):
     return self.uglySide.call(
         'ritual_ZNK16QComboBoxPrivate16computeWidthHintEv',
     )
+
+  @overload(QSize)
+  def recomputeSizeHint(self, sh: QSize) -> QSize:
+    """
+    Calls Qt's 'QSize QComboBoxPrivate::recomputeSizeHint(QSize &sh) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcomboboxprivate.html#recomputeSizeHint
+
+    Parameters
+    ----------
+
+    sh : QSize
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSize
+      A new cute QSize around the copy Qt gave back. Python owns it.
+    """
+    #  QSize QComboBoxPrivate::recomputeSizeHint(QSize &sh) const
+    address = self.uglySide.call(
+        'ritual_ZNK16QComboBoxPrivate17recomputeSizeHintER5QSize',
+        self._addressOf(sh),
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
 
   @overload(QModelIndex)
   def itemText(self, index: QModelIndex) -> str:
@@ -848,17 +876,6 @@ class QComboBoxPrivate(QWidgetPrivate):
         "'QComboBoxDelegate::staticMetaObject', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def recomputeSizeHint(*__, **_) -> Never:
-    """
-    Qt's 'QSize QComboBoxPrivate::recomputeSizeHint(QSize &sh) const': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QComboBoxPrivate.recomputeSizeHint' has no cute function yet. "
-        "Qt's 'QSize QComboBoxPrivate::recomputeSizeHint(QSize &sh) const': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def rowsInserted(*__, **_) -> Never:

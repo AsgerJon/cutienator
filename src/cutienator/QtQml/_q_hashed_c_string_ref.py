@@ -12,6 +12,7 @@ QHashedCStringRef binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -55,8 +56,6 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QHashedCStringRef::writeUtf16(quint16 *a0) const': takes a
-    number to change where it is.
   - Qt's 'QHashedCStringRef::~QHashedCStringRef()': the destructor: Python
     removes its C++ QHashedCStringRef by it, and has no other use for it.
 
@@ -126,7 +125,7 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QHashedCStringRef::constData() const
     chars = self.uglySide.call('ritual_ZNK17QHashedCStringRef9constDataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def length(self) -> int:
     """
@@ -307,6 +306,26 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK17QHashedCStringRef10writeUtf16EP5QChar',
         self._addressOf(a0),
     )
+
+  @overload()
+  def writeUtf16(self) -> int:
+    """
+    Calls Qt's 'void QHashedCStringRef::writeUtf16(quint16 *a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhashedcstringref.html#writeUtf16
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'a0', in that order.
+    """
+    #  void QHashedCStringRef::writeUtf16(quint16 *a0) const
+    a0 = ctypes.c_ushort()
+    self.uglySide.call(
+        'ritual_ZNK17QHashedCStringRef10writeUtf16EPt', ctypes.addressof(a0),
+    )
+    return a0.value
 
   def computeHash(self) -> None:
     """

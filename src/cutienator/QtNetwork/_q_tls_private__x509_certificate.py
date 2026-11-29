@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -41,8 +42,8 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTlsPrivate::X509Certificate that has a ritual and
-  that Python can call so far, 21 names in all: 'isNull', 'isSelfSigned',
-  'version', 'serialNumber', 'issuerInfo', 'subjectInfo',
+  that Python can call so far, 22 names in all: 'isEqual', 'isNull',
+  'isSelfSigned', 'version', 'serialNumber', 'issuerInfo', 'subjectInfo',
   'subjectInfoAttributes', 'issuerInfoAttributes', 'effectiveDate',
   'expiryDate', 'publicKey', 'numberOfExtensions', 'oidForExtension',
   'nameForExtension', 'valueForExtension', 'isExtensionCritical',
@@ -55,8 +56,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QTlsPrivate::X509Certificate::~X509Certificate()': the destructor:
     Python never removes a C++ QTlsPrivate::X509Certificate.
-  - Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'QMultiMap<QSsl::AlternativeNameEntryType, QString>
     QTlsPrivate::X509Certificate::subjectAlternativeNames() const': gives a
     type Python has no way to take yet.
@@ -75,8 +74,8 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTlsPrivate::X509Certificate.
   - Each name of Qt's QTlsPrivate::X509Certificate that has no cute function
-    yet, 'handle', 'isEqual', 'subjectAlternativeNames', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'handle', 'subjectAlternativeNames', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +251,29 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def isEqual(self, other: X509Certificate) -> bool:
+    """
+    Calls Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const
+    X509Certificate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#isEqual
+
+    Parameters
+    ----------
+
+    other : X509Certificate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK11QTlsPrivate15X509Certificate7isEqualERKS0_',
+        self._addressOf(other),
+    )
 
   def isNull(self) -> bool:
     """
@@ -812,18 +834,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
         "'QTlsPrivate.X509Certificate.handle' has no cute function yet. "
         "Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const': "
         "gives 'void', which has no cute class yet.")
-
-  @staticmethod
-  def isEqual(*__, **_) -> Never:
-    """
-    Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const X509Certificate
-    &other) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.X509Certificate.isEqual' has no cute function yet. "
-        "Qt's 'bool QTlsPrivate::X509Certificate::isEqual(const "
-        "X509Certificate &other) const': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def subjectAlternativeNames(*__, **_) -> Never:

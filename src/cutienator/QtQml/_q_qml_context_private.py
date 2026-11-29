@@ -72,7 +72,7 @@ class QQmlContextPrivate(QObjectPrivate):
     gives a type Python has no way to take yet.
   - Qt's 'QQmlContextPrivate::QQmlContextPrivate(QQmlContext *publicContext,
     const QQmlRefPointer<QQmlContextData> &parent, QQmlEngine *engine)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -168,6 +168,12 @@ class QQmlContextPrivate(QObjectPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlContextPrivate'
+
+  #  What C++ makes a QQmlContextPrivate of, unasked, where a
+  #  QQmlContextPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlContextPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlContextData',)
 
   #  Fallback Variables
 

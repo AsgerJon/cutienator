@@ -132,6 +132,12 @@ class QQuickWindowCapture(QWindowCapture):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowCapture'
 
+  #  What C++ makes a QQuickWindowCapture of, unasked, where a
+  #  QQuickWindowCapture is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWindowCapture is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickWindowCapture Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -244,7 +250,7 @@ class QQuickWindowCapture(QWindowCapture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def qmlSetMaximumFrameRate(self, a0: float) -> None:
+  def qmlSetMaximumFrameRate(self, frameRate: float) -> None:
     """
     Calls Qt's 'void QQuickWindowCapture::qmlSetMaximumFrameRate(qreal a0)'.
 
@@ -254,12 +260,13 @@ class QQuickWindowCapture(QWindowCapture):
     Parameters
     ----------
 
-    a0 : float
+    frameRate : float
       Passed on as it is.
     """
     #  void QQuickWindowCapture::qmlSetMaximumFrameRate(qreal a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickWindowCapture22qmlSetMaximumFrameRateEd', a0,
+        'ritual_ZN19QQuickWindowCapture22qmlSetMaximumFrameRateEd',
+        frameRate,
     )
 
   def qmlResetMaximumFrameRate(self) -> None:

@@ -18,9 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QSize, QVariant
+  from ..QtCore import QDataStream, QSize, QVariant
   from ..QtGui import QBrush, QFont, QIcon
   from . import QTreeModel, QTreeWidget
 else:
@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
   QSize = WAIT['QSize']
@@ -52,7 +53,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTreeWidgetItem that has a ritual and that Python
-  can call so far, 60 names in all: 'clone', 'treeWidget', 'setSelected',
+  can call so far, 62 names in all: 'clone', 'treeWidget', 'setSelected',
   'isSelected', 'setHidden', 'isHidden', 'setExpanded', 'isExpanded',
   'setFirstColumnSpanned', 'isFirstColumnSpanned', 'setDisabled',
   'isDisabled', 'setChildIndicatorPolicy', 'childIndicatorPolicy', 'flags',
@@ -61,11 +62,12 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   'font', 'setFont', 'textAlignment', 'setTextAlignment', 'background',
   'setBackground', 'foreground', 'setForeground', 'checkState',
   'setCheckState', 'sizeHint', 'setSizeHint', 'data', 'setData', '__lt__',
-  'parent', 'child', 'childCount', 'columnCount', 'indexOfChild', 'addChild',
-  'insertChild', 'removeChild', 'takeChild', 'addChildren', 'insertChildren',
-  'takeChildren', 'type', 'sortChildren', 'emitDataChanged',
-  'childrenCheckState', 'itemChanged', 'executePendingSort', 'treeModel'. It
-  can be made from Python, in 8 ways; see '__init__'.
+  'read', 'write', 'parent', 'child', 'childCount', 'columnCount',
+  'indexOfChild', 'addChild', 'insertChild', 'removeChild', 'takeChild',
+  'addChildren', 'insertChildren', 'takeChildren', 'type', 'sortChildren',
+  'emitDataChanged', 'childrenCheckState', 'itemChanged',
+  'executePendingSort', 'treeModel'. It can be made from Python, in 8 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,10 +81,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     alignment)': takes in Python what 'void
     QTreeWidgetItem::setTextAlignment(int column, Qt::AlignmentFlag
     alignment)' takes.
-  - Qt's 'void QTreeWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QTreeWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QTreeWidgetItem &QTreeWidgetItem::operator=(const QTreeWidgetItem
     &other)': assignment: Python binds a name and has no operator for it.
 
@@ -98,9 +96,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTreeWidgetItem back gives a copy the ritual made for
     Python, in a new cute QTreeWidgetItem.
-  - Each name of Qt's QTreeWidgetItem that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QTreeWidgetItem, each a class in here as in
@@ -1551,6 +1546,46 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> None:
+    """
+    Calls Qt's 'void QTreeWidgetItem::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTreeWidgetItem::read(QDataStream &in)
+    self.uglySide.call(
+        'ritual_ZN15QTreeWidgetItem4readER11QDataStream',
+        self._addressOf(in_),
+    )
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> None:
+    """
+    Calls Qt's 'void QTreeWidgetItem::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTreeWidgetItem::write(QDataStream &out) const
+    self.uglySide.call(
+        'ritual_ZNK15QTreeWidgetItem5writeER11QDataStream',
+        self._addressOf(out),
+    )
+
   @overload(THIS)
   @overload(NoneType)
   def addChild(self, child: Optional[QTreeWidgetItem]) -> None:
@@ -1802,28 +1837,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QTreeWidgetItem::executePendingSort() const
     self.uglySide.call('ritual_ZNK15QTreeWidgetItem18executePendingSortEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTreeWidgetItem.read' has no cute function yet. Qt's 'void "
-        "QTreeWidgetItem::read(QDataStream &in)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTreeWidgetItem.write' has no cute function yet. Qt's 'void "
-        "QTreeWidgetItem::write(QDataStream &out) const': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QTreeWidgetItem *>': the list of QTreeWidgetItem, which

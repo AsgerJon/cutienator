@@ -70,8 +70,8 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
     Qt3DRender::Render::PickBoundingVolumeJob::dispatchPickEvents(const
     QMouseEvent *event, const PickingUtils::HitList &sphereHits,
     QPickEvent::Buttons eventButton, int eventButtons, int eventModifiers,
-    bool allHitsRequested, Qt3DCore::QNodeId viewportNodeId)': takes a type
-    Python has no way to hand over yet.
+    bool allHitsRequested, Qt3DCore::QNodeId viewportNodeId)': names
+    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -369,8 +369,8 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
     Qt3DRender::Render::PickBoundingVolumeJob::dispatchPickEvents(const
     QMouseEvent *event, const PickingUtils::HitList &sphereHits,
     QPickEvent::Buttons eventButton, int eventButtons, int eventModifiers,
-    bool allHitsRequested, Qt3DCore::QNodeId viewportNodeId)': takes a type
-    Python has no way to hand over yet.
+    bool allHitsRequested, Qt3DCore::QNodeId viewportNodeId)': names
+    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickBoundingVolumeJob.dispatchPickEvents' has "
@@ -379,7 +379,9 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
         " QMouseEvent *event, const PickingUtils::HitList &sphereHits, "
         "QPickEvent::Buttons eventButton, int eventButtons, int "
         "eventModifiers, bool allHitsRequested, Qt3DCore::QNodeId "
-        "viewportNodeId)': takes a type Python has no way to hand over yet.")
+        "viewportNodeId)': names "
+        "'Qt3DRender::Render::PickingUtils::HitList', which has no cute "
+        "class yet.")
 
   @staticmethod
   def hoveredPickers(*__, **_) -> Never:

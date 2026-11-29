@@ -53,7 +53,7 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   'shininess', 'textureScale', 'setAmbient', 'setDiffuse', 'setNormal',
   'setSpecular', 'setShininess', 'setTextureScale', 'ambientChanged',
   'diffuseChanged', 'normalChanged', 'specularChanged', 'shininessChanged',
-  'textureScaleChanged', 'd_func'. It can be made from Python, in 1 way; see
+  'textureScaleChanged', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -68,10 +68,6 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   - Qt's 'Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
     ~QNormalDiffuseSpecularMapMaterial()': the destructor: Python never
     removes a C++ Qt3DExtras::QNormalDiffuseSpecularMapMaterial.
-  - Qt's 'Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
-    QNormalDiffuseSpecularMapMaterial(
-    QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QNormalDiffuseSpecularMapMaterialPrivate
     *Qt3DExtras::QNormalDiffuseSpecularMapMaterial::d_func() const': takes in
     Python what 'QNormalDiffuseSpecularMapMaterialPrivate
@@ -158,6 +154,16 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QNormalDiffuseSpecularMapMaterial'
+
+  #  What C++ makes a Qt3DExtras::QNormalDiffuseSpecularMapMaterial of,
+  #  unasked, where a Qt3DExtras::QNormalDiffuseSpecularMapMaterial is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = (
+      'Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate',
+  )
 
   #  A C++ Qt3DExtras::QNormalDiffuseSpecularMapMaterial Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual
@@ -519,6 +525,51 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
             'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1EPN8'
             'Qt3DCore5QNodeE',
             self._addressOf(parent),
+        ))
+
+  @overload(WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'])
+  @overload(
+      WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'],
+      Qt3DCore.QNode,
+  )
+  @overload(
+      WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'], NoneType,
+  )
+  def __init__(
+      self,
+      dd: Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
+    QNormalDiffuseSpecularMapMaterial(
+    QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode *parent)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qnormaldiffusespecularmapmaterial.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial::
+    #      QNormalDiffuseSpecularMapMaterial(
+    #      QNormalDiffuseSpecularMapMaterialPrivate &dd, Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(
+        QNormalDiffuseSpecularMapMaterial, lambda: Rituals.call(
+            'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1ERNS'
+            '_40QNormalDiffuseSpecularMapMaterialPrivateEPN8Qt3DCore5QNodeE',
+            self._addressOf(dd), self._addressOf(parent),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

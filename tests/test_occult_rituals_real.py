@@ -88,6 +88,12 @@ class TestOccultRitualsReal(BaseTest):
         finally:
           Rituals._dropText(address)
 
+  def test_a_text_held_and_released(self) -> None:
+    """A text held for a call reads back the same when released."""
+    for text in ('', 'cute', 'rätsel ☃ 𝄞'):
+      with self.subTest(text=text):
+        self.assertEqual(Rituals.releaseText(Rituals.holdText(text)), text)
+
   def test_a_ritual_taking_and_giving_text(self) -> None:
     """The name of a real QObject is set by a ritual taking text and read
     by one giving it."""

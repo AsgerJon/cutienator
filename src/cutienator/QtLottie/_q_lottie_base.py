@@ -25,12 +25,14 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject, QSize, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,26 +53,23 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLottieBase that has a ritual and that Python can
-  call so far, 25 names in all: 'clone', 'setProperty', 'name', 'setName',
+  call so far, 27 names in all: 'clone', 'setProperty', 'name', 'setName',
   'type', 'setType', 'isShapeElement', 'isPathElement', 'parse',
   'definition', 'active', 'hidden', 'parent', 'setParent', 'children',
   'prependChild', 'insertChildBeforeLast', 'appendChild', 'findChild',
-  'updateProperties', 'layerSize', 'isStructureDumping', 'resolveTopRoot',
-  'topRoot', 'resolveExpression'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'updateProperties', 'render', 'renderChildren', 'layerSize',
+  'isStructureDumping', 'resolveTopRoot', 'topRoot', 'resolveExpression'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieBase::~QLottieBase()': the destructor: Python removes its
     C++ QLottieBase by it, and has no other use for it.
-  - Qt's 'void QLottieBase::render(QLottieRenderer &renderer) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QLottieBase::renderChildren(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'bool QLottieBase::checkRequiredKeys(const QJsonObject &definition,
     const QLatin1StringView type, const QList<QLatin1StringView> &keys, const
-    QString &name) const': takes a type Python has no way to hand over yet.
+    QString &name) const': names 'QList<QLatin1StringView>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -85,8 +84,8 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QLottieBase back gives a copy the ritual made for
     Python, in a new cute QLottieBase.
   - Each name of Qt's QLottieBase that has no cute function yet,
-    'checkRequiredKeys', 'render', 'renderChildren', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'checkRequiredKeys', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,6 +659,47 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN11QLottieBase16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieBase::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiebase.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieBase::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK11QLottieBase6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
+  @overload(QLottieRenderer)
+  def renderChildren(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieBase::renderChildren(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiebase.html#renderChildren
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieBase::renderChildren(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK11QLottieBase14renderChildrenER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   def resolveTopRoot(self) -> None:
     """
     Calls Qt's 'void QLottieBase::resolveTopRoot()'.
@@ -704,36 +744,15 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QLottieBase::checkRequiredKeys(const QJsonObject &definition,
     const QLatin1StringView type, const QList<QLatin1StringView> &keys, const
-    QString &name) const': takes a type Python has no way to hand over yet.
+    QString &name) const': names 'QList<QLatin1StringView>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QLottieBase.checkRequiredKeys' has no cute function yet. Qt's "
         "'bool QLottieBase::checkRequiredKeys(const QJsonObject "
         "&definition, const QLatin1StringView type, const "
-        "QList<QLatin1StringView> &keys, const QString &name) const': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieBase::render(QLottieRenderer &renderer) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieBase.render' has no cute function yet. Qt's 'void "
-        "QLottieBase::render(QLottieRenderer &renderer) const': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def renderChildren(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieBase::renderChildren(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieBase.renderChildren' has no cute function yet. Qt's 'void "
-        "QLottieBase::renderChildren(QLottieRenderer &renderer) const': "
-        "takes a type Python has no way to hand over yet.")
+        "QList<QLatin1StringView> &keys, const QString &name) const': names "
+        "'QList<QLatin1StringView>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QLottieBase *>': the list of QLottieBase, which

@@ -12,6 +12,7 @@ QV4::QQmlTypeWrapper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QObject, QVariant
   from . import QQmlType
@@ -50,15 +51,15 @@ class QQmlTypeWrapper(QV4.FunctionObject):
   -----------
 
   Every function of Qt's QV4::QQmlTypeWrapper that has a ritual and that
-  Python can call so far, 24 names in all: '__dataTest', 'd_unchecked', 'd',
+  Python can call so far, 25 names in all: '__dataTest', 'd_unchecked', 'd',
   'defaultPrototype', 'virtualDestroy', 'isSingleton', 'metaObject',
   'object', 'singletonObject', 'toVariant', 'initProto', 'create',
   'virtualResolveLookupGetter', 'virtualResolveLookupSetter',
   'lookupSingletonProperty', 'lookupSingletonMethod', 'lookupEnumValue',
-  'lookupEnum', 'virtualPut', 'virtualGetOwnProperty', 'virtualIsEqualTo',
-  'virtualInstanceOf', 'method_hasInstance', 'method_toString'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'lookupEnum', 'virtualGet', 'virtualPut', 'virtualGetOwnProperty',
+  'virtualIsEqualTo', 'virtualInstanceOf', 'method_hasInstance',
+  'method_toString'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +68,8 @@ class QQmlTypeWrapper(QV4.FunctionObject):
     'QV4::VTable', which has no cute class yet.
   - Qt's 'ReturnedValue QV4::QQmlTypeWrapper::create(ExecutionEngine *a0,
     QObject *a1, const QQmlRefPointer<QQmlTypeNameCache> &a2, const
-    QQmlImportRef *a3, Heap::QQmlTypeWrapper::TypeNameMode a4)': takes a type
-    Python has no way to hand over yet.
+    QQmlImportRef *a3, Heap::QQmlTypeWrapper::TypeNameMode a4)': names
+    'QQmlRefPointer<QQmlTypeNameCache>', which has no cute class yet.
   - Qt's 'OwnPropertyKeyIterator
     *QV4::QQmlTypeWrapper::virtualOwnPropertyKeys(const Object *m, Value
     *target)': gives 'QV4::OwnPropertyKeyIterator', which has no cute class
@@ -76,9 +77,6 @@ class QQmlTypeWrapper(QV4.FunctionObject):
   - Qt's 'int QV4::QQmlTypeWrapper::virtualMetacall(Object *object,
     QMetaObject::Call call, int index, void **a)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'ReturnedValue QV4::QQmlTypeWrapper::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -204,10 +202,10 @@ class QQmlTypeWrapper(QV4.FunctionObject):
       NoneType, NoneType, QQmlType, QV4.Heap.QQmlTypeWrapper.TypeNameMode,
   )
   def create(
-      a0: Optional[QV4.ExecutionEngine],
-      a1: Optional[QObject],
-      a2: QQmlType,
-      a3: QV4.Heap.QQmlTypeWrapper.TypeNameMode = (
+      engine: Optional[QV4.ExecutionEngine],
+      o: Optional[QObject],
+      t: QQmlType,
+      mode: QV4.Heap.QQmlTypeWrapper.TypeNameMode = (
           QV4.Heap.QQmlTypeWrapper.TypeNameMode.IncludeEnums),
   ) -> int:
     """
@@ -220,19 +218,19 @@ class QQmlTypeWrapper(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.ExecutionEngine]
+    engine : Optional[QV4.ExecutionEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : QQmlType
+    t : QQmlType
       Passed on as a value: Qt reads the C++ QQmlType, which stays Python's
       own.
 
-    a3 : QV4.Heap.QQmlTypeWrapper.TypeNameMode
+    mode : QV4.Heap.QQmlTypeWrapper.TypeNameMode
       Passed on as its number. May be left out, as in Qt: it is then
       QV4.Heap.QQmlTypeWrapper.TypeNameMode.IncludeEnums.
     """
@@ -242,8 +240,8 @@ class QQmlTypeWrapper(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV415QQmlTypeWrapper6createEPNS_15ExecutionEngineEP7QObj'
         'ectRK8QQmlTypeNS_4Heap15QQmlTypeWrapper12TypeNameModeE',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1, 'QObject'),
-        CuteMixin._valueOf(a2), a3.value,
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(t), mode.value,
     )
 
   @staticmethod
@@ -511,6 +509,55 @@ class QQmlTypeWrapper(QV4.FunctionObject):
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
         CuteMixin._valueOf(base),
     )
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::QQmlTypeWrapper::virtualGet(const Managed
+    *m, PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-qqmltypewrapper.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::QQmlTypeWrapper::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV415QQmlTypeWrapper10virtualGetEPKNS_7ManagedENS_11Prop'
+        'ertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)

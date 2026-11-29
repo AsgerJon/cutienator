@@ -24,13 +24,20 @@ from . import QSvgStyleProperty
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QBrush
-  from . import QSvgPaintServer
+  from ..QtGui import QBrush, QPainter
+  from . import QSvgExtraStates, QSvgNode, QSvgPaintServer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgFillStyle(QSvgStyleProperty):
@@ -49,21 +56,16 @@ class QSvgFillStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgFillStyle that has a ritual and that Python can
-  call so far, 10 names in all: 'type', 'setFillRule', 'setFillOpacity',
-  'setBrush', 'qbrush', 'fillOpacity', 'fillRule', 'paintServer',
-  'setPaintStyleId', 'paintStyleId'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 12 names in all: 'apply', 'revert', 'type', 'setFillRule',
+  'setFillOpacity', 'setBrush', 'qbrush', 'fillOpacity', 'fillRule',
+  'paintServer', 'setPaintStyleId', 'paintStyleId'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgFillStyle::~QSvgFillStyle()': the destructor: Python removes
     its C++ QSvgFillStyle by it, and has no other use for it.
-  - Qt's 'void QSvgFillStyle::apply(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSvgFillStyle::revert(QPainter *p, QSvgExtraStates &states)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QSvgFillStyle::setPaintServer(QSvgPaintServerSharedPtr
     paintServer)': takes a type Python has no way to hand over yet.
 
@@ -335,6 +337,71 @@ class QSvgFillStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def apply(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgFillStyle::apply(QPainter *p, const QSvgNode *node,
+    QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgfillstyle.html#apply
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgFillStyle::apply(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN13QSvgFillStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtraSt'
+        'ates',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgFillStyle::revert(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgfillstyle.html#revert
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgFillStyle::revert(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN13QSvgFillStyle6revertEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   @staticmethod
   def setPaintServer(*__, **_) -> Never:

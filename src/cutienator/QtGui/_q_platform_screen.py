@@ -71,8 +71,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     has no way to take yet.
   - Qt's 'QList<Mode> QPlatformScreen::modes() const': gives a type Python
     has no way to take yet.
-  - Qt's 'QDpi QPlatformScreen::overrideDpi(const QDpi &in)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QDpi QPlatformScreen::overrideDpi(const QDpi &in)': names 'QDpi',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1198,13 +1198,13 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def overrideDpi(*__, **_) -> Never:
     """
-    Qt's 'QDpi QPlatformScreen::overrideDpi(const QDpi &in)': takes a type
-    Python has no way to hand over yet.
+    Qt's 'QDpi QPlatformScreen::overrideDpi(const QDpi &in)': names 'QDpi',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformScreen.overrideDpi' has no cute function yet. Qt's 'QDpi "
-        "QPlatformScreen::overrideDpi(const QDpi &in)': takes a type Python "
-        "has no way to hand over yet.")
+        "QPlatformScreen::overrideDpi(const QDpi &in)': names 'QDpi', which "
+        "has no cute class yet.")
 
 
 #  Qt's 'QList<QPlatformScreen *>': the list of QPlatformScreen, which

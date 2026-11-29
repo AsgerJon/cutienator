@@ -19,7 +19,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDebug, QPointF, QSizeF
+  from ..QtCore import QDataStream, QDebug, QPointF, QSizeF
   from ..QtGui import QColor
   from . import QCanvasImage, QCanvasImagePatternPrivate
 else:
@@ -29,6 +29,7 @@ else:
   QCanvasImage = WAIT['QCanvasImage']
   QCanvasImagePatternPrivate = WAIT['QCanvasImagePatternPrivate']
   QColor = WAIT['QColor']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
   QSizeF = WAIT['QSizeF']
@@ -51,11 +52,11 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasImagePattern that has a ritual and that
-  Python can call so far, 14 names in all: 'startPosition',
+  Python can call so far, 15 names in all: 'startPosition',
   'setStartPosition', 'imageSize', 'setImageSize', 'image', 'setImage',
   'rotation', 'setRotation', 'tintColor', 'setTintColor', 'serialNumber',
-  '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6 ways;
-  see '__init__'.
+  'swap', '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +76,6 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     an operator Python has no name for.
   - Qt's 'QVariant QCanvasImagePattern::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'void QCanvasImagePattern::swap(QCanvasImagePattern &other)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasImagePattern
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasImagePattern &a1)':
     an operator between other classes, written inside this one.
 
@@ -100,8 +97,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanvasImagePattern back gives a copy the ritual made
     for Python, in a new cute QCanvasImagePattern.
   - Each name of Qt's QCanvasImagePattern that has no cute function yet,
-    'detach', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'detach', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,6 +451,38 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasImagePattern &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagepattern.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasImagePattern
+    #      &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK19QCanvasImagePattern',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -685,6 +714,25 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasImagePattern) -> None:
+    """
+    Calls Qt's 'void QCanvasImagePattern::swap(QCanvasImagePattern &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasimagepattern.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasImagePattern
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasImagePattern::swap(QCanvasImagePattern &other)
+    self.uglySide.call(
+        'ritual_ZN19QCanvasImagePattern4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def detach(*__, **_) -> Never:
     """
@@ -699,14 +747,3 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         "'QCanvasImagePatternPrivate::createPaint(QCanvasPainter*) const', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasImagePattern::swap(QCanvasImagePattern &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasImagePattern.swap' has no cute function yet. Qt's 'void "
-        "QCanvasImagePattern::swap(QCanvasImagePattern &other)': takes a "
-        "type Python has no way to hand over yet.")

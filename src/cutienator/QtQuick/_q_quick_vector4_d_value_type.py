@@ -126,6 +126,12 @@ class QQuickVector4DValueType(QVector4D):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVector4DValueType'
 
+  #  What C++ makes a QQuickVector4DValueType of, unasked, where a
+  #  QQuickVector4DValueType is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickVector4DValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVector4D',)
+
   #  Qt's '~QQuickVector4DValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickVector4DValueType behind a cute one, and
   #  removes it by this ritual.
@@ -479,7 +485,7 @@ class QQuickVector4DValueType(QVector4D):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQuickVector4DValueType::setX(qreal a0)'.
 
@@ -488,14 +494,14 @@ class QQuickVector4DValueType(QVector4D):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQuickVector4DValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQuickVector4DValueType::setY(qreal a0)'.
 
@@ -504,14 +510,14 @@ class QQuickVector4DValueType(QVector4D):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQuickVector4DValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setYEd', y)
 
   @overload(float)
-  def setZ(self, a0: float) -> None:
+  def setZ(self, z: float) -> None:
     """
     Calls Qt's 'void QQuickVector4DValueType::setZ(qreal a0)'.
 
@@ -520,14 +526,14 @@ class QQuickVector4DValueType(QVector4D):
     Parameters
     ----------
 
-    a0 : float
+    z : float
       Passed on as it is.
     """
     #  void QQuickVector4DValueType::setZ(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setZEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setZEd', z)
 
   @overload(float)
-  def setW(self, a0: float) -> None:
+  def setW(self, w: float) -> None:
     """
     Calls Qt's 'void QQuickVector4DValueType::setW(qreal a0)'.
 
@@ -536,11 +542,11 @@ class QQuickVector4DValueType(QVector4D):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQuickVector4DValueType::setW(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setWEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector4DValueType4setWEd', w)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

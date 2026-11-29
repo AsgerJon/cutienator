@@ -760,7 +760,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QMetaProperty)
-  def flagsForProperty(a0: QMetaProperty) -> Flags:
+  def flagsForProperty(p: QMetaProperty) -> Flags:
     """
     Calls Qt's 'Flags QQmlPropertyData::flagsForProperty(const QMetaProperty
     &a0)'.
@@ -771,7 +771,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMetaProperty
+    p : QMetaProperty
       Passed on as a value: Qt reads the C++ QMetaProperty, which stays
       Python's own.
 
@@ -785,7 +785,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     #  Flags QQmlPropertyData::flagsForProperty(const QMetaProperty &a0)
     address = Rituals.call(
         'ritual_ZN16QQmlPropertyData16flagsForPropertyERK13QMetaProperty',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(p),
     )
     return QQmlPropertyData.Flags._cuteOwning(address)
 
@@ -1828,7 +1828,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QQmlPropertyData) -> bool:
+  def __eq__(self, other: QQmlPropertyData) -> bool:
     """
     Calls Qt's 'bool QQmlPropertyData::operator==(const QQmlPropertyData &a0)
     const'.
@@ -1838,13 +1838,13 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlPropertyData
+    other : QQmlPropertyData
       Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
       Python's own.
     """
     #  bool QQmlPropertyData::operator==(const QQmlPropertyData &a0) const
     return self.uglySide.call(
-        'ritual_ZNK16QQmlPropertyDataeqERKS_', self._valueOf(a0),
+        'ritual_ZNK16QQmlPropertyDataeqERKS_', self._valueOf(other),
     )
 
   @overload.fallback

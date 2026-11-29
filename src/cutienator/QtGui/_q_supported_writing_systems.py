@@ -97,7 +97,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QFontDatabase.WritingSystem)
-  def supported(self, a0: QFontDatabase.WritingSystem) -> bool:
+  def supported(self, writingSystem: QFontDatabase.WritingSystem) -> bool:
     """
     Calls Qt's 'bool
     QSupportedWritingSystems::supported(QFontDatabase::WritingSystem a0)
@@ -109,7 +109,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFontDatabase.WritingSystem
+    writingSystem : QFontDatabase.WritingSystem
       Passed on as its number.
     """
     #  bool QSupportedWritingSystems::supported(QFontDatabase::WritingSystem
@@ -117,7 +117,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK24QSupportedWritingSystems9supportedEN13QFontDatabase13W'
         'ritingSystemE',
-        a0.value,
+        writingSystem.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,7 +128,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   @overload(QFontDatabase.WritingSystem, bool)
   def setSupported(
       self,
-      a0: QFontDatabase.WritingSystem,
+      writingSystem: QFontDatabase.WritingSystem,
       supported: bool = True,
   ) -> None:
     """
@@ -142,7 +142,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFontDatabase.WritingSystem
+    writingSystem : QFontDatabase.WritingSystem
       Passed on as its number.
 
     supported : bool
@@ -153,7 +153,7 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN24QSupportedWritingSystems12setSupportedEN13QFontDatabase'
         '13WritingSystemEb',
-        a0.value, supported,
+        writingSystem.value, supported,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

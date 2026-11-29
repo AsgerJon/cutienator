@@ -75,8 +75,8 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QSGCurveFillNode::appendTriangle(const std::array<QVector2D,
     3> &v, const std::array<QVector2D, 3> &n, std::function<QVector3D
-    (QVector2D)> uvForPoint)': takes a type Python has no way to hand over
-    yet.
+    (QVector2D)> uvForPoint)': names 'std::array<QVector2D, 3>', which has no
+    cute class yet.
   - Qt's 'void QSGCurveFillNode::appendTriangle(const QVector2D &v1, const
     QVector2D &v2, const QVector2D &v3, std::function<QVector3D (QVector2D)>
     uvForPoint)': takes a type Python has no way to hand over yet.

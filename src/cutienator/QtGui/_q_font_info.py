@@ -18,8 +18,6 @@ from ..QtCore import QList
 from . import QFont
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QFontVariableAxis
 
 
@@ -36,10 +34,11 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontInfo that has a ritual and that Python can call
-  so far, 17 names in all: 'family', 'styleName', 'pixelSize', 'pointSize',
-  'pointSizeF', 'italic', 'style', 'weight', 'bold', 'underline', 'overline',
-  'strikeOut', 'fixedPitch', 'styleHint', 'variableAxes', 'legacyWeight',
-  'exactMatch'. It can be made from Python, in 2 ways; see '__init__'.
+  so far, 18 names in all: 'swap', 'family', 'styleName', 'pixelSize',
+  'pointSize', 'pointSizeF', 'italic', 'style', 'weight', 'bold',
+  'underline', 'overline', 'strikeOut', 'fixedPitch', 'styleHint',
+  'variableAxes', 'legacyWeight', 'exactMatch'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +51,6 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QFontInfo &QFontInfo::operator=(QFontInfo &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QFontInfo::swap(QFontInfo &other)': takes a type Python has no
-    way to hand over yet.
 
   What to expect
   --------------
@@ -66,8 +63,6 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFontInfo back gives a copy the ritual made for
     Python, in a new cute QFontInfo.
-  - Each name of Qt's QFontInfo that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +76,12 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontInfo'
+
+  #  What C++ makes a QFontInfo of, unasked, where a QFontInfo is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QFontInfo is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QFont',)
 
   #  Qt's '~QFontInfo()'. Naming it makes this a value class: Python owns
   #  every C++ QFontInfo behind a cute one, and removes it by this ritual.
@@ -364,13 +365,21 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QFontInfo) -> None:
     """
-    Qt's 'void QFontInfo::swap(QFontInfo &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QFontInfo::swap(QFontInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QFontInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QFontInfo.swap' has no cute function yet. Qt's 'void "
-        "QFontInfo::swap(QFontInfo &other)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QFontInfo::swap(QFontInfo &other)
+    self.uglySide.call(
+        'ritual_ZN9QFontInfo4swapERS_', self._addressOf(other),
+    )

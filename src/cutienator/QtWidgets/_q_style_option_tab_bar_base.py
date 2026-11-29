@@ -91,6 +91,12 @@ class QStyleOptionTabBarBase(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionTabBarBase'
 
+  #  What C++ makes a QStyleOptionTabBarBase of, unasked, where a
+  #  QStyleOptionTabBarBase is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionTabBarBase is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionTabBarBase()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionTabBarBase behind a cute one, and
   #  removes it by this ritual.

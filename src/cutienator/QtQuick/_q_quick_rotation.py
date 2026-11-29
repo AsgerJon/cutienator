@@ -144,6 +144,12 @@ class QQuickRotation(QQuickTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRotation'
 
+  #  What C++ makes a QQuickRotation of, unasked, where a QQuickRotation is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickRotation is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -254,7 +260,7 @@ class QQuickRotation(QQuickTransform):
     )
 
   @overload(float)
-  def setAngle(self, a0: float) -> None:
+  def setAngle(self, angle: float) -> None:
     """
     Calls Qt's 'void QQuickRotation::setAngle(qreal a0)'.
 
@@ -263,11 +269,11 @@ class QQuickRotation(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    angle : float
       Passed on as it is.
     """
     #  void QQuickRotation::setAngle(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickRotation8setAngleEd', a0)
+    self.uglySide.call('ritual_ZN14QQuickRotation8setAngleEd', angle)
 
   @overload(QVector3D)
   def setAxis(self, axis: QVector3D) -> None:

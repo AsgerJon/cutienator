@@ -141,6 +141,12 @@ class QQuickScreenAttached(QQuickScreenInfo):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScreenAttached'
 
+  #  What C++ makes a QQuickScreenAttached of, unasked, where a
+  #  QQuickScreenAttached is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickScreenAttached is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -258,7 +264,7 @@ class QQuickScreenAttached(QQuickScreenInfo):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def windowChanged(self, a0: Optional[QQuickWindow]) -> None:
+  def windowChanged(self, c: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QQuickScreenAttached::windowChanged(QQuickWindow *a0)'.
 
@@ -268,19 +274,19 @@ class QQuickScreenAttached(QQuickScreenInfo):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    c : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickScreenAttached::windowChanged(QQuickWindow *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickScreenAttached13windowChangedEP12QQuickWindow',
-        self._addressOf(a0),
+        self._addressOf(c),
     )
 
   @overload(QScreen)
   @overload(NoneType)
-  def screenChanged(self, a0: Optional[QScreen]) -> None:
+  def screenChanged(self, screen: Optional[QScreen]) -> None:
     """
     Calls Qt's 'void QQuickScreenAttached::screenChanged(QScreen *a0)'.
 
@@ -290,12 +296,12 @@ class QQuickScreenAttached(QQuickScreenInfo):
     Parameters
     ----------
 
-    a0 : Optional[QScreen]
+    screen : Optional[QScreen]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickScreenAttached::screenChanged(QScreen *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickScreenAttached13screenChangedEP7QScreen',
-        self._addressOf(a0),
+        self._addressOf(screen),
     )

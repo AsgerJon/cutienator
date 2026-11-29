@@ -152,7 +152,7 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   @overload(QMdiArea.WindowOrder, bool)
   def subWindowList(
       self,
-      a0: QMdiArea.WindowOrder,
+      order: QMdiArea.WindowOrder,
       reversed: bool = False,
   ) -> QList[QMdiSubWindow]:
     """
@@ -165,7 +165,7 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     Parameters
     ----------
 
-    a0 : QMdiArea.WindowOrder
+    order : QMdiArea.WindowOrder
       Passed on as its number.
 
     reversed : bool
@@ -183,7 +183,7 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     address = self.uglySide.call(
         'ritual_ZNK15QMdiAreaPrivate13subWindowListEN8QMdiArea11WindowOrder'
         'Eb',
-        a0.value, reversed,
+        order.value, reversed,
     )
     from . import QMdiSubWindow
     return QList[QMdiSubWindow]._cuteOwning(address)
@@ -438,8 +438,8 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   @overload(Qt.Orientation, Qt.ScrollBarPolicy)
   def scrollBarPolicyChanged(
       self,
-      a0: Qt.Orientation,
-      a1: Qt.ScrollBarPolicy,
+      orientation: Qt.Orientation,
+      policy: Qt.ScrollBarPolicy,
   ) -> None:
     """
     Calls Qt's 'void QMdiAreaPrivate::scrollBarPolicyChanged(Qt::Orientation
@@ -451,10 +451,10 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
-    a1 : Qt.ScrollBarPolicy
+    policy : Qt.ScrollBarPolicy
       Passed on as its number.
     """
     #  void QMdiAreaPrivate::scrollBarPolicyChanged(Qt::Orientation a0,
@@ -466,7 +466,7 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
       ritual = (
           'ritual_own_ZN15QMdiAreaPrivate22scrollBarPolicyChangedEN2Qt11Ori'
           'entationENS0_15ScrollBarPolicyE')
-    self.uglySide.call(ritual, a0.value, a1.value)
+    self.uglySide.call(ritual, orientation.value, policy.value)
 
   @overload(int)
   def highlightNextSubWindow(self, increaseFactor: int) -> None:

@@ -12,17 +12,30 @@ QGeoTiledMapScenePrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QGeoTiledMapScene
+  from ..QtQuick import QSGImageNode
+  from . import QGeoTileSpec, QGeoTiledMapScene
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGeoTileSpec = WAIT['QGeoTileSpec']
+  QSGImageNode = WAIT['QSGImageNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGeoTiledMapScenePrivate(QObjectPrivate):
@@ -37,8 +50,9 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoTiledMapScenePrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'q_func', 'setupCamera',
-  'isTiltedOrRotated'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'q_func', 'buildGeometry',
+  'setupCamera', 'isTiltedOrRotated'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,16 +66,13 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     QSharedPointer<QGeoTileTexture> texture)': takes a type Python has no way
     to hand over yet.
   - Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const
-    QSet<QGeoTileSpec> &visibleTiles)': takes a type Python has no way to
-    hand over yet.
+    QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', which has
+    no cute class yet.
   - Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const QSet<QGeoTileSpec>
-    &oldTiles)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QGeoTiledMapScenePrivate::buildGeometry(const QGeoTileSpec
-    &spec, QSGImageNode *imageNode, bool &overzooming)': takes a number to
-    change where it is.
+    &oldTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const
-    QSet<QGeoTileSpec> &tiles)': takes a type Python has no way to hand over
-    yet.
+    QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -75,9 +86,8 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QGeoTiledMapScenePrivate.
   - Each name of Qt's QGeoTiledMapScenePrivate that has no cute function yet,
-    'addTile', 'buildGeometry', 'removeTiles', 'setVisibleTiles',
-    'updateTileBounds', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'addTile', 'removeTiles', 'setVisibleTiles', 'updateTileBounds', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +198,53 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     from . import QGeoTiledMapScene
     return QGeoTiledMapScene._cuteAt(address)
 
+  @overload(QGeoTileSpec, QSGImageNode, bool)
+  @overload(QGeoTileSpec, NoneType, bool)
+  def buildGeometry(
+      self,
+      spec: QGeoTileSpec,
+      imageNode: Optional[QSGImageNode],
+      overzooming: bool,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QGeoTiledMapScenePrivate::buildGeometry(const
+    QGeoTileSpec &spec, QSGImageNode *imageNode, bool &overzooming)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html#buildGeometry
+
+    Parameters
+    ----------
+
+    spec : QGeoTileSpec
+      Passed on as a value: Qt reads the C++ QGeoTileSpec, which stays
+      Python's own.
+
+    imageNode : Optional[QSGImageNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    overzooming : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'overzooming'.
+    """
+    #  bool QGeoTiledMapScenePrivate::buildGeometry(const QGeoTileSpec &spec,
+    #      QSGImageNode *imageNode, bool &overzooming)
+    overzooming = ctypes.c_bool(overzooming)
+    given = self.uglySide.call(
+        'ritual_ZN24QGeoTiledMapScenePrivate13buildGeometryERK12QGeoTileSpe'
+        'cP12QSGImageNodeRb',
+        self._valueOf(spec), self._addressOf(imageNode),
+        ctypes.addressof(overzooming),
+    )
+    return given, overzooming.value
+
   def setupCamera(self) -> None:
     """
     Calls Qt's 'void QGeoTiledMapScenePrivate::setupCamera()'.
@@ -212,52 +269,39 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
         "no way to hand over yet.")
 
   @staticmethod
-  def buildGeometry(*__, **_) -> Never:
-    """
-    Qt's 'bool QGeoTiledMapScenePrivate::buildGeometry(const QGeoTileSpec
-    &spec, QSGImageNode *imageNode, bool &overzooming)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMapScenePrivate.buildGeometry' has no cute function yet. "
-        "Qt's 'bool QGeoTiledMapScenePrivate::buildGeometry(const "
-        "QGeoTileSpec &spec, QSGImageNode *imageNode, bool &overzooming)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
   def removeTiles(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const QSet<QGeoTileSpec>
-    &oldTiles)': takes a type Python has no way to hand over yet.
+    &oldTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScenePrivate.removeTiles' has no cute function yet. "
         "Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const "
-        "QSet<QGeoTileSpec> &oldTiles)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSet<QGeoTileSpec> &oldTiles)': names 'QSet<QGeoTileSpec>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setVisibleTiles(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const
-    QSet<QGeoTileSpec> &visibleTiles)': takes a type Python has no way to
-    hand over yet.
+    QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScenePrivate.setVisibleTiles' has no cute function "
         "yet. Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const "
-        "QSet<QGeoTileSpec> &visibleTiles)': takes a type Python has no way "
-        "to hand over yet.")
+        "QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def updateTileBounds(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const
-    QSet<QGeoTileSpec> &tiles)': takes a type Python has no way to hand over
-    yet.
+    QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMapScenePrivate.updateTileBounds' has no cute function "
         "yet. Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const "
-        "QSet<QGeoTileSpec> &tiles)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has "
+        "no cute class yet.")

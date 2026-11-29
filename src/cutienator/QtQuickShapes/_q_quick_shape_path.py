@@ -80,7 +80,7 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<qreal> QQuickShapePath::dashPattern() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QQuickShapePath::setDashPattern(const QList<qreal> &array)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickShapePathPrivate *QQuickShapePath::d_func() const':
     takes in Python what 'QQuickShapePathPrivate *QQuickShapePath::d_func()'
     takes.
@@ -221,6 +221,12 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapePath'
+
+  #  What C++ makes a QQuickShapePath of, unasked, where a QQuickShapePath is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickShapePath is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickShapePath Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1106,9 +1112,9 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   def setDashPattern(*__, **_) -> Never:
     """
     Qt's 'void QQuickShapePath::setDashPattern(const QList<qreal> &array)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickShapePath.setDashPattern' has no cute function yet. Qt's "
         "'void QQuickShapePath::setDashPattern(const QList<qreal> &array)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qreal>', which has no cute class yet.")

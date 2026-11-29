@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSharedMemory
 else:
@@ -43,8 +44,8 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSharedMemoryLocker that has a ritual and that
-  Python can call so far, 1 name in all: 'lock'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 2 names in all: 'swap', 'lock'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +55,6 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedMemoryLocker
     &QSharedMemoryLocker::operator=(QSharedMemoryLocker &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QSharedMemoryLocker::swap(QSharedMemoryLocker &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QSharedMemoryLocker::~QSharedMemoryLocker()': the destructor:
     Python never removes a C++ QSharedMemoryLocker.
 
@@ -75,9 +74,6 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSharedMemoryLocker.
-  - Each name of Qt's QSharedMemoryLocker that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +160,25 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSharedMemoryLocker) -> None:
+    """
+    Calls Qt's 'void QSharedMemoryLocker::swap(QSharedMemoryLocker &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsharedmemorylocker.html#swap
+
+    Parameters
+    ----------
+
+    other : QSharedMemoryLocker
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSharedMemoryLocker::swap(QSharedMemoryLocker &other)
+    self.uglySide.call(
+        'ritual_ZN19QSharedMemoryLocker4swapERS_', self._addressOf(other),
+    )
+
   def lock(self) -> bool:
     """
     Calls Qt's 'bool QSharedMemoryLocker::lock()'.
@@ -172,14 +187,3 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSharedMemoryLocker::lock()
     return self.uglySide.call('ritual_ZN19QSharedMemoryLocker4lockEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSharedMemoryLocker::swap(QSharedMemoryLocker &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSharedMemoryLocker.swap' has no cute function yet. Qt's 'void "
-        "QSharedMemoryLocker::swap(QSharedMemoryLocker &other)': takes a "
-        "type Python has no way to hand over yet.")

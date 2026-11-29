@@ -262,7 +262,7 @@ class Connection(qdesigner_internal.CETypes):
   @overload(qdesigner_internal.CETypes.EndPoint.Type)
   def endPointRect(
       self,
-      a0: qdesigner_internal.CETypes.EndPoint.Type,
+      type: qdesigner_internal.CETypes.EndPoint.Type,
   ) -> QRect:
     """
     Calls Qt's 'QRect
@@ -274,7 +274,7 @@ class Connection(qdesigner_internal.CETypes):
     Parameters
     ----------
 
-    a0 : qdesigner_internal.CETypes.EndPoint.Type
+    type : qdesigner_internal.CETypes.EndPoint.Type
       Passed on as its number.
 
     Returns
@@ -288,7 +288,7 @@ class Connection(qdesigner_internal.CETypes):
     address = self.uglySide.call(
         'ritual_ZNK18qdesigner_internal10Connection12endPointRectENS_7CETyp'
         'es8EndPoint4TypeE',
-        a0.value,
+        type.value,
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)

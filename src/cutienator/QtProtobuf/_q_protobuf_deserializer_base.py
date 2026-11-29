@@ -17,17 +17,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from . import QAbstractProtobufSerializer
+from . import QAbstractProtobufSerializer, QtProtobufPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QVariant
   from . import QProtobufMessage
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QProtobufMessage = WAIT['QProtobufMessage']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,19 +45,10 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufDeserializerBase that has a ritual and that
-  Python can call so far, 4 names in all: 'clearCachedValue', 'setError',
-  'deserializeMessageField', 'nextFieldIndex'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QProtobufDeserializerBase::deserializeEnum(QVariant &value,
-    const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QProtobufDeserializerBase::deserializeScalarField(QVariant
-    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a
-    type Python has no way to hand over yet.
+  Python can call so far, 6 names in all: 'clearCachedValue', 'setError',
+  'deserializeMessageField', 'deserializeEnum', 'nextFieldIndex',
+  'deserializeScalarField'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -77,9 +70,8 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QProtobufDeserializerBase.
   - Each name of Qt's QProtobufDeserializerBase that has no cute function
-    yet, '__init__', 'deserializeEnum', 'deserializeMessage',
-    'deserializeScalarField', 'storeCachedValue', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'deserializeMessage', 'storeCachedValue', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,6 +268,38 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
         self._addressOf(message),
     )
 
+  @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  def deserializeEnum(
+      self,
+      value: QVariant,
+      fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QProtobufDeserializerBase::deserializeEnum(QVariant
+    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufdeserializerbase.html#deserializeEnum
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    fieldInfo : QtProtobufPrivate.QProtobufFieldInfo
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
+    """
+    #  bool QProtobufDeserializerBase::deserializeEnum(QVariant &value, const
+    #      QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+    return self.uglySide.call(
+        'ritual_ZN25QProtobufDeserializerBase15deserializeEnumER8QVariantRK'
+        'N17QtProtobufPrivate18QProtobufFieldInfoE',
+        self._addressOf(value), self._valueOf(fieldInfo),
+    )
+
   @overload(QProtobufMessage)
   @overload(NoneType)
   def nextFieldIndex(self, message: Optional[QProtobufMessage]) -> int:
@@ -301,19 +325,38 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
         self._addressOf(message),
     )
 
-  @staticmethod
-  def deserializeEnum(*__, **_) -> Never:
+  @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  def deserializeScalarField(
+      self,
+      value: QVariant,
+      fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
+  ) -> bool:
     """
-    Qt's 'bool QProtobufDeserializerBase::deserializeEnum(QVariant &value,
-    const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'bool
+    QProtobufDeserializerBase::deserializeScalarField(QVariant &value, const
+    QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufdeserializerbase.html
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    fieldInfo : QtProtobufPrivate.QProtobufFieldInfo
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QProtobufDeserializerBase.deserializeEnum' has no cute function "
-        "yet. Qt's 'bool "
-        "QProtobufDeserializerBase::deserializeEnum(QVariant &value, const "
-        "QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a type "
-        "Python has no way to hand over yet.")
+    #  bool QProtobufDeserializerBase::deserializeScalarField(QVariant
+    #      &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+    return self.uglySide.call(
+        'ritual_ZN25QProtobufDeserializerBase22deserializeScalarFieldER8QVa'
+        'riantRKN17QtProtobufPrivate18QProtobufFieldInfoE',
+        self._addressOf(value), self._valueOf(fieldInfo),
+    )
 
   @staticmethod
   def deserializeMessage(*__, **_) -> Never:
@@ -334,20 +377,6 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
         " QtProtobufPrivate::QProtobufFieldInfo const&, QVariant const&)', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def deserializeScalarField(*__, **_) -> Never:
-    """
-    Qt's 'bool QProtobufDeserializerBase::deserializeScalarField(QVariant
-    &value, const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufDeserializerBase.deserializeScalarField' has no cute "
-        "function yet. Qt's 'bool "
-        "QProtobufDeserializerBase::deserializeScalarField(QVariant &value, "
-        "const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def storeCachedValue(*__, **_) -> Never:

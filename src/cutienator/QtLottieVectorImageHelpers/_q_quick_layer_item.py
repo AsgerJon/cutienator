@@ -131,6 +131,12 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLayerItem'
 
+  #  What C++ makes a QQuickLayerItem of, unasked, where a QQuickLayerItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickLayerItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickLayerItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -269,7 +275,7 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
   def itemChange(
       self,
       change: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickLayerItem::itemChange(ItemChange change, const
@@ -283,7 +289,7 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
     change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -296,7 +302,7 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN15QQuickLayerItem10itemChangeEN10QQuickItem10ItemCh'
           'angeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, change.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def transformMatrixChanged(self) -> None:
     """

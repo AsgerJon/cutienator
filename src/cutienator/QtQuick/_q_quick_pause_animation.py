@@ -64,7 +64,8 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickPauseAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -142,6 +143,12 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPauseAnimation'
 
+  #  What C++ makes a QQuickPauseAnimation of, unasked, where a
+  #  QQuickPauseAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPauseAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickPauseAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -194,7 +201,7 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setDuration(self, a0: int) -> None:
+  def setDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickPauseAnimation::setDuration(int a0)'.
 
@@ -204,11 +211,13 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickPauseAnimation::setDuration(int a0)
-    self.uglySide.call('ritual_ZN20QQuickPauseAnimation11setDurationEi', a0)
+    self.uglySide.call(
+        'ritual_ZN20QQuickPauseAnimation11setDurationEi', duration,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

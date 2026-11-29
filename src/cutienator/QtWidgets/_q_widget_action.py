@@ -384,7 +384,7 @@ class QWidgetAction(QAction):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWidgetAction::event(QEvent *a0)'.
 
@@ -393,7 +393,7 @@ class QWidgetAction(QAction):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -401,13 +401,17 @@ class QWidgetAction(QAction):
     ritual = 'ritual_ZN13QWidgetAction5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QWidgetAction5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(
+      self,
+      obj: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QWidgetAction::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -416,11 +420,11 @@ class QWidgetAction(QAction):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -429,7 +433,7 @@ class QWidgetAction(QAction):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QWidgetAction11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(obj, 'QObject'), self._addressOf(event),
     )
 
   @overload(QWidget)

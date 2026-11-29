@@ -168,6 +168,12 @@ class QQuickAnimatedImage(QQuickImage):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatedImage'
 
+  #  What C++ makes a QQuickAnimatedImage of, unasked, where a
+  #  QQuickAnimatedImage is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickAnimatedImage is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickAnimatedImage Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -362,7 +368,7 @@ class QQuickAnimatedImage(QQuickImage):
     self.uglySide.call('ritual_ZN19QQuickAnimatedImage8setSpeedEd', speed)
 
   @overload(QUrl)
-  def setSource(self, a0: QUrl) -> None:
+  def setSource(self, url: QUrl) -> None:
     """
     Calls Qt's 'void QQuickAnimatedImage::setSource(const QUrl &a0)'.
 
@@ -371,14 +377,14 @@ class QQuickAnimatedImage(QQuickImage):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQuickAnimatedImage::setSource(const QUrl &a0)
     ritual = 'ritual_ZN19QQuickAnimatedImage9setSourceERK4QUrl'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickAnimatedImage9setSourceERK4QUrl'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(url))
 
   @overload(int)
   def setLoops(self, loops: int) -> None:

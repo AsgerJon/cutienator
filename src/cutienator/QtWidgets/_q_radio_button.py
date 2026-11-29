@@ -232,7 +232,7 @@ class QRadioButton(QAbstractButton):
     return QSize._cuteOwning(address)
 
   @overload(QPoint)
-  def hitButton(self, a0: QPoint) -> bool:
+  def hitButton(self, pos: QPoint) -> bool:
     """
     Calls Qt's 'bool QRadioButton::hitButton(const QPoint &a0) const'.
 
@@ -241,7 +241,7 @@ class QRadioButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
@@ -249,7 +249,7 @@ class QRadioButton(QAbstractButton):
     ritual = 'ritual_ZNK12QRadioButton9hitButtonERK6QPoint'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK12QRadioButton9hitButtonERK6QPoint'
-    return self.uglySide.call(ritual, self._valueOf(a0))
+    return self.uglySide.call(ritual, self._valueOf(pos))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,7 +379,7 @@ class QRadioButton(QAbstractButton):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QRadioButton::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -388,7 +388,7 @@ class QRadioButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -396,7 +396,7 @@ class QRadioButton(QAbstractButton):
     ritual = 'ritual_ZN12QRadioButton14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QRadioButton14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionButton)
   @overload(NoneType)

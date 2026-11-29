@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractButtonPrivate = WAIT['QAbstractButtonPrivate']
   QEvent = WAIT['QEvent']
   QFocusEvent = WAIT['QFocusEvent']
   QIcon = WAIT['QIcon']
@@ -65,7 +66,7 @@ class QAbstractButton(QWidget):
   'hitButton', 'checkStateSet', 'nextCheckState', 'event', 'keyPressEvent',
   'keyReleaseEvent', 'mousePressEvent', 'mouseReleaseEvent',
   'mouseMoveEvent', 'focusInEvent', 'focusOutEvent', 'changeEvent',
-  'timerEvent', 'd_func'. It can be made from Python, in 1 way; see
+  'timerEvent', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -77,8 +78,6 @@ class QAbstractButton(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractButton::~QAbstractButton()': the destructor: Python never
     removes a C++ QAbstractButton.
-  - Qt's 'QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd,
-    QWidget *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractButtonPrivate *QAbstractButton::d_func() const':
     takes in Python what 'QAbstractButtonPrivate *QAbstractButton::d_func()'
     takes.
@@ -158,6 +157,12 @@ class QAbstractButton(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractButton'
+
+  #  What C++ makes a QAbstractButton of, unasked, where a QAbstractButton is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAbstractButton is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractButtonPrivate',)
 
   #  A C++ QAbstractButton Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -450,7 +455,7 @@ class QAbstractButton(QWidget):
     )
 
   @overload(bool)
-  def setCheckable(self, a0: bool) -> None:
+  def setCheckable(self, checkable: bool) -> None:
     """
     Calls Qt's 'void QAbstractButton::setCheckable(bool a0)'.
 
@@ -459,14 +464,16 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    checkable : bool
       Passed on as it is.
     """
     #  void QAbstractButton::setCheckable(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractButton12setCheckableEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractButton12setCheckableEb', checkable,
+    )
 
   @overload(bool)
-  def setDown(self, a0: bool) -> None:
+  def setDown(self, down: bool) -> None:
     """
     Calls Qt's 'void QAbstractButton::setDown(bool a0)'.
 
@@ -475,14 +482,14 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    down : bool
       Passed on as it is.
     """
     #  void QAbstractButton::setDown(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractButton7setDownEb', a0)
+    self.uglySide.call('ritual_ZN15QAbstractButton7setDownEb', down)
 
   @overload(bool)
-  def setAutoRepeat(self, a0: bool) -> None:
+  def setAutoRepeat(self, autoRepeat: bool) -> None:
     """
     Calls Qt's 'void QAbstractButton::setAutoRepeat(bool a0)'.
 
@@ -491,14 +498,16 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    autoRepeat : bool
       Passed on as it is.
     """
     #  void QAbstractButton::setAutoRepeat(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractButton13setAutoRepeatEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractButton13setAutoRepeatEb', autoRepeat,
+    )
 
   @overload(int)
-  def setAutoRepeatDelay(self, a0: int) -> None:
+  def setAutoRepeatDelay(self, autoRepeatDelay: int) -> None:
     """
     Calls Qt's 'void QAbstractButton::setAutoRepeatDelay(int a0)'.
 
@@ -508,16 +517,16 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    autoRepeatDelay : int
       Passed on as it is.
     """
     #  void QAbstractButton::setAutoRepeatDelay(int a0)
     self.uglySide.call(
-        'ritual_ZN15QAbstractButton18setAutoRepeatDelayEi', a0,
+        'ritual_ZN15QAbstractButton18setAutoRepeatDelayEi', autoRepeatDelay,
     )
 
   @overload(int)
-  def setAutoRepeatInterval(self, a0: int) -> None:
+  def setAutoRepeatInterval(self, autoRepeatInterval: int) -> None:
     """
     Calls Qt's 'void QAbstractButton::setAutoRepeatInterval(int a0)'.
 
@@ -527,16 +536,17 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    autoRepeatInterval : int
       Passed on as it is.
     """
     #  void QAbstractButton::setAutoRepeatInterval(int a0)
     self.uglySide.call(
-        'ritual_ZN15QAbstractButton21setAutoRepeatIntervalEi', a0,
+        'ritual_ZN15QAbstractButton21setAutoRepeatIntervalEi',
+        autoRepeatInterval,
     )
 
   @overload(bool)
-  def setAutoExclusive(self, a0: bool) -> None:
+  def setAutoExclusive(self, autoExclusive: bool) -> None:
     """
     Calls Qt's 'void QAbstractButton::setAutoExclusive(bool a0)'.
 
@@ -546,11 +556,13 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    autoExclusive : bool
       Passed on as it is.
     """
     #  void QAbstractButton::setAutoExclusive(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractButton16setAutoExclusiveEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractButton16setAutoExclusiveEb', autoExclusive,
+    )
 
   @overload(QSize)
   def setIconSize(self, size: QSize) -> None:
@@ -572,7 +584,7 @@ class QAbstractButton(QWidget):
     )
 
   @overload(bool)
-  def setChecked(self, a0: bool) -> None:
+  def setChecked(self, checked: bool) -> None:
     """
     Calls Qt's 'void QAbstractButton::setChecked(bool a0)'.
 
@@ -581,11 +593,11 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    checked : bool
       Passed on as it is.
     """
     #  void QAbstractButton::setChecked(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractButton10setCheckedEb', a0)
+    self.uglySide.call('ritual_ZN15QAbstractButton10setCheckedEb', checked)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,6 +632,40 @@ class QAbstractButton(QWidget):
     #  QAbstractButton::QAbstractButton(QWidget *parent)
     self._noteCreation(QAbstractButton, lambda: Rituals.call(
         'ritual_ZN15QAbstractButtonC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QAbstractButtonPrivate)
+  @overload(QAbstractButtonPrivate, QWidget)
+  @overload(QAbstractButtonPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractButtonPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractbutton.html#QAbstractButton
+
+    Parameters
+    ----------
+
+    dd : QAbstractButtonPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractButton::QAbstractButton(QAbstractButtonPrivate &dd, QWidget
+    #      *parent)
+    self._noteCreation(QAbstractButton, lambda: Rituals.call(
+        'ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

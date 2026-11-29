@@ -89,6 +89,12 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemKeyFilter'
 
+  #  What C++ makes a QQuickItemKeyFilter of, unasked, where a
+  #  QQuickItemKeyFilter is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickItemKeyFilter is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickItemKeyFilter Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -216,7 +222,7 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
   @overload()
   @overload(QQuickItem)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQuickItem] = None) -> None:
+  def __init__(self, item: Optional[QQuickItem] = None) -> None:
     """
     Notes what was given, for Qt's
     'QQuickItemKeyFilter::QQuickItemKeyFilter(QQuickItem *a0)', which is
@@ -228,14 +234,14 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickItemKeyFilter::QQuickItemKeyFilter(QQuickItem *a0)
     self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.call(
         'ritual_ZN19QQuickItemKeyFilterC1EP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

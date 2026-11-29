@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QSqlError(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,9 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlError that has a ritual and that Python can call
-  so far, 8 names in all: '__eq__', '__ne__', 'driverText', 'databaseText',
-  'type', 'nativeErrorCode', 'text', 'isValid'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  so far, 9 names in all: '__eq__', '__ne__', 'swap', 'driverText',
+  'databaseText', 'type', 'nativeErrorCode', 'text', 'isValid'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +45,6 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlError::~QSqlError()': the destructor: Python removes its C++
     QSqlError by it, and has no other use for it.
-  - Qt's 'void QSqlError::swap(QSqlError &other)': takes a type Python has no
-    way to hand over yet.
 
   What to expect
   --------------
@@ -62,8 +57,6 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSqlError back gives a copy the ritual made for
     Python, in a new cute QSqlError.
-  - Each name of Qt's QSqlError that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSqlError, each a class in here as in C++,
@@ -91,6 +84,12 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlError'
+
+  #  What C++ makes a QSqlError of, unasked, where a QSqlError is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSqlError is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QSqlError()'. Naming it makes this a value class: Python owns
   #  every C++ QSqlError behind a cute one, and removes it by this ritual.
@@ -352,13 +351,21 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSqlError) -> None:
     """
-    Qt's 'void QSqlError::swap(QSqlError &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QSqlError::swap(QSqlError &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlerror.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSqlError.swap' has no cute function yet. Qt's 'void "
-        "QSqlError::swap(QSqlError &other)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QSqlError::swap(QSqlError &other)
+    self.uglySide.call(
+        'ritual_ZN9QSqlError4swapERS_', self._addressOf(other),
+    )

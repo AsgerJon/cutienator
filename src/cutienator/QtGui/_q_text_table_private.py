@@ -91,7 +91,7 @@ class QTextTablePrivate(QTextFramePrivate):
   @overload(QTextDocumentPrivate, int, int, int, QTextTableFormat)
   @overload(NoneType, int, int, int, QTextTableFormat)
   def createTable(
-      a0: Optional[QTextDocumentPrivate],
+      pieceTable: Optional[QTextDocumentPrivate],
       pos: int,
       rows: int,
       cols: int,
@@ -107,7 +107,7 @@ class QTextTablePrivate(QTextFramePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QTextDocumentPrivate]
+    pieceTable : Optional[QTextDocumentPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -136,7 +136,7 @@ class QTextTablePrivate(QTextFramePrivate):
     address = Rituals.call(
         'ritual_ZN17QTextTablePrivate11createTableEP20QTextDocumentPrivatei'
         'iiRK16QTextTableFormat',
-        CuteMixin._addressOf(a0), pos, rows, cols,
+        CuteMixin._addressOf(pieceTable), pos, rows, cols,
         CuteMixin._valueOf(tableFormat),
     )
     from . import QTextTable

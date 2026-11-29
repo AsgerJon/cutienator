@@ -16,7 +16,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QByteArray, QChar, QLatin1Char, QLatin1String
 else:
@@ -42,10 +42,10 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAnyStringView that has a ritual and that Python can
-  call so far, 32 names in all: 'toQChar', 'mid', 'left', 'right', 'sliced',
-  'first', 'last', 'chopped', 'truncate', 'chop', 'toString', 'size',
-  'compare', 'equal', 'front', 'back', 'empty', 'size_bytes', 'max_size',
-  'isNull', 'isEmpty', 'length', 'isUtf16', 'isUtf8', 'isLatin1',
+  call so far, 33 names in all: 'toQChar', 'mid', 'left', 'right', 'sliced',
+  'first', 'last', 'chopped', 'slice', 'truncate', 'chop', 'toString',
+  'size', 'compare', 'equal', 'front', 'back', 'empty', 'size_bytes',
+  'max_size', 'isNull', 'isEmpty', 'length', 'isUtf16', 'isUtf8', 'isLatin1',
   'asStringView', 'asLatin1StringView', 'charSize', 'setSize',
   'decreaseSize', 'advanceData', 'verify'. It can be made from Python, in 4
   ways; see '__init__'.
@@ -61,10 +61,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     what 'QAnyStringView::QAnyStringView()' takes.
   - Qt's 'QAnyStringView::QAnyStringView(QStringView v)': takes in Python
     what 'QAnyStringView::QAnyStringView(const QString &str)' takes.
-  - Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos, qsizetype n)':
-    gives a type Python has no way to take yet.
   - Qt's 'const void *QAnyStringView::data() const': gives 'void', which has
     no cute class yet.
   - Qt's 'bool operator==(const QAnyStringView &lhs, const QAnyStringView
@@ -108,8 +104,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QAnyStringView that has no cute function yet, 'arg',
     'asUtf8StringView', 'data', 'encodeType', 'fromArray',
     'fromCharInternal', 'isAsciiOnlyCharsAtCompileTime',
-    'lengthHelperPointer', 'slice', 'tag', 'visit', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'lengthHelperPointer', 'tag', 'visit', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +230,12 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAnyStringView'
+
+  #  What C++ makes a QAnyStringView of, unasked, where a QAnyStringView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAnyStringView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArray', 'str', 'QLatin1String',)
 
   #  Qt's '~QAnyStringView()'. Naming it makes this a value class: Python
   #  owns every C++ QAnyStringView behind a cute one, and removes it by this
@@ -748,6 +750,60 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  def slice(self, pos: int) -> Optional[QAnyStringView]:
+    """
+    Calls Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QAnyStringView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QAnyStringView &QAnyStringView::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN14QAnyStringView5sliceEx', pos)
+    return QAnyStringView._cuteAt(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> Optional[QAnyStringView]:
+    """
+    Calls Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QAnyStringView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QAnyStringView &QAnyStringView::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call(
+        'ritual_ZN14QAnyStringView5sliceExx', pos, n,
+    )
+    return QAnyStringView._cuteAt(address)
+
+  @overload(int)
   def truncate(self, n: int) -> None:
     """
     Calls Qt's 'void QAnyStringView::truncate(qsizetype n)'.
@@ -920,21 +976,6 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         "'QAnyStringView.lengthHelperPointer' has no cute function yet. "
         "Qt's 'QAnyStringView::lengthHelperPointer': a template: a pattern "
         "and no single function.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QAnyStringView &QAnyStringView::slice(qsizetype pos, qsizetype
-      n)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAnyStringView.slice' has no cute function yet. Qt's "
-        "'QAnyStringView &QAnyStringView::slice(qsizetype pos)': gives a "
-        "type Python has no way to take yet. Qt's 'QAnyStringView "
-        "&QAnyStringView::slice(qsizetype pos, qsizetype n)': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def tag(*__, **_) -> Never:

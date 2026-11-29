@@ -53,8 +53,8 @@ class LayerFilterNode(Qt3DRender.Render.FrameGraphNode):
     Qt3DRender::Render::LayerFilterNode::layerIds() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DRender::Render::LayerFilterNode::setLayerIds(const
-    Qt3DCore::QNodeIdVector &list)': takes a type Python has no way to hand
-    over yet.
+    Qt3DCore::QNodeIdVector &list)': names 'Qt3DCore::QNodeIdVector', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -222,12 +222,12 @@ class LayerFilterNode(Qt3DRender.Render.FrameGraphNode):
   def setLayerIds(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::LayerFilterNode::setLayerIds(const
-    Qt3DCore::QNodeIdVector &list)': takes a type Python has no way to hand
-    over yet.
+    Qt3DCore::QNodeIdVector &list)': names 'Qt3DCore::QNodeIdVector', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.LayerFilterNode.setLayerIds' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::Render::LayerFilterNode::setLayerIds(const "
-        "Qt3DCore::QNodeIdVector &list)': takes a type Python has no way to "
-        "hand over yet.")
+        "Qt3DCore::QNodeIdVector &list)': names 'Qt3DCore::QNodeIdVector', "
+        "which has no cute class yet.")

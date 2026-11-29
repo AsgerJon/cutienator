@@ -62,10 +62,11 @@ class ProxyInfo(QObject):
   - Qt's 'ProxyInfo::~ProxyInfo()': the destructor: Python never removes a
     C++ ProxyInfo.
   - Qt's 'void ProxyInfo::proxyObject(const QRemoteObjectSourceLocation
-    &entry, ProxyDirection direction)': takes a type Python has no way to
-    hand over yet.
+    &entry, ProxyDirection direction)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
   - Qt's 'void ProxyInfo::unproxyObject(const QRemoteObjectSourceLocation
-    &entry)': takes a type Python has no way to hand over yet.
+    &entry)': names 'QRemoteObjectSourceLocation', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -231,14 +232,14 @@ class ProxyInfo(QObject):
   def proxyObject(*__, **_) -> Never:
     """
     Qt's 'void ProxyInfo::proxyObject(const QRemoteObjectSourceLocation
-    &entry, ProxyDirection direction)': takes a type Python has no way to
-    hand over yet.
+    &entry, ProxyDirection direction)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'ProxyInfo.proxyObject' has no cute function yet. Qt's 'void "
         "ProxyInfo::proxyObject(const QRemoteObjectSourceLocation &entry, "
-        "ProxyDirection direction)': takes a type Python has no way to hand "
-        "over yet.")
+        "ProxyDirection direction)': names 'QRemoteObjectSourceLocation', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setReverseProxy(*__, **_) -> Never:
@@ -259,9 +260,11 @@ class ProxyInfo(QObject):
   def unproxyObject(*__, **_) -> Never:
     """
     Qt's 'void ProxyInfo::unproxyObject(const QRemoteObjectSourceLocation
-    &entry)': takes a type Python has no way to hand over yet.
+    &entry)': names 'QRemoteObjectSourceLocation', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'ProxyInfo.unproxyObject' has no cute function yet. Qt's 'void "
         "ProxyInfo::unproxyObject(const QRemoteObjectSourceLocation "
-        "&entry)': takes a type Python has no way to hand over yet.")
+        "&entry)': names 'QRemoteObjectSourceLocation', which has no cute "
+        "class yet.")

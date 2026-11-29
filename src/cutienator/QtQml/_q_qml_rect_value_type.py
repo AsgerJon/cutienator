@@ -92,6 +92,12 @@ class QQmlRectValueType(QRect):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlRectValueType'
 
+  #  What C++ makes a QQmlRectValueType of, unasked, where a
+  #  QQmlRectValueType is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQmlRectValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRect', 'QRectF',)
+
   #  Qt's '~QQmlRectValueType()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlRectValueType behind a cute one, and removes it by
   #  this ritual.
@@ -201,7 +207,7 @@ class QQmlRectValueType(QRect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setX(self, a0: int) -> None:
+  def setX(self, x: int) -> None:
     """
     Calls Qt's 'void QQmlRectValueType::setX(int a0)'.
 
@@ -210,14 +216,14 @@ class QQmlRectValueType(QRect):
     Parameters
     ----------
 
-    a0 : int
+    x : int
       Passed on as it is.
     """
     #  void QQmlRectValueType::setX(int a0)
-    self.uglySide.call('ritual_ZN17QQmlRectValueType4setXEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlRectValueType4setXEi', x)
 
   @overload(int)
-  def setY(self, a0: int) -> None:
+  def setY(self, y: int) -> None:
     """
     Calls Qt's 'void QQmlRectValueType::setY(int a0)'.
 
@@ -226,14 +232,14 @@ class QQmlRectValueType(QRect):
     Parameters
     ----------
 
-    a0 : int
+    y : int
       Passed on as it is.
     """
     #  void QQmlRectValueType::setY(int a0)
-    self.uglySide.call('ritual_ZN17QQmlRectValueType4setYEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlRectValueType4setYEi', y)
 
   @overload(int)
-  def setWidth(self, a0: int) -> None:
+  def setWidth(self, w: int) -> None:
     """
     Calls Qt's 'void QQmlRectValueType::setWidth(int a0)'.
 
@@ -242,14 +248,14 @@ class QQmlRectValueType(QRect):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  void QQmlRectValueType::setWidth(int a0)
-    self.uglySide.call('ritual_ZN17QQmlRectValueType8setWidthEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlRectValueType8setWidthEi', w)
 
   @overload(int)
-  def setHeight(self, a0: int) -> None:
+  def setHeight(self, h: int) -> None:
     """
     Calls Qt's 'void QQmlRectValueType::setHeight(int a0)'.
 
@@ -258,11 +264,11 @@ class QQmlRectValueType(QRect):
     Parameters
     ----------
 
-    a0 : int
+    h : int
       Passed on as it is.
     """
     #  void QQmlRectValueType::setHeight(int a0)
-    self.uglySide.call('ritual_ZN17QQmlRectValueType9setHeightEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlRectValueType9setHeightEi', h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

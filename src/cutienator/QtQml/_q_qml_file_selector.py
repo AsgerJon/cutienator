@@ -132,7 +132,7 @@ class QQmlFileSelector(QObject):
   @staticmethod
   @overload(QQmlEngine)
   @overload(NoneType)
-  def get(a0: Optional[QQmlEngine]) -> Optional[QQmlFileSelector]:
+  def get(engine: Optional[QQmlEngine]) -> Optional[QQmlFileSelector]:
     """
     Calls Qt's 'QQmlFileSelector *QQmlFileSelector::get(QQmlEngine *a0)'.
 
@@ -141,7 +141,7 @@ class QQmlFileSelector(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngine]
+    engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -155,7 +155,7 @@ class QQmlFileSelector(QObject):
     #  QQmlFileSelector *QQmlFileSelector::get(QQmlEngine *a0)
     address = Rituals.call(
         'ritual_ZN16QQmlFileSelector3getEP10QQmlEngine',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(engine),
     )
     return QQmlFileSelector._cuteAt(address)
 

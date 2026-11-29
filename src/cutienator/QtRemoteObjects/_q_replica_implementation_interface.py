@@ -323,7 +323,7 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def waitForSource(self, a0: int) -> bool:
+  def waitForSource(self, timeout: int) -> bool:
     """
     Calls Qt's 'bool QReplicaImplementationInterface::waitForSource(int a0)'.
 
@@ -333,14 +333,14 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    timeout : int
       Passed on as it is.
     """
     #  bool QReplicaImplementationInterface::waitForSource(int a0)
     return self._callAs(
         'QReplicaImplementationInterface',
         'ritual_ZN31QReplicaImplementationInterface13waitForSourceEi',
-        a0,
+        timeout,
     )
 
   @overload(QMetaObject.Call, int, QList[QVariant])

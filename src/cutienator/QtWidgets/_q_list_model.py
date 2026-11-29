@@ -68,18 +68,18 @@ class QListModel(QAbstractListModel):
   - Qt's 'QListModel::~QListModel()': the destructor: Python never removes a
     C++ QListModel.
   - Qt's 'bool QListModel::itemLessThan(const std::pair<QListWidgetItem *,
-    int> &left, const std::pair<QListWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QListWidgetItem *, int> &right)': names
+    'std::pair<QListWidgetItem *, int>', which has no cute class yet.
   - Qt's 'bool QListModel::itemGreaterThan(const std::pair<QListWidgetItem *,
-    int> &left, const std::pair<QListWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QListWidgetItem *, int> &right)': names
+    'std::pair<QListWidgetItem *, int>', which has no cute class yet.
   - Qt's 'QList<QListWidgetItem *>::iterator
     QListModel::sortedInsertionIterator(const QList<QListWidgetItem
     *>::iterator &begin, const QList<QListWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QListWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QListWidgetItem *item)': names
+    'QList<QListWidgetItem *>::iterator', which has no cute class yet.
   - Qt's 'void QListModel::itemChanged(QListWidgetItem *item, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -956,38 +956,39 @@ class QListModel(QAbstractListModel):
   def itemChanged(*__, **_) -> Never:
     """
     Qt's 'void QListModel::itemChanged(QListWidgetItem *item, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QListModel.itemChanged' has no cute function yet. Qt's 'void "
         "QListModel::itemChanged(QListWidgetItem *item, const QList<int> "
-        "&roles)': takes a type Python has no way to hand over yet.")
+        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:
     """
     Qt's 'bool QListModel::itemGreaterThan(const std::pair<QListWidgetItem *,
-    int> &left, const std::pair<QListWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QListWidgetItem *, int> &right)': names
+    'std::pair<QListWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QListModel.itemGreaterThan' has no cute function yet. Qt's 'bool "
         "QListModel::itemGreaterThan(const std::pair<QListWidgetItem *, "
         "int> &left, const std::pair<QListWidgetItem *, int> &right)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::pair<QListWidgetItem *, int>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def itemLessThan(*__, **_) -> Never:
     """
     Qt's 'bool QListModel::itemLessThan(const std::pair<QListWidgetItem *,
-    int> &left, const std::pair<QListWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QListWidgetItem *, int> &right)': names
+    'std::pair<QListWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QListModel.itemLessThan' has no cute function yet. Qt's 'bool "
         "QListModel::itemLessThan(const std::pair<QListWidgetItem *, int> "
-        "&left, const std::pair<QListWidgetItem *, int> &right)': takes a "
-        "type Python has no way to hand over yet.")
+        "&left, const std::pair<QListWidgetItem *, int> &right)': names "
+        "'std::pair<QListWidgetItem *, int>', which has no cute class yet.")
 
   @staticmethod
   def sortedInsertionIterator(*__, **_) -> Never:
@@ -995,13 +996,13 @@ class QListModel(QAbstractListModel):
     Qt's 'QList<QListWidgetItem *>::iterator
     QListModel::sortedInsertionIterator(const QList<QListWidgetItem
     *>::iterator &begin, const QList<QListWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QListWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QListWidgetItem *item)': names
+    'QList<QListWidgetItem *>::iterator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QListModel.sortedInsertionIterator' has no cute function yet. "
         "Qt's 'QList<QListWidgetItem *>::iterator "
         "QListModel::sortedInsertionIterator(const QList<QListWidgetItem "
         "*>::iterator &begin, const QList<QListWidgetItem *>::iterator "
-        "&end, Qt::SortOrder order, QListWidgetItem *item)': takes a type "
-        "Python has no way to hand over yet.")
+        "&end, Qt::SortOrder order, QListWidgetItem *item)': names "
+        "'QList<QListWidgetItem *>::iterator', which has no cute class yet.")

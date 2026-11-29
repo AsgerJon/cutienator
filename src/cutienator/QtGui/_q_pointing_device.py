@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -29,6 +30,7 @@ else:
   #  see 'WAIT'.
   QEventPoint = WAIT['QEventPoint']
   QPointerEvent = WAIT['QPointerEvent']
+  QPointingDevicePrivate = WAIT['QPointingDevicePrivate']
   QPointingDeviceUniqueId = WAIT['QPointingDeviceUniqueId']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,10 +50,10 @@ class QPointingDevice(QInputDevice):
   -----------
 
   Every function of Qt's QPointingDevice that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func', 'setType',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'setType',
   'setCapabilities', 'setMaximumTouchPoints', 'pointerType', 'maximumPoints',
-  'buttonCount', 'uniqueId', 'primaryPointingDevice', 'grabChanged'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'buttonCount', 'uniqueId', 'primaryPointingDevice', '__eq__',
+  'grabChanged'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +67,6 @@ class QPointingDevice(QInputDevice):
     takes.
   - Qt's 'QPointingDevice::~QPointingDevice()': the destructor: Python never
     removes a C++ QPointingDevice.
-  - Qt's 'bool QPointingDevice::operator==(const QPointingDevice &other)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QPointingDevice::QPointingDevice(QPointingDevicePrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -214,6 +212,12 @@ class QPointingDevice(QInputDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPointingDevice'
+
+  #  What C++ makes a QPointingDevice of, unasked, where a QPointingDevice is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPointingDevice is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QPointingDevice Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -377,6 +381,35 @@ class QPointingDevice(QInputDevice):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __eq__(self, other: QPointingDevice) -> bool:
+    """
+    Calls Qt's 'bool QPointingDevice::operator==(const QPointingDevice
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointingdevice.html#operator==
+
+    Parameters
+    ----------
+
+    other : QPointingDevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QPointingDevice::operator==(const QPointingDevice &other) const
+    return self.uglySide.call(
+        'ritual_ZNK15QPointingDeviceeqERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,6 +534,39 @@ class QPointingDevice(QInputDevice):
         name, systemId, devType.value, pType.value, caps.value, maxPoints,
         buttonCount, seatName, self._valueOf(uniqueId),
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QPointingDevicePrivate, QObject)
+  @overload(QPointingDevicePrivate, NoneType)
+  def __init__(
+      self,
+      d: QPointingDevicePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPointingDevice::QPointingDevice(QPointingDevicePrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpointingdevice.html#QPointingDevice
+
+    Parameters
+    ----------
+
+    d : QPointingDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QPointingDevice::QPointingDevice(QPointingDevicePrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QPointingDevice, lambda: Rituals.call(
+        'ritual_ZN15QPointingDeviceC1ER22QPointingDevicePrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

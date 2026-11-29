@@ -18,14 +18,15 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from . import QCalendar, QDate, QDebug, QTime, QTimeZone
+  from . import QCalendar, QDataStream, QDate, QDebug, QTime, QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCalendar = WAIT['QCalendar']
+  QDataStream = WAIT['QDataStream']
   QDate = WAIT['QDate']
   QDebug = WAIT['QDebug']
   QTime = WAIT['QTime']
@@ -45,14 +46,15 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTime that has a ritual and that Python can call
-  so far, 48 names in all: 'isNull', 'isValid', 'date', 'time', 'timeSpec',
-  'offsetFromUtc', 'timeRepresentation', 'timeZone', 'timeZoneAbbreviation',
-  'isDaylightTime', 'toMSecsSinceEpoch', 'toSecsSinceEpoch', 'setDate',
-  'setTime', 'setTimeSpec', 'setOffsetFromUtc', 'setTimeZone',
-  'setMSecsSinceEpoch', 'setSecsSinceEpoch', 'toString', 'addDays',
-  'addMonths', 'addYears', 'addSecs', 'addMSecs', 'toTimeSpec',
-  'toLocalTime', 'toUTC', 'toOffsetFromUtc', 'toTimeZone', 'daysTo',
-  'secsTo', 'msecsTo', 'currentDateTime', 'currentDateTimeUtc', 'fromString',
+  so far, 49 names in all: 'swap', 'isNull', 'isValid', 'date', 'time',
+  'timeSpec', 'offsetFromUtc', 'timeRepresentation', 'timeZone',
+  'timeZoneAbbreviation', 'isDaylightTime', 'toMSecsSinceEpoch',
+  'toSecsSinceEpoch', 'setDate', 'setTime', 'setTimeSpec',
+  'setOffsetFromUtc', 'setTimeZone', 'setMSecsSinceEpoch',
+  'setSecsSinceEpoch', 'toString', 'addDays', 'addMonths', 'addYears',
+  'addSecs', 'addMSecs', 'toTimeSpec', 'toLocalTime', 'toUTC',
+  'toOffsetFromUtc', 'toTimeZone', 'daysTo', 'secsTo', 'msecsTo',
+  'currentDateTime', 'currentDateTimeUtc', 'fromString',
   'fromMSecsSinceEpoch', 'fromSecsSinceEpoch', 'currentMSecsSinceEpoch',
   'currentSecsSinceEpoch', 'equals', '__eq__', '__ne__', '__lt__', '__gt__',
   '__le__', '__ge__', '__rlshift__'. It can be made from Python, in 5 ways;
@@ -69,8 +71,6 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QDateTime &QDateTime::operator=(const QDateTime &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QDateTime::swap(QDateTime &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QString QDateTime::toString(QStringView format) const': takes in
     Python what 'QString QDateTime::toString(const QString &format) const'
     takes.
@@ -124,8 +124,6 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     hand over yet.
   - Qt's 'QDateTime &QDateTime::operator-=(std::chrono::milliseconds
     duration)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QDateTime &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QDateTime &a1)': an
     operator between other classes, written inside this one.
 
@@ -141,8 +139,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   - A function giving a QDateTime back gives a copy the ritual made for
     Python, in a new cute QDateTime.
   - Each name of Qt's QDateTime that has no cute function yet, 'addDuration',
-    'fromStdTimePoint', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromStdTimePoint', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QDateTime, each a class in here as in C++,
@@ -1105,7 +1103,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     return QDateTime._cuteOwning(address)
 
   @overload(THIS)
-  def daysTo(self, a0: QDateTime) -> int:
+  def daysTo(self, other: QDateTime) -> int:
     """
     Calls Qt's 'qint64 QDateTime::daysTo(const QDateTime &a0) const'.
 
@@ -1114,17 +1112,17 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDateTime
+    other : QDateTime
       Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
       own.
     """
     #  qint64 QDateTime::daysTo(const QDateTime &a0) const
     return self.uglySide.call(
-        'ritual_ZNK9QDateTime6daysToERKS_', self._valueOf(a0),
+        'ritual_ZNK9QDateTime6daysToERKS_', self._valueOf(other),
     )
 
   @overload(THIS)
-  def secsTo(self, a0: QDateTime) -> int:
+  def secsTo(self, other: QDateTime) -> int:
     """
     Calls Qt's 'qint64 QDateTime::secsTo(const QDateTime &a0) const'.
 
@@ -1133,17 +1131,17 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDateTime
+    other : QDateTime
       Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
       own.
     """
     #  qint64 QDateTime::secsTo(const QDateTime &a0) const
     return self.uglySide.call(
-        'ritual_ZNK9QDateTime6secsToERKS_', self._valueOf(a0),
+        'ritual_ZNK9QDateTime6secsToERKS_', self._valueOf(other),
     )
 
   @overload(THIS)
-  def msecsTo(self, a0: QDateTime) -> int:
+  def msecsTo(self, other: QDateTime) -> int:
     """
     Calls Qt's 'qint64 QDateTime::msecsTo(const QDateTime &a0) const'.
 
@@ -1152,13 +1150,13 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDateTime
+    other : QDateTime
       Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
       own.
     """
     #  qint64 QDateTime::msecsTo(const QDateTime &a0) const
     return self.uglySide.call(
-        'ritual_ZNK9QDateTime7msecsToERKS_', self._valueOf(a0),
+        'ritual_ZNK9QDateTime7msecsToERKS_', self._valueOf(other),
     )
 
   @overload(THIS)
@@ -1524,6 +1522,36 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QDateTime
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QDateTime &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK9QDateTime',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -1732,6 +1760,25 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDateTime) -> None:
+    """
+    Calls Qt's 'void QDateTime::swap(QDateTime &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetime.html#swap
+
+    Parameters
+    ----------
+
+    other : QDateTime
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDateTime::swap(QDateTime &other)
+    self.uglySide.call(
+        'ritual_ZN9QDateTime4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def addDuration(*__, **_) -> Never:
     """
@@ -1757,14 +1804,3 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
         "QDateTime::fromStdTimePoint(std::chrono::time_point<std::chrono::sy"
         "stem_clock, std::chrono::milliseconds> time)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDateTime::swap(QDateTime &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDateTime.swap' has no cute function yet. Qt's 'void "
-        "QDateTime::swap(QDateTime &other)': takes a type Python has no way "
-        "to hand over yet.")

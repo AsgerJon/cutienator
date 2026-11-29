@@ -668,7 +668,7 @@ class QAbstractAnimationJob(QInheritedListNode):
   def addAnimationChangeListener(
       self,
       listener: Optional[QAnimationJobChangeListener],
-      a1: ChangeTypes,
+      changes: ChangeTypes,
   ) -> None:
     """
     Calls Qt's 'void QAbstractAnimationJob::addAnimationChangeListener(
@@ -685,7 +685,7 @@ class QAbstractAnimationJob(QInheritedListNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : ChangeTypes
+    changes : ChangeTypes
       Passed on as its number.
     """
     #  void QAbstractAnimationJob::addAnimationChangeListener(
@@ -695,7 +695,8 @@ class QAbstractAnimationJob(QInheritedListNode):
         'QAbstractAnimationJob',
         'ritual_ZN21QAbstractAnimationJob26addAnimationChangeListenerEP27QA'
         'nimationJobChangeListener6QFlagsINS_10ChangeTypeEE',
-        self._addressOf(listener, 'QAnimationJobChangeListener'), a1.value,
+        self._addressOf(listener, 'QAnimationJobChangeListener'),
+        changes.value,
     )
 
   @overload(QAnimationJobChangeListener, ChangeTypes)
@@ -703,7 +704,7 @@ class QAbstractAnimationJob(QInheritedListNode):
   def removeAnimationChangeListener(
       self,
       listener: Optional[QAnimationJobChangeListener],
-      a1: ChangeTypes,
+      changes: ChangeTypes,
   ) -> None:
     """
     Calls Qt's 'void QAbstractAnimationJob::removeAnimationChangeListener(
@@ -720,7 +721,7 @@ class QAbstractAnimationJob(QInheritedListNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : ChangeTypes
+    changes : ChangeTypes
       Passed on as its number.
     """
     #  void QAbstractAnimationJob::removeAnimationChangeListener(
@@ -730,11 +731,12 @@ class QAbstractAnimationJob(QInheritedListNode):
         'QAbstractAnimationJob',
         'ritual_ZN21QAbstractAnimationJob29removeAnimationChangeListenerEP2'
         '7QAnimationJobChangeListener6QFlagsINS_10ChangeTypeEE',
-        self._addressOf(listener, 'QAnimationJobChangeListener'), a1.value,
+        self._addressOf(listener, 'QAnimationJobChangeListener'),
+        changes.value,
     )
 
   @overload(int)
-  def updateCurrentTime(self, a0: int) -> None:
+  def updateCurrentTime(self, currentTime: int) -> None:
     """
     Calls Qt's 'void QAbstractAnimationJob::updateCurrentTime(int a0)'.
 
@@ -744,14 +746,14 @@ class QAbstractAnimationJob(QInheritedListNode):
     Parameters
     ----------
 
-    a0 : int
+    currentTime : int
       Passed on as it is.
     """
     #  void QAbstractAnimationJob::updateCurrentTime(int a0)
     ritual = 'ritual_ZN21QAbstractAnimationJob17updateCurrentTimeEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QAbstractAnimationJob17updateCurrentTimeEi'
-    self._callAs('QAbstractAnimationJob', ritual, a0)
+    self._callAs('QAbstractAnimationJob', ritual, currentTime)
 
   @overload(int)
   def updateLoopCount(self, a0: int) -> None:

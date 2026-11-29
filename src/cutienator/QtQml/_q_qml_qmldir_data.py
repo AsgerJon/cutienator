@@ -187,7 +187,7 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlDataBlob.SourceCodeData)
-  def dataReceived(self, a0: QQmlDataBlob.SourceCodeData) -> None:
+  def dataReceived(self, data: QQmlDataBlob.SourceCodeData) -> None:
     """
     Calls Qt's 'void QQmlQmldirData::dataReceived(const SourceCodeData &a0)'.
 
@@ -196,7 +196,7 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlDataBlob.SourceCodeData
+    data : QQmlDataBlob.SourceCodeData
       Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
       which stays Python's own.
     """
@@ -204,7 +204,7 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QQmlQmldirData12dataReceivedERKN12QQmlDataBlob14SourceC'
         'odeDataE',
-        self._valueOf(a0),
+        self._valueOf(data),
     )
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])

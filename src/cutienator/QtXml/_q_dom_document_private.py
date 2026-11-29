@@ -16,13 +16,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QTextStream
   from . import QDomDocumentTypePrivate, QDomElementPrivate
   from . import QDomImplementationPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTextStream = WAIT['QTextStream']
 
 
 class QDomDocumentPrivate(QDomNodePrivate):
@@ -41,9 +48,10 @@ class QDomDocumentPrivate(QDomNodePrivate):
   -----------
 
   Every function of Qt's QDomDocumentPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'doctype', 'implementation',
-  'documentElement', 'cloneNode', 'nodeType', 'clear'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 7 names in all: 'doctype', 'implementation',
+  'documentElement', 'cloneNode', 'nodeType', 'clear', 'saveDocument'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +59,6 @@ class QDomDocumentPrivate(QDomNodePrivate):
   - Qt's 'QDomDocumentPrivate::~QDomDocumentPrivate()': the destructor:
     Python removes its C++ QDomDocumentPrivate by it, and has no other use
     for it.
-  - Qt's 'void QDomDocumentPrivate::saveDocument(QTextStream &stream, const
-    int indent, QDomNode::EncodingPolicy encUsed) const': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,8 +85,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
     'createComment', 'createDocumentFragment', 'createElement',
     'createElementNS', 'createEntityReference',
     'createProcessingInstruction', 'createTextNode', 'importNode',
-    'saveDocument', 'setContent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setContent', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +321,41 @@ class QDomDocumentPrivate(QDomNodePrivate):
       ritual = 'ritual_own_ZN19QDomDocumentPrivate5clearEv'
     self.uglySide.call(ritual)
 
+  @overload(QTextStream, int, QDomNode.EncodingPolicy)
+  def saveDocument(
+      self,
+      stream: QTextStream,
+      indent: int,
+      encUsed: QDomNode.EncodingPolicy,
+  ) -> None:
+    """
+    Calls Qt's 'void QDomDocumentPrivate::saveDocument(QTextStream &stream,
+    const int indent, QDomNode::EncodingPolicy encUsed) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomdocumentprivate.html#saveDocument
+
+    Parameters
+    ----------
+
+    stream : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    indent : int
+      Passed on as it is.
+
+    encUsed : QDomNode.EncodingPolicy
+      Passed on as its number.
+    """
+    #  void QDomDocumentPrivate::saveDocument(QTextStream &stream, const int
+    #      indent, QDomNode::EncodingPolicy encUsed) const
+    self.uglySide.call(
+        'ritual_ZNK19QDomDocumentPrivate12saveDocumentER11QTextStreamiN8QDo'
+        'mNode14EncodingPolicyE',
+        self._addressOf(stream), indent, encUsed.value,
+    )
+
   @staticmethod
   def createAttribute(*__, **_) -> Never:
     """
@@ -493,19 +533,6 @@ class QDomDocumentPrivate(QDomNodePrivate):
         "'QDomDocumentFragmentPrivate::QDomDocumentFragmentPrivate(QDomNodeP"
         "rivate*, bool)', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def saveDocument(*__, **_) -> Never:
-    """
-    Qt's 'void QDomDocumentPrivate::saveDocument(QTextStream &stream, const
-    int indent, QDomNode::EncodingPolicy encUsed) const': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDomDocumentPrivate.saveDocument' has no cute function yet. Qt's "
-        "'void QDomDocumentPrivate::saveDocument(QTextStream &stream, const "
-        "int indent, QDomNode::EncodingPolicy encUsed) const': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def setContent(*__, **_) -> Never:

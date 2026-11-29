@@ -12,6 +12,7 @@ QGridLayoutRowData binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from . import QGridLayoutBox
 
@@ -37,14 +38,13 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutRowData that has a ritual and that Python
-  can call so far, 2 names in all: 'reset', 'totalBox'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 3 names in all: 'reset', 'totalBox', 'stealBox'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QGridLayoutRowData::stealBox(int start, int end, int which,
-    qreal *positions, qreal *sizes)': takes a number to change where it is.
   - Qt's 'QGridLayoutRowData::~QGridLayoutRowData()': the destructor: Python
     removes its C++ QGridLayoutRowData by it, and has no other use for it.
 
@@ -68,8 +68,8 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   - A function giving a QGridLayoutRowData back gives a copy the ritual made
     for Python, in a new cute QGridLayoutRowData.
   - Each name of Qt's QGridLayoutRowData that has no cute function yet,
-    'calculateGeometries', 'distributeMultiCells', 'stealBox', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'calculateGeometries', 'distributeMultiCells', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +183,48 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
     #  void QGridLayoutRowData::reset(int count)
     self.uglySide.call('ritual_ZN18QGridLayoutRowData5resetEi', count)
 
+  @overload(int, int, int)
+  def stealBox(
+      self,
+      start: int,
+      end: int,
+      which: int,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QGridLayoutRowData::stealBox(int start, int end, int
+    which, qreal *positions, qreal *sizes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgridlayoutrowdata.html#stealBox
+
+    Parameters
+    ----------
+
+    start : int
+      Passed on as it is.
+
+    end : int
+      Passed on as it is.
+
+    which : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'positions' and 'sizes', in that order.
+    """
+    #  void QGridLayoutRowData::stealBox(int start, int end, int which, qreal
+    #      *positions, qreal *sizes)
+    positions = ctypes.c_double()
+    sizes = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN18QGridLayoutRowData8stealBoxEiiiPdS0_',
+        start, end, which, ctypes.addressof(positions),
+        ctypes.addressof(sizes),
+    )
+    return positions.value, sizes.value
+
   @staticmethod
   def calculateGeometries(*__, **_) -> Never:
     """
@@ -221,14 +263,3 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
         "double*, double*, double*, QGridLayoutBox const&, "
         "QGridLayoutRowInfo const&, bool)', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def stealBox(*__, **_) -> Never:
-    """
-    Qt's 'void QGridLayoutRowData::stealBox(int start, int end, int which,
-    qreal *positions, qreal *sizes)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutRowData.stealBox' has no cute function yet. Qt's 'void "
-        "QGridLayoutRowData::stealBox(int start, int end, int which, qreal "
-        "*positions, qreal *sizes)': takes a number to change where it is.")

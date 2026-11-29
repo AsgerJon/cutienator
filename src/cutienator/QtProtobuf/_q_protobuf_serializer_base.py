@@ -46,20 +46,17 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufSerializerBase that has a ritual and that
-  Python can call so far, 6 names in all: 'serializeMessage',
-  'isOneofOrOptionalField', 'serializeMessageField', 'serializeScalarField',
-  'serializeMessageFieldBegin', 'serializeMessageFieldEnd'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 7 names in all: 'serializeMessage',
+  'isOneofOrOptionalField', 'serializeMessageField', 'serializeEnum',
+  'serializeScalarField', 'serializeMessageFieldBegin',
+  'serializeMessageFieldEnd'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QProtobufSerializerBase::~QProtobufSerializerBase()': the
     destructor: Python never removes a C++ QProtobufSerializerBase.
-  - Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
-    QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,8 +77,8 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QProtobufSerializerBase.
   - Each name of Qt's QProtobufSerializerBase that has no cute function yet,
-    '__init__', 'serializeEnum', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +303,38 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
+  def serializeEnum(
+      self,
+      value: QVariant,
+      fieldInfo: QtProtobufPrivate.QProtobufFieldInfo,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value,
+    const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufserializerbase.html#serializeEnum
+
+    Parameters
+    ----------
+
+    value : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    fieldInfo : QtProtobufPrivate.QProtobufFieldInfo
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufFieldInfo, which stays Python's own.
+    """
+    #  bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
+    #      QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)
+    return self.uglySide.call(
+        'ritual_ZN23QProtobufSerializerBase13serializeEnumER8QVariantRKN17Q'
+        'tProtobufPrivate18QProtobufFieldInfoE',
+        self._addressOf(value), self._valueOf(fieldInfo),
+    )
+
+  @overload(QVariant, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
   def serializeScalarField(
       self,
       value: QVariant,
@@ -354,7 +383,7 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, WAIT['QtProtobufPrivate.QProtobufFieldInfo'])
   def serializeMessageFieldEnd(
       self,
-      a0: Optional[QProtobufMessage],
+      message: Optional[QProtobufMessage],
       a1: QtProtobufPrivate.QProtobufFieldInfo,
   ) -> None:
     """
@@ -367,7 +396,7 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QProtobufMessage]
+    message : Optional[QProtobufMessage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -381,18 +410,5 @@ class QProtobufSerializerBase(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN23QProtobufSerializerBase24serializeMessageFieldEndEPK16Q'
         'ProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(message), self._valueOf(a1),
     )
-
-  @staticmethod
-  def serializeEnum(*__, **_) -> Never:
-    """
-    Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value, const
-    QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufSerializerBase.serializeEnum' has no cute function yet. "
-        "Qt's 'bool QProtobufSerializerBase::serializeEnum(QVariant &value, "
-        "const QtProtobufPrivate::QProtobufFieldInfo &fieldInfo)': takes a "
-        "type Python has no way to hand over yet.")

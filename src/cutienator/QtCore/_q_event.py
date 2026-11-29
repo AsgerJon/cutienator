@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -31,13 +32,11 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   far, 12 names in all: 'type', 'spontaneous', 'setAccepted', 'isAccepted',
   'accept', 'ignore', 'isInputEvent', 'isPointerEvent', 'isSinglePointEvent',
   'registerEventType', 'clone', 'setSpontaneous'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QEvent::QEvent(const QEvent &a0)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QEvent &QEvent::operator=(const QEvent &other)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'QEvent::~QEvent()': the destructor: Python never removes a C++
@@ -442,6 +441,26 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, type: QEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QEvent::QEvent(const QEvent &a0)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qevent.html#QEvent
+
+    Parameters
+    ----------
+
+    type : QEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QEvent::QEvent(const QEvent &a0)
+    self._noteCreation(QEvent, lambda: Rituals.call(
+        'ritual_ZN6QEventC1ERKS_', self._addressOf(type),
+    ))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:

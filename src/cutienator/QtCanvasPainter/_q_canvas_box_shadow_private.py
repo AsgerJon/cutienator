@@ -58,15 +58,13 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   -----------
 
   Every function of Qt's QCanvasBoxShadowPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'clone', 'get', 'create',
+  Python can call so far, 9 names in all: 'clone', 'equals', 'get', 'create',
   'getFromCanvasBrush', 'createPaint', 'createBoxShadow', 'clampedRadius',
   'clampedColor'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QCanvasBoxShadowPrivate::equals(const QCanvasBrushPrivate
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'const QCanvasBoxShadowPrivate *QCanvasBoxShadowPrivate::get(const
     QCanvasBoxShadow *brush)': takes in Python what 'QCanvasBoxShadowPrivate
     *QCanvasBoxShadowPrivate::get(QCanvasBoxShadow *brush)' takes.
@@ -223,6 +221,29 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QCanvasBrushPrivate)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasBoxShadowPrivate::equals(const
+    QCanvasBrushPrivate &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasboxshadowprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasBoxShadowPrivate::equals(const QCanvasBrushPrivate &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushPrivate',
+        self._addressOf(other),
+    )
 
   @overload(QCanvasPainter)
   @overload(NoneType)

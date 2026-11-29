@@ -501,7 +501,7 @@ class QCheckBox(QAbstractButton):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QCheckBox::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -510,7 +510,7 @@ class QCheckBox(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -518,7 +518,7 @@ class QCheckBox(QAbstractButton):
     ritual = 'ritual_ZN9QCheckBox14mouseMoveEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QCheckBox14mouseMoveEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionButton)
   @overload(NoneType)

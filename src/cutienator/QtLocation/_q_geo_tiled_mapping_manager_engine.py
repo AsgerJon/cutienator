@@ -74,7 +74,7 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     the destructor: Python never removes a C++ QGeoTiledMappingManagerEngine.
   - Qt's 'void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
     *map, const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
-    &tilesRemoved)': takes a type Python has no way to hand over yet.
+    &tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'QSharedPointer<QGeoTileTexture>
     QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec &spec)':
     gives a type Python has no way to take yet.
@@ -722,12 +722,12 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     """
     Qt's 'void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
     *map, const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
-    &tilesRemoved)': takes a type Python has no way to hand over yet.
+    &tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMappingManagerEngine.updateTileRequests' has no cute "
         "function yet. Qt's 'void "
         "QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap "
         "*map, const QSet<QGeoTileSpec> &tilesAdded, const "
-        "QSet<QGeoTileSpec> &tilesRemoved)': takes a type Python has no way "
-        "to hand over yet.")
+        "QSet<QGeoTileSpec> &tilesRemoved)': names 'QSet<QGeoTileSpec>', "
+        "which has no cute class yet.")

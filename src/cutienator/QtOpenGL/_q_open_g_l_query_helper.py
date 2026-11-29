@@ -12,6 +12,7 @@ QOpenGLQueryHelper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -47,28 +48,17 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLQueryHelper that has a ritual and that Python
-  can call so far, 4 names in all: 'glEndQuery', 'glBeginQuery', 'glIsQuery',
-  'glQueryCounter'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 11 names in all: 'glGetQueryObjectuiv',
+  'glGetQueryObjectiv', 'glGetQueryiv', 'glEndQuery', 'glBeginQuery',
+  'glIsQuery', 'glGenQueries', 'glGetInteger64v', 'glGetQueryObjectui64v',
+  'glGetQueryObjecti64v', 'glQueryCounter'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpenGLQueryHelper::glGetQueryObjectuiv(GLuint id, GLenum
-    pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLQueryHelper::glGetQueryObjectiv(GLuint id, GLenum
-    pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLQueryHelper::glGetQueryiv(GLenum target, GLenum pname,
-    GLint *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const GLuint
     *ids)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLQueryHelper::glGenQueries(GLsizei n, GLuint *ids)':
-    takes a number to change where it is.
-  - Qt's 'void QOpenGLQueryHelper::glGetInteger64v(GLenum pname, GLint64
-    *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLQueryHelper::glGetQueryObjectui64v(GLuint id, GLenum
-    pname, GLuint64 *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLQueryHelper::glGetQueryObjecti64v(GLuint id, GLenum
-    pname, GLint64 *params)': takes a number to change where it is.
   - Qt's 'QOpenGLQueryHelper::~QOpenGLQueryHelper()': the destructor: Python
     removes its C++ QOpenGLQueryHelper by it, and has no other use for it.
 
@@ -85,10 +75,8 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpenGLQueryHelper back gives a copy the ritual made
     for Python, in a new cute QOpenGLQueryHelper.
   - Each name of Qt's QOpenGLQueryHelper that has no cute function yet,
-    'glDeleteQueries', 'glGenQueries', 'glGetInteger64v',
-    'glGetQueryObjecti64v', 'glGetQueryObjectiv', 'glGetQueryObjectui64v',
-    'glGetQueryObjectuiv', 'glGetQueryiv', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'glDeleteQueries', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +90,12 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLQueryHelper'
+
+  #  What C++ makes a QOpenGLQueryHelper of, unasked, where a
+  #  QOpenGLQueryHelper is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QOpenGLQueryHelper is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QOpenGLContext',)
 
   #  Qt's '~QOpenGLQueryHelper()'. Naming it makes this a value class: Python
   #  owns every C++ QOpenGLQueryHelper behind a cute one, and removes it by
@@ -180,6 +174,105 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, int)
+  def glGetQueryObjectuiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetQueryObjectuiv(GLuint id,
+    GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetQueryObjectuiv
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetQueryObjectuiv(GLuint id, GLenum pname,
+    #      GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper19glGetQueryObjectuivEjjPj',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjectiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetQueryObjectiv(GLuint id, GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetQueryObjectiv
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetQueryObjectiv(GLuint id, GLenum pname,
+    #      GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper18glGetQueryObjectivEjjPi',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetQueryiv(GLenum target, GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetQueryiv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetQueryiv(GLenum target, GLenum pname,
+    #      GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper12glGetQueryivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int)
   def glEndQuery(self, target: int) -> None:
     """
@@ -237,6 +330,131 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QOpenGLQueryHelper9glIsQueryEj', id,
     )
 
+  @overload(int)
+  def glGenQueries(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGenQueries(GLsizei n, GLuint
+    *ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGenQueries
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'ids', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGenQueries(GLsizei n, GLuint *ids)
+    ids = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper12glGenQueriesEiPj',
+        n, ctypes.addressof(ids),
+    )
+    return ids.value
+
+  @overload(int)
+  def glGetInteger64v(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetInteger64v(GLenum pname,
+    GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetInteger64v
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetInteger64v(GLenum pname, GLint64
+    #      *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper15glGetInteger64vEjPl',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjectui64v(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetQueryObjectui64v(GLuint id,
+    GLenum pname, GLuint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetQueryObjectui64v
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetQueryObjectui64v(GLuint id, GLenum
+    #      pname, GLuint64 *params)
+    params = ctypes.c_ulonglong()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper21glGetQueryObjectui64vEjjPm',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjecti64v(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glGetQueryObjecti64v(GLuint id,
+    GLenum pname, GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glGetQueryObjecti64v
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLQueryHelper::glGetQueryObjecti64v(GLuint id, GLenum pname,
+    #      GLint64 *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper20glGetQueryObjecti64vEjjPl',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int)
   def glQueryCounter(self, id: int, target: int) -> None:
     """
@@ -270,84 +488,3 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
         "'QOpenGLQueryHelper.glDeleteQueries' has no cute function yet. "
         "Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const "
         "GLuint *ids)': names 'GLuint', which has no cute class yet.")
-
-  @staticmethod
-  def glGenQueries(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGenQueries(GLsizei n, GLuint *ids)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGenQueries' has no cute function yet. Qt's "
-        "'void QOpenGLQueryHelper::glGenQueries(GLsizei n, GLuint *ids)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def glGetInteger64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetInteger64v(GLenum pname, GLint64
-    *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetInteger64v' has no cute function yet. "
-        "Qt's 'void QOpenGLQueryHelper::glGetInteger64v(GLenum pname, "
-        "GLint64 *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetQueryObjecti64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetQueryObjecti64v(GLuint id, GLenum
-    pname, GLint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetQueryObjecti64v' has no cute function "
-        "yet. Qt's 'void QOpenGLQueryHelper::glGetQueryObjecti64v(GLuint "
-        "id, GLenum pname, GLint64 *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetQueryObjectiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetQueryObjectiv(GLuint id, GLenum
-    pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetQueryObjectiv' has no cute function yet. "
-        "Qt's 'void QOpenGLQueryHelper::glGetQueryObjectiv(GLuint id, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetQueryObjectui64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetQueryObjectui64v(GLuint id, GLenum
-    pname, GLuint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetQueryObjectui64v' has no cute function "
-        "yet. Qt's 'void QOpenGLQueryHelper::glGetQueryObjectui64v(GLuint "
-        "id, GLenum pname, GLuint64 *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetQueryObjectuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetQueryObjectuiv(GLuint id, GLenum
-    pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetQueryObjectuiv' has no cute function yet. "
-        "Qt's 'void QOpenGLQueryHelper::glGetQueryObjectuiv(GLuint id, "
-        "GLenum pname, GLuint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetQueryiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glGetQueryiv(GLenum target, GLenum pname,
-    GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glGetQueryiv' has no cute function yet. Qt's "
-        "'void QOpenGLQueryHelper::glGetQueryiv(GLenum target, GLenum "
-        "pname, GLint *params)': takes a number to change where it is.")

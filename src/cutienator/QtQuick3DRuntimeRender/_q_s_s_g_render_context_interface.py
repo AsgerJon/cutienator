@@ -49,32 +49,32 @@ class QSSGRenderContextInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderContextInterface::~QSSGRenderContextInterface()': the
     destructor: Python never removes a C++ QSSGRenderContextInterface.
   - Qt's 'const std::unique_ptr<QSSGRenderer>
-    &QSSGRenderContextInterface::renderer() const': gives a type Python has
-    no way to take yet.
+    &QSSGRenderContextInterface::renderer() const': gives
+    'std::unique_ptr<QSSGRenderer>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGBufferManager>
-    &QSSGRenderContextInterface::bufferManager() const': gives a type Python
-    has no way to take yet.
+    &QSSGRenderContextInterface::bufferManager() const': gives
+    'std::unique_ptr<QSSGBufferManager>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGRhiContext>
-    &QSSGRenderContextInterface::rhiContext() const': gives a type Python has
-    no way to take yet.
+    &QSSGRenderContextInterface::rhiContext() const': gives
+    'std::unique_ptr<QSSGRhiContext>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGShaderCache>
-    &QSSGRenderContextInterface::shaderCache() const': gives a type Python
-    has no way to take yet.
+    &QSSGRenderContextInterface::shaderCache() const': gives
+    'std::unique_ptr<QSSGShaderCache>', which has no cute class yet.
   - Qt's 'const std::shared_ptr<QSSGShaderLibraryManager>
-    &QSSGRenderContextInterface::shaderLibraryManager() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::shaderLibraryManager() const': gives
+    'std::shared_ptr<QSSGShaderLibraryManager>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGCustomMaterialSystem>
-    &QSSGRenderContextInterface::customMaterialSystem() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::customMaterialSystem() const': gives
+    'std::unique_ptr<QSSGCustomMaterialSystem>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGProgramGenerator>
-    &QSSGRenderContextInterface::shaderProgramGenerator() const': gives a
-    type Python has no way to take yet.
+    &QSSGRenderContextInterface::shaderProgramGenerator() const': gives
+    'std::unique_ptr<QSSGProgramGenerator>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGDebugDrawSystem>
-    &QSSGRenderContextInterface::debugDrawSystem() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::debugDrawSystem() const': gives
+    'std::unique_ptr<QSSGDebugDrawSystem>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QSSGPerFrameAllocator>
-    &QSSGRenderContextInterface::perFrameAllocator() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::perFrameAllocator() const': gives
+    'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -231,117 +231,122 @@ class QSSGRenderContextInterface(CuteMixin, metaclass=MetaCute):
   def bufferManager(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGBufferManager>
-    &QSSGRenderContextInterface::bufferManager() const': gives a type Python
-    has no way to take yet.
+    &QSSGRenderContextInterface::bufferManager() const': gives
+    'std::unique_ptr<QSSGBufferManager>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.bufferManager' has no cute function "
         "yet. Qt's 'const std::unique_ptr<QSSGBufferManager> "
-        "&QSSGRenderContextInterface::bufferManager() const': gives a type "
-        "Python has no way to take yet.")
+        "&QSSGRenderContextInterface::bufferManager() const': gives "
+        "'std::unique_ptr<QSSGBufferManager>', which has no cute class yet.")
 
   @staticmethod
   def customMaterialSystem(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGCustomMaterialSystem>
-    &QSSGRenderContextInterface::customMaterialSystem() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::customMaterialSystem() const': gives
+    'std::unique_ptr<QSSGCustomMaterialSystem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.customMaterialSystem' has no cute "
         "function yet. Qt's 'const "
         "std::unique_ptr<QSSGCustomMaterialSystem> "
         "&QSSGRenderContextInterface::customMaterialSystem() const': gives "
-        "a type Python has no way to take yet.")
+        "'std::unique_ptr<QSSGCustomMaterialSystem>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def debugDrawSystem(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGDebugDrawSystem>
-    &QSSGRenderContextInterface::debugDrawSystem() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::debugDrawSystem() const': gives
+    'std::unique_ptr<QSSGDebugDrawSystem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.debugDrawSystem' has no cute function "
         "yet. Qt's 'const std::unique_ptr<QSSGDebugDrawSystem> "
-        "&QSSGRenderContextInterface::debugDrawSystem() const': gives a "
-        "type Python has no way to take yet.")
+        "&QSSGRenderContextInterface::debugDrawSystem() const': gives "
+        "'std::unique_ptr<QSSGDebugDrawSystem>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def perFrameAllocator(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGPerFrameAllocator>
-    &QSSGRenderContextInterface::perFrameAllocator() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::perFrameAllocator() const': gives
+    'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.perFrameAllocator' has no cute "
         "function yet. Qt's 'const std::unique_ptr<QSSGPerFrameAllocator> "
-        "&QSSGRenderContextInterface::perFrameAllocator() const': gives a "
-        "type Python has no way to take yet.")
+        "&QSSGRenderContextInterface::perFrameAllocator() const': gives "
+        "'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def renderer(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGRenderer>
-    &QSSGRenderContextInterface::renderer() const': gives a type Python has
-    no way to take yet.
+    &QSSGRenderContextInterface::renderer() const': gives
+    'std::unique_ptr<QSSGRenderer>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.renderer' has no cute function yet. "
         "Qt's 'const std::unique_ptr<QSSGRenderer> "
-        "&QSSGRenderContextInterface::renderer() const': gives a type "
-        "Python has no way to take yet.")
+        "&QSSGRenderContextInterface::renderer() const': gives "
+        "'std::unique_ptr<QSSGRenderer>', which has no cute class yet.")
 
   @staticmethod
   def rhiContext(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGRhiContext>
-    &QSSGRenderContextInterface::rhiContext() const': gives a type Python has
-    no way to take yet.
+    &QSSGRenderContextInterface::rhiContext() const': gives
+    'std::unique_ptr<QSSGRhiContext>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.rhiContext' has no cute function yet. "
         "Qt's 'const std::unique_ptr<QSSGRhiContext> "
-        "&QSSGRenderContextInterface::rhiContext() const': gives a type "
-        "Python has no way to take yet.")
+        "&QSSGRenderContextInterface::rhiContext() const': gives "
+        "'std::unique_ptr<QSSGRhiContext>', which has no cute class yet.")
 
   @staticmethod
   def shaderCache(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGShaderCache>
-    &QSSGRenderContextInterface::shaderCache() const': gives a type Python
-    has no way to take yet.
+    &QSSGRenderContextInterface::shaderCache() const': gives
+    'std::unique_ptr<QSSGShaderCache>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.shaderCache' has no cute function yet. "
         "Qt's 'const std::unique_ptr<QSSGShaderCache> "
-        "&QSSGRenderContextInterface::shaderCache() const': gives a type "
-        "Python has no way to take yet.")
+        "&QSSGRenderContextInterface::shaderCache() const': gives "
+        "'std::unique_ptr<QSSGShaderCache>', which has no cute class yet.")
 
   @staticmethod
   def shaderLibraryManager(*__, **_) -> Never:
     """
     Qt's 'const std::shared_ptr<QSSGShaderLibraryManager>
-    &QSSGRenderContextInterface::shaderLibraryManager() const': gives a type
-    Python has no way to take yet.
+    &QSSGRenderContextInterface::shaderLibraryManager() const': gives
+    'std::shared_ptr<QSSGShaderLibraryManager>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.shaderLibraryManager' has no cute "
         "function yet. Qt's 'const "
         "std::shared_ptr<QSSGShaderLibraryManager> "
         "&QSSGRenderContextInterface::shaderLibraryManager() const': gives "
-        "a type Python has no way to take yet.")
+        "'std::shared_ptr<QSSGShaderLibraryManager>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def shaderProgramGenerator(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QSSGProgramGenerator>
-    &QSSGRenderContextInterface::shaderProgramGenerator() const': gives a
-    type Python has no way to take yet.
+    &QSSGRenderContextInterface::shaderProgramGenerator() const': gives
+    'std::unique_ptr<QSSGProgramGenerator>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderContextInterface.shaderProgramGenerator' has no cute "
         "function yet. Qt's 'const std::unique_ptr<QSSGProgramGenerator> "
         "&QSSGRenderContextInterface::shaderProgramGenerator() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'std::unique_ptr<QSSGProgramGenerator>', which has no cute "
+        "class yet.")

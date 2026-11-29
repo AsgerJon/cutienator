@@ -66,7 +66,8 @@ class QSGSoftwareInternalRectangleNode(QSGInternalRectangleNode):
   ------------------------------------------
 
   - Qt's 'void QSGSoftwareInternalRectangleNode::setGradientStops(const
-    QGradientStops &stops)': takes a type Python has no way to hand over yet.
+    QGradientStops &stops)': names 'QGradientStops', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -571,7 +572,7 @@ class QSGSoftwareInternalRectangleNode(QSGInternalRectangleNode):
 
   @overload(QPainter)
   @overload(NoneType)
-  def paint(self, a0: Optional[QPainter]) -> None:
+  def paint(self, painter: Optional[QPainter]) -> None:
     """
     Calls Qt's 'void QSGSoftwareInternalRectangleNode::paint(QPainter *a0)'.
 
@@ -581,14 +582,14 @@ class QSGSoftwareInternalRectangleNode(QSGInternalRectangleNode):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QSGSoftwareInternalRectangleNode::paint(QPainter *a0)
     self.uglySide.call(
         'ritual_ZN32QSGSoftwareInternalRectangleNode5paintEP8QPainter',
-        self._addressOf(a0),
+        self._addressOf(painter),
     )
 
   @overload(QPainter, QRect)

@@ -124,6 +124,12 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPrinterPrivate'
 
+  #  What C++ makes a QPrinterPrivate of, unasked, where a QPrinterPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPrinterPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPrinter',)
+
   #  Qt's '~QPrinterPrivate()'. Naming it makes this a value class: Python
   #  owns every C++ QPrinterPrivate behind a cute one, and removes it by this
   #  ritual.
@@ -155,7 +161,7 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setPreviewMode(self, a0: bool) -> None:
+  def setPreviewMode(self, enable: bool) -> None:
     """
     Calls Qt's 'void QPrinterPrivate::setPreviewMode(bool a0)'.
 
@@ -165,11 +171,13 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QPrinterPrivate::setPreviewMode(bool a0)
-    self.uglySide.call('ritual_ZN15QPrinterPrivate14setPreviewModeEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QPrinterPrivate14setPreviewModeEb', enable,
+    )
 
   @overload(QPrintEngine.PrintEnginePropertyKey, QVariant)
   def setProperty(

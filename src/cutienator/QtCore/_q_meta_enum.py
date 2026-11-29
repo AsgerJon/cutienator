@@ -7,6 +7,7 @@ QMetaEnum binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -15,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QMetaObject, QMetaType
 else:
@@ -42,20 +43,16 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaEnum that has a ritual and that Python can call
-  so far, 14 names in all: 'name', 'enumName', 'metaType', 'isFlag',
-  'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'scope', 'valueToKey',
-  'valueToKeys', 'enclosingMetaObject', 'isValid'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  so far, 16 names in all: 'name', 'enumName', 'metaType', 'isFlag',
+  'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'scope', 'keyToValue',
+  'keysToValue', 'valueToKey', 'valueToKeys', 'enclosingMetaObject',
+  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'std::optional<quint64> QMetaEnum::value64(int index) const': gives
     a type Python has no way to take yet.
-  - Qt's 'int QMetaEnum::keyToValue(const char *key, bool *ok) const': takes
-    a number to change where it is.
-  - Qt's 'int QMetaEnum::keysToValue(const char *keys, bool *ok) const':
-    takes a number to change where it is.
   - Qt's 'std::optional<quint64> QMetaEnum::keyToValue64(const char *key)
     const': gives a type Python has no way to take yet.
   - Qt's 'std::optional<quint64> QMetaEnum::keysToValue64(const char *keys)
@@ -80,9 +77,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaEnum back gives a copy the ritual made for
     Python, in a new cute QMetaEnum.
   - Each name of Qt's QMetaEnum that has no cute function yet, 'fromType',
-    'keyToValue', 'keyToValue64', 'keysToValue', 'keysToValue64', 'value64',
-    'value_helper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'keyToValue64', 'keysToValue64', 'value64', 'value_helper', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,7 +123,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaEnum::name() const
     chars = self.uglySide.call('ritual_ZNK9QMetaEnum4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def enumName(self) -> Optional[str]:
     """
@@ -143,7 +139,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaEnum::enumName() const
     chars = self.uglySide.call('ritual_ZNK9QMetaEnum8enumNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def metaType(self) -> QMetaType:
     """
@@ -219,7 +215,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaEnum::key(int index) const
     chars = self.uglySide.call('ritual_ZNK9QMetaEnum3keyEi', index)
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload(int)
   def value(self, index: int) -> int:
@@ -251,7 +247,64 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaEnum::scope() const
     chars = self.uglySide.call('ritual_ZNK9QMetaEnum5scopeEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @overload(str)
+  @overload(NoneType)
+  def keyToValue(self, key: Optional[str]) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QMetaEnum::keyToValue(const char *key, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#keyToValue
+
+    Parameters
+    ----------
+
+    key : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QMetaEnum::keyToValue(const char *key, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK9QMetaEnum10keyToValueEPKcPb',
+        self._bytesOf(key), ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  @overload(NoneType)
+  def keysToValue(self, keys: Optional[str]) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QMetaEnum::keysToValue(const char *keys, bool *ok)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#keysToValue
+
+    Parameters
+    ----------
+
+    keys : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QMetaEnum::keysToValue(const char *keys, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK9QMetaEnum11keysToValueEPKcPb',
+        self._bytesOf(keys), ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(int)
   def valueToKey(self, value: int) -> Optional[str]:
@@ -274,7 +327,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaEnum::valueToKey(quint64 value) const
     chars = self.uglySide.call('ritual_ZNK9QMetaEnum10valueToKeyEy', value)
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload(int)
   def valueToKeys(self, value: int) -> QByteArray:
@@ -416,17 +469,6 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
         "function.")
 
   @staticmethod
-  def keyToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QMetaEnum::keyToValue(const char *key, bool *ok) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.keyToValue' has no cute function yet. Qt's 'int "
-        "QMetaEnum::keyToValue(const char *key, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def keyToValue64(*__, **_) -> Never:
     """
     Qt's 'std::optional<quint64> QMetaEnum::keyToValue64(const char *key)
@@ -436,17 +478,6 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
         "'QMetaEnum.keyToValue64' has no cute function yet. Qt's "
         "'std::optional<quint64> QMetaEnum::keyToValue64(const char *key) "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def keysToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QMetaEnum::keysToValue(const char *keys, bool *ok) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMetaEnum.keysToValue' has no cute function yet. Qt's 'int "
-        "QMetaEnum::keysToValue(const char *keys, bool *ok) const': takes a "
-        "number to change where it is.")
 
   @staticmethod
   def keysToValue64(*__, **_) -> Never:

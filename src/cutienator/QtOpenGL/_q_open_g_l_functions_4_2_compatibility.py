@@ -8,6 +8,7 @@ QOpenGLFunctions_4_2_Compatibility binding of the Qt C++
 #  here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QOpenGLContext
   from . import QOpenGLVersionProfile
@@ -45,124 +46,156 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_4_2_Compatibility that has a ritual
-  and that Python can call so far, 418 names in all:
+  and that Python can call so far, 506 names in all:
   'initializeOpenGLFunctions', 'glViewport', 'glDepthRange', 'glIsEnabled',
-  'glGetError', 'glReadBuffer', 'glPixelStorei', 'glPixelStoref',
-  'glDepthFunc', 'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc',
-  'glFlush', 'glFinish', 'glEnable', 'glDisable', 'glDepthMask',
-  'glColorMask', 'glStencilMask', 'glClearDepth', 'glClearStencil',
-  'glClearColor', 'glClear', 'glDrawBuffer', 'glTexParameteri',
-  'glTexParameterf', 'glScissor', 'glPolygonMode', 'glPointSize',
-  'glLineWidth', 'glHint', 'glFrontFace', 'glCullFace', 'glIndexub',
-  'glIsTexture', 'glBindTexture', 'glCopyTexSubImage2D',
-  'glCopyTexSubImage1D', 'glCopyTexImage2D', 'glCopyTexImage1D',
-  'glPolygonOffset', 'glDrawArrays', 'glCopyTexSubImage3D',
-  'glBlendEquation', 'glBlendColor', 'glSampleCoverage', 'glActiveTexture',
-  'glPointParameteri', 'glPointParameterf', 'glBlendFuncSeparate',
-  'glUnmapBuffer', 'glIsBuffer', 'glBindBuffer', 'glEndQuery',
-  'glBeginQuery', 'glIsQuery', 'glValidateProgram', 'glUniform4i',
-  'glUniform3i', 'glUniform2i', 'glUniform1i', 'glUniform4f', 'glUniform3f',
-  'glUniform2f', 'glUniform1f', 'glUseProgram', 'glLinkProgram',
-  'glIsShader', 'glIsProgram', 'glEnableVertexAttribArray',
+  'glGetTexLevelParameteriv', 'glGetTexLevelParameterfv',
+  'glGetTexParameteriv', 'glGetTexParameterfv', 'glGetIntegerv',
+  'glGetFloatv', 'glGetError', 'glGetDoublev', 'glGetBooleanv',
+  'glReadBuffer', 'glPixelStorei', 'glPixelStoref', 'glDepthFunc',
+  'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc', 'glFlush',
+  'glFinish', 'glEnable', 'glDisable', 'glDepthMask', 'glColorMask',
+  'glStencilMask', 'glClearDepth', 'glClearStencil', 'glClearColor',
+  'glClear', 'glDrawBuffer', 'glTexParameteri', 'glTexParameterf',
+  'glScissor', 'glPolygonMode', 'glPointSize', 'glLineWidth', 'glHint',
+  'glFrontFace', 'glCullFace', 'glIndexub', 'glIsTexture', 'glGenTextures',
+  'glBindTexture', 'glCopyTexSubImage2D', 'glCopyTexSubImage1D',
+  'glCopyTexImage2D', 'glCopyTexImage1D', 'glPolygonOffset', 'glDrawArrays',
+  'glCopyTexSubImage3D', 'glBlendEquation', 'glBlendColor',
+  'glSampleCoverage', 'glActiveTexture', 'glPointParameteri',
+  'glPointParameterf', 'glBlendFuncSeparate', 'glGetBufferParameteriv',
+  'glUnmapBuffer', 'glIsBuffer', 'glGenBuffers', 'glBindBuffer',
+  'glGetQueryObjectuiv', 'glGetQueryObjectiv', 'glGetQueryiv', 'glEndQuery',
+  'glBeginQuery', 'glIsQuery', 'glGenQueries', 'glValidateProgram',
+  'glUniform4i', 'glUniform3i', 'glUniform2i', 'glUniform1i', 'glUniform4f',
+  'glUniform3f', 'glUniform2f', 'glUniform1f', 'glUseProgram',
+  'glLinkProgram', 'glIsShader', 'glIsProgram', 'glGetVertexAttribiv',
+  'glGetVertexAttribfv', 'glGetVertexAttribdv', 'glGetUniformiv',
+  'glGetUniformfv', 'glGetShaderiv', 'glGetProgramiv',
+  'glGetAttachedShaders', 'glEnableVertexAttribArray',
   'glDisableVertexAttribArray', 'glDetachShader', 'glDeleteShader',
   'glDeleteProgram', 'glCreateShader', 'glCreateProgram', 'glCompileShader',
   'glAttachShader', 'glStencilMaskSeparate', 'glStencilFuncSeparate',
   'glStencilOpSeparate', 'glBlendEquationSeparate', 'glIsVertexArray',
-  'glBindVertexArray', 'glFlushMappedBufferRange',
+  'glGenVertexArrays', 'glBindVertexArray', 'glFlushMappedBufferRange',
   'glFramebufferTextureLayer', 'glRenderbufferStorageMultisample',
-  'glBlitFramebuffer', 'glGenerateMipmap', 'glFramebufferRenderbuffer',
+  'glBlitFramebuffer', 'glGenerateMipmap',
+  'glGetFramebufferAttachmentParameteriv', 'glFramebufferRenderbuffer',
   'glFramebufferTexture3D', 'glFramebufferTexture2D',
-  'glFramebufferTexture1D', 'glCheckFramebufferStatus', 'glBindFramebuffer',
-  'glIsFramebuffer', 'glRenderbufferStorage', 'glBindRenderbuffer',
-  'glIsRenderbuffer', 'glClearBufferfi', 'glUniform4ui', 'glUniform3ui',
-  'glUniform2ui', 'glUniform1ui', 'glEndConditionalRender',
+  'glFramebufferTexture1D', 'glCheckFramebufferStatus', 'glGenFramebuffers',
+  'glBindFramebuffer', 'glIsFramebuffer', 'glGetRenderbufferParameteriv',
+  'glRenderbufferStorage', 'glGenRenderbuffers', 'glBindRenderbuffer',
+  'glIsRenderbuffer', 'glClearBufferfi', 'glGetTexParameterIuiv',
+  'glGetTexParameterIiv', 'glUniform4ui', 'glUniform3ui', 'glUniform2ui',
+  'glUniform1ui', 'glGetUniformuiv', 'glGetVertexAttribIuiv',
+  'glGetVertexAttribIiv', 'glEndConditionalRender',
   'glBeginConditionalRender', 'glClampColor', 'glBindBufferBase',
   'glBindBufferRange', 'glEndTransformFeedback', 'glBeginTransformFeedback',
-  'glIsEnabledi', 'glDisablei', 'glEnablei', 'glColorMaski',
-  'glCopyBufferSubData', 'glUniformBlockBinding', 'glPrimitiveRestartIndex',
-  'glTexBuffer', 'glDrawArraysInstanced', 'glSampleMaski',
-  'glTexImage3DMultisample', 'glTexImage2DMultisample', 'glProvokingVertex',
-  'glFramebufferTexture', 'glVertexAttribP4ui', 'glVertexAttribP3ui',
-  'glVertexAttribP2ui', 'glVertexAttribP1ui', 'glSecondaryColorP3ui',
-  'glColorP4ui', 'glColorP3ui', 'glNormalP3ui', 'glMultiTexCoordP4ui',
-  'glMultiTexCoordP3ui', 'glMultiTexCoordP2ui', 'glMultiTexCoordP1ui',
-  'glTexCoordP4ui', 'glTexCoordP3ui', 'glTexCoordP2ui', 'glTexCoordP1ui',
-  'glVertexP4ui', 'glVertexP3ui', 'glVertexP2ui', 'glQueryCounter',
-  'glSamplerParameterf', 'glSamplerParameteri', 'glBindSampler',
-  'glIsSampler', 'glVertexAttribDivisor', 'glEndQueryIndexed',
-  'glBeginQueryIndexed', 'glDrawTransformFeedbackStream',
-  'glDrawTransformFeedback', 'glResumeTransformFeedback',
-  'glPauseTransformFeedback', 'glIsTransformFeedback',
-  'glBindTransformFeedback', 'glPatchParameteri', 'glUniform4d',
-  'glUniform3d', 'glUniform2d', 'glUniform1d', 'glBlendFuncSeparatei',
-  'glBlendFunci', 'glBlendEquationSeparatei', 'glBlendEquationi',
-  'glMinSampleShading', 'glDepthRangeIndexed', 'glScissorIndexed',
-  'glViewportIndexedf', 'glVertexAttribL4d', 'glVertexAttribL3d',
-  'glVertexAttribL2d', 'glVertexAttribL1d', 'glValidateProgramPipeline',
-  'glProgramUniform4ui', 'glProgramUniform4d', 'glProgramUniform4f',
-  'glProgramUniform4i', 'glProgramUniform3ui', 'glProgramUniform3d',
-  'glProgramUniform3f', 'glProgramUniform3i', 'glProgramUniform2ui',
-  'glProgramUniform2d', 'glProgramUniform2f', 'glProgramUniform2i',
-  'glProgramUniform1ui', 'glProgramUniform1d', 'glProgramUniform1f',
-  'glProgramUniform1i', 'glIsProgramPipeline', 'glBindProgramPipeline',
-  'glActiveShaderProgram', 'glUseProgramStages', 'glProgramParameteri',
-  'glClearDepthf', 'glDepthRangef', 'glReleaseShaderCompiler',
-  'glTexStorage3D', 'glTexStorage2D', 'glTexStorage1D', 'glMemoryBarrier',
-  'glBindImageTexture', 'glDrawTransformFeedbackStreamInstanced',
+  'glIsEnabledi', 'glDisablei', 'glEnablei', 'glGetIntegeri_v',
+  'glGetBooleani_v', 'glColorMaski', 'glCopyBufferSubData',
+  'glUniformBlockBinding', 'glGetActiveUniformBlockiv',
+  'glPrimitiveRestartIndex', 'glTexBuffer', 'glDrawArraysInstanced',
+  'glSampleMaski', 'glGetMultisamplefv', 'glTexImage3DMultisample',
+  'glTexImage2DMultisample', 'glGetInteger64v', 'glProvokingVertex',
+  'glFramebufferTexture', 'glGetBufferParameteri64v', 'glGetInteger64i_v',
+  'glVertexAttribP4ui', 'glVertexAttribP3ui', 'glVertexAttribP2ui',
+  'glVertexAttribP1ui', 'glSecondaryColorP3ui', 'glColorP4ui', 'glColorP3ui',
+  'glNormalP3ui', 'glMultiTexCoordP4ui', 'glMultiTexCoordP3ui',
+  'glMultiTexCoordP2ui', 'glMultiTexCoordP1ui', 'glTexCoordP4ui',
+  'glTexCoordP3ui', 'glTexCoordP2ui', 'glTexCoordP1ui', 'glVertexP4ui',
+  'glVertexP3ui', 'glVertexP2ui', 'glGetQueryObjectui64v',
+  'glGetQueryObjecti64v', 'glQueryCounter', 'glGetSamplerParameterIuiv',
+  'glGetSamplerParameterfv', 'glGetSamplerParameterIiv',
+  'glGetSamplerParameteriv', 'glSamplerParameterf', 'glSamplerParameteri',
+  'glBindSampler', 'glIsSampler', 'glGenSamplers', 'glVertexAttribDivisor',
+  'glGetQueryIndexediv', 'glEndQueryIndexed', 'glBeginQueryIndexed',
+  'glDrawTransformFeedbackStream', 'glDrawTransformFeedback',
+  'glResumeTransformFeedback', 'glPauseTransformFeedback',
+  'glIsTransformFeedback', 'glGenTransformFeedbacks',
+  'glBindTransformFeedback', 'glPatchParameteri', 'glGetProgramStageiv',
+  'glGetUniformSubroutineuiv', 'glGetActiveSubroutineUniformiv',
+  'glGetUniformdv', 'glUniform4d', 'glUniform3d', 'glUniform2d',
+  'glUniform1d', 'glBlendFuncSeparatei', 'glBlendFunci',
+  'glBlendEquationSeparatei', 'glBlendEquationi', 'glMinSampleShading',
+  'glGetDoublei_v', 'glGetFloati_v', 'glDepthRangeIndexed',
+  'glScissorIndexed', 'glViewportIndexedf', 'glGetVertexAttribLdv',
+  'glVertexAttribL4d', 'glVertexAttribL3d', 'glVertexAttribL2d',
+  'glVertexAttribL1d', 'glValidateProgramPipeline', 'glProgramUniform4ui',
+  'glProgramUniform4d', 'glProgramUniform4f', 'glProgramUniform4i',
+  'glProgramUniform3ui', 'glProgramUniform3d', 'glProgramUniform3f',
+  'glProgramUniform3i', 'glProgramUniform2ui', 'glProgramUniform2d',
+  'glProgramUniform2f', 'glProgramUniform2i', 'glProgramUniform1ui',
+  'glProgramUniform1d', 'glProgramUniform1f', 'glProgramUniform1i',
+  'glGetProgramPipelineiv', 'glIsProgramPipeline', 'glGenProgramPipelines',
+  'glBindProgramPipeline', 'glActiveShaderProgram', 'glUseProgramStages',
+  'glProgramParameteri', 'glClearDepthf', 'glDepthRangef',
+  'glGetShaderPrecisionFormat', 'glReleaseShaderCompiler', 'glTexStorage3D',
+  'glTexStorage2D', 'glTexStorage1D', 'glMemoryBarrier',
+  'glBindImageTexture', 'glGetActiveAtomicCounterBufferiv',
+  'glGetInternalformativ', 'glDrawTransformFeedbackStreamInstanced',
   'glDrawTransformFeedbackInstanced', 'glDrawArraysInstancedBaseInstance',
   'glTranslatef', 'glTranslated', 'glScalef', 'glScaled', 'glRotatef',
   'glRotated', 'glPushMatrix', 'glPopMatrix', 'glOrtho', 'glMatrixMode',
-  'glLoadIdentity', 'glFrustum', 'glIsList', 'glCopyPixels',
-  'glPixelTransferi', 'glPixelTransferf', 'glPixelZoom', 'glAlphaFunc',
-  'glEvalPoint2', 'glEvalMesh2', 'glEvalPoint1', 'glEvalMesh1',
-  'glEvalCoord2f', 'glEvalCoord2d', 'glEvalCoord1f', 'glEvalCoord1d',
-  'glMapGrid2f', 'glMapGrid2d', 'glMapGrid1f', 'glMapGrid1d', 'glPushAttrib',
-  'glPopAttrib', 'glAccum', 'glIndexMask', 'glClearIndex', 'glClearAccum',
-  'glPushName', 'glPopName', 'glPassThrough', 'glLoadName', 'glInitNames',
-  'glRenderMode', 'glTexGeni', 'glTexGenf', 'glTexGend', 'glTexEnvi',
-  'glTexEnvf', 'glShadeModel', 'glMateriali', 'glMaterialf', 'glLineStipple',
-  'glLightModeli', 'glLightModelf', 'glLighti', 'glLightf', 'glFogi',
-  'glFogf', 'glColorMaterial', 'glVertex4s', 'glVertex4i', 'glVertex4f',
-  'glVertex4d', 'glVertex3s', 'glVertex3i', 'glVertex3f', 'glVertex3d',
-  'glVertex2s', 'glVertex2i', 'glVertex2f', 'glVertex2d', 'glTexCoord4s',
-  'glTexCoord4i', 'glTexCoord4f', 'glTexCoord4d', 'glTexCoord3s',
-  'glTexCoord3i', 'glTexCoord3f', 'glTexCoord3d', 'glTexCoord2s',
-  'glTexCoord2i', 'glTexCoord2f', 'glTexCoord2d', 'glTexCoord1s',
-  'glTexCoord1i', 'glTexCoord1f', 'glTexCoord1d', 'glRects', 'glRecti',
-  'glRectf', 'glRectd', 'glRasterPos4s', 'glRasterPos4i', 'glRasterPos4f',
-  'glRasterPos4d', 'glRasterPos3s', 'glRasterPos3i', 'glRasterPos3f',
-  'glRasterPos3d', 'glRasterPos2s', 'glRasterPos2i', 'glRasterPos2f',
-  'glRasterPos2d', 'glNormal3s', 'glNormal3i', 'glNormal3f', 'glNormal3d',
-  'glNormal3b', 'glIndexs', 'glIndexi', 'glIndexf', 'glIndexd', 'glEnd',
-  'glEdgeFlag', 'glColor4us', 'glColor4ui', 'glColor4ub', 'glColor4s',
-  'glColor4i', 'glColor4f', 'glColor4d', 'glColor4b', 'glColor3us',
-  'glColor3ui', 'glColor3ub', 'glColor3s', 'glColor3i', 'glColor3f',
-  'glColor3d', 'glColor3b', 'glBegin', 'glListBase', 'glGenLists',
-  'glDeleteLists', 'glCallList', 'glEndList', 'glNewList',
-  'glPushClientAttrib', 'glPopClientAttrib', 'glEnableClientState',
-  'glDisableClientState', 'glArrayElement', 'glResetMinmax',
-  'glResetHistogram', 'glMinmax', 'glHistogram', 'glCopyConvolutionFilter2D',
-  'glCopyConvolutionFilter1D', 'glConvolutionParameteri',
-  'glConvolutionParameterf', 'glCopyColorSubTable', 'glCopyColorTable',
-  'glMultiTexCoord4s', 'glMultiTexCoord4i', 'glMultiTexCoord4f',
-  'glMultiTexCoord4d', 'glMultiTexCoord3s', 'glMultiTexCoord3i',
-  'glMultiTexCoord3f', 'glMultiTexCoord3d', 'glMultiTexCoord2s',
-  'glMultiTexCoord2i', 'glMultiTexCoord2f', 'glMultiTexCoord2d',
-  'glMultiTexCoord1s', 'glMultiTexCoord1i', 'glMultiTexCoord1f',
-  'glMultiTexCoord1d', 'glClientActiveTexture', 'glWindowPos3s',
-  'glWindowPos3i', 'glWindowPos3f', 'glWindowPos3d', 'glWindowPos2s',
-  'glWindowPos2i', 'glWindowPos2f', 'glWindowPos2d', 'glSecondaryColor3us',
-  'glSecondaryColor3ui', 'glSecondaryColor3ub', 'glSecondaryColor3s',
-  'glSecondaryColor3i', 'glSecondaryColor3f', 'glSecondaryColor3d',
-  'glSecondaryColor3b', 'glFogCoordd', 'glFogCoordf', 'glVertexAttrib4s',
-  'glVertexAttrib4f', 'glVertexAttrib4d', 'glVertexAttrib4Nub',
-  'glVertexAttrib3s', 'glVertexAttrib3f', 'glVertexAttrib3d',
-  'glVertexAttrib2s', 'glVertexAttrib2f', 'glVertexAttrib2d',
-  'glVertexAttrib1s', 'glVertexAttrib1f', 'glVertexAttrib1d',
-  'glVertexAttribI4ui', 'glVertexAttribI3ui', 'glVertexAttribI2ui',
-  'glVertexAttribI1ui', 'glVertexAttribI4i', 'glVertexAttribI3i',
-  'glVertexAttribI2i', 'glVertexAttribI1i', 'isContextCompatible',
-  'versionProfile'. It can be made from Python, in 1 way; see '__init__'.
+  'glLoadIdentity', 'glFrustum', 'glIsList', 'glGetTexGeniv',
+  'glGetTexGenfv', 'glGetTexGendv', 'glGetTexEnviv', 'glGetTexEnvfv',
+  'glGetPolygonStipple', 'glGetPixelMapusv', 'glGetPixelMapuiv',
+  'glGetPixelMapfv', 'glGetMaterialiv', 'glGetMaterialfv', 'glGetMapiv',
+  'glGetMapfv', 'glGetMapdv', 'glGetLightiv', 'glGetLightfv',
+  'glGetClipPlane', 'glCopyPixels', 'glPixelTransferi', 'glPixelTransferf',
+  'glPixelZoom', 'glAlphaFunc', 'glEvalPoint2', 'glEvalMesh2',
+  'glEvalPoint1', 'glEvalMesh1', 'glEvalCoord2f', 'glEvalCoord2d',
+  'glEvalCoord1f', 'glEvalCoord1d', 'glMapGrid2f', 'glMapGrid2d',
+  'glMapGrid1f', 'glMapGrid1d', 'glPushAttrib', 'glPopAttrib', 'glAccum',
+  'glIndexMask', 'glClearIndex', 'glClearAccum', 'glPushName', 'glPopName',
+  'glPassThrough', 'glLoadName', 'glInitNames', 'glRenderMode',
+  'glSelectBuffer', 'glFeedbackBuffer', 'glTexGeni', 'glTexGenf',
+  'glTexGend', 'glTexEnvi', 'glTexEnvf', 'glShadeModel', 'glMateriali',
+  'glMaterialf', 'glLineStipple', 'glLightModeli', 'glLightModelf',
+  'glLighti', 'glLightf', 'glFogi', 'glFogf', 'glColorMaterial',
+  'glVertex4s', 'glVertex4i', 'glVertex4f', 'glVertex4d', 'glVertex3s',
+  'glVertex3i', 'glVertex3f', 'glVertex3d', 'glVertex2s', 'glVertex2i',
+  'glVertex2f', 'glVertex2d', 'glTexCoord4s', 'glTexCoord4i', 'glTexCoord4f',
+  'glTexCoord4d', 'glTexCoord3s', 'glTexCoord3i', 'glTexCoord3f',
+  'glTexCoord3d', 'glTexCoord2s', 'glTexCoord2i', 'glTexCoord2f',
+  'glTexCoord2d', 'glTexCoord1s', 'glTexCoord1i', 'glTexCoord1f',
+  'glTexCoord1d', 'glRects', 'glRecti', 'glRectf', 'glRectd',
+  'glRasterPos4s', 'glRasterPos4i', 'glRasterPos4f', 'glRasterPos4d',
+  'glRasterPos3s', 'glRasterPos3i', 'glRasterPos3f', 'glRasterPos3d',
+  'glRasterPos2s', 'glRasterPos2i', 'glRasterPos2f', 'glRasterPos2d',
+  'glNormal3s', 'glNormal3i', 'glNormal3f', 'glNormal3d', 'glNormal3b',
+  'glIndexs', 'glIndexi', 'glIndexf', 'glIndexd', 'glEnd', 'glEdgeFlag',
+  'glColor4us', 'glColor4ui', 'glColor4ub', 'glColor4s', 'glColor4i',
+  'glColor4f', 'glColor4d', 'glColor4b', 'glColor3us', 'glColor3ui',
+  'glColor3ub', 'glColor3s', 'glColor3i', 'glColor3f', 'glColor3d',
+  'glColor3b', 'glBegin', 'glListBase', 'glGenLists', 'glDeleteLists',
+  'glCallList', 'glEndList', 'glNewList', 'glPushClientAttrib',
+  'glPopClientAttrib', 'glEnableClientState', 'glDisableClientState',
+  'glArrayElement', 'glResetMinmax', 'glResetHistogram', 'glMinmax',
+  'glHistogram', 'glGetMinmaxParameteriv', 'glGetMinmaxParameterfv',
+  'glGetHistogramParameteriv', 'glGetHistogramParameterfv',
+  'glGetConvolutionParameteriv', 'glGetConvolutionParameterfv',
+  'glCopyConvolutionFilter2D', 'glCopyConvolutionFilter1D',
+  'glConvolutionParameteri', 'glConvolutionParameterf',
+  'glCopyColorSubTable', 'glGetColorTableParameteriv',
+  'glGetColorTableParameterfv', 'glCopyColorTable', 'glMultiTexCoord4s',
+  'glMultiTexCoord4i', 'glMultiTexCoord4f', 'glMultiTexCoord4d',
+  'glMultiTexCoord3s', 'glMultiTexCoord3i', 'glMultiTexCoord3f',
+  'glMultiTexCoord3d', 'glMultiTexCoord2s', 'glMultiTexCoord2i',
+  'glMultiTexCoord2f', 'glMultiTexCoord2d', 'glMultiTexCoord1s',
+  'glMultiTexCoord1i', 'glMultiTexCoord1f', 'glMultiTexCoord1d',
+  'glClientActiveTexture', 'glWindowPos3s', 'glWindowPos3i', 'glWindowPos3f',
+  'glWindowPos3d', 'glWindowPos2s', 'glWindowPos2i', 'glWindowPos2f',
+  'glWindowPos2d', 'glSecondaryColor3us', 'glSecondaryColor3ui',
+  'glSecondaryColor3ub', 'glSecondaryColor3s', 'glSecondaryColor3i',
+  'glSecondaryColor3f', 'glSecondaryColor3d', 'glSecondaryColor3b',
+  'glFogCoordd', 'glFogCoordf', 'glVertexAttrib4s', 'glVertexAttrib4f',
+  'glVertexAttrib4d', 'glVertexAttrib4Nub', 'glVertexAttrib3s',
+  'glVertexAttrib3f', 'glVertexAttrib3d', 'glVertexAttrib2s',
+  'glVertexAttrib2f', 'glVertexAttrib2d', 'glVertexAttrib1s',
+  'glVertexAttrib1f', 'glVertexAttrib1d', 'glVertexAttribI4ui',
+  'glVertexAttribI3ui', 'glVertexAttribI2ui', 'glVertexAttribI1ui',
+  'glVertexAttribI4i', 'glVertexAttribI3i', 'glVertexAttribI2i',
+  'glVertexAttribI1i', 'isContextCompatible', 'versionProfile'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,34 +204,12 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     'QOpenGLFunctions_4_2_Compatibility::~QOpenGLFunctions_4_2_Compatibility(
     )': the destructor: Python never removes a C++
     QOpenGLFunctions_4_2_Compatibility.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameteriv(GLenum
-    target, GLint level, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameterfv(GLenum
-    target, GLint level, GLenum pname, GLfloat *params)': takes a number to
-    change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexImage(GLenum
     target, GLint level, GLenum format, GLenum type, GLvoid *pixels)': names
     'GLvoid', which has no cute class yet.
   - Qt's 'const GLubyte
     *QOpenGLFunctions_4_2_Compatibility::glGetString(GLenum name)': gives
     'unsigned char', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetIntegerv(GLenum
-    pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloatv(GLenum pname,
-    GLfloat *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetDoublev(GLenum pname,
-    GLdouble *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBooleanv(GLenum
-    pname, GLboolean *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glReadPixels(GLint x,
     GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type,
     GLvoid *pixels)': names 'GLvoid', which has no cute class yet.
@@ -218,8 +229,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glIndexubv(const GLubyte
     *c)': names 'GLubyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenTextures(GLsizei n,
-    GLuint *textures)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDeleteTextures(GLsizei
     n, const GLuint *textures)': names 'GLuint', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glTexSubImage2D(GLenum
@@ -295,9 +304,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBufferPointerv(GLenum
     target, GLenum pname, GLvoid **params)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
   - Qt's 'GLvoid *QOpenGLFunctions_4_2_Compatibility::glMapBuffer(GLenum
     target, GLenum access)': gives 'GLvoid', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBufferSubData(GLenum
@@ -309,21 +315,10 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glBufferData(GLenum
     target, GLsizeiptr size, const GLvoid *data, GLenum usage)': names
     'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenBuffers(GLsizei n,
-    GLuint *buffers)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDeleteBuffers(GLsizei n,
     const GLuint *buffers)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectuiv(GLuint
-    id, GLenum pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectiv(GLuint
-    id, GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryiv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDeleteQueries(GLsizei n,
     const GLuint *ids)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenQueries(GLsizei n,
-    GLuint *ids)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glVertexAttribPointer(GLuint index,
     GLint size, GLenum type, GLboolean normalized, GLsizei stride, const
@@ -368,52 +363,29 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribPointerv(GLuint
     index, GLenum pname, GLvoid **pointer)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribiv(GLuint
-    index, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribfv(GLuint
-    index, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribdv(GLuint
-    index, GLenum pname, GLdouble *params)': takes a number to change where
-    it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformiv(GLuint
-    program, GLint location, GLint *params)': takes a number to change where
-    it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformfv(GLuint
-    program, GLint location, GLfloat *params)': takes a number to change
-    where it is.
   - Qt's 'GLint
     QOpenGLFunctions_4_2_Compatibility::glGetUniformLocation(GLuint program,
     const GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderSource(GLuint
-    shader, GLsizei bufSize, GLsizei *length, GLchar *source)': takes a
-    number to change where it is.
+    shader, GLsizei bufSize, GLsizei *length, GLchar *source)': names
+    'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderInfoLog(GLuint
-    shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderiv(GLuint
-    shader, GLenum pname, GLint *params)': takes a number to change where it
-    is.
+    shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramInfoLog(GLuint
-    program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramiv(GLuint
-    program, GLenum pname, GLint *params)': takes a number to change where it
-    is.
+    program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
   - Qt's 'GLint
     QOpenGLFunctions_4_2_Compatibility::glGetAttribLocation(GLuint program,
     const GLchar *name)': names 'GLchar', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetAttachedShaders(GLuint program,
-    GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a number to change
-    where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetActiveUniform(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetActiveAttrib(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glBindAttribLocation(GLuint program,
     GLuint index, const GLchar *name)': names 'GLchar', which has no cute
@@ -438,28 +410,15 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glUniformMatrix2x3fv(GLint
     location, GLsizei count, GLboolean transpose, const GLfloat *value)':
     names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenVertexArrays(GLsizei
-    n, GLuint *arrays)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDeleteVertexArrays(GLsizei n, const
     GLuint *arrays)': names 'GLuint', which has no cute class yet.
   - Qt's 'GLvoid *QOpenGLFunctions_4_2_Compatibility::glMapBufferRange(GLenum
     target, GLintptr offset, GLsizeiptr length, GLbitfield access)': gives
     'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::
-    glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenFramebuffers(GLsizei
-    n, GLuint *framebuffers)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDeleteFramebuffers(GLsizei n, const
     GLuint *framebuffers)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetRenderbufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenRenderbuffers(GLsizei
-    n, GLuint *renderbuffers)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDeleteRenderbuffers(GLsizei n,
     const GLuint *renderbuffers)': names 'GLuint', which has no cute class
@@ -476,12 +435,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glClearBufferiv(GLenum
     buffer, GLint drawbuffer, const GLint *value)': names 'GLint', which has
     no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIuiv(GLenum target,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIiv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glTexParameterIuiv(GLenum
     target, GLenum pname, const GLuint *params)': names 'GLuint', which has
     no cute class yet.
@@ -507,15 +460,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glBindFragDataLocation(GLuint
     program, GLuint color, const GLchar *name)': names 'GLchar', which has no
     cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformuiv(GLuint
-    program, GLint location, GLuint *params)': takes a number to change where
-    it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIuiv(GLuint index,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glVertexAttribIPointer(GLuint index,
     GLint size, GLenum type, GLsizei stride, const GLvoid *pointer)': names
@@ -523,25 +467,16 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetTransformFeedbackVarying(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glTransformFeedbackVaryings(GLuint
     program, GLsizei count, const GLchar *const *varyings, GLenum
     bufferMode)': names 'GLchar *const', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetIntegeri_v(GLenum
-    target, GLuint index, GLint *data)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBooleani_v(GLenum
-    target, GLuint index, GLboolean *data)': takes a number to change where
-    it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockName(GLuint
     program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length,
-    GLchar *uniformBlockName)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockiv(GLuint
-    program, GLuint uniformBlockIndex, GLenum pname, GLint *params)': takes a
-    number to change where it is.
+    GLchar *uniformBlockName)': names 'GLchar', which has no cute class yet.
   - Qt's 'GLuint
     QOpenGLFunctions_4_2_Compatibility::glGetUniformBlockIndex(GLuint
     program, const GLchar *uniformBlockName)': names 'GLchar', which has no
@@ -549,7 +484,7 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformName(GLuint
     program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar
-    *uniformName)': takes a number to change where it is.
+    *uniformName)': names 'GLchar', which has no cute class yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformsiv(GLuint program,
     GLsizei uniformCount, const GLuint *uniformIndices, GLenum pname, GLint
@@ -561,14 +496,9 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glDrawElementsInstanced(GLenum mode,
     GLsizei count, GLenum type, const GLvoid *indices, GLsizei
     instancecount)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMultisamplefv(GLenum
-    pname, GLuint index, GLfloat *val)': takes a number to change where it
-    is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetSynciv(GLsync sync,
     GLenum pname, GLsizei bufSize, GLsizei *length, GLint *values)': names
     'struct __GLsync', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetInteger64v(GLenum
-    pname, GLint64 *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glWaitSync(GLsync sync,
     GLbitfield flags, GLuint64 timeout)': names 'struct __GLsync', which has
     no cute class yet.
@@ -601,13 +531,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glDrawElementsBaseVertex(GLenum mode,
     GLsizei count, GLenum type, const GLvoid *indices, GLint basevertex)':
     names 'GLvoid', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteri64v(GLenum
-    target, GLenum pname, GLint64 *params)': takes a number to change where
-    it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetInteger64i_v(GLenum
-    target, GLuint index, GLint64 *data)': takes a number to change where it
-    is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glVertexAttribP4uiv(GLuint
     index, GLenum type, GLboolean normalized, const GLuint *value)': names
     'GLuint', which has no cute class yet.
@@ -664,28 +587,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glVertexP2uiv(GLenum type,
     const GLuint *value)': names 'GLuint', which has no cute class yet.
   - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectui64v(GLuint id,
-    GLenum pname, GLuint64 *params)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjecti64v(GLuint id,
-    GLenum pname, GLint64 *params)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIuiv(GLuint
-    sampler, GLenum pname, GLuint *params)': takes a number to change where
-    it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterfv(GLuint
-    sampler, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIiv(GLuint
-    sampler, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameteriv(GLuint
-    sampler, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glSamplerParameterIuiv(GLuint
     sampler, GLenum pname, const GLuint *param)': names 'GLuint', which has
     no cute class yet.
@@ -704,8 +605,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDeleteSamplers(GLsizei
     count, const GLuint *samplers)': names 'GLuint', which has no cute class
     yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenSamplers(GLsizei
-    count, GLuint *samplers)': takes a number to change where it is.
   - Qt's 'GLint QOpenGLFunctions_4_2_Compatibility::glGetFragDataIndex(GLuint
     program, const GLchar *name)': names 'GLchar', which has no cute class
     yet.
@@ -713,25 +612,12 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glBindFragDataLocationIndexed(GLuint
     program, GLuint colorNumber, GLuint index, const GLchar *name)': names
     'GLchar', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryIndexediv(GLenum
-    target, GLuint index, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGenTransformFeedbacks(GLsizei n,
-    GLuint *ids)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDeleteTransformFeedbacks(GLsizei n,
     const GLuint *ids)': names 'GLuint', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glPatchParameterfv(GLenum
     pname, const GLfloat *values)': names 'GLfloat', which has no cute class
     yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramStageiv(GLuint
-    program, GLenum shadertype, GLenum pname, GLint *values)': takes a number
-    to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetUniformSubroutineuiv(GLenum
-    shadertype, GLint location, GLuint *params)': takes a number to change
-    where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glUniformSubroutinesuiv(GLenum
     shadertype, GLsizei count, const GLuint *indices)': names 'GLuint', which
@@ -739,15 +625,11 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineName(GLuint
     program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei
-    *length, GLchar *name)': takes a number to change where it is.
+    *length, GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformName(
     GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei
-    *length, GLchar *name)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformiv(GLuint
-    program, GLenum shadertype, GLuint index, GLenum pname, GLint *values)':
-    takes a number to change where it is.
+    *length, GLchar *name)': names 'GLchar', which has no cute class yet.
   - Qt's 'GLuint
     QOpenGLFunctions_4_2_Compatibility::glGetSubroutineIndex(GLuint program,
     GLenum shadertype, const GLchar *name)': names 'GLchar', which has no
@@ -756,9 +638,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glGetSubroutineUniformLocation(GLuint
     program, GLenum shadertype, const GLchar *name)': names 'GLchar', which
     has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformdv(GLuint
-    program, GLint location, GLdouble *params)': takes a number to change
-    where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glUniformMatrix4x3dv(GLint
     location, GLsizei count, GLboolean transpose, const GLdouble *value)':
     names 'GLdouble', which has no cute class yet.
@@ -805,12 +684,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDrawArraysIndirect(GLenum mode,
     const GLvoid *indirect)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetDoublei_v(GLenum
-    target, GLuint index, GLdouble *data)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloati_v(GLenum
-    target, GLuint index, GLfloat *data)': takes a number to change where it
-    is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDepthRangeArrayv(GLuint
     first, GLsizei count, const GLdouble *v)': names 'GLdouble', which has no
     cute class yet.
@@ -824,9 +697,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glViewportArrayv(GLuint
     first, GLsizei count, const GLfloat *v)': names 'GLfloat', which has no
     cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribLdv(GLuint index,
-    GLenum pname, GLdouble *params)': takes a number to change where it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glVertexAttribLPointer(GLuint index,
     GLint size, GLenum type, GLsizei stride, const GLvoid *pointer)': names
@@ -845,8 +715,8 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineInfoLog(GLuint
-    pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
+    pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glProgramUniformMatrix4x3dv(GLuint
     program, GLint location, GLsizei count, GLboolean transpose, const
@@ -972,13 +842,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     program, GLint location, GLsizei count, const GLint *value)': names
     'GLint', which has no cute class yet.
   - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineiv(GLuint
-    pipeline, GLenum pname, GLint *params)': takes a number to change where
-    it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGenProgramPipelines(GLsizei n,
-    GLuint *pipelines)': takes a number to change where it is.
-  - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glDeleteProgramPipelines(GLsizei n,
     const GLuint *pipelines)': names 'GLuint', which has no cute class yet.
   - Qt's 'GLuint
@@ -990,22 +853,10 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     names 'GLvoid', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramBinary(GLuint
     program, GLsizei bufSize, GLsizei *length, GLenum *binaryFormat, GLvoid
-    *binary)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetShaderPrecisionFormat(GLenum
-    shadertype, GLenum precisiontype, GLint *range, GLint *precision)': takes
-    a number to change where it is.
+    *binary)': names 'GLvoid', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glShaderBinary(GLsizei
     count, const GLuint *shaders, GLenum binaryformat, const GLvoid *binary,
     GLsizei length)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveAtomicCounterBufferiv(
-    GLuint program, GLuint bufferIndex, GLenum pname, GLint *params)': takes
-    a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetInternalformativ(GLenum target,
-    GLenum internalformat, GLenum pname, GLsizei bufSize, GLint *params)':
-    takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::
     glDrawElementsInstancedBaseVertexBaseInstance(GLenum mode, GLsizei count,
     GLenum type, const void *indices, GLsizei instancecount, GLint
@@ -1024,48 +875,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     GLdouble *m)': names 'GLdouble', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glLoadMatrixf(const
     GLfloat *m)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGeniv(GLenum
-    coord, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGenfv(GLenum
-    coord, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGendv(GLenum
-    coord, GLenum pname, GLdouble *params)': takes a number to change where
-    it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnviv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnvfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetPolygonStipple(GLubyte *mask)':
-    takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapusv(GLenum
-    map, GLushort *values)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapuiv(GLenum
-    map, GLuint *values)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapfv(GLenum
-    map, GLfloat *values)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMaterialiv(GLenum
-    face, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMaterialfv(GLenum
-    face, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapiv(GLenum target,
-    GLenum query, GLint *v)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapfv(GLenum target,
-    GLenum query, GLfloat *v)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapdv(GLenum target,
-    GLenum query, GLdouble *v)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightiv(GLenum light,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightfv(GLenum light,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetClipPlane(GLenum
-    plane, GLdouble *equation)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glDrawPixels(GLsizei
     width, GLsizei height, GLenum format, GLenum type, const GLvoid
     *pixels)': names 'GLvoid', which has no cute class yet.
@@ -1100,11 +909,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glMap1d(GLenum target,
     GLdouble u1, GLdouble u2, GLint stride, GLint order, const GLdouble
     *points)': names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glSelectBuffer(GLsizei
-    size, GLuint *buffer)': takes a number to change where it is.
-  - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glFeedbackBuffer(GLsizei
-    size, GLenum type, GLfloat *buffer)': takes a number to change where it
-    is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glTexGeniv(GLenum coord,
     GLenum pname, const GLint *params)': names 'GLint', which has no cute
     class yet.
@@ -1322,23 +1126,9 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glColorPointer(GLint size,
     GLenum type, GLsizei stride, const GLvoid *pointer)': names 'GLvoid',
     which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameterfv(GLenum target,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMinmax(GLenum target,
     GLboolean reset, GLenum format, GLenum type, GLvoid *values)': names
     'GLvoid', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetHistogram(GLenum
     target, GLboolean reset, GLenum format, GLenum type, GLvoid *values)':
     names 'GLvoid', which has no cute class yet.
@@ -1350,14 +1140,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     QOpenGLFunctions_4_2_Compatibility::glGetSeparableFilter(GLenum target,
     GLenum format, GLenum type, GLvoid *row, GLvoid *column, GLvoid *span)':
     names 'GLvoid', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
   - Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetConvolutionFilter(GLenum target,
     GLenum format, GLenum type, GLvoid *image)': names 'GLvoid', which has no
@@ -1382,14 +1164,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glColorSubTable(GLenum
     target, GLsizei start, GLsizei count, GLenum format, GLenum type, const
     GLvoid *data)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-  - Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
   - Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetColorTable(GLenum
     target, GLenum format, GLenum type, GLvoid *table)': names 'GLvoid',
     which has no cute class yet.
@@ -1610,78 +1384,46 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     'glDrawElementsInstancedBaseVertexBaseInstance', 'glDrawPixels',
     'glDrawRangeElements', 'glDrawRangeElementsBaseVertex',
     'glEdgeFlagPointer', 'glEdgeFlagv', 'glEvalCoord1dv', 'glEvalCoord1fv',
-    'glEvalCoord2dv', 'glEvalCoord2fv', 'glFeedbackBuffer', 'glFenceSync',
-    'glFogCoordPointer', 'glFogCoorddv', 'glFogCoordfv', 'glFogfv',
-    'glFogiv', 'glGenBuffers', 'glGenFramebuffers', 'glGenProgramPipelines',
-    'glGenQueries', 'glGenRenderbuffers', 'glGenSamplers', 'glGenTextures',
-    'glGenTransformFeedbacks', 'glGenVertexArrays',
-    'glGetActiveAtomicCounterBufferiv', 'glGetActiveAttrib',
-    'glGetActiveSubroutineName', 'glGetActiveSubroutineUniformName',
-    'glGetActiveSubroutineUniformiv', 'glGetActiveUniform',
-    'glGetActiveUniformBlockName', 'glGetActiveUniformBlockiv',
-    'glGetActiveUniformName', 'glGetActiveUniformsiv',
-    'glGetAttachedShaders', 'glGetAttribLocation', 'glGetBooleani_v',
-    'glGetBooleanv', 'glGetBufferParameteri64v', 'glGetBufferParameteriv',
-    'glGetBufferPointerv', 'glGetBufferSubData', 'glGetClipPlane',
-    'glGetColorTable', 'glGetColorTableParameterfv',
-    'glGetColorTableParameteriv', 'glGetCompressedTexImage',
-    'glGetConvolutionFilter', 'glGetConvolutionParameterfv',
-    'glGetConvolutionParameteriv', 'glGetDoublei_v', 'glGetDoublev',
-    'glGetFloati_v', 'glGetFloatv', 'glGetFragDataIndex',
-    'glGetFragDataLocation', 'glGetFramebufferAttachmentParameteriv',
-    'glGetHistogram', 'glGetHistogramParameterfv',
-    'glGetHistogramParameteriv', 'glGetInteger64i_v', 'glGetInteger64v',
-    'glGetIntegeri_v', 'glGetIntegerv', 'glGetInternalformativ',
-    'glGetLightfv', 'glGetLightiv', 'glGetMapdv', 'glGetMapfv', 'glGetMapiv',
-    'glGetMaterialfv', 'glGetMaterialiv', 'glGetMinmax',
-    'glGetMinmaxParameterfv', 'glGetMinmaxParameteriv', 'glGetMultisamplefv',
-    'glGetPixelMapfv', 'glGetPixelMapuiv', 'glGetPixelMapusv',
-    'glGetPointerv', 'glGetPolygonStipple', 'glGetProgramBinary',
+    'glEvalCoord2dv', 'glEvalCoord2fv', 'glFenceSync', 'glFogCoordPointer',
+    'glFogCoorddv', 'glFogCoordfv', 'glFogfv', 'glFogiv',
+    'glGetActiveAttrib', 'glGetActiveSubroutineName',
+    'glGetActiveSubroutineUniformName', 'glGetActiveUniform',
+    'glGetActiveUniformBlockName', 'glGetActiveUniformName',
+    'glGetActiveUniformsiv', 'glGetAttribLocation', 'glGetBufferPointerv',
+    'glGetBufferSubData', 'glGetColorTable', 'glGetCompressedTexImage',
+    'glGetConvolutionFilter', 'glGetFragDataIndex', 'glGetFragDataLocation',
+    'glGetHistogram', 'glGetMinmax', 'glGetPointerv', 'glGetProgramBinary',
     'glGetProgramInfoLog', 'glGetProgramPipelineInfoLog',
-    'glGetProgramPipelineiv', 'glGetProgramStageiv', 'glGetProgramiv',
-    'glGetQueryIndexediv', 'glGetQueryObjecti64v', 'glGetQueryObjectiv',
-    'glGetQueryObjectui64v', 'glGetQueryObjectuiv', 'glGetQueryiv',
-    'glGetRenderbufferParameteriv', 'glGetSamplerParameterIiv',
-    'glGetSamplerParameterIuiv', 'glGetSamplerParameterfv',
-    'glGetSamplerParameteriv', 'glGetSeparableFilter', 'glGetShaderInfoLog',
-    'glGetShaderPrecisionFormat', 'glGetShaderSource', 'glGetShaderiv',
+    'glGetSeparableFilter', 'glGetShaderInfoLog', 'glGetShaderSource',
     'glGetString', 'glGetStringi', 'glGetSubroutineIndex',
-    'glGetSubroutineUniformLocation', 'glGetSynciv', 'glGetTexEnvfv',
-    'glGetTexEnviv', 'glGetTexGendv', 'glGetTexGenfv', 'glGetTexGeniv',
-    'glGetTexImage', 'glGetTexLevelParameterfv', 'glGetTexLevelParameteriv',
-    'glGetTexParameterIiv', 'glGetTexParameterIuiv', 'glGetTexParameterfv',
-    'glGetTexParameteriv', 'glGetTransformFeedbackVarying',
-    'glGetUniformBlockIndex', 'glGetUniformIndices', 'glGetUniformLocation',
-    'glGetUniformSubroutineuiv', 'glGetUniformdv', 'glGetUniformfv',
-    'glGetUniformiv', 'glGetUniformuiv', 'glGetVertexAttribIiv',
-    'glGetVertexAttribIuiv', 'glGetVertexAttribLdv',
-    'glGetVertexAttribPointerv', 'glGetVertexAttribdv',
-    'glGetVertexAttribfv', 'glGetVertexAttribiv', 'glIndexPointer',
-    'glIndexdv', 'glIndexfv', 'glIndexiv', 'glIndexsv', 'glIndexubv',
-    'glInterleavedArrays', 'glIsSync', 'glLightModelfv', 'glLightModeliv',
-    'glLightfv', 'glLightiv', 'glLoadMatrixd', 'glLoadMatrixf',
-    'glLoadTransposeMatrixd', 'glLoadTransposeMatrixf', 'glMap1d', 'glMap1f',
-    'glMap2d', 'glMap2f', 'glMapBuffer', 'glMapBufferRange', 'glMaterialfv',
-    'glMaterialiv', 'glMultMatrixd', 'glMultMatrixf',
-    'glMultTransposeMatrixd', 'glMultTransposeMatrixf', 'glMultiDrawArrays',
-    'glMultiDrawElements', 'glMultiDrawElementsBaseVertex',
-    'glMultiTexCoord1dv', 'glMultiTexCoord1fv', 'glMultiTexCoord1iv',
-    'glMultiTexCoord1sv', 'glMultiTexCoord2dv', 'glMultiTexCoord2fv',
-    'glMultiTexCoord2iv', 'glMultiTexCoord2sv', 'glMultiTexCoord3dv',
-    'glMultiTexCoord3fv', 'glMultiTexCoord3iv', 'glMultiTexCoord3sv',
-    'glMultiTexCoord4dv', 'glMultiTexCoord4fv', 'glMultiTexCoord4iv',
-    'glMultiTexCoord4sv', 'glMultiTexCoordP1uiv', 'glMultiTexCoordP2uiv',
-    'glMultiTexCoordP3uiv', 'glMultiTexCoordP4uiv', 'glNormal3bv',
-    'glNormal3dv', 'glNormal3fv', 'glNormal3iv', 'glNormal3sv',
-    'glNormalP3uiv', 'glNormalPointer', 'glPatchParameterfv', 'glPixelMapfv',
-    'glPixelMapuiv', 'glPixelMapusv', 'glPointParameterfv',
-    'glPointParameteriv', 'glPolygonStipple', 'glPrioritizeTextures',
-    'glProgramBinary', 'glProgramUniform1dv', 'glProgramUniform1fv',
-    'glProgramUniform1iv', 'glProgramUniform1uiv', 'glProgramUniform2dv',
-    'glProgramUniform2fv', 'glProgramUniform2iv', 'glProgramUniform2uiv',
-    'glProgramUniform3dv', 'glProgramUniform3fv', 'glProgramUniform3iv',
-    'glProgramUniform3uiv', 'glProgramUniform4dv', 'glProgramUniform4fv',
-    'glProgramUniform4iv', 'glProgramUniform4uiv',
+    'glGetSubroutineUniformLocation', 'glGetSynciv', 'glGetTexImage',
+    'glGetTransformFeedbackVarying', 'glGetUniformBlockIndex',
+    'glGetUniformIndices', 'glGetUniformLocation',
+    'glGetVertexAttribPointerv', 'glIndexPointer', 'glIndexdv', 'glIndexfv',
+    'glIndexiv', 'glIndexsv', 'glIndexubv', 'glInterleavedArrays',
+    'glIsSync', 'glLightModelfv', 'glLightModeliv', 'glLightfv', 'glLightiv',
+    'glLoadMatrixd', 'glLoadMatrixf', 'glLoadTransposeMatrixd',
+    'glLoadTransposeMatrixf', 'glMap1d', 'glMap1f', 'glMap2d', 'glMap2f',
+    'glMapBuffer', 'glMapBufferRange', 'glMaterialfv', 'glMaterialiv',
+    'glMultMatrixd', 'glMultMatrixf', 'glMultTransposeMatrixd',
+    'glMultTransposeMatrixf', 'glMultiDrawArrays', 'glMultiDrawElements',
+    'glMultiDrawElementsBaseVertex', 'glMultiTexCoord1dv',
+    'glMultiTexCoord1fv', 'glMultiTexCoord1iv', 'glMultiTexCoord1sv',
+    'glMultiTexCoord2dv', 'glMultiTexCoord2fv', 'glMultiTexCoord2iv',
+    'glMultiTexCoord2sv', 'glMultiTexCoord3dv', 'glMultiTexCoord3fv',
+    'glMultiTexCoord3iv', 'glMultiTexCoord3sv', 'glMultiTexCoord4dv',
+    'glMultiTexCoord4fv', 'glMultiTexCoord4iv', 'glMultiTexCoord4sv',
+    'glMultiTexCoordP1uiv', 'glMultiTexCoordP2uiv', 'glMultiTexCoordP3uiv',
+    'glMultiTexCoordP4uiv', 'glNormal3bv', 'glNormal3dv', 'glNormal3fv',
+    'glNormal3iv', 'glNormal3sv', 'glNormalP3uiv', 'glNormalPointer',
+    'glPatchParameterfv', 'glPixelMapfv', 'glPixelMapuiv', 'glPixelMapusv',
+    'glPointParameterfv', 'glPointParameteriv', 'glPolygonStipple',
+    'glPrioritizeTextures', 'glProgramBinary', 'glProgramUniform1dv',
+    'glProgramUniform1fv', 'glProgramUniform1iv', 'glProgramUniform1uiv',
+    'glProgramUniform2dv', 'glProgramUniform2fv', 'glProgramUniform2iv',
+    'glProgramUniform2uiv', 'glProgramUniform3dv', 'glProgramUniform3fv',
+    'glProgramUniform3iv', 'glProgramUniform3uiv', 'glProgramUniform4dv',
+    'glProgramUniform4fv', 'glProgramUniform4iv', 'glProgramUniform4uiv',
     'glProgramUniformMatrix2dv', 'glProgramUniformMatrix2fv',
     'glProgramUniformMatrix2x3dv', 'glProgramUniformMatrix2x3fv',
     'glProgramUniformMatrix2x4dv', 'glProgramUniformMatrix2x4fv',
@@ -1700,7 +1442,7 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     'glScissorIndexedv', 'glSecondaryColor3bv', 'glSecondaryColor3dv',
     'glSecondaryColor3fv', 'glSecondaryColor3iv', 'glSecondaryColor3sv',
     'glSecondaryColor3ubv', 'glSecondaryColor3uiv', 'glSecondaryColor3usv',
-    'glSecondaryColorP3uiv', 'glSecondaryColorPointer', 'glSelectBuffer',
+    'glSecondaryColorP3uiv', 'glSecondaryColorPointer',
     'glSeparableFilter2D', 'glShaderBinary', 'glShaderSource',
     'glTexCoord1dv', 'glTexCoord1fv', 'glTexCoord1iv', 'glTexCoord1sv',
     'glTexCoord2dv', 'glTexCoord2fv', 'glTexCoord2iv', 'glTexCoord2sv',
@@ -1976,6 +1718,222 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility11glIsEnabledEj', cap,
     )
 
+  @overload(int, int, int)
+  def glGetTexLevelParameteriv(
+      self,
+      target: int,
+      level: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameteriv(GLenum
+    target, GLint level, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameteriv(
+    #      GLenum target, GLint level, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility24glGetTexLevelParame'
+        'terivEjijPi',
+        target, level, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int, int)
+  def glGetTexLevelParameterfv(
+      self,
+      target: int,
+      level: int,
+      pname: int,
+  ) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameterfv(GLenum
+    target, GLint level, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    level : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameterfv(
+    #      GLenum target, GLint level, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility24glGetTexLevelParame'
+        'terfvEjijPf',
+        target, level, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexParameteriv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexParameteriv(GLenum
+    #      target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetTexParameteriv'
+        'EjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterfv(GLenum target,
+    GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexParameterfv(GLenum
+    #      target, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetTexParameterfv'
+        'EjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetIntegerv(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetIntegerv(GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetIntegerv(GLenum pname,
+    #      GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetIntegervEjPi',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetFloatv(self, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloatv(GLenum
+    pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetFloatv(GLenum pname,
+    #      GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility11glGetFloatvEjPf',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
   def glGetError(self) -> int:
     """
     Calls Qt's 'GLenum QOpenGLFunctions_4_2_Compatibility::glGetError()'.
@@ -1987,6 +1945,66 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     return self.uglySide.call(
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility10glGetErrorEv',
     )
+
+  @overload(int)
+  def glGetDoublev(self, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetDoublev(GLenum
+    pname, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetDoublev(GLenum pname,
+    #      GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGetDoublevEjPd',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetBooleanv(self, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBooleanv(GLenum
+    pname, GLboolean *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetBooleanv(GLenum pname,
+    #      GLboolean *params)
+    params = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetBooleanvEjPh',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glReadBuffer(self, mode: int) -> None:
@@ -2698,6 +2716,37 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         texture,
     )
 
+  @overload(int)
+  def glGenTextures(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenTextures(GLsizei n, GLuint
+    *textures)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'textures', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenTextures(GLsizei n,
+    #      GLuint *textures)
+    textures = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGenTexturesEiPj',
+        n, ctypes.addressof(textures),
+    )
+    return textures.value
+
   @overload(int, int)
   def glBindTexture(self, target: int, texture: int) -> None:
     """
@@ -3254,6 +3303,41 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         sfactorRGB, dfactorRGB, sfactorAlpha, dfactorAlpha,
     )
 
+  @overload(int, int)
+  def glGetBufferParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteriv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteriv(GLenum
+    #      target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility22glGetBufferParamete'
+        'rivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int)
   def glUnmapBuffer(self, target: int) -> int:
     """
@@ -3298,6 +3382,36 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         buffer,
     )
 
+  @overload(int)
+  def glGenBuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenBuffers(GLsizei
+    n, GLuint *buffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'buffers', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenBuffers(GLsizei n,
+    #      GLuint *buffers)
+    buffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGenBuffersEiPj',
+        n, ctypes.addressof(buffers),
+    )
+    return buffers.value
+
   @overload(int, int)
   def glBindBuffer(self, target: int, buffer: int) -> None:
     """
@@ -3322,6 +3436,109 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glBindBufferEjj',
         target, buffer,
     )
+
+  @overload(int, int)
+  def glGetQueryObjectuiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectuiv(GLuint id, GLenum
+    pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectuiv(GLuint
+    #      id, GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetQueryObjectuiv'
+        'EjjPj',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjectiv(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectiv(GLuint id, GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectiv(GLuint id,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility18glGetQueryObjectivE'
+        'jjPi',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryiv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryiv(GLenum target,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGetQueryivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glEndQuery(self, target: int) -> None:
@@ -3388,6 +3605,36 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     return self.uglySide.call(
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility9glIsQueryEj', id,
     )
+
+  @overload(int)
+  def glGenQueries(self, n: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenQueries(GLsizei
+    n, GLuint *ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'ids', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenQueries(GLsizei n,
+    #      GLuint *ids)
+    ids = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGenQueriesEiPj',
+        n, ctypes.addressof(ids),
+    )
+    return ids.value
 
   @overload(int)
   def glValidateProgram(self, program: int) -> None:
@@ -3753,6 +4000,286 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         program,
     )
 
+  @overload(int, int)
+  def glGetVertexAttribiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribiv(GLuint index,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribiv(GLuint
+    #      index, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetVertexAttribiv'
+        'EjjPi',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribfv(self, index: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribfv(GLuint index,
+    GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribfv(GLuint
+    #      index, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetVertexAttribfv'
+        'EjjPf',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribdv(self, index: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribdv(GLuint index,
+    GLenum pname, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribdv(GLuint
+    #      index, GLenum pname, GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetVertexAttribdv'
+        'EjjPd',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetUniformiv(self, program: int, location: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetUniformiv(GLuint program, GLint
+    location, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetUniformiv(GLuint
+    #      program, GLint location, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetUniformivEjiPi',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetUniformfv(self, program: int, location: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetUniformfv(GLuint program, GLint
+    location, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetUniformfv(GLuint
+    #      program, GLint location, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetUniformfvEjiPf',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetShaderiv(self, shader: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderiv(GLuint
+    shader, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    shader : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetShaderiv(GLuint shader,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetShaderivEjjPi',
+        shader, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetProgramiv(self, program: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetProgramiv(GLuint program, GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetProgramiv(GLuint
+    #      program, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetProgramivEjjPi',
+        program, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetAttachedShaders(
+      self,
+      program: int,
+      maxCount: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetAttachedShaders(GLuint program,
+    GLsizei maxCount, GLsizei *count, GLuint *obj)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    maxCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'count' and 'obj', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetAttachedShaders(GLuint
+    #      program, GLsizei maxCount, GLsizei *count, GLuint *obj)
+    count = ctypes.c_int()
+    obj = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility20glGetAttachedShader'
+        'sEjiPiPj',
+        program, maxCount, ctypes.addressof(count), ctypes.addressof(obj),
+    )
+    return count.value, obj.value
+
   @overload(int)
   def glEnableVertexAttribArray(self, index: int) -> None:
     """
@@ -4108,6 +4635,38 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
+  def glGenVertexArrays(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenVertexArrays(GLsizei n, GLuint
+    *arrays)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'arrays', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenVertexArrays(GLsizei n,
+    #      GLuint *arrays)
+    arrays = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility17glGenVertexArraysEi'
+        'Pj',
+        n, ctypes.addressof(arrays),
+    )
+    return arrays.value
+
+  @overload(int)
   def glBindVertexArray(self, array: int) -> None:
     """
     Calls Qt's 'void
@@ -4340,6 +4899,50 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         target,
     )
 
+  @overload(int, int, int)
+  def glGetFramebufferAttachmentParameteriv(
+      self,
+      target: int,
+      attachment: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::
+    glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    attachment : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::
+    #      glGetFramebufferAttachmentParameteriv(GLenum target, GLenum
+    #      attachment, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility37glGetFramebufferAtt'
+        'achmentParameterivEjjjPi',
+        target, attachment, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int, int, int)
   def glFramebufferRenderbuffer(
       self,
@@ -4542,6 +5145,38 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         target,
     )
 
+  @overload(int)
+  def glGenFramebuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenFramebuffers(GLsizei n, GLuint
+    *framebuffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'framebuffers', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenFramebuffers(GLsizei n,
+    #      GLuint *framebuffers)
+    framebuffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility17glGenFramebuffersEi'
+        'Pj',
+        n, ctypes.addressof(framebuffers),
+    )
+    return framebuffers.value
+
   @overload(int, int)
   def glBindFramebuffer(self, target: int, framebuffer: int) -> None:
     """
@@ -4591,6 +5226,41 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         framebuffer,
     )
 
+  @overload(int, int)
+  def glGetRenderbufferParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetRenderbufferParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetRenderbufferParameteriv(
+    #      GLenum target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility28glGetRenderbufferPa'
+        'rameterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int, int, int)
   def glRenderbufferStorage(
       self,
@@ -4629,6 +5299,38 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'geEjjii',
         target, internalformat, width, height,
     )
+
+  @overload(int)
+  def glGenRenderbuffers(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenRenderbuffers(GLsizei n, GLuint
+    *renderbuffers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'renderbuffers', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenRenderbuffers(GLsizei n,
+    #      GLuint *renderbuffers)
+    renderbuffers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility18glGenRenderbuffersE'
+        'iPj',
+        n, ctypes.addressof(renderbuffers),
+    )
+    return renderbuffers.value
 
   @overload(int, int)
   def glBindRenderbuffer(self, target: int, renderbuffer: int) -> None:
@@ -4718,6 +5420,76 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'i',
         buffer, drawbuffer, depth, stencil,
     )
+
+  @overload(int, int)
+  def glGetTexParameterIuiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIuiv(GLenum target,
+    GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIuiv(GLenum
+    #      target, GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility21glGetTexParameterIu'
+        'ivEjjPj',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexParameterIiv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIiv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIiv(GLenum
+    #      target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility20glGetTexParameterIi'
+        'vEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int, int, int, int)
   def glUniform4ui(
@@ -4843,6 +5615,111 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glUniform1uiEij',
         location, v0,
     )
+
+  @overload(int, int)
+  def glGetUniformuiv(self, program: int, location: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetUniformuiv(GLuint program, GLint
+    location, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetUniformuiv(GLuint
+    #      program, GLint location, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetUniformuivEjiP'
+        'j',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribIuiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIuiv(GLuint index,
+    GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIuiv(GLuint
+    #      index, GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility21glGetVertexAttribIu'
+        'ivEjjPj',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetVertexAttribIiv(self, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIiv(GLuint index,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIiv(GLuint
+    #      index, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility20glGetVertexAttribIi'
+        'vEjjPi',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   def glEndConditionalRender(self) -> None:
     """
@@ -5098,6 +5975,76 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         target, index,
     )
 
+  @overload(int, int)
+  def glGetIntegeri_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetIntegeri_v(GLenum target, GLuint
+    index, GLint *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetIntegeri_v(GLenum
+    #      target, GLuint index, GLint *data)
+    data = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetIntegeri_vEjjP'
+        'i',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
+  @overload(int, int)
+  def glGetBooleani_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetBooleani_v(GLenum target, GLuint
+    index, GLboolean *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetBooleani_v(GLenum
+    #      target, GLuint index, GLboolean *data)
+    data = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetBooleani_vEjjP'
+        'h',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
   @overload(int, int, int, int, int)
   def glColorMaski(self, index: int, r: int, g: int, b: int, a: int) -> None:
     """
@@ -5211,6 +6158,50 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ngEjjj',
         program, uniformBlockIndex, uniformBlockBinding,
     )
+
+  @overload(int, int, int)
+  def glGetActiveUniformBlockiv(
+      self,
+      program: int,
+      uniformBlockIndex: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockiv(GLuint
+    program, GLuint uniformBlockIndex, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    uniformBlockIndex : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockiv(
+    #      GLuint program, GLuint uniformBlockIndex, GLenum pname, GLint
+    #      *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility25glGetActiveUniformB'
+        'lockivEjjjPi',
+        program, uniformBlockIndex, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int)
   def glPrimitiveRestartIndex(self, index: int) -> None:
@@ -5334,6 +6325,41 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         index, mask,
     )
 
+  @overload(int, int)
+  def glGetMultisamplefv(self, pname: int, index: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetMultisamplefv(GLenum pname,
+    GLuint index, GLfloat *val)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'val', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMultisamplefv(GLenum
+    #      pname, GLuint index, GLfloat *val)
+    val = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility18glGetMultisamplefvE'
+        'jjPf',
+        pname, index, ctypes.addressof(val),
+    )
+    return val.value
+
   @overload(int, int, int, int, int, int, int)
   def glTexImage3DMultisample(
       self,
@@ -5440,6 +6466,37 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
+  def glGetInteger64v(self, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetInteger64v(GLenum pname, GLint64
+    *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetInteger64v(GLenum pname,
+    #      GLint64 *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetInteger64vEjPl',
+        pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
   def glProvokingVertex(self, mode: int) -> None:
     """
     Calls Qt's 'void
@@ -5499,6 +6556,76 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'eEjjji',
         target, attachment, texture, level,
     )
+
+  @overload(int, int)
+  def glGetBufferParameteri64v(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteri64v(GLenum
+    target, GLenum pname, GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteri64v(
+    #      GLenum target, GLenum pname, GLint64 *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility24glGetBufferParamete'
+        'ri64vEjjPl',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetInteger64i_v(self, target: int, index: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetInteger64i_v(GLenum target,
+    GLuint index, GLint64 *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetInteger64i_v(GLenum
+    #      target, GLuint index, GLint64 *data)
+    data = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility17glGetInteger64i_vEj'
+        'jPl',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
 
   @overload(int, int, int, int)
   def glVertexAttribP4ui(
@@ -6078,6 +7205,76 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     )
 
   @overload(int, int)
+  def glGetQueryObjectui64v(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectui64v(GLuint id,
+    GLenum pname, GLuint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectui64v(GLuint
+    #      id, GLenum pname, GLuint64 *params)
+    params = ctypes.c_ulonglong()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility21glGetQueryObjectui6'
+        '4vEjjPm',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetQueryObjecti64v(self, id: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjecti64v(GLuint id,
+    GLenum pname, GLint64 *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjecti64v(GLuint
+    #      id, GLenum pname, GLint64 *params)
+    params = ctypes.c_longlong()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility20glGetQueryObjecti64'
+        'vEjjPl',
+        id, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
   def glQueryCounter(self, id: int, target: int) -> None:
     """
     Calls Qt's 'void
@@ -6102,6 +7299,148 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glQueryCounterEjj',
         id, target,
     )
+
+  @overload(int, int)
+  def glGetSamplerParameterIuiv(self, sampler: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIuiv(GLuint
+    sampler, GLenum pname, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    sampler : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIuiv(
+    #      GLuint sampler, GLenum pname, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility25glGetSamplerParamet'
+        'erIuivEjjPj',
+        sampler, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetSamplerParameterfv(self, sampler: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterfv(GLuint
+    sampler, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    sampler : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void
+    #      QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterfv(GLuint
+    #      sampler, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility23glGetSamplerParamet'
+        'erfvEjjPf',
+        sampler, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetSamplerParameterIiv(self, sampler: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIiv(GLuint
+    sampler, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    sampler : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIiv(
+    #      GLuint sampler, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility24glGetSamplerParamet'
+        'erIivEjjPi',
+        sampler, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetSamplerParameteriv(self, sampler: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameteriv(GLuint
+    sampler, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    sampler : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void
+    #      QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameteriv(GLuint
+    #      sampler, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility23glGetSamplerParamet'
+        'erivEjjPi',
+        sampler, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int, float)
   def glSamplerParameterf(
@@ -6220,6 +7559,37 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         sampler,
     )
 
+  @overload(int)
+  def glGenSamplers(self, count: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenSamplers(GLsizei count, GLuint
+    *samplers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    count : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'samplers', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenSamplers(GLsizei count,
+    #      GLuint *samplers)
+    samplers = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGenSamplersEiPj',
+        count, ctypes.addressof(samplers),
+    )
+    return samplers.value
+
   @overload(int, int)
   def glVertexAttribDivisor(self, index: int, divisor: int) -> None:
     """
@@ -6246,6 +7616,44 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'orEjj',
         index, divisor,
     )
+
+  @overload(int, int, int)
+  def glGetQueryIndexediv(self, target: int, index: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetQueryIndexediv(GLenum target,
+    GLuint index, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetQueryIndexediv(GLenum
+    #      target, GLuint index, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetQueryIndexediv'
+        'EjjjPi',
+        target, index, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int)
   def glEndQueryIndexed(self, target: int, index: int) -> None:
@@ -6420,6 +7828,38 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         id,
     )
 
+  @overload(int)
+  def glGenTransformFeedbacks(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenTransformFeedbacks(GLsizei n,
+    GLuint *ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'ids', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenTransformFeedbacks(
+    #      GLsizei n, GLuint *ids)
+    ids = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility23glGenTransformFeedb'
+        'acksEiPj',
+        n, ctypes.addressof(ids),
+    )
+    return ids.value
+
   @overload(int, int)
   def glBindTransformFeedback(self, target: int, id: int) -> None:
     """
@@ -6474,6 +7914,166 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'i',
         pname, value,
     )
+
+  @overload(int, int, int)
+  def glGetProgramStageiv(
+      self,
+      program: int,
+      shadertype: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetProgramStageiv(GLuint program,
+    GLenum shadertype, GLenum pname, GLint *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    shadertype : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'values', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetProgramStageiv(GLuint
+    #      program, GLenum shadertype, GLenum pname, GLint *values)
+    values = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetProgramStageiv'
+        'EjjjPi',
+        program, shadertype, pname, ctypes.addressof(values),
+    )
+    return values.value
+
+  @overload(int, int)
+  def glGetUniformSubroutineuiv(self, shadertype: int, location: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetUniformSubroutineuiv(GLenum
+    shadertype, GLint location, GLuint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    shadertype : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetUniformSubroutineuiv(
+    #      GLenum shadertype, GLint location, GLuint *params)
+    params = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility25glGetUniformSubrout'
+        'ineuivEjiPj',
+        shadertype, location, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int, int, int)
+  def glGetActiveSubroutineUniformiv(
+      self,
+      program: int,
+      shadertype: int,
+      index: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformiv(GLuint
+    program, GLenum shadertype, GLuint index, GLenum pname, GLint *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    shadertype : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'values', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::
+    #      glGetActiveSubroutineUniformiv(GLuint program, GLenum shadertype,
+    #      GLuint index, GLenum pname, GLint *values)
+    values = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility30glGetActiveSubrouti'
+        'neUniformivEjjjjPi',
+        program, shadertype, index, pname, ctypes.addressof(values),
+    )
+    return values.value
+
+  @overload(int, int)
+  def glGetUniformdv(self, program: int, location: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetUniformdv(GLuint program, GLint
+    location, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    location : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetUniformdv(GLuint
+    #      program, GLint location, GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetUniformdvEjiPd',
+        program, location, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, float, float, float, float)
   def glUniform4d(
@@ -6756,6 +8356,73 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         value,
     )
 
+  @overload(int, int)
+  def glGetDoublei_v(self, target: int, index: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetDoublei_v(GLenum target, GLuint
+    index, GLdouble *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetDoublei_v(GLenum target,
+    #      GLuint index, GLdouble *data)
+    data = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetDoublei_vEjjPd',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
+  @overload(int, int)
+  def glGetFloati_v(self, target: int, index: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloati_v(GLenum
+    target, GLuint index, GLfloat *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'data', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetFloati_v(GLenum target,
+    #      GLuint index, GLfloat *data)
+    data = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetFloati_vEjjPf',
+        target, index, ctypes.addressof(data),
+    )
+    return data.value
+
   @overload(int, float, float)
   def glDepthRangeIndexed(self, index: int, n: float, f: float) -> None:
     """
@@ -6871,6 +8538,41 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'jffff',
         index, x, y, w, h,
     )
+
+  @overload(int, int)
+  def glGetVertexAttribLdv(self, index: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribLdv(GLuint index,
+    GLenum pname, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribLdv(GLuint
+    #      index, GLenum pname, GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility20glGetVertexAttribLd'
+        'vEjjPd',
+        index, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, float, float, float, float)
   def glVertexAttribL4d(
@@ -7689,6 +9391,41 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         program, location, v0,
     )
 
+  @overload(int, int)
+  def glGetProgramPipelineiv(self, pipeline: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineiv(GLuint
+    pipeline, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    pipeline : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineiv(GLuint
+    #      pipeline, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility22glGetProgramPipelin'
+        'eivEjjPi',
+        pipeline, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int)
   def glIsProgramPipeline(self, pipeline: int) -> int:
     """
@@ -7713,6 +9450,38 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'Ej',
         pipeline,
     )
+
+  @overload(int)
+  def glGenProgramPipelines(self, n: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGenProgramPipelines(GLsizei n,
+    GLuint *pipelines)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'pipelines', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGenProgramPipelines(GLsizei
+    #      n, GLuint *pipelines)
+    pipelines = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility21glGenProgramPipelin'
+        'esEiPj',
+        n, ctypes.addressof(pipelines),
+    )
+    return pipelines.value
 
   @overload(int)
   def glBindProgramPipeline(self, pipeline: int) -> None:
@@ -7879,6 +9648,48 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glDepthRangefEff',
         n, f,
     )
+
+  @overload(int, int)
+  def glGetShaderPrecisionFormat(
+      self,
+      shadertype: int,
+      precisiontype: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetShaderPrecisionFormat(GLenum
+    shadertype, GLenum precisiontype, GLint *range, GLint *precision)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    shadertype : int
+      Passed on as it is.
+
+    precisiontype : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'range' and 'precision', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetShaderPrecisionFormat(
+    #      GLenum shadertype, GLenum precisiontype, GLint *range, GLint
+    #      *precision)
+    range = ctypes.c_int()
+    precision = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility26glGetShaderPrecisio'
+        'nFormatEjjPiS0_',
+        shadertype, precisiontype, ctypes.addressof(range),
+        ctypes.addressof(precision),
+    )
+    return range.value, precision.value
 
   def glReleaseShaderCompiler(self) -> None:
     """
@@ -8100,6 +9911,98 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'jjihijj',
         unit, texture, level, layered, layer, access, format,
     )
+
+  @overload(int, int, int)
+  def glGetActiveAtomicCounterBufferiv(
+      self,
+      program: int,
+      bufferIndex: int,
+      pname: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetActiveAtomicCounterBufferiv(
+    GLuint program, GLuint bufferIndex, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    program : int
+      Passed on as it is.
+
+    bufferIndex : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::
+    #      glGetActiveAtomicCounterBufferiv(GLuint program, GLuint
+    #      bufferIndex, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility32glGetActiveAtomicCo'
+        'unterBufferivEjjjPi',
+        program, bufferIndex, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int, int, int)
+  def glGetInternalformativ(
+      self,
+      target: int,
+      internalformat: int,
+      pname: int,
+      bufSize: int,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetInternalformativ(GLenum target,
+    GLenum internalformat, GLenum pname, GLsizei bufSize, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    internalformat : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    bufSize : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetInternalformativ(GLenum
+    #      target, GLenum internalformat, GLenum pname, GLsizei bufSize,
+    #      GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility21glGetInternalformat'
+        'ivEjjjiPi',
+        target, internalformat, pname, bufSize, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int, int, int)
   def glDrawTransformFeedbackStreamInstanced(
@@ -8567,6 +10470,556 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     return self.uglySide.call(
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility8glIsListEj', list,
     )
+
+  @overload(int, int)
+  def glGetTexGeniv(self, coord: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGeniv(GLenum
+    coord, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexGeniv(GLenum coord,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetTexGenivEjjPi',
+        coord, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexGenfv(self, coord: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGenfv(GLenum
+    coord, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexGenfv(GLenum coord,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetTexGenfvEjjPf',
+        coord, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexGendv(self, coord: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGendv(GLenum
+    coord, GLenum pname, GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexGendv(GLenum coord,
+    #      GLenum pname, GLdouble *params)
+    params = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetTexGendvEjjPd',
+        coord, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexEnviv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnviv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexEnviv(GLenum target,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetTexEnvivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetTexEnvfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnvfv(GLenum
+    target, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetTexEnvfv(GLenum target,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility13glGetTexEnvfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  def glGetPolygonStipple(self) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetPolygonStipple(GLubyte *mask)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'mask', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetPolygonStipple(GLubyte
+    #      *mask)
+    mask = ctypes.c_ubyte()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility19glGetPolygonStipple'
+        'EPh',
+        ctypes.addressof(mask),
+    )
+    return mask.value
+
+  @overload(int)
+  def glGetPixelMapusv(self, map: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetPixelMapusv(GLenum map, GLushort
+    *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'values', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapusv(GLenum map,
+    #      GLushort *values)
+    values = ctypes.c_ushort()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility16glGetPixelMapusvEjP'
+        't',
+        map, ctypes.addressof(values),
+    )
+    return values.value
+
+  @overload(int)
+  def glGetPixelMapuiv(self, map: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetPixelMapuiv(GLenum map, GLuint
+    *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'values', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapuiv(GLenum map,
+    #      GLuint *values)
+    values = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility16glGetPixelMapuivEjP'
+        'j',
+        map, ctypes.addressof(values),
+    )
+    return values.value
+
+  @overload(int)
+  def glGetPixelMapfv(self, map: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetPixelMapfv(GLenum map, GLfloat
+    *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'values', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapfv(GLenum map,
+    #      GLfloat *values)
+    values = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetPixelMapfvEjPf',
+        map, ctypes.addressof(values),
+    )
+    return values.value
+
+  @overload(int, int)
+  def glGetMaterialiv(self, face: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetMaterialiv(GLenum face, GLenum
+    pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    face : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMaterialiv(GLenum face,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetMaterialivEjjP'
+        'i',
+        face, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetMaterialfv(self, face: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetMaterialfv(GLenum face, GLenum
+    pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    face : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMaterialfv(GLenum face,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility15glGetMaterialfvEjjP'
+        'f',
+        face, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetMapiv(self, target: int, query: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapiv(GLenum
+    target, GLenum query, GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html#glGetMapiv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    query : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'v', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMapiv(GLenum target,
+    #      GLenum query, GLint *v)
+    v = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility10glGetMapivEjjPi',
+        target, query, ctypes.addressof(v),
+    )
+    return v.value
+
+  @overload(int, int)
+  def glGetMapfv(self, target: int, query: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapfv(GLenum
+    target, GLenum query, GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html#glGetMapfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    query : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'v', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMapfv(GLenum target,
+    #      GLenum query, GLfloat *v)
+    v = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility10glGetMapfvEjjPf',
+        target, query, ctypes.addressof(v),
+    )
+    return v.value
+
+  @overload(int, int)
+  def glGetMapdv(self, target: int, query: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapdv(GLenum
+    target, GLenum query, GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html#glGetMapdv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    query : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'v', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMapdv(GLenum target,
+    #      GLenum query, GLdouble *v)
+    v = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility10glGetMapdvEjjPd',
+        target, query, ctypes.addressof(v),
+    )
+    return v.value
+
+  @overload(int, int)
+  def glGetLightiv(self, light: int, pname: int) -> int:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightiv(GLenum
+    light, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    light : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetLightiv(GLenum light,
+    #      GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGetLightivEjjPi',
+        light, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetLightfv(self, light: int, pname: int) -> float:
+    """
+    Calls Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightfv(GLenum
+    light, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    light : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetLightfv(GLenum light,
+    #      GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glGetLightfvEjjPf',
+        light, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int)
+  def glGetClipPlane(self, plane: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetClipPlane(GLenum plane, GLdouble
+    *equation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    plane : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'equation', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetClipPlane(GLenum plane,
+    #      GLdouble *equation)
+    equation = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glGetClipPlaneEjPd',
+        plane, ctypes.addressof(equation),
+    )
+    return equation.value
 
   @overload(int, int, int, int, int)
   def glCopyPixels(
@@ -9302,6 +11755,72 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'ritual_ZN34QOpenGLFunctions_4_2_Compatibility12glRenderModeEj',
         mode,
     )
+
+  @overload(int)
+  def glSelectBuffer(self, size: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glSelectBuffer(GLsizei size, GLuint
+    *buffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'buffer', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glSelectBuffer(GLsizei size,
+    #      GLuint *buffer)
+    buffer = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility14glSelectBufferEiPj',
+        size, ctypes.addressof(buffer),
+    )
+    return buffer.value
+
+  @overload(int, int)
+  def glFeedbackBuffer(self, size: int, type: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glFeedbackBuffer(GLsizei size, GLenum
+    type, GLfloat *buffer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    type : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'buffer', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glFeedbackBuffer(GLsizei
+    #      size, GLenum type, GLfloat *buffer)
+    buffer = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility16glFeedbackBufferEij'
+        'Pf',
+        size, type, ctypes.addressof(buffer),
+    )
+    return buffer.value
 
   @overload(int, int, int)
   def glTexGeni(self, coord: int, pname: int, param: int) -> None:
@@ -12031,6 +14550,216 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         target, width, internalformat, sink,
     )
 
+  @overload(int, int)
+  def glGetMinmaxParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameteriv(GLenum target,
+    GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameteriv(GLenum
+    #      target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility22glGetMinmaxParamete'
+        'rivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetMinmaxParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameterfv(GLenum target,
+    GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameterfv(GLenum
+    #      target, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility22glGetMinmaxParamete'
+        'rfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetHistogramParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameteriv(
+    #      GLenum target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility25glGetHistogramParam'
+        'eterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetHistogramParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameterfv(GLenum
+    target, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameterfv(
+    #      GLenum target, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility25glGetHistogramParam'
+        'eterfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetConvolutionParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameteriv(
+    #      GLenum target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility27glGetConvolutionPar'
+        'ameterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetConvolutionParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameterfv(GLenum
+    target, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameterfv(
+    #      GLenum target, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility27glGetConvolutionPar'
+        'ameterfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
   @overload(int, int, int, int, int, int)
   def glCopyConvolutionFilter2D(
       self,
@@ -12238,6 +14967,76 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         'Ejiiii',
         target, start, x, y, width,
     )
+
+  @overload(int, int)
+  def glGetColorTableParameteriv(self, target: int, pname: int) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameteriv(GLenum
+    target, GLenum pname, GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameteriv(
+    #      GLenum target, GLenum pname, GLint *params)
+    params = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility26glGetColorTablePara'
+        'meterivEjjPi',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
+
+  @overload(int, int)
+  def glGetColorTableParameterfv(self, target: int, pname: int) -> float:
+    """
+    Calls Qt's 'void
+    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameterfv(GLenum
+    target, GLenum pname, GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_2_compatibility.html
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'params', in that order.
+    """
+    #  void QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameterfv(
+    #      GLenum target, GLenum pname, GLfloat *params)
+    params = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN34QOpenGLFunctions_4_2_Compatibility26glGetColorTablePara'
+        'meterfvEjjPf',
+        target, pname, ctypes.addressof(params),
+    )
+    return params.value
 
   @overload(int, int, int, int, int)
   def glCopyColorTable(
@@ -15140,20 +17939,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "*u)': names 'GLfloat', which has no cute class yet.")
 
   @staticmethod
-  def glFeedbackBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glFeedbackBuffer(GLsizei
-    size, GLenum type, GLfloat *buffer)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glFeedbackBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glFeedbackBuffer(GLsizei size, "
-        "GLenum type, GLfloat *buffer)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
   def glFenceSync(*__, **_) -> Never:
     """
     Qt's 'GLsync QOpenGLFunctions_4_2_Compatibility::glFenceSync(GLenum
@@ -15229,144 +18014,20 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "class yet.")
 
   @staticmethod
-  def glGenBuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenBuffers(GLsizei n,
-    GLuint *buffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenBuffers' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenBuffers(GLsizei n, GLuint "
-        "*buffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenFramebuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenFramebuffers(GLsizei
-    n, GLuint *framebuffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenFramebuffers' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenFramebuffers(GLsizei n, "
-        "GLuint *framebuffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenProgramPipelines(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGenProgramPipelines(GLsizei n,
-    GLuint *pipelines)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenProgramPipelines' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenProgramPipelines(GLsizei "
-        "n, GLuint *pipelines)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenQueries(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenQueries(GLsizei n,
-    GLuint *ids)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenQueries' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenQueries(GLsizei n, GLuint "
-        "*ids)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenRenderbuffers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenRenderbuffers(GLsizei
-    n, GLuint *renderbuffers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenRenderbuffers' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenRenderbuffers(GLsizei n, "
-        "GLuint *renderbuffers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenSamplers(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenSamplers(GLsizei
-    count, GLuint *samplers)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenSamplers' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenSamplers(GLsizei count, "
-        "GLuint *samplers)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenTextures(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenTextures(GLsizei n,
-    GLuint *textures)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenTextures' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenTextures(GLsizei n, "
-        "GLuint *textures)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenTransformFeedbacks(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGenTransformFeedbacks(GLsizei n,
-    GLuint *ids)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenTransformFeedbacks' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenTransformFeedbacks(GLsizei"
-        " n, GLuint *ids)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGenVertexArrays(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGenVertexArrays(GLsizei
-    n, GLuint *arrays)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGenVertexArrays' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGenVertexArrays(GLsizei n, "
-        "GLuint *arrays)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetActiveAtomicCounterBufferiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveAtomicCounterBufferiv(
-    GLuint program, GLuint bufferIndex, GLenum pname, GLint *params)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetActiveAtomicCounterBufferi"
-        "v' has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetActiveAtomicCounterBufferi"
-        "v(GLuint program, GLuint bufferIndex, GLenum pname, GLint "
-        "*params)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetActiveAttrib(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetActiveAttrib(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveAttrib' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveAttrib(GLuint "
         "program, GLuint index, GLsizei bufSize, GLsizei *length, GLint "
-        "*size, GLenum *type, GLchar *name)': takes a number to change "
-        "where it is.")
+        "*size, GLenum *type, GLchar *name)': names 'GLchar', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glGetActiveSubroutineName(*__, **_) -> Never:
@@ -15374,15 +18035,15 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineName(GLuint
     program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei
-    *length, GLchar *name)': takes a number to change where it is.
+    *length, GLchar *name)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveSubroutineName' has "
         "no cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineName(GLuin"
         "t program, GLenum shadertype, GLuint index, GLsizei bufsize, "
-        "GLsizei *length, GLchar *name)': takes a number to change where it "
-        "is.")
+        "GLsizei *length, GLchar *name)': names 'GLchar', which has no cute "
+        "class yet.")
 
   @staticmethod
   def glGetActiveSubroutineUniformName(*__, **_) -> Never:
@@ -15390,45 +18051,31 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformName(
     GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei
-    *length, GLchar *name)': takes a number to change where it is.
+    *length, GLchar *name)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveSubroutineUniformNam"
         "e' has no cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformNam"
         "e(GLuint program, GLenum shadertype, GLuint index, GLsizei "
-        "bufsize, GLsizei *length, GLchar *name)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetActiveSubroutineUniformiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformiv(GLuint
-    program, GLenum shadertype, GLuint index, GLenum pname, GLint *values)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetActiveSubroutineUniformiv'"
-        " has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetActiveSubroutineUniformiv("
-        "GLuint program, GLenum shadertype, GLuint index, GLenum pname, "
-        "GLint *values)': takes a number to change where it is.")
+        "bufsize, GLsizei *length, GLchar *name)': names 'GLchar', which "
+        "has no cute class yet.")
 
   @staticmethod
   def glGetActiveUniform(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetActiveUniform(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLint *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveUniform' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveUniform(GLuint "
         "program, GLuint index, GLsizei bufSize, GLsizei *length, GLint "
-        "*size, GLenum *type, GLchar *name)': takes a number to change "
-        "where it is.")
+        "*size, GLenum *type, GLchar *name)': names 'GLchar', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glGetActiveUniformBlockName(*__, **_) -> Never:
@@ -15436,30 +18083,15 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockName(GLuint
     program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length,
-    GLchar *uniformBlockName)': takes a number to change where it is.
+    GLchar *uniformBlockName)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveUniformBlockName' "
         "has no cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockName(GLu"
         "int program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei "
-        "*length, GLchar *uniformBlockName)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetActiveUniformBlockiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockiv(GLuint
-    program, GLuint uniformBlockIndex, GLenum pname, GLint *params)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetActiveUniformBlockiv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformBlockiv(GLuin"
-        "t program, GLuint uniformBlockIndex, GLenum pname, GLint "
-        "*params)': takes a number to change where it is.")
+        "*length, GLchar *uniformBlockName)': names 'GLchar', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glGetActiveUniformName(*__, **_) -> Never:
@@ -15467,14 +18099,15 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformName(GLuint
     program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, GLchar
-    *uniformName)': takes a number to change where it is.
+    *uniformName)': names 'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetActiveUniformName' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetActiveUniformName(GLuint "
         "program, GLuint uniformIndex, GLsizei bufSize, GLsizei *length, "
-        "GLchar *uniformName)': takes a number to change where it is.")
+        "GLchar *uniformName)': names 'GLchar', which has no cute class yet."
+    )
 
   @staticmethod
   def glGetActiveUniformsiv(*__, **_) -> Never:
@@ -15493,21 +18126,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "class yet.")
 
   @staticmethod
-  def glGetAttachedShaders(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetAttachedShaders(GLuint program,
-    GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetAttachedShaders' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetAttachedShaders(GLuint "
-        "program, GLsizei maxCount, GLsizei *count, GLuint *obj)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def glGetAttribLocation(*__, **_) -> Never:
     """
     Qt's 'GLint
@@ -15520,61 +18138,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_4_2_Compatibility::glGetAttribLocation(GLuint "
         "program, const GLchar *name)': names 'GLchar', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def glGetBooleani_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBooleani_v(GLenum
-    target, GLuint index, GLboolean *data)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetBooleani_v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetBooleani_v(GLenum target, "
-        "GLuint index, GLboolean *data)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetBooleanv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetBooleanv(GLenum
-    pname, GLboolean *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetBooleanv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetBooleanv(GLenum pname, "
-        "GLboolean *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetBufferParameteri64v(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteri64v(GLenum
-    target, GLenum pname, GLint64 *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetBufferParameteri64v' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteri64v(GLenum"
-        " target, GLenum pname, GLint64 *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetBufferParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetBufferParameteriv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetBufferParameteriv(GLenum "
-        "target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def glGetBufferPointerv(*__, **_) -> Never:
@@ -15605,18 +18168,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glGetClipPlane(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetClipPlane(GLenum
-    plane, GLdouble *equation)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetClipPlane' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetClipPlane(GLenum plane, "
-        "GLdouble *equation)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetColorTable(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetColorTable(GLenum
@@ -15629,36 +18180,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_4_2_Compatibility::glGetColorTable(GLenum target, "
         "GLenum format, GLenum type, GLvoid *table)': names 'GLvoid', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def glGetColorTableParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetColorTableParameterfv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameterfv(GLen"
-        "um target, GLenum pname, GLfloat *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetColorTableParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetColorTableParameteriv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetColorTableParameteriv(GLen"
-        "um target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def glGetCompressedTexImage(*__, **_) -> Never:
@@ -15691,88 +18212,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glGetConvolutionParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetConvolutionParameterfv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameterfv(GLe"
-        "num target, GLenum pname, GLfloat *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetConvolutionParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetConvolutionParameteriv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetConvolutionParameteriv(GLe"
-        "num target, GLenum pname, GLint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetDoublei_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetDoublei_v(GLenum
-    target, GLuint index, GLdouble *data)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetDoublei_v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetDoublei_v(GLenum target, "
-        "GLuint index, GLdouble *data)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetDoublev(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetDoublev(GLenum pname,
-    GLdouble *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetDoublev' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetDoublev(GLenum pname, "
-        "GLdouble *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetFloati_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloati_v(GLenum
-    target, GLuint index, GLfloat *data)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetFloati_v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetFloati_v(GLenum target, "
-        "GLuint index, GLfloat *data)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetFloatv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetFloatv(GLenum pname,
-    GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetFloatv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetFloatv(GLenum pname, "
-        "GLfloat *params)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetFragDataIndex(*__, **_) -> Never:
     """
     Qt's 'GLint QOpenGLFunctions_4_2_Compatibility::glGetFragDataIndex(GLuint
@@ -15801,20 +18240,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "class yet.")
 
   @staticmethod
-  def glGetFramebufferAttachmentParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::
-    glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetFramebufferAttachmentParam"
-        "eteriv' has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetFramebufferAttachmentParam"
-        "eteriv(GLenum target, GLenum attachment, GLenum pname, GLint "
-        "*params)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetHistogram(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetHistogram(GLenum
@@ -15827,192 +18252,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_4_2_Compatibility::glGetHistogram(GLenum target, "
         "GLboolean reset, GLenum format, GLenum type, GLvoid *values)': "
         "names 'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glGetHistogramParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetHistogramParameterfv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameterfv(GLenu"
-        "m target, GLenum pname, GLfloat *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetHistogramParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetHistogramParameteriv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetHistogramParameteriv(GLenu"
-        "m target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetInteger64i_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetInteger64i_v(GLenum
-    target, GLuint index, GLint64 *data)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetInteger64i_v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetInteger64i_v(GLenum "
-        "target, GLuint index, GLint64 *data)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetInteger64v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetInteger64v(GLenum
-    pname, GLint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetInteger64v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetInteger64v(GLenum pname, "
-        "GLint64 *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetIntegeri_v(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetIntegeri_v(GLenum
-    target, GLuint index, GLint *data)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetIntegeri_v' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetIntegeri_v(GLenum target, "
-        "GLuint index, GLint *data)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetIntegerv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetIntegerv(GLenum
-    pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetIntegerv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetIntegerv(GLenum pname, "
-        "GLint *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetInternalformativ(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetInternalformativ(GLenum target,
-    GLenum internalformat, GLenum pname, GLsizei bufSize, GLint *params)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetInternalformativ' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetInternalformativ(GLenum "
-        "target, GLenum internalformat, GLenum pname, GLsizei bufSize, "
-        "GLint *params)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetLightfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightfv(GLenum light,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetLightfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetLightfv(GLenum light, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetLightiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetLightiv(GLenum light,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetLightiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetLightiv(GLenum light, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetMapdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapdv(GLenum target,
-    GLenum query, GLdouble *v)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMapdv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMapdv(GLenum target, "
-        "GLenum query, GLdouble *v)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetMapfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapfv(GLenum target,
-    GLenum query, GLfloat *v)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMapfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMapfv(GLenum target, "
-        "GLenum query, GLfloat *v)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetMapiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMapiv(GLenum target,
-    GLenum query, GLint *v)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMapiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMapiv(GLenum target, "
-        "GLenum query, GLint *v)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetMaterialfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMaterialfv(GLenum
-    face, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMaterialfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMaterialfv(GLenum face, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetMaterialiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMaterialiv(GLenum
-    face, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMaterialiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMaterialiv(GLenum face, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
 
   @staticmethod
   def glGetMinmax(*__, **_) -> Never:
@@ -16029,84 +18268,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glGetMinmaxParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameterfv(GLenum target,
-    GLenum pname, GLfloat *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMinmaxParameterfv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameterfv(GLenum "
-        "target, GLenum pname, GLfloat *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetMinmaxParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameteriv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMinmaxParameteriv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMinmaxParameteriv(GLenum "
-        "target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetMultisamplefv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetMultisamplefv(GLenum
-    pname, GLuint index, GLfloat *val)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetMultisamplefv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetMultisamplefv(GLenum "
-        "pname, GLuint index, GLfloat *val)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetPixelMapfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapfv(GLenum
-    map, GLfloat *values)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetPixelMapfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetPixelMapfv(GLenum map, "
-        "GLfloat *values)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetPixelMapuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapuiv(GLenum
-    map, GLuint *values)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetPixelMapuiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetPixelMapuiv(GLenum map, "
-        "GLuint *values)': takes a number to change where it is.")
-
-  @staticmethod
-  def glGetPixelMapusv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPixelMapusv(GLenum
-    map, GLushort *values)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetPixelMapusv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetPixelMapusv(GLenum map, "
-        "GLushort *values)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetPointerv(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetPointerv(GLenum
@@ -16121,260 +18282,47 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
     )
 
   @staticmethod
-  def glGetPolygonStipple(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetPolygonStipple(GLubyte *mask)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetPolygonStipple' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetPolygonStipple(GLubyte "
-        "*mask)': takes a number to change where it is.")
-
-  @staticmethod
   def glGetProgramBinary(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramBinary(GLuint
     program, GLsizei bufSize, GLsizei *length, GLenum *binaryFormat, GLvoid
-    *binary)': takes a number to change where it is.
+    *binary)': names 'GLvoid', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetProgramBinary' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetProgramBinary(GLuint "
         "program, GLsizei bufSize, GLsizei *length, GLenum *binaryFormat, "
-        "GLvoid *binary)': takes a number to change where it is.")
+        "GLvoid *binary)': names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
   def glGetProgramInfoLog(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramInfoLog(GLuint
-    program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
+    program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetProgramInfoLog' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetProgramInfoLog(GLuint "
         "program, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': "
-        "takes a number to change where it is.")
+        "names 'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetProgramPipelineInfoLog(*__, **_) -> Never:
     """
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineInfoLog(GLuint
-    pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
+    pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetProgramPipelineInfoLog' "
         "has no cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineInfoLog(GLu"
         "int pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def glGetProgramPipelineiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineiv(GLuint
-    pipeline, GLenum pname, GLint *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetProgramPipelineiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetProgramPipelineiv(GLuint "
-        "pipeline, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetProgramStageiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramStageiv(GLuint
-    program, GLenum shadertype, GLenum pname, GLint *values)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetProgramStageiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetProgramStageiv(GLuint "
-        "program, GLenum shadertype, GLenum pname, GLint *values)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def glGetProgramiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetProgramiv(GLuint
-    program, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetProgramiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetProgramiv(GLuint program, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetQueryIndexediv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryIndexediv(GLenum
-    target, GLuint index, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryIndexediv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryIndexediv(GLenum "
-        "target, GLuint index, GLenum pname, GLint *params)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def glGetQueryObjecti64v(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjecti64v(GLuint id,
-    GLenum pname, GLint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryObjecti64v' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryObjecti64v(GLuint "
-        "id, GLenum pname, GLint64 *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetQueryObjectiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectiv(GLuint
-    id, GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryObjectiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectiv(GLuint id, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetQueryObjectui64v(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectui64v(GLuint id,
-    GLenum pname, GLuint64 *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryObjectui64v' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectui64v(GLuint "
-        "id, GLenum pname, GLuint64 *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetQueryObjectuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectuiv(GLuint
-    id, GLenum pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryObjectuiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryObjectuiv(GLuint id, "
-        "GLenum pname, GLuint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetQueryiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetQueryiv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetQueryiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetQueryiv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetRenderbufferParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetRenderbufferParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetRenderbufferParameteriv' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetRenderbufferParameteriv(GL"
-        "enum target, GLenum pname, GLint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetSamplerParameterIiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIiv(GLuint
-    sampler, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetSamplerParameterIiv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIiv(GLuint"
-        " sampler, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetSamplerParameterIuiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIuiv(GLuint
-    sampler, GLenum pname, GLuint *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetSamplerParameterIuiv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterIuiv(GLuin"
-        "t sampler, GLenum pname, GLuint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetSamplerParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterfv(GLuint
-    sampler, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetSamplerParameterfv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameterfv(GLuint "
-        "sampler, GLenum pname, GLfloat *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetSamplerParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameteriv(GLuint
-    sampler, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetSamplerParameteriv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetSamplerParameteriv(GLuint "
-        "sampler, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
+        "names 'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetSeparableFilter(*__, **_) -> Never:
@@ -16395,58 +18343,29 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
   def glGetShaderInfoLog(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderInfoLog(GLuint
-    shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes a
-    number to change where it is.
+    shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names
+    'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetShaderInfoLog' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetShaderInfoLog(GLuint "
-        "shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': takes "
-        "a number to change where it is.")
-
-  @staticmethod
-  def glGetShaderPrecisionFormat(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetShaderPrecisionFormat(GLenum
-    shadertype, GLenum precisiontype, GLint *range, GLint *precision)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetShaderPrecisionFormat' "
-        "has no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetShaderPrecisionFormat(GLen"
-        "um shadertype, GLenum precisiontype, GLint *range, GLint "
-        "*precision)': takes a number to change where it is.")
+        "shader, GLsizei bufSize, GLsizei *length, GLchar *infoLog)': names "
+        "'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetShaderSource(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderSource(GLuint
-    shader, GLsizei bufSize, GLsizei *length, GLchar *source)': takes a
-    number to change where it is.
+    shader, GLsizei bufSize, GLsizei *length, GLchar *source)': names
+    'GLchar', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetShaderSource' has no cute "
         "function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetShaderSource(GLuint "
-        "shader, GLsizei bufSize, GLsizei *length, GLchar *source)': takes "
-        "a number to change where it is.")
-
-  @staticmethod
-  def glGetShaderiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetShaderiv(GLuint
-    shader, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetShaderiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetShaderiv(GLuint shader, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
+        "shader, GLsizei bufSize, GLsizei *length, GLchar *source)': names "
+        "'GLchar', which has no cute class yet.")
 
   @staticmethod
   def glGetString(*__, **_) -> Never:
@@ -16520,76 +18439,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "names 'struct __GLsync', which has no cute class yet.")
 
   @staticmethod
-  def glGetTexEnvfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnvfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexEnvfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexEnvfv(GLenum target, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexEnviv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexEnviv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexEnviv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexEnviv(GLenum target, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexGendv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGendv(GLenum
-    coord, GLenum pname, GLdouble *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexGendv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexGendv(GLenum coord, "
-        "GLenum pname, GLdouble *params)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def glGetTexGenfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGenfv(GLenum
-    coord, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexGenfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexGenfv(GLenum coord, "
-        "GLenum pname, GLfloat *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetTexGeniv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexGeniv(GLenum
-    coord, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexGeniv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexGeniv(GLenum coord, "
-        "GLenum pname, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
   def glGetTexImage(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexImage(GLenum
@@ -16604,106 +18453,21 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glGetTexLevelParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameterfv(GLenum
-    target, GLint level, GLenum pname, GLfloat *params)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexLevelParameterfv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameterfv(GLenum"
-        " target, GLint level, GLenum pname, GLfloat *params)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def glGetTexLevelParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameteriv(GLenum
-    target, GLint level, GLenum pname, GLint *params)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexLevelParameteriv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexLevelParameteriv(GLenum"
-        " target, GLint level, GLenum pname, GLint *params)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def glGetTexParameterIiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIiv(GLenum target,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexParameterIiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIiv(GLenum "
-        "target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetTexParameterIuiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIuiv(GLenum target,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexParameterIuiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexParameterIuiv(GLenum "
-        "target, GLenum pname, GLuint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetTexParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexParameterfv(GLenum
-    target, GLenum pname, GLfloat *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexParameterfv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexParameterfv(GLenum "
-        "target, GLenum pname, GLfloat *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetTexParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetTexParameteriv(GLenum
-    target, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetTexParameteriv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetTexParameteriv(GLenum "
-        "target, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def glGetTransformFeedbackVarying(*__, **_) -> Never:
     """
     Qt's 'void
     QOpenGLFunctions_4_2_Compatibility::glGetTransformFeedbackVarying(GLuint
     program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size,
-    GLenum *type, GLchar *name)': takes a number to change where it is.
+    GLenum *type, GLchar *name)': names 'GLchar', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QOpenGLFunctions_4_2_Compatibility.glGetTransformFeedbackVarying' "
         "has no cute function yet. Qt's 'void "
         "QOpenGLFunctions_4_2_Compatibility::glGetTransformFeedbackVarying(G"
         "Luint program, GLuint index, GLsizei bufSize, GLsizei *length, "
-        "GLsizei *size, GLenum *type, GLchar *name)': takes a number to "
-        "change where it is.")
+        "GLsizei *size, GLenum *type, GLchar *name)': names 'GLchar', which "
+        "has no cute class yet.")
 
   @staticmethod
   def glGetUniformBlockIndex(*__, **_) -> Never:
@@ -16750,119 +18514,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "class yet.")
 
   @staticmethod
-  def glGetUniformSubroutineuiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetUniformSubroutineuiv(GLenum
-    shadertype, GLint location, GLuint *params)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetUniformSubroutineuiv' has "
-        "no cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetUniformSubroutineuiv(GLenu"
-        "m shadertype, GLint location, GLuint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetUniformdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformdv(GLuint
-    program, GLint location, GLdouble *params)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetUniformdv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetUniformdv(GLuint program, "
-        "GLint location, GLdouble *params)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def glGetUniformfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformfv(GLuint
-    program, GLint location, GLfloat *params)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetUniformfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetUniformfv(GLuint program, "
-        "GLint location, GLfloat *params)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def glGetUniformiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformiv(GLuint
-    program, GLint location, GLint *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetUniformiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetUniformiv(GLuint program, "
-        "GLint location, GLint *params)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def glGetUniformuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetUniformuiv(GLuint
-    program, GLint location, GLuint *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetUniformuiv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetUniformuiv(GLuint "
-        "program, GLint location, GLuint *params)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def glGetVertexAttribIiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIiv(GLuint index,
-    GLenum pname, GLint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribIiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIiv(GLuint "
-        "index, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetVertexAttribIuiv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIuiv(GLuint index,
-    GLenum pname, GLuint *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribIuiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribIuiv(GLuint "
-        "index, GLenum pname, GLuint *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetVertexAttribLdv(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribLdv(GLuint index,
-    GLenum pname, GLdouble *params)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribLdv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribLdv(GLuint "
-        "index, GLenum pname, GLdouble *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def glGetVertexAttribPointerv(*__, **_) -> Never:
     """
     Qt's 'void
@@ -16876,48 +18527,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribPointerv(GLuin"
         "t index, GLenum pname, GLvoid **pointer)': takes a type Python has "
         "no way to hand over yet.")
-
-  @staticmethod
-  def glGetVertexAttribdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribdv(GLuint
-    index, GLenum pname, GLdouble *params)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribdv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribdv(GLuint "
-        "index, GLenum pname, GLdouble *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetVertexAttribfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribfv(GLuint
-    index, GLenum pname, GLfloat *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribfv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribfv(GLuint "
-        "index, GLenum pname, GLfloat *params)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def glGetVertexAttribiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribiv(GLuint
-    index, GLenum pname, GLint *params)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glGetVertexAttribiv' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glGetVertexAttribiv(GLuint "
-        "index, GLenum pname, GLint *params)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def glIndexPointer(*__, **_) -> Never:
@@ -18745,18 +20354,6 @@ class QOpenGLFunctions_4_2_Compatibility(QAbstractOpenGLFunctions):
         "QOpenGLFunctions_4_2_Compatibility::glSecondaryColorPointer(GLint "
         "size, GLenum type, GLsizei stride, const GLvoid *pointer)': names "
         "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glSelectBuffer(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_4_2_Compatibility::glSelectBuffer(GLsizei
-    size, GLuint *buffer)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_2_Compatibility.glSelectBuffer' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_4_2_Compatibility::glSelectBuffer(GLsizei size, "
-        "GLuint *buffer)': takes a number to change where it is.")
 
   @staticmethod
   def glSeparableFilter2D(*__, **_) -> Never:

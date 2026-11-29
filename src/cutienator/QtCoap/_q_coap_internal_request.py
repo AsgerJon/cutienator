@@ -315,7 +315,7 @@ class QCoapInternalRequest(QCoapInternalMessage):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setMessageId(self, a0: int) -> None:
+  def setMessageId(self, id: int) -> None:
     """
     Calls Qt's 'void QCoapInternalRequest::setMessageId(quint16 a0)'.
 
@@ -325,14 +325,14 @@ class QCoapInternalRequest(QCoapInternalMessage):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QCoapInternalRequest::setMessageId(quint16 a0)
-    self.uglySide.call('ritual_ZN20QCoapInternalRequest12setMessageIdEt', a0)
+    self.uglySide.call('ritual_ZN20QCoapInternalRequest12setMessageIdEt', id)
 
   @overload(QByteArray)
-  def setToken(self, a0: QByteArray) -> None:
+  def setToken(self, token: QByteArray) -> None:
     """
     Calls Qt's 'void QCoapInternalRequest::setToken(const QCoapToken &a0)'.
 
@@ -341,14 +341,14 @@ class QCoapInternalRequest(QCoapInternalMessage):
     Parameters
     ----------
 
-    a0 : QByteArray
+    token : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
     #  void QCoapInternalRequest::setToken(const QCoapToken &a0)
     self.uglySide.call(
         'ritual_ZN20QCoapInternalRequest8setTokenERK10QByteArray',
-        self._valueOf(a0),
+        self._valueOf(token),
     )
 
   @overload(int, int)

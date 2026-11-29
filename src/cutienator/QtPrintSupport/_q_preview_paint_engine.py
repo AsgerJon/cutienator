@@ -183,7 +183,7 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
     return QVariant._cuteOwning(address)
 
   @overload(QPaintDevice.PaintDeviceMetric)
-  def metric(self, a0: QPaintDevice.PaintDeviceMetric) -> int:
+  def metric(self, id: QPaintDevice.PaintDeviceMetric) -> int:
     """
     Calls Qt's 'int
     QPreviewPaintEngine::metric(QPaintDevice::PaintDeviceMetric a0) const'.
@@ -193,7 +193,7 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
     Parameters
     ----------
 
-    a0 : QPaintDevice.PaintDeviceMetric
+    id : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
     #  int QPreviewPaintEngine::metric(QPaintDevice::PaintDeviceMetric a0)
@@ -205,7 +205,7 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
       ritual = (
           'ritual_own_ZNK19QPreviewPaintEngine6metricEN12QPaintDevice17Pain'
           'tDeviceMetricE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, id.value)
 
   def printerState(self) -> QPrinter.PrinterState:
     """

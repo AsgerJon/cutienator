@@ -140,6 +140,12 @@ class QGeoMappingManager(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoMappingManager'
 
+  #  What C++ makes a QGeoMappingManager of, unasked, where a
+  #  QGeoMappingManager is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGeoMappingManager is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoMappingManagerEngine',)
+
   #  A C++ QGeoMappingManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

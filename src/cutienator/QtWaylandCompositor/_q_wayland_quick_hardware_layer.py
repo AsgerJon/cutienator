@@ -243,7 +243,7 @@ class QWaylandQuickHardwareLayer(QObject):
     )
 
   @overload(bool)
-  def setSceneGraphPainting(self, a0: bool) -> None:
+  def setSceneGraphPainting(self, enable: bool) -> None:
     """
     Calls Qt's 'void QWaylandQuickHardwareLayer::setSceneGraphPainting(bool
     a0)'.
@@ -254,12 +254,13 @@ class QWaylandQuickHardwareLayer(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QWaylandQuickHardwareLayer::setSceneGraphPainting(bool a0)
     self.uglySide.call(
-        'ritual_ZN26QWaylandQuickHardwareLayer21setSceneGraphPaintingEb', a0,
+        'ritual_ZN26QWaylandQuickHardwareLayer21setSceneGraphPaintingEb',
+        enable,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

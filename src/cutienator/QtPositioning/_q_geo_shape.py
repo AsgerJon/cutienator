@@ -17,14 +17,15 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QDataStream, QDebug
   from . import QGeoCoordinate, QGeoRectangle, QGeoShapePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QGeoShapePrivate = WAIT['QGeoShapePrivate']
@@ -47,10 +48,10 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoShape that has a ritual and that Python can call
-  so far, 13 names in all: 'type', 'isValid', 'isEmpty', 'contains',
+  so far, 15 names in all: 'type', 'isValid', 'isEmpty', 'contains',
   'boundingGeoRectangle', 'center', '__eq__', '__ne__', 'toString', 'equals',
-  'd_func', '__rlshift__', 'debugStreaming'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'd_func', '__rlshift__', 'debugStreaming', 'dataStreamOut', 'dataStreamIn'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,14 +62,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'const QGeoShapePrivate *QGeoShape::d_func() const': takes in Python
     what 'QGeoShapePrivate *QGeoShape::d_func()' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoShape
-    &shape)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoShape &shape)': an
     operator between other classes, written inside this one.
-  - Qt's 'QDataStream &QGeoShape::dataStreamOut(QDataStream &stream, const
-    QGeoShape &shape)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDataStream &QGeoShape::dataStreamIn(QDataStream &stream, QGeoShape
-    &shape)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +81,6 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoShape back gives a copy the ritual made for
     Python, in a new cute QGeoShape.
-  - Each name of Qt's QGeoShape that has no cute function yet,
-    'dataStreamIn', 'dataStreamOut', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoShape, each a class in here as in C++,
@@ -169,6 +161,84 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamOut(
+      stream: QDataStream,
+      shape: QGeoShape,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoShape::dataStreamOut(QDataStream &stream,
+    const QGeoShape &shape)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#dataStreamOut
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shape : QGeoShape
+      Passed on as a value: Qt reads the C++ QGeoShape, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoShape::dataStreamOut(QDataStream &stream, const
+    #      QGeoShape &shape)
+    address = Rituals.call(
+        'ritual_ZN9QGeoShape13dataStreamOutER11QDataStreamRKS_',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(shape),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamIn(
+      stream: QDataStream,
+      shape: QGeoShape,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoShape::dataStreamIn(QDataStream &stream,
+    QGeoShape &shape)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#dataStreamIn
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    shape : QGeoShape
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoShape::dataStreamIn(QDataStream &stream, QGeoShape
+    #      &shape)
+    address = Rituals.call(
+        'ritual_ZN9QGeoShape12dataStreamInER11QDataStreamRS_',
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(shape),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +246,12 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoShape'
+
+  #  What C++ makes a QGeoShape of, unasked, where a QGeoShape is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QGeoShape is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGeoShapePrivate',)
 
   #  Qt's '~QGeoShape()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoShape behind a cute one, and removes it by this ritual.
@@ -400,6 +476,36 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoShape
+    &shape)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoshape.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoShape &shape)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK9QGeoShape',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -504,27 +610,3 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN9QGeoShape6d_funcEv')
     from . import QGeoShapePrivate
     return QGeoShapePrivate._cuteAt(address)
-
-  @staticmethod
-  def dataStreamIn(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoShape::dataStreamIn(QDataStream &stream, QGeoShape
-    &shape)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoShape.dataStreamIn' has no cute function yet. Qt's "
-        "'QDataStream &QGeoShape::dataStreamIn(QDataStream &stream, "
-        "QGeoShape &shape)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def dataStreamOut(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoShape::dataStreamOut(QDataStream &stream, const
-    QGeoShape &shape)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoShape.dataStreamOut' has no cute function yet. Qt's "
-        "'QDataStream &QGeoShape::dataStreamOut(QDataStream &stream, const "
-        "QGeoShape &shape)': takes a type Python has no way to hand over "
-        "yet.")

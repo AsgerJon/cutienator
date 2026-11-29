@@ -21,15 +21,16 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QAbstractItemModel, QByteArray, QModelIndex
+  from . import QAbstractItemModel, QByteArray, QDataStream, QModelIndex
   from . import QPersistentModelIndexData, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
+  QDataStream = WAIT['QDataStream']
   QModelIndex = WAIT['QModelIndex']
   QPersistentModelIndexData = WAIT['QPersistentModelIndexData']
   QVariant = WAIT['QVariant']
@@ -51,13 +52,13 @@ class QAbstractItemModelPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAbstractItemModelPrivate that has a ritual and that
-  Python can call so far, 23 names in all: 'q_func', 'get',
+  Python can call so far, 24 names in all: 'q_func', 'get',
   'removePersistentIndexData', 'movePersistentIndexes',
   'rowsAboutToBeInserted', 'rowsInserted', 'rowsAboutToBeRemoved',
   'rowsRemoved', 'columnsAboutToBeInserted', 'columnsInserted',
   'columnsAboutToBeRemoved', 'columnsRemoved', 'staticEmptyModel',
   'variantLessThan', 'itemsAboutToBeMoved', 'itemsMoved', 'allowMove',
-  'executePendingOperations', 'createIndex', 'indexValid',
+  'dropOnItem', 'executePendingOperations', 'createIndex', 'indexValid',
   'invalidatePersistentIndexes', 'invalidatePersistentIndex',
   'defaultRoleNames'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -69,9 +70,6 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     *QAbstractItemModelPrivate::q_func()' takes.
   - Qt's 'QAbstractItemModelPrivate::~QAbstractItemModelPrivate()': the
     destructor: Python never removes a C++ QAbstractItemModelPrivate.
-  - Qt's 'bool QAbstractItemModelPrivate::dropOnItem(const QModelIndex
-    &index, QDataStream &stream)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QModelIndex QAbstractItemModelPrivate::createIndex(int row, int
     column, void *data) const': names 'void', which has no cute class yet.
 
@@ -86,9 +84,6 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractItemModelPrivate.
-  - Each name of Qt's QAbstractItemModelPrivate that has no cute function
-    yet, 'dropOnItem', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractItemModelPrivate, each a class in
@@ -1063,7 +1058,7 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       srcLast: int,
       destinationParent: QModelIndex,
       destinationChild: int,
-      a5: Qt.Orientation,
+      orientation: Qt.Orientation,
   ) -> None:
     """
     Calls Qt's 'void QAbstractItemModelPrivate::itemsAboutToBeMoved(const
@@ -1093,7 +1088,7 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     destinationChild : int
       Passed on as it is.
 
-    a5 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
     """
     #  void QAbstractItemModelPrivate::itemsAboutToBeMoved(const QModelIndex
@@ -1103,7 +1098,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
         'ritual_ZN25QAbstractItemModelPrivate19itemsAboutToBeMovedERK11QMod'
         'elIndexiiS2_iN2Qt11OrientationE',
         self._valueOf(srcParent), srcFirst, srcLast,
-        self._valueOf(destinationParent), destinationChild, a5.value,
+        self._valueOf(destinationParent), destinationChild,
+        orientation.value,
     )
 
   @overload(QModelIndex, int, int, QModelIndex, int, Qt.Orientation)
@@ -1212,6 +1208,34 @@ class QAbstractItemModelPrivate(QObjectPrivate):
         orientation.value,
     )
 
+  @overload(QModelIndex, QDataStream)
+  def dropOnItem(self, index: QModelIndex, stream: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QAbstractItemModelPrivate::dropOnItem(const QModelIndex
+    &index, QDataStream &stream)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelprivate.html#dropOnItem
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QAbstractItemModelPrivate::dropOnItem(const QModelIndex &index,
+    #      QDataStream &stream)
+    return self.uglySide.call(
+        'ritual_ZN25QAbstractItemModelPrivate10dropOnItemERK11QModelIndexR1'
+        '1QDataStream',
+        self._valueOf(index), self._addressOf(stream),
+    )
+
   def executePendingOperations(self) -> None:
     """
     Calls Qt's 'void QAbstractItemModelPrivate::executePendingOperations()
@@ -1267,16 +1291,3 @@ class QAbstractItemModelPrivate(QObjectPrivate):
         '11QModelIndex',
         self._valueOf(index),
     )
-
-  @staticmethod
-  def dropOnItem(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractItemModelPrivate::dropOnItem(const QModelIndex
-    &index, QDataStream &stream)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelPrivate.dropOnItem' has no cute function yet. "
-        "Qt's 'bool QAbstractItemModelPrivate::dropOnItem(const QModelIndex "
-        "&index, QDataStream &stream)': takes a type Python has no way to "
-        "hand over yet.")

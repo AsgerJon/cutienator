@@ -46,16 +46,19 @@ class QQuickPropertyChangesParser(QQmlCustomParser):
 
   - Qt's 'void QQuickPropertyChangesParser::verifyList(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
-    const QV4::CompiledData::Binding *binding)': takes a type Python has no
-    way to hand over yet.
+    const QV4::CompiledData::Binding *binding)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void QQuickPropertyChangesParser::verifyBindings(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
-    const QList<const QV4::CompiledData::Binding *> &props)': takes a type
-    Python has no way to hand over yet.
+    const QList<const QV4::CompiledData::Binding *> &props)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void QQuickPropertyChangesParser::applyBindings(QObject *obj, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QList<const QV4::CompiledData::Binding *> &bindings)': takes a type
-    Python has no way to hand over yet.
+    QList<const QV4::CompiledData::Binding *> &bindings)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQuickPropertyChangesParser::~QQuickPropertyChangesParser()': the
     destructor: Python removes its C++ QQuickPropertyChangesParser by it, and
     has no other use for it.
@@ -170,12 +173,14 @@ class QQuickPropertyChangesParser(QQmlCustomParser):
     """
     Qt's 'void QQuickPropertyChangesParser::verifyList(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
-    const QV4::CompiledData::Binding *binding)': takes a type Python has no
-    way to hand over yet.
+    const QV4::CompiledData::Binding *binding)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQuickPropertyChangesParser.verifyList' has no cute function yet. "
         "Qt's 'void QQuickPropertyChangesParser::verifyList(const "
         "QQmlRefPointer<QV4::CompiledData::CompilationUnit> "
         "&compilationUnit, const QV4::CompiledData::Binding *binding)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which "
+        "has no cute class yet.")

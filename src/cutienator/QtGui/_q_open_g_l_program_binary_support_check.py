@@ -78,6 +78,13 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLProgramBinarySupportCheck'
 
+  #  What C++ makes a QOpenGLProgramBinarySupportCheck of, unasked, where a
+  #  QOpenGLProgramBinarySupportCheck is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpenGLProgramBinarySupportCheck is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QOpenGLContext',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -183,7 +190,7 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
 
   @overload(QOpenGLContext)
   @overload(NoneType)
-  def freeResource(self, a0: Optional[QOpenGLContext]) -> None:
+  def freeResource(self, context: Optional[QOpenGLContext]) -> None:
     """
     Calls Qt's 'void
     QOpenGLProgramBinarySupportCheck::freeResource(QOpenGLContext *a0)'.
@@ -194,7 +201,7 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
     Parameters
     ----------
 
-    a0 : Optional[QOpenGLContext]
+    context : Optional[QOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -207,4 +214,4 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
       ritual = (
           'ritual_own_ZN32QOpenGLProgramBinarySupportCheck12freeResourceEP1'
           '4QOpenGLContext')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(context))

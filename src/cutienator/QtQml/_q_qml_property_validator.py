@@ -63,7 +63,8 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyValidator::QQmlPropertyValidator(QQmlTypeLoader
     *typeLoader, const QQmlImports *imports, const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no
+    cute class yet.
   - Qt's 'QQmlPropertyValidator::~QQmlPropertyValidator()': the destructor:
     Python removes its C++ QQmlPropertyValidator by it, and has no other use
     for it.
@@ -462,15 +463,17 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlPropertyValidator::QQmlPropertyValidator(QQmlTypeLoader
     *typeLoader, const QQmlImports *imports, const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyValidator.__init__' has no cute function yet. Qt's "
         "'QQmlPropertyValidator::QQmlPropertyValidator(QQmlTypeLoader "
         "*typeLoader, const QQmlImports *imports, const "
         "QQmlRefPointer<QV4::CompiledData::CompilationUnit> "
-        "&compilationUnit)': takes a type Python has no way to hand over "
-        "yet.")
+        "&compilationUnit)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

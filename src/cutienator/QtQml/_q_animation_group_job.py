@@ -412,7 +412,7 @@ class QAnimationGroupJob(QAbstractAnimationJob):
 
   @overload(QAbstractAnimationJob)
   @overload(NoneType)
-  def animationInserted(self, a0: Optional[QAbstractAnimationJob]) -> None:
+  def animationInserted(self, anim: Optional[QAbstractAnimationJob]) -> None:
     """
     Calls Qt's 'void
     QAnimationGroupJob::animationInserted(QAbstractAnimationJob *a0)'.
@@ -423,7 +423,7 @@ class QAnimationGroupJob(QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractAnimationJob]
+    anim : Optional[QAbstractAnimationJob]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -435,7 +435,9 @@ class QAnimationGroupJob(QAbstractAnimationJob):
       ritual = (
           'ritual_own_ZN18QAnimationGroupJob17animationInsertedEP21QAbstrac'
           'tAnimationJob')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QAbstractAnimationJob'))
+    self.uglySide.call(
+        ritual, self._addressOf(anim, 'QAbstractAnimationJob'),
+    )
 
   @overload(
       QAbstractAnimationJob, QAbstractAnimationJob, QAbstractAnimationJob,
@@ -449,7 +451,7 @@ class QAnimationGroupJob(QAbstractAnimationJob):
   @overload(NoneType, NoneType, NoneType)
   def animationRemoved(
       self,
-      a0: Optional[QAbstractAnimationJob],
+      anim: Optional[QAbstractAnimationJob],
       a1: Optional[QAbstractAnimationJob],
       a2: Optional[QAbstractAnimationJob],
   ) -> None:
@@ -464,7 +466,7 @@ class QAnimationGroupJob(QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractAnimationJob]
+    anim : Optional[QAbstractAnimationJob]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -487,7 +489,7 @@ class QAnimationGroupJob(QAbstractAnimationJob):
           'AnimationJobS1_S1_')
     self.uglySide.call(
         ritual,
-        self._addressOf(a0, 'QAbstractAnimationJob'), self._addressOf(a1,
+        self._addressOf(anim, 'QAbstractAnimationJob'), self._addressOf(a1,
         'QAbstractAnimationJob'), self._addressOf(a2,
         'QAbstractAnimationJob'),
     )

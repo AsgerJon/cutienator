@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..Qt3DCore import Qt3DCore
 
 
@@ -30,9 +33,9 @@ class QTextureGenerator(Qt3DCore.QAbstractFunctor):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QTextureGenerator yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Every function of Qt's Qt3DRender::QTextureGenerator that has a ritual and
+  that Python can call so far, 1 name in all: '__eq__'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,9 +44,6 @@ class QTextureGenerator(Qt3DCore.QAbstractFunctor):
     destructor: Python never removes a C++ Qt3DRender::QTextureGenerator.
   - Qt's 'QTextureDataPtr Qt3DRender::QTextureGenerator::operator()()': gives
     a type Python has no way to take yet.
-  - Qt's 'bool Qt3DRender::QTextureGenerator::operator==(const
-    QTextureGenerator &other) const': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -98,6 +98,38 @@ class QTextureGenerator(Qt3DCore.QAbstractFunctor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __eq__(self, other: QTextureGenerator) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::QTextureGenerator::operator==(const
+    QTextureGenerator &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturegenerator.html#operator==
+
+    Parameters
+    ----------
+
+    other : QTextureGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DRender::QTextureGenerator::operator==(const QTextureGenerator
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender17QTextureGeneratoreqERKS0_',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

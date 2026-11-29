@@ -7,6 +7,7 @@ QDoubleValidator binding of the Qt C++
 #  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import QObject
 from . import QValidator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
 
@@ -39,10 +40,11 @@ class QDoubleValidator(QValidator):
   -----------
 
   Every function of Qt's QDoubleValidator that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'setRange',
-  'setBottom', 'setTop', 'setDecimals', 'setNotation', 'bottom', 'top',
-  'decimals', 'notation', 'bottomChanged', 'topChanged', 'decimalsChanged',
-  'notationChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 17 names in all: 'metaObject', 'tr', 'validate', 'fixup',
+  'setRange', 'setBottom', 'setTop', 'setDecimals', 'setNotation', 'bottom',
+  'top', 'decimals', 'notation', 'bottomChanged', 'topChanged',
+  'decimalsChanged', 'notationChanged'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +55,6 @@ class QDoubleValidator(QValidator):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDoubleValidator::~QDoubleValidator()': the destructor: Python
     never removes a C++ QDoubleValidator.
-  - Qt's 'QValidator::State QDoubleValidator::validate(QString &a0, int &a1)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QDoubleValidator::fixup(QString &input) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDoubleValidatorPrivate *QDoubleValidator::d_func()': gives
     'QDoubleValidatorPrivate', which has no cute class yet.
   - Qt's 'const QDoubleValidatorPrivate *QDoubleValidator::d_func() const':
@@ -187,6 +185,47 @@ class QDoubleValidator(QValidator):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      a1: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QDoubleValidator::validate(QString &a0, int
+    &a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublevalidator.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    a1 : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'a1'.
+    """
+    #  QValidator::State QDoubleValidator::validate(QString &a0, int &a1)
+    #      const
+    input = Rituals.holdText(input)
+    a1 = ctypes.c_int(a1)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK16QDoubleValidator8validateER7QStringRi',
+        input, ctypes.addressof(a1),
+    ))
+    return given, Rituals.releaseText(input), a1.value
+
   def bottom(self) -> float:
     """
     Calls Qt's 'double QDoubleValidator::bottom() const'.
@@ -284,7 +323,7 @@ class QDoubleValidator(QValidator):
     )
 
   @overload(float)
-  def setBottom(self, a0: float) -> None:
+  def setBottom(self, bottom: float) -> None:
     """
     Calls Qt's 'void QDoubleValidator::setBottom(double a0)'.
 
@@ -293,14 +332,14 @@ class QDoubleValidator(QValidator):
     Parameters
     ----------
 
-    a0 : float
+    bottom : float
       Passed on as it is.
     """
     #  void QDoubleValidator::setBottom(double a0)
-    self.uglySide.call('ritual_ZN16QDoubleValidator9setBottomEd', a0)
+    self.uglySide.call('ritual_ZN16QDoubleValidator9setBottomEd', bottom)
 
   @overload(float)
-  def setTop(self, a0: float) -> None:
+  def setTop(self, top: float) -> None:
     """
     Calls Qt's 'void QDoubleValidator::setTop(double a0)'.
 
@@ -309,14 +348,14 @@ class QDoubleValidator(QValidator):
     Parameters
     ----------
 
-    a0 : float
+    top : float
       Passed on as it is.
     """
     #  void QDoubleValidator::setTop(double a0)
-    self.uglySide.call('ritual_ZN16QDoubleValidator6setTopEd', a0)
+    self.uglySide.call('ritual_ZN16QDoubleValidator6setTopEd', top)
 
   @overload(int)
-  def setDecimals(self, a0: int) -> None:
+  def setDecimals(self, decimals: int) -> None:
     """
     Calls Qt's 'void QDoubleValidator::setDecimals(int a0)'.
 
@@ -325,14 +364,16 @@ class QDoubleValidator(QValidator):
     Parameters
     ----------
 
-    a0 : int
+    decimals : int
       Passed on as it is.
     """
     #  void QDoubleValidator::setDecimals(int a0)
-    self.uglySide.call('ritual_ZN16QDoubleValidator11setDecimalsEi', a0)
+    self.uglySide.call(
+        'ritual_ZN16QDoubleValidator11setDecimalsEi', decimals,
+    )
 
   @overload(Notation)
-  def setNotation(self, a0: Notation) -> None:
+  def setNotation(self, newNotation: Notation) -> None:
     """
     Calls Qt's 'void QDoubleValidator::setNotation(Notation a0)'.
 
@@ -341,12 +382,13 @@ class QDoubleValidator(QValidator):
     Parameters
     ----------
 
-    a0 : Notation
+    newNotation : Notation
       Passed on as its number.
     """
     #  void QDoubleValidator::setNotation(Notation a0)
     self.uglySide.call(
-        'ritual_ZN16QDoubleValidator11setNotationENS_8NotationE', a0.value,
+        'ritual_ZN16QDoubleValidator11setNotationENS_8NotationE',
+        newNotation.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +488,31 @@ class QDoubleValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def fixup(self, input: str) -> str:
+    """
+    Calls Qt's 'void QDoubleValidator::fixup(QString &input) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublevalidator.html#fixup
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'input', in that order.
+    """
+    #  void QDoubleValidator::fixup(QString &input) const
+    input = Rituals.holdText(input)
+    self.uglySide.call('ritual_ZNK16QDoubleValidator5fixupER7QString', input)
+    return Rituals.releaseText(input)
 
   @overload(float)
   def bottomChanged(self, bottom: float) -> None:

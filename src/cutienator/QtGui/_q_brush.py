@@ -44,9 +44,9 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBrush that has a ritual and that Python can call so
-  far, 19 names in all: 'style', 'setStyle', 'transform', 'setTransform',
-  'texture', 'setTexture', 'textureImage', 'setTextureImage', 'color',
-  'setColor', 'gradient', 'isOpaque', '__eq__', '__ne__',
+  far, 20 names in all: 'swap', 'style', 'setStyle', 'transform',
+  'setTransform', 'texture', 'setTexture', 'textureImage', 'setTextureImage',
+  'color', 'setColor', 'gradient', 'isOpaque', '__eq__', '__ne__',
   'doCompareEqualColor', 'doCompareEqualStyle', 'detach', 'init',
   'isDetached'. It can be made from Python, in 10 ways; see '__init__'.
 
@@ -59,8 +59,6 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QBrush &QBrush::operator=(QBrush &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QBrush::swap(QBrush &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QBrush &QBrush::operator=(Qt::BrushStyle style)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'QBrush &QBrush::operator=(QColor color)': assignment: Python binds
@@ -76,23 +74,23 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Python what 'bool operator!=(const QBrush &lhs, const QColor &rhs)'
     takes.
   - Qt's 'bool operator==(const QBrush &lhs, const Qt::GlobalColor &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::GlobalColor', which has no cute class yet.
   - Qt's 'bool operator!=(const QBrush &lhs, const Qt::GlobalColor &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::GlobalColor', which has no cute class yet.
   - Qt's 'bool operator==(const Qt::GlobalColor &lhs, const QBrush &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::GlobalColor', which has no cute class yet.
   - Qt's 'bool operator!=(const Qt::GlobalColor &lhs, const QBrush &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::GlobalColor', which has no cute class yet.
   - Qt's 'bool operator==(const QBrush &lhs, const Qt::BrushStyle &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::BrushStyle', which has no cute class yet.
   - Qt's 'bool operator!=(const QBrush &lhs, const Qt::BrushStyle &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::BrushStyle', which has no cute class yet.
   - Qt's 'bool operator==(const Qt::BrushStyle &lhs, const QBrush &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'Qt::BrushStyle', which has no cute class yet.
   - Qt's 'bool operator!=(const Qt::BrushStyle &lhs, const QBrush &rhs)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'DataPtr &QBrush::data_ptr()': gives a type Python has no way to
-    take yet.
+    names 'Qt::BrushStyle', which has no cute class yet.
+  - Qt's 'DataPtr &QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData,
+    QBrushDataPointerDeleter>', which has no cute class yet.
 
   What to expect
   --------------
@@ -105,9 +103,8 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBrush back gives a copy the ritual made for Python,
     in a new cute QBrush.
-  - Each name of Qt's QBrush that has no cute function yet, 'data_ptr',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QBrush that has no cute function yet, 'data_ptr', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +118,15 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBrush'
+
+  #  What C++ makes a QBrush of, unasked, where a QBrush is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QBrush is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'Qt.BrushStyle', 'QColor', 'Qt.GlobalColor', 'QPixmap', 'QImage',
+      'QGradient',
+  )
 
   #  Qt's '~QBrush()'. Naming it makes this a value class: Python owns every
   #  C++ QBrush behind a cute one, and removes it by this ritual.
@@ -302,7 +308,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.BrushStyle)
-  def setStyle(self, a0: Qt.BrushStyle) -> None:
+  def setStyle(self, style: Qt.BrushStyle) -> None:
     """
     Calls Qt's 'void QBrush::setStyle(Qt::BrushStyle a0)'.
 
@@ -311,16 +317,16 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.BrushStyle
+    style : Qt.BrushStyle
       Passed on as its number.
     """
     #  void QBrush::setStyle(Qt::BrushStyle a0)
     self.uglySide.call(
-        'ritual_ZN6QBrush8setStyleEN2Qt10BrushStyleE', a0.value,
+        'ritual_ZN6QBrush8setStyleEN2Qt10BrushStyleE', style.value,
     )
 
   @overload(QTransform)
-  def setTransform(self, a0: QTransform) -> None:
+  def setTransform(self, matrix: QTransform) -> None:
     """
     Calls Qt's 'void QBrush::setTransform(const QTransform &a0)'.
 
@@ -329,13 +335,14 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QTransform
+    matrix : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
     """
     #  void QBrush::setTransform(const QTransform &a0)
     self.uglySide.call(
-        'ritual_ZN6QBrush12setTransformERK10QTransform', self._valueOf(a0),
+        'ritual_ZN6QBrush12setTransformERK10QTransform',
+        self._valueOf(matrix),
     )
 
   @overload(QPixmap)
@@ -755,6 +762,23 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QBrush) -> None:
+    """
+    Calls Qt's 'void QBrush::swap(QBrush &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrush.html#swap
+
+    Parameters
+    ----------
+
+    other : QBrush
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBrush::swap(QBrush &other)
+    self.uglySide.call('ritual_ZN6QBrush4swapERS_', self._addressOf(other))
+
   @overload(Qt.BrushStyle)
   def detach(self, newStyle: Qt.BrushStyle) -> None:
     """
@@ -799,20 +823,10 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QBrush::data_ptr()': gives a type Python has no way to
-    take yet.
+    Qt's 'DataPtr &QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData,
+    QBrushDataPointerDeleter>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBrush.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QBrush::data_ptr()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QBrush::swap(QBrush &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBrush.swap' has no cute function yet. Qt's 'void "
-        "QBrush::swap(QBrush &other)': takes a type Python has no way to "
-        "hand over yet.")
+        "&QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData, "
+        "QBrushDataPointerDeleter>', which has no cute class yet.")

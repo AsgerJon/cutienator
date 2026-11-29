@@ -52,7 +52,7 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   'setZExtent', 'setYZMeshResolution', 'setXZMeshResolution',
   'setXYMeshResolution', 'xExtentChanged', 'yExtentChanged',
   'zExtentChanged', 'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
-  'xyMeshResolutionChanged', 'd_func'. It can be made from Python, in 1 way;
+  'xyMeshResolutionChanged', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -64,8 +64,6 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QCuboidGeometry::~QCuboidGeometry()': the destructor:
     Python never removes a C++ Qt3DExtras::QCuboidGeometry.
-  - Qt's 'Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QCuboidGeometryPrivate
-    &dd, QNode *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QCuboidGeometryPrivate *Qt3DExtras::QCuboidGeometry::d_func()
     const': takes in Python what 'QCuboidGeometryPrivate
     *Qt3DExtras::QCuboidGeometry::d_func()' takes.
@@ -146,6 +144,13 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QCuboidGeometry'
+
+  #  What C++ makes a Qt3DExtras::QCuboidGeometry of, unasked, where a
+  #  Qt3DExtras::QCuboidGeometry is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DExtras::QCuboidGeometry is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DExtras.QCuboidGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QCuboidGeometry Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -557,6 +562,41 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     self._noteCreation(QCuboidGeometry, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras15QCuboidGeometryC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'])
+  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DExtras.QCuboidGeometryPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QCuboidGeometryPrivate &dd,
+    QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qcuboidgeometry.html#QCuboidGeometry
+
+    Parameters
+    ----------
+
+    dd : Qt3DExtras.QCuboidGeometryPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QCuboidGeometryPrivate
+    #      &dd, QNode *parent)
+    self._noteCreation(QCuboidGeometry, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras15QCuboidGeometryC1ERNS_22QCuboidGeometryPriv'
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

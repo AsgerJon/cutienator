@@ -13,6 +13,7 @@ qdesigner_internal::WidgetFactory binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QObject
 from . import QDesignerWidgetFactoryInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtWidgets import QLayout, QStyle, QWidget
@@ -56,14 +57,15 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::WidgetFactory that has a ritual
-  and that Python can call so far, 26 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 27 names in all: 'metaObject', 'tr',
   'containerOfWidget', 'widgetOfContainer', 'createObject', 'createWidget',
   'createLayout', 'isPassiveInteractor', 'initialize', 'initializeCommon',
   'initializePreview', 'core', 'classNameOf', 'currentFormWindow',
   'createUnmanagedLayout', 'styleName', 'setStyleName', 'getStyle', 'style',
   'applyStyleTopLevel', 'applyStyleToTopLevel', 'isFormEditorObject',
   'loadPlugins', 'activeFormWindowChanged', 'formWindowAdded',
-  'setFormWindowStyle'. It can be made from Python, in 1 way; see '__init__'.
+  'createCustomWidget', 'setFormWindowStyle'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +77,6 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::WidgetFactory::~WidgetFactory()': the
     destructor: Python never removes a C++ qdesigner_internal::WidgetFactory.
-  - Qt's 'QWidget
-    *qdesigner_internal::WidgetFactory::createCustomWidget(const QString
-    &className, QWidget *parentWidget, bool *creationError) const': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -99,9 +97,6 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
   - Qt tells when it has removed the C++ qdesigner_internal::WidgetFactory.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::WidgetFactory that has no cute
-    function yet, 'createCustomWidget', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -635,6 +630,52 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     from ..QtWidgets import QStyle
     return QStyle._cuteAt(address)
 
+  @overload(str, QWidget)
+  @overload(str, NoneType)
+  def createCustomWidget(
+      self,
+      className: str,
+      parentWidget: Optional[QWidget],
+  ) -> Tuple[Optional[QWidget], bool]:
+    """
+    Calls Qt's 'QWidget
+    *qdesigner_internal::WidgetFactory::createCustomWidget(const QString
+    &className, QWidget *parentWidget, bool *creationError) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-widgetfactory.html
+
+    Parameters
+    ----------
+
+    className : str
+      Passed on as it is: a QString is made of it for the call.
+
+    parentWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[Optional[QWidget], bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'creationError'.
+    """
+    #  QWidget *qdesigner_internal::WidgetFactory::createCustomWidget(const
+    #      QString &className, QWidget *parentWidget, bool *creationError)
+    #      const
+    creationError = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal13WidgetFactory18createCustomWidgetE'
+        'RK7QStringP7QWidgetPb',
+        className, self._addressOf(parentWidget),
+        ctypes.addressof(creationError),
+    )
+    from ..QtWidgets import QWidget
+    given = QWidget._cuteAt(address)
+    return given, creationError.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1036,18 +1077,3 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
         'DesignerFormWindowInterface',
         self._addressOf(formWindow),
     )
-
-  @staticmethod
-  def createCustomWidget(*__, **_) -> Never:
-    """
-    Qt's 'QWidget
-    *qdesigner_internal::WidgetFactory::createCustomWidget(const QString
-    &className, QWidget *parentWidget, bool *creationError) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.WidgetFactory.createCustomWidget' has no cute "
-        "function yet. Qt's 'QWidget "
-        "*qdesigner_internal::WidgetFactory::createCustomWidget(const "
-        "QString &className, QWidget *parentWidget, bool *creationError) "
-        "const': takes a number to change where it is.")

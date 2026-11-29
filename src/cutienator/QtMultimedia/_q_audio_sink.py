@@ -373,7 +373,7 @@ class QAudioSink(QObject):
     )
 
   @overload(float)
-  def setVolume(self, a0: float) -> None:
+  def setVolume(self, volume: float) -> None:
     """
     Calls Qt's 'void QAudioSink::setVolume(qreal a0)'.
 
@@ -382,11 +382,11 @@ class QAudioSink(QObject):
     Parameters
     ----------
 
-    a0 : float
+    volume : float
       Passed on as it is.
     """
     #  void QAudioSink::setVolume(qreal a0)
-    self.uglySide.call('ritual_ZN10QAudioSink9setVolumeEd', a0)
+    self.uglySide.call('ritual_ZN10QAudioSink9setVolumeEd', volume)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

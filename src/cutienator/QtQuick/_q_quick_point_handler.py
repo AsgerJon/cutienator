@@ -52,9 +52,9 @@ class QQuickPointHandler(QQuickSinglePointHandler):
   -----------
 
   Every function of Qt's QQuickPointHandler that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'translation',
-  'translationChanged', 'wantsEventPoint'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'translation',
+  'translationChanged', 'wantsEventPoint', 'handleEventPoint'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +63,6 @@ class QQuickPointHandler(QQuickSinglePointHandler):
     own inner workings.
   - Qt's 'int QQuickPointHandler::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPointHandler::handleEventPoint(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -306,4 +304,37 @@ class QQuickPointHandler(QQuickSinglePointHandler):
           'ventRK11QEventPoint')
     return self.uglySide.call(
         ritual, self._addressOf(event), self._valueOf(point),
+    )
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickPointHandler::handleEventPoint(QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointhandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickPointHandler::handleEventPoint(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPointHandler16handleEventPointEP13QPointerEventR1'
+        '1QEventPoint',
+        self._addressOf(event), self._addressOf(point),
     )

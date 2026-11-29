@@ -94,25 +94,28 @@ class QVirtualKeyboardInputContextPrivate(QObject):
     removes a C++ QVirtualKeyboardInputContextPrivate.
   - Qt's 'void QVirtualKeyboardInputContextPrivate::sendPreedit(const QString
     &text, const QList<QInputMethodEvent::Attribute> &attributes, int
-    replaceFrom, int replaceLength)': takes a type Python has no way to hand
-    over yet.
+    replaceFrom, int replaceLength)': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'void QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
-    QList<QInputMethodEvent::Attribute> &attributes)': takes a type Python
-    has no way to hand over yet.
+    QList<QInputMethodEvent::Attribute> &attributes)': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'bool QVirtualKeyboardInputContextPrivate::testAttribute(const
     QList<QInputMethodEvent::Attribute> &attributes,
-    QInputMethodEvent::AttributeType attributeType) const': takes a type
-    Python has no way to hand over yet.
+    QInputMethodEvent::AttributeType attributeType) const': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'int QVirtualKeyboardInputContextPrivate::findAttribute(const
     QList<QInputMethodEvent::Attribute> &attributes,
-    QInputMethodEvent::AttributeType attributeType) const': takes a type
-    Python has no way to hand over yet.
+    QInputMethodEvent::AttributeType attributeType) const': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'void QVirtualKeyboardInputContextPrivate::setState(const State
-    &state)': takes a type Python has no way to hand over yet.
+    &state)': names 'QVirtualKeyboardInputContextPrivate::State', which has
+    no cute class yet.
   - Qt's 'void QVirtualKeyboardInputContextPrivate::clearState(const State
-    &state)': takes a type Python has no way to hand over yet.
+    &state)': names 'QVirtualKeyboardInputContextPrivate::State', which has
+    no cute class yet.
   - Qt's 'bool QVirtualKeyboardInputContextPrivate::testState(const State
-    &state) const': takes a type Python has no way to hand over yet.
+    &state) const': names 'QVirtualKeyboardInputContextPrivate::State', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1189,96 +1192,106 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   def addSelectionAttribute(*__, **_) -> Never:
     """
     Qt's 'void QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
-    QList<QInputMethodEvent::Attribute> &attributes)': takes a type Python
-    has no way to hand over yet.
+    QList<QInputMethodEvent::Attribute> &attributes)': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.addSelectionAttribute' has no "
         "cute function yet. Qt's 'void "
         "QVirtualKeyboardInputContextPrivate::addSelectionAttribute(QList<QI"
-        "nputMethodEvent::Attribute> &attributes)': takes a type Python has "
-        "no way to hand over yet.")
+        "nputMethodEvent::Attribute> &attributes)': names "
+        "'QList<QInputMethodEvent::Attribute>', which has no cute class yet."
+    )
 
   @staticmethod
   def clearState(*__, **_) -> Never:
     """
     Qt's 'void QVirtualKeyboardInputContextPrivate::clearState(const State
-    &state)': takes a type Python has no way to hand over yet.
+    &state)': names 'QVirtualKeyboardInputContextPrivate::State', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.clearState' has no cute "
         "function yet. Qt's 'void "
         "QVirtualKeyboardInputContextPrivate::clearState(const State "
-        "&state)': takes a type Python has no way to hand over yet.")
+        "&state)': names 'QVirtualKeyboardInputContextPrivate::State', "
+        "which has no cute class yet.")
 
   @staticmethod
   def findAttribute(*__, **_) -> Never:
     """
     Qt's 'int QVirtualKeyboardInputContextPrivate::findAttribute(const
     QList<QInputMethodEvent::Attribute> &attributes,
-    QInputMethodEvent::AttributeType attributeType) const': takes a type
-    Python has no way to hand over yet.
+    QInputMethodEvent::AttributeType attributeType) const': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.findAttribute' has no cute "
         "function yet. Qt's 'int "
         "QVirtualKeyboardInputContextPrivate::findAttribute(const "
         "QList<QInputMethodEvent::Attribute> &attributes, "
-        "QInputMethodEvent::AttributeType attributeType) const': takes a "
-        "type Python has no way to hand over yet.")
+        "QInputMethodEvent::AttributeType attributeType) const': names "
+        "'QList<QInputMethodEvent::Attribute>', which has no cute class yet."
+    )
 
   @staticmethod
   def sendPreedit(*__, **_) -> Never:
     """
     Qt's 'void QVirtualKeyboardInputContextPrivate::sendPreedit(const QString
     &text, const QList<QInputMethodEvent::Attribute> &attributes, int
-    replaceFrom, int replaceLength)': takes a type Python has no way to hand
-    over yet.
+    replaceFrom, int replaceLength)': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.sendPreedit' has no cute "
         "function yet. Qt's 'void "
         "QVirtualKeyboardInputContextPrivate::sendPreedit(const QString "
         "&text, const QList<QInputMethodEvent::Attribute> &attributes, int "
-        "replaceFrom, int replaceLength)': takes a type Python has no way "
-        "to hand over yet.")
+        "replaceFrom, int replaceLength)': names "
+        "'QList<QInputMethodEvent::Attribute>', which has no cute class yet."
+    )
 
   @staticmethod
   def setState(*__, **_) -> Never:
     """
     Qt's 'void QVirtualKeyboardInputContextPrivate::setState(const State
-    &state)': takes a type Python has no way to hand over yet.
+    &state)': names 'QVirtualKeyboardInputContextPrivate::State', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.setState' has no cute "
         "function yet. Qt's 'void "
         "QVirtualKeyboardInputContextPrivate::setState(const State "
-        "&state)': takes a type Python has no way to hand over yet.")
+        "&state)': names 'QVirtualKeyboardInputContextPrivate::State', "
+        "which has no cute class yet.")
 
   @staticmethod
   def testAttribute(*__, **_) -> Never:
     """
     Qt's 'bool QVirtualKeyboardInputContextPrivate::testAttribute(const
     QList<QInputMethodEvent::Attribute> &attributes,
-    QInputMethodEvent::AttributeType attributeType) const': takes a type
-    Python has no way to hand over yet.
+    QInputMethodEvent::AttributeType attributeType) const': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.testAttribute' has no cute "
         "function yet. Qt's 'bool "
         "QVirtualKeyboardInputContextPrivate::testAttribute(const "
         "QList<QInputMethodEvent::Attribute> &attributes, "
-        "QInputMethodEvent::AttributeType attributeType) const': takes a "
-        "type Python has no way to hand over yet.")
+        "QInputMethodEvent::AttributeType attributeType) const': names "
+        "'QList<QInputMethodEvent::Attribute>', which has no cute class yet."
+    )
 
   @staticmethod
   def testState(*__, **_) -> Never:
     """
     Qt's 'bool QVirtualKeyboardInputContextPrivate::testState(const State
-    &state) const': takes a type Python has no way to hand over yet.
+    &state) const': names 'QVirtualKeyboardInputContextPrivate::State', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QVirtualKeyboardInputContextPrivate.testState' has no cute "
         "function yet. Qt's 'bool "
         "QVirtualKeyboardInputContextPrivate::testState(const State &state) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QVirtualKeyboardInputContextPrivate::State', which "
+        "has no cute class yet.")

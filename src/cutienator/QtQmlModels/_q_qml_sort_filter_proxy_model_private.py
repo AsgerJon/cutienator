@@ -81,27 +81,27 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     takes.
   - Qt's 'bool
     QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(const
-    QList<int> &roles) const': takes a type Python has no way to hand over
+    QList<int> &roles) const': names 'QList<int>', which has no cute class
     yet.
   - Qt's 'QList<std::pair<int, QList<int>>>
     QQmlSortFilterProxyModelPrivate::proxy_intervals_for_source_items_to_add(
     const QList<int> &proxy_to_source, const QList<int> &source_items, const
     QModelIndex &source_parent, QSortFilterProxyModelHelper::Direction
-    direction) const': takes a type Python has no way to hand over yet.
+    direction) const': names 'QList<int>', which has no cute class yet.
   - Qt's 'bool QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int>
-    &source_rows, const QModelIndex &source_parent) const': takes a type
-    Python has no way to hand over yet.
+    &source_rows, const QModelIndex &source_parent) const': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'void QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const
     QModelIndex &source_top_left, const QModelIndex &source_bottom_right,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
   - Qt's 'QModelIndex QQmlSortFilterProxyModelPrivate::createIndex(int row,
     int column, QHash<QtPrivate::QModelIndexWrapper,
     QSortFilterProxyModelHelper::Mapping *>::const_iterator it) const': takes
     a type Python has no way to hand over yet.
   - Qt's 'void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
-    &source_rows, const QModelIndex &source_parent) const': takes a type
-    Python has no way to hand over yet.
+    &source_rows, const QModelIndex &source_parent) const': names
+    'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1436,7 +1436,7 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     """
     Qt's 'void QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const
     QModelIndex &source_top_left, const QModelIndex &source_bottom_right,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -1444,23 +1444,23 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
         "function yet. Qt's 'void "
         "QQmlSortFilterProxyModelPrivate::_q_sourceDataChanged(const "
         "QModelIndex &source_top_left, const QModelIndex "
-        "&source_bottom_right, const QList<int> &roles)': takes a type "
-        "Python has no way to hand over yet.")
+        "&source_bottom_right, const QList<int> &roles)': names "
+        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def containRoleForRecursiveFilter(*__, **_) -> Never:
     """
     Qt's 'bool
     QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(const
-    QList<int> &roles) const': takes a type Python has no way to hand over
+    QList<int> &roles) const': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QQmlSortFilterProxyModelPrivate.containRoleForRecursiveFilter' "
         "has no cute function yet. Qt's 'bool "
         "QQmlSortFilterProxyModelPrivate::containRoleForRecursiveFilter(cons"
-        "t QList<int> &roles) const': takes a type Python has no way to "
-        "hand over yet.")
+        "t QList<int> &roles) const': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def init(*__, **_) -> Never:
@@ -1480,12 +1480,12 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   def needsReorder(*__, **_) -> Never:
     """
     Qt's 'bool QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int>
-    &source_rows, const QModelIndex &source_parent) const': takes a type
-    Python has no way to hand over yet.
+    &source_rows, const QModelIndex &source_parent) const': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlSortFilterProxyModelPrivate.needsReorder' has no cute "
         "function yet. Qt's 'bool "
         "QQmlSortFilterProxyModelPrivate::needsReorder(const QList<int> "
-        "&source_rows, const QModelIndex &source_parent) const': takes a "
-        "type Python has no way to hand over yet.")
+        "&source_rows, const QModelIndex &source_parent) const': names "
+        "'QList<int>', which has no cute class yet.")

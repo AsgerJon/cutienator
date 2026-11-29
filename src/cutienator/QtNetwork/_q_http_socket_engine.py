@@ -12,6 +12,7 @@ QHttpSocketEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteNum, WAIT
 from . import QAbstractSocket, QAbstractSocketEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDeadlineTimer, QMetaObject
   from . import QHostAddress, QHttpSocketEnginePrivate, QIpPacketHeader
@@ -53,23 +54,24 @@ class QHttpSocketEngine(QAbstractSocketEngine):
   -----------
 
   Every function of Qt's QHttpSocketEngine that has a ritual and that Python
-  can call so far, 44 names in all: 'metaObject', 'initialize', 'setProxy',
+  can call so far, 47 names in all: 'metaObject', 'initialize', 'setProxy',
   'socketDescriptor', 'isValid', 'connectToHost', 'connectToHostByName',
   'bind', 'listen', 'accept', 'close', 'bytesAvailable', 'write',
   'joinMulticastGroup', 'leaveMulticastGroup', 'multicastInterface',
   'setMulticastInterface', 'hasPendingDatagrams', 'pendingDatagramSize',
-  'writeDatagram', 'bytesToWrite', 'option', 'setOption',
-  'waitForProtocolHandshake', 'isReadNotificationEnabled',
-  'setReadNotificationEnabled', 'isWriteNotificationEnabled',
-  'setWriteNotificationEnabled', 'isExceptionNotificationEnabled',
-  'setExceptionNotificationEnabled', 'slotSocketConnected',
-  'slotSocketDisconnected', 'slotSocketReadNotification',
-  'slotSocketBytesWritten', 'slotSocketError', 'slotSocketStateChanged',
-  'emitPendingReadNotification', 'emitPendingWriteNotification',
-  'emitPendingConnectionNotification', 'emitReadNotification',
-  'emitWriteNotification', 'emitConnectionNotification', 'readHttpHeader',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'writeDatagram', 'bytesToWrite', 'option', 'setOption', 'waitForRead',
+  'waitForWrite', 'waitForReadOrWrite', 'waitForProtocolHandshake',
+  'isReadNotificationEnabled', 'setReadNotificationEnabled',
+  'isWriteNotificationEnabled', 'setWriteNotificationEnabled',
+  'isExceptionNotificationEnabled', 'setExceptionNotificationEnabled',
+  'slotSocketConnected', 'slotSocketDisconnected',
+  'slotSocketReadNotification', 'slotSocketBytesWritten', 'slotSocketError',
+  'slotSocketStateChanged', 'emitPendingReadNotification',
+  'emitPendingWriteNotification', 'emitPendingConnectionNotification',
+  'emitReadNotification', 'emitWriteNotification',
+  'emitConnectionNotification', 'readHttpHeader', 'd_func'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,13 +87,6 @@ class QHttpSocketEngine(QAbstractSocketEngine):
   - Qt's 'qint64 QHttpSocketEngine::readDatagram(char *data, qint64 maxlen,
     QIpPacketHeader *a2, PacketHeaderOptions a3)': names 'char', which has no
     cute class yet.
-  - Qt's 'bool QHttpSocketEngine::waitForRead(QDeadlineTimer deadline, bool
-    *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QHttpSocketEngine::waitForWrite(QDeadlineTimer deadline, bool
-    *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QHttpSocketEngine::waitForReadOrWrite(bool *readyToRead, bool
-    *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
   - Qt's 'const QHttpSocketEnginePrivate *QHttpSocketEngine::d_func() const':
     takes in Python what 'QHttpSocketEnginePrivate
     *QHttpSocketEngine::d_func()' takes.
@@ -867,6 +862,117 @@ class QHttpSocketEngine(QAbstractSocketEngine):
         'r',
         self._bytesOf(data), len, self._valueOf(a2),
     )
+
+  @overload(QDeadlineTimer)
+  def waitForRead(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QHttpSocketEngine::waitForRead(QDeadlineTimer deadline,
+    bool *timedOut)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpsocketengine.html#waitForRead
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QHttpSocketEngine::waitForRead(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QHttpSocketEngine11waitForReadE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(QDeadlineTimer)
+  def waitForWrite(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QHttpSocketEngine::waitForWrite(QDeadlineTimer deadline,
+    bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpsocketengine.html#waitForWrite
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QHttpSocketEngine::waitForWrite(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QHttpSocketEngine12waitForWriteE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(bool, bool, QDeadlineTimer)
+  def waitForReadOrWrite(
+      self,
+      checkRead: bool,
+      checkWrite: bool,
+      deadline: QDeadlineTimer,
+  ) -> Tuple[bool, bool, bool, bool]:
+    """
+    Calls Qt's 'bool QHttpSocketEngine::waitForReadOrWrite(bool *readyToRead,
+    bool *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
+    deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpsocketengine.html#waitForReadOrWrite
+
+    Parameters
+    ----------
+
+    checkRead : bool
+      Passed on as it is.
+
+    checkWrite : bool
+      Passed on as it is.
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool, bool, bool]
+      What Qt gave back. Then what Qt left in 'readyToRead', 'readyToWrite'
+      and 'timedOut'.
+    """
+    #  bool QHttpSocketEngine::waitForReadOrWrite(bool *readyToRead, bool
+    #      *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
+    #      deadline, bool *timedOut)
+    readyToRead = ctypes.c_bool()
+    readyToWrite = ctypes.c_bool()
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QHttpSocketEngine18waitForReadOrWriteEPbS0_bb14QDeadlin'
+        'eTimerS0_',
+        ctypes.addressof(readyToRead), ctypes.addressof(readyToWrite),
+        checkRead, checkWrite, self._valueOf(deadline),
+        ctypes.addressof(timedOut),
+    )
+    return given, readyToRead.value, readyToWrite.value, timedOut.value
 
   @overload(QDeadlineTimer)
   def waitForProtocolHandshake(self, deadline: QDeadlineTimer) -> None:

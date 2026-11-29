@@ -83,7 +83,7 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['QQmlJS.LoggerCategory'])
   @overload(NoneType)
   def get(
-      a0: Optional[QQmlJS.LoggerCategory],
+      loggerCategory: Optional[QQmlJS.LoggerCategory],
   ) -> Optional[LoggerCategoryPrivate]:
     """
     Calls Qt's 'LoggerCategoryPrivate
@@ -95,7 +95,7 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.LoggerCategory]
+    loggerCategory : Optional[QQmlJS.LoggerCategory]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -110,7 +110,7 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     #      *QQmlJS::LoggerCategoryPrivate::get(LoggerCategory *a0)
     address = Rituals.call(
         'ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_14LoggerCategoryE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(loggerCategory),
     )
     return LoggerCategoryPrivate._cuteAt(address)
 
@@ -263,7 +263,7 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlSA.WarningSeverity)
-  def setSeverity(self, a0: QQmlSA.WarningSeverity) -> None:
+  def setSeverity(self, severity: QQmlSA.WarningSeverity) -> None:
     """
     Calls Qt's 'void
     QQmlJS::LoggerCategoryPrivate::setSeverity(WarningSeverity a0)'.
@@ -274,14 +274,14 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.WarningSeverity
+    severity : QQmlSA.WarningSeverity
       Passed on as its number.
     """
     #  void QQmlJS::LoggerCategoryPrivate::setSeverity(WarningSeverity a0)
     self.uglySide.call(
         'ritual_ZN6QQmlJS21LoggerCategoryPrivate11setSeverityEN6QQmlSA15War'
         'ningSeverityE',
-        a0.value,
+        severity.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

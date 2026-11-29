@@ -17,15 +17,14 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
-  from . import QByteArray, QDebug, QDir
+  from . import QByteArray, QDebug, QDir, QStorageInfoPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
   QDir = WAIT['QDir']
+  QStorageInfoPrivate = WAIT['QStorageInfoPrivate']
 
 
 class QStorageInfo(CuteMixin, metaclass=MetaCute):
@@ -41,11 +40,12 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStorageInfo that has a ritual and that Python can
-  call so far, 21 names in all: 'setPath', 'rootPath', 'device', 'subvolume',
-  'fileSystemType', 'name', 'displayName', 'bytesTotal', 'bytesFree',
-  'bytesAvailable', 'blockSize', 'isRoot', 'isReadOnly', 'isReady',
-  'isValid', 'refresh', 'mountedVolumes', 'root', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
+  call so far, 22 names in all: 'swap', 'setPath', 'rootPath', 'device',
+  'subvolume', 'fileSystemType', 'name', 'displayName', 'bytesTotal',
+  'bytesFree', 'bytesAvailable', 'blockSize', 'isRoot', 'isReadOnly',
+  'isReady', 'isValid', 'refresh', 'mountedVolumes', 'root', '__eq__',
+  '__ne__', '__rlshift__'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +58,6 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QStorageInfo &QStorageInfo::operator=(QStorageInfo &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QStorageInfo::swap(QStorageInfo &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,9 +71,6 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QStorageInfo back gives a copy the ritual made for
     Python, in a new cute QStorageInfo.
-  - Each name of Qt's QStorageInfo that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,6 +505,28 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QStorageInfoPrivate)
+  def __init__(self, dd: QStorageInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#QStorageInfo
+
+    Parameters
+    ----------
+
+    dd : QStorageInfoPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)
+    self._noteCreation(QStorageInfo, lambda: Rituals.call(
+        'ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,6 +547,25 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QStorageInfo) -> None:
+    """
+    Calls Qt's 'void QStorageInfo::swap(QStorageInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstorageinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QStorageInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStorageInfo::swap(QStorageInfo &other)
+    self.uglySide.call(
+        'ritual_ZN12QStorageInfo4swapERS_', self._addressOf(other),
+    )
+
   def refresh(self) -> None:
     """
     Calls Qt's 'void QStorageInfo::refresh()'.
@@ -540,17 +574,6 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QStorageInfo::refresh()
     self.uglySide.call('ritual_ZN12QStorageInfo7refreshEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QStorageInfo::swap(QStorageInfo &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStorageInfo.swap' has no cute function yet. Qt's 'void "
-        "QStorageInfo::swap(QStorageInfo &other)': takes a type Python has "
-        "no way to hand over yet.")
 
 
 #  Qt's 'QList<QStorageInfo>': the list of QStorageInfo, which

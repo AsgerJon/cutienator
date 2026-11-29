@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QSSGMeshBVHNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
@@ -37,8 +37,8 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMeshBVH that has a ritual and that Python can
-  call so far, 2 names in all: 'newHandle', 'value'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 3 names in all: 'newHandle', 'mutableValue', 'value'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,16 +46,14 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMeshBVH::~QSSGMeshBVH()': the destructor: Python removes its
     C++ QSSGMeshBVH by it, and has no other use for it.
   - Qt's 'const QSSGMeshBVHTriangles &QSSGMeshBVH::triangles() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'const QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives a type
-    Python has no way to take yet.
+    'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.
+  - Qt's 'const QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives
+    'std::vector<QSSGMeshBVHNode::Handle>', which has no cute class yet.
+  - Qt's 'const QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives
+    'std::vector<QSSGMeshBVHNode>', which has no cute class yet.
   - Qt's 'size_t QSSGMeshBVH::getNodeIndex(size_t idx, FallbackIndex op)
     const': names the enum 'QSSGMeshBVHNode::FallbackIndex', whose class
     cannot be named here.
-  - Qt's 'QSSGMeshBVHNode &QSSGMeshBVH::mutableValue(qsizetype idx)': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -70,8 +68,8 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMeshBVH back gives a copy the ritual made for
     Python, in a new cute QSSGMeshBVH.
   - Each name of Qt's QSSGMeshBVH that has no cute function yet,
-    'getNodeIndex', 'mutableValue', 'nodes', 'roots', 'triangles', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'getNodeIndex', 'nodes', 'roots', 'triangles', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +191,32 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN11QSSGMeshBVH9newHandleEv')
     return QSSGMeshBVHNode.Handle._cuteOwning(address)
 
+  @overload(int)
+  def mutableValue(self, idx: int) -> Optional[QSSGMeshBVHNode]:
+    """
+    Calls Qt's 'QSSGMeshBVHNode &QSSGMeshBVH::mutableValue(qsizetype idx)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvh.html#mutableValue
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QSSGMeshBVHNode]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGMeshBVHNode &QSSGMeshBVH::mutableValue(qsizetype idx)
+    address = self.uglySide.call(
+        'ritual_ZN11QSSGMeshBVH12mutableValueEx', idx,
+    )
+    return QSSGMeshBVHNode._cuteAt(address)
+
   @staticmethod
   def getNodeIndex(*__, **_) -> Never:
     """
@@ -207,45 +231,35 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
         "cannot be named here.")
 
   @staticmethod
-  def mutableValue(*__, **_) -> Never:
-    """
-    Qt's 'QSSGMeshBVHNode &QSSGMeshBVH::mutableValue(qsizetype idx)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMeshBVH.mutableValue' has no cute function yet. Qt's "
-        "'QSSGMeshBVHNode &QSSGMeshBVH::mutableValue(qsizetype idx)': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
   def nodes(*__, **_) -> Never:
     """
-    Qt's 'const QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives
+    'std::vector<QSSGMeshBVHNode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMeshBVH.nodes' has no cute function yet. Qt's 'const "
-        "QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives a type Python "
-        "has no way to take yet.")
+        "QSSGMeshBVHNodes &QSSGMeshBVH::nodes() const': gives "
+        "'std::vector<QSSGMeshBVHNode>', which has no cute class yet.")
 
   @staticmethod
   def roots(*__, **_) -> Never:
     """
-    Qt's 'const QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives
+    'std::vector<QSSGMeshBVHNode::Handle>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMeshBVH.roots' has no cute function yet. Qt's 'const "
-        "QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives a type Python "
-        "has no way to take yet.")
+        "QSSGMeshBVHRoots &QSSGMeshBVH::roots() const': gives "
+        "'std::vector<QSSGMeshBVHNode::Handle>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def triangles(*__, **_) -> Never:
     """
     Qt's 'const QSSGMeshBVHTriangles &QSSGMeshBVH::triangles() const': gives
-    a type Python has no way to take yet.
+    'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMeshBVH.triangles' has no cute function yet. Qt's 'const "
-        "QSSGMeshBVHTriangles &QSSGMeshBVH::triangles() const': gives a "
-        "type Python has no way to take yet.")
+        "QSSGMeshBVHTriangles &QSSGMeshBVH::triangles() const': gives "
+        "'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.")

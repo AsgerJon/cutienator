@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
 else:
@@ -43,9 +43,10 @@ class QOpcUaKeyPair(QObject):
   -----------
 
   Every function of Qt's QOpcUaKeyPair that has a ritual and that Python can
-  call so far, 8 names in all: 'metaObject', 'tr', 'loadFromPemData',
+  call so far, 9 names in all: 'metaObject', 'tr', 'loadFromPemData',
   'publicKeyToByteArray', 'privateKeyToByteArray', 'type', 'hasPrivateKey',
-  'generateRsaKey'. It can be made from Python, in 1 way; see '__init__'.
+  'generateRsaKey', 'passphraseNeeded'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +61,6 @@ class QOpcUaKeyPair(QObject):
     'QOpcUaKeyPairPrivate', which has no cute class yet.
   - Qt's 'QOpcUaKeyPair::~QOpcUaKeyPair()': the destructor: Python never
     removes a C++ QOpcUaKeyPair.
-  - Qt's 'void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int
-    maximumLength, bool writeOperation)': takes a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -83,9 +81,6 @@ class QOpcUaKeyPair(QObject):
   - Qt tells when it has removed the C++ QOpcUaKeyPair. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpcUaKeyPair that has no cute function yet,
-    'passphraseNeeded', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaKeyPair, each a class in here as in
@@ -177,6 +172,12 @@ class QOpcUaKeyPair(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaKeyPair'
+
+  #  What C++ makes a QOpcUaKeyPair of, unasked, where a QOpcUaKeyPair is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QOpcUaKeyPair is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QOpcUaKeyPair Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -398,15 +399,44 @@ class QOpcUaKeyPair(QObject):
         strength.value,
     )
 
-  @staticmethod
-  def passphraseNeeded(*__, **_) -> Never:
+  @overload(str, int, bool)
+  def passphraseNeeded(
+      self,
+      passphrase: str,
+      maximumLength: int,
+      writeOperation: bool,
+  ) -> str:
     """
-    Qt's 'void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int
-    maximumLength, bool writeOperation)': takes a type Python has no way to
-    hand over yet.
+    Calls Qt's 'void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int
+    maximumLength, bool writeOperation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuakeypair.html#passphraseNeeded
+
+    Parameters
+    ----------
+
+    passphrase : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    maximumLength : int
+      Passed on as it is.
+
+    writeOperation : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'passphrase', in that order.
     """
-    raise NotImplementedError(
-        "'QOpcUaKeyPair.passphraseNeeded' has no cute function yet. Qt's "
-        "'void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int "
-        "maximumLength, bool writeOperation)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int
+    #      maximumLength, bool writeOperation)
+    passphrase = Rituals.holdText(passphrase)
+    self.uglySide.call(
+        'ritual_ZN13QOpcUaKeyPair16passphraseNeededER7QStringib',
+        passphrase, maximumLength, writeOperation,
+    )
+    return Rituals.releaseText(passphrase)

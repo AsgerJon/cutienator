@@ -17,15 +17,16 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QAbstractAxis, QChart
+  from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
+  QAbstractSeriesPrivate = WAIT['QAbstractSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,8 +49,7 @@ class QAbstractSeries(QObject):
   'name', 'setVisible', 'isVisible', 'opacity', 'setOpacity', 'setUseOpenGL',
   'useOpenGL', 'chart', 'attachAxis', 'detachAxis', 'attachedAxes', 'show',
   'hide', 'nameChanged', 'visibleChanged', 'opacityChanged',
-  'useOpenGLChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'useOpenGLChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QAbstractSeries(QObject):
     own inner workings.
   - Qt's 'int QAbstractSeries::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QAbstractSeries::~QAbstractSeries()': the destructor: Python never
     removes a C++ QAbstractSeries.
 
@@ -82,9 +80,6 @@ class QAbstractSeries(QObject):
   - Qt tells when it has removed the C++ QAbstractSeries. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractSeries that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractSeries, each a class in here as in
@@ -166,6 +161,12 @@ class QAbstractSeries(QObject):
   __qt_class__ = 'QAbstractSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+
+  #  What C++ makes a QAbstractSeries of, unasked, where a QAbstractSeries is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAbstractSeries is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractSeriesPrivate',)
 
   #  A C++ QAbstractSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -375,17 +376,39 @@ class QAbstractSeries(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractSeriesPrivate)
+  @overload(QAbstractSeriesPrivate, QObject)
+  @overload(QAbstractSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QAbstractSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractseries.html#QAbstractSeries
+
+    Parameters
+    ----------
+
+    d : QAbstractSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractSeries.__init__' has no cute function yet. Qt's "
-        "'QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, "
-        "QObject *parent)': takes a type Python has no way to hand over yet."
-    )
+    #  QAbstractSeries::QAbstractSeries(QAbstractSeriesPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QAbstractSeries, lambda: Rituals.call(
+        'ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

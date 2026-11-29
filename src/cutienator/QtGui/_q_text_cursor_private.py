@@ -12,6 +12,7 @@ QTextCursorPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,13 +25,15 @@ from ..QtCore import QSharedData
 from . import QTextCursor, QTextDocumentPrivate, QTextUndoCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from . import QTextBlock, QTextBlockFormat, QTextCharFormat, QTextTable
+  from . import QTextBlock, QTextBlockFormat, QTextCharFormat, QTextLayout
+  from . import QTextTable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QTextBlock = WAIT['QTextBlock']
   QTextBlockFormat = WAIT['QTextBlockFormat']
   QTextCharFormat = WAIT['QTextCharFormat']
   QTextTable = WAIT['QTextTable']
@@ -56,23 +59,18 @@ class QTextCursorPrivate(QSharedData):
   -----------
 
   Every function of Qt's QTextCursorPrivate that has a ritual and that Python
-  can call so far, 18 names in all: 'getPrivate', 'adjustPosition',
+  can call so far, 20 names in all: 'getPrivate', 'adjustPosition',
   'adjustCursor', 'remove', 'clearCells', 'setPosition', 'setX', 'canDelete',
-  'insertBlock', 'movePosition', 'block', 'blockFormat',
-  'complexSelectionTable', 'setBlockCharFormat', 'setBlockFormat',
-  'setCharFormat', 'aboutToRemoveCell', 'fromPosition'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'insertBlock', 'movePosition', 'block', 'blockFormat', 'blockLayout',
+  'complexSelectionTable', 'selectedTableCells', 'setBlockCharFormat',
+  'setBlockFormat', 'setCharFormat', 'aboutToRemoveCell', 'fromPosition'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextCursorPrivate::~QTextCursorPrivate()': the destructor: Python
     removes its C++ QTextCursorPrivate by it, and has no other use for it.
-  - Qt's 'QTextLayout *QTextCursorPrivate::blockLayout(QTextBlock &block)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QTextCursorPrivate::selectedTableCells(int *firstRow, int
-    *numRows, int *firstColumn, int *numColumns) const': takes a number to
-    change where it is.
 
   What to expect
   --------------
@@ -86,9 +84,6 @@ class QTextCursorPrivate(QSharedData):
     is as in C++.
   - A function giving a QTextCursorPrivate back gives a copy the ritual made
     for Python, in a new cute QTextCursorPrivate.
-  - Each name of Qt's QTextCursorPrivate that has no cute function yet,
-    'blockLayout', 'selectedTableCells', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextCursorPrivate, each a class in here as
@@ -185,6 +180,12 @@ class QTextCursorPrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextCursorPrivate'
 
+  #  What C++ makes a QTextCursorPrivate of, unasked, where a
+  #  QTextCursorPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QTextCursorPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextDocumentPrivate',)
+
   #  Qt's '~QTextCursorPrivate()'. Naming it makes this a value class: Python
   #  owns every C++ QTextCursorPrivate behind a cute one, and removes it by
   #  this ritual.
@@ -257,6 +258,37 @@ class QTextCursorPrivate(QSharedData):
     )
     from . import QTextBlockFormat
     return QTextBlockFormat._cuteOwning(address)
+
+  @overload(QTextBlock)
+  def blockLayout(self, block: QTextBlock) -> Optional[QTextLayout]:
+    """
+    Calls Qt's 'QTextLayout *QTextCursorPrivate::blockLayout(QTextBlock
+    &block) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcursorprivate.html#blockLayout
+
+    Parameters
+    ----------
+
+    block : QTextBlock
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTextLayout]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QTextLayout *QTextCursorPrivate::blockLayout(QTextBlock &block) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QTextCursorPrivate11blockLayoutER10QTextBlock',
+        self._addressOf(block),
+    )
+    from . import QTextLayout
+    return QTextLayout._cuteAt(address)
 
   def complexSelectionTable(self) -> Optional[QTextTable]:
     """
@@ -674,6 +706,34 @@ class QTextCursorPrivate(QSharedData):
         op.value, mode.value,
     )
 
+  def selectedTableCells(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QTextCursorPrivate::selectedTableCells(int *firstRow,
+    int *numRows, int *firstColumn, int *numColumns) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcursorprivate.html#selectedTableCells
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'firstRow', 'numRows', 'firstColumn' and 'numColumns',
+      in that order.
+    """
+    #  void QTextCursorPrivate::selectedTableCells(int *firstRow, int
+    #      *numRows, int *firstColumn, int *numColumns) const
+    firstRow = ctypes.c_int()
+    numRows = ctypes.c_int()
+    firstColumn = ctypes.c_int()
+    numColumns = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK18QTextCursorPrivate18selectedTableCellsEPiS0_S0_S0_',
+        ctypes.addressof(firstRow), ctypes.addressof(numRows),
+        ctypes.addressof(firstColumn), ctypes.addressof(numColumns),
+    )
+    return firstRow.value, numRows.value, firstColumn.value, numColumns.value
+
   @overload(int, int)
   def aboutToRemoveCell(self, from_: int, to: int) -> None:
     """
@@ -696,27 +756,3 @@ class QTextCursorPrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN18QTextCursorPrivate17aboutToRemoveCellEii', from_, to,
     )
-
-  @staticmethod
-  def blockLayout(*__, **_) -> Never:
-    """
-    Qt's 'QTextLayout *QTextCursorPrivate::blockLayout(QTextBlock &block)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextCursorPrivate.blockLayout' has no cute function yet. Qt's "
-        "'QTextLayout *QTextCursorPrivate::blockLayout(QTextBlock &block) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def selectedTableCells(*__, **_) -> Never:
-    """
-    Qt's 'void QTextCursorPrivate::selectedTableCells(int *firstRow, int
-    *numRows, int *firstColumn, int *numColumns) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QTextCursorPrivate.selectedTableCells' has no cute function yet. "
-        "Qt's 'void QTextCursorPrivate::selectedTableCells(int *firstRow, "
-        "int *numRows, int *firstColumn, int *numColumns) const': takes a "
-        "number to change where it is.")

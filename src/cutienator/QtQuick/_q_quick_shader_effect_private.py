@@ -412,7 +412,7 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
 
   @overload(QEvent)
   @overload(NoneType)
-  def handleEvent(self, a0: Optional[QEvent]) -> None:
+  def handleEvent(self, event: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QQuickShaderEffectPrivate::handleEvent(QEvent *a0)'.
 
@@ -422,14 +422,14 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickShaderEffectPrivate::handleEvent(QEvent *a0)
     self.uglySide.call(
         'ritual_ZN25QQuickShaderEffectPrivate11handleEventEP6QEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QRectF, QRectF)

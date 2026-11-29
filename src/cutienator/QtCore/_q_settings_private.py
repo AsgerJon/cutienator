@@ -22,13 +22,14 @@ from ..occult import Rituals
 from . import QList, QObjectPrivate, QSettings, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QSettingsGroup, QVariant
+  from . import QByteArrayView, QSettingsGroup, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
   QSettingsGroup = WAIT['QSettingsGroup']
   QVariant = WAIT['QVariant']
 
@@ -45,12 +46,12 @@ class QSettingsPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QSettingsPrivate that has a ritual and that Python
-  can call so far, 18 names in all: 'q_func', 'remove', 'set', 'children',
+  can call so far, 19 names in all: 'q_func', 'remove', 'set', 'children',
   'clear', 'sync', 'flush', 'isWritable', 'fileName', 'beginGroupOrArray',
   'setStatus', 'requestUpdate', 'update', 'variantListToStringList',
   'stringListToVariantList', 'variantToString', 'stringToVariant',
-  'splitArgs'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'iniUnescapedKey', 'splitArgs'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,8 @@ class QSettingsPrivate(QObjectPrivate):
   - Qt's 'std::optional<QVariant> QSettingsPrivate::get(const QString &key)
     const': gives a type Python has no way to take yet.
   - Qt's 'void QSettingsPrivate::processChild(QStringView key, ChildSpec
-    spec, QStringList &result)': takes a type Python has no way to hand over
+    spec, QStringList &result)': names 'QStringList', which has no cute class
     yet.
-  - Qt's 'bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key, QString
-    &result)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,8 +89,8 @@ class QSettingsPrivate(QObjectPrivate):
   - Python never removes the C++ QSettingsPrivate.
   - Each name of Qt's QSettingsPrivate that has no cute function yet,
     '__init__', 'actualKey', 'create', 'iniEscapedKey', 'iniEscapedString',
-    'iniEscapedStringList', 'iniUnescapedKey', 'iniUnescapedStringList',
-    'normalizedKey', 'processChild', 'value', holds a function that raises
+    'iniEscapedStringList', 'iniUnescapedStringList', 'normalizedKey',
+    'processChild', 'value', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -236,6 +235,43 @@ class QSettingsPrivate(QObjectPrivate):
     )
     from . import QVariant
     return QVariant._cuteOwning(address)
+
+  @staticmethod
+  @overload(QByteArrayView, str)
+  def iniUnescapedKey(key: QByteArrayView, result: str) -> Tuple[bool, str]:
+    """
+    Calls Qt's 'bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key,
+    QString &result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsettingsprivate.html#iniUnescapedKey
+
+    Parameters
+    ----------
+
+    key : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    result : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, str]
+      What Qt gave back. Then what Qt left in 'result'.
+    """
+    #  bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key, QString
+    #      &result)
+    result = Rituals.holdText(result)
+    given = Rituals.call(
+        'ritual_ZN16QSettingsPrivate15iniUnescapedKeyE14QByteArrayViewR7QSt'
+        'ring',
+        CuteMixin._valueOf(key), result,
+    )
+    return given, Rituals.releaseText(result)
 
   @staticmethod
   @overload(str, int)
@@ -718,18 +754,6 @@ class QSettingsPrivate(QObjectPrivate):
         "code for that could be taken.")
 
   @staticmethod
-  def iniUnescapedKey(*__, **_) -> Never:
-    """
-    Qt's 'bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key, QString
-    &result)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSettingsPrivate.iniUnescapedKey' has no cute function yet. Qt's "
-        "'bool QSettingsPrivate::iniUnescapedKey(QByteArrayView key, "
-        "QString &result)': takes a type Python has no way to hand over yet."
-    )
-
-  @staticmethod
   def iniUnescapedStringList(*__, **_) -> Never:
     """
     Qt's 'bool QSettingsPrivate::iniUnescapedStringList(QByteArrayView str,
@@ -765,14 +789,14 @@ class QSettingsPrivate(QObjectPrivate):
   def processChild(*__, **_) -> Never:
     """
     Qt's 'void QSettingsPrivate::processChild(QStringView key, ChildSpec
-    spec, QStringList &result)': takes a type Python has no way to hand over
+    spec, QStringList &result)': names 'QStringList', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QSettingsPrivate.processChild' has no cute function yet. Qt's "
         "'void QSettingsPrivate::processChild(QStringView key, ChildSpec "
-        "spec, QStringList &result)': takes a type Python has no way to "
-        "hand over yet.")
+        "spec, QStringList &result)': names 'QStringList', which has no "
+        "cute class yet.")
 
   @staticmethod
   def value(*__, **_) -> Never:

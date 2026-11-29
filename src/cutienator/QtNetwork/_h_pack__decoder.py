@@ -16,8 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import HPack
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,18 +33,16 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's HPack::Decoder that has a ritual and that Python can
-  call so far, 5 names in all: 'dynamicTableSize', 'dynamicTableCapacity',
+  call so far, 6 names in all: 'dynamicTableSize', 'dynamicTableCapacity',
   'maxDynamicTableCapacity', 'setMaxDynamicTableSize',
-  'setMaxHeaderListSize'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setMaxHeaderListSize', 'handleStreamError'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const HttpHeader &HPack::Decoder::decodedHeader() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void HPack::Decoder::handleStreamError(BitIStream &inputStream)':
-    takes a type Python has no way to hand over yet.
+  - Qt's 'const HttpHeader &HPack::Decoder::decodedHeader() const': gives
+    'std::vector<HPack::HeaderField>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -65,9 +64,8 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ HPack::Decoder.
   - Each name of Qt's HPack::Decoder that has no cute function yet,
     'decodeHeaderFields', 'decodeIndexedField', 'decodeLiteralField',
-    'decodeSizeUpdate', 'decodedHeader', 'handleStreamError',
-    'processDecodedField', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'decodeSizeUpdate', 'decodedHeader', 'processDecodedField', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +79,12 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'HPack::Decoder'
+
+  #  What C++ makes a HPack::Decoder of, unasked, where a HPack::Decoder is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a HPack::Decoder is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
 
   #  Fallback Variables
 
@@ -221,6 +225,28 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['HPack.BitIStream'])
+  def handleStreamError(self, inputStream: HPack.BitIStream) -> None:
+    """
+    Calls Qt's 'void HPack::Decoder::handleStreamError(BitIStream
+    &inputStream)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/hpack-decoder.html#handleStreamError
+
+    Parameters
+    ----------
+
+    inputStream : HPack.BitIStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void HPack::Decoder::handleStreamError(BitIStream &inputStream)
+    self.uglySide.call(
+        'ritual_ZN5HPack7Decoder17handleStreamErrorERNS_10BitIStreamE',
+        self._addressOf(inputStream),
+    )
+
   @staticmethod
   def decodeHeaderFields(*__, **_) -> Never:
     """
@@ -284,24 +310,13 @@ class Decoder(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def decodedHeader(*__, **_) -> Never:
     """
-    Qt's 'const HttpHeader &HPack::Decoder::decodedHeader() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const HttpHeader &HPack::Decoder::decodedHeader() const': gives
+    'std::vector<HPack::HeaderField>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'HPack.Decoder.decodedHeader' has no cute function yet. Qt's "
-        "'const HttpHeader &HPack::Decoder::decodedHeader() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def handleStreamError(*__, **_) -> Never:
-    """
-    Qt's 'void HPack::Decoder::handleStreamError(BitIStream &inputStream)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'HPack.Decoder.handleStreamError' has no cute function yet. Qt's "
-        "'void HPack::Decoder::handleStreamError(BitIStream &inputStream)': "
-        "takes a type Python has no way to hand over yet.")
+        "'const HttpHeader &HPack::Decoder::decodedHeader() const': gives "
+        "'std::vector<HPack::HeaderField>', which has no cute class yet.")
 
   @staticmethod
   def processDecodedField(*__, **_) -> Never:

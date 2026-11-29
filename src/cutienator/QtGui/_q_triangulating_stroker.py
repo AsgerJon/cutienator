@@ -12,15 +12,27 @@ QTriangulatingStroker binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
+
+  from ..QtCore import QRectF
+  from . import QPen, QVectorPath
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPen = WAIT['QPen']
+  QRectF = WAIT['QRectF']
+  QVectorPath = WAIT['QVectorPath']
 
 
 class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
@@ -32,15 +44,13 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTriangulatingStroker that has a ritual and that
-  Python can call so far, 3 names in all: 'vertexCount', 'setInvScale',
-  'emitLineSegment'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'process', 'vertexCount',
+  'setInvScale', 'emitLineSegment', 'normalVector'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QTriangulatingStroker::process(const QVectorPath &path, const
-    QPen &pen, const QRectF &clip, QPainter::RenderHints hints)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const float *QTriangulatingStroker::vertices() const': gives
     'float', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::moveTo(const qreal *pts)': names
@@ -51,14 +61,11 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     'qreal', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::join(const qreal *pts)': names 'qreal',
     which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::normalVector(float x1, float y1, float
-    x2, float y2, float *nx, float *ny)': takes a number to change where it
-    is.
   - Qt's 'void QTriangulatingStroker::endCap(const qreal *pts)': names
     'qreal', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::arcPoints(float cx, float cy, float
     fromX, float fromY, float toX, float toY, QVarLengthArray<float>
-    &points)': takes a type Python has no way to hand over yet.
+    &points)': names 'QVarLengthArray<float>', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::endCapOrJoinClosed(const qreal *start,
     const qreal *cur, bool implicitClose, bool endsAtStart)': names 'qreal',
     which has no cute class yet.
@@ -76,8 +83,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QTriangulatingStroker.
   - Each name of Qt's QTriangulatingStroker that has no cute function yet,
     'arcPoints', 'cubicTo', 'endCap', 'endCapOrJoinClosed', 'join', 'lineTo',
-    'moveTo', 'normalVector', 'process', 'vertices', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'moveTo', 'vertices', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +193,46 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QVectorPath, QPen, QRectF, QPainter.RenderHints)
+  def process(
+      self,
+      path: QVectorPath,
+      pen: QPen,
+      clip: QRectF,
+      hints: QPainter.RenderHints,
+  ) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::process(const QVectorPath &path,
+    const QPen &pen, const QRectF &clip, QPainter::RenderHints hints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#process
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+
+    clip : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    hints : QPainter.RenderHints
+      Passed on as its number.
+    """
+    #  void QTriangulatingStroker::process(const QVectorPath &path, const
+    #      QPen &pen, const QRectF &clip, QPainter::RenderHints hints)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker7processERK11QVectorPathRK4QPenRK6'
+        'QRectF6QFlagsIN8QPainter10RenderHintEE',
+        self._addressOf(path), self._valueOf(pen), self._valueOf(clip),
+        hints.value,
+    )
+
   @overload(float, float, float, float)
   def emitLineSegment(
       self,
@@ -223,18 +270,65 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         x, y, nx, ny,
     )
 
+  @overload(float, float, float, float)
+  def normalVector(
+      self,
+      x1: float,
+      y1: float,
+      x2: float,
+      y2: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QTriangulatingStroker::normalVector(float x1, float y1,
+    float x2, float y2, float *nx, float *ny)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtriangulatingstroker.html#normalVector
+
+    Parameters
+    ----------
+
+    x1 : float
+      Passed on as it is.
+
+    y1 : float
+      Passed on as it is.
+
+    x2 : float
+      Passed on as it is.
+
+    y2 : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'nx' and 'ny', in that order.
+    """
+    #  void QTriangulatingStroker::normalVector(float x1, float y1, float x2,
+    #      float y2, float *nx, float *ny)
+    nx = ctypes.c_float()
+    ny = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker12normalVectorEffffPfS0_',
+        x1, y1, x2, y2, ctypes.addressof(nx), ctypes.addressof(ny),
+    )
+    return nx.value, ny.value
+
   @staticmethod
   def arcPoints(*__, **_) -> Never:
     """
     Qt's 'void QTriangulatingStroker::arcPoints(float cx, float cy, float
     fromX, float fromY, float toX, float toY, QVarLengthArray<float>
-    &points)': takes a type Python has no way to hand over yet.
+    &points)': names 'QVarLengthArray<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTriangulatingStroker.arcPoints' has no cute function yet. Qt's "
         "'void QTriangulatingStroker::arcPoints(float cx, float cy, float "
         "fromX, float fromY, float toX, float toY, QVarLengthArray<float> "
-        "&points)': takes a type Python has no way to hand over yet.")
+        "&points)': names 'QVarLengthArray<float>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def cubicTo(*__, **_) -> Never:
@@ -303,32 +397,6 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         "'QTriangulatingStroker.moveTo' has no cute function yet. Qt's "
         "'void QTriangulatingStroker::moveTo(const qreal *pts)': names "
         "'qreal', which has no cute class yet.")
-
-  @staticmethod
-  def normalVector(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::normalVector(float x1, float y1, float
-    x2, float y2, float *nx, float *ny)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.normalVector' has no cute function yet. "
-        "Qt's 'void QTriangulatingStroker::normalVector(float x1, float y1, "
-        "float x2, float y2, float *nx, float *ny)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def process(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::process(const QVectorPath &path, const
-    QPen &pen, const QRectF &clip, QPainter::RenderHints hints)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.process' has no cute function yet. Qt's "
-        "'void QTriangulatingStroker::process(const QVectorPath &path, "
-        "const QPen &pen, const QRectF &clip, QPainter::RenderHints "
-        "hints)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def vertices(*__, **_) -> Never:

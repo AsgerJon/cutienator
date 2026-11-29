@@ -98,7 +98,7 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __lt__(self, a0: AotStatsEntry) -> bool:
+  def __lt__(self, other: AotStatsEntry) -> bool:
     """
     Calls Qt's 'bool QQmlJS::AotStatsEntry::operator<(const AotStatsEntry
     &a0) const'.
@@ -109,13 +109,13 @@ class AotStatsEntry(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : AotStatsEntry
+    other : AotStatsEntry
       Passed on as a value: Qt reads the C++ QQmlJS::AotStatsEntry, which
       stays Python's own.
     """
     #  bool QQmlJS::AotStatsEntry::operator<(const AotStatsEntry &a0) const
     return self.uglySide.call(
-        'ritual_ZNK6QQmlJS13AotStatsEntryltERKS0_', self._valueOf(a0),
+        'ritual_ZNK6QQmlJS13AotStatsEntryltERKS0_', self._valueOf(other),
     )
 
   @overload.fallback

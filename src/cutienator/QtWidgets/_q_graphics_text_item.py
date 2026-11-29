@@ -921,7 +921,7 @@ class QGraphicsTextItem(QGraphicsObject):
     )
 
   @overload(str)
-  def linkHovered(self, a0: str) -> None:
+  def linkHovered(self, anchor: str) -> None:
     """
     Calls Qt's 'void QGraphicsTextItem::linkHovered(const QString &a0)'.
 
@@ -930,12 +930,12 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    a0 : str
+    anchor : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QGraphicsTextItem::linkHovered(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN17QGraphicsTextItem11linkHoveredERK7QString', a0,
+        'ritual_ZN17QGraphicsTextItem11linkHoveredERK7QString', anchor,
     )
 
   @overload(QEvent)

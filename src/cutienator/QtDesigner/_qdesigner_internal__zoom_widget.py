@@ -13,6 +13,7 @@ qdesigner_internal::ZoomWidget binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtWidgets import QWidget
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QSize, QSizeF
   from ..QtGui import QResizeEvent
@@ -56,13 +57,14 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   -----------
 
   Every function of Qt's qdesigner_internal::ZoomWidget that has a ritual and
-  that Python can call so far, 20 names in all: 'metaObject', 'tr',
+  that Python can call so far, 21 names in all: 'metaObject', 'tr',
   'setWidget', 'proxy', 'isWidgetZoomContextMenuEnabled',
   'setWidgetZoomContextMenuEnabled', 'setItemAcceptDrops', 'itemAcceptDrops',
   'minimumSizeHint', 'sizeHint', 'zoomedEventFilter', 'dump', 'resizeEvent',
-  'applyZoom', 'doResize', 'createProxyWidget', 'resizeToWidgetSize',
-  'viewPortMargin', 'widgetSize', 'widgetDecorationSizeF'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'applyZoom', 'doResize', 'createProxyWidget', 'widgetSizeToViewSize',
+  'resizeToWidgetSize', 'viewPortMargin', 'widgetSize',
+  'widgetDecorationSizeF'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +76,6 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   - Qt's 'QGraphicsProxyWidget *qdesigner_internal::ZoomWidget::proxy()':
     takes in Python what 'const QGraphicsProxyWidget
     *qdesigner_internal::ZoomWidget::proxy() const' takes.
-  - Qt's 'QSize qdesigner_internal::ZoomWidget::widgetSizeToViewSize(const
-    QSize &s, bool *ptrToValid) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -96,9 +96,6 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   - Qt tells when it has removed the C++ qdesigner_internal::ZoomWidget.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::ZoomWidget that has no cute
-    function yet, 'widgetSizeToViewSize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +154,13 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ZoomWidget'
+
+  #  What C++ makes a qdesigner_internal::ZoomWidget of, unasked, where a
+  #  qdesigner_internal::ZoomWidget is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a qdesigner_internal::ZoomWidget is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
 
   #  The functions Qt calls itself that qdesigner_internal::ZoomWidget is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -362,6 +366,41 @@ class ZoomWidget(qdesigner_internal.ZoomView):
     )
     from ..QtWidgets import QGraphicsProxyWidget
     return QGraphicsProxyWidget._cuteAt(address)
+
+  @overload(QSize)
+  def widgetSizeToViewSize(self, s: QSize) -> Tuple[QSize, bool]:
+    """
+    Calls Qt's 'QSize
+    qdesigner_internal::ZoomWidget::widgetSizeToViewSize(const QSize &s, bool
+    *ptrToValid) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-zoomwidget.html
+
+    Parameters
+    ----------
+
+    s : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Returns
+    -------
+
+    Tuple[QSize, bool]
+      A new cute QSize around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ptrToValid'.
+    """
+    #  QSize qdesigner_internal::ZoomWidget::widgetSizeToViewSize(const QSize
+    #      &s, bool *ptrToValid) const
+    ptrToValid = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal10ZoomWidget20widgetSizeToViewSizeER'
+        'K5QSizePb',
+        self._valueOf(s), ctypes.addressof(ptrToValid),
+    )
+    from ..QtCore import QSize
+    given = QSize._cuteOwning(address)
+    return given, ptrToValid.value
 
   def viewPortMargin(self) -> QSize:
     """
@@ -684,17 +723,4 @@ class ZoomWidget(qdesigner_internal.ZoomView):
     #  void qdesigner_internal::ZoomWidget::resizeToWidgetSize()
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal10ZoomWidget18resizeToWidgetSizeEv',
-    )
-
-  @staticmethod
-  def widgetSizeToViewSize(*__, **_) -> Never:
-    """
-    Qt's 'QSize qdesigner_internal::ZoomWidget::widgetSizeToViewSize(const
-    QSize &s, bool *ptrToValid) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ZoomWidget.widgetSizeToViewSize' has no cute "
-        "function yet. Qt's 'QSize "
-        "qdesigner_internal::ZoomWidget::widgetSizeToViewSize(const QSize "
-        "&s, bool *ptrToValid) const': takes a number to change where it is."
     )

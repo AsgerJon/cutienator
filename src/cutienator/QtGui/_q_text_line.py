@@ -7,6 +7,7 @@ QTextLine binding of the Qt C++
 #  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import QList
 from . import QTextLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QPointF, QRectF
   from . import QGlyphRun, QPainter, QTextEngine
@@ -59,8 +60,6 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const': takes
-    a number to change where it is.
   - Qt's 'QTextLine::~QTextLine()': the destructor: Python removes its C++
     QTextLine by it, and has no other use for it.
 
@@ -256,6 +255,35 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
+  @overload()
+  @overload(Edge)
+  def cursorToX(self, edge: Edge = Edge.Leading) -> Tuple[float, int]:
+    """
+    Calls Qt's 'qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#cursorToX
+
+    Parameters
+    ----------
+
+    edge : Edge
+      Passed on as its number. May be left out, as in Qt: it is then
+      Edge.Leading.
+
+    Returns
+    -------
+
+    Tuple[float, int]
+      What Qt gave back. Then what Qt left in 'cursorPos'.
+    """
+    #  qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const
+    cursorPos = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK9QTextLine9cursorToXEPiNS_4EdgeE',
+        ctypes.addressof(cursorPos), edge.value,
+    )
+    return given, cursorPos.value
+
   @overload(int)
   @overload(int, Edge)
   def cursorToX(self, cursorPos: int, edge: Edge = Edge.Leading) -> float:
@@ -284,7 +312,7 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   def xToCursor(
       self,
       x: float,
-      a1: CursorPosition = CursorPosition.CursorBetweenCharacters,
+      cpos: CursorPosition = CursorPosition.CursorBetweenCharacters,
   ) -> int:
     """
     Calls Qt's 'int QTextLine::xToCursor(qreal x, CursorPosition a1) const'.
@@ -297,13 +325,14 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     x : float
       Passed on as it is.
 
-    a1 : CursorPosition
+    cpos : CursorPosition
       Passed on as its number. May be left out, as in Qt: it is then
       CursorPosition.CursorBetweenCharacters.
     """
     #  int QTextLine::xToCursor(qreal x, CursorPosition a1) const
     return self.uglySide.call(
-        'ritual_ZNK9QTextLine9xToCursorEdNS_14CursorPositionE', x, a1.value,
+        'ritual_ZNK9QTextLine9xToCursorEdNS_14CursorPositionE',
+        x, cpos.value,
     )
 
   def position(self) -> QPointF:

@@ -141,6 +141,13 @@ class QGenericInputDevice(Qt3DInput.QAbstractPhysicalDevice):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QGenericInputDevice'
 
+  #  What C++ makes a Qt3DInput::QGenericInputDevice of, unasked, where a
+  #  Qt3DInput::QGenericInputDevice is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DInput::QGenericInputDevice is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QNode',)
+
   #  A C++ Qt3DInput::QGenericInputDevice Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

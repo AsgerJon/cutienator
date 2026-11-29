@@ -64,14 +64,14 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
     no other use for it.
   - Qt's 'void QColrPaintGraphRenderer::setRadialGradient(QPointF c0, qreal
     r0, QPointF c1, qreal r1, QGradient::Spread spread, const QGradientStops
-    &gradientStops)': takes a type Python has no way to hand over yet.
+    &gradientStops)': names 'QGradientStops', which has no cute class yet.
   - Qt's 'void QColrPaintGraphRenderer::setLinearGradient(QPointF p0, QPointF
     p1, QPointF p2, QGradient::Spread spread, const QGradientStops
-    &gradientStops)': takes a type Python has no way to hand over yet.
+    &gradientStops)': names 'QGradientStops', which has no cute class yet.
   - Qt's 'void QColrPaintGraphRenderer::setConicalGradient(QPointF center,
     qreal startAngle, qreal endAngle, QGradient::Spread spread, const
-    QGradientStops &gradientStops)': takes a type Python has no way to hand
-    over yet.
+    QGradientStops &gradientStops)': names 'QGradientStops', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -503,41 +503,41 @@ class QColrPaintGraphRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QColrPaintGraphRenderer::setConicalGradient(QPointF center,
     qreal startAngle, qreal endAngle, QGradient::Spread spread, const
-    QGradientStops &gradientStops)': takes a type Python has no way to hand
-    over yet.
+    QGradientStops &gradientStops)': names 'QGradientStops', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QColrPaintGraphRenderer.setConicalGradient' has no cute function "
         "yet. Qt's 'void "
         "QColrPaintGraphRenderer::setConicalGradient(QPointF center, qreal "
         "startAngle, qreal endAngle, QGradient::Spread spread, const "
-        "QGradientStops &gradientStops)': takes a type Python has no way to "
-        "hand over yet.")
+        "QGradientStops &gradientStops)': names 'QGradientStops', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setLinearGradient(*__, **_) -> Never:
     """
     Qt's 'void QColrPaintGraphRenderer::setLinearGradient(QPointF p0, QPointF
     p1, QPointF p2, QGradient::Spread spread, const QGradientStops
-    &gradientStops)': takes a type Python has no way to hand over yet.
+    &gradientStops)': names 'QGradientStops', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QColrPaintGraphRenderer.setLinearGradient' has no cute function "
         "yet. Qt's 'void QColrPaintGraphRenderer::setLinearGradient(QPointF "
         "p0, QPointF p1, QPointF p2, QGradient::Spread spread, const "
-        "QGradientStops &gradientStops)': takes a type Python has no way to "
-        "hand over yet.")
+        "QGradientStops &gradientStops)': names 'QGradientStops', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setRadialGradient(*__, **_) -> Never:
     """
     Qt's 'void QColrPaintGraphRenderer::setRadialGradient(QPointF c0, qreal
     r0, QPointF c1, qreal r1, QGradient::Spread spread, const QGradientStops
-    &gradientStops)': takes a type Python has no way to hand over yet.
+    &gradientStops)': names 'QGradientStops', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QColrPaintGraphRenderer.setRadialGradient' has no cute function "
         "yet. Qt's 'void QColrPaintGraphRenderer::setRadialGradient(QPointF "
         "c0, qreal r0, QPointF c1, qreal r1, QGradient::Spread spread, "
-        "const QGradientStops &gradientStops)': takes a type Python has no "
-        "way to hand over yet.")
+        "const QGradientStops &gradientStops)': names 'QGradientStops', "
+        "which has no cute class yet.")

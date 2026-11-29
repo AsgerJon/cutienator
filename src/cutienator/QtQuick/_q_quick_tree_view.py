@@ -146,6 +146,12 @@ class QQuickTreeView(QQuickTableView):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTreeView'
 
+  #  What C++ makes a QQuickTreeView of, unasked, where a QQuickTreeView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTreeView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickTreeView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

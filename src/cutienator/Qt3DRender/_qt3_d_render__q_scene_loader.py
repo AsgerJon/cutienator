@@ -49,7 +49,7 @@ class QSceneLoader(Qt3DCore.QComponent):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'source',
   'status', 'entity', 'entityNames', 'component', 'setSource',
   'sourceChanged', 'statusChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +60,6 @@ class QSceneLoader(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSceneLoader::~QSceneLoader()': the destructor: Python
     never removes a C++ Qt3DRender::QSceneLoader.
-  - Qt's 'Qt3DRender::QSceneLoader::QSceneLoader(QSceneLoaderPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QSceneLoaderPrivate *Qt3DRender::QSceneLoader::d_func()
     const': takes in Python what 'QSceneLoaderPrivate
     *Qt3DRender::QSceneLoader::d_func()' takes.
@@ -396,6 +393,41 @@ class QSceneLoader(Qt3DCore.QComponent):
     self._noteCreation(QSceneLoader, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender12QSceneLoaderC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'])
+  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QSceneLoaderPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QSceneLoader::QSceneLoader(QSceneLoaderPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsceneloader.html#QSceneLoader
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QSceneLoaderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QSceneLoader::QSceneLoader(QSceneLoaderPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QSceneLoader, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender12QSceneLoaderC1ERNS_19QSceneLoaderPrivateEPN'
+        '8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -28,6 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from . import QGraphicsAnchor, QGraphicsAnchorLayout, QGraphicsLayoutItem
+  from . import QLayoutStyleInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,12 +60,12 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   -----------
 
   Every function of Qt's QGraphicsAnchorLayoutPrivate that has a ritual and
-  that Python can call so far, 15 names in all: 'q_func', 'get',
+  that Python can call so far, 16 names in all: 'q_func', 'get',
   'oppositeEdge', 'edgeOrientation', 'pickEdge', 'removeCenterConstraints',
-  'getAnchor', 'restoreSimplifiedGraph', 'findPaths', 'updateAnchorSizes',
-  'getGraphParts', 'setItemsGeometries', 'calculateVertexPositions',
-  'setupEdgesInterpolation', 'dumpGraph'. It can be made from Python, in 1
-  way; see '__init__'.
+  'getAnchor', 'styleInfo', 'restoreSimplifiedGraph', 'findPaths',
+  'updateAnchorSizes', 'getGraphParts', 'setItemsGeometries',
+  'calculateVertexPositions', 'setupEdgesInterpolation', 'dumpGraph'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +76,6 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   - Qt's 'QGraphicsAnchor
     *QGraphicsAnchorLayoutPrivate::acquireGraphicsAnchor(AnchorData *data)':
     names 'AnchorData', which has no cute class yet.
-  - Qt's 'QLayoutStyleInfo &QGraphicsAnchorLayoutPrivate::styleInfo() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void
     QGraphicsAnchorLayoutPrivate::restoreSimplifiedAnchor(AnchorData *edge)':
     names 'AnchorData', which has no cute class yet.
@@ -84,8 +83,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     ParallelAnchorData *parallel)': names 'ParallelAnchorData', which has no
     cute class yet.
   - Qt's 'void QGraphicsAnchorLayoutPrivate::identifyFloatItems(const
-    QSet<AnchorData *> &visited, Qt::Orientation orientation)': takes a type
-    Python has no way to hand over yet.
+    QSet<AnchorData *> &visited, Qt::Orientation orientation)': names
+    'QSet<AnchorData *>', which has no cute class yet.
   - Qt's 'void
     QGraphicsAnchorLayoutPrivate::identifyNonFloatItems_helper(const
     AnchorData *ad, QSet<QGraphicsLayoutItem *>
@@ -93,7 +92,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     class yet.
   - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
     std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) const':
-    takes a type Python has no way to hand over yet.
+    names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', which has no
+    cute class yet.
   - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
     QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives
     'AnchorVertex', which has no cute class yet.
@@ -145,8 +145,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     'removeInternalVertex', 'removeVertex', 'replaceVertex',
     'restoreSimplifiedAnchor', 'restoreSimplifiedConstraints',
     'restoreVertices', 'simplifyGraph', 'simplifyGraphIteration',
-    'simplifyVertices', 'solveMinMax', 'solvePreferred', 'styleInfo', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'simplifyVertices', 'solveMinMax', 'solvePreferred', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsAnchorLayoutPrivate, each a class in
@@ -443,6 +443,28 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def styleInfo(self) -> Optional[QLayoutStyleInfo]:
+    """
+    Calls Qt's 'QLayoutStyleInfo &QGraphicsAnchorLayoutPrivate::styleInfo()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html#styleInfo
+
+    Returns
+    -------
+
+    Optional[QLayoutStyleInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QLayoutStyleInfo &QGraphicsAnchorLayoutPrivate::styleInfo() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QGraphicsAnchorLayoutPrivate9styleInfoEv',
+    )
+    from . import QLayoutStyleInfo
+    return QLayoutStyleInfo._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1118,15 +1140,15 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   def identifyFloatItems(*__, **_) -> Never:
     """
     Qt's 'void QGraphicsAnchorLayoutPrivate::identifyFloatItems(const
-    QSet<AnchorData *> &visited, Qt::Orientation orientation)': takes a type
-    Python has no way to hand over yet.
+    QSet<AnchorData *> &visited, Qt::Orientation orientation)': names
+    'QSet<AnchorData *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsAnchorLayoutPrivate.identifyFloatItems' has no cute "
         "function yet. Qt's 'void "
         "QGraphicsAnchorLayoutPrivate::identifyFloatItems(const "
-        "QSet<AnchorData *> &visited, Qt::Orientation orientation)': takes "
-        "a type Python has no way to hand over yet.")
+        "QSet<AnchorData *> &visited, Qt::Orientation orientation)': names "
+        "'QSet<AnchorData *>', which has no cute class yet.")
 
   @staticmethod
   def identifyNonFloatItems_helper(*__, **_) -> Never:
@@ -1150,7 +1172,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     """
     - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
       std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) const':
-      takes a type Python has no way to hand over yet.
+      names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', which has no
+      cute class yet.
     - Qt's 'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const
       QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives
       'AnchorVertex', which has no cute class yet.
@@ -1160,8 +1183,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "yet. Qt's 'AnchorVertex "
         "*QGraphicsAnchorLayoutPrivate::internalVertex(const "
         "std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint> &itemEdge) "
-        "const': takes a type Python has no way to hand over yet. Qt's "
-        "'AnchorVertex *QGraphicsAnchorLayoutPrivate::internalVertex(const "
+        "const': names 'std::pair<QGraphicsLayoutItem *, Qt::AnchorPoint>', "
+        "which has no cute class yet. Qt's 'AnchorVertex "
+        "*QGraphicsAnchorLayoutPrivate::internalVertex(const "
         "QGraphicsLayoutItem *item, Qt::AnchorPoint edge) const': gives "
         "'AnchorVertex', which has no cute class yet.")
 
@@ -1460,14 +1484,3 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         "*> &variables)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'g_offset'.")
-
-  @staticmethod
-  def styleInfo(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutStyleInfo &QGraphicsAnchorLayoutPrivate::styleInfo() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsAnchorLayoutPrivate.styleInfo' has no cute function yet. "
-        "Qt's 'QLayoutStyleInfo &QGraphicsAnchorLayoutPrivate::styleInfo() "
-        "const': gives a type Python has no way to take yet.")

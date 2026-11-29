@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -27,7 +28,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from ..QtGui import QMatrix4x4, QVector3D
-  from . import QSSGRenderCameraConfiguration, QSSGRenderRay
+  from . import QSSGRenderCameraConfiguration, QSSGRenderCameraFieldOfView
+  from . import QSSGRenderRay
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +37,7 @@ else:
   QMatrix4x4 = WAIT['QMatrix4x4']
   QRectF = WAIT['QRectF']
   QSSGRenderCameraConfiguration = WAIT['QSSGRenderCameraConfiguration']
+  QSSGRenderCameraFieldOfView = WAIT['QSSGRenderCameraFieldOfView']
   QVector2D = WAIT['QVector2D']
   QVector3D = WAIT['QVector3D']
 
@@ -51,38 +54,12 @@ class QSSGRenderCamera(QSSGRenderNode):
   -----------
 
   Every function of Qt's QSSGRenderCamera that has a ritual and that Python
-  can call so far, 8 names in all: 'lookAt', 'calculateProjection',
-  'unproject', 'isDirty', 'markDirty', 'clearDirty',
-  'getLevelOfDetailMultiplier', 'getDpr'. It can be made from Python, in 1
-  way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QSSGRenderCamera::calculateProjectionInternal(QSSGRenderCamera
-    &camera, const QRectF &inViewport, Configuration config)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QSSGRenderCamera::computeFrustumOrtho(QRectF inViewport,
-    QSSGRenderCamera::ClipPlanes clipPlanes, QSSGRenderCamera::Magnification
-    magnification, Configuration config, QMatrix4x4 &outProjection)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool QSSGRenderCamera::computeFrustumPerspective(QRectF inViewport,
-    FieldOfView fov, QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4
-    &outProjection)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool
-    QSSGRenderCamera::computeCustomFrustum(QSSGRenderCamera::Frustum frustum,
-    QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4 &outProjection)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
-    QMatrix4x4 &globalTransform, const QMatrix4x4 &projection, QMatrix4x4
-    &outMatrix)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
-    QMatrix4x4 &globalTransform, QMatrix4x4 &outMatrix) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void
-    QSSGRenderCamera::calculateViewProjectionWithoutTranslation(const
-    QMatrix4x4 &globalTransform, float near, float far, QMatrix4x4
-    &outMatrix) const': takes a type Python has no way to hand over yet.
+  can call so far, 14 names in all: 'lookAt', 'calculateProjectionInternal',
+  'calculateProjection', 'computeFrustumOrtho', 'computeFrustumPerspective',
+  'computeCustomFrustum', 'calculateViewProjectionMatrix',
+  'calculateViewProjectionWithoutTranslation', 'unproject', 'isDirty',
+  'markDirty', 'clearDirty', 'getLevelOfDetailMultiplier', 'getDpr'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -102,9 +79,6 @@ class QSSGRenderCamera(QSSGRenderNode):
     is as in C++.
   - Python never removes the C++ QSSGRenderCamera.
   - Each name of Qt's QSSGRenderCamera that has no cute function yet,
-    'calculateProjectionInternal', 'calculateViewProjectionMatrix',
-    'calculateViewProjectionWithoutTranslation', 'computeCustomFrustum',
-    'computeFrustumOrtho', 'computeFrustumPerspective',
     'setCustomProjection', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -653,6 +627,258 @@ class QSSGRenderCamera(QSSGRenderNode):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(THIS, QRectF, QSSGRenderCameraConfiguration)
+  def calculateProjectionInternal(
+      camera: QSSGRenderCamera,
+      inViewport: QRectF,
+      config: QSSGRenderCameraConfiguration,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSSGRenderCamera::calculateProjectionInternal(QSSGRenderCamera &camera,
+    const QRectF &inViewport, Configuration config)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html#calculateProjectionInternal
+
+    Parameters
+    ----------
+
+    camera : QSSGRenderCamera
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inViewport : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    config : QSSGRenderCameraConfiguration
+      Passed on as a value: Qt reads the C++ QSSGRenderCameraConfiguration,
+      which stays Python's own.
+    """
+    #  bool QSSGRenderCamera::calculateProjectionInternal(QSSGRenderCamera
+    #      &camera, const QRectF &inViewport, Configuration config)
+    return Rituals.call(
+        'ritual_ZN16QSSGRenderCamera27calculateProjectionInternalERS_RK6QRe'
+        'ctF29QSSGRenderCameraConfiguration',
+        CuteMixin._addressOf(camera), CuteMixin._valueOf(inViewport),
+        CuteMixin._valueOf(config),
+    )
+
+  @staticmethod
+  @overload(
+      QRectF, ClipPlanes, Magnification, QSSGRenderCameraConfiguration,
+      QMatrix4x4,
+  )
+  def computeFrustumOrtho(
+      inViewport: QRectF,
+      clipPlanes: ClipPlanes,
+      magnification: Magnification,
+      config: QSSGRenderCameraConfiguration,
+      outProjection: QMatrix4x4,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGRenderCamera::computeFrustumOrtho(QRectF inViewport,
+    QSSGRenderCamera::ClipPlanes clipPlanes, QSSGRenderCamera::Magnification
+    magnification, Configuration config, QMatrix4x4 &outProjection)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html#computeFrustumOrtho
+
+    Parameters
+    ----------
+
+    inViewport : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    clipPlanes : ClipPlanes
+      Passed on as a value: Qt reads the C++ QSSGRenderCamera::ClipPlanes,
+      which stays Python's own.
+
+    magnification : Magnification
+      Passed on as a value: Qt reads the C++ QSSGRenderCamera::Magnification,
+      which stays Python's own.
+
+    config : QSSGRenderCameraConfiguration
+      Passed on as a value: Qt reads the C++ QSSGRenderCameraConfiguration,
+      which stays Python's own.
+
+    outProjection : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRenderCamera::computeFrustumOrtho(QRectF inViewport,
+    #      QSSGRenderCamera::ClipPlanes clipPlanes,
+    #      QSSGRenderCamera::Magnification magnification, Configuration
+    #      config, QMatrix4x4 &outProjection)
+    return Rituals.call(
+        'ritual_ZN16QSSGRenderCamera19computeFrustumOrthoE6QRectFNS_10ClipP'
+        'lanesENS_13MagnificationE29QSSGRenderCameraConfigurationR10QMatrix'
+        '4x4',
+        CuteMixin._valueOf(inViewport), CuteMixin._valueOf(clipPlanes),
+        CuteMixin._valueOf(magnification), CuteMixin._valueOf(config),
+        CuteMixin._addressOf(outProjection),
+    )
+
+  @staticmethod
+  @overload(QRectF, QSSGRenderCameraFieldOfView, ClipPlanes, QMatrix4x4)
+  def computeFrustumPerspective(
+      inViewport: QRectF,
+      fov: QSSGRenderCameraFieldOfView,
+      clipPlanes: ClipPlanes,
+      outProjection: QMatrix4x4,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGRenderCamera::computeFrustumPerspective(QRectF
+    inViewport, FieldOfView fov, QSSGRenderCamera::ClipPlanes clipPlanes,
+    QMatrix4x4 &outProjection)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html#computeFrustumPerspective
+
+    Parameters
+    ----------
+
+    inViewport : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    fov : QSSGRenderCameraFieldOfView
+      Passed on as a value: Qt reads the C++ QSSGRenderCameraFieldOfView,
+      which stays Python's own.
+
+    clipPlanes : ClipPlanes
+      Passed on as a value: Qt reads the C++ QSSGRenderCamera::ClipPlanes,
+      which stays Python's own.
+
+    outProjection : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRenderCamera::computeFrustumPerspective(QRectF inViewport,
+    #      FieldOfView fov, QSSGRenderCamera::ClipPlanes clipPlanes,
+    #      QMatrix4x4 &outProjection)
+    return Rituals.call(
+        'ritual_ZN16QSSGRenderCamera25computeFrustumPerspectiveE6QRectF27QS'
+        'SGRenderCameraFieldOfViewNS_10ClipPlanesER10QMatrix4x4',
+        CuteMixin._valueOf(inViewport), CuteMixin._valueOf(fov),
+        CuteMixin._valueOf(clipPlanes), CuteMixin._addressOf(outProjection),
+    )
+
+  @staticmethod
+  @overload(Frustum, ClipPlanes, QMatrix4x4)
+  def computeCustomFrustum(
+      frustum: Frustum,
+      clipPlanes: ClipPlanes,
+      outProjection: QMatrix4x4,
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSSGRenderCamera::computeCustomFrustum(QSSGRenderCamera::Frustum frustum,
+    QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4 &outProjection)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html#computeCustomFrustum
+
+    Parameters
+    ----------
+
+    frustum : Frustum
+      Passed on as a value: Qt reads the C++ QSSGRenderCamera::Frustum, which
+      stays Python's own.
+
+    clipPlanes : ClipPlanes
+      Passed on as a value: Qt reads the C++ QSSGRenderCamera::ClipPlanes,
+      which stays Python's own.
+
+    outProjection : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRenderCamera::computeCustomFrustum(QSSGRenderCamera::Frustum
+    #      frustum, QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4
+    #      &outProjection)
+    return Rituals.call(
+        'ritual_ZN16QSSGRenderCamera20computeCustomFrustumENS_7FrustumENS_1'
+        '0ClipPlanesER10QMatrix4x4',
+        CuteMixin._valueOf(frustum), CuteMixin._valueOf(clipPlanes),
+        CuteMixin._addressOf(outProjection),
+    )
+
+  @staticmethod
+  @overload(QMatrix4x4, QMatrix4x4, QMatrix4x4)
+  def calculateViewProjectionMatrix(
+      globalTransform: QMatrix4x4,
+      projection: QMatrix4x4,
+      outMatrix: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
+    QMatrix4x4 &globalTransform, const QMatrix4x4 &projection, QMatrix4x4
+    &outMatrix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html
+
+    Parameters
+    ----------
+
+    globalTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    projection : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    outMatrix : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderCamera::calculateViewProjectionMatrix(const QMatrix4x4
+    #      &globalTransform, const QMatrix4x4 &projection, QMatrix4x4
+    #      &outMatrix)
+    Rituals.call(
+        'ritual_ZN16QSSGRenderCamera29calculateViewProjectionMatrixERK10QMa'
+        'trix4x4S2_RS0_',
+        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(projection),
+        CuteMixin._addressOf(outMatrix),
+    )
+
+  @overload(QMatrix4x4, QMatrix4x4)
+  def calculateViewProjectionMatrix(
+      self,
+      globalTransform: QMatrix4x4,
+      outMatrix: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
+    QMatrix4x4 &globalTransform, QMatrix4x4 &outMatrix) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html
+
+    Parameters
+    ----------
+
+    globalTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    outMatrix : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderCamera::calculateViewProjectionMatrix(const QMatrix4x4
+    #      &globalTransform, QMatrix4x4 &outMatrix) const
+    self.uglySide.call(
+        'ritual_ZNK16QSSGRenderCamera29calculateViewProjectionMatrixERK10QM'
+        'atrix4x4RS0_',
+        self._valueOf(globalTransform), self._addressOf(outMatrix),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -893,6 +1119,50 @@ class QSSGRenderCamera(QSSGRenderNode):
         self._valueOf(inViewport), self._valueOf(config),
     )
 
+  @overload(QMatrix4x4, float, float, QMatrix4x4)
+  def calculateViewProjectionWithoutTranslation(
+      self,
+      globalTransform: QMatrix4x4,
+      near: float,
+      far: float,
+      outMatrix: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRenderCamera::calculateViewProjectionWithoutTranslation(const
+    QMatrix4x4 &globalTransform, float near, float far, QMatrix4x4
+    &outMatrix) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendercamera.html
+
+    Parameters
+    ----------
+
+    globalTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    near : float
+      Passed on as it is.
+
+    far : float
+      Passed on as it is.
+
+    outMatrix : QMatrix4x4
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderCamera::calculateViewProjectionWithoutTranslation(const
+    #      QMatrix4x4 &globalTransform, float near, float far, QMatrix4x4
+    #      &outMatrix) const
+    self.uglySide.call(
+        'ritual_ZNK16QSSGRenderCamera41calculateViewProjectionWithoutTransl'
+        'ationERK10QMatrix4x4ffRS0_',
+        self._valueOf(globalTransform), near, far,
+        self._addressOf(outMatrix),
+    )
+
   @overload(DirtyFlag)
   def markDirty(self, dirtyFlag: DirtyFlag) -> None:
     """
@@ -930,101 +1200,6 @@ class QSSGRenderCamera(QSSGRenderNode):
         'ritual_ZN16QSSGRenderCamera10clearDirtyENS_9DirtyFlagE',
         dirtyFlag.value,
     )
-
-  @staticmethod
-  def calculateProjectionInternal(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderCamera::calculateProjectionInternal(QSSGRenderCamera
-    &camera, const QRectF &inViewport, Configuration config)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.calculateProjectionInternal' has no cute "
-        "function yet. Qt's 'bool "
-        "QSSGRenderCamera::calculateProjectionInternal(QSSGRenderCamera "
-        "&camera, const QRectF &inViewport, Configuration config)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def calculateViewProjectionMatrix(*__, **_) -> Never:
-    """
-    - Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
-      QMatrix4x4 &globalTransform, const QMatrix4x4 &projection, QMatrix4x4
-      &outMatrix)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const
-      QMatrix4x4 &globalTransform, QMatrix4x4 &outMatrix) const': takes a
-      type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.calculateViewProjectionMatrix' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGRenderCamera::calculateViewProjectionMatrix(const QMatrix4x4 "
-        "&globalTransform, const QMatrix4x4 &projection, QMatrix4x4 "
-        "&outMatrix)': takes a type Python has no way to hand over yet. "
-        "Qt's 'void QSSGRenderCamera::calculateViewProjectionMatrix(const "
-        "QMatrix4x4 &globalTransform, QMatrix4x4 &outMatrix) const': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def calculateViewProjectionWithoutTranslation(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGRenderCamera::calculateViewProjectionWithoutTranslation(const
-    QMatrix4x4 &globalTransform, float near, float far, QMatrix4x4
-    &outMatrix) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.calculateViewProjectionWithoutTranslation' has "
-        "no cute function yet. Qt's 'void "
-        "QSSGRenderCamera::calculateViewProjectionWithoutTranslation(const "
-        "QMatrix4x4 &globalTransform, float near, float far, QMatrix4x4 "
-        "&outMatrix) const': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def computeCustomFrustum(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QSSGRenderCamera::computeCustomFrustum(QSSGRenderCamera::Frustum frustum,
-    QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4 &outProjection)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.computeCustomFrustum' has no cute function yet. "
-        "Qt's 'bool "
-        "QSSGRenderCamera::computeCustomFrustum(QSSGRenderCamera::Frustum "
-        "frustum, QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4 "
-        "&outProjection)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def computeFrustumOrtho(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderCamera::computeFrustumOrtho(QRectF inViewport,
-    QSSGRenderCamera::ClipPlanes clipPlanes, QSSGRenderCamera::Magnification
-    magnification, Configuration config, QMatrix4x4 &outProjection)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.computeFrustumOrtho' has no cute function yet. "
-        "Qt's 'bool QSSGRenderCamera::computeFrustumOrtho(QRectF "
-        "inViewport, QSSGRenderCamera::ClipPlanes clipPlanes, "
-        "QSSGRenderCamera::Magnification magnification, Configuration "
-        "config, QMatrix4x4 &outProjection)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def computeFrustumPerspective(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderCamera::computeFrustumPerspective(QRectF inViewport,
-    FieldOfView fov, QSSGRenderCamera::ClipPlanes clipPlanes, QMatrix4x4
-    &outProjection)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderCamera.computeFrustumPerspective' has no cute function "
-        "yet. Qt's 'bool QSSGRenderCamera::computeFrustumPerspective(QRectF "
-        "inViewport, FieldOfView fov, QSSGRenderCamera::ClipPlanes "
-        "clipPlanes, QMatrix4x4 &outProjection)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def setCustomProjection(*__, **_) -> Never:

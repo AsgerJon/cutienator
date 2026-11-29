@@ -12,6 +12,7 @@ QQuickMaterialStyle binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QObject, QVariant
   from ..QtGui import QColor
@@ -49,7 +50,7 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickMaterialStyle that has a ritual and that
-  Python can call so far, 125 names in all: 'metaObject', 'tr',
+  Python can call so far, 126 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'theme', 'setTheme', 'inheritTheme',
   'propagateTheme', 'resetTheme', 'themeChange', 'primary', 'setPrimary',
   'inheritPrimary', 'propagatePrimary', 'resetPrimary', 'primaryChange',
@@ -89,7 +90,8 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
   'primaryHighlightedTextColorChanged', 'dialogColorChanged',
   'tooltipColorChanged', 'toolBarColorChanged', 'toolTextColorChanged',
   'roundedScaleChanged', 'containerStyleChanged', 'attachedParentChange',
-  'themeShade'. It can be made from Python, in 1 way; see '__init__'.
+  'variantToRgba', 'themeShade'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +104,6 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     inner workings.
   - Qt's 'void QQuickMaterialStyle::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
-  - Qt's 'bool QQuickMaterialStyle::variantToRgba(const QVariant &var, const
-    char *name, QRgb *rgba, bool *custom) const': takes a number to change
-    where it is.
 
   What has no ritual
   ------------------
@@ -125,9 +124,6 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickMaterialStyle. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickMaterialStyle that has no cute function yet,
-    'variantToRgba', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickMaterialStyle, each a class in here as
@@ -1814,6 +1810,47 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK19QQuickMaterialStyle13tooltipHeightEv',
     )
 
+  @overload(QVariant, str)
+  @overload(QVariant, NoneType)
+  def variantToRgba(
+      self,
+      var: QVariant,
+      name: Optional[str],
+  ) -> Tuple[bool, int, bool]:
+    """
+    Calls Qt's 'bool QQuickMaterialStyle::variantToRgba(const QVariant &var,
+    const char *name, QRgb *rgba, bool *custom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmaterialstyle.html#variantToRgba
+
+    Parameters
+    ----------
+
+    var : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Tuple[bool, int, bool]
+      What Qt gave back. Then what Qt left in 'rgba' and 'custom'.
+    """
+    #  bool QQuickMaterialStyle::variantToRgba(const QVariant &var, const
+    #      char *name, QRgb *rgba, bool *custom) const
+    rgba = ctypes.c_uint()
+    custom = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK19QQuickMaterialStyle13variantToRgbaERK8QVariantPKcPjPb',
+        self._valueOf(var), self._bytesOf(name), ctypes.addressof(rgba),
+        ctypes.addressof(custom),
+    )
+    return given, rgba.value, custom.value
+
   def themeShade(self) -> Shade:
     """
     Calls Qt's 'Shade QQuickMaterialStyle::themeShade() const'.
@@ -2590,16 +2627,3 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         ritual, self._addressOf(newParent), self._addressOf(oldParent),
     )
-
-  @staticmethod
-  def variantToRgba(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickMaterialStyle::variantToRgba(const QVariant &var, const
-    char *name, QRgb *rgba, bool *custom) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickMaterialStyle.variantToRgba' has no cute function yet. Qt's "
-        "'bool QQuickMaterialStyle::variantToRgba(const QVariant &var, "
-        "const char *name, QRgb *rgba, bool *custom) const': takes a number "
-        "to change where it is.")

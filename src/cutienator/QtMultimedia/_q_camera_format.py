@@ -90,6 +90,12 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCameraFormat'
 
+  #  What C++ makes a QCameraFormat of, unasked, where a QCameraFormat is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCameraFormat is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCameraFormatPrivate',)
+
   #  Qt's '~QCameraFormat()'. Naming it makes this a value class: Python owns
   #  every C++ QCameraFormat behind a cute one, and removes it by this
   #  ritual.

@@ -27,22 +27,21 @@ class Do(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::Do yet. It can be made from Python, in 1
-  way; see '__init__'.
+  Every function of Qt's QtTaskTree::Do that has a ritual and that Python can
+  call so far, 1 name in all: 'swap'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Do::Do(const GroupItems &children)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QtTaskTree::Do::Do(const GroupItems &children)': names
+    'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::Do::Do(std::initializer_list<GroupItem> children)':
     takes a type Python has no way to hand over yet.
   - Qt's 'Do &QtTaskTree::Do::operator=(const Do &other)': assignment: Python
     binds a name and has no operator for it.
   - Qt's 'QtTaskTree::Do::Do(Do &&other)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'void QtTaskTree::Do::swap(Do &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -64,8 +63,8 @@ class Do(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::Do.
   - Each name of Qt's QtTaskTree::Do that has no cute function yet,
-    'children', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'children', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +147,25 @@ class Do(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: Do) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::Do::swap(Do &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-do.html#swap
+
+    Parameters
+    ----------
+
+    other : Do
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::Do::swap(Do &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree2Do4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def children(*__, **_) -> Never:
     """
@@ -162,14 +180,3 @@ class Do(CuteMixin, metaclass=MetaCute):
         "it, and its code in Qt's source does not compile apart from its "
         "file: member access into incomplete type 'constT' (aka "
         "'QtTaskTree::DoPrivate').")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::Do::swap(Do &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.Do.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::Do::swap(Do &other)': takes a type Python has no way "
-        "to hand over yet.")

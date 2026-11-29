@@ -12,6 +12,7 @@ PieSliceItem binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import Qt
 from ..QtWidgets import QGraphicsItem, QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from ..QtGui import QPainter, QPainterPath
@@ -59,12 +60,12 @@ class PieSliceItem(QGraphicsObject):
   -----------
 
   Every function of Qt's PieSliceItem that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'boundingRect', 'shape',
+  call so far, 20 names in all: 'metaObject', 'tr', 'boundingRect', 'shape',
   'paint', 'hoverEnterEvent', 'hoverLeaveEvent', 'mousePressEvent',
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'setLayout', 'sliceCenter',
   'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
-  'updateGeometry', 'labelArmPath'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'updateGeometry', 'slicePath', 'labelArmPath'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +76,6 @@ class PieSliceItem(QGraphicsObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PieSliceItem::~PieSliceItem()': the destructor: Python never
     removes a C++ PieSliceItem.
-  - Qt's 'QPainterPath PieSliceItem::slicePath(QPointF center, qreal radius,
-    qreal startAngle, qreal angleSpan, qreal *centerAngle, QPointF
-    *armStart)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -98,9 +96,6 @@ class PieSliceItem(QGraphicsObject):
   - Qt tells when it has removed the C++ PieSliceItem. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's PieSliceItem that has no cute function yet,
-    'slicePath', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +196,12 @@ class PieSliceItem(QGraphicsObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'PieSliceItem'
+
+  #  What C++ makes a PieSliceItem of, unasked, where a PieSliceItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a PieSliceItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsItem',)
 
   #  A C++ PieSliceItem Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -657,6 +658,63 @@ class PieSliceItem(QGraphicsObject):
 
   @overload(QPointF, float, float, float, QPointF)
   @overload(QPointF, float, float, float, NoneType)
+  def slicePath(
+      self,
+      center: QPointF,
+      radius: float,
+      startAngle: float,
+      angleSpan: float,
+      armStart: Optional[QPointF],
+  ) -> Tuple[QPainterPath, float]:
+    """
+    Calls Qt's 'QPainterPath PieSliceItem::slicePath(QPointF center, qreal
+    radius, qreal startAngle, qreal angleSpan, qreal *centerAngle, QPointF
+    *armStart)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/piesliceitem.html#slicePath
+
+    Parameters
+    ----------
+
+    center : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    radius : float
+      Passed on as it is.
+
+    startAngle : float
+      Passed on as it is.
+
+    angleSpan : float
+      Passed on as it is.
+
+    armStart : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[QPainterPath, float]
+      A new cute QPainterPath around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'centerAngle'.
+    """
+    #  QPainterPath PieSliceItem::slicePath(QPointF center, qreal radius,
+    #      qreal startAngle, qreal angleSpan, qreal *centerAngle, QPointF
+    #      *armStart)
+    centerAngle = ctypes.c_double()
+    address = self.uglySide.call(
+        'ritual_ZN12PieSliceItem9slicePathE7QPointFdddPdPS0_',
+        self._valueOf(center, 'QPointF'), radius, startAngle, angleSpan,
+        ctypes.addressof(centerAngle), self._addressOf(armStart, 'QPointF'),
+    )
+    from ..QtGui import QPainterPath
+    given = QPainterPath._cuteOwning(address)
+    return given, centerAngle.value
+
+  @overload(QPointF, float, float, float, QPointF)
+  @overload(QPointF, float, float, float, NoneType)
   def labelArmPath(
       self,
       start: QPointF,
@@ -706,16 +764,3 @@ class PieSliceItem(QGraphicsObject):
     )
     from ..QtGui import QPainterPath
     return QPainterPath._cuteOwning(address)
-
-  @staticmethod
-  def slicePath(*__, **_) -> Never:
-    """
-    Qt's 'QPainterPath PieSliceItem::slicePath(QPointF center, qreal radius,
-    qreal startAngle, qreal angleSpan, qreal *centerAngle, QPointF
-    *armStart)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'PieSliceItem.slicePath' has no cute function yet. Qt's "
-        "'QPainterPath PieSliceItem::slicePath(QPointF center, qreal "
-        "radius, qreal startAngle, qreal angleSpan, qreal *centerAngle, "
-        "QPointF *armStart)': takes a number to change where it is.")

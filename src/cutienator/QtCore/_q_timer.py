@@ -548,7 +548,7 @@ class QTimer(QObject):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QTimer::timerEvent(QTimerEvent *a0)'.
 
@@ -557,7 +557,7 @@ class QTimer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -565,7 +565,7 @@ class QTimer(QObject):
     ritual = 'ritual_ZN6QTimer10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QTimer10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   def d_func(self) -> Optional[QTimerPrivate]:
     """
@@ -602,7 +602,7 @@ class QTimer(QObject):
     return self.uglySide.call('ritual_ZN6QTimer10startTimerEi', a0)
 
   @overload(int)
-  def killTimer(self, a0: int) -> None:
+  def killTimer(self, id: int) -> None:
     """
     Calls Qt's 'void QTimer::killTimer(int a0)'.
 
@@ -611,11 +611,11 @@ class QTimer(QObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QTimer::killTimer(int a0)
-    self.uglySide.call('ritual_ZN6QTimer9killTimerEi', a0)
+    self.uglySide.call('ritual_ZN6QTimer9killTimerEi', id)
 
   @staticmethod
   def bindableActive(*__, **_) -> Never:

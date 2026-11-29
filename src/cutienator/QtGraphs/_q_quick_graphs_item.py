@@ -12,6 +12,7 @@ QQuickGraphsItem binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtQuick import QQuickItem
 from . import QtGraphs3D, QAbstract3DAxis, QGraphsTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QLocale, QMetaObject, QObject, QPoint, QPointF
   from ..QtCore import QRect, QRectF, QSizeF
@@ -80,7 +81,7 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickGraphsItem that has a ritual and that Python
-  can call so far, 404 names in all: 'metaObject', 'tr', 'markDataDirty',
+  can call so far, 405 names in all: 'metaObject', 'tr', 'markDataDirty',
   'markSeriesVisualsDirty', 'markSeriesItemLabelsDirty', 'emitNeedRender',
   'setQueriedGraphPosition', 'handleAxisTitleChangedBySender',
   'handleAxisLabelsChangedBySender', 'handleAxisRangeChangedBySender',
@@ -223,8 +224,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'startRecordingRemovesAndInserts', 'setUpCamera', 'setUpLight',
   'updateCamera', 'updateRadialLabelOffset', 'updateCustomData',
   'updateCustomLabelsRotation', 'fontScaleFactor', 'labelAdjustment',
-  'graphPosToAbsolute', 'updateSubViews', 'updateCustomVolumes'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'gridLineCountHelper', 'graphPosToAbsolute', 'updateSubViews',
+  'updateCustomVolumes'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -257,8 +259,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     *list)': names 'QQmlListProperty<QCustom3DItem>', which has no cute class
     yet.
   - Qt's 'void QQuickGraphsItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
   - Qt's 'MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
     QAbstract3DAxis *axis)': gives a type Python has no way to take yet.
   - Qt's 'MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype axisIndex)':
@@ -267,17 +269,15 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
     orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void QQuickGraphsItem::gridLineCountHelper(QAbstract3DAxis *axis,
-    qsizetype &lineCount, qsizetype &sublineCount)': takes a number to change
-    where it is.
   - Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume
-    *volume, Volume &volumeItem)': takes a type Python has no way to hand
-    over yet.
+    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
+    has no cute class yet.
   - Qt's 'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume
-    &volumeItem)': takes a type Python has no way to hand over yet.
+    &volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute class
+    yet.
   - Qt's 'void QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume
-    *volume, Volume &volumeItem)': takes a type Python has no way to hand
-    over yet.
+    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -302,9 +302,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     'appendCustomItemFunc', 'atCustomItemFunc', 'clearCustomItemFunc',
     'countCustomItemFunc', 'createMultiAxis', 'createSliceFrame',
     'createVolumeMaterial', 'customItemList', 'getMultiAxis',
-    'gridLineCountHelper', 'setAxisHelper', 'setGridLineType',
-    'updateSliceFrameMaterials', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setAxisHelper', 'setGridLineType', 'updateSliceFrameMaterials', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9515,6 +9514,54 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QQuickGraphsItem15labelAdjustmentEf', width,
     )
 
+  @overload(QAbstract3DAxis, int, int)
+  @overload(NoneType, int, int)
+  def gridLineCountHelper(
+      self,
+      axis: Optional[QAbstract3DAxis],
+      lineCount: int,
+      sublineCount: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QQuickGraphsItem::gridLineCountHelper(QAbstract3DAxis
+    *axis, qsizetype &lineCount, qsizetype &sublineCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsitem.html#gridLineCountHelper
+
+    Parameters
+    ----------
+
+    axis : Optional[QAbstract3DAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    lineCount : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    sublineCount : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'lineCount' and 'sublineCount', in that order.
+    """
+    #  void QQuickGraphsItem::gridLineCountHelper(QAbstract3DAxis *axis,
+    #      qsizetype &lineCount, qsizetype &sublineCount)
+    lineCount = ctypes.c_longlong(lineCount)
+    sublineCount = ctypes.c_longlong(sublineCount)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsItem19gridLineCountHelperEP15QAbstract3DAxi'
+        'sRxS2_',
+        self._addressOf(axis), ctypes.addressof(lineCount),
+        ctypes.addressof(sublineCount),
+    )
+    return lineCount.value, sublineCount.value
+
   @overload(QVector3D)
   def graphPosToAbsolute(self, position: QVector3D) -> QVector3D:
     """
@@ -9640,25 +9687,27 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   def createSliceFrame(*__, **_) -> Never:
     """
     Qt's 'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume
-    &volumeItem)': takes a type Python has no way to hand over yet.
+    &volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsItem.createSliceFrame' has no cute function yet. Qt's "
         "'QQuick3DModel *QQuickGraphsItem::createSliceFrame(Volume "
-        "&volumeItem)': takes a type Python has no way to hand over yet.")
+        "&volumeItem)': names 'QQuickGraphsItem::Volume', which has no cute "
+        "class yet.")
 
   @staticmethod
   def createVolumeMaterial(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume
-    *volume, Volume &volumeItem)': takes a type Python has no way to hand
-    over yet.
+    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsItem.createVolumeMaterial' has no cute function yet. "
         "Qt's 'void QQuickGraphsItem::createVolumeMaterial(QCustom3DVolume "
-        "*volume, Volume &volumeItem)': takes a type Python has no way to "
-        "hand over yet.")
+        "*volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', "
+        "which has no cute class yet.")
 
   @staticmethod
   def customItemList(*__, **_) -> Never:
@@ -9686,19 +9735,6 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         "yet.")
 
   @staticmethod
-  def gridLineCountHelper(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsItem::gridLineCountHelper(QAbstract3DAxis *axis,
-    qsizetype &lineCount, qsizetype &sublineCount)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsItem.gridLineCountHelper' has no cute function yet. "
-        "Qt's 'void QQuickGraphsItem::gridLineCountHelper(QAbstract3DAxis "
-        "*axis, qsizetype &lineCount, qsizetype &sublineCount)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def setAxisHelper(*__, **_) -> Never:
     """
     Qt's 'void
@@ -9717,25 +9753,25 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   def setGridLineType(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsItem.setGridLineType' has no cute function yet. Qt's "
         "'void QQuickGraphsItem::setGridLineType(const "
-        "QtGraphs3D::GridLineType &gridLineType)': takes a type Python has "
-        "no way to hand over yet.")
+        "QtGraphs3D::GridLineType &gridLineType)': names "
+        "'QtGraphs3D::GridLineType', which has no cute class yet.")
 
   @staticmethod
   def updateSliceFrameMaterials(*__, **_) -> Never:
     """
     Qt's 'void QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume
-    *volume, Volume &volumeItem)': takes a type Python has no way to hand
-    over yet.
+    *volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickGraphsItem.updateSliceFrameMaterials' has no cute function "
         "yet. Qt's 'void "
         "QQuickGraphsItem::updateSliceFrameMaterials(QCustom3DVolume "
-        "*volume, Volume &volumeItem)': takes a type Python has no way to "
-        "hand over yet.")
+        "*volume, Volume &volumeItem)': names 'QQuickGraphsItem::Volume', "
+        "which has no cute class yet.")

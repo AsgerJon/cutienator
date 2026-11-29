@@ -93,7 +93,7 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<qreal> QQuickRectangleShape::dashPattern() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal>
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickRectangleShapePrivate *QQuickRectangleShape::d_func()
     const': takes in Python what 'QQuickRectangleShapePrivate
     *QQuickRectangleShape::d_func()' takes.
@@ -190,6 +190,12 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRectangleShape'
+
+  #  What C++ makes a QQuickRectangleShape of, unasked, where a
+  #  QQuickRectangleShape is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickRectangleShape is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickRectangleShape Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1789,9 +1795,9 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   def setDashPattern(*__, **_) -> Never:
     """
     Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal>
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickRectangleShape.setDashPattern' has no cute function yet. "
         "Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal> "
-        "&array)': takes a type Python has no way to hand over yet.")
+        "&array)': names 'QList<qreal>', which has no cute class yet.")

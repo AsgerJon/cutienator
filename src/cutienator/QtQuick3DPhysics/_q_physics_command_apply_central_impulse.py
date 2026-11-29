@@ -45,8 +45,8 @@ class QPhysicsCommandApplyCentralImpulse(QPhysicsCommand):
     )': the destructor: Python never removes a C++
     QPhysicsCommandApplyCentralImpulse.
   - Qt's 'void QPhysicsCommandApplyCentralImpulse::execute(const
-    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': takes a type
-    Python has no way to hand over yet.
+    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': names
+    'physx::PxRigidBody', which has no cute class yet.
 
   What has no ritual
   ------------------

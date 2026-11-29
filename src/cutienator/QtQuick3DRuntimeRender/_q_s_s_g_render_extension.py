@@ -10,13 +10,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QSSGFrameData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGFrameData = WAIT['QSSGFrameData']
 
 
 class QSSGRenderExtension(QSSGRenderGraphObject):
@@ -32,21 +40,15 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderExtension that has a ritual and that
-  Python can call so far, 3 names in all: 'resetForFrame', 'mode', 'stage'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Python can call so far, 6 names in all: 'prepareData', 'prepareRender',
+  'render', 'resetForFrame', 'mode', 'stage'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderExtension::~QSSGRenderExtension()': the destructor:
     Python never removes a C++ QSSGRenderExtension.
-  - Qt's 'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderExtension::prepareRender(QSSGFrameData &data)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderExtension::render(QSSGFrameData &data)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -67,8 +69,8 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     is as in C++.
   - Python never removes the C++ QSSGRenderExtension.
   - Each name of Qt's QSSGRenderExtension that has no cute function yet,
-    '__init__', 'prepareData', 'prepareRender', 'render', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderExtension, each a class in here as
@@ -256,6 +258,69 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGFrameData)
+  def prepareData(self, data: QSSGFrameData) -> bool:
+    """
+    Calls Qt's 'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderextension.html#prepareData
+
+    Parameters
+    ----------
+
+    data : QSSGFrameData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRenderExtension::prepareData(QSSGFrameData &data)
+    return self.uglySide.call(
+        'ritual_ZN19QSSGRenderExtension11prepareDataER13QSSGFrameData',
+        self._addressOf(data),
+    )
+
+  @overload(QSSGFrameData)
+  def prepareRender(self, data: QSSGFrameData) -> None:
+    """
+    Calls Qt's 'void QSSGRenderExtension::prepareRender(QSSGFrameData
+    &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderextension.html#prepareRender
+
+    Parameters
+    ----------
+
+    data : QSSGFrameData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderExtension::prepareRender(QSSGFrameData &data)
+    self.uglySide.call(
+        'ritual_ZN19QSSGRenderExtension13prepareRenderER13QSSGFrameData',
+        self._addressOf(data),
+    )
+
+  @overload(QSSGFrameData)
+  def render(self, data: QSSGFrameData) -> None:
+    """
+    Calls Qt's 'void QSSGRenderExtension::render(QSSGFrameData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderextension.html#render
+
+    Parameters
+    ----------
+
+    data : QSSGFrameData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderExtension::render(QSSGFrameData &data)
+    self.uglySide.call(
+        'ritual_ZN19QSSGRenderExtension6renderER13QSSGFrameData',
+        self._addressOf(data),
+    )
+
   def resetForFrame(self) -> None:
     """
     Calls Qt's 'void QSSGRenderExtension::resetForFrame()'.
@@ -265,36 +330,3 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     """
     #  void QSSGRenderExtension::resetForFrame()
     self.uglySide.call('ritual_ZN19QSSGRenderExtension13resetForFrameEv')
-
-  @staticmethod
-  def prepareData(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderExtension.prepareData' has no cute function yet. Qt's "
-        "'bool QSSGRenderExtension::prepareData(QSSGFrameData &data)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def prepareRender(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderExtension::prepareRender(QSSGFrameData &data)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderExtension.prepareRender' has no cute function yet. Qt's "
-        "'void QSSGRenderExtension::prepareRender(QSSGFrameData &data)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderExtension::render(QSSGFrameData &data)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderExtension.render' has no cute function yet. Qt's 'void "
-        "QSSGRenderExtension::render(QSSGFrameData &data)': takes a type "
-        "Python has no way to hand over yet.")

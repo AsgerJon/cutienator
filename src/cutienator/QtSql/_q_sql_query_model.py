@@ -29,6 +29,7 @@ else:
   QSqlDatabase = WAIT['QSqlDatabase']
   QSqlError = WAIT['QSqlError']
   QSqlQuery = WAIT['QSqlQuery']
+  QSqlQueryModelPrivate = WAIT['QSqlQueryModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,7 +56,7 @@ class QSqlQueryModel(QAbstractTableModel):
   'endInsertRows', 'beginRemoveRows', 'endRemoveRows', 'beginInsertColumns',
   'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
   'beginResetModel', 'endResetModel', 'queryChange', 'indexInQuery',
-  'setLastError'. It can be made from Python, in 1 way; see '__init__'.
+  'setLastError'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +71,6 @@ class QSqlQueryModel(QAbstractTableModel):
     removes a C++ QSqlQueryModel.
   - Qt's 'void QSqlQueryModel::setQuery(QSqlQuery &&query)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -148,6 +147,12 @@ class QSqlQueryModel(QAbstractTableModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlQueryModel'
+
+  #  What C++ makes a QSqlQueryModel of, unasked, where a QSqlQueryModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSqlQueryModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSqlQueryModelPrivate',)
 
   #  A C++ QSqlQueryModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -647,6 +652,39 @@ class QSqlQueryModel(QAbstractTableModel):
     self._noteCreation(QSqlQueryModel, lambda: Rituals.call(
         'ritual_ZN14QSqlQueryModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QSqlQueryModelPrivate)
+  @overload(QSqlQueryModelPrivate, QObject)
+  @overload(QSqlQueryModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QSqlQueryModelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#QSqlQueryModel
+
+    Parameters
+    ----------
+
+    dd : QSqlQueryModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSqlQueryModel::QSqlQueryModel(QSqlQueryModelPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QSqlQueryModel, lambda: Rituals.call(
+        'ritual_ZN14QSqlQueryModelC1ER21QSqlQueryModelPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

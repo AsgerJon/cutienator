@@ -12,6 +12,7 @@ QWidgetPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtGui import QPlatformTextureList
 from . import QStyle, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QLocale, QMargins, QObject, QPoint, QPointF
   from ..QtCore import QRect, QSize
@@ -74,7 +75,7 @@ class QWidgetPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QWidgetPrivate that has a ritual and that Python can
-  call so far, 181 names in all: 'q_func', 'get', 'checkRestoredGeometry',
+  call so far, 187 names in all: 'q_func', 'get', 'checkRestoredGeometry',
   'extraData', 'topData', 'maybeTopData', 'sharedPainter',
   'setSharedPainter', 'maybeRepaintManager', 'rhi', 'windowHandle',
   '_q_closestWindowHandle', 'associatedScreen', 'init', 'create',
@@ -92,11 +93,12 @@ class QWidgetPrivate(QObjectPrivate):
   'render_helper', 'render', 'drawWidget', 'sendPaintEvent',
   'paintSiblingsRecursive', 'nearestGraphicsProxyWidget',
   'shouldPaintOnScreen', 'paintOnScreen', 'clipRect', 'clipRegion',
-  'setSystemClip', 'updateIsOpaque', 'setOpaque', 'updateIsTranslucent',
-  'invalidateGraphicsEffectsRecursively', 'getOpaqueChildren',
-  'setDirtyOpaqueRegion', 'close', 'handleClose', 'setWindowIcon_helper',
-  'setWindowIcon_sys', 'setWindowOpacity_sys', 'adjustQuitOnCloseAttribute',
-  'scrollChildren', 'moveRect', 'scrollRect',
+  'setSystemClip', 'subtractOpaqueChildren', 'subtractOpaqueSiblings',
+  'clipToEffectiveMask', 'updateIsOpaque', 'setOpaque',
+  'updateIsTranslucent', 'invalidateGraphicsEffectsRecursively',
+  'getOpaqueChildren', 'setDirtyOpaqueRegion', 'close', 'handleClose',
+  'setWindowIcon_helper', 'setWindowIcon_sys', 'setWindowOpacity_sys',
+  'adjustQuitOnCloseAttribute', 'scrollChildren', 'moveRect', 'scrollRect',
   'invalidateBackingStore_resizeHelper', 'overlappedRegion', 'isOverlapped',
   'syncBackingStore', 'shouldDiscardSyncRequest', 'updateWidgetTransform',
   'reparentFocusWidgets', 'setWinId', 'showChildren', 'hideChildren',
@@ -110,8 +112,9 @@ class QWidgetPrivate(QObjectPrivate):
   'setWindowIconText_helper', 'setWindowTitle_sys', 'setWindowFilePath_sys',
   'setCursor_sys', 'unsetCursor_sys', 'setWindowTitle_helper',
   'setWindowFilePath_helper', 'setWindowModified_helper', 'setWindowFlags',
-  'setConstraints_sys', 'pointInsideRectAndMask', 'childAt_helper',
-  'childAtRecursiveHelper', 'updateGeometry_helper', 'setLayoutItemMargins',
+  'setMinimumSize_helper', 'setMaximumSize_helper', 'setConstraints_sys',
+  'pointInsideRectAndMask', 'childAt_helper', 'childAtRecursiveHelper',
+  'updateGeometry_helper', 'getLayoutItemMargins', 'setLayoutItemMargins',
   'updateContentsRect', 'safeAreaMargins', 'aboutToDestroy', 'recreate',
   'effectiveFocusWidget', 'setModal_sys', 'parentGraphicsView',
   'screenGeometry', 'availableScreenGeometry', 'screen', 'setRedirected',
@@ -145,21 +148,8 @@ class QWidgetPrivate(QObjectPrivate):
     removes a C++ QWidgetPrivate.
   - Qt's 'const QWidgetPrivate *QWidgetPrivate::get(const QWidget *w)': takes
     in Python what 'QWidgetPrivate *QWidgetPrivate::get(QWidget *w)' takes.
-  - Qt's 'void QWidgetPrivate::subtractOpaqueChildren(QRegion &rgn, const
-    QRect &clipRect) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QWidgetPrivate::subtractOpaqueSiblings(QRegion &source, bool
-    *hasDirtySiblingsAbove, bool alsoNonOpaque) const': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QWidgetPrivate::clipToEffectiveMask(QRegion &region) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QWidgetPrivate::adjustFlags(Qt::WindowFlags &flags, QWidget
-    *w)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QWidgetPrivate::setMinimumSize_helper(int &minw, int &minh)':
-    takes a number to change where it is.
-  - Qt's 'bool QWidgetPrivate::setMaximumSize_helper(int &maxw, int &maxh)':
-    takes a number to change where it is.
-  - Qt's 'void QWidgetPrivate::getLayoutItemMargins(int *left, int *top, int
-    *right, int *bottom) const': takes a number to change where it is.
+    *w)': names 'Qt::WindowFlags', which has no cute class yet.
   - Qt's 'std::string QWidgetPrivate::flagsForDumping() const': gives a type
     Python has no way to take yet.
 
@@ -180,11 +170,9 @@ class QWidgetPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QWidgetPrivate.
   - Each name of Qt's QWidgetPrivate that has no cute function yet,
-    '__init__', 'adjustFlags', 'clipToEffectiveMask', 'getLayoutItemMargins',
-    'invalidateBackingStore', 'repaint', 'setMaximumSize_helper',
-    'setMinimumSize_helper', 'subtractOpaqueChildren',
-    'subtractOpaqueSiblings', 'update', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'adjustFlags', 'invalidateBackingStore', 'repaint', 'update',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QWidgetPrivate, each a class in here as in
@@ -1239,7 +1227,11 @@ class QWidgetPrivate(QObjectPrivate):
 
   @overload(QPainter, QBrush)
   @overload(NoneType, QBrush)
-  def updateBrushOrigin(self, a0: Optional[QPainter], brush: QBrush) -> bool:
+  def updateBrushOrigin(
+      self,
+      painter: Optional[QPainter],
+      brush: QBrush,
+  ) -> bool:
     """
     Calls Qt's 'bool QWidgetPrivate::updateBrushOrigin(QPainter *a0, const
     QBrush &brush) const'.
@@ -1250,7 +1242,7 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1262,7 +1254,7 @@ class QWidgetPrivate(QObjectPrivate):
     #      &brush) const
     return self.uglySide.call(
         'ritual_ZNK14QWidgetPrivate17updateBrushOriginEP8QPainterRK6QBrush',
-        self._addressOf(a0), self._valueOf(brush),
+        self._addressOf(painter), self._valueOf(brush),
     )
 
   def isAboutToShow(self) -> bool:
@@ -1461,7 +1453,11 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(QPointF, bool)
-  def childAt_helper(self, a0: QPointF, a1: bool) -> Optional[QWidget]:
+  def childAt_helper(
+      self,
+      p: QPointF,
+      ignoreChildrenInDestructor: bool,
+  ) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QWidgetPrivate::childAt_helper(const QPointF &a0,
     bool a1) const'.
@@ -1471,11 +1467,11 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QPointF
+    p : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    a1 : bool
+    ignoreChildrenInDestructor : bool
       Passed on as it is.
 
     Returns
@@ -1489,7 +1485,7 @@ class QWidgetPrivate(QObjectPrivate):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK14QWidgetPrivate14childAt_helperERK7QPointFb',
-        self._valueOf(a0, 'QPointF'), a1,
+        self._valueOf(p, 'QPointF'), ignoreChildrenInDestructor,
     )
     return QWidget._cuteAt(address)
 
@@ -1497,7 +1493,7 @@ class QWidgetPrivate(QObjectPrivate):
   def childAtRecursiveHelper(
       self,
       p: QPointF,
-      a1: bool,
+      ignoreChildrenInDestructor: bool,
   ) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QWidgetPrivate::childAtRecursiveHelper(const QPointF
@@ -1513,7 +1509,7 @@ class QWidgetPrivate(QObjectPrivate):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    a1 : bool
+    ignoreChildrenInDestructor : bool
       Passed on as it is.
 
     Returns
@@ -1527,7 +1523,7 @@ class QWidgetPrivate(QObjectPrivate):
     #      a1) const
     address = self.uglySide.call(
         'ritual_ZNK14QWidgetPrivate22childAtRecursiveHelperERK7QPointFb',
-        self._valueOf(p, 'QPointF'), a1,
+        self._valueOf(p, 'QPointF'), ignoreChildrenInDestructor,
     )
     return QWidget._cuteAt(address)
 
@@ -1999,7 +1995,7 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(QPalette)
-  def setPalette_helper(self, a0: QPalette) -> None:
+  def setPalette_helper(self, palette: QPalette) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setPalette_helper(const QPalette &a0)'.
 
@@ -2009,18 +2005,18 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QPalette
+    palette : QPalette
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own.
     """
     #  void QWidgetPrivate::setPalette_helper(const QPalette &a0)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate17setPalette_helperERK8QPalette',
-        self._valueOf(a0),
+        self._valueOf(palette),
     )
 
   @overload(QRegion)
-  def setMask_sys(self, a0: QRegion) -> None:
+  def setMask_sys(self, region: QRegion) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setMask_sys(const QRegion &a0)'.
 
@@ -2029,14 +2025,14 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QRegion
+    region : QRegion
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
       own.
     """
     #  void QWidgetPrivate::setMask_sys(const QRegion &a0)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate11setMask_sysERK7QRegion',
-        self._valueOf(a0),
+        self._valueOf(region),
     )
 
   def setFocus_sys(self) -> None:
@@ -2068,7 +2064,7 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(Qt.LayoutDirection)
-  def setLayoutDirection_helper(self, a0: Qt.LayoutDirection) -> None:
+  def setLayoutDirection_helper(self, direction: Qt.LayoutDirection) -> None:
     """
     Calls Qt's 'void
     QWidgetPrivate::setLayoutDirection_helper(Qt::LayoutDirection a0)'.
@@ -2079,14 +2075,14 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    direction : Qt.LayoutDirection
       Passed on as its number.
     """
     #  void QWidgetPrivate::setLayoutDirection_helper(Qt::LayoutDirection a0)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate25setLayoutDirection_helperEN2Qt15LayoutD'
         'irectionE',
-        a0.value,
+        direction.value,
     )
 
   @overload(QLocale)
@@ -2147,7 +2143,7 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(bool)
-  def setUpdatesEnabled_helper(self, a0: bool) -> None:
+  def setUpdatesEnabled_helper(self, enable: bool) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setUpdatesEnabled_helper(bool a0)'.
 
@@ -2157,12 +2153,12 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QWidgetPrivate::setUpdatesEnabled_helper(bool a0)
     self.uglySide.call(
-        'ritual_ZN14QWidgetPrivate24setUpdatesEnabled_helperEb', a0,
+        'ritual_ZN14QWidgetPrivate24setUpdatesEnabled_helperEb', enable,
     )
 
   @overload(QPaintEngine, float, QRegion)
@@ -2268,7 +2264,7 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(int)
-  def setWinId(self, a0: int) -> None:
+  def setWinId(self, id: int) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setWinId(WId a0)'.
 
@@ -2277,18 +2273,18 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QWidgetPrivate::setWinId(WId a0)
-    self.uglySide.call('ritual_ZN14QWidgetPrivate8setWinIdEy', a0)
+    self.uglySide.call('ritual_ZN14QWidgetPrivate8setWinIdEy', id)
 
   @overload(QWidget, Qt.WindowFlags)
   @overload(NoneType, Qt.WindowFlags)
   def setParent_sys(
       self,
       parent: Optional[QWidget],
-      a1: Qt.WindowFlags,
+      f: Qt.WindowFlags,
   ) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setParent_sys(QWidget *parent,
@@ -2303,7 +2299,7 @@ class QWidgetPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Qt.WindowFlags
+    f : Qt.WindowFlags
       Passed on as its number.
     """
     #  void QWidgetPrivate::setParent_sys(QWidget *parent, Qt::WindowFlags
@@ -2311,17 +2307,17 @@ class QWidgetPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate13setParent_sysEP7QWidget6QFlagsIN2Qt10Wi'
         'ndowTypeEE',
-        self._addressOf(parent), a1.value,
+        self._addressOf(parent), f.value,
     )
 
   @overload(int, int, int, int, bool)
   def setGeometry_sys(
       self,
-      a0: int,
-      a1: int,
-      a2: int,
-      a3: int,
-      a4: bool,
+      x: int,
+      y: int,
+      w: int,
+      h: int,
+      isMove: bool,
   ) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setGeometry_sys(int a0, int a1, int a2,
@@ -2333,30 +2329,30 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    x : int
       Passed on as it is.
 
-    a1 : int
+    y : int
       Passed on as it is.
 
-    a2 : int
+    w : int
       Passed on as it is.
 
-    a3 : int
+    h : int
       Passed on as it is.
 
-    a4 : bool
+    isMove : bool
       Passed on as it is.
     """
     #  void QWidgetPrivate::setGeometry_sys(int a0, int a1, int a2, int a3,
     #      bool a4)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate15setGeometry_sysEiiiib',
-        a0, a1, a2, a3, a4,
+        x, y, w, h, isMove,
     )
 
   @overload(bool)
-  def setVisible(self, a0: bool) -> None:
+  def setVisible(self, visible: bool) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setVisible(bool a0)'.
 
@@ -2365,17 +2361,17 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    visible : bool
       Passed on as it is.
     """
     #  void QWidgetPrivate::setVisible(bool a0)
     ritual = 'ritual_ZN14QWidgetPrivate10setVisibleEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWidgetPrivate10setVisibleEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, visible)
 
   @overload(bool)
-  def setEnabled_helper(self, a0: bool) -> None:
+  def setEnabled_helper(self, enable: bool) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::setEnabled_helper(bool a0)'.
 
@@ -2385,11 +2381,13 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QWidgetPrivate::setEnabled_helper(bool a0)
-    self.uglySide.call('ritual_ZN14QWidgetPrivate17setEnabled_helperEb', a0)
+    self.uglySide.call(
+        'ritual_ZN14QWidgetPrivate17setEnabled_helperEb', enable,
+    )
 
   @overload(str)
   def setWindowIconText_sys(self, cap: str) -> None:
@@ -2568,6 +2566,84 @@ class QWidgetPrivate(QObjectPrivate):
           'ritual_own_ZN14QWidgetPrivate14setWindowFlagsE6QFlagsIN2Qt10Wind'
           'owTypeEE')
     self.uglySide.call(ritual, windowFlags.value)
+
+  @overload(int, int)
+  def setMinimumSize_helper(
+      self,
+      minw: int,
+      minh: int,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QWidgetPrivate::setMinimumSize_helper(int &minw, int
+    &minh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#setMinimumSize_helper
+
+    Parameters
+    ----------
+
+    minw : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    minh : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'minw' and 'minh'.
+    """
+    #  bool QWidgetPrivate::setMinimumSize_helper(int &minw, int &minh)
+    minw = ctypes.c_int(minw)
+    minh = ctypes.c_int(minh)
+    given = self.uglySide.call(
+        'ritual_ZN14QWidgetPrivate21setMinimumSize_helperERiS0_',
+        ctypes.addressof(minw), ctypes.addressof(minh),
+    )
+    return given, minw.value, minh.value
+
+  @overload(int, int)
+  def setMaximumSize_helper(
+      self,
+      maxw: int,
+      maxh: int,
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QWidgetPrivate::setMaximumSize_helper(int &maxw, int
+    &maxh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#setMaximumSize_helper
+
+    Parameters
+    ----------
+
+    maxw : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    maxh : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'maxw' and 'maxh'.
+    """
+    #  bool QWidgetPrivate::setMaximumSize_helper(int &maxw, int &maxh)
+    maxw = ctypes.c_int(maxw)
+    maxh = ctypes.c_int(maxh)
+    given = self.uglySide.call(
+        'ritual_ZN14QWidgetPrivate21setMaximumSize_helperERiS0_',
+        ctypes.addressof(maxw), ctypes.addressof(maxh),
+    )
+    return given, maxw.value, maxh.value
 
   def setConstraints_sys(self) -> None:
     """
@@ -3002,7 +3078,7 @@ class QWidgetPrivate(QObjectPrivate):
     self.uglySide.call('ritual_ZN14QWidgetPrivate16updateFocusChildEv')
 
   @overload(QFont)
-  def updateFont(self, a0: QFont) -> None:
+  def updateFont(self, font: QFont) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::updateFont(const QFont &a0)'.
 
@@ -3011,12 +3087,13 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QFont
+    font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QWidgetPrivate::updateFont(const QFont &a0)
     self.uglySide.call(
-        'ritual_ZN14QWidgetPrivate10updateFontERK5QFont', self._valueOf(a0),
+        'ritual_ZN14QWidgetPrivate10updateFontERK5QFont',
+        self._valueOf(font),
     )
 
   def resolveFont(self) -> None:
@@ -3062,8 +3139,8 @@ class QWidgetPrivate(QObjectPrivate):
   @overload(NoneType, QRegion, DrawWidgetFlags)
   def paintBackground(
       self,
-      a0: Optional[QPainter],
-      a1: QRegion,
+      painter: Optional[QPainter],
+      rgn: QRegion,
       flags: DrawWidgetFlags = DrawWidgetFlags.DrawAsRoot,
   ) -> None:
     """
@@ -3076,11 +3153,11 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QRegion
+    rgn : QRegion
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
       own.
 
@@ -3093,7 +3170,7 @@ class QWidgetPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZNK14QWidgetPrivate15paintBackgroundEP8QPainterRK7QRegion6Q'
         'FlagsINS_14DrawWidgetFlagEE',
-        self._addressOf(a0), self._valueOf(a1), flags.value,
+        self._addressOf(painter), self._valueOf(rgn), flags.value,
     )
 
   @overload(QRegion, QWidget.RenderFlags)
@@ -3447,6 +3524,95 @@ class QWidgetPrivate(QObjectPrivate):
         self._valueOf(rgn),
     )
 
+  @overload(QRegion, QRect)
+  def subtractOpaqueChildren(self, rgn: QRegion, clipRect: QRect) -> None:
+    """
+    Calls Qt's 'void QWidgetPrivate::subtractOpaqueChildren(QRegion &rgn,
+    const QRect &clipRect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#subtractOpaqueChildren
+
+    Parameters
+    ----------
+
+    rgn : QRegion
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    clipRect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  void QWidgetPrivate::subtractOpaqueChildren(QRegion &rgn, const QRect
+    #      &clipRect) const
+    self.uglySide.call(
+        'ritual_ZNK14QWidgetPrivate22subtractOpaqueChildrenER7QRegionRK5QRe'
+        'ct',
+        self._addressOf(rgn), self._valueOf(clipRect),
+    )
+
+  @overload(QRegion)
+  @overload(QRegion, bool)
+  def subtractOpaqueSiblings(
+      self,
+      source: QRegion,
+      alsoNonOpaque: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'void QWidgetPrivate::subtractOpaqueSiblings(QRegion &source,
+    bool *hasDirtySiblingsAbove, bool alsoNonOpaque) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#subtractOpaqueSiblings
+
+    Parameters
+    ----------
+
+    source : QRegion
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    alsoNonOpaque : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'hasDirtySiblingsAbove', in that order.
+    """
+    #  void QWidgetPrivate::subtractOpaqueSiblings(QRegion &source, bool
+    #      *hasDirtySiblingsAbove, bool alsoNonOpaque) const
+    hasDirtySiblingsAbove = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZNK14QWidgetPrivate22subtractOpaqueSiblingsER7QRegionPbb',
+        self._addressOf(source), ctypes.addressof(hasDirtySiblingsAbove),
+        alsoNonOpaque,
+    )
+    return hasDirtySiblingsAbove.value
+
+  @overload(QRegion)
+  def clipToEffectiveMask(self, region: QRegion) -> None:
+    """
+    Calls Qt's 'void QWidgetPrivate::clipToEffectiveMask(QRegion &region)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#clipToEffectiveMask
+
+    Parameters
+    ----------
+
+    region : QRegion
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWidgetPrivate::clipToEffectiveMask(QRegion &region) const
+    self.uglySide.call(
+        'ritual_ZNK14QWidgetPrivate19clipToEffectiveMaskER7QRegion',
+        self._addressOf(region),
+    )
+
   def updateIsOpaque(self) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::updateIsOpaque()'.
@@ -3539,7 +3705,7 @@ class QWidgetPrivate(QObjectPrivate):
     )
 
   @overload(QRect, int, int)
-  def moveRect(self, a0: QRect, dx: int, dy: int) -> None:
+  def moveRect(self, rect: QRect, dx: int, dy: int) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::moveRect(const QRect &a0, int dx, int
     dy)'.
@@ -3549,7 +3715,7 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     dx : int
@@ -3561,11 +3727,11 @@ class QWidgetPrivate(QObjectPrivate):
     #  void QWidgetPrivate::moveRect(const QRect &a0, int dx, int dy)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate8moveRectERK5QRectii',
-        self._valueOf(a0), dx, dy,
+        self._valueOf(rect), dx, dy,
     )
 
   @overload(QRect, int, int)
-  def scrollRect(self, a0: QRect, dx: int, dy: int) -> None:
+  def scrollRect(self, rect: QRect, dx: int, dy: int) -> None:
     """
     Calls Qt's 'void QWidgetPrivate::scrollRect(const QRect &a0, int dx, int
     dy)'.
@@ -3575,7 +3741,7 @@ class QWidgetPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     dx : int
@@ -3587,7 +3753,7 @@ class QWidgetPrivate(QObjectPrivate):
     #  void QWidgetPrivate::scrollRect(const QRect &a0, int dx, int dy)
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate10scrollRectERK5QRectii',
-        self._valueOf(a0), dx, dy,
+        self._valueOf(rect), dx, dy,
     )
 
   @overload(QPoint, QSize)
@@ -4001,6 +4167,33 @@ class QWidgetPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN14QWidgetPrivate21updateGeometry_helperEb', forceUpdate,
     )
+
+  def getLayoutItemMargins(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QWidgetPrivate::getLayoutItemMargins(int *left, int
+    *top, int *right, int *bottom) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetprivate.html#getLayoutItemMargins
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QWidgetPrivate::getLayoutItemMargins(int *left, int *top, int
+    #      *right, int *bottom) const
+    left = ctypes.c_int()
+    top = ctypes.c_int()
+    right = ctypes.c_int()
+    bottom = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK14QWidgetPrivate20getLayoutItemMarginsEPiS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
 
   def updateContentsRect(self) -> None:
     """
@@ -4564,35 +4757,12 @@ class QWidgetPrivate(QObjectPrivate):
   def adjustFlags(*__, **_) -> Never:
     """
     Qt's 'void QWidgetPrivate::adjustFlags(Qt::WindowFlags &flags, QWidget
-    *w)': takes a type Python has no way to hand over yet.
+    *w)': names 'Qt::WindowFlags', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWidgetPrivate.adjustFlags' has no cute function yet. Qt's 'void "
         "QWidgetPrivate::adjustFlags(Qt::WindowFlags &flags, QWidget *w)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def clipToEffectiveMask(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetPrivate::clipToEffectiveMask(QRegion &region) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.clipToEffectiveMask' has no cute function yet. "
-        "Qt's 'void QWidgetPrivate::clipToEffectiveMask(QRegion &region) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getLayoutItemMargins(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetPrivate::getLayoutItemMargins(int *left, int *top, int
-    *right, int *bottom) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.getLayoutItemMargins' has no cute function yet. "
-        "Qt's 'void QWidgetPrivate::getLayoutItemMargins(int *left, int "
-        "*top, int *right, int *bottom) const': takes a number to change "
-        "where it is.")
+        "names 'Qt::WindowFlags', which has no cute class yet.")
 
   @staticmethod
   def invalidateBackingStore(*__, **_) -> Never:
@@ -4615,53 +4785,6 @@ class QWidgetPrivate(QObjectPrivate):
         "'QWidgetPrivate.repaint' has no cute function yet. Qt's "
         "'QWidgetPrivate::repaint': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def setMaximumSize_helper(*__, **_) -> Never:
-    """
-    Qt's 'bool QWidgetPrivate::setMaximumSize_helper(int &maxw, int &maxh)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.setMaximumSize_helper' has no cute function yet. "
-        "Qt's 'bool QWidgetPrivate::setMaximumSize_helper(int &maxw, int "
-        "&maxh)': takes a number to change where it is.")
-
-  @staticmethod
-  def setMinimumSize_helper(*__, **_) -> Never:
-    """
-    Qt's 'bool QWidgetPrivate::setMinimumSize_helper(int &minw, int &minh)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.setMinimumSize_helper' has no cute function yet. "
-        "Qt's 'bool QWidgetPrivate::setMinimumSize_helper(int &minw, int "
-        "&minh)': takes a number to change where it is.")
-
-  @staticmethod
-  def subtractOpaqueChildren(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetPrivate::subtractOpaqueChildren(QRegion &rgn, const
-    QRect &clipRect) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.subtractOpaqueChildren' has no cute function yet. "
-        "Qt's 'void QWidgetPrivate::subtractOpaqueChildren(QRegion &rgn, "
-        "const QRect &clipRect) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def subtractOpaqueSiblings(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetPrivate::subtractOpaqueSiblings(QRegion &source, bool
-    *hasDirtySiblingsAbove, bool alsoNonOpaque) const': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetPrivate.subtractOpaqueSiblings' has no cute function yet. "
-        "Qt's 'void QWidgetPrivate::subtractOpaqueSiblings(QRegion &source, "
-        "bool *hasDirtySiblingsAbove, bool alsoNonOpaque) const': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def update(*__, **_) -> Never:

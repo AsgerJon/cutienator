@@ -195,6 +195,12 @@ class QQuickShaderEffectSource(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShaderEffectSource'
 
+  #  What C++ makes a QQuickShaderEffectSource of, unasked, where a
+  #  QQuickShaderEffectSource is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickShaderEffectSource is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickShaderEffectSource Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -956,7 +962,7 @@ class QQuickShaderEffectSource(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -969,7 +975,7 @@ class QQuickShaderEffectSource(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -994,7 +1000,7 @@ class QQuickShaderEffectSource(QQuickItem):
           'ritual_own_ZN24QQuickShaderEffectSource15updatePaintNodeEP7QSGNo'
           'dePN10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

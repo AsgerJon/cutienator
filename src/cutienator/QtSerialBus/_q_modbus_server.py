@@ -7,6 +7,7 @@ QModbusServer binding of the Qt C++
 #  QtSerialBus/qmodbusserver.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,14 +19,16 @@ from ..QtCore import QObject
 from . import QModbusDataUnit, QModbusDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QModbusServerPrivate
+  from . import QModbusPdu, QModbusResponse, QModbusServerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QModbusPdu = WAIT['QModbusPdu']
+  QModbusServerPrivate = WAIT['QModbusServerPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,10 +48,11 @@ class QModbusServer(QModbusDevice):
   -----------
 
   Every function of Qt's QModbusServer that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 15 names in all: 'metaObject', 'tr', 'd_func',
   'serverAddress', 'setServerAddress', 'processesBroadcast', 'value',
-  'setValue', 'data', 'setData', 'dataWritten', 'writeData', 'readData'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'setValue', 'data', 'setData', 'dataWritten', 'writeData', 'readData',
+  'processRequest', 'processPrivateRequest'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,17 +65,8 @@ class QModbusServer(QModbusDevice):
     in Python what 'QModbusServerPrivate *QModbusServer::d_func()' takes.
   - Qt's 'QModbusServer::~QModbusServer()': the destructor: Python never
     removes a C++ QModbusServer.
-  - Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool QModbusServer::data(QModbusDataUnit::RegisterType table,
-    quint16 address, quint16 *data) const': takes a number to change where it
-    is.
-  - Qt's 'QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
-  - Qt's 'QModbusResponse QModbusServer::processRequest(const QModbusPdu
-    &request)': takes a type Python has no way to hand over yet.
-  - Qt's 'QModbusResponse QModbusServer::processPrivateRequest(const
-    QModbusPdu &request)': takes a type Python has no way to hand over yet.
+  - Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': names
+    'QModbusDataUnitMap', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,9 +87,9 @@ class QModbusServer(QModbusDevice):
   - Qt tells when it has removed the C++ QModbusServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QModbusServer that has no cute function yet,
-    'processPrivateRequest', 'processRequest', 'setMap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QModbusServer that has no cute function yet, 'setMap',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QModbusServer, each a class in here as in
@@ -170,6 +165,12 @@ class QModbusServer(QModbusDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusServer'
+
+  #  What C++ makes a QModbusServer of, unasked, where a QModbusServer is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QModbusServer is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModbusServerPrivate',)
 
   #  A C++ QModbusServer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -335,6 +336,43 @@ class QModbusServer(QModbusDevice):
         self._addressOf(newData),
     )
 
+  @overload(QModbusDataUnit.RegisterType, int)
+  def data(
+      self,
+      table: QModbusDataUnit.RegisterType,
+      address: int,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QModbusServer::data(QModbusDataUnit::RegisterType table,
+    quint16 address, quint16 *data) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#data
+
+    Parameters
+    ----------
+
+    table : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    address : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'data'.
+    """
+    #  bool QModbusServer::data(QModbusDataUnit::RegisterType table, quint16
+    #      address, quint16 *data) const
+    data = ctypes.c_ushort()
+    given = self.uglySide.call(
+        'ritual_ZNK13QModbusServer4dataEN15QModbusDataUnit12RegisterTypeEtP'
+        't',
+        table.value, address, ctypes.addressof(data),
+    )
+    return given, data.value
+
   @overload(QModbusDataUnit)
   @overload(NoneType)
   def readData(self, newData: Optional[QModbusDataUnit]) -> bool:
@@ -492,6 +530,39 @@ class QModbusServer(QModbusDevice):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QModbusServerPrivate)
+  @overload(QModbusServerPrivate, QObject)
+  @overload(QModbusServerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QModbusServerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#QModbusServer
+
+    Parameters
+    ----------
+
+    dd : QModbusServerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QModbusServer::QModbusServer(QModbusServerPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QModbusServer, lambda: Rituals.call(
+        'ritual_ZN13QModbusServerC1ER20QModbusServerPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,36 +654,76 @@ class QModbusServer(QModbusDevice):
       ritual = 'ritual_own_ZN13QModbusServer9writeDataERK15QModbusDataUnit'
     return self.uglySide.call(ritual, self._valueOf(unit))
 
-  @staticmethod
-  def processPrivateRequest(*__, **_) -> Never:
+  @overload(QModbusPdu)
+  def processRequest(self, request: QModbusPdu) -> QModbusResponse:
     """
-    Qt's 'QModbusResponse QModbusServer::processPrivateRequest(const
-    QModbusPdu &request)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusServer.processPrivateRequest' has no cute function yet. "
-        "Qt's 'QModbusResponse QModbusServer::processPrivateRequest(const "
-        "QModbusPdu &request)': takes a type Python has no way to hand over "
-        "yet.")
+    Calls Qt's 'QModbusResponse QModbusServer::processRequest(const
+    QModbusPdu &request)'.
 
-  @staticmethod
-  def processRequest(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#processRequest
+
+    Parameters
+    ----------
+
+    request : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
     """
-    Qt's 'QModbusResponse QModbusServer::processRequest(const QModbusPdu
-    &request)': takes a type Python has no way to hand over yet.
+    #  QModbusResponse QModbusServer::processRequest(const QModbusPdu
+    #      &request)
+    address = self.uglySide.call(
+        'ritual_ZN13QModbusServer14processRequestERK10QModbusPdu',
+        self._addressOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
+
+  @overload(QModbusPdu)
+  def processPrivateRequest(self, request: QModbusPdu) -> QModbusResponse:
     """
-    raise NotImplementedError(
-        "'QModbusServer.processRequest' has no cute function yet. Qt's "
-        "'QModbusResponse QModbusServer::processRequest(const QModbusPdu "
-        "&request)': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'QModbusResponse QModbusServer::processPrivateRequest(const
+    QModbusPdu &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserver.html#processPrivateRequest
+
+    Parameters
+    ----------
+
+    request : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QModbusResponse
+      A new cute QModbusResponse around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QModbusResponse QModbusServer::processPrivateRequest(const QModbusPdu
+    #      &request)
+    address = self.uglySide.call(
+        'ritual_ZN13QModbusServer21processPrivateRequestERK10QModbusPdu',
+        self._addressOf(request),
+    )
+    from . import QModbusResponse
+    return QModbusResponse._cuteOwning(address)
 
   @staticmethod
   def setMap(*__, **_) -> Never:
     """
-    Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': names
+    'QModbusDataUnitMap', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QModbusServer.setMap' has no cute function yet. Qt's 'bool "
-        "QModbusServer::setMap(const QModbusDataUnitMap &map)': takes a "
-        "type Python has no way to hand over yet.")
+        "QModbusServer::setMap(const QModbusDataUnitMap &map)': names "
+        "'QModbusDataUnitMap', which has no cute class yet.")

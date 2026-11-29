@@ -72,25 +72,25 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
   - Qt's 'QUntypedPropertyBinding QQmlPropertyBinding::create(const
     QQmlPropertyData *pd, QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-    QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python has
-    no way to hand over yet.
+    QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QUntypedPropertyBinding QQmlPropertyBinding::create(QMetaType
     propertyType, QV4::Function *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-    QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python has
-    no way to hand over yet.
+    QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QUntypedPropertyBinding
     QQmlPropertyBinding::createFromCodeString(const QQmlPropertyData
     *property, const QString &str, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16
-    lineNumber, QObject *target, QQmlPropertyIndex targetIndex)': takes a
-    type Python has no way to hand over yet.
+    lineNumber, QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'QUntypedPropertyBinding
     QQmlPropertyBinding::createFromBoundFunction(const QQmlPropertyData *pd,
     QV4::BoundFunction *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-    QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python has
-    no way to hand over yet.
+    QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void
     QQmlPropertyBinding::handleUndefinedAssignment(QQmlEnginePrivate *ep,
     void *dataPtr)': names 'void', which has no cute class yet.
@@ -356,7 +356,7 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
   @staticmethod
   @overload(QPropertyBindingPrivate)
   @overload(NoneType)
-  def bindingErrorCallback(a0: Optional[QPropertyBindingPrivate]) -> None:
+  def bindingErrorCallback(that: Optional[QPropertyBindingPrivate]) -> None:
     """
     Calls Qt's 'void
     QQmlPropertyBinding::bindingErrorCallback(QPropertyBindingPrivate *a0)'.
@@ -367,7 +367,7 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     Parameters
     ----------
 
-    a0 : Optional[QPropertyBindingPrivate]
+    that : Optional[QPropertyBindingPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -376,7 +376,7 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     Rituals.call(
         'ritual_ZN19QQmlPropertyBinding20bindingErrorCallbackEP23QPropertyB'
         'indingPrivate',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(that),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,26 +546,27 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     - Qt's 'QUntypedPropertyBinding QQmlPropertyBinding::create(const
       QQmlPropertyData *pd, QV4::Function *function, QObject *obj, const
       QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-      QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python
-      has no way to hand over yet.
+      QObject *target, QQmlPropertyIndex targetIndex)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     - Qt's 'QUntypedPropertyBinding QQmlPropertyBinding::create(QMetaType
       propertyType, QV4::Function *function, QObject *obj, const
       QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-      QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python
-      has no way to hand over yet.
+      QObject *target, QQmlPropertyIndex targetIndex)': names
+      'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyBinding.create' has no cute function yet. Qt's "
         "'QUntypedPropertyBinding QQmlPropertyBinding::create(const "
         "QQmlPropertyData *pd, QV4::Function *function, QObject *obj, const "
         "QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext "
-        "*scope, QObject *target, QQmlPropertyIndex targetIndex)': takes a "
-        "type Python has no way to hand over yet. Qt's "
-        "'QUntypedPropertyBinding QQmlPropertyBinding::create(QMetaType "
-        "propertyType, QV4::Function *function, QObject *obj, const "
-        "QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext "
-        "*scope, QObject *target, QQmlPropertyIndex targetIndex)': takes a "
-        "type Python has no way to hand over yet.")
+        "*scope, QObject *target, QQmlPropertyIndex targetIndex)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet. "
+        "Qt's 'QUntypedPropertyBinding "
+        "QQmlPropertyBinding::create(QMetaType propertyType, QV4::Function "
+        "*function, QObject *obj, const QQmlRefPointer<QQmlContextData> "
+        "&ctxt, QV4::ExecutionContext *scope, QObject *target, "
+        "QQmlPropertyIndex targetIndex)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def createFromBoundFunction(*__, **_) -> Never:
@@ -574,8 +575,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     QQmlPropertyBinding::createFromBoundFunction(const QQmlPropertyData *pd,
     QV4::BoundFunction *function, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext *scope,
-    QObject *target, QQmlPropertyIndex targetIndex)': takes a type Python has
-    no way to hand over yet.
+    QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyBinding.createFromBoundFunction' has no cute function "
@@ -583,8 +584,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
         "QQmlPropertyBinding::createFromBoundFunction(const "
         "QQmlPropertyData *pd, QV4::BoundFunction *function, QObject *obj, "
         "const QQmlRefPointer<QQmlContextData> &ctxt, QV4::ExecutionContext "
-        "*scope, QObject *target, QQmlPropertyIndex targetIndex)': takes a "
-        "type Python has no way to hand over yet.")
+        "*scope, QObject *target, QQmlPropertyIndex targetIndex)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def createFromCodeString(*__, **_) -> Never:
@@ -593,8 +594,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     QQmlPropertyBinding::createFromCodeString(const QQmlPropertyData
     *property, const QString &str, QObject *obj, const
     QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16
-    lineNumber, QObject *target, QQmlPropertyIndex targetIndex)': takes a
-    type Python has no way to hand over yet.
+    lineNumber, QObject *target, QQmlPropertyIndex targetIndex)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyBinding.createFromCodeString' has no cute function "
@@ -603,7 +604,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
         "*property, const QString &str, QObject *obj, const "
         "QQmlRefPointer<QQmlContextData> &ctxt, const QString &url, quint16 "
         "lineNumber, QObject *target, QQmlPropertyIndex targetIndex)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlRefPointer<QQmlContextData>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def doEvaluate(*__, **_) -> Never:

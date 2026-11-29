@@ -380,7 +380,7 @@ class QVideoWindow(QWindow):
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, resizeEvent: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QVideoWindow::resizeEvent(QResizeEvent *a0)'.
 
@@ -389,7 +389,7 @@ class QVideoWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    resizeEvent : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -397,4 +397,4 @@ class QVideoWindow(QWindow):
     ritual = 'ritual_ZN12QVideoWindow11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QVideoWindow11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(resizeEvent))

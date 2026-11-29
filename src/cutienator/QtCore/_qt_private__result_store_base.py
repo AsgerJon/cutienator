@@ -33,11 +33,12 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::ResultStoreBase that has a ritual and
-  that Python can call so far, 13 names in all: 'setFilterMode',
+  that Python can call so far, 15 names in all: 'setFilterMode',
   'filterMode', 'begin', 'end', 'hasNextResult', 'resultAt', 'contains',
-  'count', 'containsValidResultItem', 'syncPendingResults',
-  'syncResultCount', 'updateInsertIndex', 'addCanceledResult'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'count', 'insertResultItem', 'insertResultItemIfValid',
+  'containsValidResultItem', 'syncPendingResults', 'syncResultCount',
+  'updateInsertIndex', 'addCanceledResult'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,12 +51,6 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtPrivate::ResultStoreBase::~ResultStoreBase()': the destructor:
     Python removes its C++ QtPrivate::ResultStoreBase by it, and has no other
     use for it.
-  - Qt's 'int QtPrivate::ResultStoreBase::insertResultItem(int index,
-    ResultItem &resultItem)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QtPrivate::ResultStoreBase::insertResultItemIfValid(int index,
-    ResultItem &resultItem)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -76,9 +71,8 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
     ritual made for Python, in a new cute QtPrivate::ResultStoreBase.
   - Each name of Qt's QtPrivate::ResultStoreBase that has no cute function
     yet, 'addCanceledResults', 'addResult', 'addResults', 'clear',
-    'emplaceResult', 'insertResultItem', 'insertResultItemIfValid',
-    'moveResult', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'emplaceResult', 'moveResult', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,6 +320,68 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, WAIT['QtPrivate.ResultItem'])
+  def insertResultItem(
+      self,
+      index: int,
+      resultItem: QtPrivate.ResultItem,
+  ) -> int:
+    """
+    Calls Qt's 'int QtPrivate::ResultStoreBase::insertResultItem(int index,
+    ResultItem &resultItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultstorebase.html#insertResultItem
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    resultItem : QtPrivate.ResultItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int QtPrivate::ResultStoreBase::insertResultItem(int index, ResultItem
+    #      &resultItem)
+    return self.uglySide.call(
+        'ritual_ZN9QtPrivate15ResultStoreBase16insertResultItemEiRNS_10Resu'
+        'ltItemE',
+        index, self._addressOf(resultItem),
+    )
+
+  @overload(int, WAIT['QtPrivate.ResultItem'])
+  def insertResultItemIfValid(
+      self,
+      index: int,
+      resultItem: QtPrivate.ResultItem,
+  ) -> None:
+    """
+    Calls Qt's 'void QtPrivate::ResultStoreBase::insertResultItemIfValid(int
+    index, ResultItem &resultItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultstorebase.html
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    resultItem : QtPrivate.ResultItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtPrivate::ResultStoreBase::insertResultItemIfValid(int index,
+    #      ResultItem &resultItem)
+    self.uglySide.call(
+        'ritual_ZN9QtPrivate15ResultStoreBase23insertResultItemIfValidEiRNS'
+        '_10ResultItemE',
+        index, self._addressOf(resultItem),
+    )
+
   def syncPendingResults(self) -> None:
     """
     Calls Qt's 'void QtPrivate::ResultStoreBase::syncPendingResults()'.
@@ -460,33 +516,6 @@ class ResultStoreBase(CuteMixin, metaclass=MetaCute):
         "'QtPrivate.ResultStoreBase.emplaceResult' has no cute function "
         "yet. Qt's 'QtPrivate::ResultStoreBase::emplaceResult': a template: "
         "a pattern and no single function.")
-
-  @staticmethod
-  def insertResultItem(*__, **_) -> Never:
-    """
-    Qt's 'int QtPrivate::ResultStoreBase::insertResultItem(int index,
-    ResultItem &resultItem)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.insertResultItem' has no cute function "
-        "yet. Qt's 'int QtPrivate::ResultStoreBase::insertResultItem(int "
-        "index, ResultItem &resultItem)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def insertResultItemIfValid(*__, **_) -> Never:
-    """
-    Qt's 'void QtPrivate::ResultStoreBase::insertResultItemIfValid(int index,
-    ResultItem &resultItem)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.ResultStoreBase.insertResultItemIfValid' has no cute "
-        "function yet. Qt's 'void "
-        "QtPrivate::ResultStoreBase::insertResultItemIfValid(int index, "
-        "ResultItem &resultItem)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def moveResult(*__, **_) -> Never:

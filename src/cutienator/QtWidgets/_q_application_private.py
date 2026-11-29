@@ -12,6 +12,7 @@ QApplicationPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import Qt, QEvent
 from ..QtGui import QGuiApplicationPrivate, QIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QObject, QPoint, QPointF, QPostEventList
   from ..QtGui import QActionPrivate, QDrag, QEventPoint, QFont, QPalette
@@ -65,22 +66,22 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   -----------
 
   Every function of Qt's QApplicationPrivate that has a ritual and that
-  Python can call so far, 47 names in all: 'q_func',
+  Python can call so far, 48 names in all: 'q_func',
   'notifyLayoutDirectionChange', 'notifyActiveWindowChange',
   'desktopStyleKey', 'createEventDispatcher', 'dispatchEnterLeave',
   'notifyWindowIconChanged', 'compressEvent', 'createActionPrivate',
   'createShortcutPrivate', 'defaultModality', 'windowNeverBlocked',
   'isBlockedByModal', 'modalState', 'notify_helper', 'init', 'initialize',
   'process_cmdline', 'setActiveWindow', 'inPopupMode', 'closePopup',
-  'openPopup', 'setFocusWidget', 'handleThemeChanged', 'basePalette',
-  'handlePaletteChanged', 'notifyDragStarted',
-  'initializeWidgetPalettesFromTheme', 'initializeWidgetFontHash',
-  'setSystemFont', 'instance', 'pickMouseReceiver',
-  'sendSyntheticEnterLeave', 'windowForWidget', 'updateTouchPointsForWidget',
-  'initializeMultitouch', 'initializeMultitouch_sys', 'cleanupMultitouch',
-  'cleanupMultitouch_sys', 'findClosestTouchPointTarget',
-  'activateImplicitTouchGrab', 'translateRawTouchEvent',
-  'translateTouchCancel', 'applyQIconStyleHelper',
+  'openPopup', 'setFocusWidget', 'focusNextPrevChild_helper',
+  'handleThemeChanged', 'basePalette', 'handlePaletteChanged',
+  'notifyDragStarted', 'initializeWidgetPalettesFromTheme',
+  'initializeWidgetFontHash', 'setSystemFont', 'instance',
+  'pickMouseReceiver', 'sendSyntheticEnterLeave', 'windowForWidget',
+  'updateTouchPointsForWidget', 'initializeMultitouch',
+  'initializeMultitouch_sys', 'cleanupMultitouch', 'cleanupMultitouch_sys',
+  'findClosestTouchPointTarget', 'activateImplicitTouchGrab',
+  'translateRawTouchEvent', 'translateTouchCancel', 'applyQIconStyleHelper',
   'giveFocusAccordingToFocusPolicy', 'shouldSetFocus', 'isAlien'. It can be
   made from Python, in 1 way; see '__init__'.
 
@@ -93,9 +94,6 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Python never removes a C++ QApplicationPrivate.
   - Qt's 'bool QApplicationPrivate::tryModalHelper(QWidget *widget, QWidget
     **rettop)': takes a type Python has no way to hand over yet.
-  - Qt's 'QWidget *QApplicationPrivate::focusNextPrevChild_helper(QWidget
-    *toplevel, bool next, bool *wrappingOccurred)': takes a number to change
-    where it is.
   - Qt's 'bool QApplicationPrivate::sendMouseEvent(QWidget *receiver,
     QMouseEvent *event, QWidget *alienWidget, QWidget *native, QWidget
     **buttonDown, QPointer<QWidget> &lastMouseReceiver, bool spontaneous,
@@ -122,10 +120,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     is as in C++.
   - Python never removes the C++ QApplicationPrivate.
   - Each name of Qt's QApplicationPrivate that has no cute function yet,
-    'appendTouchPoint', 'desktop', 'focusNextPrevChild_helper',
-    'removeTouchPoint', 'sendMouseEvent', 'tryCloseAllWidgetWindows',
-    'tryModalHelper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'appendTouchPoint', 'desktop', 'removeTouchPoint', 'sendMouseEvent',
+    'tryCloseAllWidgetWindows', 'tryModalHelper', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QApplicationPrivate, each a class in here as
@@ -301,6 +298,51 @@ class QApplicationPrivate(QGuiApplicationPrivate):
         'sReasonE',
         CuteMixin._addressOf(focus), reason.value,
     )
+
+  @staticmethod
+  @overload(QWidget, bool)
+  @overload(NoneType, bool)
+  def focusNextPrevChild_helper(
+      toplevel: Optional[QWidget],
+      next: bool,
+  ) -> Tuple[Optional[QWidget], bool]:
+    """
+    Calls Qt's 'QWidget
+    *QApplicationPrivate::focusNextPrevChild_helper(QWidget *toplevel, bool
+    next, bool *wrappingOccurred)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qapplicationprivate.html#focusNextPrevChild_helper
+
+    Parameters
+    ----------
+
+    toplevel : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    next : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QWidget], bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'wrappingOccurred'.
+    """
+    #  QWidget *QApplicationPrivate::focusNextPrevChild_helper(QWidget
+    #      *toplevel, bool next, bool *wrappingOccurred)
+    wrappingOccurred = ctypes.c_bool()
+    address = Rituals.call(
+        'ritual_ZN19QApplicationPrivate25focusNextPrevChild_helperEP7QWidge'
+        'tbPb',
+        CuteMixin._addressOf(toplevel), next,
+        ctypes.addressof(wrappingOccurred),
+    )
+    from . import QWidget
+    given = QWidget._cuteAt(address)
+    return given, wrappingOccurred.value
 
   @staticmethod
   def initializeWidgetPalettesFromTheme() -> None:
@@ -711,7 +753,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   @staticmethod
   @overload(QWidget)
   @overload(NoneType)
-  def isAlien(a0: Optional[QWidget]) -> bool:
+  def isAlien(widget: Optional[QWidget]) -> bool:
     """
     Calls Qt's 'bool QApplicationPrivate::isAlien(QWidget *a0)'.
 
@@ -720,14 +762,14 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QApplicationPrivate::isAlien(QWidget *a0)
     return Rituals.call(
         'ritual_ZN19QApplicationPrivate7isAlienEP7QWidget',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(widget),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1005,7 +1047,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
 
   @overload(QWindow)
   @overload(NoneType)
-  def notifyActiveWindowChange(self, a0: Optional[QWindow]) -> None:
+  def notifyActiveWindowChange(self, previous: Optional[QWindow]) -> None:
     """
     Calls Qt's 'void QApplicationPrivate::notifyActiveWindowChange(QWindow
     *a0)'.
@@ -1016,7 +1058,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QWindow]
+    previous : Optional[QWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1027,7 +1069,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
       ritual = (
           'ritual_own_ZN19QApplicationPrivate24notifyActiveWindowChangeEP7Q'
           'Window')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(previous))
 
   def createEventDispatcher(self) -> None:
     """
@@ -1245,7 +1287,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
 
   @overload(QDrag)
   @overload(NoneType)
-  def notifyDragStarted(self, a0: Optional[QDrag]) -> None:
+  def notifyDragStarted(self, drag: Optional[QDrag]) -> None:
     """
     Calls Qt's 'void QApplicationPrivate::notifyDragStarted(const QDrag
     *a0)'.
@@ -1256,7 +1298,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QDrag]
+    drag : Optional[QDrag]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1265,7 +1307,7 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN19QApplicationPrivate17notifyDragStartedEPK5QDrag')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(drag))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1466,20 +1508,6 @@ class QApplicationPrivate(QGuiApplicationPrivate):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def focusNextPrevChild_helper(*__, **_) -> Never:
-    """
-    Qt's 'QWidget *QApplicationPrivate::focusNextPrevChild_helper(QWidget
-    *toplevel, bool next, bool *wrappingOccurred)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QApplicationPrivate.focusNextPrevChild_helper' has no cute "
-        "function yet. Qt's 'QWidget "
-        "*QApplicationPrivate::focusNextPrevChild_helper(QWidget *toplevel, "
-        "bool next, bool *wrappingOccurred)': takes a number to change "
-        "where it is.")
 
   @staticmethod
   def removeTouchPoint(*__, **_) -> Never:

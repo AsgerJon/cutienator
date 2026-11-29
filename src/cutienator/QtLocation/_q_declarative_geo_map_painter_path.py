@@ -25,11 +25,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QPainterPath
+  from ..QtQuick import QQuickPathData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainterPath = WAIT['QPainterPath']
+  QQuickPathData = WAIT['QQuickPathData']
 
 
 class QDeclarativeGeoMapPainterPath(QQuickCurve):
@@ -45,9 +47,9 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
   -----------
 
   Every function of Qt's QDeclarativeGeoMapPainterPath that has a ritual and
-  that Python can call so far, 3 names in all: 'metaObject', 'path',
-  'setPath'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  that Python can call so far, 4 names in all: 'metaObject', 'path',
+  'setPath', 'addToPath'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +58,6 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
     one of Qt's own inner workings.
   - Qt's 'int QDeclarativeGeoMapPainterPath::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QDeclarativeGeoMapPainterPath::addToPath(QPainterPath &path,
-    const QQuickPathData &a1)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -227,3 +226,31 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, a1: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QDeclarativeGeoMapPainterPath::addToPath(QPainterPath
+    &path, const QQuickPathData &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeomappainterpath.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QDeclarativeGeoMapPainterPath::addToPath(QPainterPath &path,
+    #      const QQuickPathData &a1)
+    self.uglySide.call(
+        'ritual_ZN29QDeclarativeGeoMapPainterPath9addToPathER12QPainterPath'
+        'RK14QQuickPathData',
+        self._addressOf(path), self._valueOf(a1),
+    )

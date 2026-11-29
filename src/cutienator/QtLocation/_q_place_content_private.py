@@ -81,6 +81,12 @@ class QPlaceContentPrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlaceContentPrivate'
 
+  #  What C++ makes a QPlaceContentPrivate of, unasked, where a
+  #  QPlaceContentPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPlaceContentPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPlaceContent.Type',)
+
   #  Qt's '~QPlaceContentPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QPlaceContentPrivate behind a cute one, and
   #  removes it by this ritual.

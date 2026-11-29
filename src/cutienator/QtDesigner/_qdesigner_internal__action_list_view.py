@@ -522,7 +522,7 @@ class ActionListView(QListView):
     self.uglySide.call(ritual, supportedActions.value)
 
   @overload(QModelIndex)
-  def slotActivated(self, a0: QModelIndex) -> None:
+  def slotActivated(self, index: QModelIndex) -> None:
     """
     Calls Qt's 'void qdesigner_internal::ActionListView::slotActivated(const
     QModelIndex &a0)'.
@@ -533,7 +533,7 @@ class ActionListView(QListView):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -542,5 +542,5 @@ class ActionListView(QListView):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14ActionListView13slotActivatedERK11Q'
         'ModelIndex',
-        self._valueOf(a0),
+        self._valueOf(index),
     )

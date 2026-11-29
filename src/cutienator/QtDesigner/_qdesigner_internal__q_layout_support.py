@@ -87,8 +87,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     qdesigner_internal::QLayoutSupport::currentCell() const': gives a type
     Python has no way to take yet.
   - Qt's 'void qdesigner_internal::QLayoutSupport::setCurrentCell(const
-    std::pair<int, int> &cell)': takes a type Python has no way to hand over
-    yet.
+    std::pair<int, int> &cell)': names 'std::pair<int, int>', which has no
+    cute class yet.
   - Qt's 'void qdesigner_internal::QLayoutSupport::hideIndicator(Indicator
     i)': names the enum 'qdesigner_internal::QLayoutSupport::Indicator',
     whose class cannot be named here.
@@ -623,7 +623,11 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   @staticmethod
   @overload(QGridLayout, int, int)
   @overload(NoneType, int, int)
-  def findItemAt(a0: Optional[QGridLayout], row: int, column: int) -> int:
+  def findItemAt(
+      gridLayout: Optional[QGridLayout],
+      row: int,
+      column: int,
+  ) -> int:
     """
     Calls Qt's 'int
     qdesigner_internal::QLayoutSupport::findItemAt(QGridLayout *a0, int row,
@@ -635,7 +639,7 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    gridLayout : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -650,7 +654,7 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.call(
         'ritual_ZN18qdesigner_internal14QLayoutSupport10findItemAtEP11QGrid'
         'Layoutii',
-        CuteMixin._addressOf(a0), row, column,
+        CuteMixin._addressOf(gridLayout), row, column,
     )
 
   @overload(QWidget)
@@ -1075,15 +1079,15 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   def setCurrentCell(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::QLayoutSupport::setCurrentCell(const
-    std::pair<int, int> &cell)': takes a type Python has no way to hand over
-    yet.
+    std::pair<int, int> &cell)': names 'std::pair<int, int>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QLayoutSupport.setCurrentCell' has no cute "
         "function yet. Qt's 'void "
         "qdesigner_internal::QLayoutSupport::setCurrentCell(const "
-        "std::pair<int, int> &cell)': takes a type Python has no way to "
-        "hand over yet.")
+        "std::pair<int, int> &cell)': names 'std::pair<int, int>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def showIndicator(*__, **_) -> Never:

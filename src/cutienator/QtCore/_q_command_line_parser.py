@@ -19,12 +19,13 @@ from . import QList, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QCommandLineOption
+  from . import QCommandLineOption, QCoreApplication
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCommandLineOption = WAIT['QCommandLineOption']
+  QCoreApplication = WAIT['QCoreApplication']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,8 +55,6 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCommandLineParser::~QCommandLineParser()': the destructor: Python
     never removes a C++ QCommandLineParser.
-  - Qt's 'void QCommandLineParser::process(const QCoreApplication &app)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -750,6 +749,27 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QCommandLineParser7processERK5QListI7QStringE',
         self._valueOf(arguments),
+    )
+
+  @overload(QCoreApplication)
+  def process(self, app: QCoreApplication) -> None:
+    """
+    Calls Qt's 'void QCommandLineParser::process(const QCoreApplication
+    &app)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcommandlineparser.html#process
+
+    Parameters
+    ----------
+
+    app : QCoreApplication
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCommandLineParser::process(const QCoreApplication &app)
+    self.uglySide.call(
+        'ritual_ZN18QCommandLineParser7processERK16QCoreApplication',
+        self._addressOf(app),
     )
 
   @overload(QStringList)

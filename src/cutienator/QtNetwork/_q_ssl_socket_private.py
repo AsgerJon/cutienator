@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QIODeviceBase, QList
+from ..QtCore import QIODeviceBase, QIODevicePrivate, QList
 from . import QSsl, QAbstractSocket, QSslSocket, QTcpSocketPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +54,7 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   -----------
 
   Every function of Qt's QSslSocketPrivate that has a ritual and that Python
-  can call so far, 66 names in all: 'q_func', 'init',
+  can call so far, 68 names in all: 'q_func', 'init',
   'verifyProtocolSupported', 'supportsSsl', 'ensureInitialized',
   'defaultCiphers', 'defaultDtlsCiphers', 'supportedCiphers',
   'setDefaultCiphers', 'setDefaultDtlsCiphers', 'setDefaultSupportedCiphers',
@@ -77,7 +77,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   'tlsHostName', 'plainTcpSocket', 'verifyErrorsHaveBeenIgnored',
   'isAutoStartingHandshake', 'isPendingClose', 'setPendingClose',
   'maxReadBufferSize', 'setMaxReadBufferSize', 'setEncrypted',
-  'hasUndecryptedData'. It can be made from Python, in 1 way; see '__init__'.
+  'tlsWriteBuffer', 'tlsBuffer', 'hasUndecryptedData'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,10 +95,6 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     has no way to take yet.
   - Qt's 'qint64 QSslSocketPrivate::peek(char *data, qint64 maxSize)': names
     'char', which has no cute class yet.
-  - Qt's 'QRingBufferRef &QSslSocketPrivate::tlsWriteBuffer()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QRingBufferRef &QSslSocketPrivate::tlsBuffer()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -117,8 +114,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     is as in C++.
   - Python never removes the C++ QSslSocketPrivate.
   - Each name of Qt's QSslSocketPrivate that has no cute function yet,
-    'checkSettingSslContext', 'readyReadPointer', 'sslContext', 'tlsBuffer',
-    'tlsEmittedBytesWritten', 'tlsWriteBuffer', holds a function that raises
+    'checkSettingSslContext', 'readyReadPointer', 'sslContext',
+    'tlsEmittedBytesWritten', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -528,7 +525,7 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   @staticmethod
   @overload(QSslSocket)
   @overload(NoneType)
-  def pauseSocketNotifiers(a0: Optional[QSslSocket]) -> None:
+  def pauseSocketNotifiers(socket: Optional[QSslSocket]) -> None:
     """
     Calls Qt's 'void QSslSocketPrivate::pauseSocketNotifiers(QSslSocket
     *a0)'.
@@ -539,20 +536,20 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSslSocket]
+    socket : Optional[QSslSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QSslSocketPrivate::pauseSocketNotifiers(QSslSocket *a0)
     Rituals.call(
         'ritual_ZN17QSslSocketPrivate20pauseSocketNotifiersEP10QSslSocket',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(socket),
     )
 
   @staticmethod
   @overload(QSslSocket)
   @overload(NoneType)
-  def resumeSocketNotifiers(a0: Optional[QSslSocket]) -> None:
+  def resumeSocketNotifiers(socket: Optional[QSslSocket]) -> None:
     """
     Calls Qt's 'void QSslSocketPrivate::resumeSocketNotifiers(QSslSocket
     *a0)'.
@@ -563,14 +560,14 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSslSocket]
+    socket : Optional[QSslSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QSslSocketPrivate::resumeSocketNotifiers(QSslSocket *a0)
     Rituals.call(
         'ritual_ZN17QSslSocketPrivate21resumeSocketNotifiersEP10QSslSocket',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(socket),
     )
 
   @staticmethod
@@ -1057,8 +1054,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
   def bind(
       self,
       address: QHostAddress,
-      a1: int,
-      a2: QAbstractSocket.BindMode,
+      port: int,
+      mode: QAbstractSocket.BindMode,
       iface: Optional[QNetworkInterface] = None,
   ) -> bool:
     """
@@ -1075,10 +1072,10 @@ class QSslSocketPrivate(QTcpSocketPrivate):
       Passed on as a value: Qt reads the C++ QHostAddress, which stays
       Python's own.
 
-    a1 : int
+    port : int
       Passed on as it is.
 
-    a2 : QAbstractSocket.BindMode
+    mode : QAbstractSocket.BindMode
       Passed on as its number.
 
     iface : Optional[QNetworkInterface]
@@ -1095,7 +1092,8 @@ class QSslSocketPrivate(QTcpSocketPrivate):
           'ritual_own_ZN17QSslSocketPrivate4bindERK12QHostAddresst6QFlagsIN'
           '15QAbstractSocket8BindFlagEEPK17QNetworkInterface')
     return self.uglySide.call(
-        ritual, self._valueOf(address), a1, a2.value, self._addressOf(iface),
+        ritual,
+        self._valueOf(address), port, mode.value, self._addressOf(iface),
     )
 
   def _q_connectedSlot(self) -> None:
@@ -1129,7 +1127,7 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     self.uglySide.call('ritual_ZN17QSslSocketPrivate19_q_disconnectedSlotEv')
 
   @overload(QAbstractSocket.SocketState)
-  def _q_stateChangedSlot(self, a0: QAbstractSocket.SocketState) -> None:
+  def _q_stateChangedSlot(self, state: QAbstractSocket.SocketState) -> None:
     """
     Calls Qt's 'void
     QSslSocketPrivate::_q_stateChangedSlot(QAbstractSocket::SocketState a0)'.
@@ -1140,7 +1138,7 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : QAbstractSocket.SocketState
+    state : QAbstractSocket.SocketState
       Passed on as its number.
     """
     #  void QSslSocketPrivate::_q_stateChangedSlot(QAbstractSocket::
@@ -1148,11 +1146,11 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     self.uglySide.call(
         'ritual_ZN17QSslSocketPrivate19_q_stateChangedSlotEN15QAbstractSock'
         'et11SocketStateE',
-        a0.value,
+        state.value,
     )
 
   @overload(QAbstractSocket.SocketError)
-  def _q_errorSlot(self, a0: QAbstractSocket.SocketError) -> None:
+  def _q_errorSlot(self, error: QAbstractSocket.SocketError) -> None:
     """
     Calls Qt's 'void
     QSslSocketPrivate::_q_errorSlot(QAbstractSocket::SocketError a0)'.
@@ -1163,14 +1161,14 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : QAbstractSocket.SocketError
+    error : QAbstractSocket.SocketError
       Passed on as its number.
     """
     #  void QSslSocketPrivate::_q_errorSlot(QAbstractSocket::SocketError a0)
     self.uglySide.call(
         'ritual_ZN17QSslSocketPrivate12_q_errorSlotEN15QAbstractSocket11Soc'
         'ketErrorE',
-        a0.value,
+        error.value,
     )
 
   def _q_readyReadSlot(self) -> None:
@@ -1184,7 +1182,7 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     self.uglySide.call('ritual_ZN17QSslSocketPrivate16_q_readyReadSlotEv')
 
   @overload(int)
-  def _q_channelReadyReadSlot(self, a0: int) -> None:
+  def _q_channelReadyReadSlot(self, channel: int) -> None:
     """
     Calls Qt's 'void QSslSocketPrivate::_q_channelReadyReadSlot(int a0)'.
 
@@ -1194,16 +1192,16 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : int
+    channel : int
       Passed on as it is.
     """
     #  void QSslSocketPrivate::_q_channelReadyReadSlot(int a0)
     self.uglySide.call(
-        'ritual_ZN17QSslSocketPrivate23_q_channelReadyReadSlotEi', a0,
+        'ritual_ZN17QSslSocketPrivate23_q_channelReadyReadSlotEi', channel,
     )
 
   @overload(int)
-  def _q_bytesWrittenSlot(self, a0: int) -> None:
+  def _q_bytesWrittenSlot(self, written: int) -> None:
     """
     Calls Qt's 'void QSslSocketPrivate::_q_bytesWrittenSlot(qint64 a0)'.
 
@@ -1213,16 +1211,16 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : int
+    written : int
       Passed on as it is.
     """
     #  void QSslSocketPrivate::_q_bytesWrittenSlot(qint64 a0)
     self.uglySide.call(
-        'ritual_ZN17QSslSocketPrivate19_q_bytesWrittenSlotEx', a0,
+        'ritual_ZN17QSslSocketPrivate19_q_bytesWrittenSlotEx', written,
     )
 
   @overload(int, int)
-  def _q_channelBytesWrittenSlot(self, a0: int, a1: int) -> None:
+  def _q_channelBytesWrittenSlot(self, channel: int, written: int) -> None:
     """
     Calls Qt's 'void QSslSocketPrivate::_q_channelBytesWrittenSlot(int a0,
     qint64 a1)'.
@@ -1233,16 +1231,16 @@ class QSslSocketPrivate(QTcpSocketPrivate):
     Parameters
     ----------
 
-    a0 : int
+    channel : int
       Passed on as it is.
 
-    a1 : int
+    written : int
       Passed on as it is.
     """
     #  void QSslSocketPrivate::_q_channelBytesWrittenSlot(int a0, qint64 a1)
     self.uglySide.call(
         'ritual_ZN17QSslSocketPrivate26_q_channelBytesWrittenSlotEix',
-        a0, a1,
+        channel, written,
     )
 
   def _q_readChannelFinishedSlot(self) -> None:
@@ -1403,6 +1401,43 @@ class QSslSocketPrivate(QTcpSocketPrivate):
         'ritual_ZN17QSslSocketPrivate27verifyErrorsHaveBeenIgnoredEv',
     )
 
+  def tlsWriteBuffer(self) -> Optional[QIODevicePrivate.QRingBufferRef]:
+    """
+    Calls Qt's 'QRingBufferRef &QSslSocketPrivate::tlsWriteBuffer()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslsocketprivate.html#tlsWriteBuffer
+
+    Returns
+    -------
+
+    Optional[QIODevicePrivate.QRingBufferRef]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QRingBufferRef &QSslSocketPrivate::tlsWriteBuffer()
+    address = self.uglySide.call(
+        'ritual_ZN17QSslSocketPrivate14tlsWriteBufferEv',
+    )
+    return QIODevicePrivate.QRingBufferRef._cuteAt(address)
+
+  def tlsBuffer(self) -> Optional[QIODevicePrivate.QRingBufferRef]:
+    """
+    Calls Qt's 'QRingBufferRef &QSslSocketPrivate::tlsBuffer()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslsocketprivate.html#tlsBuffer
+
+    Returns
+    -------
+
+    Optional[QIODevicePrivate.QRingBufferRef]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QRingBufferRef &QSslSocketPrivate::tlsBuffer()
+    address = self.uglySide.call('ritual_ZN17QSslSocketPrivate9tlsBufferEv')
+    return QIODevicePrivate.QRingBufferRef._cuteAt(address)
+
   @staticmethod
   def checkSettingSslContext(*__, **_) -> Never:
     """
@@ -1442,17 +1477,6 @@ class QSslSocketPrivate(QTcpSocketPrivate):
         "Python has no way to take yet.")
 
   @staticmethod
-  def tlsBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QRingBufferRef &QSslSocketPrivate::tlsBuffer()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSslSocketPrivate.tlsBuffer' has no cute function yet. Qt's "
-        "'QRingBufferRef &QSslSocketPrivate::tlsBuffer()': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def tlsEmittedBytesWritten(*__, **_) -> Never:
     """
     Qt's 'bool &QSslSocketPrivate::tlsEmittedBytesWritten()': takes or gives
@@ -1462,14 +1486,3 @@ class QSslSocketPrivate(QTcpSocketPrivate):
         "'QSslSocketPrivate.tlsEmittedBytesWritten' has no cute function "
         "yet. Qt's 'bool &QSslSocketPrivate::tlsEmittedBytesWritten()': "
         "takes or gives a type that cannot be passed yet: bool &.")
-
-  @staticmethod
-  def tlsWriteBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QRingBufferRef &QSslSocketPrivate::tlsWriteBuffer()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSslSocketPrivate.tlsWriteBuffer' has no cute function yet. Qt's "
-        "'QRingBufferRef &QSslSocketPrivate::tlsWriteBuffer()': gives a "
-        "type Python has no way to take yet.")

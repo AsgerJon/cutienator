@@ -32,10 +32,10 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPageRanges that has a ritual and that Python can
-  call so far, 13 names in all: '__eq__', '__ne__', 'addPage', 'addRange',
-  'clear', 'toString', 'fromString', 'contains', 'isEmpty', 'firstPage',
-  'lastPage', 'detach', 'isEqual'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  call so far, 14 names in all: 'swap', '__eq__', '__ne__', 'addPage',
+  'addRange', 'clear', 'toString', 'fromString', 'contains', 'isEmpty',
+  'firstPage', 'lastPage', 'detach', 'isEqual'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,6 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QPageRanges &QPageRanges::operator=(QPageRanges &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPageRanges::swap(QPageRanges &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QList<Range> QPageRanges::toRangeList() const': gives a type Python
     has no way to take yet.
 
@@ -65,7 +63,7 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPageRanges back gives a copy the ritual made for
     Python, in a new cute QPageRanges.
-  - Each name of Qt's QPageRanges that has no cute function yet, 'swap',
+  - Each name of Qt's QPageRanges that has no cute function yet,
     'toRangeList', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -544,6 +542,25 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPageRanges) -> None:
+    """
+    Calls Qt's 'void QPageRanges::swap(QPageRanges &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpageranges.html#swap
+
+    Parameters
+    ----------
+
+    other : QPageRanges
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPageRanges::swap(QPageRanges &other)
+    self.uglySide.call(
+        'ritual_ZN11QPageRanges4swapERS_', self._addressOf(other),
+    )
+
   @overload(int)
   def addPage(self, pageNumber: int) -> None:
     """
@@ -596,17 +613,6 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     """
     #  void QPageRanges::detach()
     self.uglySide.call('ritual_ZN11QPageRanges6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPageRanges::swap(QPageRanges &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPageRanges.swap' has no cute function yet. Qt's 'void "
-        "QPageRanges::swap(QPageRanges &other)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def toRangeList(*__, **_) -> Never:

@@ -85,8 +85,8 @@ class QFileDialog(QDialog):
     a C++ QFileDialog.
   - Qt's 'void QFileDialog::getOpenFileContent(const QString &nameFilter,
     const std::function<void (const QString &, const QByteArray &)>
-    &fileContentsReady, QWidget *parent)': takes a type Python has no way to
-    hand over yet.
+    &fileContentsReady, QWidget *parent)': names 'std::function<void (const
+    QString &, const QByteArray &)>', which has no cute class yet.
   - Qt's 'const QFileDialogPrivate *QFileDialog::d_func() const': takes in
     Python what 'QFileDialogPrivate *QFileDialog::d_func()' takes.
 
@@ -813,6 +813,12 @@ class QFileDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileDialog'
+
+  #  What C++ makes a QFileDialog of, unasked, where a QFileDialog is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QFileDialog is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QFileDialogArgs',)
 
   #  A C++ QFileDialog Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2183,12 +2189,13 @@ class QFileDialog(QDialog):
     """
     Qt's 'void QFileDialog::getOpenFileContent(const QString &nameFilter,
     const std::function<void (const QString &, const QByteArray &)>
-    &fileContentsReady, QWidget *parent)': takes a type Python has no way to
-    hand over yet.
+    &fileContentsReady, QWidget *parent)': names 'std::function<void (const
+    QString &, const QByteArray &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileDialog.getOpenFileContent' has no cute function yet. Qt's "
         "'void QFileDialog::getOpenFileContent(const QString &nameFilter, "
         "const std::function<void (const QString &, const QByteArray &)> "
-        "&fileContentsReady, QWidget *parent)': takes a type Python has no "
-        "way to hand over yet.")
+        "&fileContentsReady, QWidget *parent)': names 'std::function<void "
+        "(const QString &, const QByteArray &)>', which has no cute class "
+        "yet.")

@@ -322,7 +322,7 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QOpcUaUserTokenPolicy) -> bool:
+  def __eq__(self, rhs: QOpcUaUserTokenPolicy) -> bool:
     """
     Calls Qt's 'bool QOpcUaUserTokenPolicy::operator==(const
     QOpcUaUserTokenPolicy &a0) const'.
@@ -333,14 +333,14 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaUserTokenPolicy
+    rhs : QOpcUaUserTokenPolicy
       Passed on as a value: Qt reads the C++ QOpcUaUserTokenPolicy, which
       stays Python's own.
     """
     #  bool QOpcUaUserTokenPolicy::operator==(const QOpcUaUserTokenPolicy
     #      &a0) const
     return self.uglySide.call(
-        'ritual_ZNK21QOpcUaUserTokenPolicyeqERKS_', self._valueOf(a0),
+        'ritual_ZNK21QOpcUaUserTokenPolicyeqERKS_', self._valueOf(rhs),
     )
 
   @overload.fallback
@@ -372,7 +372,7 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaUserTokenPolicy) -> None:
+  def __init__(self, rhs: QOpcUaUserTokenPolicy) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaUserTokenPolicy::QOpcUaUserTokenPolicy(const QOpcUaUserTokenPolicy
@@ -384,14 +384,14 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaUserTokenPolicy
+    rhs : QOpcUaUserTokenPolicy
       Passed on as a value: Qt reads the C++ QOpcUaUserTokenPolicy, which
       stays Python's own.
     """
     #  QOpcUaUserTokenPolicy::QOpcUaUserTokenPolicy(const
     #      QOpcUaUserTokenPolicy &a0)
     self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.call(
-        'ritual_ZN21QOpcUaUserTokenPolicyC1ERKS_', self._valueOf(a0),
+        'ritual_ZN21QOpcUaUserTokenPolicyC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

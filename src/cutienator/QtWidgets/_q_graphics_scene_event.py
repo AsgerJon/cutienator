@@ -51,7 +51,8 @@ class QGraphicsSceneEvent(QEvent):
   - Qt's 'QGraphicsSceneEvent::~QGraphicsSceneEvent()': the destructor:
     Python never removes a C++ QGraphicsSceneEvent.
   - Qt's 'QGraphicsSceneEvent::QGraphicsSceneEvent(QGraphicsSceneEventPrivate
-    &dd, Type type)': takes a type Python has no way to hand over yet.
+    &dd, Type type)': names 'QGraphicsSceneEventPrivate', which has no cute
+    class yet.
   - Qt's 'QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()': gives
     'QGraphicsSceneEventPrivate', which has no cute class yet.
   - Qt's 'const QGraphicsSceneEventPrivate *QGraphicsSceneEvent::d_func()

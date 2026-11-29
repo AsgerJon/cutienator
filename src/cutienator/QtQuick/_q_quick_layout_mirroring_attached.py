@@ -154,7 +154,7 @@ class QQuickLayoutMirroringAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QQuickLayoutMirroringAttached::setEnabled(bool a0)'.
 
@@ -164,12 +164,12 @@ class QQuickLayoutMirroringAttached(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QQuickLayoutMirroringAttached::setEnabled(bool a0)
     self.uglySide.call(
-        'ritual_ZN29QQuickLayoutMirroringAttached10setEnabledEb', a0,
+        'ritual_ZN29QQuickLayoutMirroringAttached10setEnabledEb', enabled,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

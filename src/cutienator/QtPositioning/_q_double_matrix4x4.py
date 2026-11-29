@@ -12,6 +12,7 @@ QDoubleMatrix4x4 binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from ..QtCore import QDebug, QPoint, QPointF, QRect, QRectF
   from . import QDoubleVector3D
@@ -51,14 +52,14 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDoubleMatrix4x4 that has a ritual and that Python
-  can call so far, 35 names in all: '__call__', 'isAffine', 'isIdentity',
-  'setToIdentity', 'fill', 'determinant', 'transposed', '__iadd__',
-  '__isub__', '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__',
-  '__sub__', '__mul__', '__rmul__', '__neg__', '__truediv__', 'scale',
-  'translate', 'rotate', 'ortho', 'frustum', 'perspective', 'lookAt',
-  'viewport', 'flipCoordinates', 'map', 'mapVector', 'mapRect', 'optimize',
-  '__rlshift__', 'orthonormalInverse', 'projectedRotate'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  can call so far, 37 names in all: '__call__', 'isAffine', 'isIdentity',
+  'setToIdentity', 'fill', 'determinant', 'inverted', 'transposed',
+  '__iadd__', '__isub__', '__imul__', '__itruediv__', '__eq__', '__ne__',
+  '__add__', '__sub__', '__mul__', '__rmul__', '__neg__', '__truediv__',
+  'scale', 'translate', 'rotate', 'ortho', 'frustum', 'perspective',
+  'lookAt', 'viewport', 'flipCoordinates', 'copyDataTo', 'map', 'mapVector',
+  'mapRect', 'optimize', '__rlshift__', 'orthonormalInverse',
+  'projectedRotate'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +68,6 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     'double', which has no cute class yet.
   - Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const double *values, int cols,
     int rows)': names 'double', which has no cute class yet.
-  - Qt's 'QDoubleMatrix4x4 QDoubleMatrix4x4::inverted(bool *invertible)
-    const': takes a number to change where it is.
-  - Qt's 'void QDoubleMatrix4x4::copyDataTo(double *values) const': takes a
-    number to change where it is.
   - Qt's 'const double *QDoubleMatrix4x4::data() const': gives 'double',
     which has no cute class yet.
   - Qt's 'const double *QDoubleMatrix4x4::constData() const': gives 'double',
@@ -97,8 +94,8 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   - A function giving a QDoubleMatrix4x4 back gives a copy the ritual made
     for Python, in a new cute QDoubleMatrix4x4.
   - Each name of Qt's QDoubleMatrix4x4 that has no cute function yet,
-    'constData', 'copyDataTo', 'data', 'inverted', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'constData', 'data', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +153,29 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     """
     #  double QDoubleMatrix4x4::determinant() const
     return self.uglySide.call('ritual_ZNK16QDoubleMatrix4x411determinantEv')
+
+  def inverted(self) -> Tuple[QDoubleMatrix4x4, bool]:
+    """
+    Calls Qt's 'QDoubleMatrix4x4 QDoubleMatrix4x4::inverted(bool *invertible)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublematrix4x4.html#inverted
+
+    Returns
+    -------
+
+    Tuple[QDoubleMatrix4x4, bool]
+      A new cute QDoubleMatrix4x4 around the copy Qt gave back. Python owns
+      it. Then what Qt left in 'invertible'.
+    """
+    #  QDoubleMatrix4x4 QDoubleMatrix4x4::inverted(bool *invertible) const
+    invertible = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK16QDoubleMatrix4x48invertedEPb',
+        ctypes.addressof(invertible),
+    )
+    given = QDoubleMatrix4x4._cuteOwning(address)
+    return given, invertible.value
 
   def transposed(self) -> QDoubleMatrix4x4:
     """
@@ -1082,7 +1102,7 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(Qt.Initialization)
-  def __init__(self, a0: Qt.Initialization) -> None:
+  def __init__(self, values: Qt.Initialization) -> None:
     """
     Notes what was given, for Qt's
     'QDoubleMatrix4x4::QDoubleMatrix4x4(Qt::Initialization a0)', which is
@@ -1094,12 +1114,12 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.Initialization
+    values : Qt.Initialization
       Passed on as its number.
     """
     #  QDoubleMatrix4x4::QDoubleMatrix4x4(Qt::Initialization a0)
     self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN16QDoubleMatrix4x4C1EN2Qt14InitializationE', a0.value,
+        'ritual_ZN16QDoubleMatrix4x4C1EN2Qt14InitializationE', values.value,
     ))
 
   @overload(
@@ -1197,7 +1217,7 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(int)
-  def __init__(self, a0: int) -> None:
+  def __init__(self, values: int) -> None:
     """
     Notes what was given, for Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(int
     a0)', which is called at the first use.
@@ -1208,12 +1228,12 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    values : int
       Passed on as it is.
     """
     #  QDoubleMatrix4x4::QDoubleMatrix4x4(int a0)
     self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
-        'ritual_ZN16QDoubleMatrix4x4C1Ei', a0,
+        'ritual_ZN16QDoubleMatrix4x4C1Ei', values,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1719,6 +1739,26 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  void QDoubleMatrix4x4::flipCoordinates()
     self.uglySide.call('ritual_ZN16QDoubleMatrix4x415flipCoordinatesEv')
 
+  def copyDataTo(self) -> float:
+    """
+    Calls Qt's 'void QDoubleMatrix4x4::copyDataTo(double *values) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublematrix4x4.html#copyDataTo
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'values', in that order.
+    """
+    #  void QDoubleMatrix4x4::copyDataTo(double *values) const
+    values = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK16QDoubleMatrix4x410copyDataToEPd',
+        ctypes.addressof(values),
+    )
+    return values.value
+
   def optimize(self) -> None:
     """
     Calls Qt's 'void QDoubleMatrix4x4::optimize()'.
@@ -1782,17 +1822,6 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
         "which has no cute class yet.")
 
   @staticmethod
-  def copyDataTo(*__, **_) -> Never:
-    """
-    Qt's 'void QDoubleMatrix4x4::copyDataTo(double *values) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDoubleMatrix4x4.copyDataTo' has no cute function yet. Qt's 'void "
-        "QDoubleMatrix4x4::copyDataTo(double *values) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def data(*__, **_) -> Never:
     """
     - Qt's 'const double *QDoubleMatrix4x4::data() const': gives 'double',
@@ -1805,14 +1834,3 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
         "double *QDoubleMatrix4x4::data() const': gives 'double', which has "
         "no cute class yet. Qt's 'double *QDoubleMatrix4x4::data()': takes "
         "or gives a type that cannot be passed yet: double *.")
-
-  @staticmethod
-  def inverted(*__, **_) -> Never:
-    """
-    Qt's 'QDoubleMatrix4x4 QDoubleMatrix4x4::inverted(bool *invertible)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDoubleMatrix4x4.inverted' has no cute function yet. Qt's "
-        "'QDoubleMatrix4x4 QDoubleMatrix4x4::inverted(bool *invertible) "
-        "const': takes a number to change where it is.")

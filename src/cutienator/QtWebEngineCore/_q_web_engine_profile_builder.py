@@ -18,14 +18,16 @@ from ..QtCore import QList
 from . import QWebEngineProfile
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject
+  from ..QtNetwork import QSslCertificate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QObject = WAIT['QObject']
+  QSslCertificate = WAIT['QSslCertificate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,40 +43,18 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineProfileBuilder that has a ritual and that
-  Python can call so far, 2 names in all: 'createProfile',
-  'createOffTheRecordProfile'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 9 names in all: 'createProfile',
+  'createOffTheRecordProfile', 'setPersistentStoragePath', 'setCachePath',
+  'setHttpCacheType', 'setPersistentCookiesPolicy',
+  'setHttpCacheMaximumSize', 'setPersistentPermissionsPolicy',
+  'setAdditionalTrustedCertificates'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWebEngineProfileBuilder::~QWebEngineProfileBuilder()': the
     destructor: Python never removes a C++ QWebEngineProfileBuilder.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentStoragePath(const QString
-    &path)': gives a type Python has no way to take yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setCachePath(const QString &path)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setHttpCacheType(QWebEngineProfile::
-    HttpCacheType httpCacheType)': gives a type Python has no way to take
-    yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentCookiesPolicy(
-    QWebEngineProfile::PersistentCookiesPolicy persistentCookiesPolicy)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setHttpCacheMaximumSize(int maxSizeInBytes)':
-    gives a type Python has no way to take yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentPermissionsPolicy(
-    QWebEngineProfile::PersistentPermissionsPolicy
-    persistentPermissionPolicy)': gives a type Python has no way to take yet.
-  - Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setAdditionalTrustedCertificates(const
-    QList<QSslCertificate> &additionalTrustedCertificates)': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -92,12 +72,6 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebEngineProfileBuilder.
-  - Each name of Qt's QWebEngineProfileBuilder that has no cute function yet,
-    'setAdditionalTrustedCertificates', 'setCachePath',
-    'setHttpCacheMaximumSize', 'setHttpCacheType',
-    'setPersistentCookiesPolicy', 'setPersistentPermissionsPolicy',
-    'setPersistentStoragePath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +182,254 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def setPersistentStoragePath(
+      self,
+      path: str,
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setPersistentStoragePath(const QString
+    &path)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setPersistentStoragePath(const QString
+    #      &path)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder24setPersistentStoragePathERK7Q'
+        'String',
+        path,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(str)
+  def setCachePath(self, path: str) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setCachePath(const QString &path)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html#setCachePath
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder &QWebEngineProfileBuilder::setCachePath(const
+    #      QString &path)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder12setCachePathERK7QString', path,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(QWebEngineProfile.HttpCacheType)
+  def setHttpCacheType(
+      self,
+      httpCacheType: QWebEngineProfile.HttpCacheType,
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setHttpCacheType(QWebEngineProfile::
+    HttpCacheType httpCacheType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html#setHttpCacheType
+
+    Parameters
+    ----------
+
+    httpCacheType : QWebEngineProfile.HttpCacheType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setHttpCacheType(QWebEngineProfile::
+    #      HttpCacheType httpCacheType)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder16setHttpCacheTypeEN17QWebEngin'
+        'eProfile13HttpCacheTypeE',
+        httpCacheType.value,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(QWebEngineProfile.PersistentCookiesPolicy)
+  def setPersistentCookiesPolicy(
+      self,
+      persistentCookiesPolicy: QWebEngineProfile.PersistentCookiesPolicy,
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setPersistentCookiesPolicy(
+    QWebEngineProfile::PersistentCookiesPolicy persistentCookiesPolicy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
+
+    Parameters
+    ----------
+
+    persistentCookiesPolicy : QWebEngineProfile.PersistentCookiesPolicy
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setPersistentCookiesPolicy(
+    #      QWebEngineProfile::PersistentCookiesPolicy
+    #      persistentCookiesPolicy)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder26setPersistentCookiesPolicyEN1'
+        '7QWebEngineProfile23PersistentCookiesPolicyE',
+        persistentCookiesPolicy.value,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(int)
+  def setHttpCacheMaximumSize(
+      self,
+      maxSizeInBytes: int,
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setHttpCacheMaximumSize(int maxSizeInBytes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
+
+    Parameters
+    ----------
+
+    maxSizeInBytes : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setHttpCacheMaximumSize(int
+    #      maxSizeInBytes)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder23setHttpCacheMaximumSizeEi',
+        maxSizeInBytes,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(QWebEngineProfile.PersistentPermissionsPolicy)
+  def setPersistentPermissionsPolicy(
+      self,
+      persistentPermissionPolicy: QWebEngineProfile.PersistentPermissionsPolicy,
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setPersistentPermissionsPolicy(
+    QWebEngineProfile::PersistentPermissionsPolicy
+    persistentPermissionPolicy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
+
+    Parameters
+    ----------
+
+    persistentPermissionPolicy : QWebEngineProfile.PersistentPermissionsPolicy
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setPersistentPermissionsPolicy(
+    #      QWebEngineProfile::PersistentPermissionsPolicy
+    #      persistentPermissionPolicy)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder30setPersistentPermissionsPolic'
+        'yEN17QWebEngineProfile27PersistentPermissionsPolicyE',
+        persistentPermissionPolicy.value,
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
+  @overload(QList[QSslCertificate])
+  def setAdditionalTrustedCertificates(
+      self,
+      additionalTrustedCertificates: QList[QSslCertificate],
+  ) -> Optional[QWebEngineProfileBuilder]:
+    """
+    Calls Qt's 'QWebEngineProfileBuilder
+    &QWebEngineProfileBuilder::setAdditionalTrustedCertificates(const
+    QList<QSslCertificate> &additionalTrustedCertificates)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineprofilebuilder.html
+
+    Parameters
+    ----------
+
+    additionalTrustedCertificates : QList[QSslCertificate]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QWebEngineProfileBuilder]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebEngineProfileBuilder
+    #      &QWebEngineProfileBuilder::setAdditionalTrustedCertificates(const
+    #      QList<QSslCertificate> &additionalTrustedCertificates)
+    address = self.uglySide.call(
+        'ritual_ZN24QWebEngineProfileBuilder32setAdditionalTrustedCertifica'
+        'tesERK5QListI15QSslCertificateE',
+        self._valueOf(additionalTrustedCertificates),
+    )
+    return QWebEngineProfileBuilder._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,103 +476,3 @@ class QWebEngineProfileBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setAdditionalTrustedCertificates(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setAdditionalTrustedCertificates(const
-    QList<QSslCertificate> &additionalTrustedCertificates)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setAdditionalTrustedCertificates' has no "
-        "cute function yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setAdditionalTrustedCertificates(const "
-        "QList<QSslCertificate> &additionalTrustedCertificates)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setCachePath(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setCachePath(const QString &path)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setCachePath' has no cute function yet. "
-        "Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setCachePath(const QString &path)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setHttpCacheMaximumSize(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setHttpCacheMaximumSize(int maxSizeInBytes)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setHttpCacheMaximumSize' has no cute "
-        "function yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setHttpCacheMaximumSize(int "
-        "maxSizeInBytes)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setHttpCacheType(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setHttpCacheType(QWebEngineProfile::
-    HttpCacheType httpCacheType)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setHttpCacheType' has no cute function "
-        "yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setHttpCacheType(QWebEngineProfile::Http"
-        "CacheType httpCacheType)': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def setPersistentCookiesPolicy(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentCookiesPolicy(
-    QWebEngineProfile::PersistentCookiesPolicy persistentCookiesPolicy)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setPersistentCookiesPolicy' has no cute "
-        "function yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setPersistentCookiesPolicy(QWebEnginePro"
-        "file::PersistentCookiesPolicy persistentCookiesPolicy)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setPersistentPermissionsPolicy(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentPermissionsPolicy(
-    QWebEngineProfile::PersistentPermissionsPolicy
-    persistentPermissionPolicy)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setPersistentPermissionsPolicy' has no "
-        "cute function yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setPersistentPermissionsPolicy(QWebEngin"
-        "eProfile::PersistentPermissionsPolicy "
-        "persistentPermissionPolicy)': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def setPersistentStoragePath(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineProfileBuilder
-    &QWebEngineProfileBuilder::setPersistentStoragePath(const QString
-    &path)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineProfileBuilder.setPersistentStoragePath' has no cute "
-        "function yet. Qt's 'QWebEngineProfileBuilder "
-        "&QWebEngineProfileBuilder::setPersistentStoragePath(const QString "
-        "&path)': gives a type Python has no way to take yet.")

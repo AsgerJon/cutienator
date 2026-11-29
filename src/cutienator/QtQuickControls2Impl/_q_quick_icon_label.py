@@ -36,6 +36,7 @@ else:
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
   QQuickIcon = WAIT['QQuickIcon']
+  QQuickIconLabelPrivate = WAIT['QQuickIconLabelPrivate']
   QRectF = WAIT['QRectF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -63,7 +64,7 @@ class QQuickIconLabel(QQuickItem):
   'setLeftPadding', 'resetLeftPadding', 'rightPadding', 'setRightPadding',
   'resetRightPadding', 'bottomPadding', 'setBottomPadding',
   'resetBottomPadding', 'defaultIconColorChanged', 'componentComplete',
-  'geometryChange', 'd_func'. It can be made from Python, in 1 way; see
+  'geometryChange', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -75,8 +76,6 @@ class QQuickIconLabel(QQuickItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickIconLabel::~QQuickIconLabel()': the destructor: Python never
     removes a C++ QQuickIconLabel.
-  - Qt's 'QQuickIconLabel::QQuickIconLabel(QQuickIconLabelPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickIconLabelPrivate *QQuickIconLabel::d_func() const':
     takes in Python what 'QQuickIconLabelPrivate *QQuickIconLabel::d_func()'
     takes.
@@ -661,6 +660,40 @@ class QQuickIconLabel(QQuickItem):
     self._noteCreation(QQuickIconLabel, lambda: Rituals.call(
         'ritual_ZN15QQuickIconLabelC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickIconLabelPrivate, QQuickItem)
+  @overload(QQuickIconLabelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickIconLabelPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickIconLabel::QQuickIconLabel(QQuickIconLabelPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickiconlabel.html#QQuickIconLabel
+
+    Parameters
+    ----------
+
+    dd : QQuickIconLabelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickIconLabel::QQuickIconLabel(QQuickIconLabelPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickIconLabel, lambda: Rituals.call(
+        'ritual_ZN15QQuickIconLabelC1ER22QQuickIconLabelPrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

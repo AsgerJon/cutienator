@@ -168,7 +168,7 @@ class QGnomeTheme(QGenericUnixTheme):
   def fileIcon(
       self,
       fileInfo: QFileInfo,
-      a1: QPlatformTheme.IconOptions = QPlatformTheme.IconOptions(),
+      IconOptions: QPlatformTheme.IconOptions = QPlatformTheme.IconOptions(),
   ) -> QIcon:
     """
     Calls Qt's 'QIcon QGnomeTheme::fileIcon(const QFileInfo &fileInfo,
@@ -183,7 +183,7 @@ class QGnomeTheme(QGenericUnixTheme):
       Passed on as a value: Qt reads the C++ QFileInfo, which stays Python's
       own.
 
-    a1 : QPlatformTheme.IconOptions
+    IconOptions : QPlatformTheme.IconOptions
       Passed on as its number. May be left out, as in Qt: it is then
       QPlatformTheme.IconOptions().
 
@@ -202,7 +202,9 @@ class QGnomeTheme(QGenericUnixTheme):
       ritual = (
           'ritual_own_ZNK11QGnomeTheme8fileIconERK9QFileInfo6QFlagsIN14QPla'
           'tformTheme10IconOptionEE')
-    address = self.uglySide.call(ritual, self._valueOf(fileInfo), a1.value)
+    address = self.uglySide.call(
+        ritual, self._valueOf(fileInfo), IconOptions.value,
+    )
     from . import QIcon
     return QIcon._cuteOwning(address)
 
@@ -457,7 +459,7 @@ class QGnomeTheme(QGenericUnixTheme):
     return QGnomeThemePrivate._cuteAt(address)
 
   @overload(Qt.ColorScheme)
-  def requestColorScheme(self, a0: Qt.ColorScheme) -> None:
+  def requestColorScheme(self, scheme: Qt.ColorScheme) -> None:
     """
     Calls Qt's 'void QGnomeTheme::requestColorScheme(Qt::ColorScheme a0)'.
 
@@ -467,7 +469,7 @@ class QGnomeTheme(QGenericUnixTheme):
     Parameters
     ----------
 
-    a0 : Qt.ColorScheme
+    scheme : Qt.ColorScheme
       Passed on as its number.
     """
     #  void QGnomeTheme::requestColorScheme(Qt::ColorScheme a0)
@@ -476,10 +478,10 @@ class QGnomeTheme(QGenericUnixTheme):
       ritual = (
           'ritual_own_ZN11QGnomeTheme18requestColorSchemeEN2Qt11ColorScheme'
           'E')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, scheme.value)
 
   @overload(Qt.ColorScheme)
-  def updateColorScheme(self, a0: Qt.ColorScheme) -> None:
+  def updateColorScheme(self, colorScheme: Qt.ColorScheme) -> None:
     """
     Calls Qt's 'void QGnomeTheme::updateColorScheme(Qt::ColorScheme a0)'.
 
@@ -488,7 +490,7 @@ class QGnomeTheme(QGenericUnixTheme):
     Parameters
     ----------
 
-    a0 : Qt.ColorScheme
+    colorScheme : Qt.ColorScheme
       Passed on as its number.
     """
     #  void QGnomeTheme::updateColorScheme(Qt::ColorScheme a0)
@@ -496,10 +498,10 @@ class QGnomeTheme(QGenericUnixTheme):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN11QGnomeTheme17updateColorSchemeEN2Qt11ColorSchemeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, colorScheme.value)
 
   @overload(Qt.ContrastPreference)
-  def updateHighContrast(self, a0: Qt.ContrastPreference) -> None:
+  def updateHighContrast(self, contrast: Qt.ContrastPreference) -> None:
     """
     Calls Qt's 'void QGnomeTheme::updateHighContrast(Qt::ContrastPreference
     a0)'.
@@ -510,7 +512,7 @@ class QGnomeTheme(QGenericUnixTheme):
     Parameters
     ----------
 
-    a0 : Qt.ContrastPreference
+    contrast : Qt.ContrastPreference
       Passed on as its number.
     """
     #  void QGnomeTheme::updateHighContrast(Qt::ContrastPreference a0)
@@ -521,10 +523,10 @@ class QGnomeTheme(QGenericUnixTheme):
       ritual = (
           'ritual_own_ZN11QGnomeTheme18updateHighContrastEN2Qt18ContrastPre'
           'ferenceE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, contrast.value)
 
   @overload(Qt.MotionPreference)
-  def updateReducedMotion(self, a0: Qt.MotionPreference) -> None:
+  def updateReducedMotion(self, motion: Qt.MotionPreference) -> None:
     """
     Calls Qt's 'void QGnomeTheme::updateReducedMotion(Qt::MotionPreference
     a0)'.
@@ -535,7 +537,7 @@ class QGnomeTheme(QGenericUnixTheme):
     Parameters
     ----------
 
-    a0 : Qt.MotionPreference
+    motion : Qt.MotionPreference
       Passed on as its number.
     """
     #  void QGnomeTheme::updateReducedMotion(Qt::MotionPreference a0)
@@ -546,4 +548,4 @@ class QGnomeTheme(QGenericUnixTheme):
       ritual = (
           'ritual_own_ZN11QGnomeTheme19updateReducedMotionEN2Qt16MotionPref'
           'erenceE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, motion.value)

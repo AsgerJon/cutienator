@@ -12,6 +12,7 @@ QV4::Value binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,27 +46,25 @@ class Value(QV4.StaticValue):
   -----------
 
   Every function of Qt's QV4::Value that has a ritual and that Python can
-  call so far, 40 names in all: 'fromStaticValue', 'undefined', 'isString',
+  call so far, 41 names in all: 'fromStaticValue', 'undefined', 'isString',
   'isStringOrSymbol', 'isSymbol', 'isObject', 'isFunctionObject',
   'stringValue', 'stringOrSymbolValue', 'symbolValue', 'objectValue',
   'fromHeapObject', 'toUInt16', 'toInt32', 'toUInt32', 'toLength', 'toIndex',
   'toBoolean', 'toBooleanImpl', 'toInteger', 'convertedToNumber', 'toNumber',
   'toNumberImpl', 'toQStringNoThrow', 'toQString', 'toString',
-  'toPropertyKey', 'toObject', 'isPrimitive', 'fromReturnedValue',
-  'sameValue', 'sameValueZero', 'mark', 'emptyValue', 'fromBoolean',
-  'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble', 'fromUInt32'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'toPropertyKey', 'toObject', 'isPrimitive', 'asArrayLength',
+  'fromReturnedValue', 'sameValue', 'sameValueZero', 'mark', 'emptyValue',
+  'fromBoolean', 'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble',
+  'fromUInt32'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'ManagedPtr QV4::Value::managed() const': gives 'Managed', which has
     no cute class yet.
-  - Qt's 'QString QV4::Value::toQString(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'uint QV4::Value::asArrayLength(bool *ok) const': takes a number to
-    change where it is.
+  - Qt's 'QString QV4::Value::toQString(bool *ok) const': takes in Python
+    what 'QString QV4::Value::toQString() const' takes.
   - Qt's 'Value &QV4::Value::operator=(const ScopedValue &v)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'Value &QV4::Value::operator=(ReturnedValue v)': assignment: Python
@@ -94,9 +93,9 @@ class Value(QV4.StaticValue):
     is as in C++.
   - A function giving a QV4::Value back gives a copy the ritual made for
     Python, in a new cute QV4::Value.
-  - Each name of Qt's QV4::Value that has no cute function yet,
-    'asArrayLength', 'as_', 'cast', 'heapObject', 'managed', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QV4::Value that has no cute function yet, 'as_',
+    'cast', 'heapObject', 'managed', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -886,6 +885,25 @@ class Value(QV4.StaticValue):
     #  bool QV4::Value::isPrimitive() const
     return self.uglySide.call('ritual_ZNK3QV45Value11isPrimitiveEv')
 
+  def asArrayLength(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QV4::Value::asArrayLength(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-value.html#asArrayLength
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QV4::Value::asArrayLength(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV45Value13asArrayLengthEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   @overload(THIS)
   def sameValue(self, other: Value) -> bool:
     """
@@ -980,17 +998,6 @@ class Value(QV4.StaticValue):
         'ritual_ZN3QV45Value4markEPNS_9MarkStackE',
         self._addressOf(markStack),
     )
-
-  @staticmethod
-  def asArrayLength(*__, **_) -> Never:
-    """
-    Qt's 'uint QV4::Value::asArrayLength(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.Value.asArrayLength' has no cute function yet. Qt's 'uint "
-        "QV4::Value::asArrayLength(bool *ok) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def as_(*__, **_) -> Never:

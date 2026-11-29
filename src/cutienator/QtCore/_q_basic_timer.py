@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QObject
 else:
@@ -39,8 +40,8 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBasicTimer that has a ritual and that Python can
-  call so far, 5 names in all: 'isActive', 'timerId', 'id', 'start', 'stop'.
-  It can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'swap', 'isActive', 'timerId', 'id', 'start',
+  'stop'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +52,6 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QBasicTimer &QBasicTimer::operator=(QBasicTimer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QBasicTimer::swap(QBasicTimer &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void QBasicTimer::start(Duration duration, QObject *obj)': takes a
     type Python has no way to hand over yet.
   - Qt's 'void QBasicTimer::start(Duration duration, Qt::TimerType timerType,
@@ -74,9 +73,6 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBasicTimer.
-  - Each name of Qt's QBasicTimer that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +183,25 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QBasicTimer) -> None:
+    """
+    Calls Qt's 'void QBasicTimer::swap(QBasicTimer &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbasictimer.html#swap
+
+    Parameters
+    ----------
+
+    other : QBasicTimer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBasicTimer::swap(QBasicTimer &other)
+    self.uglySide.call(
+        'ritual_ZN11QBasicTimer4swapERS_', self._addressOf(other),
+    )
+
   @overload(int, QObject)
   @overload(int, NoneType)
   def start(self, msec: int, obj: Optional[QObject]) -> None:
@@ -253,14 +268,3 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     """
     #  void QBasicTimer::stop()
     self.uglySide.call('ritual_ZN11QBasicTimer4stopEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QBasicTimer::swap(QBasicTimer &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBasicTimer.swap' has no cute function yet. Qt's 'void "
-        "QBasicTimer::swap(QBasicTimer &other)': takes a type Python has no "
-        "way to hand over yet.")

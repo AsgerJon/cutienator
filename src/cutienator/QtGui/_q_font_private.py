@@ -17,14 +17,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from . import QFont
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QChar
   from . import QFontEngine
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,19 +50,17 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontPrivate that has a ritual and that Python can
-  call so far, 12 names in all: 'engineForScript', 'engineForCharacter',
-  'smallCapsFont', 'smallCapsFontPrivate', 'get', 'resolve',
-  'detachButKeepEngineData', 'setFeature', 'unsetFeature', 'setVariableAxis',
-  'unsetVariableAxis', 'hasVariableAxis'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 13 names in all: 'engineForScript', 'engineForCharacter',
+  'alterCharForCapitalization', 'smallCapsFont', 'smallCapsFontPrivate',
+  'get', 'resolve', 'detachButKeepEngineData', 'setFeature', 'unsetFeature',
+  'setVariableAxis', 'unsetVariableAxis', 'hasVariableAxis'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontPrivate::~QFontPrivate()': the destructor: Python removes its
     C++ QFontPrivate by it, and has no other use for it.
-  - Qt's 'void QFontPrivate::alterCharForCapitalization(QChar &c) const':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -75,9 +79,6 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFontPrivate back gives a copy the ritual made for
     Python, in a new cute QFontPrivate.
-  - Each name of Qt's QFontPrivate that has no cute function yet,
-    'alterCharForCapitalization', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontPrivate, each a class in here as in C++,
@@ -420,6 +421,28 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QChar)
+  def alterCharForCapitalization(self, c: QChar) -> None:
+    """
+    Calls Qt's 'void QFontPrivate::alterCharForCapitalization(QChar &c)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontprivate.html#alterCharForCapitalization
+
+    Parameters
+    ----------
+
+    c : QChar
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFontPrivate::alterCharForCapitalization(QChar &c) const
+    self.uglySide.call(
+        'ritual_ZNK12QFontPrivate26alterCharForCapitalizationER5QChar',
+        self._addressOf(c),
+    )
+
   @overload(int, THIS)
   @overload(int, NoneType)
   def resolve(self, mask: int, other: Optional[QFontPrivate]) -> None:
@@ -485,14 +508,3 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QFontPrivate17unsetVariableAxisEN5QFont3TagE',
         self._valueOf(tag),
     )
-
-  @staticmethod
-  def alterCharForCapitalization(*__, **_) -> Never:
-    """
-    Qt's 'void QFontPrivate::alterCharForCapitalization(QChar &c) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFontPrivate.alterCharForCapitalization' has no cute function "
-        "yet. Qt's 'void QFontPrivate::alterCharForCapitalization(QChar &c) "
-        "const': takes a type Python has no way to hand over yet.")

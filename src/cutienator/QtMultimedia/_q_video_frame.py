@@ -50,12 +50,12 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoFrame that has a ritual and that Python can
-  call so far, 35 names in all: '__eq__', '__ne__', 'isValid', 'pixelFormat',
-  'surfaceFormat', 'handleType', 'size', 'width', 'height', 'isMapped',
-  'isReadable', 'isWritable', 'mapMode', 'map', 'unmap', 'bytesPerLine',
-  'mappedBytes', 'planeCount', 'startTime', 'setStartTime', 'endTime',
-  'setEndTime', 'setRotationAngle', 'rotationAngle', 'setRotation',
-  'rotation', 'setMirrored', 'mirrored', 'setStreamFrameRate',
+  call so far, 36 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  'pixelFormat', 'surfaceFormat', 'handleType', 'size', 'width', 'height',
+  'isMapped', 'isReadable', 'isWritable', 'mapMode', 'map', 'unmap',
+  'bytesPerLine', 'mappedBytes', 'planeCount', 'startTime', 'setStartTime',
+  'endTime', 'setEndTime', 'setRotationAngle', 'rotationAngle',
+  'setRotation', 'rotation', 'setMirrored', 'mirrored', 'setStreamFrameRate',
   'streamFrameRate', 'toImage', 'subtitleText', 'setSubtitleText', 'paint',
   'videoBuffer'. It can be made from Python, in 5 ways; see '__init__'.
 
@@ -68,8 +68,6 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QVideoFrame &QVideoFrame::operator=(QVideoFrame &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QVideoFrame::swap(QVideoFrame &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVideoFrame &QVideoFrame::operator=(const QVideoFrame &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'const uchar *QVideoFrame::bits(int plane) const': gives 'unsigned
@@ -95,8 +93,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   - A function giving a QVideoFrame back gives a copy the ritual made for
     Python, in a new cute QVideoFrame.
   - Each name of Qt's QVideoFrame that has no cute function yet, 'bits',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QVideoFrame, each a class in here as in C++,
@@ -263,6 +261,12 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoFrame'
+
+  #  What C++ makes a QVideoFrame of, unasked, where a QVideoFrame is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QVideoFrame is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QVideoFrameFormat',)
 
   #  Qt's '~QVideoFrame()'. Naming it makes this a value class: Python owns
   #  every C++ QVideoFrame behind a cute one, and removes it by this ritual.
@@ -669,7 +673,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(bool)
-  def setMirrored(self, a0: bool) -> None:
+  def setMirrored(self, mirrored: bool) -> None:
     """
     Calls Qt's 'void QVideoFrame::setMirrored(bool a0)'.
 
@@ -678,11 +682,11 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    mirrored : bool
       Passed on as it is.
     """
     #  void QVideoFrame::setMirrored(bool a0)
-    self.uglySide.call('ritual_ZN11QVideoFrame11setMirroredEb', a0)
+    self.uglySide.call('ritual_ZN11QVideoFrame11setMirroredEb', mirrored)
 
   @overload(float)
   def setStreamFrameRate(self, rate: float) -> None:
@@ -916,6 +920,25 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QVideoFrame) -> None:
+    """
+    Calls Qt's 'void QVideoFrame::swap(QVideoFrame &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#swap
+
+    Parameters
+    ----------
+
+    other : QVideoFrame
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QVideoFrame::swap(QVideoFrame &other)
+    self.uglySide.call(
+        'ritual_ZN11QVideoFrame4swapERS_', self._addressOf(other),
+    )
+
   @overload(MapMode)
   def map(self, mode: MapMode) -> bool:
     """
@@ -994,14 +1017,3 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
         "*QVideoFrame::bits(int plane) const': gives 'unsigned char', which "
         "has no cute class yet. Qt's 'uchar *QVideoFrame::bits(int plane)': "
         "takes or gives a type that cannot be passed yet: uchar *.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QVideoFrame::swap(QVideoFrame &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVideoFrame.swap' has no cute function yet. Qt's 'void "
-        "QVideoFrame::swap(QVideoFrame &other)': takes a type Python has no "
-        "way to hand over yet.")

@@ -16,7 +16,7 @@ from ..occult import Rituals
 from . import QPaintDevice, QWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QRect
   from . import QExposeEvent, QPaintDeviceWindowPrivate, QPaintEngine
@@ -27,6 +27,7 @@ else:
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QExposeEvent = WAIT['QExposeEvent']
+  QPaintDeviceWindowPrivate = WAIT['QPaintDeviceWindowPrivate']
   QPaintEvent = WAIT['QPaintEvent']
   QRect = WAIT['QRect']
   QRegion = WAIT['QRegion']
@@ -51,9 +52,8 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
 
   Every function of Qt's QPaintDeviceWindow that has a ritual and that Python
   can call so far, 9 names in all: 'metaObject', 'tr', 'd_func', 'update',
-  'exposeEvent', 'paintEvent', 'metric', 'event', 'paintEngine'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'exposeEvent', 'paintEvent', 'metric', 'event', 'paintEngine'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   - Qt's 'const QPaintDeviceWindowPrivate *QPaintDeviceWindow::d_func()
     const': takes in Python what 'QPaintDeviceWindowPrivate
     *QPaintDeviceWindow::d_func()' takes.
-  - Qt's 'QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate
-    &dd, QWindow *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +85,6 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   - Qt tells when it has removed the C++ QPaintDeviceWindow. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPaintDeviceWindow that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,17 +244,39 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QPaintDeviceWindowPrivate, QWindow)
+  @overload(QPaintDeviceWindowPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QPaintDeviceWindowPrivate,
+      parent: Optional[QWindow],
+  ) -> None:
     """
-    Qt's 'QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate
-    &dd, QWindow *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate &dd,
+    QWindow *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaintdevicewindow.html#QPaintDeviceWindow
+
+    Parameters
+    ----------
+
+    dd : QPaintDeviceWindowPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QPaintDeviceWindow.__init__' has no cute function yet. Qt's "
-        "'QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate "
-        "&dd, QWindow *parent)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QPaintDeviceWindow::QPaintDeviceWindow(QPaintDeviceWindowPrivate &dd,
+    #      QWindow *parent)
+    self._noteCreation(QPaintDeviceWindow, lambda: Rituals.call(
+        'ritual_ZN18QPaintDeviceWindowC1ER25QPaintDeviceWindowPrivateP7QWin'
+        'dow',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +366,7 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
 
   @overload(QExposeEvent)
   @overload(NoneType)
-  def exposeEvent(self, a0: Optional[QExposeEvent]) -> None:
+  def exposeEvent(self, exposeEvent: Optional[QExposeEvent]) -> None:
     """
     Calls Qt's 'void QPaintDeviceWindow::exposeEvent(QExposeEvent *a0)'.
 
@@ -359,7 +376,7 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QExposeEvent]
+    exposeEvent : Optional[QExposeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -368,7 +385,7 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN18QPaintDeviceWindow11exposeEventEP12QExposeEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(exposeEvent))
 
   @overload(QPaintEvent)
   @overload(NoneType)

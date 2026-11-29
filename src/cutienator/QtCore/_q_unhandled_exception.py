@@ -35,8 +35,8 @@ class QUnhandledException(QException):
   -----------
 
   Every function of Qt's QUnhandledException that has a ritual and that
-  Python can call so far, 2 names in all: 'raise_', 'clone'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'swap', 'raise_', 'clone'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,6 @@ class QUnhandledException(QException):
     for it.
   - Qt's 'QUnhandledException::QUnhandledException(QUnhandledException
     &&other)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QUnhandledException::swap(QUnhandledException &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QUnhandledException
     &QUnhandledException::operator=(QUnhandledException &&other)':
     assignment: Python binds a name and has no operator for it.
@@ -72,8 +70,8 @@ class QUnhandledException(QException):
   - A function giving a QUnhandledException back gives a copy the ritual made
     for Python, in a new cute QUnhandledException.
   - Each name of Qt's QUnhandledException that has no cute function yet,
-    'exception', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'exception', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +179,25 @@ class QUnhandledException(QException):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QUnhandledException) -> None:
+    """
+    Calls Qt's 'void QUnhandledException::swap(QUnhandledException &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qunhandledexception.html#swap
+
+    Parameters
+    ----------
+
+    other : QUnhandledException
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QUnhandledException::swap(QUnhandledException &other)
+    self.uglySide.call(
+        'ritual_ZN19QUnhandledException4swapERS_', self._addressOf(other),
+    )
+
   def raise_(self) -> None:
     """
     Calls Qt's 'void QUnhandledException::raise() const'.
@@ -200,14 +217,3 @@ class QUnhandledException(QException):
         "'QUnhandledException.exception' has no cute function yet. Qt's "
         "'std::exception_ptr QUnhandledException::exception() const': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QUnhandledException::swap(QUnhandledException &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUnhandledException.swap' has no cute function yet. Qt's 'void "
-        "QUnhandledException::swap(QUnhandledException &other)': takes a "
-        "type Python has no way to hand over yet.")

@@ -20,12 +20,13 @@ from ..QtCore import Qt, QList, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QDataStream, QRect, QSize
   from . import QIconEngine, QPainter, QPixmap, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QIconEngine = WAIT['QIconEngine']
   QPainter = WAIT['QPainter']
   QPixmap = WAIT['QPixmap']
@@ -51,13 +52,13 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QIcon that has a ritual and that Python can call so
-  far, 23 names in all: 'pixmap', 'actualSize', 'name', 'paint', 'isNull',
-  'isDetached', 'detach', 'cacheKey', 'addPixmap', 'addFile',
+  far, 25 names in all: 'swap', 'pixmap', 'actualSize', 'name', 'paint',
+  'isNull', 'isDetached', 'detach', 'cacheKey', 'addPixmap', 'addFile',
   'availableSizes', 'setIsMask', 'isMask', 'fromTheme', 'hasThemeIcon',
   'themeSearchPaths', 'setThemeSearchPaths', 'fallbackSearchPaths',
   'setFallbackSearchPaths', 'themeName', 'setThemeName', 'fallbackThemeName',
-  'setFallbackThemeName'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  'setFallbackThemeName', '__rlshift__'. It can be made from Python, in 5
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,16 +71,12 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QIcon &QIcon::operator=(QIcon &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'void QIcon::swap(QIcon &other)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QVariant QIcon::operator QVariant() const': an operator Python has
     no name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QIcon &a1)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QIcon &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'DataPtr &QIcon::data_ptr()': gives a type Python has no way to take
-    yet.
+  - Qt's 'DataPtr &QIcon::data_ptr()': gives 'QIconPrivate *', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,9 +94,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QIcon back gives a copy the ritual made for Python,
     in a new cute QIcon.
-  - Each name of Qt's QIcon that has no cute function yet, 'data_ptr',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QIcon that has no cute function yet, 'data_ptr', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QIcon, each a class in here as in C++, and
@@ -584,6 +580,12 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIcon'
 
+  #  What C++ makes a QIcon of, unasked, where a QIcon is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QIcon is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPixmap',)
+
   #  Qt's '~QIcon()'. Naming it makes this a value class: Python owns every
   #  C++ QIcon behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN5QIconD1Ev'
@@ -1049,6 +1051,44 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QIcon &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qicon.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QIcon &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK5QIcon',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1162,6 +1202,23 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QIcon) -> None:
+    """
+    Calls Qt's 'void QIcon::swap(QIcon &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qicon.html#swap
+
+    Parameters
+    ----------
+
+    other : QIcon
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QIcon::swap(QIcon &other)
+    self.uglySide.call('ritual_ZN5QIcon4swapERS_', self._addressOf(other))
 
   @overload(QPainter, QRect)
   @overload(NoneType, QRect)
@@ -1374,20 +1431,10 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QIcon::data_ptr()': gives a type Python has no way to take
-    yet.
+    Qt's 'DataPtr &QIcon::data_ptr()': gives 'QIconPrivate *', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QIcon.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QIcon::data_ptr()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QIcon::swap(QIcon &other)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QIcon.swap' has no cute function yet. Qt's 'void "
-        "QIcon::swap(QIcon &other)': takes a type Python has no way to hand "
-        "over yet.")
+        "&QIcon::data_ptr()': gives 'QIconPrivate *', which has no cute "
+        "class yet.")

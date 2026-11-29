@@ -372,7 +372,7 @@ class QChronoTimer(QObject):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QChronoTimer::timerEvent(QTimerEvent *a0)'.
 
@@ -381,7 +381,7 @@ class QChronoTimer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -389,7 +389,7 @@ class QChronoTimer(QObject):
     ritual = 'ritual_ZN12QChronoTimer10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QChronoTimer10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   def d_func(self) -> Optional[QTimerPrivate]:
     """

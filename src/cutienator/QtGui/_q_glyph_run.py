@@ -43,7 +43,7 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGlyphRun that has a ritual and that Python can call
-  so far, 24 names in all: 'rawFont', 'setRawFont', 'positions',
+  so far, 25 names in all: 'swap', 'rawFont', 'setRawFont', 'positions',
   'setPositions', 'clear', '__eq__', '__ne__', 'setOverline', 'overline',
   'setUnderline', 'underline', 'setStrikeOut', 'strikeOut', 'setRightToLeft',
   'isRightToLeft', 'setFlag', 'setFlags', 'flags', 'setBoundingRect',
@@ -59,19 +59,17 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGlyphRun::~QGlyphRun()': the destructor: Python removes its C++
     QGlyphRun by it, and has no other use for it.
-  - Qt's 'void QGlyphRun::swap(QGlyphRun &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
     QPointF *glyphPositionArray, int size)': names 'quint32', which has no
     cute class yet.
   - Qt's 'QList<quint32> QGlyphRun::glyphIndexes() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QGlyphRun::setGlyphIndexes(const QList<quint32>
-    &glyphIndexes)': takes a type Python has no way to hand over yet.
+    &glyphIndexes)': names 'QList<quint32>', which has no cute class yet.
   - Qt's 'QList<qsizetype> QGlyphRun::stringIndexes() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QGlyphRun::setStringIndexes(const QList<qsizetype>
-    &stringIndexes)': takes a type Python has no way to hand over yet.
+    &stringIndexes)': names 'QList<qsizetype>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -91,8 +89,8 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QGlyphRun.
   - Each name of Qt's QGlyphRun that has no cute function yet,
     'glyphIndexes', 'setGlyphIndexes', 'setRawData', 'setStringIndexes',
-    'stringIndexes', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'stringIndexes', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QGlyphRun, each a class in here as in C++,
@@ -580,6 +578,25 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QGlyphRun) -> None:
+    """
+    Calls Qt's 'void QGlyphRun::swap(QGlyphRun &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#swap
+
+    Parameters
+    ----------
+
+    other : QGlyphRun
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGlyphRun::swap(QGlyphRun &other)
+    self.uglySide.call(
+        'ritual_ZN9QGlyphRun4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QGlyphRun::clear()'.
@@ -613,12 +630,12 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   def setGlyphIndexes(*__, **_) -> Never:
     """
     Qt's 'void QGlyphRun::setGlyphIndexes(const QList<quint32>
-    &glyphIndexes)': takes a type Python has no way to hand over yet.
+    &glyphIndexes)': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGlyphRun.setGlyphIndexes' has no cute function yet. Qt's 'void "
         "QGlyphRun::setGlyphIndexes(const QList<quint32> &glyphIndexes)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def setRawData(*__, **_) -> Never:
@@ -637,12 +654,13 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   def setStringIndexes(*__, **_) -> Never:
     """
     Qt's 'void QGlyphRun::setStringIndexes(const QList<qsizetype>
-    &stringIndexes)': takes a type Python has no way to hand over yet.
+    &stringIndexes)': names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGlyphRun.setStringIndexes' has no cute function yet. Qt's 'void "
         "QGlyphRun::setStringIndexes(const QList<qsizetype> "
-        "&stringIndexes)': takes a type Python has no way to hand over yet.")
+        "&stringIndexes)': names 'QList<qsizetype>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def stringIndexes(*__, **_) -> Never:
@@ -654,17 +672,6 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
         "'QGlyphRun.stringIndexes' has no cute function yet. Qt's "
         "'QList<qsizetype> QGlyphRun::stringIndexes() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGlyphRun::swap(QGlyphRun &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.swap' has no cute function yet. Qt's 'void "
-        "QGlyphRun::swap(QGlyphRun &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QGlyphRun>': the list of QGlyphRun, which 'QList[QGlyphRun]'

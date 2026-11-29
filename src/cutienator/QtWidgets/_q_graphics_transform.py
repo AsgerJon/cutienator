@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGraphicsTransformPrivate = WAIT['QGraphicsTransformPrivate']
   QMatrix4x4 = WAIT['QMatrix4x4']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,7 +46,7 @@ class QGraphicsTransform(QObject):
 
   Every function of Qt's QGraphicsTransform that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'tr', 'applyTo', 'update',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +57,6 @@ class QGraphicsTransform(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsTransform::~QGraphicsTransform()': the destructor: Python
     never removes a C++ QGraphicsTransform.
-  - Qt's 'QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate
-    &p, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGraphicsTransformPrivate *QGraphicsTransform::d_func()
     const': takes in Python what 'QGraphicsTransformPrivate
     *QGraphicsTransform::d_func()' takes.
@@ -137,6 +136,12 @@ class QGraphicsTransform(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsTransform'
+
+  #  What C++ makes a QGraphicsTransform of, unasked, where a
+  #  QGraphicsTransform is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGraphicsTransform is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QGraphicsTransform Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -228,6 +233,40 @@ class QGraphicsTransform(QObject):
     self._noteCreation(QGraphicsTransform, lambda: Rituals.call(
         'ritual_ZN18QGraphicsTransformC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QGraphicsTransformPrivate, QObject)
+  @overload(QGraphicsTransformPrivate, NoneType)
+  def __init__(
+      self,
+      p: QGraphicsTransformPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicstransform.html#QGraphicsTransform
+
+    Parameters
+    ----------
+
+    p : QGraphicsTransformPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGraphicsTransform::QGraphicsTransform(QGraphicsTransformPrivate &p,
+    #      QObject *parent)
+    self._noteCreation(QGraphicsTransform, lambda: Rituals.call(
+        'ritual_ZN18QGraphicsTransformC1ER25QGraphicsTransformPrivateP7QObj'
+        'ect',
+        self._addressOf(p), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

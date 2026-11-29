@@ -133,6 +133,12 @@ class QQuickFontValueType(QFont):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontValueType'
 
+  #  What C++ makes a QQuickFontValueType of, unasked, where a
+  #  QQuickFontValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickFontValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFont',)
+
   #  Qt's '~QQuickFontValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickFontValueType behind a cute one, and removes
   #  it by this ritual.
@@ -424,7 +430,7 @@ class QQuickFontValueType(QFont):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFamily(self, a0: str) -> None:
+  def setFamily(self, family: str) -> None:
     """
     Calls Qt's 'void QQuickFontValueType::setFamily(const QString &a0)'.
 
@@ -433,16 +439,16 @@ class QQuickFontValueType(QFont):
     Parameters
     ----------
 
-    a0 : str
+    family : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickFontValueType::setFamily(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickFontValueType9setFamilyERK7QString', a0,
+        'ritual_ZN19QQuickFontValueType9setFamilyERK7QString', family,
     )
 
   @overload(str)
-  def setStyleName(self, a0: str) -> None:
+  def setStyleName(self, style: str) -> None:
     """
     Calls Qt's 'void QQuickFontValueType::setStyleName(const QString &a0)'.
 
@@ -452,12 +458,12 @@ class QQuickFontValueType(QFont):
     Parameters
     ----------
 
-    a0 : str
+    style : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickFontValueType::setStyleName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickFontValueType12setStyleNameERK7QString', a0,
+        'ritual_ZN19QQuickFontValueType12setStyleNameERK7QString', style,
     )
 
   @overload(bool)
@@ -477,7 +483,7 @@ class QQuickFontValueType(QFont):
     self.uglySide.call('ritual_ZN19QQuickFontValueType7setBoldEb', b)
 
   @overload(int)
-  def setWeight(self, a0: int) -> None:
+  def setWeight(self, w: int) -> None:
     """
     Calls Qt's 'void QQuickFontValueType::setWeight(int a0)'.
 
@@ -486,11 +492,11 @@ class QQuickFontValueType(QFont):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  void QQuickFontValueType::setWeight(int a0)
-    self.uglySide.call('ritual_ZN19QQuickFontValueType9setWeightEi', a0)
+    self.uglySide.call('ritual_ZN19QQuickFontValueType9setWeightEi', w)
 
   @overload(bool)
   def setItalic(self, b: bool) -> None:
@@ -598,7 +604,7 @@ class QQuickFontValueType(QFont):
     )
 
   @overload(QQuickFontEnums.Capitalization)
-  def setCapitalization(self, a0: QQuickFontEnums.Capitalization) -> None:
+  def setCapitalization(self, c: QQuickFontEnums.Capitalization) -> None:
     """
     Calls Qt's 'void
     QQuickFontValueType::setCapitalization(QQuickFontEnums::Capitalization
@@ -610,7 +616,7 @@ class QQuickFontValueType(QFont):
     Parameters
     ----------
 
-    a0 : QQuickFontEnums.Capitalization
+    c : QQuickFontEnums.Capitalization
       Passed on as its number.
     """
     #  void QQuickFontValueType::setCapitalization(QQuickFontEnums::
@@ -618,7 +624,7 @@ class QQuickFontValueType(QFont):
     self.uglySide.call(
         'ritual_ZN19QQuickFontValueType17setCapitalizationEN15QQuickFontEnu'
         'ms14CapitalizationE',
-        a0.value,
+        c.value,
     )
 
   @overload(float)
@@ -662,7 +668,7 @@ class QQuickFontValueType(QFont):
   @overload(QQuickFontEnums.HintingPreference)
   def setHintingPreference(
       self,
-      a0: QQuickFontEnums.HintingPreference,
+      hintingPreference: QQuickFontEnums.HintingPreference,
   ) -> None:
     """
     Calls Qt's 'void
@@ -675,7 +681,7 @@ class QQuickFontValueType(QFont):
     Parameters
     ----------
 
-    a0 : QQuickFontEnums.HintingPreference
+    hintingPreference : QQuickFontEnums.HintingPreference
       Passed on as its number.
     """
     #  void QQuickFontValueType::setHintingPreference(QQuickFontEnums::
@@ -683,7 +689,7 @@ class QQuickFontValueType(QFont):
     self.uglySide.call(
         'ritual_ZN19QQuickFontValueType20setHintingPreferenceEN15QQuickFont'
         'Enums17HintingPreferenceE',
-        a0.value,
+        hintingPreference.value,
     )
 
   @overload(bool)

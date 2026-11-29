@@ -16,14 +16,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtGui import QRhiRenderPassDescriptor, QRhiShaderResourceBindings
   from ..QtGui import QRhiTexture, QRhiTextureRenderTarget
-  from . import QSSGShadowMapEntry
+  from . import QSSGRenderContextInterface, QSSGShadowMapEntry
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
 
 
 class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
@@ -38,19 +44,17 @@ class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
   Python can call so far, 8 names in all: 'releaseCachedResources',
   'shadowMapEntry', 'layerRenderTarget', 'layerRenderPassDescriptor',
   'shadowMapAtlasTexture', 'shadowMapBlueNoiseTexture',
-  'shadowMapEntryCount', 'shadowClearSrb'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'shadowMapEntryCount', 'shadowClearSrb'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderShadowMap::QSSGRenderShadowMap(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QSSGRenderShadowMap::~QSSGRenderShadowMap()': the destructor:
     Python never removes a C++ QSSGRenderShadowMap.
   - Qt's 'void QSSGRenderShadowMap::addShadowMaps(const QSSGShaderLightList
-    &renderableLights)': takes a type Python has no way to hand over yet.
+    &renderableLights)': names 'QSSGShaderLightList', which has no cute class
+    yet.
   - Qt's 'QSSGShadowMapEntry *QSSGRenderShadowMap::addShadowMap(quint32
     lightIdx, QSize size, QVector<QSSGShadowMapEntry::AtlasEntry>
     atlasEntries, quint32 csmNumSplits, QRhiTexture::Format format, bool
@@ -74,7 +78,7 @@ class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderShadowMap.
   - Each name of Qt's QSSGRenderShadowMap that has no cute function yet,
-    '__init__', 'addShadowMap', 'addShadowMaps', holds a function that raises
+    'addShadowMap', 'addShadowMaps', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -185,18 +189,30 @@ class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderContextInterface)
+  def __init__(self, inContext: QSSGRenderContextInterface) -> None:
     """
-    Qt's 'QSSGRenderShadowMap::QSSGRenderShadowMap(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRenderShadowMap::QSSGRenderShadowMap(const
+    QSSGRenderContextInterface &inContext)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendershadowmap.html#QSSGRenderShadowMap
+
+    Parameters
+    ----------
+
+    inContext : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGRenderShadowMap.__init__' has no cute function yet. Qt's "
-        "'QSSGRenderShadowMap::QSSGRenderShadowMap(const "
-        "QSSGRenderContextInterface &inContext)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QSSGRenderShadowMap::QSSGRenderShadowMap(const
+    #      QSSGRenderContextInterface &inContext)
+    self._noteCreation(QSSGRenderShadowMap, lambda: Rituals.call(
+        'ritual_ZN19QSSGRenderShadowMapC1ERK26QSSGRenderContextInterface',
+        self._addressOf(inContext),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,10 +375,11 @@ class QSSGRenderShadowMap(CuteMixin, metaclass=MetaCute):
   def addShadowMaps(*__, **_) -> Never:
     """
     Qt's 'void QSSGRenderShadowMap::addShadowMaps(const QSSGShaderLightList
-    &renderableLights)': takes a type Python has no way to hand over yet.
+    &renderableLights)': names 'QSSGShaderLightList', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderShadowMap.addShadowMaps' has no cute function yet. Qt's "
         "'void QSSGRenderShadowMap::addShadowMaps(const QSSGShaderLightList "
-        "&renderableLights)': takes a type Python has no way to hand over "
-        "yet.")
+        "&renderableLights)': names 'QSSGShaderLightList', which has no "
+        "cute class yet.")

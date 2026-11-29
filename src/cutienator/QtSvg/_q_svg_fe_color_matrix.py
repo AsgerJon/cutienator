@@ -59,8 +59,8 @@ class QSvgFeColorMatrix(QSvgFeFilterPrimitive):
 
   - Qt's 'QSvgFeColorMatrix::QSvgFeColorMatrix(QSvgNode *parent, const
     QString &input, const QString &result, const QSvgRectF &rect,
-    ColorShiftType type, const Matrix &matrix)': takes a type Python has no
-    way to hand over yet.
+    ColorShiftType type, const Matrix &matrix)': names
+    'QSvgFeColorMatrix::Matrix', which has no cute class yet.
   - Qt's 'QSvgFeColorMatrix::~QSvgFeColorMatrix()': the destructor: Python
     never removes a C++ QSvgFeColorMatrix.
   - Qt's 'Matrix QSvgFeColorMatrix::matrix() const': gives a type Python has
@@ -238,15 +238,15 @@ class QSvgFeColorMatrix(QSvgFeFilterPrimitive):
     """
     Qt's 'QSvgFeColorMatrix::QSvgFeColorMatrix(QSvgNode *parent, const
     QString &input, const QString &result, const QSvgRectF &rect,
-    ColorShiftType type, const Matrix &matrix)': takes a type Python has no
-    way to hand over yet.
+    ColorShiftType type, const Matrix &matrix)': names
+    'QSvgFeColorMatrix::Matrix', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgFeColorMatrix.__init__' has no cute function yet. Qt's "
         "'QSvgFeColorMatrix::QSvgFeColorMatrix(QSvgNode *parent, const "
         "QString &input, const QString &result, const QSvgRectF &rect, "
-        "ColorShiftType type, const Matrix &matrix)': takes a type Python "
-        "has no way to hand over yet.")
+        "ColorShiftType type, const Matrix &matrix)': names "
+        "'QSvgFeColorMatrix::Matrix', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

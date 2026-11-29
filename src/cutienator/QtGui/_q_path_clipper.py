@@ -53,9 +53,11 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal y,
-    ClipperMode mode)': takes a type Python has no way to hand over yet.
+    ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', whose
+    class cannot be named here.
   - Qt's 'bool QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)':
-    takes a type Python has no way to hand over yet.
+    names the enum 'QPathClipper::ClipperMode', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -293,21 +295,24 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
   def doClip(*__, **_) -> Never:
     """
     Qt's 'bool QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)':
-    takes a type Python has no way to hand over yet.
+    names the enum 'QPathClipper::ClipperMode', whose class cannot be named
+    here.
     """
     raise NotImplementedError(
         "'QPathClipper.doClip' has no cute function yet. Qt's 'bool "
-        "QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)': takes "
-        "a type Python has no way to hand over yet.")
+        "QPathClipper::doClip(QWingedEdge &list, ClipperMode mode)': names "
+        "the enum 'QPathClipper::ClipperMode', whose class cannot be named "
+        "here.")
 
   @staticmethod
   def handleCrossingEdges(*__, **_) -> Never:
     """
     Qt's 'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal y,
-    ClipperMode mode)': takes a type Python has no way to hand over yet.
+    ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', whose
+    class cannot be named here.
     """
     raise NotImplementedError(
         "'QPathClipper.handleCrossingEdges' has no cute function yet. Qt's "
         "'bool QPathClipper::handleCrossingEdges(QWingedEdge &list, qreal "
-        "y, ClipperMode mode)': takes a type Python has no way to hand over "
-        "yet.")
+        "y, ClipperMode mode)': names the enum 'QPathClipper::ClipperMode', "
+        "whose class cannot be named here.")

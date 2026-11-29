@@ -53,8 +53,8 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QGeoCameraTiles::~QGeoCameraTiles()': the destructor: Python never
     removes a C++ QGeoCameraTiles.
-  - Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives a
-    type Python has no way to take yet.
+  - Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives
+    'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -357,10 +357,10 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def createTiles(*__, **_) -> Never:
     """
-    Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives a
-    type Python has no way to take yet.
+    Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives
+    'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoCameraTiles.createTiles' has no cute function yet. Qt's "
         "'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives "
-        "a type Python has no way to take yet.")
+        "'QSet<QGeoTileSpec>', which has no cute class yet.")

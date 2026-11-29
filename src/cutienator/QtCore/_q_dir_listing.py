@@ -31,7 +31,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDirListing that has a ritual and that Python can
-  call so far, 7 names in all: 'iteratorPath', 'iteratorFlags',
+  call so far, 8 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
   'nameFilters', 'end', 'cend', 'constEnd', 'next'. It can be made from
   Python, in 2 ways; see '__init__'.
 
@@ -42,8 +42,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QDirListing &QDirListing::operator=(QDirListing &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QDirListing::swap(QDirListing &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QDirListing::~QDirListing()': the destructor: Python never removes
     a C++ QDirListing.
   - Qt's 'const_iterator QDirListing::begin() const': gives a type Python has
@@ -70,7 +68,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDirListing.
   - Each name of Qt's QDirListing that has no cute function yet, 'begin',
-    'cbegin', 'constBegin', 'swap', holds a function that raises
+    'cbegin', 'constBegin', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -989,7 +987,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(DirEntry)
-  def next(a0: DirEntry) -> DirEntry:
+  def next(dirEntry: DirEntry) -> DirEntry:
     """
     Calls Qt's 'DirEntry QDirListing::next(DirEntry a0)'.
 
@@ -998,7 +996,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : DirEntry
+    dirEntry : DirEntry
       Passed on as a value: Qt reads the C++ QDirListing::DirEntry, which
       stays Python's own.
 
@@ -1011,7 +1009,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     """
     #  DirEntry QDirListing::next(DirEntry a0)
     address = Rituals.call(
-        'ritual_ZN11QDirListing4nextENS_8DirEntryE', CuteMixin._valueOf(a0),
+        'ritual_ZN11QDirListing4nextENS_8DirEntryE',
+        CuteMixin._valueOf(dirEntry),
     )
     return QDirListing.DirEntry._cuteOwning(address)
 
@@ -1237,6 +1236,25 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDirListing) -> None:
+    """
+    Calls Qt's 'void QDirListing::swap(QDirListing &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#swap
+
+    Parameters
+    ----------
+
+    other : QDirListing
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDirListing::swap(QDirListing &other)
+    self.uglySide.call(
+        'ritual_ZN11QDirListing4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def begin(*__, **_) -> Never:
     """
@@ -1269,14 +1287,3 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         "'QDirListing.constBegin' has no cute function yet. Qt's "
         "'const_iterator QDirListing::constBegin() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDirListing::swap(QDirListing &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDirListing.swap' has no cute function yet. Qt's 'void "
-        "QDirListing::swap(QDirListing &other)': takes a type Python has no "
-        "way to hand over yet.")

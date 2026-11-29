@@ -7,6 +7,7 @@ QInputDialog binding of the Qt C++
 #  QtWidgets/qinputdialog.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import Qt, QObject, QStringList
 from . import QDialog, QLineEdit, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QSize
 
@@ -39,7 +40,7 @@ class QInputDialog(QDialog):
   -----------
 
   Every function of Qt's QInputDialog that has a ritual and that Python can
-  call so far, 53 names in all: 'metaObject', 'tr', 'setInputMode',
+  call so far, 58 names in all: 'metaObject', 'tr', 'setInputMode',
   'inputMode', 'setLabelText', 'labelText', 'setOption', 'testOption',
   'setOptions', 'options', 'setTextValue', 'textValue', 'setTextEchoMode',
   'textEchoMode', 'setComboBoxEditable', 'isComboBoxEditable',
@@ -49,7 +50,8 @@ class QInputDialog(QDialog):
   'setDoubleMinimum', 'doubleMinimum', 'setDoubleMaximum', 'doubleMaximum',
   'setDoubleRange', 'setDoubleDecimals', 'doubleDecimals', 'setOkButtonText',
   'okButtonText', 'setCancelButtonText', 'cancelButtonText', 'open',
-  'minimumSizeHint', 'sizeHint', 'setVisible', 'setDoubleStep', 'doubleStep',
+  'minimumSizeHint', 'sizeHint', 'setVisible', 'getText', 'getMultiLineText',
+  'getItem', 'getInt', 'getDouble', 'setDoubleStep', 'doubleStep',
   'textValueChanged', 'textValueSelected', 'intValueChanged',
   'intValueSelected', 'doubleValueChanged', 'doubleValueSelected', 'done'. It
   can be made from Python, in 1 way; see '__init__'.
@@ -67,25 +69,6 @@ class QInputDialog(QDialog):
     'QInputDialogPrivate', which has no cute class yet.
   - Qt's 'QInputDialog::~QInputDialog()': the destructor: Python never
     removes a C++ QInputDialog.
-  - Qt's 'QString QInputDialog::getText(QWidget *parent, const QString
-    &title, const QString &label, QLineEdit::EchoMode echo, const QString
-    &text, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
-    inputMethodHints)': takes a number to change where it is.
-  - Qt's 'QString QInputDialog::getMultiLineText(QWidget *parent, const
-    QString &title, const QString &label, const QString &text, bool *ok,
-    Qt::WindowFlags flags, Qt::InputMethodHints inputMethodHints)': takes a
-    number to change where it is.
-  - Qt's 'QString QInputDialog::getItem(QWidget *parent, const QString
-    &title, const QString &label, const QStringList &items, int current, bool
-    editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
-    inputMethodHints)': takes a number to change where it is.
-  - Qt's 'int QInputDialog::getInt(QWidget *parent, const QString &title,
-    const QString &label, int value, int minValue, int maxValue, int step,
-    bool *ok, Qt::WindowFlags flags)': takes a number to change where it is.
-  - Qt's 'double QInputDialog::getDouble(QWidget *parent, const QString
-    &title, const QString &label, double value, double minValue, double
-    maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double step)':
-    takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -106,9 +89,6 @@ class QInputDialog(QDialog):
   - Qt tells when it has removed the C++ QInputDialog. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QInputDialog that has no cute function yet,
-    'getDouble', 'getInt', 'getItem', 'getMultiLineText', 'getText', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QInputDialog, each a class in here as in C++,
@@ -184,6 +164,409 @@ class QInputDialog(QDialog):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(QWidget, str, str)
+  @overload(NoneType, str, str)
+  @overload(QWidget, str, str, QLineEdit.EchoMode)
+  @overload(NoneType, str, str, QLineEdit.EchoMode)
+  @overload(QWidget, str, str, QLineEdit.EchoMode, str)
+  @overload(NoneType, str, str, QLineEdit.EchoMode, str)
+  @overload(QWidget, str, str, QLineEdit.EchoMode, str, Qt.WindowFlags)
+  @overload(NoneType, str, str, QLineEdit.EchoMode, str, Qt.WindowFlags)
+  @overload(
+      QWidget, str, str, QLineEdit.EchoMode, str, Qt.WindowFlags,
+      Qt.InputMethodHints,
+  )
+  @overload(
+      NoneType, str, str, QLineEdit.EchoMode, str, Qt.WindowFlags,
+      Qt.InputMethodHints,
+  )
+  def getText(
+      parent: Optional[QWidget],
+      title: str,
+      label: str,
+      echo: QLineEdit.EchoMode = QLineEdit.EchoMode.Normal,
+      text: str = '',
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+      inputMethodHints: Qt.InputMethodHints = Qt.InputMethodHints.ImhNone,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QInputDialog::getText(QWidget *parent, const QString
+    &title, const QString &label, QLineEdit::EchoMode echo, const QString
+    &text, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
+    inputMethodHints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#getText
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    echo : QLineEdit.EchoMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      QLineEdit.EchoMode.Normal.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+
+    inputMethodHints : Qt.InputMethodHints
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.InputMethodHints.ImhNone.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QInputDialog::getText(QWidget *parent, const QString &title,
+    #      const QString &label, QLineEdit::EchoMode echo, const QString
+    #      &text, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
+    #      inputMethodHints)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QInputDialog7getTextEP7QWidgetRK7QStringS4_N9QLineEdit8'
+        'EchoModeES4_Pb6QFlagsIN2Qt10WindowTypeEES8_INS9_15InputMethodHintE'
+        'E',
+        CuteMixin._addressOf(parent), title, label, echo.value, text,
+        ctypes.addressof(ok), flags.value, inputMethodHints.value,
+    )
+    return given, ok.value
+
+  @staticmethod
+  @overload(QWidget, str, str)
+  @overload(NoneType, str, str)
+  @overload(QWidget, str, str, str)
+  @overload(NoneType, str, str, str)
+  @overload(QWidget, str, str, str, Qt.WindowFlags)
+  @overload(NoneType, str, str, str, Qt.WindowFlags)
+  @overload(QWidget, str, str, str, Qt.WindowFlags, Qt.InputMethodHints)
+  @overload(NoneType, str, str, str, Qt.WindowFlags, Qt.InputMethodHints)
+  def getMultiLineText(
+      parent: Optional[QWidget],
+      title: str,
+      label: str,
+      text: str = '',
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+      inputMethodHints: Qt.InputMethodHints = Qt.InputMethodHints.ImhNone,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QInputDialog::getMultiLineText(QWidget *parent, const
+    QString &title, const QString &label, const QString &text, bool *ok,
+    Qt::WindowFlags flags, Qt::InputMethodHints inputMethodHints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#getMultiLineText
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+
+    inputMethodHints : Qt.InputMethodHints
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.InputMethodHints.ImhNone.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QInputDialog::getMultiLineText(QWidget *parent, const QString
+    #      &title, const QString &label, const QString &text, bool *ok,
+    #      Qt::WindowFlags flags, Qt::InputMethodHints inputMethodHints)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QInputDialog16getMultiLineTextEP7QWidgetRK7QStringS4_S4'
+        '_Pb6QFlagsIN2Qt10WindowTypeEES6_INS7_15InputMethodHintEE',
+        CuteMixin._addressOf(parent), title, label, text,
+        ctypes.addressof(ok), flags.value, inputMethodHints.value,
+    )
+    return given, ok.value
+
+  @staticmethod
+  @overload(QWidget, str, str, QStringList)
+  @overload(NoneType, str, str, QStringList)
+  @overload(QWidget, str, str, QStringList, int)
+  @overload(NoneType, str, str, QStringList, int)
+  @overload(QWidget, str, str, QStringList, int, bool)
+  @overload(NoneType, str, str, QStringList, int, bool)
+  @overload(QWidget, str, str, QStringList, int, bool, Qt.WindowFlags)
+  @overload(NoneType, str, str, QStringList, int, bool, Qt.WindowFlags)
+  @overload(
+      QWidget, str, str, QStringList, int, bool, Qt.WindowFlags,
+      Qt.InputMethodHints,
+  )
+  @overload(
+      NoneType, str, str, QStringList, int, bool, Qt.WindowFlags,
+      Qt.InputMethodHints,
+  )
+  def getItem(
+      parent: Optional[QWidget],
+      title: str,
+      label: str,
+      items: QStringList,
+      current: int = 0,
+      editable: bool = True,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+      inputMethodHints: Qt.InputMethodHints = Qt.InputMethodHints.ImhNone,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QInputDialog::getItem(QWidget *parent, const QString
+    &title, const QString &label, const QStringList &items, int current, bool
+    editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
+    inputMethodHints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#getItem
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    items : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    current : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    editable : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+
+    inputMethodHints : Qt.InputMethodHints
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.InputMethodHints.ImhNone.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QInputDialog::getItem(QWidget *parent, const QString &title,
+    #      const QString &label, const QStringList &items, int current, bool
+    #      editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
+    #      inputMethodHints)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QInputDialog7getItemEP7QWidgetRK7QStringS4_RK5QListIS2_'
+        'EibPb6QFlagsIN2Qt10WindowTypeEESA_INSB_15InputMethodHintEE',
+        CuteMixin._addressOf(parent), title, label,
+        CuteMixin._valueOf(items), current, editable, ctypes.addressof(ok),
+        flags.value, inputMethodHints.value,
+    )
+    return given, ok.value
+
+  @staticmethod
+  @overload(QWidget, str, str)
+  @overload(NoneType, str, str)
+  @overload(QWidget, str, str, int)
+  @overload(NoneType, str, str, int)
+  @overload(QWidget, str, str, int, int)
+  @overload(NoneType, str, str, int, int)
+  @overload(QWidget, str, str, int, int, int)
+  @overload(NoneType, str, str, int, int, int)
+  @overload(QWidget, str, str, int, int, int, int)
+  @overload(NoneType, str, str, int, int, int, int)
+  @overload(QWidget, str, str, int, int, int, int, Qt.WindowFlags)
+  @overload(NoneType, str, str, int, int, int, int, Qt.WindowFlags)
+  def getInt(
+      parent: Optional[QWidget],
+      title: str,
+      label: str,
+      value: int = 0,
+      minValue: int = -2147483647,
+      maxValue: int = 2147483647,
+      step: int = 1,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QInputDialog::getInt(QWidget *parent, const QString
+    &title, const QString &label, int value, int minValue, int maxValue, int
+    step, bool *ok, Qt::WindowFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#getInt
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    value : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    minValue : int
+      Passed on as it is. May be left out, as in Qt: it is then -2147483647.
+
+    maxValue : int
+      Passed on as it is. May be left out, as in Qt: it is then 2147483647.
+
+    step : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QInputDialog::getInt(QWidget *parent, const QString &title, const
+    #      QString &label, int value, int minValue, int maxValue, int step,
+    #      bool *ok, Qt::WindowFlags flags)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QInputDialog6getIntEP7QWidgetRK7QStringS4_iiiiPb6QFlags'
+        'IN2Qt10WindowTypeEE',
+        CuteMixin._addressOf(parent), title, label, value, minValue,
+        maxValue, step, ctypes.addressof(ok), flags.value,
+    )
+    return given, ok.value
+
+  @staticmethod
+  @overload(QWidget, str, str)
+  @overload(NoneType, str, str)
+  @overload(QWidget, str, str, float)
+  @overload(NoneType, str, str, float)
+  @overload(QWidget, str, str, float, float)
+  @overload(NoneType, str, str, float, float)
+  @overload(QWidget, str, str, float, float, float)
+  @overload(NoneType, str, str, float, float, float)
+  @overload(QWidget, str, str, float, float, float, int)
+  @overload(NoneType, str, str, float, float, float, int)
+  @overload(QWidget, str, str, float, float, float, int, Qt.WindowFlags)
+  @overload(NoneType, str, str, float, float, float, int, Qt.WindowFlags)
+  @overload(
+      QWidget, str, str, float, float, float, int, Qt.WindowFlags, float,
+  )
+  @overload(
+      NoneType, str, str, float, float, float, int, Qt.WindowFlags, float,
+  )
+  def getDouble(
+      parent: Optional[QWidget],
+      title: str,
+      label: str,
+      value: float = 0.0,
+      minValue: float = -2147483647.0,
+      maxValue: float = 2147483647.0,
+      decimals: int = 1,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+      step: float = 1.0,
+  ) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QInputDialog::getDouble(QWidget *parent, const QString
+    &title, const QString &label, double value, double minValue, double
+    maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double step)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputdialog.html#getDouble
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    title : str
+      Passed on as it is: a QString is made of it for the call.
+
+    label : str
+      Passed on as it is: a QString is made of it for the call.
+
+    value : float
+      Passed on as it is. May be left out, as in Qt: it is then 0.0.
+
+    minValue : float
+      Passed on as it is. May be left out, as in Qt: it is then
+      -2147483647.0.
+
+    maxValue : float
+      Passed on as it is. May be left out, as in Qt: it is then 2147483647.0.
+
+    decimals : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+
+    step : float
+      Passed on as it is. May be left out, as in Qt: it is then 1.0.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QInputDialog::getDouble(QWidget *parent, const QString &title,
+    #      const QString &label, double value, double minValue, double
+    #      maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double
+    #      step)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN12QInputDialog9getDoubleEP7QWidgetRK7QStringS4_dddiPb6QFl'
+        'agsIN2Qt10WindowTypeEEd',
+        CuteMixin._addressOf(parent), title, label, value, minValue,
+        maxValue, decimals, ctypes.addressof(ok), flags.value, step,
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +574,12 @@ class QInputDialog(QDialog):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInputDialog'
+
+  #  What C++ makes a QInputDialog of, unasked, where a QInputDialog is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QInputDialog is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
 
   #  A C++ QInputDialog Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1133,77 +1522,3 @@ class QInputDialog(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QInputDialog4doneEi'
     self.uglySide.call(ritual, result)
-
-  @staticmethod
-  def getDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QInputDialog::getDouble(QWidget *parent, const QString
-    &title, const QString &label, double value, double minValue, double
-    maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double step)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QInputDialog.getDouble' has no cute function yet. Qt's 'double "
-        "QInputDialog::getDouble(QWidget *parent, const QString &title, "
-        "const QString &label, double value, double minValue, double "
-        "maxValue, int decimals, bool *ok, Qt::WindowFlags flags, double "
-        "step)': takes a number to change where it is.")
-
-  @staticmethod
-  def getInt(*__, **_) -> Never:
-    """
-    Qt's 'int QInputDialog::getInt(QWidget *parent, const QString &title,
-    const QString &label, int value, int minValue, int maxValue, int step,
-    bool *ok, Qt::WindowFlags flags)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QInputDialog.getInt' has no cute function yet. Qt's 'int "
-        "QInputDialog::getInt(QWidget *parent, const QString &title, const "
-        "QString &label, int value, int minValue, int maxValue, int step, "
-        "bool *ok, Qt::WindowFlags flags)': takes a number to change where "
-        "it is.")
-
-  @staticmethod
-  def getItem(*__, **_) -> Never:
-    """
-    Qt's 'QString QInputDialog::getItem(QWidget *parent, const QString
-    &title, const QString &label, const QStringList &items, int current, bool
-    editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
-    inputMethodHints)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QInputDialog.getItem' has no cute function yet. Qt's 'QString "
-        "QInputDialog::getItem(QWidget *parent, const QString &title, const "
-        "QString &label, const QStringList &items, int current, bool "
-        "editable, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints "
-        "inputMethodHints)': takes a number to change where it is.")
-
-  @staticmethod
-  def getMultiLineText(*__, **_) -> Never:
-    """
-    Qt's 'QString QInputDialog::getMultiLineText(QWidget *parent, const
-    QString &title, const QString &label, const QString &text, bool *ok,
-    Qt::WindowFlags flags, Qt::InputMethodHints inputMethodHints)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QInputDialog.getMultiLineText' has no cute function yet. Qt's "
-        "'QString QInputDialog::getMultiLineText(QWidget *parent, const "
-        "QString &title, const QString &label, const QString &text, bool "
-        "*ok, Qt::WindowFlags flags, Qt::InputMethodHints "
-        "inputMethodHints)': takes a number to change where it is.")
-
-  @staticmethod
-  def getText(*__, **_) -> Never:
-    """
-    Qt's 'QString QInputDialog::getText(QWidget *parent, const QString
-    &title, const QString &label, QLineEdit::EchoMode echo, const QString
-    &text, bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints
-    inputMethodHints)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QInputDialog.getText' has no cute function yet. Qt's 'QString "
-        "QInputDialog::getText(QWidget *parent, const QString &title, const "
-        "QString &label, QLineEdit::EchoMode echo, const QString &text, "
-        "bool *ok, Qt::WindowFlags flags, Qt::InputMethodHints "
-        "inputMethodHints)': takes a number to change where it is.")

@@ -52,7 +52,7 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
   'drawPrimitive', 'drawControl', 'drawComplexControl', 'subElementRect',
   'sizeFromContents', 'pixelMetric', 'styleHint', 'standardPixmap',
   'standardIcon', 'polish', 'timerEvent', 'd_func', 'refreshPalette'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +63,6 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQC2::QWindowsStyle::~QWindowsStyle()': the destructor: Python
     never removes a C++ QQC2::QWindowsStyle.
-  - Qt's 'QQC2::QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QWindowsStylePrivate *QQC2::QWindowsStyle::d_func() const':
     takes in Python what 'QWindowsStylePrivate
     *QQC2::QWindowsStyle::d_func()' takes.
@@ -144,6 +142,12 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQC2::QWindowsStyle'
+
+  #  What C++ makes a QQC2::QWindowsStyle of, unasked, where a
+  #  QQC2::QWindowsStyle is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQC2::QWindowsStyle is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQC2.QWindowsStylePrivate',)
 
   #  A C++ QQC2::QWindowsStyle Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -587,6 +591,29 @@ class QWindowsStyle(CuteMixin, metaclass=MetaCute):
     #  QQC2::QWindowsStyle::QWindowsStyle()
     self._noteCreation(QWindowsStyle, lambda: Rituals.call(
         'ritual_ZN4QQC213QWindowsStyleC1Ev',
+    ))
+
+  @overload(WAIT['QQC2.QWindowsStylePrivate'])
+  def __init__(self, dd: QQC2.QWindowsStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQC2::QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qwindowsstyle.html#QWindowsStyle
+
+    Parameters
+    ----------
+
+    dd : QQC2.QWindowsStylePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQC2::QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)
+    self._noteCreation(QWindowsStyle, lambda: Rituals.call(
+        'ritual_ZN4QQC213QWindowsStyleC1ERNS_20QWindowsStylePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

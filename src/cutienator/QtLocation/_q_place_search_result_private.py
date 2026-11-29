@@ -56,10 +56,12 @@ class QPlaceSearchResultPrivate(QSharedData):
     has no other use for it.
   - Qt's 'const QSharedDataPointer<QPlaceSearchResultPrivate>
     &QPlaceSearchResultPrivate::extract_d(const QPlaceSearchResult &other)':
-    gives a type Python has no way to take yet.
+    gives 'QSharedDataPointer<QPlaceSearchResultPrivate>', which has no cute
+    class yet.
   - Qt's 'void QPlaceSearchResultPrivate::copyIfPossible(
     QSharedDataPointer<QPlaceSearchResultPrivate> &d_ptr, const
-    QPlaceSearchResult &other)': takes a type Python has no way to hand over
+    QPlaceSearchResult &other)': names
+    'QSharedDataPointer<QPlaceSearchResultPrivate>', which has no cute class
     yet.
 
   What to expect
@@ -263,7 +265,8 @@ class QPlaceSearchResultPrivate(QSharedData):
     """
     Qt's 'void QPlaceSearchResultPrivate::copyIfPossible(
     QSharedDataPointer<QPlaceSearchResultPrivate> &d_ptr, const
-    QPlaceSearchResult &other)': takes a type Python has no way to hand over
+    QPlaceSearchResult &other)': names
+    'QSharedDataPointer<QPlaceSearchResultPrivate>', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -271,17 +274,20 @@ class QPlaceSearchResultPrivate(QSharedData):
         "yet. Qt's 'void "
         "QPlaceSearchResultPrivate::copyIfPossible(QSharedDataPointer<QPlace"
         "SearchResultPrivate> &d_ptr, const QPlaceSearchResult &other)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QSharedDataPointer<QPlaceSearchResultPrivate>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def extract_d(*__, **_) -> Never:
     """
     Qt's 'const QSharedDataPointer<QPlaceSearchResultPrivate>
     &QPlaceSearchResultPrivate::extract_d(const QPlaceSearchResult &other)':
-    gives a type Python has no way to take yet.
+    gives 'QSharedDataPointer<QPlaceSearchResultPrivate>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QPlaceSearchResultPrivate.extract_d' has no cute function yet. "
         "Qt's 'const QSharedDataPointer<QPlaceSearchResultPrivate> "
         "&QPlaceSearchResultPrivate::extract_d(const QPlaceSearchResult "
-        "&other)': gives a type Python has no way to take yet.")
+        "&other)': gives 'QSharedDataPointer<QPlaceSearchResultPrivate>', "
+        "which has no cute class yet.")

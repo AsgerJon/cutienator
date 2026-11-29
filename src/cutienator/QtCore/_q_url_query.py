@@ -40,7 +40,7 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUrlQuery that has a ritual and that Python can call
-  so far, 19 names in all: 'isEmpty', 'isDetached', 'clear', 'query',
+  so far, 20 names in all: 'swap', 'isEmpty', 'isDetached', 'clear', 'query',
   'setQuery', 'toString', 'setQueryDelimiters', 'queryValueDelimiter',
   'queryPairDelimiter', 'hasQueryItem', 'addQueryItem', 'removeQueryItem',
   'queryItemValue', 'allQueryItemValues', 'removeAllQueryItems',
@@ -60,15 +60,14 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QUrlQuery::~QUrlQuery()': the destructor: Python removes its C++
     QUrlQuery by it, and has no other use for it.
-  - Qt's 'void QUrlQuery::swap(QUrlQuery &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void QUrlQuery::setQueryItems(const QList<std::pair<QString,
-    QString>> &query)': takes a type Python has no way to hand over yet.
+    QString>> &query)': names 'QList<std::pair<QString, QString>>', which has
+    no cute class yet.
   - Qt's 'QList<std::pair<QString, QString>>
     QUrlQuery::queryItems(QUrl::ComponentFormattingOptions encoding) const':
     gives a type Python has no way to take yet.
-  - Qt's 'DataPtr &QUrlQuery::data_ptr()': gives a type Python has no way to
-    take yet.
+  - Qt's 'DataPtr &QUrlQuery::data_ptr()': gives
+    'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,7 +81,7 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   - A function giving a QUrlQuery back gives a copy the ritual made for
     Python, in a new cute QUrlQuery.
   - Each name of Qt's QUrlQuery that has no cute function yet, 'data_ptr',
-    'queryItems', 'setQueryItems', 'swap', holds a function that raises
+    'queryItems', 'setQueryItems', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -566,6 +565,25 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QUrlQuery) -> None:
+    """
+    Calls Qt's 'void QUrlQuery::swap(QUrlQuery &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurlquery.html#swap
+
+    Parameters
+    ----------
+
+    other : QUrlQuery
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QUrlQuery::swap(QUrlQuery &other)
+    self.uglySide.call(
+        'ritual_ZN9QUrlQuery4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QUrlQuery::clear()'.
@@ -636,12 +654,13 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QUrlQuery::data_ptr()': gives a type Python has no way to
-    take yet.
+    Qt's 'DataPtr &QUrlQuery::data_ptr()': gives
+    'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QUrlQuery.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QUrlQuery::data_ptr()': gives a type Python has no way to take "
+        "&QUrlQuery::data_ptr()': gives "
+        "'QSharedDataPointer<QUrlQueryPrivate>', which has no cute class "
         "yet.")
 
   @staticmethod
@@ -661,20 +680,11 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   def setQueryItems(*__, **_) -> Never:
     """
     Qt's 'void QUrlQuery::setQueryItems(const QList<std::pair<QString,
-    QString>> &query)': takes a type Python has no way to hand over yet.
+    QString>> &query)': names 'QList<std::pair<QString, QString>>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QUrlQuery.setQueryItems' has no cute function yet. Qt's 'void "
         "QUrlQuery::setQueryItems(const QList<std::pair<QString, QString>> "
-        "&query)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QUrlQuery::swap(QUrlQuery &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUrlQuery.swap' has no cute function yet. Qt's 'void "
-        "QUrlQuery::swap(QUrlQuery &other)': takes a type Python has no way "
-        "to hand over yet.")
+        "&query)': names 'QList<std::pair<QString, QString>>', which has no "
+        "cute class yet.")

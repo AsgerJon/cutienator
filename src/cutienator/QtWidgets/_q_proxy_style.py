@@ -76,8 +76,6 @@ class QProxyStyle(QCommonStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QProxyStyle::~QProxyStyle()': the destructor: Python never removes
     a C++ QProxyStyle.
-  - Qt's 'void QProxyStyle::polish(QPalette &pal)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QProxyStylePrivate *QProxyStyle::d_func() const': takes in
     Python what 'QProxyStylePrivate *QProxyStyle::d_func()' takes.
 
@@ -156,6 +154,12 @@ class QProxyStyle(QCommonStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProxyStyle'
+
+  #  What C++ makes a QProxyStyle of, unasked, where a QProxyStyle is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QProxyStyle is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QStyle', 'str',)
 
   #  A C++ QProxyStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1308,6 +1312,25 @@ class QProxyStyle(QCommonStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QProxyStyle6polishEP7QWidget'
     self.uglySide.call(ritual, self._addressOf(widget))
+
+  @overload(QPalette)
+  def polish(self, pal: QPalette) -> None:
+    """
+    Calls Qt's 'void QProxyStyle::polish(QPalette &pal)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qproxystyle.html#polish
+
+    Parameters
+    ----------
+
+    pal : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QProxyStyle::polish(QPalette &pal)
+    self.uglySide.call(
+        'ritual_ZN11QProxyStyle6polishER8QPalette', self._addressOf(pal),
+    )
 
   @overload(QApplication)
   def polish(self, app: Optional[QApplication]) -> None:

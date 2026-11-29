@@ -7,14 +7,17 @@ QtPrivate::QContainerImplHelper binding of the Qt C++
 #  QtCore/qarraydata.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
 
 class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
@@ -30,16 +33,14 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QContainerImplHelper yet. None can be made
+  Every function of Qt's QtPrivate::QContainerImplHelper that has a ritual
+  and that Python can call so far, 1 name in all: 'mid'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'CutResult QtPrivate::QContainerImplHelper::mid(qsizetype
-    originalLength, qsizetype *_position, qsizetype *_length)': takes a
-    number to change where it is.
   - Qt's 'QtPrivate::QContainerImplHelper::~QContainerImplHelper()': the
     destructor: Python removes its C++ QtPrivate::QContainerImplHelper by it,
     and has no other use for it.
@@ -56,9 +57,6 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QContainerImplHelper back gives a copy the
     ritual made for Python, in a new cute QtPrivate::QContainerImplHelper.
-  - Each name of Qt's QtPrivate::QContainerImplHelper that has no cute
-    function yet, 'mid', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QtPrivate::QContainerImplHelper, each a class
@@ -79,6 +77,41 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  def mid(originalLength: int) -> Tuple[CutResult, int, int]:
+    """
+    Calls Qt's 'CutResult QtPrivate::QContainerImplHelper::mid(qsizetype
+    originalLength, qsizetype *_position, qsizetype *_length)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcontainerimplhelper.html#mid
+
+    Parameters
+    ----------
+
+    originalLength : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[CutResult, int, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'CutResult(number)' gives.
+      Then what Qt left in '_position' and '_length'.
+    """
+    #  CutResult QtPrivate::QContainerImplHelper::mid(qsizetype
+    #      originalLength, qsizetype *_position, qsizetype *_length)
+    _position = ctypes.c_longlong()
+    _length = ctypes.c_longlong()
+    given = QContainerImplHelper.CutResult(Rituals.call(
+        'ritual_ZN9QtPrivate20QContainerImplHelper3midExPxS1_',
+        originalLength, ctypes.addressof(_position),
+        ctypes.addressof(_length),
+    ))
+    return given, _position.value, _length.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,16 +173,3 @@ class QContainerImplHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def mid(*__, **_) -> Never:
-    """
-    Qt's 'CutResult QtPrivate::QContainerImplHelper::mid(qsizetype
-    originalLength, qsizetype *_position, qsizetype *_length)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QContainerImplHelper.mid' has no cute function yet. "
-        "Qt's 'CutResult QtPrivate::QContainerImplHelper::mid(qsizetype "
-        "originalLength, qsizetype *_position, qsizetype *_length)': takes "
-        "a number to change where it is.")

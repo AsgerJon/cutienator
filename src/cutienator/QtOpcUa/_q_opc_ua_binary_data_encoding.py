@@ -18,11 +18,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray
+  from . import QOpcUaExtensionObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QOpcUaExtensionObject = WAIT['QOpcUaExtensionObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,15 +45,12 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpcUaBinaryDataEncoding that has a ritual and that
   Python can call so far, 4 names in all: 'offset', 'setOffset',
-  'truncateBufferToOffset', 'enoughData'. It can be made from Python, in 1
-  way; see '__init__'.
+  'truncateBufferToOffset', 'enoughData'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QOpcUaExtensionObject
-    &object)': takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaBinaryDataEncoding::~QOpcUaBinaryDataEncoding()': the
     destructor: Python removes its C++ QOpcUaBinaryDataEncoding by it, and
     has no other use for it.
@@ -90,6 +89,12 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaBinaryDataEncoding'
+
+  #  What C++ makes a QOpcUaBinaryDataEncoding of, unasked, where a
+  #  QOpcUaBinaryDataEncoding is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QOpcUaBinaryDataEncoding is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArray', 'QOpcUaExtensionObject',)
 
   #  Qt's '~QOpcUaBinaryDataEncoding()'. Naming it makes this a value class:
   #  Python owns every C++ QOpcUaBinaryDataEncoding behind a cute one, and
@@ -177,6 +182,30 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
         'ritual_ZN24QOpcUaBinaryDataEncodingC1EP10QByteArray',
         self._addressOf(buffer),
+    ))
+
+  @overload(QOpcUaExtensionObject)
+  def __init__(self, object: QOpcUaExtensionObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(QOpcUaExtensionObject
+    &object)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
+
+    Parameters
+    ----------
+
+    object : QOpcUaExtensionObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(
+    #      QOpcUaExtensionObject &object)
+    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
+        'ritual_ZN24QOpcUaBinaryDataEncodingC1ER21QOpcUaExtensionObject',
+        self._addressOf(object),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

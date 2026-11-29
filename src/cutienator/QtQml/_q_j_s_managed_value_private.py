@@ -58,7 +58,7 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
     *engine, const QV4::Value &value)': gives a type Python has no way to
     take yet.
   - Qt's 'QJSManagedValue QJSManagedValuePrivate::create(const QV4::Managed
-    &managed)': takes a type Python has no way to hand over yet.
+    &managed)': gives a type Python has no way to take yet.
   - Qt's 'QJSManagedValuePrivate::~QJSManagedValuePrivate()': the destructor:
     Python removes its C++ QJSManagedValuePrivate by it, and has no other use
     for it.
@@ -184,7 +184,7 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
       QJSManagedValuePrivate::create(QV4::ExecutionEngine *engine, const
       QV4::Value &value)': gives a type Python has no way to take yet.
     - Qt's 'QJSManagedValue QJSManagedValuePrivate::create(const QV4::Managed
-      &managed)': takes a type Python has no way to hand over yet.
+      &managed)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QJSManagedValuePrivate.create' has no cute function yet. Qt's "
@@ -192,5 +192,5 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
         "QJSManagedValuePrivate::create(QV4::ExecutionEngine *engine, const "
         "QV4::Value &value)': gives a type Python has no way to take yet. "
         "Qt's 'QJSManagedValue QJSManagedValuePrivate::create(const "
-        "QV4::Managed &managed)': takes a type Python has no way to hand "
-        "over yet.")
+        "QV4::Managed &managed)': gives a type Python has no way to take "
+        "yet.")

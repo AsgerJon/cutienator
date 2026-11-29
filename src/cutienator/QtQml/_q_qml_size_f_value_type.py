@@ -89,6 +89,12 @@ class QQmlSizeFValueType(QSizeF):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSizeFValueType'
 
+  #  What C++ makes a QQmlSizeFValueType of, unasked, where a
+  #  QQmlSizeFValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlSizeFValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSizeF', 'QSize',)
+
   #  Qt's '~QQmlSizeFValueType()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlSizeFValueType behind a cute one, and removes it by
   #  this ritual.
@@ -144,7 +150,7 @@ class QQmlSizeFValueType(QSizeF):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setWidth(self, a0: float) -> None:
+  def setWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QQmlSizeFValueType::setWidth(qreal a0)'.
 
@@ -153,14 +159,14 @@ class QQmlSizeFValueType(QSizeF):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQmlSizeFValueType::setWidth(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlSizeFValueType8setWidthEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlSizeFValueType8setWidthEd', w)
 
   @overload(float)
-  def setHeight(self, a0: float) -> None:
+  def setHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QQmlSizeFValueType::setHeight(qreal a0)'.
 
@@ -169,11 +175,11 @@ class QQmlSizeFValueType(QSizeF):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QQmlSizeFValueType::setHeight(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlSizeFValueType9setHeightEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlSizeFValueType9setHeightEd', h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

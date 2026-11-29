@@ -12,6 +12,7 @@ QMetaObjectPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QByteArrayView, QMetaMethod, QMetaObject
+  from . import QByteArrayView, QMetaMethod, QMetaObject, QObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,6 +32,7 @@ else:
   QByteArrayView = WAIT['QByteArrayView']
   QMetaMethod = WAIT['QMetaMethod']
   QMetaObject = WAIT['QMetaObject']
+  QObject = WAIT['QObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,10 +52,10 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObjectPrivate that has a ritual and that Python
-  can call so far, 8 names in all: 'get', 'originalClone',
+  can call so far, 9 names in all: 'get', 'originalClone',
   'indexOfEnumerator', 'signal', 'signalOffset', 'absoluteSignalCount',
-  'signalIndex', 'firstMethod'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'signalIndex', 'memberIndexes', 'firstMethod'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +65,8 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QByteArrayView
     QMetaObjectPrivate::parameterTypeNamesFromSignature(QByteArrayView
-    signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QMetaObjectPrivate::memberIndexes(const QObject *obj, const
-    QMetaMethod &member, int *signalIndex, int *methodIndex)': takes a number
-    to change where it is.
+    signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': names
+    'QVarLengthArray<QByteArrayView, 10>', which has no cute class yet.
   - Qt's 'QMetaObjectPrivate::~QMetaObjectPrivate()': the destructor: Python
     removes its C++ QMetaObjectPrivate by it, and has no other use for it.
 
@@ -97,7 +96,7 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     'checkConnectArgs', 'connect', 'decodeMethodSignature', 'disconnect',
     'disconnectHelper', 'indexOfConstructor', 'indexOfMethod',
     'indexOfMethodRelative', 'indexOfSignal', 'indexOfSignalRelative',
-    'indexOfSlot', 'indexOfSlotRelative', 'memberIndexes', 'methodMatch',
+    'indexOfSlot', 'indexOfSlotRelative', 'methodMatch',
     'normalizedSignature', 'parameterTypeNamesFromSignature', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -327,6 +326,49 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QMetaObjectPrivate11signalIndexERK11QMetaMethod',
         CuteMixin._valueOf(m),
     )
+
+  @staticmethod
+  @overload(QObject, QMetaMethod)
+  @overload(NoneType, QMetaMethod)
+  def memberIndexes(
+      obj: Optional[QObject],
+      member: QMetaMethod,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QMetaObjectPrivate::memberIndexes(const QObject *obj,
+    const QMetaMethod &member, int *signalIndex, int *methodIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectprivate.html#memberIndexes
+
+    Parameters
+    ----------
+
+    obj : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    member : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'signalIndex' and 'methodIndex', in that order.
+    """
+    #  void QMetaObjectPrivate::memberIndexes(const QObject *obj, const
+    #      QMetaMethod &member, int *signalIndex, int *methodIndex)
+    signalIndex = ctypes.c_int()
+    methodIndex = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN18QMetaObjectPrivate13memberIndexesEPK7QObjectRK11QMetaMe'
+        'thodPiS6_',
+        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._valueOf(member),
+        ctypes.addressof(signalIndex), ctypes.addressof(methodIndex),
+    )
+    return signalIndex.value, methodIndex.value
 
   @staticmethod
   @overload(QMetaObject, QByteArrayView)
@@ -664,19 +706,6 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
         "for use from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def memberIndexes(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaObjectPrivate::memberIndexes(const QObject *obj, const
-    QMetaMethod &member, int *signalIndex, int *methodIndex)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMetaObjectPrivate.memberIndexes' has no cute function yet. Qt's "
-        "'void QMetaObjectPrivate::memberIndexes(const QObject *obj, const "
-        "QMetaMethod &member, int *signalIndex, int *methodIndex)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def methodMatch(*__, **_) -> Never:
     """
     Qt's 'bool QMetaObjectPrivate::methodMatch(const QMetaObject *m, const
@@ -715,12 +744,13 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QByteArrayView
     QMetaObjectPrivate::parameterTypeNamesFromSignature(QByteArrayView
-    signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': takes a type
-    Python has no way to hand over yet.
+    signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': names
+    'QVarLengthArray<QByteArrayView, 10>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMetaObjectPrivate.parameterTypeNamesFromSignature' has no cute "
         "function yet. Qt's 'QByteArrayView "
         "QMetaObjectPrivate::parameterTypeNamesFromSignature(QByteArrayView "
-        "signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': takes "
-        "a type Python has no way to hand over yet.")
+        "signature, QVarLengthArray<QByteArrayView, 10> &typeNames)': names "
+        "'QVarLengthArray<QByteArrayView, 10>', which has no cute class yet."
+    )

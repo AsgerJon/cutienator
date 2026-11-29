@@ -12,6 +12,7 @@ QTextDocumentPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..QtCore import QObjectPrivate
 from . import QTextDocument, QTextLayout, QTextUndoCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QChar
   from . import QAbstractTextDocumentLayout, QAbstractUndoItem, QFont
@@ -65,7 +66,7 @@ class QTextDocumentPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QTextDocumentPrivate that has a ritual and that
-  Python can call so far, 76 names in all: 'q_func', 'init', 'clear',
+  Python can call so far, 77 names in all: 'q_func', 'init', 'clear',
   'setLayout', 'insert', 'insertBlock', 'move', 'remove',
   'aboutToRemoveCell', 'insertFrame', 'removeFrame', 'setCharFormat',
   'setBlockFormat', 'emitUndoAvailable', 'emitRedoAvailable', 'undoRedo',
@@ -78,13 +79,14 @@ class QTextDocumentPrivate(QObjectPrivate):
   'nextCursorPosition', 'previousCursorPosition', 'leftCursorPosition',
   'rightCursorPosition', 'changeObjectFormat', 'setModified', 'isModified',
   'defaultFont', 'setDefaultFont', 'clearUndoRedoStacks', 'split', 'unite',
-  'insert_string', 'insert_block', 'remove_string', 'insert_frame',
-  'scan_frames', 'clearFrame', 'adjustDocumentChangesAndCursors',
-  'documentChange', 'addCursor', 'removeCursor', 'frameAt', 'rootFrame',
-  'objectForIndex', 'objectForFormat', 'createObject', 'deleteObject',
-  'document', 'ensureMaximumBlockCount', 'get', 'canLayout',
-  'contentsChanged', 'compressPieceTable', 'mergeCachedResources'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'insert_string', 'insert_block', 'remove_string', 'remove_block',
+  'insert_frame', 'scan_frames', 'clearFrame',
+  'adjustDocumentChangesAndCursors', 'documentChange', 'addCursor',
+  'removeCursor', 'frameAt', 'rootFrame', 'objectForIndex',
+  'objectForFormat', 'createObject', 'deleteObject', 'document',
+  'ensureMaximumBlockCount', 'get', 'canLayout', 'contentsChanged',
+  'compressPieceTable', 'mergeCachedResources'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,30 +104,25 @@ class QTextDocumentPrivate(QObjectPrivate):
     Python has no way to take yet.
   - Qt's 'FragmentIterator QTextDocumentPrivate::end() const': gives a type
     Python has no way to take yet.
-  - Qt's 'const BlockMap &QTextDocumentPrivate::blockMap() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'const BlockMap &QTextDocumentPrivate::blockMap() const': gives
+    'QFragmentMap<QTextBlockData>', which has no cute class yet.
   - Qt's 'const FragmentMap &QTextDocumentPrivate::fragmentMap() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'BlockMap &QTextDocumentPrivate::blockMap()': gives a type Python
-    has no way to take yet.
-  - Qt's 'FragmentMap &QTextDocumentPrivate::fragmentMap()': gives a type
-    Python has no way to take yet.
-  - Qt's 'int QTextDocumentPrivate::remove_block(int pos, int *blockformat,
-    int command, QTextUndoCommand::Operation op)': takes a number to change
-    where it is.
+    gives 'QFragmentMap<QTextFragmentData>', which has no cute class yet.
+  - Qt's 'BlockMap &QTextDocumentPrivate::blockMap()': gives
+    'QFragmentMap<QTextBlockData>', which has no cute class yet.
+  - Qt's 'FragmentMap &QTextDocumentPrivate::fragmentMap()': gives
+    'QFragmentMap<QTextFragmentData>', which has no cute class yet.
   - Qt's 'const QTextDocument *QTextDocumentPrivate::document() const': takes
     in Python what 'QTextDocument *QTextDocumentPrivate::document()' takes.
   - Qt's 'QTextDocumentPrivate *QTextDocumentPrivate::get(QTextDocument
     *document)': takes in Python what 'const QTextDocumentPrivate
     *QTextDocumentPrivate::get(const QTextDocument *document)' takes.
-  - Qt's 'QTextDocumentPrivate *QTextDocumentPrivate::get(QTextBlock
-    &block)': takes a type Python has no way to hand over yet.
+  - Qt's 'const QTextDocumentPrivate *QTextDocumentPrivate::get(const
+    QTextBlock &block)': takes in Python what 'QTextDocumentPrivate
+    *QTextDocumentPrivate::get(QTextBlock &block)' takes.
   - Qt's 'const QTextDocumentPrivate *QTextDocumentPrivate::get(const
     QTextObject *object)': takes in Python what 'const QTextDocumentPrivate
     *QTextDocumentPrivate::get(const QTextDocument *document)' takes.
-  - Qt's 'QTextDocumentPrivate::QTextDocumentPrivate(const
-    QTextDocumentPrivate &m)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -144,8 +141,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QTextDocumentPrivate.
   - Each name of Qt's QTextDocumentPrivate that has no cute function yet,
-    'begin', 'blockMap', 'end', 'find', 'fragmentMap', 'remove_block', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'begin', 'blockMap', 'end', 'find', 'fragmentMap', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextDocumentPrivate, each a class in here as
@@ -258,8 +255,8 @@ class QTextDocumentPrivate(QObjectPrivate):
   @overload(QTextBlock)
   def get(block: QTextBlock) -> Optional[QTextDocumentPrivate]:
     """
-    Calls Qt's 'const QTextDocumentPrivate *QTextDocumentPrivate::get(const
-    QTextBlock &block)'.
+    Calls Qt's 'QTextDocumentPrivate *QTextDocumentPrivate::get(QTextBlock
+    &block)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextdocumentprivate.html#get
 
@@ -267,8 +264,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     ----------
 
     block : QTextBlock
-      Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
-      own.
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
     Returns
     -------
@@ -277,11 +274,10 @@ class QTextDocumentPrivate(QObjectPrivate):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QTextDocumentPrivate *QTextDocumentPrivate::get(const QTextBlock
-    #      &block)
+    #  QTextDocumentPrivate *QTextDocumentPrivate::get(QTextBlock &block)
     address = Rituals.call(
-        'ritual_ZN20QTextDocumentPrivate3getERK10QTextBlock',
-        CuteMixin._valueOf(block),
+        'ritual_ZN20QTextDocumentPrivate3getER10QTextBlock',
+        CuteMixin._addressOf(block),
     )
     return QTextDocumentPrivate._cuteAt(address)
 
@@ -1025,6 +1021,29 @@ class QTextDocumentPrivate(QObjectPrivate):
         'ritual_ZN20QTextDocumentPrivateC1Ev',
     ))
 
+  @overload(THIS)
+  def __init__(self, m: QTextDocumentPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextDocumentPrivate::QTextDocumentPrivate(const QTextDocumentPrivate
+    &m)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocumentprivate.html#QTextDocumentPrivate
+
+    Parameters
+    ----------
+
+    m : QTextDocumentPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QTextDocumentPrivate::QTextDocumentPrivate(const QTextDocumentPrivate
+    #      &m)
+    self._noteCreation(QTextDocumentPrivate, lambda: Rituals.call(
+        'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._addressOf(m),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1176,7 +1195,7 @@ class QTextDocumentPrivate(QObjectPrivate):
       pos: int,
       blockFormat: int,
       charFormat: int,
-      a3: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
+      op: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
   ) -> int:
     """
     Calls Qt's 'int QTextDocumentPrivate::insertBlock(int pos, int
@@ -1197,7 +1216,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     charFormat : int
       Passed on as it is.
 
-    a3 : QTextUndoCommand.Operation
+    op : QTextUndoCommand.Operation
       Passed on as its number. May be left out, as in Qt: it is then
       QTextUndoCommand.Operation.MoveCursor.
     """
@@ -1206,7 +1225,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_ZN20QTextDocumentPrivate11insertBlockEiiiN16QTextUndoComman'
         'd9OperationE',
-        pos, blockFormat, charFormat, a3.value,
+        pos, blockFormat, charFormat, op.value,
     )
 
   @overload(QChar, int, int, int)
@@ -1262,7 +1281,7 @@ class QTextDocumentPrivate(QObjectPrivate):
       from_: int,
       to: int,
       length: int,
-      a3: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
+      op: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
   ) -> None:
     """
     Calls Qt's 'void QTextDocumentPrivate::move(int from, int to, int length,
@@ -1282,7 +1301,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     length : int
       Passed on as it is.
 
-    a3 : QTextUndoCommand.Operation
+    op : QTextUndoCommand.Operation
       Passed on as its number. May be left out, as in Qt: it is then
       QTextUndoCommand.Operation.MoveCursor.
     """
@@ -1291,7 +1310,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN20QTextDocumentPrivate4moveEiiiN16QTextUndoCommand9Operat'
         'ionE',
-        from_, to, length, a3.value,
+        from_, to, length, op.value,
     )
 
   @overload(int, int)
@@ -1300,7 +1319,7 @@ class QTextDocumentPrivate(QObjectPrivate):
       self,
       pos: int,
       length: int,
-      a2: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
+      op: QTextUndoCommand.Operation = QTextUndoCommand.Operation.MoveCursor,
   ) -> None:
     """
     Calls Qt's 'void QTextDocumentPrivate::remove(int pos, int length,
@@ -1317,7 +1336,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     length : int
       Passed on as it is.
 
-    a2 : QTextUndoCommand.Operation
+    op : QTextUndoCommand.Operation
       Passed on as its number. May be left out, as in Qt: it is then
       QTextUndoCommand.Operation.MoveCursor.
     """
@@ -1326,7 +1345,7 @@ class QTextDocumentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN20QTextDocumentPrivate6removeEiiN16QTextUndoCommand9Opera'
         'tionE',
-        pos, length, a2.value,
+        pos, length, op.value,
     )
 
   @overload(int, int)
@@ -1846,6 +1865,48 @@ class QTextDocumentPrivate(QObjectPrivate):
         pos, length, op.value,
     )
 
+  @overload(int, int, QTextUndoCommand.Operation)
+  def remove_block(
+      self,
+      pos: int,
+      command: int,
+      op: QTextUndoCommand.Operation,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QTextDocumentPrivate::remove_block(int pos, int
+    *blockformat, int command, QTextUndoCommand::Operation op)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextdocumentprivate.html#remove_block
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    command : int
+      Passed on as it is.
+
+    op : QTextUndoCommand.Operation
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'blockformat'.
+    """
+    #  int QTextDocumentPrivate::remove_block(int pos, int *blockformat, int
+    #      command, QTextUndoCommand::Operation op)
+    blockformat = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN20QTextDocumentPrivate12remove_blockEiPiiN16QTextUndoComm'
+        'and9OperationE',
+        pos, ctypes.addressof(blockformat), command, op.value,
+    )
+    return given, blockformat.value
+
   @overload(QTextFrame)
   @overload(NoneType)
   def insert_frame(self, f: Optional[QTextFrame]) -> None:
@@ -2162,17 +2223,17 @@ class QTextDocumentPrivate(QObjectPrivate):
   @staticmethod
   def blockMap(*__, **_) -> Never:
     """
-    - Qt's 'const BlockMap &QTextDocumentPrivate::blockMap() const': gives a
-      type Python has no way to take yet.
-    - Qt's 'BlockMap &QTextDocumentPrivate::blockMap()': gives a type Python
-      has no way to take yet.
+    - Qt's 'const BlockMap &QTextDocumentPrivate::blockMap() const': gives
+      'QFragmentMap<QTextBlockData>', which has no cute class yet.
+    - Qt's 'BlockMap &QTextDocumentPrivate::blockMap()': gives
+      'QFragmentMap<QTextBlockData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextDocumentPrivate.blockMap' has no cute function yet. Qt's "
-        "'const BlockMap &QTextDocumentPrivate::blockMap() const': gives a "
-        "type Python has no way to take yet. Qt's 'BlockMap "
-        "&QTextDocumentPrivate::blockMap()': gives a type Python has no way "
-        "to take yet.")
+        "'const BlockMap &QTextDocumentPrivate::blockMap() const': gives "
+        "'QFragmentMap<QTextBlockData>', which has no cute class yet. Qt's "
+        "'BlockMap &QTextDocumentPrivate::blockMap()': gives "
+        "'QFragmentMap<QTextBlockData>', which has no cute class yet.")
 
   @staticmethod
   def end(*__, **_) -> Never:
@@ -2200,26 +2261,14 @@ class QTextDocumentPrivate(QObjectPrivate):
   def fragmentMap(*__, **_) -> Never:
     """
     - Qt's 'const FragmentMap &QTextDocumentPrivate::fragmentMap() const':
-      gives a type Python has no way to take yet.
-    - Qt's 'FragmentMap &QTextDocumentPrivate::fragmentMap()': gives a type
-      Python has no way to take yet.
+      gives 'QFragmentMap<QTextFragmentData>', which has no cute class yet.
+    - Qt's 'FragmentMap &QTextDocumentPrivate::fragmentMap()': gives
+      'QFragmentMap<QTextFragmentData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextDocumentPrivate.fragmentMap' has no cute function yet. Qt's "
         "'const FragmentMap &QTextDocumentPrivate::fragmentMap() const': "
-        "gives a type Python has no way to take yet. Qt's 'FragmentMap "
-        "&QTextDocumentPrivate::fragmentMap()': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def remove_block(*__, **_) -> Never:
-    """
-    Qt's 'int QTextDocumentPrivate::remove_block(int pos, int *blockformat,
-    int command, QTextUndoCommand::Operation op)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QTextDocumentPrivate.remove_block' has no cute function yet. Qt's "
-        "'int QTextDocumentPrivate::remove_block(int pos, int *blockformat, "
-        "int command, QTextUndoCommand::Operation op)': takes a number to "
-        "change where it is.")
+        "gives 'QFragmentMap<QTextFragmentData>', which has no cute class "
+        "yet. Qt's 'FragmentMap &QTextDocumentPrivate::fragmentMap()': "
+        "gives 'QFragmentMap<QTextFragmentData>', which has no cute class "
+        "yet.")

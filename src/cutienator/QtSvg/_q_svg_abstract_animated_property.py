@@ -49,7 +49,7 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSvgAbstractAnimatedProperty::~QSvgAbstractAnimatedProperty()': the
     destructor: Python never removes a C++ QSvgAbstractAnimatedProperty.
   - Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const QList<qreal>
-    &keyFrames)': takes a type Python has no way to hand over yet.
+    &keyFrames)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> QSvgAbstractAnimatedProperty::keyFrames() const':
     gives a type Python has no way to take yet.
 
@@ -421,13 +421,13 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
   def setKeyFrames(*__, **_) -> Never:
     """
     Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const QList<qreal>
-    &keyFrames)': takes a type Python has no way to hand over yet.
+    &keyFrames)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgAbstractAnimatedProperty.setKeyFrames' has no cute function "
         "yet. Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const "
-        "QList<qreal> &keyFrames)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<qreal> &keyFrames)': names 'QList<qreal>', which has no cute "
+        "class yet.")
 
 
 #  Qt's 'QList<QSvgAbstractAnimatedProperty *>': the list of

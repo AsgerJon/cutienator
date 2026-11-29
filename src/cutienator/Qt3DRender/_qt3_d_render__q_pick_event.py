@@ -21,12 +21,13 @@ from . import Qt3DRender
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QPointF
+  from ..QtCore import QMetaObject, QObjectPrivate, QPointF
   from ..QtGui import QVector3D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObjectPrivate = WAIT['QObjectPrivate']
   QPointF = WAIT['QPointF']
   QVector3D = WAIT['QVector3D']
 
@@ -50,7 +51,7 @@ class QPickEvent(QObject):
   Python can call so far, 15 names in all: 'metaObject', 'tr', 'isAccepted',
   'setAccepted', 'position', 'distance', 'worldIntersection',
   'localIntersection', 'button', 'buttons', 'modifiers', 'viewport',
-  'entity', 'acceptedChanged', 'd_func'. It can be made from Python, in 3
+  'entity', 'acceptedChanged', 'd_func'. It can be made from Python, in 4
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -62,8 +63,6 @@ class QPickEvent(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPickEvent::~QPickEvent()': the destructor: Python
     never removes a C++ Qt3DRender::QPickEvent.
-  - Qt's 'Qt3DRender::QPickEvent::QPickEvent(QObjectPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QPickEventPrivate *Qt3DRender::QPickEvent::d_func() const':
     takes in Python what 'QPickEventPrivate
     *Qt3DRender::QPickEvent::d_func()' takes.
@@ -522,6 +521,41 @@ class QPickEvent(QObject):
         self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, button.value, buttons,
         modifiers,
+    ))
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QPickEvent::QPickEvent(QObjectPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qpickevent.html#QPickEvent
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QPickEvent::QPickEvent(QObjectPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QPickEvent, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10QPickEventC1ER14QObjectPrivateP7QObject',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

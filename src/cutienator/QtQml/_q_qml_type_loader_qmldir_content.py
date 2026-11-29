@@ -326,7 +326,7 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QQmlError)
-  def setError(self, a0: QQmlError) -> None:
+  def setError(self, error: QQmlError) -> None:
     """
     Calls Qt's 'void QQmlTypeLoaderQmldirContent::setError(const QQmlError
     &a0)'.
@@ -337,14 +337,14 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlError
+    error : QQmlError
       Passed on as a value: Qt reads the C++ QQmlError, which stays Python's
       own.
     """
     #  void QQmlTypeLoaderQmldirContent::setError(const QQmlError &a0)
     self.uglySide.call(
         'ritual_ZN27QQmlTypeLoaderQmldirContent8setErrorERK9QQmlError',
-        self._valueOf(a0),
+        self._valueOf(error),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

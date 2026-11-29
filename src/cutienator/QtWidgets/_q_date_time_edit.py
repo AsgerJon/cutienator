@@ -7,6 +7,7 @@ QDateTimeEdit binding of the Qt C++
 #  QtWidgets/qdatetimeedit.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -14,10 +15,11 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QMetaType
+from ..QtGui import QValidator
 from . import QAbstractSpinBox, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QCalendar, QDate, QDateTime, QEvent, QMetaObject
   from ..QtCore import QSize, QTime, QTimeZone, QVariant
@@ -60,7 +62,7 @@ class QDateTimeEdit(QAbstractSpinBox):
   -----------
 
   Every function of Qt's QDateTimeEdit that has a ritual and that Python can
-  call so far, 68 names in all: 'metaObject', 'tr', 'dateTime', 'date',
+  call so far, 70 names in all: 'metaObject', 'tr', 'dateTime', 'date',
   'time', 'calendar', 'setCalendar', 'minimumDateTime',
   'clearMinimumDateTime', 'setMinimumDateTime', 'maximumDateTime',
   'clearMaximumDateTime', 'setMaximumDateTime', 'setDateTimeRange',
@@ -75,9 +77,10 @@ class QDateTimeEdit(QAbstractSpinBox):
   'setTimeSpec', 'timeZone', 'setTimeZone', 'sizeHint', 'clear', 'stepBy',
   'event', 'dateTimeChanged', 'timeChanged', 'dateChanged', 'setDateTime',
   'setDate', 'setTime', 'keyPressEvent', 'wheelEvent', 'focusInEvent',
-  'focusNextPrevChild', 'dateTimeFromText', 'textFromDateTime',
-  'stepEnabled', 'mousePressEvent', 'paintEvent', 'initStyleOption',
-  'd_func'. It can be made from Python, in 5 ways; see '__init__'.
+  'focusNextPrevChild', 'validate', 'fixup', 'dateTimeFromText',
+  'textFromDateTime', 'stepEnabled', 'mousePressEvent', 'paintEvent',
+  'initStyleOption', 'd_func'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,10 +91,6 @@ class QDateTimeEdit(QAbstractSpinBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDateTimeEdit::~QDateTimeEdit()': the destructor: Python never
     removes a C++ QDateTimeEdit.
-  - Qt's 'QValidator::State QDateTimeEdit::validate(QString &input, int &pos)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QDateTimeEdit::fixup(QString &input) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QDateTimeEditPrivate *QDateTimeEdit::d_func() const': takes
     in Python what 'QDateTimeEditPrivate *QDateTimeEdit::d_func()' takes.
 
@@ -629,6 +628,47 @@ class QDateTimeEdit(QAbstractSpinBox):
     address = self.uglySide.call(ritual)
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QDateTimeEdit::validate(QString &input, int
+    &pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QDateTimeEdit::validate(QString &input, int &pos)
+    #      const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK13QDateTimeEdit8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   @overload(str)
   def dateTimeFromText(self, text: str) -> QDateTime:
@@ -1560,6 +1600,31 @@ class QDateTimeEdit(QAbstractSpinBox):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QDateTimeEdit18focusNextPrevChildEb'
     return self.uglySide.call(ritual, next)
+
+  @overload(str)
+  def fixup(self, input: str) -> str:
+    """
+    Calls Qt's 'void QDateTimeEdit::fixup(QString &input) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeedit.html#fixup
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'input', in that order.
+    """
+    #  void QDateTimeEdit::fixup(QString &input) const
+    input = Rituals.holdText(input)
+    self.uglySide.call('ritual_ZNK13QDateTimeEdit5fixupER7QString', input)
+    return Rituals.releaseText(input)
 
   @overload(QMouseEvent)
   @overload(NoneType)

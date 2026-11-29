@@ -61,9 +61,11 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSRegisterContent::scopeType() const':
     gives a type Python has no way to take yet.
   - Qt's 'bool QQmlJSRegisterContent::contains(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'bool QQmlJSRegisterContent::isStoredIn(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSRegisterContent::type() const': gives a
     type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSRegisterContent::methodType() const':
@@ -781,12 +783,14 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   def contains(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSRegisterContent::contains(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContent.contains' has no cute function yet. Qt's "
         "'bool QQmlJSRegisterContent::contains(const QQmlJSScope::ConstPtr "
-        "&type) const': takes a type Python has no way to hand over yet.")
+        "&type) const': names 'QQmlJSScope::ConstPtr', which has no cute "
+        "class yet.")
 
   @staticmethod
   def conversionResultType(*__, **_) -> Never:
@@ -816,13 +820,14 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   def isStoredIn(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSRegisterContent::isStoredIn(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContent.isStoredIn' has no cute function yet. Qt's "
         "'bool QQmlJSRegisterContent::isStoredIn(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def methodType(*__, **_) -> Never:

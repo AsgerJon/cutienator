@@ -213,8 +213,8 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
   def _q_setContent(
       self,
       sender: QHostAddress,
-      a1: QCoapMessage,
-      a2: QtCoap.ResponseCode,
+      msg: QCoapMessage,
+      code: QtCoap.ResponseCode,
   ) -> None:
     """
     Calls Qt's 'void QCoapResourceDiscoveryReplyPrivate::_q_setContent(const
@@ -230,11 +230,11 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
       Passed on as a value: Qt reads the C++ QHostAddress, which stays
       Python's own.
 
-    a1 : QCoapMessage
+    msg : QCoapMessage
       Passed on as a value: Qt reads the C++ QCoapMessage, which stays
       Python's own.
 
-    a2 : QtCoap.ResponseCode
+    code : QtCoap.ResponseCode
       Passed on as its number.
     """
     #  void QCoapResourceDiscoveryReplyPrivate::_q_setContent(const
@@ -243,7 +243,7 @@ class QCoapResourceDiscoveryReplyPrivate(QCoapReplyPrivate):
     self.uglySide.call(
         'ritual_ZN34QCoapResourceDiscoveryReplyPrivate13_q_setContentERK12Q'
         'HostAddressRK12QCoapMessageN6QtCoap12ResponseCodeE',
-        self._valueOf(sender), self._valueOf(a1), a2.value,
+        self._valueOf(sender), self._valueOf(msg), code.value,
     )
 
   def q_func(self) -> Optional[QCoapResourceDiscoveryReply]:

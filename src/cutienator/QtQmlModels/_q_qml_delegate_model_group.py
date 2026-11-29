@@ -147,6 +147,12 @@ class QQmlDelegateModelGroup(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDelegateModelGroup'
 
+  #  What C++ makes a QQmlDelegateModelGroup of, unasked, where a
+  #  QQmlDelegateModelGroup is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlDelegateModelGroup is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlDelegateModelGroup Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -267,7 +273,7 @@ class QQmlDelegateModelGroup(QObject):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def setGroups(self, a0: Optional[QQmlV4Function]) -> None:
+  def setGroups(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::setGroups(QQmlV4FunctionPtr
     a0)'.
@@ -278,14 +284,14 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::setGroups(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup9setGroupsEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,7 +427,7 @@ class QQmlDelegateModelGroup(QObject):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def insert(self, a0: Optional[QQmlV4Function]) -> None:
+  def insert(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::insert(QQmlV4FunctionPtr a0)'.
 
@@ -430,19 +436,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::insert(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup6insertEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def create(self, a0: Optional[QQmlV4Function]) -> None:
+  def create(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::create(QQmlV4FunctionPtr a0)'.
 
@@ -451,19 +457,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::create(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup6createEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def resolve(self, a0: Optional[QQmlV4Function]) -> None:
+  def resolve(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::resolve(QQmlV4FunctionPtr a0)'.
 
@@ -473,19 +479,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::resolve(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup7resolveEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def remove(self, a0: Optional[QQmlV4Function]) -> None:
+  def remove(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::remove(QQmlV4FunctionPtr a0)'.
 
@@ -494,19 +500,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::remove(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup6removeEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def addGroups(self, a0: Optional[QQmlV4Function]) -> None:
+  def addGroups(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::addGroups(QQmlV4FunctionPtr
     a0)'.
@@ -517,19 +523,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::addGroups(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup9addGroupsEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def removeGroups(self, a0: Optional[QQmlV4Function]) -> None:
+  def removeGroups(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::removeGroups(QQmlV4FunctionPtr
     a0)'.
@@ -540,19 +546,19 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::removeGroups(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup12removeGroupsEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def move(self, a0: Optional[QQmlV4Function]) -> None:
+  def move(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModelGroup::move(QQmlV4FunctionPtr a0)'.
 
@@ -561,14 +567,14 @@ class QQmlDelegateModelGroup(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModelGroup::move(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN22QQmlDelegateModelGroup4moveEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   def countChanged(self) -> None:

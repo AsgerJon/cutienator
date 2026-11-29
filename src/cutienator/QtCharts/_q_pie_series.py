@@ -39,15 +39,15 @@ class QPieSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QPieSeries that has a ritual and that Python can
-  call so far, 36 names in all: 'metaObject', 'tr', 'type', 'append',
-  'insert', 'remove', 'take', 'clear', 'slices', 'count', 'isEmpty', 'sum',
-  'setHoleSize', 'holeSize', 'setHorizontalPosition', 'horizontalPosition',
-  'setVerticalPosition', 'verticalPosition', 'setPieSize', 'pieSize',
-  'setPieStartAngle', 'pieStartAngle', 'setPieEndAngle', 'pieEndAngle',
-  'setLabelsVisible', 'setLabelsPosition', 'added', 'removed', 'clicked',
-  'hovered', 'pressed', 'released', 'doubleClicked', 'countChanged',
-  'sumChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 37 names in all: 'metaObject', 'tr', 'type', 'append',
+  '__lshift__', 'insert', 'remove', 'take', 'clear', 'slices', 'count',
+  'isEmpty', 'sum', 'setHoleSize', 'holeSize', 'setHorizontalPosition',
+  'horizontalPosition', 'setVerticalPosition', 'verticalPosition',
+  'setPieSize', 'pieSize', 'setPieStartAngle', 'pieStartAngle',
+  'setPieEndAngle', 'pieEndAngle', 'setLabelsVisible', 'setLabelsPosition',
+  'added', 'removed', 'clicked', 'hovered', 'pressed', 'released',
+  'doubleClicked', 'countChanged', 'sumChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QPieSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSeries::~QPieSeries()': the destructor: Python never removes a
     C++ QPieSeries.
-  - Qt's 'QPieSeries &QPieSeries::operator<<(QPieSlice *slice)': gives a type
-    Python has no way to take yet.
   - Qt's 'const QPieSeriesPrivate *QPieSeries::d_func() const': takes in
     Python what 'QPieSeriesPrivate *QPieSeries::d_func()' takes.
 
@@ -446,6 +444,43 @@ class QPieSeries(QAbstractSeries):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPieSlice)
+  @overload(NoneType)
+  def __lshift__(self, slice: Optional[QPieSlice]) -> Optional[QPieSeries]:
+    """
+    Calls Qt's 'QPieSeries &QPieSeries::operator<<(QPieSlice *slice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#operator<<
+
+    Parameters
+    ----------
+
+    slice : Optional[QPieSlice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QPieSeries]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QPieSeries &QPieSeries::operator<<(QPieSlice *slice)
+    address = self.uglySide.call(
+        'ritual_ZN10QPieSerieslsEP9QPieSlice', self._addressOf(slice),
+    )
+    return QPieSeries._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

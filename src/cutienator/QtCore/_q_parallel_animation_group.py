@@ -56,8 +56,8 @@ class QParallelAnimationGroup(QAnimationGroup):
   - Qt's 'QParallelAnimationGroup::~QParallelAnimationGroup()': the
     destructor: Python never removes a C++ QParallelAnimationGroup.
   - Qt's 'QParallelAnimationGroup::QParallelAnimationGroup(
-    QParallelAnimationGroupPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
+    QParallelAnimationGroupPrivate &dd, QObject *parent)': names
+    'QParallelAnimationGroupPrivate', which has no cute class yet.
   - Qt's 'QParallelAnimationGroupPrivate *QParallelAnimationGroup::d_func()':
     gives 'QParallelAnimationGroupPrivate', which has no cute class yet.
   - Qt's 'const QParallelAnimationGroupPrivate
@@ -140,6 +140,12 @@ class QParallelAnimationGroup(QAnimationGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QParallelAnimationGroup'
+
+  #  What C++ makes a QParallelAnimationGroup of, unasked, where a
+  #  QParallelAnimationGroup is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QParallelAnimationGroup is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QParallelAnimationGroup Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

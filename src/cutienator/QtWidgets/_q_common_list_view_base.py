@@ -886,7 +886,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN19QCommonListViewBase11setRowCountEi', a0)
 
   @overload(QPoint, QModelIndex)
-  def setPositionForIndex(self, a0: QPoint, a1: QModelIndex) -> None:
+  def setPositionForIndex(
+      self,
+      position: QPoint,
+      index: QModelIndex,
+  ) -> None:
     """
     Calls Qt's 'void QCommonListViewBase::setPositionForIndex(const QPoint
     &a0, const QModelIndex &a1)'.
@@ -897,11 +901,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QPoint
+    position : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
-    a1 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -914,7 +918,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QCommonListViewBase19setPositionForIndexERK6QPoin'
           'tRK11QModelIndex')
-    self.uglySide.call(ritual, self._valueOf(a0), self._valueOf(a1))
+    self.uglySide.call(ritual, self._valueOf(position), self._valueOf(index))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -999,7 +1003,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN19QCommonListViewBase5clearEv')
 
   @overload(QModelIndex, QModelIndex)
-  def dataChanged(self, a0: QModelIndex, a1: QModelIndex) -> None:
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+  ) -> None:
     """
     Calls Qt's 'void QCommonListViewBase::dataChanged(const QModelIndex &a0,
     const QModelIndex &a1)'.
@@ -1010,11 +1018,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    topLeft : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : QModelIndex
+    bottomRight : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -1022,7 +1030,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     #      QModelIndex &a1)
     self.uglySide.call(
         'ritual_ZN19QCommonListViewBase11dataChangedERK11QModelIndexS2_',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(topLeft), self._valueOf(bottomRight),
     )
 
   @overload(int, int, bool)
@@ -1170,7 +1178,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
 
   @overload(QDragMoveEvent)
   @overload(NoneType)
-  def filterDragMoveEvent(self, a0: Optional[QDragMoveEvent]) -> bool:
+  def filterDragMoveEvent(self, e: Optional[QDragMoveEvent]) -> bool:
     """
     Calls Qt's 'bool QCommonListViewBase::filterDragMoveEvent(QDragMoveEvent
     *a0)'.
@@ -1181,7 +1189,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDragMoveEvent]
+    e : Optional[QDragMoveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1193,11 +1201,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QCommonListViewBase19filterDragMoveEventEP14QDrag'
           'MoveEvent')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
   @overload(NoneType)
-  def filterDragLeaveEvent(self, a0: Optional[QDragLeaveEvent]) -> bool:
+  def filterDragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> bool:
     """
     Calls Qt's 'bool
     QCommonListViewBase::filterDragLeaveEvent(QDragLeaveEvent *a0)'.
@@ -1208,7 +1216,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDragLeaveEvent]
+    e : Optional[QDragLeaveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1220,11 +1228,11 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QCommonListViewBase20filterDragLeaveEventEP15QDra'
           'gLeaveEvent')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
   @overload(NoneType)
-  def filterDropEvent(self, a0: Optional[QDropEvent]) -> bool:
+  def filterDropEvent(self, e: Optional[QDropEvent]) -> bool:
     """
     Calls Qt's 'bool QCommonListViewBase::filterDropEvent(QDropEvent *a0)'.
 
@@ -1234,7 +1242,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDropEvent]
+    e : Optional[QDropEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1244,10 +1252,10 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QCommonListViewBase15filterDropEventEP10QDropEven'
           't')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(Qt.DropActions)
-  def filterStartDrag(self, a0: Qt.DropActions) -> bool:
+  def filterStartDrag(self, supportedActions: Qt.DropActions) -> bool:
     """
     Calls Qt's 'bool QCommonListViewBase::filterStartDrag(Qt::DropActions
     a0)'.
@@ -1258,7 +1266,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.DropActions
+    supportedActions : Qt.DropActions
       Passed on as its number.
     """
     #  bool QCommonListViewBase::filterStartDrag(Qt::DropActions a0)
@@ -1269,7 +1277,7 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QCommonListViewBase15filterStartDragE6QFlagsIN2Qt'
           '10DropActionEE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, supportedActions.value)
 
   @overload(QStyleOptionViewItem)
   @overload(NoneType)

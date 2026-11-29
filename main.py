@@ -5,6 +5,7 @@ Main Tester Script
 #  Copyright (c) 2025-2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import gc
 import os
 import sys
 from typing import TYPE_CHECKING, TypeVar
@@ -14,10 +15,10 @@ from types import WrapperDescriptorType, MethodWrapperType
 from types import MethodDescriptorType, ClassMethodDescriptorType
 from types import LambdaType, BuiltinMethodType
 
-from cutienator.QtCore import QObject, QTimer
+from cutienator.QtCore import QByteArray, QObject, QTimer, Qt
 from cutienator.QtWidgets import (QApplication, QLabel, QLineEdit,
-                                  QMainWindow, QPushButton, QVBoxLayout,
-                                  QWidget)
+                                  QMainWindow, QProgressDialog,
+                                  QPushButton, QVBoxLayout, QWidget)
 
 try:
   from pyperclip import copy
@@ -27,6 +28,9 @@ except ImportError:
 
 from worktoy.desc import Field
 from bin.dev_tooling.yolo_dev import runTests, runTest, yolo
+from examples.cute_paint import main as launchCutePaint
+from examples.cute_video import main as launchCuteVideo
+from examples.cute_ide import main as launchCuteIde
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import TypeAlias, Union, Optional, Callable
@@ -122,5 +126,82 @@ def tester01() -> int:
   return QApplication.exec()
 
 
+def tester02() -> int:
+  """
+  Launches Cute Paint, the example program of cutienator in
+  'examples/cute_paint': a painting program with layers, ten tools,
+  filters and undo, on a white picture. The run ends when its window is
+  closed.
+  """
+  return launchCutePaint()
+
+
+def tester03() -> int:
+  """
+  Launches Cute Video, the second example program of cutienator in
+  'examples/cute_video': a video editor with a timeline, titles, fades
+  and export to MP4, on an empty project. The run ends when its window
+  is closed.
+  """
+  return launchCuteVideo()
+
+
+def tester04() -> int:
+  """
+  Launches Cute IDE, the third example program of cutienator in
+  'examples/cute_ide': an editor of Python with the tools of an IDE, on
+  the folder 'examples' itself, so it opens on its own code. The run ends
+  when its window is closed.
+  """
+  here = os.path.dirname(os.path.abspath(__file__))
+  return launchCuteIde(os.path.join(here, 'examples'))
+
+
+def tester05() -> int:
+  """
+  Shows gaps of cutienator fixed on 2026-11-29, each printed: two enums
+  joined by '|' give a plain number (13); a button only Qt holds keeps
+  the function its class wrote, and Qt gives back the very object (15);
+  a QByteArray takes and gives every byte, zero bytes too (9). Last, a
+  dialog is left for 'deleteLater' as the run ends, which ended in a
+  crash at exit before (16). See tmp/gaps_20261129.md.
+  """
+  app = QApplication(sys.argv)
+  joined = Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap
+  print('13: AlignCenter | TextWordWrap ->', joined, type(joined).__name__)
+
+  class Clicker(QPushButton):
+    """A button whose class writes 'nextCheckState' anew."""
+    clicked = []
+
+    def nextCheckState(self) -> None:
+      """Notes the click."""
+      Clicker.clicked.append(True)
+
+  holder = QWidget()
+  layout = QVBoxLayout(holder)
+
+  def addButton() -> None:
+    """Puts a button in the layout, and lets go of it."""
+    button = Clicker('only Qt holds me')
+    button.setCheckable(True)
+    layout.addWidget(button)
+
+  addButton()
+  gc.collect()
+  found = layout.itemAt(0).widget()
+  found.click()
+  print('15: Qt gives back a %s; its override ran: %s' % (
+      type(found).__name__, bool(Clicker.clicked)))
+  raw = b'a\x00b\xff'
+  print('9: bytes(QByteArray(%r)) -> %r' % (raw, bytes(QByteArray(raw))))
+  dialog = QProgressDialog('Leaving', 'Cancel', 0, 10, holder)
+  dialog.show()
+  QApplication.processEvents()
+  dialog.deleteLater()
+  print('16: a dialog is left for deleteLater; the run ends cleanly')
+  return 0 if app is not None else 1
+
+
 if __name__ == '__main__':
-  yolo(tester01)
+  yolo(tester04)

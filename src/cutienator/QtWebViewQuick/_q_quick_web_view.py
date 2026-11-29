@@ -27,7 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QUrl
   from ..QtQml import QJSValue
   from . import QQuickWebViewLoadRequest, QQuickWebViewSettings
-  from ..QtWebView import QWebViewLoadingInfo
+  from ..QtWebView import QWebView, QWebViewLoadingInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,14 +54,14 @@ class QQuickWebView(QQuickWindowContainer):
   -----------
 
   Every function of Qt's QQuickWebView that has a ritual and that Python can
-  call so far, 30 names in all: 'metaObject', 'tr', 'httpUserAgent',
-  'setHttpUserAgent', 'url', 'setUrl', 'loadProgress', 'title', 'canGoBack',
-  'isLoading', 'canGoForward', 'settings', 'classBegin', 'goBack',
-  'goForward', 'reload', 'stop', 'loadHtml', 'runJavaScript', 'setCookie',
-  'deleteCookie', 'deleteAllCookies', 'titleChanged', 'urlChanged',
-  'loadingChanged', 'loadProgressChanged', 'httpUserAgentChanged',
-  'cookieAdded', 'cookieRemoved', 'onLoadingChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  call so far, 31 names in all: 'metaObject', 'tr', 'httpUserAgent',
+  'setHttpUserAgent', 'url', 'webView', 'setUrl', 'loadProgress', 'title',
+  'canGoBack', 'isLoading', 'canGoForward', 'settings', 'classBegin',
+  'goBack', 'goForward', 'reload', 'stop', 'loadHtml', 'runJavaScript',
+  'setCookie', 'deleteCookie', 'deleteAllCookies', 'titleChanged',
+  'urlChanged', 'loadingChanged', 'loadProgressChanged',
+  'httpUserAgentChanged', 'cookieAdded', 'cookieRemoved', 'onLoadingChanged'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +72,6 @@ class QQuickWebView(QQuickWindowContainer):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickWebView::~QQuickWebView()': the destructor: Python never
     removes a C++ QQuickWebView.
-  - Qt's 'QWebView &QQuickWebView::webView() const': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
@@ -96,8 +94,8 @@ class QQuickWebView(QQuickWindowContainer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickWebView that has no cute function yet,
-    'nativeWindow', 'webView', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nativeWindow', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickWebView, each a class in here as in
@@ -169,6 +167,12 @@ class QQuickWebView(QQuickWindowContainer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebView'
 
+  #  What C++ makes a QQuickWebView of, unasked, where a QQuickWebView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickWebView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickWebView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -235,6 +239,24 @@ class QQuickWebView(QQuickWindowContainer):
     address = self.uglySide.call('ritual_ZNK13QQuickWebView3urlEv')
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  def webView(self) -> Optional[QWebView]:
+    """
+    Calls Qt's 'QWebView &QQuickWebView::webView() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickwebview.html#webView
+
+    Returns
+    -------
+
+    Optional[QWebView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QWebView &QQuickWebView::webView() const
+    address = self.uglySide.call('ritual_ZNK13QQuickWebView7webViewEv')
+    from ..QtWebView import QWebView
+    return QWebView._cuteAt(address)
 
   def loadProgress(self) -> int:
     """
@@ -716,14 +738,3 @@ class QQuickWebView(QQuickWindowContainer):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def webView(*__, **_) -> Never:
-    """
-    Qt's 'QWebView &QQuickWebView::webView() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWebView.webView' has no cute function yet. Qt's 'QWebView "
-        "&QQuickWebView::webView() const': gives a type Python has no way "
-        "to take yet.")

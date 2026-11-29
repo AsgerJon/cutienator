@@ -81,8 +81,6 @@ class QStyleSheetStyle(QWindowsStyle):
     own inner workings.
   - Qt's 'int QStyleSheetStyle::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QStyleSheetStyle::polish(QPalette &pal)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QStyleSheetStylePrivate *QStyleSheetStyle::d_func()': gives
     'QStyleSheetStylePrivate', which has no cute class yet.
   - Qt's 'const QStyleSheetStylePrivate *QStyleSheetStyle::d_func() const':
@@ -127,8 +125,8 @@ class QStyleSheetStyle(QWindowsStyle):
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment)
   def resolveAlignment(
-      a0: Qt.LayoutDirection,
-      a1: Qt.Alignment,
+      layDir: Qt.LayoutDirection,
+      src: Qt.Alignment,
   ) -> Qt.Alignment:
     """
     Calls Qt's 'Qt::Alignment
@@ -141,10 +139,10 @@ class QStyleSheetStyle(QWindowsStyle):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    layDir : Qt.LayoutDirection
       Passed on as its number.
 
-    a1 : Qt.Alignment
+    src : Qt.Alignment
       Passed on as its number.
 
     Returns
@@ -158,7 +156,7 @@ class QStyleSheetStyle(QWindowsStyle):
     return Qt.Alignment(Rituals.call(
         'ritual_ZN16QStyleSheetStyle16resolveAlignmentEN2Qt15LayoutDirectio'
         'nE6QFlagsINS0_13AlignmentFlagEE',
-        a0.value, a1.value,
+        layDir.value, src.value,
     ))
 
   @staticmethod
@@ -1256,6 +1254,26 @@ class QStyleSheetStyle(QWindowsStyle):
     self.uglySide.call(
         'ritual_ZN16QStyleSheetStyle6polishEP12QApplication',
         self._addressOf(app),
+    )
+
+  @overload(QPalette)
+  def polish(self, pal: QPalette) -> None:
+    """
+    Calls Qt's 'void QStyleSheetStyle::polish(QPalette &pal)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstylesheetstyle.html#polish
+
+    Parameters
+    ----------
+
+    pal : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStyleSheetStyle::polish(QPalette &pal)
+    self.uglySide.call(
+        'ritual_ZN16QStyleSheetStyle6polishER8QPalette',
+        self._addressOf(pal),
     )
 
   @overload(QWidget)

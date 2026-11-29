@@ -21,7 +21,9 @@ from ..occult import Rituals
 from . import BarRenderItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import LabelItem
 
 
 class BarRenderSliceItem(BarRenderItem):
@@ -40,8 +42,9 @@ class BarRenderSliceItem(BarRenderItem):
   -----------
 
   Every function of Qt's BarRenderSliceItem that has a ritual and that Python
-  can call so far, 3 names in all: 'setItem', 'setSliceLabel', 'sliceLabel'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 4 names in all: 'setItem', 'sliceLabelItem',
+  'setSliceLabel', 'sliceLabel'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +54,6 @@ class BarRenderSliceItem(BarRenderItem):
     operator for it.
   - Qt's 'BarRenderSliceItem::~BarRenderSliceItem()': the destructor: Python
     removes its C++ BarRenderSliceItem by it, and has no other use for it.
-  - Qt's 'LabelItem &BarRenderSliceItem::sliceLabelItem()': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -66,9 +67,6 @@ class BarRenderSliceItem(BarRenderItem):
     is as in C++.
   - A function giving a BarRenderSliceItem back gives a copy the ritual made
     for Python, in a new cute BarRenderSliceItem.
-  - Each name of Qt's BarRenderSliceItem that has no cute function yet,
-    'sliceLabelItem', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,13 +228,23 @@ class BarRenderSliceItem(BarRenderItem):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def sliceLabelItem(*__, **_) -> Never:
+  def sliceLabelItem(self) -> Optional[LabelItem]:
     """
-    Qt's 'LabelItem &BarRenderSliceItem::sliceLabelItem()': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'LabelItem &BarRenderSliceItem::sliceLabelItem()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/barrendersliceitem.html#sliceLabelItem
+
+    Returns
+    -------
+
+    Optional[LabelItem]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'BarRenderSliceItem.sliceLabelItem' has no cute function yet. Qt's "
-        "'LabelItem &BarRenderSliceItem::sliceLabelItem()': gives a type "
-        "Python has no way to take yet.")
+    #  LabelItem &BarRenderSliceItem::sliceLabelItem()
+    address = self.uglySide.call(
+        'ritual_ZN18BarRenderSliceItem14sliceLabelItemEv',
+    )
+    from . import LabelItem
+    return LabelItem._cuteAt(address)

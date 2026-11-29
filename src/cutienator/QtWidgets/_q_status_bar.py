@@ -205,7 +205,7 @@ class QStatusBar(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setSizeGripEnabled(self, a0: bool) -> None:
+  def setSizeGripEnabled(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QStatusBar::setSizeGripEnabled(bool a0)'.
 
@@ -214,11 +214,13 @@ class QStatusBar(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QStatusBar::setSizeGripEnabled(bool a0)
-    self.uglySide.call('ritual_ZN10QStatusBar18setSizeGripEnabledEb', a0)
+    self.uglySide.call(
+        'ritual_ZN10QStatusBar18setSizeGripEnabledEb', enabled,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +499,7 @@ class QStatusBar(QWidget):
 
   @overload(QPaintEvent)
   @overload(NoneType)
-  def paintEvent(self, a0: Optional[QPaintEvent]) -> None:
+  def paintEvent(self, event: Optional[QPaintEvent]) -> None:
     """
     Calls Qt's 'void QStatusBar::paintEvent(QPaintEvent *a0)'.
 
@@ -506,7 +508,7 @@ class QStatusBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QPaintEvent]
+    event : Optional[QPaintEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -514,11 +516,11 @@ class QStatusBar(QWidget):
     ritual = 'ritual_ZN10QStatusBar10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QStatusBar10paintEventEP11QPaintEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, e: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QStatusBar::resizeEvent(QResizeEvent *a0)'.
 
@@ -527,7 +529,7 @@ class QStatusBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    e : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -535,7 +537,7 @@ class QStatusBar(QWidget):
     ritual = 'ritual_ZN10QStatusBar11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QStatusBar11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   def reformat(self) -> None:
     """
@@ -557,7 +559,7 @@ class QStatusBar(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QStatusBar::event(QEvent *a0)'.
 
@@ -566,7 +568,7 @@ class QStatusBar(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -574,4 +576,4 @@ class QStatusBar(QWidget):
     ritual = 'ritual_ZN10QStatusBar5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QStatusBar5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))

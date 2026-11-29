@@ -251,7 +251,7 @@ class QQuickWebEngineNewWindowRequest(QWebEngineNewWindowRequest):
 
   @overload(QQuickWebEngineView)
   @overload(NoneType)
-  def openIn(self, a0: Optional[QQuickWebEngineView]) -> None:
+  def openIn(self, view: Optional[QQuickWebEngineView]) -> None:
     """
     Calls Qt's 'void
     QQuickWebEngineNewWindowRequest::openIn(QQuickWebEngineView *a0)'.
@@ -262,7 +262,7 @@ class QQuickWebEngineNewWindowRequest(QWebEngineNewWindowRequest):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWebEngineView]
+    view : Optional[QQuickWebEngineView]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -270,5 +270,5 @@ class QQuickWebEngineNewWindowRequest(QWebEngineNewWindowRequest):
     self.uglySide.call(
         'ritual_ZN31QQuickWebEngineNewWindowRequest6openInEP19QQuickWebEngi'
         'neView',
-        self._addressOf(a0),
+        self._addressOf(view),
     )

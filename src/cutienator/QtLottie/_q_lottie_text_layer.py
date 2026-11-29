@@ -25,6 +25,7 @@ from ..QtCore import QList, QMap
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
   from ..QtGui import QPainterPath
 else:
@@ -32,6 +33,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 
 class QLottieTextLayer(QLottieLayer):
@@ -50,15 +52,13 @@ class QLottieTextLayer(QLottieLayer):
   -----------
 
   Every function of Qt's QLottieTextLayer that has a ritual and that Python
-  can call so far, 5 names in all: 'clone', 'parse', 'textDocument',
-  'setCharData', 'buildGlyphPaths'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  can call so far, 6 names in all: 'clone', 'render', 'parse',
+  'textDocument', 'setCharData', 'buildGlyphPaths'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieTextLayer::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieTextLayer::~QLottieTextLayer()': the destructor: Python
     removes its C++ QLottieTextLayer by it, and has no other use for it.
 
@@ -366,6 +366,27 @@ class QLottieTextLayer(QLottieLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieTextLayer::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottietextlayer.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieTextLayer::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK16QLottieTextLayer6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

@@ -7,6 +7,7 @@ QTransform binding of the Qt C++
 #  QtGui/qtransform.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QPainterPath, QPolygon, QPolygonF, QRegion
@@ -51,13 +52,15 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTransform that has a ritual and that Python can
-  call so far, 36 names in all: 'isAffine', 'isIdentity', 'isInvertible',
+  call so far, 46 names in all: 'isAffine', 'isIdentity', 'isInvertible',
   'isScaling', 'isRotating', 'isTranslating', 'type', 'determinant', 'm11',
   'm12', 'm13', 'm21', 'm22', 'm23', 'm31', 'm32', 'm33', 'dx', 'dy',
-  'setMatrix', 'adjoint', 'transposed', '__eq__', '__ne__', '__imul__',
-  '__mul__', 'reset', 'map', 'mapToPolygon', 'mapRect', '__itruediv__',
-  '__iadd__', '__isub__', 'fromTranslate', 'fromScale', 'inline_type'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  'setMatrix', 'inverted', 'adjoint', 'transposed', 'translate', 'scale',
+  'shear', 'rotate', 'rotateRadians', 'squareToQuad', 'quadToSquare',
+  'quadToQuad', '__eq__', '__ne__', '__imul__', '__mul__', 'reset', 'map',
+  'mapToPolygon', 'mapRect', '__itruediv__', '__iadd__', '__isub__',
+  'fromTranslate', 'fromScale', 'inline_type', 'do_map'. It can be made from
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,43 +71,14 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTransform::QTransform(QTransform &&other)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QTransform QTransform::inverted(bool *invertible) const': takes a
-    number to change where it is.
-  - Qt's 'QTransform &QTransform::translate(qreal dx, qreal dy)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::scale(qreal sx, qreal sy)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::shear(qreal sh, qreal sv)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis, qreal
-    distanceToPlane)': gives a type Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis, qreal
-    distanceToPlane)': gives a type Python has no way to take yet.
-  - Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis)':
-    gives a type Python has no way to take yet.
-  - Qt's 'bool QTransform::squareToQuad(const QPolygonF &square, QTransform
-    &result)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QTransform::quadToSquare(const QPolygonF &quad, QTransform
-    &result)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QTransform::quadToQuad(const QPolygonF &one, const QPolygonF
-    &two, QTransform &result)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QVariant QTransform::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'void QTransform::map(int x, int y, int *tx, int *ty) const': takes
-    a number to change where it is.
-  - Qt's 'void QTransform::map(qreal x, qreal y, qreal *tx, qreal *ty)
-    const': takes a number to change where it is.
   - Qt's 'Affine QTransform::asAffineMatrix()': gives a type Python has no
     way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &s, Affine &m)': an operator
     between other classes, written inside this one.
   - Qt's 'QDataStream &operator<<(QDataStream &s, const Affine &m)': an
     operator between other classes, written inside this one.
-  - Qt's 'void QTransform::do_map(qreal x, qreal y, qreal &nx, qreal &ny)
-    const': takes a number to change where it is.
   - Qt's 'QTransform::~QTransform()': the destructor: Python removes its C++
     QTransform by it, and has no other use for it.
 
@@ -120,10 +94,8 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   - A function giving a QTransform back gives a copy the ritual made for
     Python, in a new cute QTransform.
   - Each name of Qt's QTransform that has no cute function yet,
-    'asAffineMatrix', 'do_map', 'inverted', 'quadToQuad', 'quadToSquare',
-    'rotate', 'rotateRadians', 'scale', 'shear', 'squareToQuad', 'translate',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'asAffineMatrix', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QTransform, each a class in here as in C++,
@@ -145,6 +117,92 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QPolygonF, THIS)
+  def squareToQuad(square: QPolygonF, result: QTransform) -> bool:
+    """
+    Calls Qt's 'bool QTransform::squareToQuad(const QPolygonF &square,
+    QTransform &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#squareToQuad
+
+    Parameters
+    ----------
+
+    square : QPolygonF
+      Passed on as a value: Qt reads the C++ QPolygonF, which stays Python's
+      own.
+
+    result : QTransform
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QTransform::squareToQuad(const QPolygonF &square, QTransform
+    #      &result)
+    return Rituals.call(
+        'ritual_ZN10QTransform12squareToQuadERK9QPolygonFRS_',
+        CuteMixin._valueOf(square), CuteMixin._addressOf(result),
+    )
+
+  @staticmethod
+  @overload(QPolygonF, THIS)
+  def quadToSquare(quad: QPolygonF, result: QTransform) -> bool:
+    """
+    Calls Qt's 'bool QTransform::quadToSquare(const QPolygonF &quad,
+    QTransform &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#quadToSquare
+
+    Parameters
+    ----------
+
+    quad : QPolygonF
+      Passed on as a value: Qt reads the C++ QPolygonF, which stays Python's
+      own.
+
+    result : QTransform
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QTransform::quadToSquare(const QPolygonF &quad, QTransform
+    #      &result)
+    return Rituals.call(
+        'ritual_ZN10QTransform12quadToSquareERK9QPolygonFRS_',
+        CuteMixin._valueOf(quad), CuteMixin._addressOf(result),
+    )
+
+  @staticmethod
+  @overload(QPolygonF, QPolygonF, THIS)
+  def quadToQuad(one: QPolygonF, two: QPolygonF, result: QTransform) -> bool:
+    """
+    Calls Qt's 'bool QTransform::quadToQuad(const QPolygonF &one, const
+    QPolygonF &two, QTransform &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#quadToQuad
+
+    Parameters
+    ----------
+
+    one : QPolygonF
+      Passed on as a value: Qt reads the C++ QPolygonF, which stays Python's
+      own.
+
+    two : QPolygonF
+      Passed on as a value: Qt reads the C++ QPolygonF, which stays Python's
+      own.
+
+    result : QTransform
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QTransform::quadToQuad(const QPolygonF &one, const QPolygonF
+    #      &two, QTransform &result)
+    return Rituals.call(
+        'ritual_ZN10QTransform10quadToQuadERK9QPolygonFS2_RS_',
+        CuteMixin._valueOf(one), CuteMixin._valueOf(two),
+        CuteMixin._addressOf(result),
+    )
 
   @staticmethod
   @overload(float, float)
@@ -405,6 +463,27 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     #  qreal QTransform::dy() const
     return self.uglySide.call('ritual_ZNK10QTransform2dyEv')
 
+  def inverted(self) -> Tuple[QTransform, bool]:
+    """
+    Calls Qt's 'QTransform QTransform::inverted(bool *invertible) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#inverted
+
+    Returns
+    -------
+
+    Tuple[QTransform, bool]
+      A new cute QTransform around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'invertible'.
+    """
+    #  QTransform QTransform::inverted(bool *invertible) const
+    invertible = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK10QTransform8invertedEPb', ctypes.addressof(invertible),
+    )
+    given = QTransform._cuteOwning(address)
+    return given, invertible.value
+
   def adjoint(self) -> QTransform:
     """
     Calls Qt's 'QTransform QTransform::adjoint() const'.
@@ -652,6 +731,69 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     from . import QPainterPath
     return QPainterPath._cuteOwning(address)
 
+  @overload(int, int)
+  def map(self, x: int, y: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QTransform::map(int x, int y, int *tx, int *ty) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#map
+
+    Parameters
+    ----------
+
+    x : int
+      Passed on as it is.
+
+    y : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'tx' and 'ty', in that order.
+    """
+    #  void QTransform::map(int x, int y, int *tx, int *ty) const
+    tx = ctypes.c_int()
+    ty = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK10QTransform3mapEiiPiS0_',
+        x, y, ctypes.addressof(tx), ctypes.addressof(ty),
+    )
+    return tx.value, ty.value
+
+  @overload(float, float)
+  def map(self, x: float, y: float) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QTransform::map(qreal x, qreal y, qreal *tx, qreal *ty)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#map
+
+    Parameters
+    ----------
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'tx' and 'ty', in that order.
+    """
+    #  void QTransform::map(qreal x, qreal y, qreal *tx, qreal *ty) const
+    tx = ctypes.c_double()
+    ty = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK10QTransform3mapEddPdS0_',
+        x, y, ctypes.addressof(tx), ctypes.addressof(ty),
+    )
+    return tx.value, ty.value
+
   @overload(QRect)
   def mapToPolygon(self, r: QRect) -> QPolygon:
     """
@@ -679,7 +821,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     return QPolygon._cuteOwning(address)
 
   @overload(QRect)
-  def mapRect(self, a0: QRect) -> QRect:
+  def mapRect(self, rect: QRect) -> QRect:
     """
     Calls Qt's 'QRect QTransform::mapRect(const QRect &a0) const'.
 
@@ -688,7 +830,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     Returns
@@ -699,13 +841,13 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QRect QTransform::mapRect(const QRect &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK10QTransform7mapRectERK5QRect', self._valueOf(a0),
+        'ritual_ZNK10QTransform7mapRectERK5QRect', self._valueOf(rect),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
   @overload(QRectF)
-  def mapRect(self, a0: QRectF) -> QRectF:
+  def mapRect(self, rect: QRectF) -> QRectF:
     """
     Calls Qt's 'QRectF QTransform::mapRect(const QRectF &a0) const'.
 
@@ -714,7 +856,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -726,7 +868,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF QTransform::mapRect(const QRectF &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK10QTransform7mapRectERK6QRectF', self._valueOf(a0),
+        'ritual_ZNK10QTransform7mapRectERK6QRectF', self._valueOf(rect),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -819,7 +961,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QTransform) -> bool:
+  def __eq__(self, o: QTransform) -> bool:
     """
     Calls Qt's 'bool QTransform::operator==(const QTransform &a0) const'.
 
@@ -828,13 +970,13 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QTransform
+    o : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
     """
     #  bool QTransform::operator==(const QTransform &a0) const
     return self.uglySide.call(
-        'ritual_ZNK10QTransformeqERKS_', self._valueOf(a0),
+        'ritual_ZNK10QTransformeqERKS_', self._valueOf(o),
     )
 
   @overload.fallback
@@ -847,7 +989,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QTransform) -> bool:
+  def __ne__(self, o: QTransform) -> bool:
     """
     Calls Qt's 'bool QTransform::operator!=(const QTransform &a0) const'.
 
@@ -856,13 +998,13 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QTransform
+    o : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
     """
     #  bool QTransform::operator!=(const QTransform &a0) const
     return self.uglySide.call(
-        'ritual_ZNK10QTransformneERKS_', self._valueOf(a0),
+        'ritual_ZNK10QTransformneERKS_', self._valueOf(o),
     )
 
   @overload.fallback
@@ -875,7 +1017,7 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __imul__(self, a0: QTransform) -> QTransform:
+  def __imul__(self, o: QTransform) -> QTransform:
     """
     Calls Qt's 'QTransform &QTransform::operator*=(const QTransform &a0)'.
 
@@ -884,12 +1026,12 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QTransform
+    o : QTransform
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
     """
     #  QTransform &QTransform::operator*=(const QTransform &a0)
-    self.uglySide.call('ritual_ZN10QTransformmLERKS_', self._valueOf(a0))
+    self.uglySide.call('ritual_ZN10QTransformmLERKS_', self._valueOf(o))
     return self
 
   @overload(float)
@@ -1208,6 +1350,240 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(float, float)
+  def translate(self, dx: float, dy: float) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::translate(qreal dx, qreal dy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#translate
+
+    Parameters
+    ----------
+
+    dx : float
+      Passed on as it is.
+
+    dy : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::translate(qreal dx, qreal dy)
+    address = self.uglySide.call(
+        'ritual_ZN10QTransform9translateEdd', dx, dy,
+    )
+    return QTransform._cuteAt(address)
+
+  @overload(float, float)
+  def scale(self, sx: float, sy: float) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::scale(qreal sx, qreal sy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#scale
+
+    Parameters
+    ----------
+
+    sx : float
+      Passed on as it is.
+
+    sy : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::scale(qreal sx, qreal sy)
+    address = self.uglySide.call('ritual_ZN10QTransform5scaleEdd', sx, sy)
+    return QTransform._cuteAt(address)
+
+  @overload(float, float)
+  def shear(self, sh: float, sv: float) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::shear(qreal sh, qreal sv)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#shear
+
+    Parameters
+    ----------
+
+    sh : float
+      Passed on as it is.
+
+    sv : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::shear(qreal sh, qreal sv)
+    address = self.uglySide.call('ritual_ZN10QTransform5shearEdd', sh, sv)
+    return QTransform._cuteAt(address)
+
+  @overload(float, Qt.Axis, float)
+  def rotate(
+      self,
+      a: float,
+      axis: Qt.Axis,
+      distanceToPlane: float,
+  ) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis, qreal
+    distanceToPlane)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#rotate
+
+    Parameters
+    ----------
+
+    a : float
+      Passed on as it is.
+
+    axis : Qt.Axis
+      Passed on as its number.
+
+    distanceToPlane : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::rotate(qreal a, Qt::Axis axis, qreal
+    #      distanceToPlane)
+    address = self.uglySide.call(
+        'ritual_ZN10QTransform6rotateEdN2Qt4AxisEd',
+        a, axis.value, distanceToPlane,
+    )
+    return QTransform._cuteAt(address)
+
+  @overload(float)
+  @overload(float, Qt.Axis)
+  def rotate(
+      self,
+      a: float,
+      axis: Qt.Axis = Qt.Axis.ZAxis,
+  ) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#rotate
+
+    Parameters
+    ----------
+
+    a : float
+      Passed on as it is.
+
+    axis : Qt.Axis
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.Axis.ZAxis.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::rotate(qreal a, Qt::Axis axis)
+    address = self.uglySide.call(
+        'ritual_ZN10QTransform6rotateEdN2Qt4AxisE', a, axis.value,
+    )
+    return QTransform._cuteAt(address)
+
+  @overload(float, Qt.Axis, float)
+  def rotateRadians(
+      self,
+      a: float,
+      axis: Qt.Axis,
+      distanceToPlane: float,
+  ) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis,
+    qreal distanceToPlane)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#rotateRadians
+
+    Parameters
+    ----------
+
+    a : float
+      Passed on as it is.
+
+    axis : Qt.Axis
+      Passed on as its number.
+
+    distanceToPlane : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis, qreal
+    #      distanceToPlane)
+    address = self.uglySide.call(
+        'ritual_ZN10QTransform13rotateRadiansEdN2Qt4AxisEd',
+        a, axis.value, distanceToPlane,
+    )
+    return QTransform._cuteAt(address)
+
+  @overload(float)
+  @overload(float, Qt.Axis)
+  def rotateRadians(
+      self,
+      a: float,
+      axis: Qt.Axis = Qt.Axis.ZAxis,
+  ) -> Optional[QTransform]:
+    """
+    Calls Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis
+    axis)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#rotateRadians
+
+    Parameters
+    ----------
+
+    a : float
+      Passed on as it is.
+
+    axis : Qt.Axis
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.Axis.ZAxis.
+
+    Returns
+    -------
+
+    Optional[QTransform]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis)
+    address = self.uglySide.call(
+        'ritual_ZN10QTransform13rotateRadiansEdN2Qt4AxisE', a, axis.value,
+    )
+    return QTransform._cuteAt(address)
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QTransform::reset()'.
@@ -1216,6 +1592,52 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     """
     #  void QTransform::reset()
     self.uglySide.call('ritual_ZN10QTransform5resetEv')
+
+  @overload(float, float, float, float)
+  def do_map(
+      self,
+      x: float,
+      y: float,
+      nx: float,
+      ny: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QTransform::do_map(qreal x, qreal y, qreal &nx, qreal
+    &ny) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#do_map
+
+    Parameters
+    ----------
+
+    x : float
+      Passed on as it is.
+
+    y : float
+      Passed on as it is.
+
+    nx : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    ny : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'nx' and 'ny', in that order.
+    """
+    #  void QTransform::do_map(qreal x, qreal y, qreal &nx, qreal &ny) const
+    nx = ctypes.c_double(nx)
+    ny = ctypes.c_double(ny)
+    self.uglySide.call(
+        'ritual_ZNK10QTransform6do_mapEddRdS0_',
+        x, y, ctypes.addressof(nx), ctypes.addressof(ny),
+    )
+    return nx.value, ny.value
 
   @staticmethod
   def asAffineMatrix(*__, **_) -> Never:
@@ -1227,123 +1649,3 @@ class QTransform(CuteMixin, metaclass=MetaCute):
         "'QTransform.asAffineMatrix' has no cute function yet. Qt's 'Affine "
         "QTransform::asAffineMatrix()': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def do_map(*__, **_) -> Never:
-    """
-    Qt's 'void QTransform::do_map(qreal x, qreal y, qreal &nx, qreal &ny)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QTransform.do_map' has no cute function yet. Qt's 'void "
-        "QTransform::do_map(qreal x, qreal y, qreal &nx, qreal &ny) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def inverted(*__, **_) -> Never:
-    """
-    Qt's 'QTransform QTransform::inverted(bool *invertible) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QTransform.inverted' has no cute function yet. Qt's 'QTransform "
-        "QTransform::inverted(bool *invertible) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def quadToQuad(*__, **_) -> Never:
-    """
-    Qt's 'bool QTransform::quadToQuad(const QPolygonF &one, const QPolygonF
-    &two, QTransform &result)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.quadToQuad' has no cute function yet. Qt's 'bool "
-        "QTransform::quadToQuad(const QPolygonF &one, const QPolygonF &two, "
-        "QTransform &result)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def quadToSquare(*__, **_) -> Never:
-    """
-    Qt's 'bool QTransform::quadToSquare(const QPolygonF &quad, QTransform
-    &result)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.quadToSquare' has no cute function yet. Qt's 'bool "
-        "QTransform::quadToSquare(const QPolygonF &quad, QTransform "
-        "&result)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def rotate(*__, **_) -> Never:
-    """
-    - Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis, qreal
-      distanceToPlane)': gives a type Python has no way to take yet.
-    - Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis)': gives a
-      type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.rotate' has no cute function yet. Qt's 'QTransform "
-        "&QTransform::rotate(qreal a, Qt::Axis axis, qreal "
-        "distanceToPlane)': gives a type Python has no way to take yet. "
-        "Qt's 'QTransform &QTransform::rotate(qreal a, Qt::Axis axis)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def rotateRadians(*__, **_) -> Never:
-    """
-    - Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis,
-      qreal distanceToPlane)': gives a type Python has no way to take yet.
-    - Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis)':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.rotateRadians' has no cute function yet. Qt's "
-        "'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis axis, "
-        "qreal distanceToPlane)': gives a type Python has no way to take "
-        "yet. Qt's 'QTransform &QTransform::rotateRadians(qreal a, Qt::Axis "
-        "axis)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def scale(*__, **_) -> Never:
-    """
-    Qt's 'QTransform &QTransform::scale(qreal sx, qreal sy)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.scale' has no cute function yet. Qt's 'QTransform "
-        "&QTransform::scale(qreal sx, qreal sy)': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def shear(*__, **_) -> Never:
-    """
-    Qt's 'QTransform &QTransform::shear(qreal sh, qreal sv)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.shear' has no cute function yet. Qt's 'QTransform "
-        "&QTransform::shear(qreal sh, qreal sv)': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def squareToQuad(*__, **_) -> Never:
-    """
-    Qt's 'bool QTransform::squareToQuad(const QPolygonF &square, QTransform
-    &result)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.squareToQuad' has no cute function yet. Qt's 'bool "
-        "QTransform::squareToQuad(const QPolygonF &square, QTransform "
-        "&result)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def translate(*__, **_) -> Never:
-    """
-    Qt's 'QTransform &QTransform::translate(qreal dx, qreal dy)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTransform.translate' has no cute function yet. Qt's 'QTransform "
-        "&QTransform::translate(qreal dx, qreal dy)': gives a type Python "
-        "has no way to take yet.")

@@ -67,28 +67,32 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSGDistanceFieldGlyphCache::~QSGDistanceFieldGlyphCache()': the
     destructor: Python never removes a C++ QSGDistanceFieldGlyphCache.
   - Qt's 'void QSGDistanceFieldGlyphCache::populate(const QList<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QList<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::release(const QList<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QList<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
-    QList<GlyphPosition> &glyphs)': takes a type Python has no way to hand
-    over yet.
+    QList<GlyphPosition> &glyphs)': names
+    'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no cute
+    class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsTexture(const
-    QList<glyph_t> &glyphs, const Texture &tex)': takes a type Python has no
-    way to hand over yet.
+    QList<glyph_t> &glyphs, const Texture &tex)': names 'QList<glyph_t>',
+    which has no cute class yet.
   - Qt's 'void QSGDistanceFieldGlyphCache::markGlyphsToRender(const
-    QList<glyph_t> &glyphs)': takes a type Python has no way to hand over
+    QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no cute class
     yet.
   - Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t glyph)':
-    gives a type Python has no way to take yet.
+    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
+    yet.
   - Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t glyph)':
-    gives a type Python has no way to take yet.
+    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -1075,121 +1079,128 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def emptyData(*__, **_) -> Never:
     """
     Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t glyph)':
-    gives a type Python has no way to take yet.
+    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.emptyData' has no cute function yet. "
         "Qt's 'GlyphData &QSGDistanceFieldGlyphCache::emptyData(glyph_t "
-        "glyph)': gives a type Python has no way to take yet.")
+        "glyph)': gives 'QSGDistanceFieldGlyphCache::GlyphData', which has "
+        "no cute class yet.")
 
   @staticmethod
   def glyphData(*__, **_) -> Never:
     """
     Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t glyph)':
-    gives a type Python has no way to take yet.
+    gives 'QSGDistanceFieldGlyphCache::GlyphData', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.glyphData' has no cute function yet. "
         "Qt's 'GlyphData &QSGDistanceFieldGlyphCache::glyphData(glyph_t "
-        "glyph)': gives a type Python has no way to take yet.")
+        "glyph)': gives 'QSGDistanceFieldGlyphCache::GlyphData', which has "
+        "no cute class yet.")
 
   @staticmethod
   def markGlyphsToRender(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::markGlyphsToRender(const
-    QList<glyph_t> &glyphs)': takes a type Python has no way to hand over
+    QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.markGlyphsToRender' has no cute "
         "function yet. Qt's 'void "
         "QSGDistanceFieldGlyphCache::markGlyphsToRender(const "
-        "QList<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def populate(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::populate(const QList<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QList<glyph_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.populate' has no cute function yet. "
         "Qt's 'void QSGDistanceFieldGlyphCache::populate(const "
-        "QList<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def referenceGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.referenceGlyphs' has no cute function "
         "yet. Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const "
-        "QSet<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def release(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::release(const QList<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QList<glyph_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.release' has no cute function yet. "
         "Qt's 'void QSGDistanceFieldGlyphCache::release(const "
-        "QList<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def releaseGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.releaseGlyphs' has no cute function "
         "yet. Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const "
-        "QSet<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def requestGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.requestGlyphs' has no cute function "
         "yet. Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const "
-        "QSet<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setGlyphsPosition(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsPosition(const
-    QList<GlyphPosition> &glyphs)': takes a type Python has no way to hand
-    over yet.
+    QList<GlyphPosition> &glyphs)': names
+    'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.setGlyphsPosition' has no cute "
         "function yet. Qt's 'void "
         "QSGDistanceFieldGlyphCache::setGlyphsPosition(const "
-        "QList<GlyphPosition> &glyphs)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<GlyphPosition> &glyphs)': names "
+        "'QList<QSGDistanceFieldGlyphCache::GlyphPosition>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setGlyphsTexture(*__, **_) -> Never:
     """
     Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsTexture(const
-    QList<glyph_t> &glyphs, const Texture &tex)': takes a type Python has no
-    way to hand over yet.
+    QList<glyph_t> &glyphs, const Texture &tex)': names 'QList<glyph_t>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDistanceFieldGlyphCache.setGlyphsTexture' has no cute function "
         "yet. Qt's 'void QSGDistanceFieldGlyphCache::setGlyphsTexture(const "
-        "QList<glyph_t> &glyphs, const Texture &tex)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<glyph_t> &glyphs, const Texture &tex)': names "
+        "'QList<glyph_t>', which has no cute class yet.")

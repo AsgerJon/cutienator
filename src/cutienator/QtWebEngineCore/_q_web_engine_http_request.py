@@ -43,17 +43,17 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHttpRequest that has a ritual and that
-  Python can call so far, 13 names in all: '__eq__', '__ne__', 'method',
-  'setMethod', 'url', 'setUrl', 'postData', 'setPostData', 'hasHeader',
-  'headers', 'header', 'setHeader', 'unsetHeader'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
+  'method', 'setMethod', 'url', 'setUrl', 'postData', 'setPostData',
+  'hasHeader', 'headers', 'header', 'setHeader', 'unsetHeader'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWebEngineHttpRequest::QWebEngineHttpRequest(const QUrl &url, const
-    QWebEngineHttpRequest::Method &method)': takes a type Python has no way
-    to hand over yet.
+    QWebEngineHttpRequest::Method &method)': names
+    'QWebEngineHttpRequest::Method', which has no cute class yet.
   - Qt's 'QWebEngineHttpRequest::~QWebEngineHttpRequest()': the destructor:
     Python removes its C++ QWebEngineHttpRequest by it, and has no other use
     for it.
@@ -64,10 +64,8 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
     QWebEngineHttpRequest &other)': assignment: Python binds a name and has
     no operator for it.
   - Qt's 'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const QUrl
-    &url, const QMap<QString, QString> &postData)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)':
-    takes a type Python has no way to hand over yet.
+    &url, const QMap<QString, QString> &postData)': names 'QMap<QString,
+    QString>', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,8 +80,8 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   - A function giving a QWebEngineHttpRequest back gives a copy the ritual
     made for Python, in a new cute QWebEngineHttpRequest.
   - Each name of Qt's QWebEngineHttpRequest that has no cute function yet,
-    'postRequest', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'postRequest', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineHttpRequest, each a class in here
@@ -465,6 +463,26 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QWebEngineHttpRequest) -> None:
+    """
+    Calls Qt's 'void QWebEngineHttpRequest::swap(QWebEngineHttpRequest
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginehttprequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineHttpRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)
+    self.uglySide.call(
+        'ritual_ZN21QWebEngineHttpRequest4swapERS_', self._addressOf(other),
+    )
+
   @overload(QByteArray)
   def unsetHeader(self, headerName: QByteArray) -> None:
     """
@@ -491,22 +509,11 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   def postRequest(*__, **_) -> Never:
     """
     Qt's 'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const QUrl
-    &url, const QMap<QString, QString> &postData)': takes a type Python has
-    no way to hand over yet.
+    &url, const QMap<QString, QString> &postData)': names 'QMap<QString,
+    QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEngineHttpRequest.postRequest' has no cute function yet. Qt's "
         "'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const "
-        "QUrl &url, const QMap<QString, QString> &postData)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineHttpRequest.swap' has no cute function yet. Qt's 'void "
-        "QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)': takes "
-        "a type Python has no way to hand over yet.")
+        "QUrl &url, const QMap<QString, QString> &postData)': names "
+        "'QMap<QString, QString>', which has no cute class yet.")

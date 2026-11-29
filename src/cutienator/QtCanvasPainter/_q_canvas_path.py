@@ -44,7 +44,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPath that has a ritual and that Python can
-  call so far, 28 names in all: 'closePath', 'moveTo', 'lineTo',
+  call so far, 29 names in all: 'swap', 'closePath', 'moveTo', 'lineTo',
   'bezierCurveTo', 'quadraticCurveTo', 'arcTo', 'arc', 'rect', 'roundRect',
   'ellipse', 'circle', 'setPathWinding', 'beginSolidSubPath',
   'beginHoleSubPath', 'addPath', 'isEmpty', 'clear', 'squeeze',
@@ -64,8 +64,6 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QCanvasPath &QCanvasPath::operator=(QCanvasPath &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCanvasPath::swap(QCanvasPath &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVariant QCanvasPath::operator QVariant() const': an operator
     Python has no name for.
   - Qt's 'QCanvasPathPrivate *QCanvasPath::d_func()': gives
@@ -86,8 +84,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanvasPath back gives a copy the ritual made for
     Python, in a new cute QCanvasPath.
   - Each name of Qt's QCanvasPath that has no cute function yet, 'd_func',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,6 +427,25 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCanvasPath) -> None:
+    """
+    Calls Qt's 'void QCanvasPath::swap(QCanvasPath &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvaspath.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasPath::swap(QCanvasPath &other)
+    self.uglySide.call(
+        'ritual_ZN11QCanvasPath4swapERS_', self._addressOf(other),
+    )
 
   def closePath(self) -> None:
     """
@@ -1367,14 +1384,3 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
         "'QCanvasPathPrivate', which has no cute class yet. Qt's 'const "
         "QCanvasPathPrivate *QCanvasPath::d_func() const': gives "
         "'QCanvasPathPrivate', which has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasPath::swap(QCanvasPath &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPath.swap' has no cute function yet. Qt's 'void "
-        "QCanvasPath::swap(QCanvasPath &other)': takes a type Python has no "
-        "way to hand over yet.")

@@ -43,7 +43,7 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaGenericStructValue that has a ritual and that
-  Python can call so far, 12 names in all: 'typeName', 'setTypeName',
+  Python can call so far, 13 names in all: 'swap', 'typeName', 'setTypeName',
   'typeId', 'setTypeId', 'structureDefinition', 'setStructureDefinition',
   'fields', 'setFields', 'toString', '__rlshift__', '__eq__', '__ne__'. It
   can be made from Python, in 4 ways; see '__init__'.
@@ -60,15 +60,13 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaGenericStructValue &QOpcUaGenericStructValue::operator=(const
     QOpcUaGenericStructValue &rhs)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaGenericStructValue
     &QOpcUaGenericStructValue::operator=(QOpcUaGenericStructValue &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QOpcUaGenericStructValue::operator QVariant() const': an
     operator Python has no name for.
   - Qt's 'QHash<QString, QVariant> &QOpcUaGenericStructValue::fieldsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QString, QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -83,8 +81,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaGenericStructValue back gives a copy the ritual
     made for Python, in a new cute QOpcUaGenericStructValue.
   - Each name of Qt's QOpcUaGenericStructValue that has no cute function yet,
-    'fieldsRef', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'fieldsRef', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,25 +565,35 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaGenericStructValue) -> None:
+    """
+    Calls Qt's 'void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuagenericstructvalue.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaGenericStructValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue &other)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaGenericStructValue4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def fieldsRef(*__, **_) -> Never:
     """
     Qt's 'QHash<QString, QVariant> &QOpcUaGenericStructValue::fieldsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QString, QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaGenericStructValue.fieldsRef' has no cute function yet. "
         "Qt's 'QHash<QString, QVariant> "
-        "&QOpcUaGenericStructValue::fieldsRef()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaGenericStructValue.swap' has no cute function yet. Qt's "
-        "'void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue "
-        "&other)': takes a type Python has no way to hand over yet.")
+        "&QOpcUaGenericStructValue::fieldsRef()': gives 'QHash<QString, "
+        "QVariant>', which has no cute class yet.")

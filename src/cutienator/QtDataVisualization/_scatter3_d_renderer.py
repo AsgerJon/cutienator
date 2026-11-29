@@ -20,24 +20,26 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from . import Abstract3DRenderer, QAbstract3DAxis, QAbstract3DGraph
+from . import QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4, QVector3D
-  from . import Q3DCamera, Q3DScene, QAbstract3DSeries, QScatter3DSeries
-  from . import SeriesRenderCache
+  from . import Q3DCamera, Q3DScene, QScatter3DSeries, QScatterDataItem
+  from . import ScatterRenderItem, SeriesRenderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   Q3DCamera = WAIT['Q3DCamera']
   Q3DScene = WAIT['QtDataVisualization:Q3DScene']
-  QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QScatter3DSeries = WAIT['QtDataVisualization:QScatter3DSeries']
+  QScatterDataItem = WAIT['QtDataVisualization:QScatterDataItem']
   QVector3D = WAIT['QVector3D']
+  ScatterRenderItem = WAIT['ScatterRenderItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -56,16 +58,18 @@ class Scatter3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Scatter3DRenderer that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'updateData',
+  can call so far, 38 names in all: 'metaObject', 'tr', 'updateData',
   'updateSeries', 'createNewCache', 'updateScene', 'updateAxisLabels',
   'updateAxisTitleVisibility', 'updateOptimizationHint', 'updateMargin',
   'convertPositionToTranslation', 'clickedIndex', 'resetClickedStatus',
   'render', 'updateSelectedItem', 'contextCleanup', 'initializeOpenGL',
-  'initShaders', 'initGradientShaders', 'initStaticSelectedItemShaders',
-  'updateShadowQuality', 'updateTextures', 'drawScene', 'drawLabels',
-  'loadBackgroundMesh', 'initSelectionShader', 'initBackgroundShaders',
-  'initStaticPointShaders', 'initSelectionBuffer', 'initDepthShader',
-  'updateDepthBuffer', 'initPointShader', 'calculateSceneScalingFactors'.
+  'fixCameraTarget', 'getVisibleItemBounds', 'initShaders',
+  'initGradientShaders', 'initStaticSelectedItemShaders',
+  'updateShadowQuality', 'updateTextures', 'fixMeshFileName', 'drawScene',
+  'drawLabels', 'loadBackgroundMesh', 'initSelectionShader',
+  'initBackgroundShaders', 'initStaticPointShaders', 'initSelectionBuffer',
+  'initDepthShader', 'updateDepthBuffer', 'initPointShader',
+  'calculateTranslation', 'calculateSceneScalingFactors', 'updateRenderItem'.
   None can be made from Python: one comes out of a function of another class
   that gives one back.
 
@@ -79,20 +83,8 @@ class Scatter3DRenderer(Abstract3DRenderer):
   - Qt's 'Scatter3DRenderer::~Scatter3DRenderer()': the destructor: Python
     never removes a C++ Scatter3DRenderer.
   - Qt's 'void Scatter3DRenderer::updateItems(const
-    QList<Scatter3DController::ChangeItem> &items)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void Scatter3DRenderer::fixCameraTarget(QVector3D &target)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void Scatter3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    QVector3D &maxBounds)': takes a type Python has no way to hand over yet.
-  - Qt's 'void Scatter3DRenderer::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh mesh)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void Scatter3DRenderer::calculateTranslation(ScatterRenderItem
-    &item)': takes a type Python has no way to hand over yet.
-  - Qt's 'void Scatter3DRenderer::updateRenderItem(const QScatterDataItem
-    &dataItem, ScatterRenderItem &renderItem)': takes a type Python has no
-    way to hand over yet.
+    QList<Scatter3DController::ChangeItem> &items)': names
+    'QList<Scatter3DController::ChangeItem>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -115,9 +107,8 @@ class Scatter3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Scatter3DRenderer that has no cute function yet,
-    '__init__', 'calculateTranslation', 'selectionColorToSeriesAndIndex',
-    'updateItems', 'updateRenderItem', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'selectionColorToSeriesAndIndex', 'updateItems', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,6 +610,58 @@ class Scatter3DRenderer(Abstract3DRenderer):
       ritual = 'ritual_own_ZN17Scatter3DRenderer16initializeOpenGLEv'
     self.uglySide.call(ritual)
 
+  @overload(QVector3D)
+  def fixCameraTarget(self, target: QVector3D) -> None:
+    """
+    Calls Qt's 'void Scatter3DRenderer::fixCameraTarget(QVector3D &target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatter3drenderer.html#fixCameraTarget
+
+    Parameters
+    ----------
+
+    target : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Scatter3DRenderer::fixCameraTarget(QVector3D &target)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer15fixCameraTargetER9QVector3D',
+        self._addressOf(target),
+    )
+
+  @overload(QVector3D, QVector3D)
+  def getVisibleItemBounds(
+      self,
+      minBounds: QVector3D,
+      maxBounds: QVector3D,
+  ) -> None:
+    """
+    Calls Qt's 'void Scatter3DRenderer::getVisibleItemBounds(QVector3D
+    &minBounds, QVector3D &maxBounds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatter3drenderer.html#getVisibleItemBounds
+
+    Parameters
+    ----------
+
+    minBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Scatter3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
+    #      QVector3D &maxBounds)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
+        self._addressOf(minBounds), self._addressOf(maxBounds),
+    )
+
   @overload(str, str)
   def initShaders(self, vertexShader: str, fragmentShader: str) -> None:
     """
@@ -764,6 +807,45 @@ class Scatter3DRenderer(Abstract3DRenderer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17Scatter3DRenderer14updateTexturesEv'
     self.uglySide.call(ritual)
+
+  @overload(str, QAbstract3DSeries.Mesh)
+  def fixMeshFileName(
+      self,
+      fileName: str,
+      mesh: QAbstract3DSeries.Mesh,
+  ) -> str:
+    """
+    Calls Qt's 'void Scatter3DRenderer::fixMeshFileName(QString &fileName,
+    QAbstract3DSeries::Mesh mesh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatter3drenderer.html#fixMeshFileName
+
+    Parameters
+    ----------
+
+    fileName : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    mesh : QAbstract3DSeries.Mesh
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'fileName', in that order.
+    """
+    #  void Scatter3DRenderer::fixMeshFileName(QString &fileName,
+    #      QAbstract3DSeries::Mesh mesh)
+    fileName = Rituals.holdText(fileName)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer15fixMeshFileNameER7QStringN17QAbstrac'
+        't3DSeries4MeshE',
+        fileName, mesh.value,
+    )
+    return Rituals.releaseText(fileName)
 
   @overload(int)
   def drawScene(self, defaultFboHandle: int) -> None:
@@ -954,6 +1036,29 @@ class Scatter3DRenderer(Abstract3DRenderer):
     #  void Scatter3DRenderer::initPointShader()
     self.uglySide.call('ritual_ZN17Scatter3DRenderer15initPointShaderEv')
 
+  @overload(ScatterRenderItem)
+  def calculateTranslation(self, item: ScatterRenderItem) -> None:
+    """
+    Calls Qt's 'void
+    Scatter3DRenderer::calculateTranslation(ScatterRenderItem &item)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatter3drenderer.html#calculateTranslation
+
+    Parameters
+    ----------
+
+    item : ScatterRenderItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Scatter3DRenderer::calculateTranslation(ScatterRenderItem &item)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer20calculateTranslationER17ScatterRende'
+        'rItem',
+        self._addressOf(item),
+    )
+
   def calculateSceneScalingFactors(self) -> None:
     """
     Calls Qt's 'void Scatter3DRenderer::calculateSceneScalingFactors()'.
@@ -966,17 +1071,37 @@ class Scatter3DRenderer(Abstract3DRenderer):
         'ritual_ZN17Scatter3DRenderer28calculateSceneScalingFactorsEv',
     )
 
-  @staticmethod
-  def calculateTranslation(*__, **_) -> Never:
+  @overload(QScatterDataItem, ScatterRenderItem)
+  def updateRenderItem(
+      self,
+      dataItem: QScatterDataItem,
+      renderItem: ScatterRenderItem,
+  ) -> None:
     """
-    Qt's 'void Scatter3DRenderer::calculateTranslation(ScatterRenderItem
-    &item)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void Scatter3DRenderer::updateRenderItem(const
+    QScatterDataItem &dataItem, ScatterRenderItem &renderItem)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatter3drenderer.html#updateRenderItem
+
+    Parameters
+    ----------
+
+    dataItem : QScatterDataItem
+      Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
+      Python's own.
+
+    renderItem : ScatterRenderItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Scatter3DRenderer.calculateTranslation' has no cute function yet. "
-        "Qt's 'void "
-        "Scatter3DRenderer::calculateTranslation(ScatterRenderItem &item)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void Scatter3DRenderer::updateRenderItem(const QScatterDataItem
+    #      &dataItem, ScatterRenderItem &renderItem)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer16updateRenderItemERK16QScatterDataIte'
+        'mR17ScatterRenderItem',
+        self._valueOf(dataItem), self._addressOf(renderItem),
+    )
 
   @staticmethod
   def selectionColorToSeriesAndIndex(*__, **_) -> Never:
@@ -996,24 +1121,12 @@ class Scatter3DRenderer(Abstract3DRenderer):
   def updateItems(*__, **_) -> Never:
     """
     Qt's 'void Scatter3DRenderer::updateItems(const
-    QList<Scatter3DController::ChangeItem> &items)': takes a type Python has
-    no way to hand over yet.
+    QList<Scatter3DController::ChangeItem> &items)': names
+    'QList<Scatter3DController::ChangeItem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Scatter3DRenderer.updateItems' has no cute function yet. Qt's "
         "'void Scatter3DRenderer::updateItems(const "
-        "QList<Scatter3DController::ChangeItem> &items)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def updateRenderItem(*__, **_) -> Never:
-    """
-    Qt's 'void Scatter3DRenderer::updateRenderItem(const QScatterDataItem
-    &dataItem, ScatterRenderItem &renderItem)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Scatter3DRenderer.updateRenderItem' has no cute function yet. "
-        "Qt's 'void Scatter3DRenderer::updateRenderItem(const "
-        "QScatterDataItem &dataItem, ScatterRenderItem &renderItem)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<Scatter3DController::ChangeItem> &items)': names "
+        "'QList<Scatter3DController::ChangeItem>', which has no cute class "
+        "yet.")

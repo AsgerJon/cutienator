@@ -13,6 +13,7 @@ qdesigner_internal::SignaturePanel binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -45,10 +46,10 @@ class SignaturePanel(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::SignaturePanel that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject',
-  'fakeMethods', 'setData', 'count', 'slotAdd', 'slotRemove',
-  'slotSelectionChanged', 'closeEditor'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  and that Python can call so far, 9 names in all: 'metaObject',
+  'fakeMethods', 'setData', 'count', 'checkSignature', 'slotAdd',
+  'slotRemove', 'slotSelectionChanged', 'closeEditor'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class SignaturePanel(QObject):
   - Qt's 'int
     qdesigner_internal::SignaturePanel::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void qdesigner_internal::SignaturePanel::checkSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -82,7 +81,7 @@ class SignaturePanel(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::SignaturePanel that has no cute
-    function yet, '__init__', 'checkSignature', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -255,6 +254,37 @@ class SignaturePanel(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def checkSignature(self, signature: str) -> bool:
+    """
+    Calls Qt's 'void qdesigner_internal::SignaturePanel::checkSignature(const
+    QString &signature, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signaturepanel.html
+
+    Parameters
+    ----------
+
+    signature : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void qdesigner_internal::SignaturePanel::checkSignature(const QString
+    #      &signature, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14SignaturePanel14checkSignatureERK7Q'
+        'StringPb',
+        signature, ctypes.addressof(ok),
+    )
+    return ok.value
+
   def slotAdd(self) -> None:
     """
     Calls Qt's 'void qdesigner_internal::SignaturePanel::slotAdd()'.
@@ -282,7 +312,7 @@ class SignaturePanel(QObject):
   @overload(QItemSelection, QItemSelection)
   def slotSelectionChanged(
       self,
-      a0: QItemSelection,
+      selected: QItemSelection,
       a1: QItemSelection,
   ) -> None:
     """
@@ -296,7 +326,7 @@ class SignaturePanel(QObject):
     Parameters
     ----------
 
-    a0 : QItemSelection
+    selected : QItemSelection
       Passed on as a value: Qt reads the C++ QItemSelection, which stays
       Python's own.
 
@@ -309,7 +339,7 @@ class SignaturePanel(QObject):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14SignaturePanel20slotSelectionChange'
         'dERK14QItemSelectionS3_',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(selected), self._valueOf(a1),
     )
 
   def closeEditor(self) -> None:
@@ -323,15 +353,3 @@ class SignaturePanel(QObject):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14SignaturePanel11closeEditorEv',
     )
-
-  @staticmethod
-  def checkSignature(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::SignaturePanel::checkSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignaturePanel.checkSignature' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::SignaturePanel::checkSignature(const QString "
-        "&signature, bool *ok)': takes a number to change where it is.")

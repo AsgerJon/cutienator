@@ -90,6 +90,13 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiTextureUploadDescription'
 
+  #  What C++ makes a QRhiTextureUploadDescription of, unasked, where a
+  #  QRhiTextureUploadDescription is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QRhiTextureUploadDescription is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRhiTextureUploadEntry',)
+
   #  Qt's '~QRhiTextureUploadDescription()'. Naming it makes this a value
   #  class: Python owns every C++ QRhiTextureUploadDescription behind a cute
   #  one, and removes it by this ritual.

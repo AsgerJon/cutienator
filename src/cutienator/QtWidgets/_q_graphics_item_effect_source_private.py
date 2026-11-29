@@ -13,6 +13,7 @@ QGraphicsItemEffectSourcePrivate binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import Qt
 from . import QGraphicsEffect, QGraphicsEffectSourcePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QRectF
   from ..QtGui import QPainter, QPixmap
@@ -33,6 +34,7 @@ else:
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
+  QRectF = WAIT['QRectF']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,18 +54,11 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   -----------
 
   Every function of Qt's QGraphicsItemEffectSourcePrivate that has a ritual
-  and that Python can call so far, 11 names in all: 'detach', 'graphicsItem',
+  and that Python can call so far, 12 names in all: 'detach', 'graphicsItem',
   'widget', 'update', 'effectBoundingRectChanged', 'isPixmap', 'styleOption',
-  'deviceRect', 'boundingRect', 'draw', 'pixmap'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QRectF
-    QGraphicsItemEffectSourcePrivate::paddedEffectRect(Qt::CoordinateSystem
-    system, QGraphicsEffect::PixmapPadMode mode, const QRectF &sourceRect,
-    bool *unpadded) const': takes a number to change where it is.
+  'deviceRect', 'boundingRect', 'draw', 'pixmap', 'paddedEffectRect'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
@@ -82,8 +77,8 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     is as in C++.
   - Python never removes the C++ QGraphicsItemEffectSourcePrivate.
   - Each name of Qt's QGraphicsItemEffectSourcePrivate that has no cute
-    function yet, '__init__', 'paddedEffectRect', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,6 +298,56 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
+  @overload(Qt.CoordinateSystem, QGraphicsEffect.PixmapPadMode, QRectF)
+  def paddedEffectRect(
+      self,
+      system: Qt.CoordinateSystem,
+      mode: QGraphicsEffect.PixmapPadMode,
+      sourceRect: QRectF,
+  ) -> Tuple[QRectF, bool]:
+    """
+    Calls Qt's 'QRectF
+    QGraphicsItemEffectSourcePrivate::paddedEffectRect(Qt::CoordinateSystem
+    system, QGraphicsEffect::PixmapPadMode mode, const QRectF &sourceRect,
+    bool *unpadded) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsitemeffectsourceprivate.html
+
+    Parameters
+    ----------
+
+    system : Qt.CoordinateSystem
+      Passed on as its number.
+
+    mode : QGraphicsEffect.PixmapPadMode
+      Passed on as its number.
+
+    sourceRect : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[QRectF, bool]
+      A new cute QRectF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'unpadded'.
+    """
+    #  QRectF QGraphicsItemEffectSourcePrivate::paddedEffectRect(Qt::
+    #      CoordinateSystem system, QGraphicsEffect::PixmapPadMode mode,
+    #      const QRectF &sourceRect, bool *unpadded) const
+    unpadded = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK32QGraphicsItemEffectSourcePrivate16paddedEffectRectEN2Q'
+        't16CoordinateSystemEN15QGraphicsEffect13PixmapPadModeERK6QRectFPb',
+        system.value, mode.value, self._valueOf(sourceRect),
+        ctypes.addressof(unpadded),
+    )
+    from ..QtCore import QRectF
+    given = QRectF._cuteOwning(address)
+    return given, unpadded.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +449,7 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
 
   @overload(QPainter)
   @overload(NoneType)
-  def draw(self, a0: Optional[QPainter]) -> None:
+  def draw(self, painter: Optional[QPainter]) -> None:
     """
     Calls Qt's 'void QGraphicsItemEffectSourcePrivate::draw(QPainter *a0)'.
 
@@ -414,28 +459,12 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QGraphicsItemEffectSourcePrivate::draw(QPainter *a0)
     self.uglySide.call(
         'ritual_ZN32QGraphicsItemEffectSourcePrivate4drawEP8QPainter',
-        self._addressOf(a0),
+        self._addressOf(painter),
     )
-
-  @staticmethod
-  def paddedEffectRect(*__, **_) -> Never:
-    """
-    Qt's 'QRectF
-    QGraphicsItemEffectSourcePrivate::paddedEffectRect(Qt::CoordinateSystem
-    system, QGraphicsEffect::PixmapPadMode mode, const QRectF &sourceRect,
-    bool *unpadded) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItemEffectSourcePrivate.paddedEffectRect' has no cute "
-        "function yet. Qt's 'QRectF "
-        "QGraphicsItemEffectSourcePrivate::paddedEffectRect(Qt::CoordinateSy"
-        "stem system, QGraphicsEffect::PixmapPadMode mode, const QRectF "
-        "&sourceRect, bool *unpadded) const': takes a number to change "
-        "where it is.")

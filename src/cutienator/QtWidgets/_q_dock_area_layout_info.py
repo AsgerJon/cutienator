@@ -12,6 +12,7 @@ QDockAreaLayoutInfo binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,11 +23,11 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QRect, QSize
   from ..QtGui import QRegion
-  from . import QWidget
+  from . import QLayoutItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,10 +52,10 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayoutInfo that has a ritual and that
-  Python can call so far, 13 names in all: 'size', 'info', 'expansive',
+  Python can call so far, 14 names in all: 'size', 'info', 'expansive',
   'separatorRect', 'clear', 'isEmpty', 'onlyHasPlaceholders', 'next', 'prev',
-  'separatorRegion', 'currentTabId', 'setCurrentTab', 'setCurrentTabId'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'separatorRegion', 'itemAt', 'currentTabId', 'setCurrentTab',
+  'setCurrentTabId'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +64,13 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     QInternal::DockPosition _dockPos, Qt::Orientation _o, int tbhape,
     QMainWindow *window)': names 'int', which has no cute class yet.
   - Qt's 'QRect QDockAreaLayoutInfo::separatorRect(const QList<int> &path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
   - Qt's 'bool QDockAreaLayoutInfo::hasGapItem(const QList<int> &path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
   - Qt's 'QList<int> QDockAreaLayoutInfo::indexOf(const QWidget *widget)
     const': gives a type Python has no way to take yet.
   - Qt's 'QList<int> QDockAreaLayoutInfo::indexOfPlaceHolder(const QString
     &objectName) const': gives a type Python has no way to take yet.
-  - Qt's 'QLayoutItem *QDockAreaLayoutInfo::itemAt(int *x, int index) const':
-    takes a number to change where it is.
   - Qt's 'QSet<QWidget *> QDockAreaLayoutInfo::usedSeparatorWidgets() const':
     gives a type Python has no way to take yet.
   - Qt's 'QDockAreaLayoutInfo::~QDockAreaLayoutInfo()': the destructor:
@@ -104,7 +103,7 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QDockAreaLayoutInfo that has no cute function yet,
     'add', 'apply', 'changeSize', 'deleteAllLayoutItems', 'findSeparator',
     'fitItems', 'gapIndex', 'hasFixedSize', 'hasGapItem', 'indexOf',
-    'indexOfPlaceHolder', 'insertGap', 'item', 'itemAt', 'itemRect',
+    'indexOfPlaceHolder', 'insertGap', 'item', 'itemRect',
     'mainWindowLayout', 'maximumSize', 'minimumSize', 'moveTab',
     'paintSeparators', 'plug', 'remove', 'reparentWidgets', 'restoreState',
     'saveState', 'separatorMove', 'setTabBarShape', 'sizeHint', 'split',
@@ -293,6 +292,37 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QRegion
     return QRegion._cuteOwning(address)
+
+  @overload(int)
+  def itemAt(self, index: int) -> Tuple[Optional[QLayoutItem], int]:
+    """
+    Calls Qt's 'QLayoutItem *QDockAreaLayoutInfo::itemAt(int *x, int index)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayoutinfo.html#itemAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QLayoutItem], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'x'.
+    """
+    #  QLayoutItem *QDockAreaLayoutInfo::itemAt(int *x, int index) const
+    x = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK19QDockAreaLayoutInfo6itemAtEPii',
+        ctypes.addressof(x), index,
+    )
+    from . import QLayoutItem
+    given = QLayoutItem._cuteAt(address)
+    return given, x.value
 
   def currentTabId(self) -> int:
     """
@@ -570,12 +600,12 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   def hasGapItem(*__, **_) -> Never:
     """
     Qt's 'bool QDockAreaLayoutInfo::hasGapItem(const QList<int> &path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDockAreaLayoutInfo.hasGapItem' has no cute function yet. Qt's "
         "'bool QDockAreaLayoutInfo::hasGapItem(const QList<int> &path) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def indexOf(*__, **_) -> Never:
@@ -631,17 +661,6 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
         "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def itemAt(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QDockAreaLayoutInfo::itemAt(int *x, int index) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayoutInfo.itemAt' has no cute function yet. Qt's "
-        "'QLayoutItem *QDockAreaLayoutInfo::itemAt(int *x, int index) "
-        "const': takes a number to change where it is.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:

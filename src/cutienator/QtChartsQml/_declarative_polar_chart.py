@@ -132,6 +132,12 @@ class DeclarativePolarChart(DeclarativeChart):
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativePolarChart'
 
+  #  What C++ makes a DeclarativePolarChart of, unasked, where a
+  #  DeclarativePolarChart is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  DeclarativePolarChart is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ DeclarativePolarChart Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

@@ -25,13 +25,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QIODevice, QMetaObject
-  from . import QAudioDevice, QAudioFormat
+  from . import QAudioDevice, QAudioFormat, QAudioSource
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioDevice = WAIT['QAudioDevice']
   QAudioFormat = WAIT['QAudioFormat']
+  QAudioSource = WAIT['QAudioSource']
   QIODevice = WAIT['QIODevice']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,10 +53,10 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
   -----------
 
   Every function of Qt's QPlatformAudioSource that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'start',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'start',
   'stop', 'reset', 'suspend', 'resume', 'bytesReady', 'setBufferSize',
-  'bufferSize', 'processedUSecs', 'hasCallbackAPI'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'bufferSize', 'processedUSecs', 'hasCallbackAPI', 'get'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +75,6 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     way to take yet.
   - Qt's 'void QPlatformAudioSource::start(AudioCallback &&a0)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QPlatformAudioSource *QPlatformAudioSource::get(const QAudioSource
-    &a0)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -97,8 +96,8 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformAudioSource that has no cute function yet,
-    'get', 'nativePeriodFrames', 'setNativePeriodFrames', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'nativePeriodFrames', 'setNativePeriodFrames', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +146,37 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
         'ritual_ZN20QPlatformAudioSource2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(QAudioSource)
+  def get(source: QAudioSource) -> Optional[QPlatformAudioSource]:
+    """
+    Calls Qt's 'QPlatformAudioSource *QPlatformAudioSource::get(const
+    QAudioSource &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformaudiosource.html#get
+
+    Parameters
+    ----------
+
+    source : QAudioSource
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QPlatformAudioSource]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QPlatformAudioSource *QPlatformAudioSource::get(const QAudioSource
+    #      &a0)
+    address = Rituals.call(
+        'ritual_ZN20QPlatformAudioSource3getERK12QAudioSource',
+        CuteMixin._addressOf(source),
+    )
+    return QPlatformAudioSource._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,8 +379,8 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
   @overload(QAudioDevice, QAudioFormat, NoneType)
   def __init__(
       self,
-      a0: QAudioDevice,
-      a1: QAudioFormat,
+      device: QAudioDevice,
+      format: QAudioFormat,
       parent: Optional[QObject],
   ) -> None:
     """
@@ -364,11 +394,11 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
-    a1 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
@@ -381,7 +411,7 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     self._noteCreation(QPlatformAudioSource, lambda: Rituals.call(
         'ritual_ZN20QPlatformAudioSourceC1E12QAudioDeviceRK12QAudioFormatP7'
         'QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
         'QObject'),
     ))
 
@@ -493,18 +523,6 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QPlatformAudioSource14hasCallbackAPIEv'
     return self.uglySide.call(ritual)
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QPlatformAudioSource *QPlatformAudioSource::get(const QAudioSource
-    &a0)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformAudioSource.get' has no cute function yet. Qt's "
-        "'QPlatformAudioSource *QPlatformAudioSource::get(const "
-        "QAudioSource &a0)': takes a type Python has no way to hand over "
-        "yet.")
 
   @staticmethod
   def nativePeriodFrames(*__, **_) -> Never:

@@ -176,7 +176,7 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAudioFormat)
-  def setAudioFormat(self, a0: QAudioFormat) -> None:
+  def setAudioFormat(self, format: QAudioFormat) -> None:
     """
     Calls Qt's 'void QDrWavAudioDecoder::setAudioFormat(const QAudioFormat
     &a0)'.
@@ -187,14 +187,14 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
     Parameters
     ----------
 
-    a0 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
     """
     #  void QDrWavAudioDecoder::setAudioFormat(const QAudioFormat &a0)
     self.uglySide.call(
         'ritual_ZN18QDrWavAudioDecoder14setAudioFormatERK12QAudioFormat',
-        self._valueOf(a0),
+        self._valueOf(format),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

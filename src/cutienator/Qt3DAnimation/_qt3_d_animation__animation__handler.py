@@ -49,15 +49,16 @@ class Handler(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ Qt3DAnimation::Animation::Handler.
   - Qt's 'void
     Qt3DAnimation::Animation::Handler::setClipAnimatorRunning(const
-    HClipAnimator &handle, bool running)': takes a type Python has no way to
-    hand over yet.
+    HClipAnimator &handle, bool running)': names
+    'Qt3DAnimation::Animation::HClipAnimator', which has no cute class yet.
   - Qt's 'QVector<HClipAnimator>
     Qt3DAnimation::Animation::Handler::runningClipAnimators() const': gives a
     type Python has no way to take yet.
   - Qt's 'void
     Qt3DAnimation::Animation::Handler::setBlendedClipAnimatorRunning(const
-    HBlendedClipAnimator &handle, bool running)': takes a type Python has no
-    way to hand over yet.
+    HBlendedClipAnimator &handle, bool running)': names
+    'Qt3DAnimation::Animation::HBlendedClipAnimator', which has no cute class
+    yet.
   - Qt's 'QVector<HBlendedClipAnimator>
     Qt3DAnimation::Animation::Handler::runningBlenndedClipAnimators() const':
     gives a type Python has no way to take yet.
@@ -512,27 +513,30 @@ class Handler(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     Qt3DAnimation::Animation::Handler::setBlendedClipAnimatorRunning(const
-    HBlendedClipAnimator &handle, bool running)': takes a type Python has no
-    way to hand over yet.
+    HBlendedClipAnimator &handle, bool running)': names
+    'Qt3DAnimation::Animation::HBlendedClipAnimator', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.Handler.setBlendedClipAnimatorRunning' "
         "has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::Handler::setBlendedClipAnimatorRunning(co"
-        "nst HBlendedClipAnimator &handle, bool running)': takes a type "
-        "Python has no way to hand over yet.")
+        "nst HBlendedClipAnimator &handle, bool running)': names "
+        "'Qt3DAnimation::Animation::HBlendedClipAnimator', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setClipAnimatorRunning(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DAnimation::Animation::Handler::setClipAnimatorRunning(const
-    HClipAnimator &handle, bool running)': takes a type Python has no way to
-    hand over yet.
+    HClipAnimator &handle, bool running)': names
+    'Qt3DAnimation::Animation::HClipAnimator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.Handler.setClipAnimatorRunning' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::Handler::setClipAnimatorRunning(const "
-        "HClipAnimator &handle, bool running)': takes a type Python has no "
-        "way to hand over yet.")
+        "HClipAnimator &handle, bool running)': names "
+        "'Qt3DAnimation::Animation::HClipAnimator', which has no cute class "
+        "yet.")

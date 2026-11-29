@@ -154,6 +154,12 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQuickWorkerScript_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQuickWorkerScript of, unasked, where a
+  #  QQuickWorkerScript is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWorkerScript is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickWorkerScript Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -222,7 +228,7 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def setSource(self, a0: QUrl) -> None:
+  def setSource(self, source: QUrl) -> None:
     """
     Calls Qt's 'void QQuickWorkerScript::setSource(const QUrl &a0)'.
 
@@ -231,12 +237,13 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QUrl
+    source : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQuickWorkerScript::setSource(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN18QQuickWorkerScript9setSourceERK4QUrl', self._valueOf(a0),
+        'ritual_ZN18QQuickWorkerScript9setSourceERK4QUrl',
+        self._valueOf(source),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +305,7 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def sendMessage(self, a0: Optional[QQmlV4Function]) -> None:
+  def sendMessage(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQuickWorkerScript::sendMessage(QQmlV4FunctionPtr a0)'.
 
@@ -308,14 +315,14 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWorkerScript::sendMessage(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN18QQuickWorkerScript11sendMessageEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   def sourceChanged(self) -> None:
@@ -386,7 +393,7 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickWorkerScript::event(QEvent *a0)'.
 
@@ -395,7 +402,7 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -403,7 +410,7 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN18QQuickWorkerScript5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QQuickWorkerScript5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   def engine(self) -> Optional[QQuickWorkerScriptEngine]:
     """

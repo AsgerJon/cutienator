@@ -7,6 +7,7 @@ QFileDevice binding of the Qt C++
 #  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import QIODevice, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QDateTime, QFileDevicePrivate, QMetaObject
 else:
@@ -25,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
+  QFileDevicePrivate = WAIT['QFileDevicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,11 +45,11 @@ class QFileDevice(QIODevice):
   -----------
 
   Every function of Qt's QFileDevice that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'd_func', 'error',
+  call so far, 21 names in all: 'metaObject', 'tr', 'd_func', 'error',
   'unsetError', 'close', 'isSequential', 'handle', 'fileName', 'pos', 'seek',
   'atEnd', 'flush', 'size', 'resize', 'permissions', 'setPermissions',
-  'fileTime', 'setFileTime', 'writeData'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'unmap', 'fileTime', 'setFileTime', 'writeData'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +62,6 @@ class QFileDevice(QIODevice):
     Python what 'QFileDevicePrivate *QFileDevice::d_func()' takes.
   - Qt's 'QFileDevice::~QFileDevice()': the destructor: Python never removes
     a C++ QFileDevice.
-  - Qt's 'bool QFileDevice::unmap(uchar *address)': takes a number to change
-    where it is.
-  - Qt's 'QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'qint64 QFileDevice::readData(char *data, qint64 maxlen)': names
     'char', which has no cute class yet.
   - Qt's 'qint64 QFileDevice::readLineData(char *data, qint64 maxlen)': names
@@ -89,9 +87,8 @@ class QFileDevice(QIODevice):
   - Qt tells when it has removed the C++ QFileDevice. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFileDevice that has no cute function yet, 'map',
-    'unmap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QFileDevice that has no cute function yet, 'map', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFileDevice, each a class in here as in C++,
@@ -229,6 +226,12 @@ class QFileDevice(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileDevice'
+
+  #  What C++ makes a QFileDevice of, unasked, where a QFileDevice is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QFileDevice is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QFileDevicePrivate',)
 
   #  A C++ QFileDevice Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -533,6 +536,38 @@ class QFileDevice(QIODevice):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QFileDevicePrivate)
+  @overload(QFileDevicePrivate, QObject)
+  @overload(QFileDevicePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QFileDevicePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#QFileDevice
+
+    Parameters
+    ----------
+
+    dd : QFileDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)
+    self._noteCreation(QFileDevice, lambda: Rituals.call(
+        'ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,6 +674,25 @@ class QFileDevice(QIODevice):
       ritual = 'ritual_own_ZN11QFileDevice6resizeEx'
     return self.uglySide.call(ritual, sz)
 
+  def unmap(self) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QFileDevice::unmap(uchar *address)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#unmap
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'address'.
+    """
+    #  bool QFileDevice::unmap(uchar *address)
+    address = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZN11QFileDevice5unmapEPh', ctypes.addressof(address),
+    )
+    return given, address.value
+
   @overload(str, int)
   @overload(NoneType, int)
   def writeData(self, data: Optional[str], len: int) -> int:
@@ -671,14 +725,3 @@ class QFileDevice(QIODevice):
         "'QFileDevice.map' has no cute function yet. Qt's 'uchar "
         "*QFileDevice::map(qint64 offset, qint64 size, MemoryMapFlags "
         "flags)': takes or gives a type that cannot be passed yet: uchar *.")
-
-  @staticmethod
-  def unmap(*__, **_) -> Never:
-    """
-    Qt's 'bool QFileDevice::unmap(uchar *address)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QFileDevice.unmap' has no cute function yet. Qt's 'bool "
-        "QFileDevice::unmap(uchar *address)': takes a number to change "
-        "where it is.")

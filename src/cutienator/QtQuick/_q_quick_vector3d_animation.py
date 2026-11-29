@@ -146,6 +146,12 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVector3dAnimation'
 
+  #  What C++ makes a QQuickVector3dAnimation of, unasked, where a
+  #  QQuickVector3dAnimation is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickVector3dAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickVector3dAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -226,7 +232,7 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVector3D)
-  def setFrom(self, a0: QVector3D) -> None:
+  def setFrom(self, f: QVector3D) -> None:
     """
     Calls Qt's 'void QQuickVector3dAnimation::setFrom(QVector3D a0)'.
 
@@ -236,18 +242,18 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QVector3D
+    f : QVector3D
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
     """
     #  void QQuickVector3dAnimation::setFrom(QVector3D a0)
     self.uglySide.call(
         'ritual_ZN23QQuickVector3dAnimation7setFromE9QVector3D',
-        self._valueOf(a0),
+        self._valueOf(f),
     )
 
   @overload(QVector3D)
-  def setTo(self, a0: QVector3D) -> None:
+  def setTo(self, t: QVector3D) -> None:
     """
     Calls Qt's 'void QQuickVector3dAnimation::setTo(QVector3D a0)'.
 
@@ -256,14 +262,14 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QVector3D
+    t : QVector3D
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
     """
     #  void QQuickVector3dAnimation::setTo(QVector3D a0)
     self.uglySide.call(
         'ritual_ZN23QQuickVector3dAnimation5setToE9QVector3D',
-        self._valueOf(a0),
+        self._valueOf(t),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

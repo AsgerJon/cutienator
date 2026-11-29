@@ -138,7 +138,7 @@ class QQuickPackage(QObject):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      o: Optional[QObject],
   ) -> Optional[QQuickPackageAttached]:
     """
     Calls Qt's 'QQuickPackageAttached
@@ -150,7 +150,7 @@ class QQuickPackage(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -165,7 +165,7 @@ class QQuickPackage(QObject):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN13QQuickPackage21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(o, 'QObject'),
     )
     from . import QQuickPackageAttached
     return QQuickPackageAttached._cuteAt(address)
@@ -177,6 +177,12 @@ class QQuickPackage(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPackage'
+
+  #  What C++ makes a QQuickPackage of, unasked, where a QQuickPackage is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPackage is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickPackage Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -274,7 +280,7 @@ class QQuickPackage(QObject):
 
   @overload()
   @overload(str)
-  def part(self, a0: str = '') -> Optional[QObject]:
+  def part(self, name: str = '') -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQuickPackage::part(const QString &a0)'.
 
@@ -283,7 +289,7 @@ class QQuickPackage(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call. May be left
       out, as in Qt: it is then ''.
 
@@ -296,12 +302,12 @@ class QQuickPackage(QObject):
     """
     #  QObject *QQuickPackage::part(const QString &a0)
     address = self.uglySide.call(
-        'ritual_ZN13QQuickPackage4partERK7QString', a0,
+        'ritual_ZN13QQuickPackage4partERK7QString', name,
     )
     return QObject._cuteAt(address)
 
   @overload(str)
-  def hasPart(self, a0: str) -> bool:
+  def hasPart(self, name: str) -> bool:
     """
     Calls Qt's 'bool QQuickPackage::hasPart(const QString &a0)'.
 
@@ -310,12 +316,12 @@ class QQuickPackage(QObject):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QQuickPackage::hasPart(const QString &a0)
     return self.uglySide.call(
-        'ritual_ZN13QQuickPackage7hasPartERK7QString', a0,
+        'ritual_ZN13QQuickPackage7hasPartERK7QString', name,
     )
 
   @staticmethod

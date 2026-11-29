@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +30,8 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextBoundaryFinder that has a ritual and that
-  Python can call so far, 11 names in all: 'isValid', 'type', 'string',
-  'toStart', 'toEnd', 'position', 'setPosition', 'toNextBoundary',
+  Python can call so far, 12 names in all: 'swap', 'isValid', 'type',
+  'string', 'toStart', 'toEnd', 'position', 'setPosition', 'toNextBoundary',
   'toPreviousBoundary', 'isAtBoundary', 'boundaryReasons'. It can be made
   from Python, in 3 ways; see '__init__'.
 
@@ -52,14 +49,13 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTextBoundaryFinder::~QTextBoundaryFinder()': the destructor:
     Python removes its C++ QTextBoundaryFinder by it, and has no other use
     for it.
-  - Qt's 'void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type, const
     QChar *chars, qsizetype length, unsigned char *buffer, qsizetype
-    bufferSize)': takes a number to change where it is.
+    bufferSize)': takes a number or text to change, which a constructor
+    cannot give back.
   - Qt's 'QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type,
     QStringView str, unsigned char *buffer, qsizetype bufferSize)': takes a
-    number to change where it is.
+    number or text to change, which a constructor cannot give back.
 
   What to expect
   --------------
@@ -73,9 +69,6 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextBoundaryFinder back gives a copy the ritual made
     for Python, in a new cute QTextBoundaryFinder.
-  - Each name of Qt's QTextBoundaryFinder that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QTextBoundaryFinder, each a class in here as
@@ -339,6 +332,25 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QTextBoundaryFinder) -> None:
+    """
+    Calls Qt's 'void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextboundaryfinder.html#swap
+
+    Parameters
+    ----------
+
+    other : QTextBoundaryFinder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)
+    self.uglySide.call(
+        'ritual_ZN19QTextBoundaryFinder4swapERS_', self._addressOf(other),
+    )
+
   def toStart(self) -> None:
     """
     Calls Qt's 'void QTextBoundaryFinder::toStart()'.
@@ -380,14 +392,3 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN19QTextBoundaryFinder18toPreviousBoundaryEv',
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextBoundaryFinder.swap' has no cute function yet. Qt's 'void "
-        "QTextBoundaryFinder::swap(QTextBoundaryFinder &other)': takes a "
-        "type Python has no way to hand over yet.")

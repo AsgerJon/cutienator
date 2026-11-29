@@ -47,11 +47,11 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformMediaRecorder that has a ritual and that
-  Python can call so far, 25 names in all: 'isLocationWritable', 'state',
-  'pause', 'resume', 'stop', 'duration', 'setMetaData', 'metaData', 'error',
-  'errorString', 'outputLocation', 'setOutputLocation', 'actualLocation',
-  'clearActualLocation', 'clearError', 'outputDevice', 'setOutputDevice',
-  'updateAutoStop', 'stateChanged', 'durationChanged',
+  Python can call so far, 26 names in all: 'isLocationWritable', 'state',
+  'record', 'pause', 'resume', 'stop', 'duration', 'setMetaData', 'metaData',
+  'error', 'errorString', 'outputLocation', 'setOutputLocation',
+  'actualLocation', 'clearActualLocation', 'clearError', 'outputDevice',
+  'setOutputDevice', 'updateAutoStop', 'stateChanged', 'durationChanged',
   'actualLocationChanged', 'updateError', 'metaDataChanged', 'mediaRecorder',
   'findActualLocation'. None can be made from Python: one comes out of a
   function of another class that gives one back.
@@ -61,8 +61,6 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QPlatformMediaRecorder::~QPlatformMediaRecorder()': the destructor:
     Python never removes a C++ QPlatformMediaRecorder.
-  - Qt's 'void QPlatformMediaRecorder::record(QMediaEncoderSettings
-    &settings)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,8 +81,8 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformMediaRecorder.
   - Each name of Qt's QPlatformMediaRecorder that has no cute function yet,
-    '__init__', 'record', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +397,7 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMediaMetaData)
-  def setMetaData(self, a0: QMediaMetaData) -> None:
+  def setMetaData(self, metaData: QMediaMetaData) -> None:
     """
     Calls Qt's 'void QPlatformMediaRecorder::setMetaData(const QMediaMetaData
     &a0)'.
@@ -410,7 +408,7 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMediaMetaData
+    metaData : QMediaMetaData
       Passed on as a value: Qt reads the C++ QMediaMetaData, which stays
       Python's own.
     """
@@ -421,7 +419,7 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN22QPlatformMediaRecorder11setMetaDataERK14QMediaMet'
           'aData')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(metaData))
 
   @overload(QUrl)
   def setOutputLocation(self, location: QUrl) -> None:
@@ -512,6 +510,27 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMediaEncoderSettings)
+  def record(self, settings: QMediaEncoderSettings) -> None:
+    """
+    Calls Qt's 'void QPlatformMediaRecorder::record(QMediaEncoderSettings
+    &settings)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformmediarecorder.html#record
+
+    Parameters
+    ----------
+
+    settings : QMediaEncoderSettings
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlatformMediaRecorder::record(QMediaEncoderSettings &settings)
+    self.uglySide.call(
+        'ritual_ZN22QPlatformMediaRecorder6recordER21QMediaEncoderSettings',
+        self._addressOf(settings),
+    )
 
   def pause(self) -> None:
     """
@@ -710,14 +729,3 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QPlatformMediaRecorder13mediaRecorderEv',
     )
     return QMediaRecorder._cuteAt(address)
-
-  @staticmethod
-  def record(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformMediaRecorder::record(QMediaEncoderSettings
-    &settings)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaRecorder.record' has no cute function yet. Qt's "
-        "'void QPlatformMediaRecorder::record(QMediaEncoderSettings "
-        "&settings)': takes a type Python has no way to hand over yet.")

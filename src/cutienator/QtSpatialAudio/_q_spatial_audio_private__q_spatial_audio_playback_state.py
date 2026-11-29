@@ -122,7 +122,7 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setLoops(self, a0: int) -> None:
+  def setLoops(self, loops: int) -> None:
     """
     Calls Qt's 'void
     QSpatialAudioPrivate::QSpatialAudioPlaybackState::setLoops(int a0)'.
@@ -133,7 +133,7 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    loops : int
       Passed on as it is.
     """
     #  void QSpatialAudioPrivate::QSpatialAudioPlaybackState::setLoops(int
@@ -141,7 +141,7 @@ class QSpatialAudioPlaybackState(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QSpatialAudioPrivate26QSpatialAudioPlaybackState8setLoo'
         'psEi',
-        a0,
+        loops,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

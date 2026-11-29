@@ -66,7 +66,7 @@ class QCustomSeries(QAbstractSeries):
   - Qt's 'QCustomSeries::~QCustomSeries()': the destructor: Python never
     removes a C++ QCustomSeries.
   - Qt's 'QCustomSeries::QCustomSeries(QCustomSeriesPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QCustomSeriesPrivate', which has no cute class yet.
   - Qt's 'QCustomSeriesPrivate *QCustomSeries::d_func()': gives
     'QCustomSeriesPrivate', which has no cute class yet.
   - Qt's 'const QCustomSeriesPrivate *QCustomSeries::d_func() const': gives

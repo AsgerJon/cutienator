@@ -58,14 +58,14 @@ class JsonObject(QV4.Object):
   ------------------------------------------
 
   - Qt's 'QJsonValue QV4::JsonObject::toJsonValue(const QV4::Value &value,
-    V4ObjectSet &visitedObjects)': takes a type Python has no way to hand
-    over yet.
+    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
+    which has no cute class yet.
   - Qt's 'QJsonObject QV4::JsonObject::toJsonObject(const Object *o,
-    V4ObjectSet &visitedObjects)': takes a type Python has no way to hand
-    over yet.
+    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
+    which has no cute class yet.
   - Qt's 'QJsonArray QV4::JsonObject::toJsonArray(const Object *o,
-    V4ObjectSet &visitedObjects)': takes a type Python has no way to hand
-    over yet.
+    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

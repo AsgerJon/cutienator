@@ -99,7 +99,7 @@ class QSpiApplicationAdaptor(QObject):
   @staticmethod
   @overload(QKeyEvent)
   @overload(NoneType)
-  def copyKeyEvent(a0: Optional[QKeyEvent]) -> Optional[QKeyEvent]:
+  def copyKeyEvent(old: Optional[QKeyEvent]) -> Optional[QKeyEvent]:
     """
     Calls Qt's 'QKeyEvent *QSpiApplicationAdaptor::copyKeyEvent(QKeyEvent
     *a0)'.
@@ -110,7 +110,7 @@ class QSpiApplicationAdaptor(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    old : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -124,7 +124,7 @@ class QSpiApplicationAdaptor(QObject):
     #  QKeyEvent *QSpiApplicationAdaptor::copyKeyEvent(QKeyEvent *a0)
     address = Rituals.call(
         'ritual_ZN22QSpiApplicationAdaptor12copyKeyEventEP9QKeyEvent',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(old),
     )
     from . import QKeyEvent
     return QKeyEvent._cuteAt(address)

@@ -88,6 +88,12 @@ class Updater(QSGNodeUpdater):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGBatchRenderer::Updater'
 
+  #  What C++ makes a QSGBatchRenderer::Updater of, unasked, where a
+  #  QSGBatchRenderer::Updater is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSGBatchRenderer::Updater is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGBatchRenderer.Renderer',)
+
   #  Fallback Variables
 
   #  Private Variables

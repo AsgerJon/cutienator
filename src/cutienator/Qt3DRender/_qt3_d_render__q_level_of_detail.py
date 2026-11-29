@@ -50,7 +50,7 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   'currentIndex', 'thresholdType', 'volumeOverride', 'createBoundingSphere',
   'setCamera', 'setCurrentIndex', 'setThresholdType', 'setVolumeOverride',
   'cameraChanged', 'currentIndexChanged', 'thresholdTypeChanged',
-  'volumeOverrideChanged', 'd_func'. It can be made from Python, in 1 way;
+  'volumeOverrideChanged', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -65,13 +65,10 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   - Qt's 'QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() const': gives
     a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const QList<qreal>
-    &thresholds)': takes a type Python has no way to hand over yet.
+    &thresholds)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'void Qt3DRender::QLevelOfDetail::thresholdsChanged(const
-    QList<qreal> &thresholds)': takes a type Python has no way to hand over
+    QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute class
     yet.
-  - Qt's 'Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()
     const': takes in Python what 'QLevelOfDetailPrivate
     *Qt3DRender::QLevelOfDetail::d_func()' takes.
@@ -418,6 +415,41 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         self._addressOf(parent),
     ))
 
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'])
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QLevelOfDetailPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#QLevelOfDetail
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QLevelOfDetailPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QLevelOfDetail::QLevelOfDetail(QLevelOfDetailPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QLevelOfDetail, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender14QLevelOfDetailC1ERNS_21QLevelOfDetailPrivat'
+        'eEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,13 +630,13 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   def setThresholds(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const QList<qreal>
-    &thresholds)': takes a type Python has no way to hand over yet.
+    &thresholds)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QLevelOfDetail.setThresholds' has no cute function "
         "yet. Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const "
-        "QList<qreal> &thresholds)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<qreal> &thresholds)': names 'QList<qreal>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def thresholds(*__, **_) -> Never:
@@ -621,11 +653,11 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   def thresholdsChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QLevelOfDetail::thresholdsChanged(const
-    QList<qreal> &thresholds)': takes a type Python has no way to hand over
+    QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QLevelOfDetail.thresholdsChanged' has no cute function "
         "yet. Qt's 'void "
         "Qt3DRender::QLevelOfDetail::thresholdsChanged(const QList<qreal> "
-        "&thresholds)': takes a type Python has no way to hand over yet.")
+        "&thresholds)': names 'QList<qreal>', which has no cute class yet.")

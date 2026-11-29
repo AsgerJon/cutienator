@@ -42,7 +42,7 @@ class QNode(QObject):
   can call so far, 13 names in all: 'metaObject', 'tr', 'id', 'parentNode',
   'notificationsBlocked', 'blockNotifications', 'isEnabled', 'setParent',
   'setEnabled', 'parentChanged', 'enabledChanged', 'nodeDestroyed', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +55,6 @@ class QNode(QObject):
     C++ Qt3DCore::QNode.
   - Qt's 'QNodeVector Qt3DCore::QNode::childNodes() const': gives a type
     Python has no way to take yet.
-  - Qt's 'Qt3DCore::QNode::QNode(QNodePrivate &dd, QNode *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QNodePrivate *Qt3DCore::QNode::d_func() const': takes in
     Python what 'QNodePrivate *Qt3DCore::QNode::d_func()' takes.
 
@@ -301,6 +299,37 @@ class QNode(QObject):
     #  Qt3DCore::QNode::QNode(QNode *parent)
     self._noteCreation(QNode, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore5QNodeC1EPS0_', self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QNodePrivate'])
+  @overload(WAIT['Qt3DCore.QNodePrivate'], THIS)
+  @overload(WAIT['Qt3DCore.QNodePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QNodePrivate,
+      parent: Optional[QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QNode::QNode(QNodePrivate &dd,
+    QNode *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnode.html#QNode
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QNode::QNode(QNodePrivate &dd, QNode *parent)
+    self._noteCreation(QNode, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5QNodeC1ERNS_12QNodePrivateEPS0_',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

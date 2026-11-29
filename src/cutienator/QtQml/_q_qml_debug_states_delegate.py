@@ -12,6 +12,7 @@ QQmlDebugStatesDelegate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,11 +23,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject, QVariant
+  from . import QQmlContext, QQmlProperty
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QObject = WAIT['QObject']
+  QQmlContext = WAIT['QQmlContext']
+  QQmlProperty = WAIT['QQmlProperty']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -43,9 +47,10 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlDebugStatesDelegate that has a ritual and that
-  Python can call so far, 2 names in all: 'setBindingForInvalidProperty',
-  'resetBindingForInvalidProperty'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  Python can call so far, 3 names in all: 'updateBinding',
+  'setBindingForInvalidProperty', 'resetBindingForInvalidProperty'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,12 +58,8 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlDebugStatesDelegate::~QQmlDebugStatesDelegate()': the
     destructor: Python never removes a C++ QQmlDebugStatesDelegate.
   - Qt's 'void QQmlDebugStatesDelegate::buildStatesList(bool cleanList, const
-    QList<QPointer<QObject>> &instances)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext *context,
-    const QQmlProperty &property, const QVariant &expression, bool
-    isLiteralValue, const QString &fileName, int line, int column, bool
-    *inBaseState)': takes a number to change where it is.
+    QList<QPointer<QObject>> &instances)': names 'QList<QPointer<QObject>>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -79,8 +80,8 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlDebugStatesDelegate.
   - Each name of Qt's QQmlDebugStatesDelegate that has no cute function yet,
-    '__init__', 'buildStatesList', 'updateBinding', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'buildStatesList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +250,74 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlContext, QQmlProperty, QVariant, bool, str, int, int)
+  @overload(NoneType, QQmlProperty, QVariant, bool, str, int, int)
+  def updateBinding(
+      self,
+      context: Optional[QQmlContext],
+      property: QQmlProperty,
+      expression: QVariant,
+      isLiteralValue: bool,
+      fileName: str,
+      line: int,
+      column: int,
+  ) -> bool:
+    """
+    Calls Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext
+    *context, const QQmlProperty &property, const QVariant &expression, bool
+    isLiteralValue, const QString &fileName, int line, int column, bool
+    *inBaseState)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugstatesdelegate.html#updateBinding
+
+    Parameters
+    ----------
+
+    context : Optional[QQmlContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    property : QQmlProperty
+      Passed on as a value: Qt reads the C++ QQmlProperty, which stays
+      Python's own.
+
+    expression : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    isLiteralValue : bool
+      Passed on as it is.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    line : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'inBaseState', in that order.
+    """
+    #  void QQmlDebugStatesDelegate::updateBinding(QQmlContext *context,
+    #      const QQmlProperty &property, const QVariant &expression, bool
+    #      isLiteralValue, const QString &fileName, int line, int column,
+    #      bool *inBaseState)
+    inBaseState = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN23QQmlDebugStatesDelegate13updateBindingEP11QQmlContextRK'
+        '12QQmlPropertyRK8QVariantbRK7QStringiiPb',
+        self._addressOf(context), self._valueOf(property),
+        self._valueOf(expression), isLiteralValue, fileName, line, column,
+        ctypes.addressof(inBaseState),
+    )
+    return inBaseState.value
+
   @overload(QObject, str)
   @overload(NoneType, str)
   def resetBindingForInvalidProperty(
@@ -286,27 +355,11 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   def buildStatesList(*__, **_) -> Never:
     """
     Qt's 'void QQmlDebugStatesDelegate::buildStatesList(bool cleanList, const
-    QList<QPointer<QObject>> &instances)': takes a type Python has no way to
-    hand over yet.
+    QList<QPointer<QObject>> &instances)': names 'QList<QPointer<QObject>>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDebugStatesDelegate.buildStatesList' has no cute function "
         "yet. Qt's 'void QQmlDebugStatesDelegate::buildStatesList(bool "
-        "cleanList, const QList<QPointer<QObject>> &instances)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def updateBinding(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext *context,
-    const QQmlProperty &property, const QVariant &expression, bool
-    isLiteralValue, const QString &fileName, int line, int column, bool
-    *inBaseState)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlDebugStatesDelegate.updateBinding' has no cute function yet. "
-        "Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext "
-        "*context, const QQmlProperty &property, const QVariant "
-        "&expression, bool isLiteralValue, const QString &fileName, int "
-        "line, int column, bool *inBaseState)': takes a number to change "
-        "where it is.")
+        "cleanList, const QList<QPointer<QObject>> &instances)': names "
+        "'QList<QPointer<QObject>>', which has no cute class yet.")

@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
   from . import QWebEnginePermissionPrivate
@@ -47,9 +47,10 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEnginePermission that has a ritual and that
-  Python can call so far, 11 names in all: 'origin', 'permissionType',
-  'state', 'isValid', 'grant', 'deny', 'reset', 'isPersistent', '__eq__',
-  '__ne__', 'equals'. It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 12 names in all: 'swap', 'origin',
+  'permissionType', 'state', 'isValid', 'grant', 'deny', 'reset',
+  'isPersistent', '__eq__', '__ne__', 'equals'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEnginePermission
     &QWebEnginePermission::operator=(QWebEnginePermission &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QWebEnginePermission::swap(QWebEnginePermission &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +84,6 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEnginePermission back gives a copy the ritual
     made for Python, in a new cute QWebEnginePermission.
-  - Each name of Qt's QWebEnginePermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QWebEnginePermission, each a class in here as
@@ -425,6 +421,26 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QWebEnginePermission) -> None:
+    """
+    Calls Qt's 'void QWebEnginePermission::swap(QWebEnginePermission
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEnginePermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEnginePermission::swap(QWebEnginePermission &other)
+    self.uglySide.call(
+        'ritual_ZN20QWebEnginePermission4swapERS_', self._addressOf(other),
+    )
+
   def grant(self) -> None:
     """
     Calls Qt's 'void QWebEnginePermission::grant() const'.
@@ -451,17 +467,6 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEnginePermission::reset() const
     self.uglySide.call('ritual_ZNK20QWebEnginePermission5resetEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEnginePermission::swap(QWebEnginePermission &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEnginePermission.swap' has no cute function yet. Qt's 'void "
-        "QWebEnginePermission::swap(QWebEnginePermission &other)': takes a "
-        "type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QWebEnginePermission>': the list of QWebEnginePermission,

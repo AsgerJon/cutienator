@@ -41,20 +41,17 @@ class InternalClass(QV4.Heap.Base):
   -----------
 
   Every function of Qt's QV4::Heap::InternalClass that has a ritual and that
-  Python can call so far, 20 names in all: 'isExtensible', 'isSealed',
-  'isFrozen', 'isUsedAsProto', 'isLocked', 'init', 'keyAt', 'nonExtensible',
-  'locked', 'findEntry', 'find', 'findValueOrGetter', 'findValueOrSetter',
-  'indexOfValueOrGetter', 'verifyIndex', 'isImplicitlyFrozen',
-  'asProtoClass', 'changePrototype', 'changePrototypeImpl',
-  'removeChildEntry'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 21 names in all: 'lookupOrInsertTransition',
+  'isExtensible', 'isSealed', 'isFrozen', 'isUsedAsProto', 'isLocked',
+  'init', 'keyAt', 'nonExtensible', 'locked', 'findEntry', 'find',
+  'findValueOrGetter', 'findValueOrSetter', 'indexOfValueOrGetter',
+  'verifyIndex', 'isImplicitlyFrozen', 'asProtoClass', 'changePrototype',
+  'changePrototypeImpl', 'removeChildEntry'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'InternalClassTransition
-    &QV4::Heap::InternalClass::lookupOrInsertTransition(const
-    InternalClassTransition &t)': gives a type Python has no way to take yet.
   - Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTable(const VTable
     *vt)': names 'QV4::VTable', which has no cute class yet.
   - Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTableImpl(const
@@ -80,10 +77,9 @@ class InternalClass(QV4.Heap.Base):
   - Python never removes the C++ QV4::Heap::InternalClass.
   - Each name of Qt's QV4::Heap::InternalClass that has no cute function yet,
     'addMember', 'addMemberImpl', 'canned', 'changeMember', 'changeVTable',
-    'changeVTableImpl', 'cryopreserved', 'frozen',
-    'lookupOrInsertTransition', 'removeMember', 'sealed', 'updateProtoUsage',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'changeVTableImpl', 'cryopreserved', 'frozen', 'removeMember', 'sealed',
+    'updateProtoUsage', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::InternalClass, each a class in
@@ -378,6 +374,43 @@ class InternalClass(QV4.Heap.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QV4.InternalClassTransition'])
+  def lookupOrInsertTransition(
+      self,
+      t: QV4.InternalClassTransition,
+  ) -> Optional[QV4.InternalClassTransition]:
+    """
+    Calls Qt's 'InternalClassTransition
+    &QV4::Heap::InternalClass::lookupOrInsertTransition(const
+    InternalClassTransition &t)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-internalclass.html
+
+    Parameters
+    ----------
+
+    t : QV4.InternalClassTransition
+      Passed on as a value: Qt reads the C++ QV4::InternalClassTransition,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QV4.InternalClassTransition]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  InternalClassTransition
+    #      &QV4::Heap::InternalClass::lookupOrInsertTransition(const
+    #      InternalClassTransition &t)
+    address = self.uglySide.call(
+        'ritual_ZN3QV44Heap13InternalClass24lookupOrInsertTransitionERKNS_2'
+        '3InternalClassTransitionE',
+        self._valueOf(t),
+    )
+    return QV4.InternalClassTransition._cuteAt(address)
 
   @overload(THIS)
   @overload(NoneType)
@@ -882,20 +915,6 @@ class InternalClass(QV4.Heap.Base):
         "edInternalClassDataPrivate(QV4::SharedInternalClassDataPrivate<QV4:"
         ":PropertyAttributes> const&)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def lookupOrInsertTransition(*__, **_) -> Never:
-    """
-    Qt's 'InternalClassTransition
-    &QV4::Heap::InternalClass::lookupOrInsertTransition(const
-    InternalClassTransition &t)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Heap.InternalClass.lookupOrInsertTransition' has no cute "
-        "function yet. Qt's 'InternalClassTransition "
-        "&QV4::Heap::InternalClass::lookupOrInsertTransition(const "
-        "InternalClassTransition &t)': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def removeMember(*__, **_) -> Never:

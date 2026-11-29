@@ -69,8 +69,8 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     const': takes in Python what 'QRenderAspect
     *Qt3DRender::QRenderAspectPrivate::q_func()' takes.
   - Qt's 'void Qt3DRender::QRenderAspectPrivate::registerBackendType(const
-    QMetaObject &a0, const Qt3DCore::QBackendNodeMapperPtr &functor)': takes
-    a type Python has no way to hand over yet.
+    QMetaObject &a0, const Qt3DCore::QBackendNodeMapperPtr &functor)': names
+    'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DRender::QRenderAspectPrivate::createGeometryRendererJobs() const':
     gives a type Python has no way to take yet.
@@ -210,6 +210,13 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QRenderAspectPrivate'
+
+  #  What C++ makes a Qt3DRender::QRenderAspectPrivate of, unasked, where a
+  #  Qt3DRender::QRenderAspectPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::QRenderAspectPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.QRenderAspect.SubmissionType',)
 
   #  A C++ Qt3DRender::QRenderAspectPrivate Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -591,12 +598,13 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   def registerBackendType(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QRenderAspectPrivate::registerBackendType(const
-    QMetaObject &a0, const Qt3DCore::QBackendNodeMapperPtr &functor)': takes
-    a type Python has no way to hand over yet.
+    QMetaObject &a0, const Qt3DCore::QBackendNodeMapperPtr &functor)': names
+    'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QRenderAspectPrivate.registerBackendType' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::QRenderAspectPrivate::registerBackendType(const "
         "QMetaObject &a0, const Qt3DCore::QBackendNodeMapperPtr &functor)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DCore::QBackendNodeMapperPtr', which has no cute class "
+        "yet.")

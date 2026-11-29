@@ -64,11 +64,13 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
   - Qt's 'AnimationIndex QSequentialAnimationGroupJob::indexForCurrentTime()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QSequentialAnimationGroupJob::rewindForwards(const
-    AnimationIndex &newAnimationIndex)': takes a type Python has no way to
-    hand over yet.
+    AnimationIndex &newAnimationIndex)': names
+    'QSequentialAnimationGroupJob::AnimationIndex', which has no cute class
+    yet.
   - Qt's 'void QSequentialAnimationGroupJob::advanceForwards(const
-    AnimationIndex &newAnimationIndex)': takes a type Python has no way to
-    hand over yet.
+    AnimationIndex &newAnimationIndex)': names
+    'QSequentialAnimationGroupJob::AnimationIndex', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -295,7 +297,7 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
     self.uglySide.call(ritual)
 
   @overload(int)
-  def updateCurrentTime(self, a0: int) -> None:
+  def updateCurrentTime(self, currentTime: int) -> None:
     """
     Calls Qt's 'void QSequentialAnimationGroupJob::updateCurrentTime(int
     a0)'.
@@ -306,7 +308,7 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
     Parameters
     ----------
 
-    a0 : int
+    currentTime : int
       Passed on as it is.
     """
     #  void QSequentialAnimationGroupJob::updateCurrentTime(int a0)
@@ -314,7 +316,7 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN28QSequentialAnimationGroupJob17updateCurrentTimeEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, currentTime)
 
   @overload(QAbstractAnimationJob.State, QAbstractAnimationJob.State)
   def updateState(
@@ -508,8 +510,8 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
   def animationRemoved(
       self,
       anim: Optional[QAbstractAnimationJob],
-      a1: Optional[QAbstractAnimationJob],
-      a2: Optional[QAbstractAnimationJob],
+      prev: Optional[QAbstractAnimationJob],
+      next: Optional[QAbstractAnimationJob],
   ) -> None:
     """
     Calls Qt's 'void
@@ -526,11 +528,11 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QAbstractAnimationJob]
+    prev : Optional[QAbstractAnimationJob]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QAbstractAnimationJob]
+    next : Optional[QAbstractAnimationJob]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -546,8 +548,8 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
           '1QAbstractAnimationJobS1_S1_')
     self.uglySide.call(
         ritual,
-        self._addressOf(anim, 'QAbstractAnimationJob'), self._addressOf(a1,
-        'QAbstractAnimationJob'), self._addressOf(a2,
+        self._addressOf(anim, 'QAbstractAnimationJob'), self._addressOf(prev,
+        'QAbstractAnimationJob'), self._addressOf(next,
         'QAbstractAnimationJob'),
     )
 
@@ -565,15 +567,17 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
   def advanceForwards(*__, **_) -> Never:
     """
     Qt's 'void QSequentialAnimationGroupJob::advanceForwards(const
-    AnimationIndex &newAnimationIndex)': takes a type Python has no way to
-    hand over yet.
+    AnimationIndex &newAnimationIndex)': names
+    'QSequentialAnimationGroupJob::AnimationIndex', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSequentialAnimationGroupJob.advanceForwards' has no cute "
         "function yet. Qt's 'void "
         "QSequentialAnimationGroupJob::advanceForwards(const AnimationIndex "
-        "&newAnimationIndex)': takes a type Python has no way to hand over "
-        "yet.")
+        "&newAnimationIndex)': names "
+        "'QSequentialAnimationGroupJob::AnimationIndex', which has no cute "
+        "class yet.")
 
   @staticmethod
   def indexForCurrentTime(*__, **_) -> Never:
@@ -591,11 +595,13 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
   def rewindForwards(*__, **_) -> Never:
     """
     Qt's 'void QSequentialAnimationGroupJob::rewindForwards(const
-    AnimationIndex &newAnimationIndex)': takes a type Python has no way to
-    hand over yet.
+    AnimationIndex &newAnimationIndex)': names
+    'QSequentialAnimationGroupJob::AnimationIndex', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSequentialAnimationGroupJob.rewindForwards' has no cute function "
         "yet. Qt's 'void QSequentialAnimationGroupJob::rewindForwards(const "
-        "AnimationIndex &newAnimationIndex)': takes a type Python has no "
-        "way to hand over yet.")
+        "AnimationIndex &newAnimationIndex)': names "
+        "'QSequentialAnimationGroupJob::AnimationIndex', which has no cute "
+        "class yet.")

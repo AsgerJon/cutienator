@@ -13,6 +13,7 @@ Qt3DAnimation::Animation::ChannelMapping binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -177,7 +178,7 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
         'ritual_ZNK13Qt3DAnimation9Animation14ChannelMapping12propertyNameE'
         'v',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def componentCount(self) -> int:
     """

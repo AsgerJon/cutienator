@@ -84,6 +84,12 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QArgumentType'
 
+  #  What C++ makes a QArgumentType of, unasked, where a QArgumentType is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QArgumentType is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMetaType',)
+
   #  Qt's '~QArgumentType()'. Naming it makes this a value class: Python owns
   #  every C++ QArgumentType behind a cute one, and removes it by this
   #  ritual.

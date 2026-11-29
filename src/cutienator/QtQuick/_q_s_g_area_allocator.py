@@ -12,6 +12,7 @@ QSGAreaAllocator binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -58,8 +59,8 @@ class QSGAreaAllocator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSGAreaAllocator::~QSGAreaAllocator()': the destructor: Python
     removes its C++ QSGAreaAllocator by it, and has no other use for it.
   - Qt's 'bool QSGAreaAllocator::allocateInNode(const QSize &size, QPoint
-    &result, const QRect &currentRect, QSGAreaAllocatorNode *node)': takes a
-    type Python has no way to hand over yet.
+    &result, const QRect &currentRect, QSGAreaAllocatorNode *node)': names
+    'QSGAreaAllocatorNode', which has no cute class yet.
   - Qt's 'bool QSGAreaAllocator::deallocateInNode(const QPoint &pos,
     QSGAreaAllocatorNode *node)': names 'QSGAreaAllocatorNode', which has no
     cute class yet.
@@ -94,6 +95,12 @@ class QSGAreaAllocator(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGAreaAllocator'
+
+  #  What C++ makes a QSGAreaAllocator of, unasked, where a QSGAreaAllocator
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSGAreaAllocator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSize',)
 
   #  Qt's '~QSGAreaAllocator()'. Naming it makes this a value class: Python
   #  owns every C++ QSGAreaAllocator behind a cute one, and removes it by
@@ -285,20 +292,20 @@ class QSGAreaAllocator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QSGAreaAllocator11deserializeEPKci',
         self._bytesOf(data), size,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def allocateInNode(*__, **_) -> Never:
     """
     Qt's 'bool QSGAreaAllocator::allocateInNode(const QSize &size, QPoint
-    &result, const QRect &currentRect, QSGAreaAllocatorNode *node)': takes a
-    type Python has no way to hand over yet.
+    &result, const QRect &currentRect, QSGAreaAllocatorNode *node)': names
+    'QSGAreaAllocatorNode', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGAreaAllocator.allocateInNode' has no cute function yet. Qt's "
         "'bool QSGAreaAllocator::allocateInNode(const QSize &size, QPoint "
         "&result, const QRect &currentRect, QSGAreaAllocatorNode *node)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QSGAreaAllocatorNode', which has no cute class yet.")
 
   @staticmethod
   def deallocateInNode(*__, **_) -> Never:

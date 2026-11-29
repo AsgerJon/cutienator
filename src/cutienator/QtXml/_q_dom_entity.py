@@ -83,6 +83,12 @@ class QDomEntity(QDomNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomEntity'
 
+  #  What C++ makes a QDomEntity of, unasked, where a QDomEntity is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QDomEntity is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDomEntityPrivate',)
+
   #  Qt's '~QDomEntity()'. Naming it makes this a value class: Python owns
   #  every C++ QDomEntity behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN10QDomEntityD1Ev'

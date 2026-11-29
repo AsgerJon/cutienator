@@ -103,7 +103,7 @@ class QFileSelectorPrivate(QObjectPrivate):
 
   @staticmethod
   @overload(QStringList)
-  def addStatics(a0: QStringList) -> None:
+  def addStatics(statics: QStringList) -> None:
     """
     Calls Qt's 'void QFileSelectorPrivate::addStatics(const QStringList
     &a0)'.
@@ -114,7 +114,7 @@ class QFileSelectorPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QStringList
+    statics : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -122,12 +122,12 @@ class QFileSelectorPrivate(QObjectPrivate):
     #  void QFileSelectorPrivate::addStatics(const QStringList &a0)
     Rituals.call(
         'ritual_ZN20QFileSelectorPrivate10addStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(statics),
     )
 
   @staticmethod
   @overload(QStringList)
-  def removeStatics(a0: QStringList) -> int:
+  def removeStatics(statics: QStringList) -> int:
     """
     Calls Qt's 'qsizetype QFileSelectorPrivate::removeStatics(const
     QStringList &a0)'.
@@ -138,7 +138,7 @@ class QFileSelectorPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QStringList
+    statics : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -146,7 +146,7 @@ class QFileSelectorPrivate(QObjectPrivate):
     #  qsizetype QFileSelectorPrivate::removeStatics(const QStringList &a0)
     return Rituals.call(
         'ritual_ZN20QFileSelectorPrivate13removeStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(statics),
     )
 
   @staticmethod

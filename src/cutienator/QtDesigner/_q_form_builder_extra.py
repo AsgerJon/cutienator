@@ -12,6 +12,7 @@ QFormBuilderExtra binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QList
 from ..QtGui import QPalette
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QIODevice, QObject, QVariant
   from ..QtGui import QBrush
@@ -66,14 +67,14 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormBuilderExtra that has a ritual and that Python
-  can call so far, 43 names in all: 'clear', 'readUi', 'msgInvalidUiFile',
+  can call so far, 44 names in all: 'clear', 'readUi', 'msgInvalidUiFile',
   'applyPropertyInternally', 'applyInternalProperties', 'applyBuddy',
   'parentWidgetIsSet', 'setProcessingLayoutWidget', 'processingLayoutWidget',
   'setResourceBuilder', 'resourceBuilder', 'setTextBuilder', 'textBuilder',
   'storeCustomWidgetData', 'customWidgetAddPageMethod',
   'customWidgetBaseClass', 'isCustomWidgetContainer', 'registerButtonGroups',
-  'boxLayoutStretch', 'setBoxLayoutStretch', 'clearBoxLayoutStretch',
-  'gridLayoutRowStretch', 'setGridLayoutRowStretch',
+  'getLayoutMargins', 'boxLayoutStretch', 'setBoxLayoutStretch',
+  'clearBoxLayoutStretch', 'gridLayoutRowStretch', 'setGridLayoutRowStretch',
   'clearGridLayoutRowStretch', 'gridLayoutColumnStretch',
   'setGridLayoutColumnStretch', 'clearGridLayoutColumnStretch',
   'gridLayoutRowMinimumHeight', 'setGridLayoutRowMinimumHeight',
@@ -90,19 +91,18 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFormBuilderExtra::~QFormBuilderExtra()': the destructor: Python
     never removes a C++ QFormBuilderExtra.
   - Qt's 'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() const':
-    gives a type Python has no way to take yet.
+    gives 'QPointer<QWidget>', which has no cute class yet.
   - Qt's 'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget>
-    &w)': takes a type Python has no way to hand over yet.
+    &w)': names 'QPointer<QWidget>', which has no cute class yet.
   - Qt's 'const ButtonGroupHash &QFormBuilderExtra::buttonGroups() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'ButtonGroupHash &QFormBuilderExtra::buttonGroups()': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QFormBuilderExtra::getLayoutMargins(const QList<DomProperty *>
-    &properties, int *left, int *top, int *right, int *bottom)': takes a
-    number to change where it is.
+    gives 'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup *>>',
+    which has no cute class yet.
+  - Qt's 'ButtonGroupHash &QFormBuilderExtra::buttonGroups()': gives
+    'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup *>>', which has
+    no cute class yet.
   - Qt's 'void QFormBuilderExtra::setPixmapProperty(DomProperty *p, const
-    std::pair<QString, QString> &ip)': takes a type Python has no way to hand
-    over yet.
+    std::pair<QString, QString> &ip)': names 'std::pair<QString, QString>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -121,9 +121,9 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFormBuilderExtra.
   - Each name of Qt's QFormBuilderExtra that has no cute function yet,
-    'buttonGroups', 'getLayoutMargins', 'parentWidget', 'setParentWidget',
-    'setPixmapProperty', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'buttonGroups', 'parentWidget', 'setParentWidget', 'setPixmapProperty',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QFormBuilderExtra, each a class in here as in
@@ -350,9 +350,51 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QList[DomProperty])
+  def getLayoutMargins(
+      properties: QList[DomProperty],
+  ) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QFormBuilderExtra::getLayoutMargins(const
+    QList<DomProperty *> &properties, int *left, int *top, int *right, int
+    *bottom)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformbuilderextra.html#getLayoutMargins
+
+    Parameters
+    ----------
+
+    properties : QList[DomProperty]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QFormBuilderExtra::getLayoutMargins(const QList<DomProperty *>
+    #      &properties, int *left, int *top, int *right, int *bottom)
+    left = ctypes.c_int()
+    top = ctypes.c_int()
+    right = ctypes.c_int()
+    bottom = ctypes.c_int()
+    Rituals.call(
+        'ritual_ZN17QFormBuilderExtra16getLayoutMarginsERK5QListIP11DomProp'
+        'ertyEPiS6_S6_S6_',
+        CuteMixin._valueOf(properties), ctypes.addressof(left),
+        ctypes.addressof(top), ctypes.addressof(right),
+        ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
+
+  @staticmethod
   @overload(QBoxLayout)
   @overload(NoneType)
-  def boxLayoutStretch(a0: Optional[QBoxLayout]) -> str:
+  def boxLayoutStretch(box: Optional[QBoxLayout]) -> str:
     """
     Calls Qt's 'QString QFormBuilderExtra::boxLayoutStretch(const QBoxLayout
     *a0)'.
@@ -363,7 +405,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QBoxLayout]
+    box : Optional[QBoxLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -376,13 +418,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     #  QString QFormBuilderExtra::boxLayoutStretch(const QBoxLayout *a0)
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra16boxLayoutStretchEPK10QBoxLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(box),
     )
 
   @staticmethod
   @overload(str, QBoxLayout)
   @overload(str, NoneType)
-  def setBoxLayoutStretch(a0: str, a1: Optional[QBoxLayout]) -> bool:
+  def setBoxLayoutStretch(s: str, box: Optional[QBoxLayout]) -> bool:
     """
     Calls Qt's 'bool QFormBuilderExtra::setBoxLayoutStretch(const QString
     &a0, QBoxLayout *a1)'.
@@ -393,10 +435,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QBoxLayout]
+    box : Optional[QBoxLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -405,13 +447,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra19setBoxLayoutStretchERK7QStringP10QBo'
         'xLayout',
-        a0, CuteMixin._addressOf(a1),
+        s, CuteMixin._addressOf(box),
     )
 
   @staticmethod
   @overload(QBoxLayout)
   @overload(NoneType)
-  def clearBoxLayoutStretch(a0: Optional[QBoxLayout]) -> None:
+  def clearBoxLayoutStretch(box: Optional[QBoxLayout]) -> None:
     """
     Calls Qt's 'void QFormBuilderExtra::clearBoxLayoutStretch(QBoxLayout
     *a0)'.
@@ -422,20 +464,20 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QBoxLayout]
+    box : Optional[QBoxLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QFormBuilderExtra::clearBoxLayoutStretch(QBoxLayout *a0)
     Rituals.call(
         'ritual_ZN17QFormBuilderExtra21clearBoxLayoutStretchEP10QBoxLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(box),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def gridLayoutRowStretch(a0: Optional[QGridLayout]) -> str:
+  def gridLayoutRowStretch(grid: Optional[QGridLayout]) -> str:
     """
     Calls Qt's 'QString QFormBuilderExtra::gridLayoutRowStretch(const
     QGridLayout *a0)'.
@@ -446,7 +488,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -459,13 +501,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     #  QString QFormBuilderExtra::gridLayoutRowStretch(const QGridLayout *a0)
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra20gridLayoutRowStretchEPK11QGridLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(str, QGridLayout)
   @overload(str, NoneType)
-  def setGridLayoutRowStretch(a0: str, a1: Optional[QGridLayout]) -> bool:
+  def setGridLayoutRowStretch(s: str, grid: Optional[QGridLayout]) -> bool:
     """
     Calls Qt's 'bool QFormBuilderExtra::setGridLayoutRowStretch(const QString
     &a0, QGridLayout *a1)'.
@@ -476,10 +518,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -488,13 +530,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra23setGridLayoutRowStretchERK7QStringP1'
         '1QGridLayout',
-        a0, CuteMixin._addressOf(a1),
+        s, CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def clearGridLayoutRowStretch(a0: Optional[QGridLayout]) -> None:
+  def clearGridLayoutRowStretch(grid: Optional[QGridLayout]) -> None:
     """
     Calls Qt's 'void QFormBuilderExtra::clearGridLayoutRowStretch(QGridLayout
     *a0)'.
@@ -505,7 +547,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -513,13 +555,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN17QFormBuilderExtra25clearGridLayoutRowStretchEP11QGridLa'
         'yout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def gridLayoutColumnStretch(a0: Optional[QGridLayout]) -> str:
+  def gridLayoutColumnStretch(grid: Optional[QGridLayout]) -> str:
     """
     Calls Qt's 'QString QFormBuilderExtra::gridLayoutColumnStretch(const
     QGridLayout *a0)'.
@@ -530,7 +572,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -545,13 +587,16 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra23gridLayoutColumnStretchEPK11QGridLay'
         'out',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(str, QGridLayout)
   @overload(str, NoneType)
-  def setGridLayoutColumnStretch(a0: str, a1: Optional[QGridLayout]) -> bool:
+  def setGridLayoutColumnStretch(
+      s: str,
+      grid: Optional[QGridLayout],
+  ) -> bool:
     """
     Calls Qt's 'bool QFormBuilderExtra::setGridLayoutColumnStretch(const
     QString &a0, QGridLayout *a1)'.
@@ -562,10 +607,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -574,13 +619,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra26setGridLayoutColumnStretchERK7QStrin'
         'gP11QGridLayout',
-        a0, CuteMixin._addressOf(a1),
+        s, CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def clearGridLayoutColumnStretch(a0: Optional[QGridLayout]) -> None:
+  def clearGridLayoutColumnStretch(grid: Optional[QGridLayout]) -> None:
     """
     Calls Qt's 'void
     QFormBuilderExtra::clearGridLayoutColumnStretch(QGridLayout *a0)'.
@@ -591,7 +636,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -599,13 +644,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN17QFormBuilderExtra28clearGridLayoutColumnStretchEP11QGri'
         'dLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def gridLayoutRowMinimumHeight(a0: Optional[QGridLayout]) -> str:
+  def gridLayoutRowMinimumHeight(grid: Optional[QGridLayout]) -> str:
     """
     Calls Qt's 'QString QFormBuilderExtra::gridLayoutRowMinimumHeight(const
     QGridLayout *a0)'.
@@ -616,7 +661,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -631,15 +676,15 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra26gridLayoutRowMinimumHeightEPK11QGrid'
         'Layout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(str, QGridLayout)
   @overload(str, NoneType)
   def setGridLayoutRowMinimumHeight(
-      a0: str,
-      a1: Optional[QGridLayout],
+      s: str,
+      grid: Optional[QGridLayout],
   ) -> bool:
     """
     Calls Qt's 'bool QFormBuilderExtra::setGridLayoutRowMinimumHeight(const
@@ -651,10 +696,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -663,13 +708,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra29setGridLayoutRowMinimumHeightERK7QSt'
         'ringP11QGridLayout',
-        a0, CuteMixin._addressOf(a1),
+        s, CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def clearGridLayoutRowMinimumHeight(a0: Optional[QGridLayout]) -> None:
+  def clearGridLayoutRowMinimumHeight(grid: Optional[QGridLayout]) -> None:
     """
     Calls Qt's 'void
     QFormBuilderExtra::clearGridLayoutRowMinimumHeight(QGridLayout *a0)'.
@@ -680,7 +725,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -689,13 +734,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN17QFormBuilderExtra31clearGridLayoutRowMinimumHeightEP11Q'
         'GridLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def gridLayoutColumnMinimumWidth(a0: Optional[QGridLayout]) -> str:
+  def gridLayoutColumnMinimumWidth(grid: Optional[QGridLayout]) -> str:
     """
     Calls Qt's 'QString QFormBuilderExtra::gridLayoutColumnMinimumWidth(const
     QGridLayout *a0)'.
@@ -706,7 +751,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -721,15 +766,15 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra28gridLayoutColumnMinimumWidthEPK11QGr'
         'idLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(str, QGridLayout)
   @overload(str, NoneType)
   def setGridLayoutColumnMinimumWidth(
-      a0: str,
-      a1: Optional[QGridLayout],
+      s: str,
+      grid: Optional[QGridLayout],
   ) -> bool:
     """
     Calls Qt's 'bool QFormBuilderExtra::setGridLayoutColumnMinimumWidth(const
@@ -741,10 +786,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -753,13 +798,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN17QFormBuilderExtra31setGridLayoutColumnMinimumWidthERK7Q'
         'StringP11QGridLayout',
-        a0, CuteMixin._addressOf(a1),
+        s, CuteMixin._addressOf(grid),
     )
 
   @staticmethod
   @overload(QGridLayout)
   @overload(NoneType)
-  def clearGridLayoutColumnMinimumWidth(a0: Optional[QGridLayout]) -> None:
+  def clearGridLayoutColumnMinimumWidth(grid: Optional[QGridLayout]) -> None:
     """
     Calls Qt's 'void
     QFormBuilderExtra::clearGridLayoutColumnMinimumWidth(QGridLayout *a0)'.
@@ -770,7 +815,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGridLayout]
+    grid : Optional[QGridLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -779,7 +824,7 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN17QFormBuilderExtra33clearGridLayoutColumnMinimumWidthEP1'
         '1QGridLayout',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(grid),
     )
 
   @staticmethod
@@ -1501,61 +1546,52 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   def buttonGroups(*__, **_) -> Never:
     """
     - Qt's 'const ButtonGroupHash &QFormBuilderExtra::buttonGroups() const':
-      gives a type Python has no way to take yet.
-    - Qt's 'ButtonGroupHash &QFormBuilderExtra::buttonGroups()': gives a type
-      Python has no way to take yet.
+      gives 'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup *>>',
+      which has no cute class yet.
+    - Qt's 'ButtonGroupHash &QFormBuilderExtra::buttonGroups()': gives
+      'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup *>>', which
+      has no cute class yet.
     """
     raise NotImplementedError(
         "'QFormBuilderExtra.buttonGroups' has no cute function yet. Qt's "
         "'const ButtonGroupHash &QFormBuilderExtra::buttonGroups() const': "
-        "gives a type Python has no way to take yet. Qt's 'ButtonGroupHash "
-        "&QFormBuilderExtra::buttonGroups()': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def getLayoutMargins(*__, **_) -> Never:
-    """
-    Qt's 'void QFormBuilderExtra::getLayoutMargins(const QList<DomProperty *>
-    &properties, int *left, int *top, int *right, int *bottom)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFormBuilderExtra.getLayoutMargins' has no cute function yet. "
-        "Qt's 'void QFormBuilderExtra::getLayoutMargins(const "
-        "QList<DomProperty *> &properties, int *left, int *top, int *right, "
-        "int *bottom)': takes a number to change where it is.")
+        "gives 'QHash<QString, std::pair<DomButtonGroup *, QButtonGroup "
+        "*>>', which has no cute class yet. Qt's 'ButtonGroupHash "
+        "&QFormBuilderExtra::buttonGroups()': gives 'QHash<QString, "
+        "std::pair<DomButtonGroup *, QButtonGroup *>>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def parentWidget(*__, **_) -> Never:
     """
     Qt's 'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() const':
-    gives a type Python has no way to take yet.
+    gives 'QPointer<QWidget>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFormBuilderExtra.parentWidget' has no cute function yet. Qt's "
         "'const QPointer<QWidget> &QFormBuilderExtra::parentWidget() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
   def setParentWidget(*__, **_) -> Never:
     """
     Qt's 'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget>
-    &w)': takes a type Python has no way to hand over yet.
+    &w)': names 'QPointer<QWidget>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFormBuilderExtra.setParentWidget' has no cute function yet. Qt's "
         "'void QFormBuilderExtra::setParentWidget(const QPointer<QWidget> "
-        "&w)': takes a type Python has no way to hand over yet.")
+        "&w)': names 'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
   def setPixmapProperty(*__, **_) -> Never:
     """
     Qt's 'void QFormBuilderExtra::setPixmapProperty(DomProperty *p, const
-    std::pair<QString, QString> &ip)': takes a type Python has no way to hand
-    over yet.
+    std::pair<QString, QString> &ip)': names 'std::pair<QString, QString>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFormBuilderExtra.setPixmapProperty' has no cute function yet. "
         "Qt's 'void QFormBuilderExtra::setPixmapProperty(DomProperty *p, "
-        "const std::pair<QString, QString> &ip)': takes a type Python has "
-        "no way to hand over yet.")
+        "const std::pair<QString, QString> &ip)': names 'std::pair<QString, "
+        "QString>', which has no cute class yet.")

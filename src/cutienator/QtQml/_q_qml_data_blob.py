@@ -65,13 +65,13 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlDataBlob::~QQmlDataBlob()': the destructor: Python never
     removes a C++ QQmlDataBlob.
   - Qt's 'void QQmlDataBlob::addDependency(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlDataBlob::dependencyComplete(const QQmlDataBlob::Ptr
-    &a0)': takes a type Python has no way to hand over yet.
+    &a0)': names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlDataBlob::notifyComplete(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -796,8 +796,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   @overload(QUrl, Type, NoneType)
   def __init__(
       self,
-      a0: QUrl,
-      a1: Type,
+      url: QUrl,
+      type: Type,
       manager: Optional[QQmlTypeLoader],
   ) -> None:
     """
@@ -810,10 +810,10 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    a1 : Type
+    type : Type
       Passed on as its number.
 
     manager : Optional[QQmlTypeLoader]
@@ -824,7 +824,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     #      *manager)
     self._noteCreation(QQmlDataBlob, lambda: Rituals.call(
         'ritual_ZN12QQmlDataBlobC1ERK4QUrlNS_4TypeEP14QQmlTypeLoader',
-        self._valueOf(a0), a1.value, self._addressOf(manager),
+        self._valueOf(url), type.value, self._addressOf(manager),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,7 +866,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN12QQmlDataBlob15resetTypeLoaderEv')
 
   @overload(SourceCodeData)
-  def dataReceived(self, a0: SourceCodeData) -> None:
+  def dataReceived(self, data: SourceCodeData) -> None:
     """
     Calls Qt's 'void QQmlDataBlob::dataReceived(const SourceCodeData &a0)'.
 
@@ -875,14 +875,14 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : SourceCodeData
+    data : SourceCodeData
       Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
       which stays Python's own.
     """
     #  void QQmlDataBlob::dataReceived(const SourceCodeData &a0)
     self.uglySide.call(
         'ritual_ZN12QQmlDataBlob12dataReceivedERKNS_14SourceCodeDataE',
-        self._valueOf(a0),
+        self._valueOf(data),
     )
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])
@@ -926,7 +926,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual)
 
   @overload(QNetworkReply.NetworkError)
-  def networkError(self, a0: QNetworkReply.NetworkError) -> None:
+  def networkError(self, networkError: QNetworkReply.NetworkError) -> None:
     """
     Calls Qt's 'void QQmlDataBlob::networkError(QNetworkReply::NetworkError
     a0)'.
@@ -936,7 +936,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QNetworkReply.NetworkError
+    networkError : QNetworkReply.NetworkError
       Passed on as its number.
     """
     #  void QQmlDataBlob::networkError(QNetworkReply::NetworkError a0)
@@ -947,7 +947,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN12QQmlDataBlob12networkErrorEN13QNetworkReply12Netw'
           'orkErrorE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, networkError.value)
 
   def allDependenciesDone(self) -> None:
     """
@@ -963,7 +963,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual)
 
   @overload(float)
-  def downloadProgressChanged(self, a0: float) -> None:
+  def downloadProgressChanged(self, progress: float) -> None:
     """
     Calls Qt's 'void QQmlDataBlob::downloadProgressChanged(qreal a0)'.
 
@@ -973,14 +973,14 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    progress : float
       Passed on as it is.
     """
     #  void QQmlDataBlob::downloadProgressChanged(qreal a0)
     ritual = 'ritual_ZN12QQmlDataBlob23downloadProgressChangedEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQmlDataBlob23downloadProgressChangedEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, progress)
 
   def completed(self) -> None:
     """
@@ -1027,12 +1027,12 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   def addDependency(*__, **_) -> Never:
     """
     Qt's 'void QQmlDataBlob::addDependency(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDataBlob.addDependency' has no cute function yet. Qt's 'void "
-        "QQmlDataBlob::addDependency(const QQmlDataBlob::Ptr &a0)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlDataBlob::addDependency(const QQmlDataBlob::Ptr &a0)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def assertEngineThread(*__, **_) -> Never:
@@ -1083,31 +1083,31 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
   def dependencyComplete(*__, **_) -> Never:
     """
     Qt's 'void QQmlDataBlob::dependencyComplete(const QQmlDataBlob::Ptr
-    &a0)': takes a type Python has no way to hand over yet.
+    &a0)': names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDataBlob.dependencyComplete' has no cute function yet. Qt's "
         "'void QQmlDataBlob::dependencyComplete(const QQmlDataBlob::Ptr "
-        "&a0)': takes a type Python has no way to hand over yet.")
+        "&a0)': names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def dependencyError(*__, **_) -> Never:
     """
     Qt's 'void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDataBlob.dependencyError' has no cute function yet. Qt's "
         "'void QQmlDataBlob::dependencyError(const QQmlDataBlob::Ptr &a0)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def notifyComplete(*__, **_) -> Never:
     """
     Qt's 'void QQmlDataBlob::notifyComplete(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDataBlob.notifyComplete' has no cute function yet. Qt's 'void "
-        "QQmlDataBlob::notifyComplete(const QQmlDataBlob::Ptr &a0)': takes "
-        "a type Python has no way to hand over yet.")
+        "QQmlDataBlob::notifyComplete(const QQmlDataBlob::Ptr &a0)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")

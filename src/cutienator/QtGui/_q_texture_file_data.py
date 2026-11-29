@@ -49,13 +49,13 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextureFileData that has a ritual and that Python
-  can call so far, 25 names in all: 'isNull', 'isValid', 'clear', 'data',
-  'setData', 'dataOffset', 'setDataOffset', 'dataLength', 'setDataLength',
-  'getDataView', 'numLevels', 'setNumLevels', 'numFaces', 'setNumFaces',
-  'size', 'setSize', 'glFormat', 'setGLFormat', 'glInternalFormat',
-  'setGLInternalFormat', 'glBaseInternalFormat', 'setGLBaseInternalFormat',
-  'logName', 'setLogName', '__rlshift__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 26 names in all: 'swap', 'isNull', 'isValid', 'clear',
+  'data', 'setData', 'dataOffset', 'setDataOffset', 'dataLength',
+  'setDataLength', 'getDataView', 'numLevels', 'setNumLevels', 'numFaces',
+  'setNumFaces', 'size', 'setSize', 'glFormat', 'setGLFormat',
+  'glInternalFormat', 'setGLInternalFormat', 'glBaseInternalFormat',
+  'setGLBaseInternalFormat', 'logName', 'setLogName', '__rlshift__'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +69,11 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextureFileData::~QTextureFileData()': the destructor: Python
     removes its C++ QTextureFileData by it, and has no other use for it.
-  - Qt's 'void QTextureFileData::swap(QTextureFileData &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QMap<QByteArray, QByteArray> QTextureFileData::keyValueMetadata()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QTextureFileData::setKeyValueMetadata(const QMap<QByteArray,
-    QByteArray> &keyValues)': takes a type Python has no way to hand over
-    yet.
+    QByteArray> &keyValues)': names 'QMap<QByteArray, QByteArray>', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -90,8 +88,8 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextureFileData back gives a copy the ritual made
     for Python, in a new cute QTextureFileData.
   - Each name of Qt's QTextureFileData that has no cute function yet,
-    'keyValueMetadata', 'setKeyValueMetadata', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'keyValueMetadata', 'setKeyValueMetadata', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextureFileData, each a class in here as in
@@ -116,6 +114,12 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextureFileData'
+
+  #  What C++ makes a QTextureFileData of, unasked, where a QTextureFileData
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QTextureFileData is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextureFileData.Mode',)
 
   #  Qt's '~QTextureFileData()'. Naming it makes this a value class: Python
   #  owns every C++ QTextureFileData behind a cute one, and removes it by
@@ -692,6 +696,25 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QTextureFileData) -> None:
+    """
+    Calls Qt's 'void QTextureFileData::swap(QTextureFileData &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexturefiledata.html#swap
+
+    Parameters
+    ----------
+
+    other : QTextureFileData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTextureFileData::swap(QTextureFileData &other)
+    self.uglySide.call(
+        'ritual_ZN16QTextureFileData4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QTextureFileData::clear()'.
@@ -716,22 +739,11 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   def setKeyValueMetadata(*__, **_) -> Never:
     """
     Qt's 'void QTextureFileData::setKeyValueMetadata(const QMap<QByteArray,
-    QByteArray> &keyValues)': takes a type Python has no way to hand over
-    yet.
+    QByteArray> &keyValues)': names 'QMap<QByteArray, QByteArray>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QTextureFileData.setKeyValueMetadata' has no cute function yet. "
         "Qt's 'void QTextureFileData::setKeyValueMetadata(const "
-        "QMap<QByteArray, QByteArray> &keyValues)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTextureFileData::swap(QTextureFileData &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextureFileData.swap' has no cute function yet. Qt's 'void "
-        "QTextureFileData::swap(QTextureFileData &other)': takes a type "
-        "Python has no way to hand over yet.")
+        "QMap<QByteArray, QByteArray> &keyValues)': names 'QMap<QByteArray, "
+        "QByteArray>', which has no cute class yet.")

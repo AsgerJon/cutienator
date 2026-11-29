@@ -151,6 +151,12 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
           'ritual_cast_QQuickFrameAnimation_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQuickFrameAnimation of, unasked, where a
+  #  QQuickFrameAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickFrameAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -480,7 +480,7 @@ class QToolButton(QAbstractButton):
 
   @overload(QAction)
   @overload(NoneType)
-  def setDefaultAction(self, a0: Optional[QAction]) -> None:
+  def setDefaultAction(self, action: Optional[QAction]) -> None:
     """
     Calls Qt's 'void QToolButton::setDefaultAction(QAction *a0)'.
 
@@ -489,14 +489,14 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QToolButton::setDefaultAction(QAction *a0)
     self.uglySide.call(
         'ritual_ZN11QToolButton16setDefaultActionEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(action),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,7 +605,7 @@ class QToolButton(QAbstractButton):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::mousePressEvent(QMouseEvent *a0)'.
 
@@ -614,7 +614,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -622,11 +622,11 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton15mousePressEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton15mousePressEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -635,7 +635,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -643,7 +643,7 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton17mouseReleaseEventEP11QMouseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton17mouseReleaseEventEP11QMouseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QPaintEvent)
   @overload(NoneType)
@@ -668,7 +668,7 @@ class QToolButton(QAbstractButton):
 
   @overload(QActionEvent)
   @overload(NoneType)
-  def actionEvent(self, a0: Optional[QActionEvent]) -> None:
+  def actionEvent(self, event: Optional[QActionEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::actionEvent(QActionEvent *a0)'.
 
@@ -677,7 +677,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QActionEvent]
+    event : Optional[QActionEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -685,11 +685,11 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton11actionEventEP12QActionEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton11actionEventEP12QActionEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEnterEvent)
   @overload(NoneType)
-  def enterEvent(self, a0: Optional[QEnterEvent]) -> None:
+  def enterEvent(self, e: Optional[QEnterEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::enterEvent(QEnterEvent *a0)'.
 
@@ -698,7 +698,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QEnterEvent]
+    e : Optional[QEnterEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -706,11 +706,11 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton10enterEventEP11QEnterEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton10enterEventEP11QEnterEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
-  def leaveEvent(self, a0: Optional[QEvent]) -> None:
+  def leaveEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::leaveEvent(QEvent *a0)'.
 
@@ -719,7 +719,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -727,11 +727,11 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton10leaveEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton10leaveEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::timerEvent(QTimerEvent *a0)'.
 
@@ -740,7 +740,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -748,11 +748,11 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QToolButton::changeEvent(QEvent *a0)'.
 
@@ -761,7 +761,7 @@ class QToolButton(QAbstractButton):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -769,7 +769,7 @@ class QToolButton(QAbstractButton):
     ritual = 'ritual_ZN11QToolButton11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QToolButton11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   def checkStateSet(self) -> None:
     """

@@ -21,15 +21,16 @@ from ..occult import Rituals
 from . import QQuickImageBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QImage
-  from . import QQuickImage
+  from . import QQuickImage, QQuickPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
+  QQuickPixmap = WAIT['QQuickPixmap']
 
 
 class QQuickImagePrivate(QQuickImageBasePrivate):
@@ -45,16 +46,14 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
   -----------
 
   Every function of Qt's QQuickImagePrivate that has a ritual and that Python
-  can call so far, 2 names in all: 'q_func', 'setImage'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'q_func', 'setImage', 'setPixmap'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QQuickImage *QQuickImagePrivate::q_func() const': takes in
     Python what 'QQuickImage *QQuickImagePrivate::q_func()' takes.
-  - Qt's 'void QQuickImagePrivate::setPixmap(const QQuickPixmap &pixmap)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -67,9 +66,6 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickImagePrivate.
-  - Each name of Qt's QQuickImagePrivate that has no cute function yet,
-    'setPixmap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +119,27 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
     self.uglySide.call(
         'ritual_ZN18QQuickImagePrivate8setImageERK6QImage',
         self._valueOf(img),
+    )
+
+  @overload(QQuickPixmap)
+  def setPixmap(self, pixmap: QQuickPixmap) -> None:
+    """
+    Calls Qt's 'void QQuickImagePrivate::setPixmap(const QQuickPixmap
+    &pixmap)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickimageprivate.html#setPixmap
+
+    Parameters
+    ----------
+
+    pixmap : QQuickPixmap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickImagePrivate::setPixmap(const QQuickPixmap &pixmap)
+    self.uglySide.call(
+        'ritual_ZN18QQuickImagePrivate9setPixmapERK12QQuickPixmap',
+        self._addressOf(pixmap),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,14 +206,3 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
     address = self.uglySide.call('ritual_ZN18QQuickImagePrivate6q_funcEv')
     from . import QQuickImage
     return QQuickImage._cuteAt(address)
-
-  @staticmethod
-  def setPixmap(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickImagePrivate::setPixmap(const QQuickPixmap &pixmap)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickImagePrivate.setPixmap' has no cute function yet. Qt's "
-        "'void QQuickImagePrivate::setPixmap(const QQuickPixmap &pixmap)': "
-        "takes a type Python has no way to hand over yet.")

@@ -434,7 +434,7 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
 
   @overload(QWidget)
   @overload(NoneType)
-  def embedSubWindow(self, a0: Optional[QWidget]) -> None:
+  def embedSubWindow(self, subWin: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidgetPrivate::embedSubWindow(QWidget
     *a0)'.
@@ -445,19 +445,19 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    subWin : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QGraphicsProxyWidgetPrivate::embedSubWindow(QWidget *a0)
     self.uglySide.call(
         'ritual_ZN27QGraphicsProxyWidgetPrivate14embedSubWindowEP7QWidget',
-        self._addressOf(a0),
+        self._addressOf(subWin),
     )
 
   @overload(QWidget)
   @overload(NoneType)
-  def unembedSubWindow(self, a0: Optional[QWidget]) -> None:
+  def unembedSubWindow(self, subWin: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidgetPrivate::unembedSubWindow(QWidget
     *a0)'.
@@ -468,14 +468,14 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    subWin : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QGraphicsProxyWidgetPrivate::unembedSubWindow(QWidget *a0)
     self.uglySide.call(
         'ritual_ZN27QGraphicsProxyWidgetPrivate16unembedSubWindowEP7QWidget',
-        self._addressOf(a0),
+        self._addressOf(subWin),
     )
 
   def updateWidgetGeometryFromProxy(self) -> None:

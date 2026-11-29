@@ -189,7 +189,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
       ))
 
     @overload(THIS)
-    def __init__(self, a0: Binding.Bindings) -> None:
+    def __init__(self, other: Binding.Bindings) -> None:
       """
       Notes what was given, for Qt's
       'QQmlSA::Binding::Bindings::Bindings(const Bindings &a0)', which is
@@ -201,13 +201,13 @@ class Binding(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : Binding.Bindings
+      other : Binding.Bindings
         Passed on as a value: Qt reads the C++ QQmlSA::Binding::Bindings,
         which stays Python's own.
       """
       #  QQmlSA::Binding::Bindings::Bindings(const Bindings &a0)
       self._noteCreation(Binding.Bindings, lambda: Rituals.call(
-          'ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_', self._valueOf(a0),
+          'ritual_ZN6QQmlSA7Binding8BindingsC1ERKS1_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +308,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QQmlSA.BindingType)
-  def isLiteralBinding(a0: QQmlSA.BindingType) -> bool:
+  def isLiteralBinding(bindingType: QQmlSA.BindingType) -> bool:
     """
     Calls Qt's 'bool QQmlSA::Binding::isLiteralBinding(BindingType a0)'.
 
@@ -318,13 +318,13 @@ class Binding(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.BindingType
+    bindingType : QQmlSA.BindingType
       Passed on as its number.
     """
     #  bool QQmlSA::Binding::isLiteralBinding(BindingType a0)
     return Rituals.call(
         'ritual_ZN6QQmlSA7Binding16isLiteralBindingENS_11BindingTypeE',
-        a0.value,
+        bindingType.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +666,7 @@ class Binding(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: Binding) -> None:
+  def __init__(self, other: Binding) -> None:
     """
     Notes what was given, for Qt's 'QQmlSA::Binding::Binding(const Binding
     &a0)', which is called at the first use.
@@ -676,13 +676,13 @@ class Binding(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Binding
+    other : Binding
       Passed on as a value: Qt reads the C++ QQmlSA::Binding, which stays
       Python's own.
     """
     #  QQmlSA::Binding::Binding(const Binding &a0)
     self._noteCreation(Binding, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA7BindingC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA7BindingC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

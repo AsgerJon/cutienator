@@ -18,7 +18,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -42,8 +42,7 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
 
   Every function of Qt's Qt3DAnimation::QAbstractChannelMapping that has a
   ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +56,6 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     'Qt3DAnimation::QAbstractChannelMapping::~QAbstractChannelMapping()': the
     destructor: Python never removes a C++
     Qt3DAnimation::QAbstractChannelMapping.
-  - Qt's 'Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
-    QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QAbstractChannelMappingPrivate
     *Qt3DAnimation::QAbstractChannelMapping::d_func() const': takes in Python
     what 'QAbstractChannelMappingPrivate
@@ -85,9 +81,6 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     Qt3DAnimation::QAbstractChannelMapping. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QAbstractChannelMapping that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +140,13 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAbstractChannelMapping'
 
+  #  What C++ makes a Qt3DAnimation::QAbstractChannelMapping of, unasked,
+  #  where a Qt3DAnimation::QAbstractChannelMapping is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DAnimation::QAbstractChannelMapping is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DAnimation.QAbstractChannelMappingPrivate',)
+
   #  A C++ Qt3DAnimation::QAbstractChannelMapping Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
   #  hands one over; see 'CuteMixin._takeOver'.
@@ -203,19 +203,43 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'])
+  @overload(
+      WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'], Qt3DCore.QNode,
+  )
+  @overload(WAIT['Qt3DAnimation.QAbstractChannelMappingPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAbstractChannelMappingPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
-    QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
+    QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qabstractchannelmapping.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAbstractChannelMappingPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAbstractChannelMapping.__init__' has no cute "
-        "function yet. Qt's "
-        "'Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(QA"
-        "bstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)': takes "
-        "a type Python has no way to hand over yet.")
+    #  Qt3DAnimation::QAbstractChannelMapping::QAbstractChannelMapping(
+    #      QAbstractChannelMappingPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractChannelMapping, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation23QAbstractChannelMappingC1ERNS_30QAbstrac'
+        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

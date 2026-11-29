@@ -816,7 +816,7 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     )
 
   @overload(bool)
-  def setSsl(self, a0: bool) -> None:
+  def setSsl(self, s: bool) -> None:
     """
     Calls Qt's 'void QHttpNetworkRequest::setSsl(bool a0)'.
 
@@ -825,11 +825,11 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     Parameters
     ----------
 
-    a0 : bool
+    s : bool
       Passed on as it is.
     """
     #  void QHttpNetworkRequest::setSsl(bool a0)
-    self.uglySide.call('ritual_ZN19QHttpNetworkRequest6setSslEb', a0)
+    self.uglySide.call('ritual_ZN19QHttpNetworkRequest6setSslEb', s)
 
   @overload(bool)
   def setPreConnect(self, preConnect: bool) -> None:

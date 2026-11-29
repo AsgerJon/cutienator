@@ -66,20 +66,20 @@ class QGrpcClientBase(QObject):
     const': gives a type Python has no way to take yet.
   - Qt's 'std::unique_ptr<QGrpcCallReply>
     QGrpcClientBase::call(QLatin1StringView method, const QProtobufMessage
-    &arg, const QGrpcCallOptions &options)': takes a type Python has no way
-    to hand over yet.
+    &arg, const QGrpcCallOptions &options)': gives a type Python has no way
+    to take yet.
   - Qt's 'std::unique_ptr<QGrpcServerStream>
     QGrpcClientBase::serverStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
   - Qt's 'std::unique_ptr<QGrpcClientStream>
     QGrpcClientBase::clientStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
   - Qt's 'std::unique_ptr<QGrpcBidiStream>
     QGrpcClientBase::bidiStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
   - Qt's 'QGrpcClientBasePrivate *QGrpcClientBase::d_func()': gives
     'QGrpcClientBasePrivate', which has no cute class yet.
   - Qt's 'const QGrpcClientBasePrivate *QGrpcClientBase::d_func() const':
@@ -354,30 +354,30 @@ class QGrpcClientBase(QObject):
     """
     Qt's 'std::unique_ptr<QGrpcBidiStream>
     QGrpcClientBase::bidiStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QGrpcClientBase.bidiStream' has no cute function yet. Qt's "
         "'std::unique_ptr<QGrpcBidiStream> "
         "QGrpcClientBase::bidiStream(QLatin1StringView method, const "
-        "QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a "
-        "type Python has no way to hand over yet.")
+        "QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a "
+        "type Python has no way to take yet.")
 
   @staticmethod
   def call(*__, **_) -> Never:
     """
     Qt's 'std::unique_ptr<QGrpcCallReply>
     QGrpcClientBase::call(QLatin1StringView method, const QProtobufMessage
-    &arg, const QGrpcCallOptions &options)': takes a type Python has no way
-    to hand over yet.
+    &arg, const QGrpcCallOptions &options)': gives a type Python has no way
+    to take yet.
     """
     raise NotImplementedError(
         "'QGrpcClientBase.call' has no cute function yet. Qt's "
         "'std::unique_ptr<QGrpcCallReply> "
         "QGrpcClientBase::call(QLatin1StringView method, const "
-        "QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a "
-        "type Python has no way to hand over yet.")
+        "QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a "
+        "type Python has no way to take yet.")
 
   @staticmethod
   def channel(*__, **_) -> Never:
@@ -395,27 +395,27 @@ class QGrpcClientBase(QObject):
     """
     Qt's 'std::unique_ptr<QGrpcClientStream>
     QGrpcClientBase::clientStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QGrpcClientBase.clientStream' has no cute function yet. Qt's "
         "'std::unique_ptr<QGrpcClientStream> "
         "QGrpcClientBase::clientStream(QLatin1StringView method, const "
-        "QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a "
-        "type Python has no way to hand over yet.")
+        "QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a "
+        "type Python has no way to take yet.")
 
   @staticmethod
   def serverStream(*__, **_) -> Never:
     """
     Qt's 'std::unique_ptr<QGrpcServerStream>
     QGrpcClientBase::serverStream(QLatin1StringView method, const
-    QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a type
+    Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QGrpcClientBase.serverStream' has no cute function yet. Qt's "
         "'std::unique_ptr<QGrpcServerStream> "
         "QGrpcClientBase::serverStream(QLatin1StringView method, const "
-        "QProtobufMessage &arg, const QGrpcCallOptions &options)': takes a "
-        "type Python has no way to hand over yet.")
+        "QProtobufMessage &arg, const QGrpcCallOptions &options)': gives a "
+        "type Python has no way to take yet.")

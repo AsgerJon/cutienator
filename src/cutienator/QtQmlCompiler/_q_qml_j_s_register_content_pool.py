@@ -54,45 +54,45 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     destructor: Python never removes a C++ QQmlJSRegisterContentPool.
   - Qt's 'QQmlJSRegisterContent QQmlJSRegisterContentPool::createType(const
     QQmlJSScope::ConstPtr &type, int resultLookupIndex, ContentVariant
-    variant, QQmlJSRegisterContent scope)': takes a type Python has no way to
-    hand over yet.
+    variant, QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSRegisterContentPool::createMethod(const
     QList<QQmlJSMetaMethod> &methods, const QQmlJSScope::ConstPtr
-    &methodType, ContentVariant variant, QQmlJSRegisterContent scope)': takes
-    a type Python has no way to hand over yet.
+    &methodType, ContentVariant variant, QQmlJSRegisterContent scope)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::createMethodCall(const QQmlJSMetaMethod
     &method, const QQmlJSScope::ConstPtr &returnType, QQmlJSRegisterContent
-    scope)': takes a type Python has no way to hand over yet.
+    scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::createImportNamespace(uint
     importNamespaceStringId, const QQmlJSScope::ConstPtr
     &importNamespaceType, ContentVariant variant, QQmlJSRegisterContent
-    scope)': takes a type Python has no way to hand over yet.
+    scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::createConversion(const
     QList<QQmlJSRegisterContent> &origins, const QQmlJSScope::ConstPtr
     &conversion, QQmlJSRegisterContent conversionScope, ContentVariant
-    variant, QQmlJSRegisterContent scope)': takes a type Python has no way to
-    hand over yet.
+    variant, QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::storedIn(QQmlJSRegisterContent content, const
-    QQmlJSScope::ConstPtr &newStoredType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &newStoredType)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::castTo(QQmlJSRegisterContent content, const
-    QQmlJSScope::ConstPtr &newContainedType)': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScope::ConstPtr &newContainedType)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'void QQmlJSRegisterContentPool::storeType(QQmlJSRegisterContent
-    content, const QQmlJSScope::ConstPtr &stored)': takes a type Python has
-    no way to hand over yet.
+    content, const QQmlJSScope::ConstPtr &stored)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSRegisterContentPool::adjustType(QQmlJSRegisterContent
-    content, const QQmlJSScope::ConstPtr &adjusted)': takes a type Python has
-    no way to hand over yet.
+    content, const QQmlJSScope::ConstPtr &adjusted)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void
     QQmlJSRegisterContentPool::generalizeType(QQmlJSRegisterContent content,
-    const QQmlJSScope::ConstPtr &generalized)': takes a type Python has no
-    way to hand over yet.
+    const QQmlJSScope::ConstPtr &generalized)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSRegisterContentPrivate
     *QQmlJSRegisterContentPool::clone(const QQmlJSRegisterContentPrivate
     *from)': names 'QQmlJSRegisterContentPrivate', which has no cute class
@@ -400,30 +400,30 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
   def adjustType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSRegisterContentPool::adjustType(QQmlJSRegisterContent
-    content, const QQmlJSScope::ConstPtr &adjusted)': takes a type Python has
-    no way to hand over yet.
+    content, const QQmlJSScope::ConstPtr &adjusted)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.adjustType' has no cute function yet. "
         "Qt's 'void "
         "QQmlJSRegisterContentPool::adjustType(QQmlJSRegisterContent "
-        "content, const QQmlJSScope::ConstPtr &adjusted)': takes a type "
-        "Python has no way to hand over yet.")
+        "content, const QQmlJSScope::ConstPtr &adjusted)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def castTo(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::castTo(QQmlJSRegisterContent content, const
-    QQmlJSScope::ConstPtr &newContainedType)': takes a type Python has no way
-    to hand over yet.
+    QQmlJSScope::ConstPtr &newContainedType)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.castTo' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent "
         "QQmlJSRegisterContentPool::castTo(QQmlJSRegisterContent content, "
-        "const QQmlJSScope::ConstPtr &newContainedType)': takes a type "
-        "Python has no way to hand over yet.")
+        "const QQmlJSScope::ConstPtr &newContainedType)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def create(*__, **_) -> Never:
@@ -453,8 +453,8 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     QQmlJSRegisterContentPool::createConversion(const
     QList<QQmlJSRegisterContent> &origins, const QQmlJSScope::ConstPtr
     &conversion, QQmlJSRegisterContent conversionScope, ContentVariant
-    variant, QQmlJSRegisterContent scope)': takes a type Python has no way to
-    hand over yet.
+    variant, QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.createConversion' has no cute function "
@@ -462,8 +462,8 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
         "QQmlJSRegisterContentPool::createConversion(const "
         "QList<QQmlJSRegisterContent> &origins, const QQmlJSScope::ConstPtr "
         "&conversion, QQmlJSRegisterContent conversionScope, ContentVariant "
-        "variant, QQmlJSRegisterContent scope)': takes a type Python has no "
-        "way to hand over yet.")
+        "variant, QQmlJSRegisterContent scope)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def createImportNamespace(*__, **_) -> Never:
@@ -472,7 +472,7 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     QQmlJSRegisterContentPool::createImportNamespace(uint
     importNamespaceStringId, const QQmlJSScope::ConstPtr
     &importNamespaceType, ContentVariant variant, QQmlJSRegisterContent
-    scope)': takes a type Python has no way to hand over yet.
+    scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.createImportNamespace' has no cute "
@@ -480,16 +480,16 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
         "QQmlJSRegisterContentPool::createImportNamespace(uint "
         "importNamespaceStringId, const QQmlJSScope::ConstPtr "
         "&importNamespaceType, ContentVariant variant, "
-        "QQmlJSRegisterContent scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def createMethod(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSRegisterContentPool::createMethod(const
     QList<QQmlJSMetaMethod> &methods, const QQmlJSScope::ConstPtr
-    &methodType, ContentVariant variant, QQmlJSRegisterContent scope)': takes
-    a type Python has no way to hand over yet.
+    &methodType, ContentVariant variant, QQmlJSRegisterContent scope)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.createMethod' has no cute function yet. "
@@ -497,7 +497,8 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
         "QQmlJSRegisterContentPool::createMethod(const "
         "QList<QQmlJSMetaMethod> &methods, const QQmlJSScope::ConstPtr "
         "&methodType, ContentVariant variant, QQmlJSRegisterContent "
-        "scope)': takes a type Python has no way to hand over yet.")
+        "scope)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def createMethodCall(*__, **_) -> Never:
@@ -505,72 +506,72 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::createMethodCall(const QQmlJSMetaMethod
     &method, const QQmlJSScope::ConstPtr &returnType, QQmlJSRegisterContent
-    scope)': takes a type Python has no way to hand over yet.
+    scope)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.createMethodCall' has no cute function "
         "yet. Qt's 'QQmlJSRegisterContent "
         "QQmlJSRegisterContentPool::createMethodCall(const QQmlJSMetaMethod "
         "&method, const QQmlJSScope::ConstPtr &returnType, "
-        "QQmlJSRegisterContent scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def createType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSRegisterContentPool::createType(const
     QQmlJSScope::ConstPtr &type, int resultLookupIndex, ContentVariant
-    variant, QQmlJSRegisterContent scope)': takes a type Python has no way to
-    hand over yet.
+    variant, QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.createType' has no cute function yet. "
         "Qt's 'QQmlJSRegisterContent "
         "QQmlJSRegisterContentPool::createType(const QQmlJSScope::ConstPtr "
         "&type, int resultLookupIndex, ContentVariant variant, "
-        "QQmlJSRegisterContent scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSRegisterContent scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def generalizeType(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlJSRegisterContentPool::generalizeType(QQmlJSRegisterContent content,
-    const QQmlJSScope::ConstPtr &generalized)': takes a type Python has no
-    way to hand over yet.
+    const QQmlJSScope::ConstPtr &generalized)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.generalizeType' has no cute function "
         "yet. Qt's 'void "
         "QQmlJSRegisterContentPool::generalizeType(QQmlJSRegisterContent "
-        "content, const QQmlJSScope::ConstPtr &generalized)': takes a type "
-        "Python has no way to hand over yet.")
+        "content, const QQmlJSScope::ConstPtr &generalized)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def storeType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSRegisterContentPool::storeType(QQmlJSRegisterContent
-    content, const QQmlJSScope::ConstPtr &stored)': takes a type Python has
-    no way to hand over yet.
+    content, const QQmlJSScope::ConstPtr &stored)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.storeType' has no cute function yet. "
         "Qt's 'void "
         "QQmlJSRegisterContentPool::storeType(QQmlJSRegisterContent "
-        "content, const QQmlJSScope::ConstPtr &stored)': takes a type "
-        "Python has no way to hand over yet.")
+        "content, const QQmlJSScope::ConstPtr &stored)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def storedIn(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent
     QQmlJSRegisterContentPool::storedIn(QQmlJSRegisterContent content, const
-    QQmlJSScope::ConstPtr &newStoredType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &newStoredType)': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSRegisterContentPool.storedIn' has no cute function yet. "
         "Qt's 'QQmlJSRegisterContent "
         "QQmlJSRegisterContentPool::storedIn(QQmlJSRegisterContent content, "
-        "const QQmlJSScope::ConstPtr &newStoredType)': takes a type Python "
-        "has no way to hand over yet.")
+        "const QQmlJSScope::ConstPtr &newStoredType)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")

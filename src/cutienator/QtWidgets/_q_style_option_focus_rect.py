@@ -91,6 +91,12 @@ class QStyleOptionFocusRect(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionFocusRect'
 
+  #  What C++ makes a QStyleOptionFocusRect of, unasked, where a
+  #  QStyleOptionFocusRect is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionFocusRect is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionFocusRect()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionFocusRect behind a cute one, and
   #  removes it by this ritual.

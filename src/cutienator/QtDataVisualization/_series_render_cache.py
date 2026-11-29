@@ -64,9 +64,9 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'SeriesRenderCache::~SeriesRenderCache()': the destructor: Python
     removes its C++ SeriesRenderCache by it, and has no other use for it.
   - Qt's 'const QAbstract3DSeries::Mesh &SeriesRenderCache::mesh() const':
-    gives a type Python has no way to take yet.
+    gives 'QAbstract3DSeries::Mesh', which has no cute class yet.
   - Qt's 'const Q3DTheme::ColorStyle &SeriesRenderCache::colorStyle() const':
-    gives a type Python has no way to take yet.
+    gives 'Q3DTheme::ColorStyle', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -568,20 +568,20 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   def colorStyle(*__, **_) -> Never:
     """
     Qt's 'const Q3DTheme::ColorStyle &SeriesRenderCache::colorStyle() const':
-    gives a type Python has no way to take yet.
+    gives 'Q3DTheme::ColorStyle', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SeriesRenderCache.colorStyle' has no cute function yet. Qt's "
         "'const Q3DTheme::ColorStyle &SeriesRenderCache::colorStyle() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'Q3DTheme::ColorStyle', which has no cute class yet.")
 
   @staticmethod
   def mesh(*__, **_) -> Never:
     """
     Qt's 'const QAbstract3DSeries::Mesh &SeriesRenderCache::mesh() const':
-    gives a type Python has no way to take yet.
+    gives 'QAbstract3DSeries::Mesh', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SeriesRenderCache.mesh' has no cute function yet. Qt's 'const "
-        "QAbstract3DSeries::Mesh &SeriesRenderCache::mesh() const': gives a "
-        "type Python has no way to take yet.")
+        "QAbstract3DSeries::Mesh &SeriesRenderCache::mesh() const': gives "
+        "'QAbstract3DSeries::Mesh', which has no cute class yet.")

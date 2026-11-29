@@ -7,6 +7,7 @@ QDBusConnectionInterface binding of the Qt C++
 #  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -216,7 +217,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     chars = Rituals.call(
         'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,7 +510,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     )
 
   @overload(QMetaMethod)
-  def connectNotify(self, a0: QMetaMethod) -> None:
+  def connectNotify(self, signal: QMetaMethod) -> None:
     """
     Calls Qt's 'void QDBusConnectionInterface::connectNotify(const
     QMetaMethod &a0)'.
@@ -520,7 +521,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     Parameters
     ----------
 
-    a0 : QMetaMethod
+    signal : QMetaMethod
       Passed on as a value: Qt reads the C++ QMetaMethod, which stays
       Python's own.
     """
@@ -531,10 +532,10 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
       ritual = (
           'ritual_own_ZN24QDBusConnectionInterface13connectNotifyERK11QMeta'
           'Method')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   @overload(QMetaMethod)
-  def disconnectNotify(self, a0: QMetaMethod) -> None:
+  def disconnectNotify(self, signal: QMetaMethod) -> None:
     """
     Calls Qt's 'void QDBusConnectionInterface::disconnectNotify(const
     QMetaMethod &a0)'.
@@ -545,7 +546,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     Parameters
     ----------
 
-    a0 : QMetaMethod
+    signal : QMetaMethod
       Passed on as a value: Qt reads the C++ QMetaMethod, which stays
       Python's own.
     """
@@ -557,7 +558,7 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
       ritual = (
           'ritual_own_ZN24QDBusConnectionInterface16disconnectNotifyERK11QM'
           'etaMethod')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(signal))
 
   @staticmethod
   def activatableServiceNames(*__, **_) -> Never:

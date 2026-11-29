@@ -226,7 +226,7 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
   def propagate(
       self,
       event: Optional[QQuickMouseEvent],
-      a1: PropagateType,
+      t: PropagateType,
   ) -> None:
     """
     Calls Qt's 'void QQuickMouseAreaPrivate::propagate(QQuickMouseEvent
@@ -242,7 +242,7 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : PropagateType
+    t : PropagateType
       Passed on as its number.
     """
     #  void QQuickMouseAreaPrivate::propagate(QQuickMouseEvent *event,
@@ -250,7 +250,7 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
     self.uglySide.call(
         'ritual_ZN22QQuickMouseAreaPrivate9propagateEP16QQuickMouseEventNS_'
         '13PropagateTypeE',
-        self._addressOf(event), a1.value,
+        self._addressOf(event), t.value,
     )
 
   @overload(QQuickMouseEvent, QQuickItem, QPointF, PropagateType)
@@ -259,10 +259,10 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
   @overload(NoneType, NoneType, QPointF, PropagateType)
   def propagateHelper(
       self,
-      a0: Optional[QQuickMouseEvent],
-      a1: Optional[QQuickItem],
-      a2: QPointF,
-      a3: PropagateType,
+      ev: Optional[QQuickMouseEvent],
+      item: Optional[QQuickItem],
+      sp: QPointF,
+      sig: PropagateType,
   ) -> bool:
     """
     Calls Qt's 'bool QQuickMouseAreaPrivate::propagateHelper(QQuickMouseEvent
@@ -274,19 +274,19 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickMouseEvent]
+    ev : Optional[QQuickMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : QPointF
+    sp : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    a3 : PropagateType
+    sig : PropagateType
       Passed on as its number.
     """
     #  bool QQuickMouseAreaPrivate::propagateHelper(QQuickMouseEvent *a0,
@@ -294,8 +294,8 @@ class QQuickMouseAreaPrivate(QQuickItemPrivate):
     return self.uglySide.call(
         'ritual_ZN22QQuickMouseAreaPrivate15propagateHelperEP16QQuickMouseE'
         'ventP10QQuickItemRK7QPointFNS_13PropagateTypeE',
-        self._addressOf(a0), self._addressOf(a1), self._valueOf(a2,
-        'QPointF'), a3.value,
+        self._addressOf(ev), self._addressOf(item), self._valueOf(sp,
+        'QPointF'), sig.value,
     )
 
   def isPressAndHoldConnected(self) -> bool:

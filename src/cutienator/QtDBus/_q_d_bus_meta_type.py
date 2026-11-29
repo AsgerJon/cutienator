@@ -7,6 +7,7 @@ QDBusMetaType binding of the Qt C++
 #  QtDBus/qdbusmetatype.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -54,7 +55,7 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     MarshallFunction a1, DemarshallFunction a2)': takes a type Python has no
     way to hand over yet.
   - Qt's 'bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
-    void *data)': takes a type Python has no way to hand over yet.
+    void *data)': names 'void', which has no cute class yet.
   - Qt's 'bool QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType
     id, void *data)': names 'void', which has no cute class yet.
   - Qt's 'QDBusMetaType::~QDBusMetaType()': the destructor: Python removes
@@ -167,7 +168,7 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QDBusMetaType15typeToSignatureE9QMetaType',
         CuteMixin._valueOf(type),
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,12 +246,12 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
   def marshall(*__, **_) -> Never:
     """
     Qt's 'bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
-    void *data)': takes a type Python has no way to hand over yet.
+    void *data)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDBusMetaType.marshall' has no cute function yet. Qt's 'bool "
         "QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const "
-        "void *data)': takes a type Python has no way to hand over yet.")
+        "void *data)': names 'void', which has no cute class yet.")
 
   @staticmethod
   def registerMarshallOperators(*__, **_) -> Never:

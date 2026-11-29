@@ -93,6 +93,12 @@ class QQmlMarginsFValueType(QMarginsF):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlMarginsFValueType'
 
+  #  What C++ makes a QQmlMarginsFValueType of, unasked, where a
+  #  QQmlMarginsFValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlMarginsFValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMarginsF', 'QMargins',)
+
   #  Qt's '~QQmlMarginsFValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlMarginsFValueType behind a cute one, and
   #  removes it by this ritual.
@@ -167,7 +173,7 @@ class QQmlMarginsFValueType(QMarginsF):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setLeft(self, a0: float) -> None:
+  def setLeft(self, left: float) -> None:
     """
     Calls Qt's 'void QQmlMarginsFValueType::setLeft(qreal a0)'.
 
@@ -176,14 +182,14 @@ class QQmlMarginsFValueType(QMarginsF):
     Parameters
     ----------
 
-    a0 : float
+    left : float
       Passed on as it is.
     """
     #  void QQmlMarginsFValueType::setLeft(qreal a0)
-    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType7setLeftEd', a0)
+    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType7setLeftEd', left)
 
   @overload(float)
-  def setRight(self, a0: float) -> None:
+  def setRight(self, right: float) -> None:
     """
     Calls Qt's 'void QQmlMarginsFValueType::setRight(qreal a0)'.
 
@@ -193,14 +199,14 @@ class QQmlMarginsFValueType(QMarginsF):
     Parameters
     ----------
 
-    a0 : float
+    right : float
       Passed on as it is.
     """
     #  void QQmlMarginsFValueType::setRight(qreal a0)
-    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType8setRightEd', a0)
+    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType8setRightEd', right)
 
   @overload(float)
-  def setTop(self, a0: float) -> None:
+  def setTop(self, top: float) -> None:
     """
     Calls Qt's 'void QQmlMarginsFValueType::setTop(qreal a0)'.
 
@@ -209,14 +215,14 @@ class QQmlMarginsFValueType(QMarginsF):
     Parameters
     ----------
 
-    a0 : float
+    top : float
       Passed on as it is.
     """
     #  void QQmlMarginsFValueType::setTop(qreal a0)
-    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType6setTopEd', a0)
+    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType6setTopEd', top)
 
   @overload(float)
-  def setBottom(self, a0: float) -> None:
+  def setBottom(self, bottom: float) -> None:
     """
     Calls Qt's 'void QQmlMarginsFValueType::setBottom(qreal a0)'.
 
@@ -226,11 +232,13 @@ class QQmlMarginsFValueType(QMarginsF):
     Parameters
     ----------
 
-    a0 : float
+    bottom : float
       Passed on as it is.
     """
     #  void QQmlMarginsFValueType::setBottom(qreal a0)
-    self.uglySide.call('ritual_ZN21QQmlMarginsFValueType9setBottomEd', a0)
+    self.uglySide.call(
+        'ritual_ZN21QQmlMarginsFValueType9setBottomEd', bottom,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,7 @@ QGeoCoordinatePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QGeoCoordinate
 else:
@@ -52,8 +53,8 @@ class QGeoCoordinatePrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoCoordinatePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'get'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'atDistanceAndAzimuth', 'get'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +62,6 @@ class QGeoCoordinatePrivate(QSharedData):
   - Qt's 'QGeoCoordinatePrivate::~QGeoCoordinatePrivate()': the destructor:
     Python removes its C++ QGeoCoordinatePrivate by it, and has no other use
     for it.
-  - Qt's 'void QGeoCoordinatePrivate::atDistanceAndAzimuth(const
-    QGeoCoordinate &coord, qreal distance, qreal azimuth, double *lon, double
-    *lat)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -77,14 +75,57 @@ class QGeoCoordinatePrivate(QSharedData):
     is as in C++.
   - A function giving a QGeoCoordinatePrivate back gives a copy the ritual
     made for Python, in a new cute QGeoCoordinatePrivate.
-  - Each name of Qt's QGeoCoordinatePrivate that has no cute function yet,
-    'atDistanceAndAzimuth', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QGeoCoordinate, float, float)
+  def atDistanceAndAzimuth(
+      coord: QGeoCoordinate,
+      distance: float,
+      azimuth: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QGeoCoordinatePrivate::atDistanceAndAzimuth(const
+    QGeoCoordinate &coord, qreal distance, qreal azimuth, double *lon, double
+    *lat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocoordinateprivate.html#atDistanceAndAzimuth
+
+    Parameters
+    ----------
+
+    coord : QGeoCoordinate
+      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
+      Python's own.
+
+    distance : float
+      Passed on as it is.
+
+    azimuth : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'lon' and 'lat', in that order.
+    """
+    #  void QGeoCoordinatePrivate::atDistanceAndAzimuth(const QGeoCoordinate
+    #      &coord, qreal distance, qreal azimuth, double *lon, double *lat)
+    lon = ctypes.c_double()
+    lat = ctypes.c_double()
+    Rituals.call(
+        'ritual_ZN21QGeoCoordinatePrivate20atDistanceAndAzimuthERK14QGeoCoo'
+        'rdinateddPdS3_',
+        CuteMixin._valueOf(coord), distance, azimuth, ctypes.addressof(lon),
+        ctypes.addressof(lat),
+    )
+    return lon.value, lat.value
 
   @staticmethod
   @overload(QGeoCoordinate)
@@ -216,16 +257,3 @@ class QGeoCoordinatePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def atDistanceAndAzimuth(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoCoordinatePrivate::atDistanceAndAzimuth(const
-    QGeoCoordinate &coord, qreal distance, qreal azimuth, double *lon, double
-    *lat)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGeoCoordinatePrivate.atDistanceAndAzimuth' has no cute function "
-        "yet. Qt's 'void QGeoCoordinatePrivate::atDistanceAndAzimuth(const "
-        "QGeoCoordinate &coord, qreal distance, qreal azimuth, double *lon, "
-        "double *lat)': takes a number to change where it is.")

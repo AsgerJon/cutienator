@@ -20,7 +20,7 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
   from . import QOpcUaContentFilterElement, QOpcUaEventFilterResult
@@ -71,14 +71,14 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSet<quint32> QOpcUaMonitoringParameters::triggeredItemIds()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QOpcUaMonitoringParameters::setTriggeredItemIds(const
-    QSet<quint32> &id)': takes a type Python has no way to hand over yet.
+    QSet<quint32> &id)': names 'QSet<quint32>', which has no cute class yet.
   - Qt's 'QHash<quint32, QOpcUa::UaStatusCode>
     QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const': gives a
     type Python has no way to take yet.
   - Qt's 'void
     QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const
-    QHash<quint32, QOpcUa::UaStatusCode> &status)': takes a type Python has
-    no way to hand over yet.
+    QHash<quint32, QOpcUa::UaStatusCode> &status)': names 'QHash<quint32,
+    QOpcUa::UaStatusCode>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -470,7 +470,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(
         self,
-        a0: QOpcUaMonitoringParameters.DataChangeFilter,
+        rhs: QOpcUaMonitoringParameters.DataChangeFilter,
     ) -> None:
       """
       Notes what was given, for Qt's
@@ -483,7 +483,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QOpcUaMonitoringParameters.DataChangeFilter
+      rhs : QOpcUaMonitoringParameters.DataChangeFilter
         Passed on as a value: Qt reads the C++
         QOpcUaMonitoringParameters::DataChangeFilter, which stays Python's
         own.
@@ -494,7 +494,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           QOpcUaMonitoringParameters.DataChangeFilter, lambda: Rituals.call(
               'ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilterC1ERK'
               'S0_',
-              self._valueOf(a0),
+              self._valueOf(rhs),
           ))
 
     @overload(DataChangeTrigger, DeadbandType, float)
@@ -570,9 +570,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QOpcUaMonitoringParameters::EventFilter that has a
-    ritual and that Python can call so far, 5 names in all: '__eq__',
-    'selectClauses', 'setSelectClauses', 'whereClause', 'setWhereClause'. It
-    can be made from Python, in 2 ways; see '__init__'.
+    ritual and that Python can call so far, 6 names in all: '__eq__',
+    '__lshift__', 'selectClauses', 'setSelectClauses', 'whereClause',
+    'setWhereClause'. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -580,24 +580,16 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     - Qt's 'EventFilter
       &QOpcUaMonitoringParameters::EventFilter::operator=(const EventFilter
       &a0)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'EventFilter
-      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
-      QOpcUaContentFilterElement &whereClauseElement)': gives a type Python
-      has no way to take yet.
-    - Qt's 'EventFilter
-      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
-      QOpcUaSimpleAttributeOperand &selectClauseElement)': gives a type
-      Python has no way to take yet.
     - Qt's 'QOpcUaMonitoringParameters::EventFilter::~EventFilter()': the
       destructor: Python removes its C++
       QOpcUaMonitoringParameters::EventFilter by it, and has no other use for
       it.
     - Qt's 'QList<QOpcUaSimpleAttributeOperand>
-      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives a
-      type Python has no way to take yet.
+      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives
+      'QList<QOpcUaSimpleAttributeOperand>', which has no cute class yet.
     - Qt's 'QList<QOpcUaContentFilterElement>
-      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives a
-      type Python has no way to take yet.
+      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives
+      'QList<QOpcUaContentFilterElement>', which has no cute class yet.
 
     What has no ritual
     ------------------
@@ -810,6 +802,89 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       """
       return NotImplemented
 
+    @overload(QOpcUaContentFilterElement)
+    def __lshift__(
+        self,
+        whereClauseElement: QOpcUaContentFilterElement,
+    ) -> Optional[QOpcUaMonitoringParameters.EventFilter]:
+      """
+      Calls Qt's 'EventFilter
+      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
+      QOpcUaContentFilterElement &whereClauseElement)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopcuamonitoringparameters-eventfilter.html
+
+      Parameters
+      ----------
+
+      whereClauseElement : QOpcUaContentFilterElement
+        Passed on as a value: Qt reads the C++ QOpcUaContentFilterElement,
+        which stays Python's own.
+
+      Returns
+      -------
+
+      Optional[QOpcUaMonitoringParameters.EventFilter]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  EventFilter
+      #      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
+      #      QOpcUaContentFilterElement &whereClauseElement)
+      address = self.uglySide.call(
+          'ritual_ZN26QOpcUaMonitoringParameters11EventFilterlsERK26QOpcUaC'
+          'ontentFilterElement',
+          self._valueOf(whereClauseElement),
+      )
+      return QOpcUaMonitoringParameters.EventFilter._cuteAt(address)
+
+    @overload(QOpcUaSimpleAttributeOperand)
+    def __lshift__(
+        self,
+        selectClauseElement: QOpcUaSimpleAttributeOperand,
+    ) -> Optional[QOpcUaMonitoringParameters.EventFilter]:
+      """
+      Calls Qt's 'EventFilter
+      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
+      QOpcUaSimpleAttributeOperand &selectClauseElement)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopcuamonitoringparameters-eventfilter.html
+
+      Parameters
+      ----------
+
+      selectClauseElement : QOpcUaSimpleAttributeOperand
+        Passed on as a value: Qt reads the C++ QOpcUaSimpleAttributeOperand,
+        which stays Python's own.
+
+      Returns
+      -------
+
+      Optional[QOpcUaMonitoringParameters.EventFilter]
+        The cute object standing for Qt's own object, which Qt keeps owning.
+        None when Qt gave back no object.
+      """
+      #  EventFilter
+      #      &QOpcUaMonitoringParameters::EventFilter::operator<<(const
+      #      QOpcUaSimpleAttributeOperand &selectClauseElement)
+      address = self.uglySide.call(
+          'ritual_ZN26QOpcUaMonitoringParameters11EventFilterlsERK28QOpcUaS'
+          'impleAttributeOperand',
+          self._valueOf(selectClauseElement),
+      )
+      return QOpcUaMonitoringParameters.EventFilter._cuteAt(address)
+
+    @overload.fallback
+    def __lshift__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -831,7 +906,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           ))
 
     @overload(THIS)
-    def __init__(self, a0: QOpcUaMonitoringParameters.EventFilter) -> None:
+    def __init__(self, rhs: QOpcUaMonitoringParameters.EventFilter) -> None:
       """
       Notes what was given, for Qt's
       'QOpcUaMonitoringParameters::EventFilter::EventFilter(const EventFilter
@@ -843,7 +918,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : QOpcUaMonitoringParameters.EventFilter
+      rhs : QOpcUaMonitoringParameters.EventFilter
         Passed on as a value: Qt reads the C++
         QOpcUaMonitoringParameters::EventFilter, which stays Python's own.
       """
@@ -852,7 +927,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QOpcUaMonitoringParameters.EventFilter, lambda: Rituals.call(
               'ritual_ZN26QOpcUaMonitoringParameters11EventFilterC1ERKS0_',
-              self._valueOf(a0),
+              self._valueOf(rhs),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,27 +954,29 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     def selectClausesRef(*__, **_) -> Never:
       """
       Qt's 'QList<QOpcUaSimpleAttributeOperand>
-      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives a
-      type Python has no way to take yet.
+      &QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': gives
+      'QList<QOpcUaSimpleAttributeOperand>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QOpcUaMonitoringParameters.EventFilter.selectClausesRef' has no "
           "cute function yet. Qt's 'QList<QOpcUaSimpleAttributeOperand> "
           "&QOpcUaMonitoringParameters::EventFilter::selectClausesRef()': "
-          "gives a type Python has no way to take yet.")
+          "gives 'QList<QOpcUaSimpleAttributeOperand>', which has no cute "
+          "class yet.")
 
     @staticmethod
     def whereClauseRef(*__, **_) -> Never:
       """
       Qt's 'QList<QOpcUaContentFilterElement>
-      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives a
-      type Python has no way to take yet.
+      &QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': gives
+      'QList<QOpcUaContentFilterElement>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QOpcUaMonitoringParameters.EventFilter.whereClauseRef' has no "
           "cute function yet. Qt's 'QList<QOpcUaContentFilterElement> "
           "&QOpcUaMonitoringParameters::EventFilter::whereClauseRef()': "
-          "gives a type Python has no way to take yet.")
+          "gives 'QList<QOpcUaContentFilterElement>', which has no cute "
+          "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -912,6 +989,13 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaMonitoringParameters'
+
+  #  What C++ makes a QOpcUaMonitoringParameters of, unasked, where a
+  #  QOpcUaMonitoringParameters is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpcUaMonitoringParameters is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('float',)
 
   #  Qt's '~QOpcUaMonitoringParameters()'. Naming it makes this a value
   #  class: Python owns every C++ QOpcUaMonitoringParameters behind a cute
@@ -1756,28 +1840,29 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const
-    QHash<quint32, QOpcUa::UaStatusCode> &status)': takes a type Python has
-    no way to hand over yet.
+    QHash<quint32, QOpcUa::UaStatusCode> &status)': names 'QHash<quint32,
+    QOpcUa::UaStatusCode>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMonitoringParameters.setFailedTriggeredItemsStatus' has no "
         "cute function yet. Qt's 'void "
         "QOpcUaMonitoringParameters::setFailedTriggeredItemsStatus(const "
-        "QHash<quint32, QOpcUa::UaStatusCode> &status)': takes a type "
-        "Python has no way to hand over yet.")
+        "QHash<quint32, QOpcUa::UaStatusCode> &status)': names "
+        "'QHash<quint32, QOpcUa::UaStatusCode>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setTriggeredItemIds(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaMonitoringParameters::setTriggeredItemIds(const
-    QSet<quint32> &id)': takes a type Python has no way to hand over yet.
+    QSet<quint32> &id)': names 'QSet<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMonitoringParameters.setTriggeredItemIds' has no cute "
         "function yet. Qt's 'void "
         "QOpcUaMonitoringParameters::setTriggeredItemIds(const "
-        "QSet<quint32> &id)': takes a type Python has no way to hand over "
-        "yet.")
+        "QSet<quint32> &id)': names 'QSet<quint32>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def triggeredItemIds(*__, **_) -> Never:

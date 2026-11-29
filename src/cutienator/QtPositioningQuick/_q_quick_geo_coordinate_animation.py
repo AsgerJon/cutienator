@@ -169,6 +169,13 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGeoCoordinateAnimation'
 
+  #  What C++ makes a QQuickGeoCoordinateAnimation of, unasked, where a
+  #  QQuickGeoCoordinateAnimation is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickGeoCoordinateAnimation is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickGeoCoordinateAnimation Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -272,7 +279,7 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGeoCoordinate)
-  def setFrom(self, a0: QGeoCoordinate) -> None:
+  def setFrom(self, f: QGeoCoordinate) -> None:
     """
     Calls Qt's 'void QQuickGeoCoordinateAnimation::setFrom(const
     QGeoCoordinate &a0)'.
@@ -283,18 +290,18 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QGeoCoordinate
+    f : QGeoCoordinate
       Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
       Python's own.
     """
     #  void QQuickGeoCoordinateAnimation::setFrom(const QGeoCoordinate &a0)
     self.uglySide.call(
         'ritual_ZN28QQuickGeoCoordinateAnimation7setFromERK14QGeoCoordinate',
-        self._valueOf(a0),
+        self._valueOf(f),
     )
 
   @overload(QGeoCoordinate)
-  def setTo(self, a0: QGeoCoordinate) -> None:
+  def setTo(self, t: QGeoCoordinate) -> None:
     """
     Calls Qt's 'void QQuickGeoCoordinateAnimation::setTo(const QGeoCoordinate
     &a0)'.
@@ -305,14 +312,14 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QGeoCoordinate
+    t : QGeoCoordinate
       Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
       Python's own.
     """
     #  void QQuickGeoCoordinateAnimation::setTo(const QGeoCoordinate &a0)
     self.uglySide.call(
         'ritual_ZN28QQuickGeoCoordinateAnimation5setToERK14QGeoCoordinate',
-        self._valueOf(a0),
+        self._valueOf(t),
     )
 
   @overload(Direction)

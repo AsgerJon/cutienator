@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,13 +47,11 @@ class QHoverEvent(QSinglePointEvent):
 
   Every function of Qt's QHoverEvent that has a ritual and that Python can
   call so far, 6 names in all: 'clone', 'pos', 'posF', 'isUpdateEvent',
-  'oldPos', 'oldPosF'. It can be made from Python, in 2 ways; see '__init__'.
+  'oldPos', 'oldPosF'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHoverEvent::QHoverEvent(const QHoverEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QHoverEvent &QHoverEvent::operator=(const QHoverEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHoverEvent::~QHoverEvent()': the destructor: Python never removes
@@ -220,6 +219,26 @@ class QHoverEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QHoverEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QHoverEvent::QHoverEvent(const
+    QHoverEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhoverevent.html#QHoverEvent
+
+    Parameters
+    ----------
+
+    a0 : QHoverEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QHoverEvent::QHoverEvent(const QHoverEvent &a0)
+    self._noteCreation(QHoverEvent, lambda: Rituals.call(
+        'ritual_ZN11QHoverEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QEvent.Type, QPointF, QPointF, QPointF)
   @overload(QEvent.Type, QPointF, QPointF, QPointF, Qt.KeyboardModifiers)

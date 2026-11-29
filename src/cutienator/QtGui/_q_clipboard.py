@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QMimeData
   from . import QImage, QPixmap
@@ -63,8 +63,6 @@ class QClipboard(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QClipboard::~QClipboard()': the destructor: Python never removes a
     C++ QClipboard.
-  - Qt's 'QString QClipboard::text(QString &subtype, Mode mode) const': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -252,6 +250,43 @@ class QClipboard(QObject):
         'ritual_ZNK10QClipboard4textENS_4ModeE', mode.value,
     )
 
+  @overload(str)
+  @overload(str, Mode)
+  def text(
+      self,
+      subtype: str,
+      mode: Mode = Mode.Clipboard,
+  ) -> Tuple[str, str]:
+    """
+    Calls Qt's 'QString QClipboard::text(QString &subtype, Mode mode) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclipboard.html#text
+
+    Parameters
+    ----------
+
+    subtype : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    mode : Mode
+      Passed on as its number. May be left out, as in Qt: it is then
+      Mode.Clipboard.
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      The text Qt gave back. Then what Qt left in 'subtype'.
+    """
+    #  QString QClipboard::text(QString &subtype, Mode mode) const
+    subtype = Rituals.holdText(subtype)
+    given = self.uglySide.call(
+        'ritual_ZNK10QClipboard4textER7QStringNS_4ModeE',
+        subtype, mode.value,
+    )
+    return given, Rituals.releaseText(subtype)
+
   @overload()
   @overload(Mode)
   def mimeData(self, mode: Mode = Mode.Clipboard) -> Optional[QMimeData]:
@@ -379,7 +414,7 @@ class QClipboard(QObject):
 
   @overload(str)
   @overload(str, Mode)
-  def setText(self, a0: str, mode: Mode = Mode.Clipboard) -> None:
+  def setText(self, text: str, mode: Mode = Mode.Clipboard) -> None:
     """
     Calls Qt's 'void QClipboard::setText(const QString &a0, Mode mode)'.
 
@@ -388,7 +423,7 @@ class QClipboard(QObject):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
 
     mode : Mode
@@ -397,7 +432,8 @@ class QClipboard(QObject):
     """
     #  void QClipboard::setText(const QString &a0, Mode mode)
     self.uglySide.call(
-        'ritual_ZN10QClipboard7setTextERK7QStringNS_4ModeE', a0, mode.value,
+        'ritual_ZN10QClipboard7setTextERK7QStringNS_4ModeE',
+        text, mode.value,
     )
 
   @overload(QMimeData)
@@ -433,7 +469,7 @@ class QClipboard(QObject):
 
   @overload(QImage)
   @overload(QImage, Mode)
-  def setImage(self, a0: QImage, mode: Mode = Mode.Clipboard) -> None:
+  def setImage(self, image: QImage, mode: Mode = Mode.Clipboard) -> None:
     """
     Calls Qt's 'void QClipboard::setImage(const QImage &a0, Mode mode)'.
 
@@ -442,7 +478,7 @@ class QClipboard(QObject):
     Parameters
     ----------
 
-    a0 : QImage
+    image : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
 
@@ -453,12 +489,12 @@ class QClipboard(QObject):
     #  void QClipboard::setImage(const QImage &a0, Mode mode)
     self.uglySide.call(
         'ritual_ZN10QClipboard8setImageERK6QImageNS_4ModeE',
-        self._valueOf(a0), mode.value,
+        self._valueOf(image), mode.value,
     )
 
   @overload(QPixmap)
   @overload(QPixmap, Mode)
-  def setPixmap(self, a0: QPixmap, mode: Mode = Mode.Clipboard) -> None:
+  def setPixmap(self, pixmap: QPixmap, mode: Mode = Mode.Clipboard) -> None:
     """
     Calls Qt's 'void QClipboard::setPixmap(const QPixmap &a0, Mode mode)'.
 
@@ -467,7 +503,7 @@ class QClipboard(QObject):
     Parameters
     ----------
 
-    a0 : QPixmap
+    pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
 
@@ -478,7 +514,7 @@ class QClipboard(QObject):
     #  void QClipboard::setPixmap(const QPixmap &a0, Mode mode)
     self.uglySide.call(
         'ritual_ZN10QClipboard9setPixmapERK7QPixmapNS_4ModeE',
-        self._valueOf(a0), mode.value,
+        self._valueOf(pixmap), mode.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

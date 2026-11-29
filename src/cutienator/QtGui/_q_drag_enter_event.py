@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -45,14 +46,12 @@ class QDragEnterEvent(QDragMoveEvent):
   -----------
 
   Every function of Qt's QDragEnterEvent that has a ritual and that Python
-  can call so far, 1 name in all: 'clone'. It can be made from Python, in 2
+  can call so far, 1 name in all: 'clone'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDragEnterEvent::QDragEnterEvent(const QDragEnterEvent &a0)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QDragEnterEvent &QDragEnterEvent::operator=(const QDragEnterEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDragEnterEvent::~QDragEnterEvent()': the destructor: Python never
@@ -140,6 +139,27 @@ class QDragEnterEvent(QDragMoveEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QDragEnterEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QDragEnterEvent::QDragEnterEvent(const
+    QDragEnterEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdragenterevent.html#QDragEnterEvent
+
+    Parameters
+    ----------
+
+    a0 : QDragEnterEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDragEnterEvent::QDragEnterEvent(const QDragEnterEvent &a0)
+    self._noteCreation(QDragEnterEvent, lambda: Rituals.call(
+        'ritual_ZN15QDragEnterEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,

@@ -54,7 +54,7 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
   'zoomInLimitChanged', 'upVectorChanged', 'inverseXTranslateChanged',
   'inverseYTranslateChanged', 'inversePanChanged', 'inverseTiltChanged',
   'zoomTranslateViewCenterChanged', 'moveCamera', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +67,6 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
   - Qt's 'Qt3DExtras::QOrbitCameraController::~QOrbitCameraController()': the
     destructor: Python never removes a C++
     Qt3DExtras::QOrbitCameraController.
-  - Qt's 'Qt3DExtras::QOrbitCameraController::QOrbitCameraController(
-    QOrbitCameraControllerPrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QOrbitCameraControllerPrivate
     *Qt3DExtras::QOrbitCameraController::d_func() const': takes in Python
     what 'QOrbitCameraControllerPrivate
@@ -152,6 +149,13 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QOrbitCameraController'
+
+  #  What C++ makes a Qt3DExtras::QOrbitCameraController of, unasked, where a
+  #  Qt3DExtras::QOrbitCameraController is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DExtras::QOrbitCameraController is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DExtras.QOrbitCameraControllerPrivate',)
 
   #  A C++ Qt3DExtras::QOrbitCameraController Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -496,6 +500,42 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
     self._noteCreation(QOrbitCameraController, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DExtras.QOrbitCameraControllerPrivate'])
+  @overload(WAIT['Qt3DExtras.QOrbitCameraControllerPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DExtras.QOrbitCameraControllerPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DExtras.QOrbitCameraControllerPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QOrbitCameraController::QOrbitCameraController(
+    QOrbitCameraControllerPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qorbitcameracontroller.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DExtras.QOrbitCameraControllerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DExtras::QOrbitCameraController::QOrbitCameraController(
+    #      QOrbitCameraControllerPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QOrbitCameraController, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1ERNS_29QOrbitCamera'
+        'ControllerPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

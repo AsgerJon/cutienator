@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCanvasPainterItemPrivate = WAIT['QCanvasPainterItemPrivate']
   QColor = WAIT['QColor']
   QEvent = WAIT['QEvent']
   QQuickItem = WAIT['QQuickItem']
@@ -48,7 +49,7 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
   can call so far, 11 names in all: 'metaObject', 'tr', 'fillColor',
   'setFillColor', 'debug', 'createItemRenderer', 'createRenderer', 'event',
   'fillColorChanged', 'debugChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,6 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QCanvasPainterItem::~QCanvasPainterItem()': the destructor: Python
     never removes a C++ QCanvasPainterItem.
-  - Qt's 'QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate
-    &dd, QQuickItem *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QCanvasPainterItemPrivate *QCanvasPainterItem::d_func()
     const': takes in Python what 'QCanvasPainterItemPrivate
     *QCanvasPainterItem::d_func()' takes.
@@ -294,6 +292,41 @@ class QCanvasPainterItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasPainterItem, lambda: Rituals.call(
         'ritual_ZN18QCanvasPainterItemC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QCanvasPainterItemPrivate)
+  @overload(QCanvasPainterItemPrivate, QQuickItem)
+  @overload(QCanvasPainterItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QCanvasPainterItemPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate &dd,
+    QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainteritem.html#QCanvasPainterItem
+
+    Parameters
+    ----------
+
+    dd : QCanvasPainterItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QCanvasPainterItem::QCanvasPainterItem(QCanvasPainterItemPrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QCanvasPainterItem, lambda: Rituals.call(
+        'ritual_ZN18QCanvasPainterItemC1ER25QCanvasPainterItemPrivateP10QQu'
+        'ickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

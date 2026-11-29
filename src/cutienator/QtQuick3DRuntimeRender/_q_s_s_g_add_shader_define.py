@@ -21,12 +21,13 @@ from ..occult import Rituals
 from . import QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDebug = WAIT['QDebug']
 
 
 class QSSGAddShaderDefine(QSSGCommand):
@@ -44,14 +45,13 @@ class QSSGAddShaderDefine(QSSGCommand):
   What exists
   -----------
 
-  No function of Qt's QSSGAddShaderDefine yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  Every function of Qt's QSSGAddShaderDefine that has a ritual and that
+  Python can call so far, 1 name in all: 'addDebug'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGAddShaderDefine::addDebug(QDebug &stream) const': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QSSGAddShaderDefine::~QSSGAddShaderDefine()': the destructor:
     Python removes its C++ QSSGAddShaderDefine by it, and has no other use
     for it.
@@ -81,6 +81,12 @@ class QSSGAddShaderDefine(QSSGCommand):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGAddShaderDefine'
+
+  #  What C++ makes a QSSGAddShaderDefine of, unasked, where a
+  #  QSSGAddShaderDefine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSSGAddShaderDefine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArray',)
 
   #  Qt's '~QSSGAddShaderDefine()'. Naming it makes this a value class:
   #  Python owns every C++ QSSGAddShaderDefine behind a cute one, and removes
@@ -177,3 +183,23 @@ class QSSGAddShaderDefine(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGAddShaderDefine::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgaddshaderdefine.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGAddShaderDefine::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK19QSSGAddShaderDefine8addDebugER6QDebug',
+        self._addressOf(stream),
+    )

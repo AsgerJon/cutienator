@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -47,13 +48,11 @@ class QDragMoveEvent(QDropEvent):
 
   Every function of Qt's QDragMoveEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'answerRect', 'accept', 'ignore'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDragMoveEvent::QDragMoveEvent(const QDragMoveEvent &a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QDragMoveEvent &QDragMoveEvent::operator=(const QDragMoveEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QDragMoveEvent::~QDragMoveEvent()': the destructor: Python never
@@ -158,6 +157,26 @@ class QDragMoveEvent(QDropEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QDragMoveEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QDragMoveEvent::QDragMoveEvent(const
+    QDragMoveEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdragmoveevent.html#QDragMoveEvent
+
+    Parameters
+    ----------
+
+    a0 : QDragMoveEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDragMoveEvent::QDragMoveEvent(const QDragMoveEvent &a0)
+    self._noteCreation(QDragMoveEvent, lambda: Rituals.call(
+        'ritual_ZN14QDragMoveEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,

@@ -60,7 +60,8 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
     QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -207,7 +208,8 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
     QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlDynamicScxmlServiceFactory.__init__' has no cute function "
@@ -216,7 +218,8 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
         "(const QScxmlExecutableContent::InvokeInfo &invokeInfo, const "
         "QList<QScxmlExecutableContent::StringId> &names, const "
         "QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject "
-        "*parent)': takes a type Python has no way to hand over yet.")
+        "*parent)': names 'QList<QScxmlExecutableContent::StringId>', which "
+        "has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

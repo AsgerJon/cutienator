@@ -48,7 +48,7 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
   -----------
 
   Every function of Qt's QGeoPathPrivate that has a ritual and that Python
-  can call so far, 6 names in all: 'clone', 'contains', 'hash',
+  can call so far, 7 names in all: 'clone', '__eq__', 'contains', 'hash',
   'lineContains', 'width', 'setWidth'. It can be made from Python, in 2 ways;
   see '__init__'.
 
@@ -57,8 +57,6 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
 
   - Qt's 'QGeoPathPrivate::~QGeoPathPrivate()': the destructor: Python
     removes its C++ QGeoPathPrivate by it, and has no other use for it.
-  - Qt's 'bool QGeoPathPrivate::operator==(const QGeoShapePrivate &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -226,6 +224,36 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QGeoShapePrivate)
+  def __eq__(self, other: QGeoShapePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoPathPrivate::operator==(const QGeoShapePrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeopathprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoPathPrivate::operator==(const QGeoShapePrivate &other) const
+    return self.uglySide.call(
+        'ritual_ZNK15QGeoPathPrivateeqERK16QGeoShapePrivate',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

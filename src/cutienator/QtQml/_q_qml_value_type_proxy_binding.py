@@ -184,7 +184,7 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool, QQmlPropertyData.WriteFlags)
-  def setEnabled(self, a0: bool, a1: QQmlPropertyData.WriteFlags) -> None:
+  def setEnabled(self, e: bool, flags: QQmlPropertyData.WriteFlags) -> None:
     """
     Calls Qt's 'void QQmlValueTypeProxyBinding::setEnabled(bool a0,
     QQmlPropertyData::WriteFlags a1)'.
@@ -195,10 +195,10 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
     Parameters
     ----------
 
-    a0 : bool
+    e : bool
       Passed on as it is.
 
-    a1 : QQmlPropertyData.WriteFlags
+    flags : QQmlPropertyData.WriteFlags
       Passed on as its number.
     """
     #  void QQmlValueTypeProxyBinding::setEnabled(bool a0,
@@ -210,7 +210,7 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
       ritual = (
           'ritual_own_ZN25QQmlValueTypeProxyBinding10setEnabledEb6QFlagsIN1'
           '6QQmlPropertyData9WriteFlagEE')
-    self.uglySide.call(ritual, a0, a1.value)
+    self.uglySide.call(ritual, e, flags.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

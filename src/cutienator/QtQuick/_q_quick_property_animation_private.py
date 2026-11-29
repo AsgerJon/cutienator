@@ -17,13 +17,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QMetaType, QVariant
   from ..QtQml import QAbstractAnimationJob
   from . import QQuickPropertyAnimation
 else:
@@ -31,6 +32,8 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractAnimationJob = WAIT['QAbstractAnimationJob']
+  QMetaType = WAIT['QMetaType']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,9 +53,9 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   -----------
 
   Every function of Qt's QQuickPropertyAnimationPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func',
-  'animationCurrentLoopChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 3 names in all: 'q_func',
+  'animationCurrentLoopChanged', 'convertVariant'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +64,6 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     *QQuickPropertyAnimationPrivate::q_func() const': takes in Python what
     'QQuickPropertyAnimation *QQuickPropertyAnimationPrivate::q_func()'
     takes.
-  - Qt's 'void QQuickPropertyAnimationPrivate::convertVariant(QVariant
-    &variant, QMetaType type)': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -76,14 +76,40 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickPropertyAnimationPrivate.
-  - Each name of Qt's QQuickPropertyAnimationPrivate that has no cute
-    function yet, 'convertVariant', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QVariant, QMetaType)
+  def convertVariant(variant: QVariant, type: QMetaType) -> None:
+    """
+    Calls Qt's 'void QQuickPropertyAnimationPrivate::convertVariant(QVariant
+    &variant, QMetaType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpropertyanimationprivate.html#convertVariant
+
+    Parameters
+    ----------
+
+    variant : QVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  void QQuickPropertyAnimationPrivate::convertVariant(QVariant &variant,
+    #      QMetaType type)
+    Rituals.call(
+        'ritual_ZN30QQuickPropertyAnimationPrivate14convertVariantER8QVaria'
+        'nt9QMetaType',
+        CuteMixin._addressOf(variant), CuteMixin._valueOf(type),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,16 +240,3 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
           'ritual_own_ZN30QQuickPropertyAnimationPrivate27animationCurrentL'
           'oopChangedEP21QAbstractAnimationJob')
     self.uglySide.call(ritual, self._addressOf(job, 'QAbstractAnimationJob'))
-
-  @staticmethod
-  def convertVariant(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPropertyAnimationPrivate::convertVariant(QVariant
-    &variant, QMetaType type)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPropertyAnimationPrivate.convertVariant' has no cute "
-        "function yet. Qt's 'void "
-        "QQuickPropertyAnimationPrivate::convertVariant(QVariant &variant, "
-        "QMetaType type)': takes a type Python has no way to hand over yet.")

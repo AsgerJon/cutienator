@@ -41,9 +41,9 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasOffscreenCanvas that has a ritual and that
-  Python can call so far, 10 names in all: 'isNull', 'width', 'height',
-  'size', 'flags', 'fillColor', 'setFillColor', 'texture', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 11 names in all: 'swap', 'isNull', 'width',
+  'height', 'size', 'flags', 'fillColor', 'setFillColor', 'texture',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanvasOffscreenCanvas
     &QCanvasOffscreenCanvas::operator=(QCanvasOffscreenCanvas &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -82,8 +80,8 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanvasOffscreenCanvas back gives a copy the ritual
     made for Python, in a new cute QCanvasOffscreenCanvas.
   - Each name of Qt's QCanvasOffscreenCanvas that has no cute function yet,
-    'detach', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'detach', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QCanvasOffscreenCanvas, each a class in here
@@ -392,6 +390,26 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasOffscreenCanvas) -> None:
+    """
+    Calls Qt's 'void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasoffscreencanvas.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasOffscreenCanvas
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)
+    self.uglySide.call(
+        'ritual_ZN22QCanvasOffscreenCanvas4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def detach(*__, **_) -> Never:
     """
@@ -405,14 +423,3 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
         "for it, and its code in Qt's source does not compile apart from "
         "its file: member access into incomplete type "
         "'QCanvasOffscreenCanvasPrivate'.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasOffscreenCanvas.swap' has no cute function yet. Qt's 'void "
-        "QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)': "
-        "takes a type Python has no way to hand over yet.")

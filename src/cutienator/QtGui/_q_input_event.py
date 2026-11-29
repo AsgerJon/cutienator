@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,13 +38,11 @@ class QInputEvent(QEvent):
   Every function of Qt's QInputEvent that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'device', 'deviceType', 'modifiers',
   'setModifiers', 'timestamp', 'setTimestamp'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QInputEvent::QInputEvent(const QInputEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QInputEvent &QInputEvent::operator=(const QInputEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QInputEvent::~QInputEvent()': the destructor: Python never removes
@@ -253,6 +252,26 @@ class QInputEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QInputEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QInputEvent::QInputEvent(const
+    QInputEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputevent.html#QInputEvent
+
+    Parameters
+    ----------
+
+    a0 : QInputEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QInputEvent::QInputEvent(const QInputEvent &a0)
+    self._noteCreation(QInputEvent, lambda: Rituals.call(
+        'ritual_ZN11QInputEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QEvent.Type, QInputDevice)
   @overload(QEvent.Type, NoneType)

@@ -42,16 +42,13 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModelRoleDataSpan that has a ritual and that Python
-  can call so far, 6 names in all: 'size', 'length', 'data', 'begin', 'end',
-  'dataForRole'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 7 names in all: 'size', 'length', 'data', 'begin', 'end',
+  '__getitem__', 'dataForRole'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData
-    &modelRoleData)': takes a type Python has no way to hand over yet.
-  - Qt's 'QModelRoleData &QModelRoleDataSpan::operator[](qsizetype index)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QModelRoleDataSpan::~QModelRoleDataSpan()': the destructor: Python
     removes its C++ QModelRoleDataSpan by it, and has no other use for it.
 
@@ -85,6 +82,12 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModelRoleDataSpan'
+
+  #  What C++ makes a QModelRoleDataSpan of, unasked, where a
+  #  QModelRoleDataSpan is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QModelRoleDataSpan is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModelRoleData',)
 
   #  Qt's '~QModelRoleDataSpan()'. Naming it makes this a value class: Python
   #  owns every C++ QModelRoleDataSpan behind a cute one, and removes it by
@@ -215,6 +218,32 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  def __getitem__(self, index: int) -> Optional[QModelRoleData]:
+    """
+    Calls Qt's 'QModelRoleData &QModelRoleDataSpan::operator[](qsizetype
+    index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelroledataspan.html#operator[]
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QModelRoleData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QModelRoleData &QModelRoleDataSpan::operator[](qsizetype index) const
+    address = self.uglySide.call('ritual_ZNK18QModelRoleDataSpanixEx', index)
+    from . import QModelRoleData
+    return QModelRoleData._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,6 +261,29 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     #  QModelRoleDataSpan::QModelRoleDataSpan()
     self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
         'ritual_ZN18QModelRoleDataSpanC1Ev',
+    ))
+
+  @overload(QModelRoleData)
+  def __init__(self, modelRoleData: QModelRoleData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData &modelRoleData)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodelroledataspan.html#QModelRoleDataSpan
+
+    Parameters
+    ----------
+
+    modelRoleData : QModelRoleData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData &modelRoleData)
+    self._noteCreation(QModelRoleDataSpan, lambda: Rituals.call(
+        'ritual_ZN18QModelRoleDataSpanC1ER14QModelRoleData',
+        self._addressOf(modelRoleData),
     ))
 
   @overload(QModelRoleData, int)

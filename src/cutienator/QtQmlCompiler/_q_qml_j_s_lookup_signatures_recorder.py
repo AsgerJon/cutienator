@@ -59,26 +59,27 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
     QQmlJSLookupSignaturesRecorder::signatures() const': gives a type Python
     has no way to take yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::recordPropertyLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::recordMethodLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::recordEnumKeyLookup(const
     QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const
-    QString &keyName)': takes a type Python has no way to hand over yet.
+    QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::cantDesync(const
-    QQmlJSScope::ConstPtr &base) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &base) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::safeBase(const
-    QQmlJSScope::ConstPtr &base) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &base) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'bool QQmlJSLookupSignaturesRecorder::isUnnamedCompositeType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'std::optional<QQmlPrivate::AOTLookupValidation::Type>
     QQmlJSLookupSignaturesRecorder::type(const QQmlJSScope::ConstPtr &type)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlJSLookupSignaturesRecorder::~QQmlJSLookupSignaturesRecorder()':
     the destructor: Python removes its C++ QQmlJSLookupSignaturesRecorder by
     it, and has no other use for it.
@@ -223,84 +224,85 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
   def cantDesync(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::cantDesync(const
-    QQmlJSScope::ConstPtr &base) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &base) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.cantDesync' has no cute function "
         "yet. Qt's 'bool QQmlJSLookupSignaturesRecorder::cantDesync(const "
-        "QQmlJSScope::ConstPtr &base) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &base) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def isUnnamedCompositeType(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::isUnnamedCompositeType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.isUnnamedCompositeType' has no "
         "cute function yet. Qt's 'bool "
         "QQmlJSLookupSignaturesRecorder::isUnnamedCompositeType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def recordEnumKeyLookup(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::recordEnumKeyLookup(const
     QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const
-    QString &keyName)': takes a type Python has no way to hand over yet.
+    QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.recordEnumKeyLookup' has no cute "
         "function yet. Qt's 'bool "
         "QQmlJSLookupSignaturesRecorder::recordEnumKeyLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const "
-        "QString &keyName)': takes a type Python has no way to hand over "
-        "yet.")
+        "QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def recordMethodLookup(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::recordMethodLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.recordMethodLookup' has no cute "
         "function yet. Qt's 'bool "
         "QQmlJSLookupSignaturesRecorder::recordMethodLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def recordPropertyLookup(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::recordPropertyLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.recordPropertyLookup' has no cute "
         "function yet. Qt's 'bool "
         "QQmlJSLookupSignaturesRecorder::recordPropertyLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def safeBase(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSLookupSignaturesRecorder::safeBase(const
-    QQmlJSScope::ConstPtr &base) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &base) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.safeBase' has no cute function "
         "yet. Qt's 'bool QQmlJSLookupSignaturesRecorder::safeBase(const "
-        "QQmlJSScope::ConstPtr &base) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &base) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def signatures(*__, **_) -> Never:
@@ -320,10 +322,11 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'std::optional<QQmlPrivate::AOTLookupValidation::Type>
     QQmlJSLookupSignaturesRecorder::type(const QQmlJSScope::ConstPtr &type)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSLookupSignaturesRecorder.type' has no cute function yet. "
         "Qt's 'std::optional<QQmlPrivate::AOTLookupValidation::Type> "
         "QQmlJSLookupSignaturesRecorder::type(const QQmlJSScope::ConstPtr "
-        "&type)': takes a type Python has no way to hand over yet.")
+        "&type)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")

@@ -67,7 +67,8 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
   - Qt's 'QList<qreal> PolarChartCategoryAxisRadial::calculateLayout()
     const': gives a type Python has no way to take yet.
   - Qt's 'void PolarChartCategoryAxisRadial::createAxisLabels(const
-    QList<qreal> &layout)': takes a type Python has no way to hand over yet.
+    QList<qreal> &layout)': names 'QList<qreal>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------

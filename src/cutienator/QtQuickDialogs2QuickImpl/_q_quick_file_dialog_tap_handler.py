@@ -54,11 +54,11 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   -----------
 
   Every function of Qt's QQuickFileDialogTapHandler that has a ritual and
-  that Python can call so far, 10 names in all: 'metaObject', 'state',
+  that Python can call so far, 11 names in all: 'metaObject', 'state',
   'getFileDialogImpl', 'grabFolder', 'getFolderUrlAtPress', 'handleDrag',
-  'handleDrop', 'handleContainsDragChanged', 'wantsEventPoint',
-  'resetDragData'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'handleDrop', 'handleContainsDragChanged', 'handleEventPoint',
+  'wantsEventPoint', 'resetDragData'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +67,6 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
     of Qt's own inner workings.
   - Qt's 'int QQuickFileDialogTapHandler::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickFileDialogTapHandler::handleEventPoint(QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -344,6 +341,40 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
     #  void QQuickFileDialogTapHandler::handleContainsDragChanged()
     self.uglySide.call(
         'ritual_ZN26QQuickFileDialogTapHandler25handleContainsDragChangedEv',
+    )
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickFileDialogTapHandler::handleEventPoint(QPointerEvent *event,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfiledialogtaphandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickFileDialogTapHandler::handleEventPoint(QPointerEvent
+    #      *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN26QQuickFileDialogTapHandler16handleEventPointEP13QPointe'
+        'rEventR11QEventPoint',
+        self._addressOf(event), self._addressOf(point),
     )
 
   @overload(QPointerEvent, QEventPoint)

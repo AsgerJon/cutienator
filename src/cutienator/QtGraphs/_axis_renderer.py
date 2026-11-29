@@ -71,16 +71,19 @@ class AxisRenderer(QQuickItem):
   - Qt's 'AxisRenderer::~AxisRenderer()': the destructor: Python never
     removes a C++ AxisRenderer.
   - Qt's 'bool AxisRenderer::hasAxisTitle(const AxisProperties &ax) const':
-    takes a type Python has no way to hand over yet.
+    names 'AxisRenderer::AxisProperties', which has no cute class yet.
   - Qt's 'bool AxisRenderer::isAxisBottomOrRight(const AxisProperties &ax)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'AxisRenderer::AxisProperties', which has no cute class
+    yet.
   - Qt's 'QString AxisRenderer::formatValueLabel(double number, int decimals,
     const QString &format, char defaultFormat) const': takes a single letter
     as C has it.
   - Qt's 'const AxisProperties &AxisRenderer::getAxisX(QAbstractSeries
-    *series) const': gives a type Python has no way to take yet.
+    *series) const': gives 'AxisRenderer::AxisProperties', which has no cute
+    class yet.
   - Qt's 'const AxisProperties &AxisRenderer::getAxisY(QAbstractSeries
-    *series) const': gives a type Python has no way to take yet.
+    *series) const': gives 'AxisRenderer::AxisProperties', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -596,23 +599,27 @@ class AxisRenderer(QQuickItem):
   def getAxisX(*__, **_) -> Never:
     """
     Qt's 'const AxisProperties &AxisRenderer::getAxisX(QAbstractSeries
-    *series) const': gives a type Python has no way to take yet.
+    *series) const': gives 'AxisRenderer::AxisProperties', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'AxisRenderer.getAxisX' has no cute function yet. Qt's 'const "
         "AxisProperties &AxisRenderer::getAxisX(QAbstractSeries *series) "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'AxisRenderer::AxisProperties', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getAxisY(*__, **_) -> Never:
     """
     Qt's 'const AxisProperties &AxisRenderer::getAxisY(QAbstractSeries
-    *series) const': gives a type Python has no way to take yet.
+    *series) const': gives 'AxisRenderer::AxisProperties', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'AxisRenderer.getAxisY' has no cute function yet. Qt's 'const "
         "AxisProperties &AxisRenderer::getAxisY(QAbstractSeries *series) "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'AxisRenderer::AxisProperties', which has no cute "
+        "class yet.")
 
   @staticmethod
   def handlePolish(*__, **_) -> Never:
@@ -631,23 +638,25 @@ class AxisRenderer(QQuickItem):
   def hasAxisTitle(*__, **_) -> Never:
     """
     Qt's 'bool AxisRenderer::hasAxisTitle(const AxisProperties &ax) const':
-    takes a type Python has no way to hand over yet.
+    names 'AxisRenderer::AxisProperties', which has no cute class yet.
     """
     raise NotImplementedError(
         "'AxisRenderer.hasAxisTitle' has no cute function yet. Qt's 'bool "
-        "AxisRenderer::hasAxisTitle(const AxisProperties &ax) const': takes "
-        "a type Python has no way to hand over yet.")
+        "AxisRenderer::hasAxisTitle(const AxisProperties &ax) const': names "
+        "'AxisRenderer::AxisProperties', which has no cute class yet.")
 
   @staticmethod
   def isAxisBottomOrRight(*__, **_) -> Never:
     """
     Qt's 'bool AxisRenderer::isAxisBottomOrRight(const AxisProperties &ax)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'AxisRenderer::AxisProperties', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'AxisRenderer.isAxisBottomOrRight' has no cute function yet. Qt's "
         "'bool AxisRenderer::isAxisBottomOrRight(const AxisProperties &ax) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'AxisRenderer::AxisProperties', which has no cute "
+        "class yet.")
 
   @staticmethod
   def populateAxisItems(*__, **_) -> Never:

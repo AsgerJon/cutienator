@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -62,7 +63,7 @@ class PreviewManager(QObject):
   'closeAllPreviews', 'firstPreviewOpened', 'lastPreviewClosed',
   'slotZoomChanged', 'previewWindowFlags', 'createDeviceSkinContainer',
   'raise_', 'createPreview', 'updatePreviewClosed'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +76,6 @@ class PreviewManager(QObject):
   - Qt's 'qdesigner_internal::PreviewManager::~PreviewManager()': the
     destructor: Python never removes a C++
     qdesigner_internal::PreviewManager.
-  - Qt's 'qdesigner_internal::PreviewManager::PreviewManager(const
-    PreviewManager &other)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -289,7 +288,7 @@ class PreviewManager(QObject):
   @overload(NoneType)
   def createDeviceSkinContainer(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
   ) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget
@@ -302,7 +301,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -323,7 +322,7 @@ class PreviewManager(QObject):
       ritual = (
           'ritual_own_ZNK18qdesigner_internal14PreviewManager25createDevice'
           'SkinContainerEPK28QDesignerFormWindowInterface')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(fw))
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -372,6 +371,30 @@ class PreviewManager(QObject):
         mode.value, self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: PreviewManager) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PreviewManager::PreviewManager(const PreviewManager
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-previewmanager.html
+
+    Parameters
+    ----------
+
+    other : PreviewManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  qdesigner_internal::PreviewManager::PreviewManager(const
+    #      PreviewManager &other)
+    self._noteCreation(PreviewManager, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal14PreviewManagerC1ERKS0_',
+        self._addressOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +433,7 @@ class PreviewManager(QObject):
   )
   def showPreview(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
       pc: qdesigner_internal.PreviewConfiguration,
       deviceProfileIndex: int,
       errorMessage: Optional[QString],
@@ -427,7 +450,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -455,7 +478,7 @@ class PreviewManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDe'
         'signerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QString',
-        self._addressOf(a0), self._valueOf(pc), deviceProfileIndex,
+        self._addressOf(fw), self._valueOf(pc), deviceProfileIndex,
         self._addressOf(errorMessage),
     )
     from ..QtWidgets import QWidget
@@ -467,7 +490,7 @@ class PreviewManager(QObject):
   @overload(NoneType, str, int, NoneType)
   def showPreview(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
       style: str,
       deviceProfileIndex: int,
       errorMessage: Optional[QString],
@@ -484,7 +507,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -511,7 +534,7 @@ class PreviewManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDe'
         'signerFormWindowInterfaceRK7QStringiPS4_',
-        self._addressOf(a0), style, deviceProfileIndex,
+        self._addressOf(fw), style, deviceProfileIndex,
         self._addressOf(errorMessage),
     )
     from ..QtWidgets import QWidget
@@ -523,7 +546,7 @@ class PreviewManager(QObject):
   @overload(NoneType, str, NoneType)
   def showPreview(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
       style: str,
       errorMessage: Optional[QString],
   ) -> Optional[QWidget]:
@@ -539,7 +562,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -563,7 +586,7 @@ class PreviewManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager11showPreviewEPK28QDe'
         'signerFormWindowInterfaceRK7QStringPS4_',
-        self._addressOf(a0), style, self._addressOf(errorMessage),
+        self._addressOf(fw), style, self._addressOf(errorMessage),
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
@@ -822,7 +845,7 @@ class PreviewManager(QObject):
     )
 
   @overload(int)
-  def slotZoomChanged(self, a0: int) -> None:
+  def slotZoomChanged(self, z: int) -> None:
     """
     Calls Qt's 'void qdesigner_internal::PreviewManager::slotZoomChanged(int
     a0)'.
@@ -833,13 +856,13 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : int
+    z : int
       Passed on as it is.
     """
     #  void qdesigner_internal::PreviewManager::slotZoomChanged(int a0)
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager15slotZoomChangedEi',
-        a0,
+        z,
     )
 
   @overload(
@@ -849,7 +872,7 @@ class PreviewManager(QObject):
   @overload(NoneType, WAIT['qdesigner_internal.PreviewConfiguration'])
   def raise_(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
       pc: qdesigner_internal.PreviewConfiguration,
   ) -> Optional[QWidget]:
     """
@@ -862,7 +885,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -882,7 +905,7 @@ class PreviewManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager5raiseEPK28QDesignerF'
         'ormWindowInterfaceRKNS_20PreviewConfigurationE',
-        self._addressOf(a0), self._valueOf(pc),
+        self._addressOf(fw), self._valueOf(pc),
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
@@ -921,7 +944,7 @@ class PreviewManager(QObject):
   )
   def createPreview(
       self,
-      a0: Optional[QDesignerFormWindowInterface],
+      fw: Optional[QDesignerFormWindowInterface],
       pc: qdesigner_internal.PreviewConfiguration,
       deviceProfileIndex: int,
       errorMessage: Optional[QString],
@@ -939,7 +962,7 @@ class PreviewManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerFormWindowInterface]
+    fw : Optional[QDesignerFormWindowInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -970,7 +993,7 @@ class PreviewManager(QObject):
     address = self.uglySide.call(
         'ritual_ZN18qdesigner_internal14PreviewManager13createPreviewEPK28Q'
         'DesignerFormWindowInterfaceRKNS_20PreviewConfigurationEiP7QStringi',
-        self._addressOf(a0), self._valueOf(pc), deviceProfileIndex,
+        self._addressOf(fw), self._valueOf(pc), deviceProfileIndex,
         self._addressOf(errorMessage), initialZoom,
     )
     from ..QtWidgets import QWidget

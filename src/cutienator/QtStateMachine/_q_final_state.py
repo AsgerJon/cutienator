@@ -57,7 +57,7 @@ class QFinalState(QAbstractState):
   - Qt's 'QFinalState::~QFinalState()': the destructor: Python never removes
     a C++ QFinalState.
   - Qt's 'QFinalState::QFinalState(QFinalStatePrivate &dd, QState *parent)':
-    takes a type Python has no way to hand over yet.
+    names 'QFinalStatePrivate', which has no cute class yet.
   - Qt's 'QFinalStatePrivate *QFinalState::d_func()': gives
     'QFinalStatePrivate', which has no cute class yet.
   - Qt's 'const QFinalStatePrivate *QFinalState::d_func() const': gives
@@ -138,6 +138,12 @@ class QFinalState(QAbstractState):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFinalState'
+
+  #  What C++ makes a QFinalState of, unasked, where a QFinalState is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QFinalState is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QState',)
 
   #  A C++ QFinalState Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see

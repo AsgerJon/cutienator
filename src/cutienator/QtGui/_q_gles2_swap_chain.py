@@ -88,6 +88,12 @@ class QGles2SwapChain(QRhiSwapChain):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGles2SwapChain'
 
+  #  What C++ makes a QGles2SwapChain of, unasked, where a QGles2SwapChain is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGles2SwapChain is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  A C++ QGles2SwapChain Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

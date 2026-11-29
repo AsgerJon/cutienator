@@ -306,7 +306,7 @@ class QWidgetWindow(QWindow):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWidgetWindow::event(QEvent *a0)'.
 
@@ -315,18 +315,18 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QWidgetWindow::event(QEvent *a0)
     return self.uglySide.call(
-        'ritual_ZN13QWidgetWindow5eventEP6QEvent', self._addressOf(a0),
+        'ritual_ZN13QWidgetWindow5eventEP6QEvent', self._addressOf(event),
     )
 
   @overload(QCloseEvent)
   @overload(NoneType)
-  def closeEvent(self, a0: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::closeEvent(QCloseEvent *a0)'.
 
@@ -335,19 +335,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QCloseEvent]
+    event : Optional[QCloseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::closeEvent(QCloseEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow10closeEventEP11QCloseEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def handleNonClientAreaMouseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def handleNonClientAreaMouseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleNonClientAreaMouseEvent(QMouseEvent
     *a0)'.
@@ -358,7 +358,7 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -366,12 +366,12 @@ class QWidgetWindow(QWindow):
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow29handleNonClientAreaMouseEventEP11QMouseE'
         'vent',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @overload(QTouchEvent)
   @overload(NoneType)
-  def handleTouchEvent(self, a0: Optional[QTouchEvent]) -> None:
+  def handleTouchEvent(self, event: Optional[QTouchEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleTouchEvent(QTouchEvent *a0)'.
 
@@ -381,19 +381,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QTouchEvent]
+    event : Optional[QTouchEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleTouchEvent(QTouchEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow16handleTouchEventEP11QTouchEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QMoveEvent)
   @overload(NoneType)
-  def handleMoveEvent(self, a0: Optional[QMoveEvent]) -> None:
+  def handleMoveEvent(self, event: Optional[QMoveEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleMoveEvent(QMoveEvent *a0)'.
 
@@ -402,19 +402,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QMoveEvent]
+    event : Optional[QMoveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleMoveEvent(QMoveEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow15handleMoveEventEP10QMoveEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def handleResizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def handleResizeEvent(self, event: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleResizeEvent(QResizeEvent *a0)'.
 
@@ -424,14 +424,14 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    event : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleResizeEvent(QResizeEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow17handleResizeEventEP12QResizeEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QDragMoveEvent)
@@ -442,7 +442,7 @@ class QWidgetWindow(QWindow):
   @overload(NoneType, NoneType)
   def handleDragEnterEvent(
       self,
-      a0: Optional[QDragMoveEvent],
+      event: Optional[QDragMoveEvent],
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -455,7 +455,7 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QDragMoveEvent]
+    event : Optional[QDragMoveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -468,12 +468,12 @@ class QWidgetWindow(QWindow):
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow20handleDragEnterEventEP14QDragMoveEventP7'
         'QWidget',
-        self._addressOf(a0), self._addressOf(widget),
+        self._addressOf(event), self._addressOf(widget),
     )
 
   @overload(QDragLeaveEvent)
   @overload(NoneType)
-  def handleDragLeaveEvent(self, a0: Optional[QDragLeaveEvent]) -> None:
+  def handleDragLeaveEvent(self, event: Optional[QDragLeaveEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleDragLeaveEvent(QDragLeaveEvent
     *a0)'.
@@ -484,19 +484,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QDragLeaveEvent]
+    event : Optional[QDragLeaveEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleDragLeaveEvent(QDragLeaveEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow20handleDragLeaveEventEP15QDragLeaveEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QDropEvent)
   @overload(NoneType)
-  def handleDropEvent(self, a0: Optional[QDropEvent]) -> None:
+  def handleDropEvent(self, event: Optional[QDropEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleDropEvent(QDropEvent *a0)'.
 
@@ -505,19 +505,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QDropEvent]
+    event : Optional[QDropEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleDropEvent(QDropEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow15handleDropEventEP10QDropEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QExposeEvent)
   @overload(NoneType)
-  def handleExposeEvent(self, a0: Optional[QExposeEvent]) -> None:
+  def handleExposeEvent(self, event: Optional[QExposeEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleExposeEvent(QExposeEvent *a0)'.
 
@@ -527,14 +527,14 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QExposeEvent]
+    event : Optional[QExposeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleExposeEvent(QExposeEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow17handleExposeEventEP12QExposeEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QWindowStateChangeEvent)
@@ -568,7 +568,7 @@ class QWidgetWindow(QWindow):
 
   @overload(QTabletEvent)
   @overload(NoneType)
-  def handleTabletEvent(self, a0: Optional[QTabletEvent]) -> None:
+  def handleTabletEvent(self, event: Optional[QTabletEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleTabletEvent(QTabletEvent *a0)'.
 
@@ -578,19 +578,19 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QTabletEvent]
+    event : Optional[QTabletEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidgetWindow::handleTabletEvent(QTabletEvent *a0)
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow17handleTabletEventEP12QTabletEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QNativeGestureEvent)
   @overload(NoneType)
-  def handleGestureEvent(self, a0: Optional[QNativeGestureEvent]) -> None:
+  def handleGestureEvent(self, e: Optional[QNativeGestureEvent]) -> None:
     """
     Calls Qt's 'void QWidgetWindow::handleGestureEvent(QNativeGestureEvent
     *a0)'.
@@ -601,7 +601,7 @@ class QWidgetWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QNativeGestureEvent]
+    e : Optional[QNativeGestureEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -609,7 +609,7 @@ class QWidgetWindow(QWindow):
     self.uglySide.call(
         'ritual_ZN13QWidgetWindow18handleGestureEventEP19QNativeGestureEven'
         't',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   def updateObjectName(self) -> None:

@@ -421,7 +421,7 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlNotifyingBlob)
   @overload(NoneType)
-  def ready(self, a0: Optional[QQmlNotifyingBlob]) -> None:
+  def ready(self, notifyingBlob: Optional[QQmlNotifyingBlob]) -> None:
     """
     Calls Qt's 'void QV4Include::ready(QQmlNotifyingBlob *a0)'.
 
@@ -430,12 +430,12 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlNotifyingBlob]
+    notifyingBlob : Optional[QQmlNotifyingBlob]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QV4Include::ready(QQmlNotifyingBlob *a0)
     self.uglySide.call(
         'ritual_ZN10QV4Include5readyEP17QQmlNotifyingBlob',
-        self._addressOf(a0),
+        self._addressOf(notifyingBlob),
     )

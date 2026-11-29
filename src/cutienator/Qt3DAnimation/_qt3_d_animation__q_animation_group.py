@@ -54,8 +54,9 @@ class QAnimationGroup(QObject):
     Qt3DAnimation::QAnimationGroup::animationList()': gives a type Python has
     no way to take yet.
   - Qt's 'void Qt3DAnimation::QAnimationGroup::setAnimations(const
-    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': takes a type
-    Python has no way to hand over yet.
+    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names
+    'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute class
+    yet.
   - Qt's 'const QAnimationGroupPrivate
     *Qt3DAnimation::QAnimationGroup::d_func() const': takes in Python what
     'QAnimationGroupPrivate *Qt3DAnimation::QAnimationGroup::d_func()' takes.
@@ -477,12 +478,14 @@ class QAnimationGroup(QObject):
   def setAnimations(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QAnimationGroup::setAnimations(const
-    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': takes a type
-    Python has no way to hand over yet.
+    QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names
+    'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationGroup.setAnimations' has no cute function "
         "yet. Qt's 'void "
         "Qt3DAnimation::QAnimationGroup::setAnimations(const "
-        "QList<Qt3DAnimation::QAbstractAnimation *> &animations)': takes a "
-        "type Python has no way to hand over yet.")
+        "QList<Qt3DAnimation::QAbstractAnimation *> &animations)': names "
+        "'QList<Qt3DAnimation::QAbstractAnimation *>', which has no cute "
+        "class yet.")

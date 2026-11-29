@@ -13,6 +13,7 @@ qdesigner_internal::DesignerMetaEnum binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
@@ -38,15 +39,13 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::DesignerMetaEnum that has a
-  ritual and that Python can call so far, 2 names in all:
-  'messageToStringFailed', 'messageParseFailed'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  ritual and that Python can call so far, 3 names in all:
+  'messageToStringFailed', 'messageParseFailed', 'parseEnum'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int qdesigner_internal::DesignerMetaEnum::parseEnum(const QString
-    &s, bool *ok) const': takes a number to change where it is.
   - Qt's 'qdesigner_internal::DesignerMetaEnum::~DesignerMetaEnum()': the
     destructor: Python removes its C++ qdesigner_internal::DesignerMetaEnum
     by it, and has no other use for it.
@@ -71,7 +70,7 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
     copy the ritual made for Python, in a new cute
     qdesigner_internal::DesignerMetaEnum.
   - Each name of Qt's qdesigner_internal::DesignerMetaEnum that has no cute
-    function yet, 'parseEnum', 'toString', holds a function that raises
+    function yet, 'toString', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -165,6 +164,37 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
         s,
     )
 
+  @overload(str)
+  def parseEnum(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int qdesigner_internal::DesignerMetaEnum::parseEnum(const
+    QString &s, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-designermetaenum.html#parseEnum
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int qdesigner_internal::DesignerMetaEnum::parseEnum(const QString &s,
+    #      bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal16DesignerMetaEnum9parseEnumERK7QStr'
+        'ingPb',
+        s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,18 +275,6 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def parseEnum(*__, **_) -> Never:
-    """
-    Qt's 'int qdesigner_internal::DesignerMetaEnum::parseEnum(const QString
-    &s, bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.DesignerMetaEnum.parseEnum' has no cute "
-        "function yet. Qt's 'int "
-        "qdesigner_internal::DesignerMetaEnum::parseEnum(const QString &s, "
-        "bool *ok) const': takes a number to change where it is.")
 
   @staticmethod
   def toString(*__, **_) -> Never:

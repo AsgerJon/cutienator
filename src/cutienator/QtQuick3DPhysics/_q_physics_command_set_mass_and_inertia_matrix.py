@@ -45,8 +45,8 @@ class QPhysicsCommandSetMassAndInertiaMatrix(QPhysicsCommand):
     ~QPhysicsCommandSetMassAndInertiaMatrix()': the destructor: Python never
     removes a C++ QPhysicsCommandSetMassAndInertiaMatrix.
   - Qt's 'void QPhysicsCommandSetMassAndInertiaMatrix::execute(const
-    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': takes a type
-    Python has no way to hand over yet.
+    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': names
+    'physx::PxRigidBody', which has no cute class yet.
 
   What has no ritual
   ------------------

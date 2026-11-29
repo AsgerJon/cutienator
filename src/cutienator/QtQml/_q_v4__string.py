@@ -12,6 +12,7 @@ QV4::String binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,14 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
+
+  from ..QtCore import QChar
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QChar = WAIT['QChar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +50,10 @@ class String(QV4.StringOrSymbol):
   -----------
 
   Every function of Qt's QV4::String that has a ritual and that Python can
-  call so far, 15 names in all: '__dataTest', 'd_unchecked', 'd',
+  call so far, 18 names in all: '__dataTest', 'd_unchecked', 'd',
   'defaultInternalClass', 'subtype', 'setSubtype', 'equals', 'isEqualTo',
-  'lessThan', 'toQString', 'hashValue', 'createPropertyKeyImpl',
+  'lessThan', 'toQString', 'hashValue', 'toUInt', 'createPropertyKeyImpl',
+  'createHashValue', 'createHashValueDisallowingArrayIndex',
   'startsWithUpper', 'virtualIsEqualTo', 'virtualGetLength'. None can be made
   from Python: one comes out of a function of another class that gives one
   back.
@@ -54,14 +63,6 @@ class String(QV4.StringOrSymbol):
 
   - Qt's 'const QV4::VTable *QV4::String::staticVTable()': gives
     'QV4::VTable', which has no cute class yet.
-  - Qt's 'uint QV4::String::toUInt(bool *ok) const': takes a number to change
-    where it is.
-  - Qt's 'uint QV4::String::createHashValue(const QChar *ch, int length, uint
-    *subtype)': takes a number to change where it is.
-  - Qt's 'uint QV4::String::createHashValueDisallowingArrayIndex(const QChar
-    *ch, int length, uint *subtype)': takes a number to change where it is.
-  - Qt's 'uint QV4::String::createHashValue(const char *ch, int length, uint
-    *subtype)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -80,9 +81,8 @@ class String(QV4.StringOrSymbol):
     is as in C++.
   - Python never removes the C++ QV4::String.
   - Each name of Qt's QV4::String that has no cute function yet,
-    'calculateHashValue', 'createHashValue',
-    'createHashValueDisallowingArrayIndex', 'toUInt', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'calculateHashValue', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::String, each a class in here as in C++,
@@ -135,6 +135,114 @@ class String(QV4.StringOrSymbol):
         CuteMixin._addressOf(e),
     )
     return QV4.Heap.InternalClass._cuteAt(address)
+
+  @staticmethod
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def createHashValue(ch: Optional[QChar], length: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'uint QV4::String::createHashValue(const QChar *ch, int
+    length, uint *subtype)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-string.html#createHashValue
+
+    Parameters
+    ----------
+
+    ch : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    length : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'subtype'.
+    """
+    #  uint QV4::String::createHashValue(const QChar *ch, int length, uint
+    #      *subtype)
+    subtype = ctypes.c_uint()
+    given = Rituals.call(
+        'ritual_ZN3QV46String15createHashValueEPK5QChariPj',
+        CuteMixin._addressOf(ch), length, ctypes.addressof(subtype),
+    )
+    return given, subtype.value
+
+  @staticmethod
+  @overload(str, int)
+  def createHashValue(ch: Optional[str], length: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'uint QV4::String::createHashValue(const char *ch, int length,
+    uint *subtype)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-string.html#createHashValue
+
+    Parameters
+    ----------
+
+    ch : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    length : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'subtype'.
+    """
+    #  uint QV4::String::createHashValue(const char *ch, int length, uint
+    #      *subtype)
+    subtype = ctypes.c_uint()
+    given = Rituals.call(
+        'ritual_ZN3QV46String15createHashValueEPKciPj',
+        CuteMixin._bytesOf(ch), length, ctypes.addressof(subtype),
+    )
+    return given, subtype.value
+
+  @staticmethod
+  @overload(QChar, int)
+  @overload(NoneType, int)
+  def createHashValueDisallowingArrayIndex(
+      ch: Optional[QChar],
+      length: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'uint QV4::String::createHashValueDisallowingArrayIndex(const
+    QChar *ch, int length, uint *subtype)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-string.html
+
+    Parameters
+    ----------
+
+    ch : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    length : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'subtype'.
+    """
+    #  uint QV4::String::createHashValueDisallowingArrayIndex(const QChar
+    #      *ch, int length, uint *subtype)
+    subtype = ctypes.c_uint()
+    given = Rituals.call(
+        'ritual_ZN3QV46String36createHashValueDisallowingArrayIndexEPK5QCha'
+        'riPj',
+        CuteMixin._addressOf(ch), length, ctypes.addressof(subtype),
+    )
+    return given, subtype.value
 
   @staticmethod
   @overload(QV4.Managed, QV4.Managed)
@@ -317,6 +425,25 @@ class String(QV4.StringOrSymbol):
     #  unsigned int QV4::String::hashValue() const
     return self.uglySide.call('ritual_ZNK3QV46String9hashValueEv')
 
+  def toUInt(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QV4::String::toUInt(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-string.html#toUInt
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QV4::String::toUInt(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK3QV46String6toUIntEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   def startsWithUpper(self) -> bool:
     """
     Calls Qt's 'bool QV4::String::startsWithUpper() const'.
@@ -427,41 +554,3 @@ class String(QV4.StringOrSymbol):
         "'QV4.String.calculateHashValue' has no cute function yet. Qt's "
         "'QV4::String::calculateHashValue': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def createHashValue(*__, **_) -> Never:
-    """
-    - Qt's 'uint QV4::String::createHashValue(const QChar *ch, int length,
-      uint *subtype)': takes a number to change where it is.
-    - Qt's 'uint QV4::String::createHashValue(const char *ch, int length,
-      uint *subtype)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.String.createHashValue' has no cute function yet. Qt's 'uint "
-        "QV4::String::createHashValue(const QChar *ch, int length, uint "
-        "*subtype)': takes a number to change where it is. Qt's 'uint "
-        "QV4::String::createHashValue(const char *ch, int length, uint "
-        "*subtype)': takes a number to change where it is.")
-
-  @staticmethod
-  def createHashValueDisallowingArrayIndex(*__, **_) -> Never:
-    """
-    Qt's 'uint QV4::String::createHashValueDisallowingArrayIndex(const QChar
-    *ch, int length, uint *subtype)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.String.createHashValueDisallowingArrayIndex' has no cute "
-        "function yet. Qt's 'uint "
-        "QV4::String::createHashValueDisallowingArrayIndex(const QChar *ch, "
-        "int length, uint *subtype)': takes a number to change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QV4::String::toUInt(bool *ok) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.String.toUInt' has no cute function yet. Qt's 'uint "
-        "QV4::String::toUInt(bool *ok) const': takes a number to change "
-        "where it is.")

@@ -125,6 +125,12 @@ class QStyleOptionHeader(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQC2::QStyleOptionHeader'
 
+  #  What C++ makes a QQC2::QStyleOptionHeader of, unasked, where a
+  #  QQC2::QStyleOptionHeader is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQC2::QStyleOptionHeader is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QQC2::QStyleOptionHeader()'. Naming it makes this a value class:
   #  Python owns every C++ QQC2::QStyleOptionHeader behind a cute one, and
   #  removes it by this ritual.

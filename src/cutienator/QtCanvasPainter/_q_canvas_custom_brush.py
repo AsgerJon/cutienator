@@ -19,7 +19,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QDataStream, QDebug
   from ..QtGui import QShader, QVector4D
   from . import QCanvasCustomBrushPrivate
 else:
@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCanvasCustomBrushPrivate = WAIT['QCanvasCustomBrushPrivate']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QShader = WAIT['QShader']
   QVector4D = WAIT['QVector4D']
@@ -49,10 +50,10 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasCustomBrush that has a ritual and that Python
-  can call so far, 11 names in all: 'setFragmentShader', 'setVertexShader',
+  can call so far, 12 names in all: 'setFragmentShader', 'setVertexShader',
   'isAnimationRunning', 'setAnimationRunning', 'setData1', 'setData2',
-  'setData3', 'setData4', '__eq__', '__ne__', '__rlshift__'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'setData3', 'setData4', 'swap', '__eq__', '__ne__', '__rlshift__'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,6 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QVariant QCanvasCustomBrush::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasCustomBrush
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasCustomBrush &a1)':
     an operator between other classes, written inside this one.
 
@@ -96,8 +93,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanvasCustomBrush back gives a copy the ritual made
     for Python, in a new cute QCanvasCustomBrush.
   - Each name of Qt's QCanvasCustomBrush that has no cute function yet,
-    'detach', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'detach', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,6 +399,36 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasCustomBrush &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvascustombrush.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasCustomBrush &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK18QCanvasCustomBrush',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -459,7 +486,7 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QCanvasCustomBrush) -> None:
+  def __init__(self, p: QCanvasCustomBrush) -> None:
     """
     Notes what was given, for Qt's
     'QCanvasCustomBrush::QCanvasCustomBrush(const QCanvasCustomBrush &a0)',
@@ -471,13 +498,13 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QCanvasCustomBrush
+    p : QCanvasCustomBrush
       Passed on as a value: Qt reads the C++ QCanvasCustomBrush, which stays
       Python's own.
     """
     #  QCanvasCustomBrush::QCanvasCustomBrush(const QCanvasCustomBrush &a0)
     self._noteCreation(QCanvasCustomBrush, lambda: Rituals.call(
-        'ritual_ZN18QCanvasCustomBrushC1ERKS_', self._valueOf(a0),
+        'ritual_ZN18QCanvasCustomBrushC1ERKS_', self._valueOf(p),
     ))
 
   @overload(QCanvasCustomBrushPrivate)
@@ -524,6 +551,25 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasCustomBrush) -> None:
+    """
+    Calls Qt's 'void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvascustombrush.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasCustomBrush
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)
+    self.uglySide.call(
+        'ritual_ZN18QCanvasCustomBrush4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def detach(*__, **_) -> Never:
     """
@@ -538,14 +584,3 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         "'QCanvasCustomBrushPrivate::createPaint(QCanvasPainter*) const', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasCustomBrush.swap' has no cute function yet. Qt's 'void "
-        "QCanvasCustomBrush::swap(QCanvasCustomBrush &other)': takes a type "
-        "Python has no way to hand over yet.")

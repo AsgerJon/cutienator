@@ -8,6 +8,7 @@ QNmeaPositionInfoSource binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,14 +20,16 @@ from ..QtCore import QObject
 from . import QGeoPositionInfoSource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QIODevice, QMetaObject
+  from ..QtCore import QByteArrayView, QIODevice, QMetaObject
   from . import QGeoPositionInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
+  QGeoPositionInfo = WAIT['QGeoPositionInfo']
   QIODevice = WAIT['QIODevice']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,12 +50,12 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   -----------
 
   Every function of Qt's QNmeaPositionInfoSource that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  Python can call so far, 17 names in all: 'metaObject', 'tr',
   'setUserEquivalentRangeError', 'userEquivalentRangeError', 'updateMode',
   'setDevice', 'device', 'setUpdateInterval', 'lastKnownPosition',
   'supportedPositioningMethods', 'minimumUpdateInterval', 'error',
-  'startUpdates', 'stopUpdates', 'requestUpdate', 'setError'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'startUpdates', 'stopUpdates', 'requestUpdate', 'parsePosInfoFromNmeaData',
+  'setError'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,13 +66,6 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNmeaPositionInfoSource::~QNmeaPositionInfoSource()': the
     destructor: Python never removes a C++ QNmeaPositionInfoSource.
-  - Qt's 'bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char
-    *data, int size, QGeoPositionInfo *posInfo, bool *hasFix)': takes a
-    number to change where it is.
-  - Qt's 'bool
-    QNmeaPositionInfoSource::parsePosInfoFromNmeaData(QByteArrayView data,
-    QGeoPositionInfo *posInfo, bool *hasFix)': takes a number to change where
-    it is.
 
   What has no ritual
   ------------------
@@ -90,9 +86,6 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   - Qt tells when it has removed the C++ QNmeaPositionInfoSource. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QNmeaPositionInfoSource that has no cute function yet,
-    'parsePosInfoFromNmeaData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNmeaPositionInfoSource, each a class in here
@@ -568,23 +561,92 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
       ritual = 'ritual_own_ZN23QNmeaPositionInfoSource13requestUpdateEi'
     self.uglySide.call(ritual, timeout)
 
-  @staticmethod
-  def parsePosInfoFromNmeaData(*__, **_) -> Never:
+  @overload(str, int, QGeoPositionInfo)
+  @overload(str, int, NoneType)
+  @overload(NoneType, int, QGeoPositionInfo)
+  @overload(NoneType, int, NoneType)
+  def parsePosInfoFromNmeaData(
+      self,
+      data: Optional[str],
+      size: int,
+      posInfo: Optional[QGeoPositionInfo],
+  ) -> Tuple[bool, bool]:
     """
-    - Qt's 'bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char
-      *data, int size, QGeoPositionInfo *posInfo, bool *hasFix)': takes a
-      number to change where it is.
-    - Qt's 'bool
-      QNmeaPositionInfoSource::parsePosInfoFromNmeaData(QByteArrayView data,
-      QGeoPositionInfo *posInfo, bool *hasFix)': takes a number to change
-      where it is.
+    Calls Qt's 'bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const
+    char *data, int size, QGeoPositionInfo *posInfo, bool *hasFix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeapositioninfosource.html
+
+    Parameters
+    ----------
+
+    data : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    size : int
+      Passed on as it is.
+
+    posInfo : Optional[QGeoPositionInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'hasFix'.
     """
-    raise NotImplementedError(
-        "'QNmeaPositionInfoSource.parsePosInfoFromNmeaData' has no cute "
-        "function yet. Qt's 'bool "
-        "QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char "
-        "*data, int size, QGeoPositionInfo *posInfo, bool *hasFix)': takes "
-        "a number to change where it is. Qt's 'bool "
-        "QNmeaPositionInfoSource::parsePosInfoFromNmeaData(QByteArrayView "
-        "data, QGeoPositionInfo *posInfo, bool *hasFix)': takes a number to "
-        "change where it is.")
+    #  bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char
+    #      *data, int size, QGeoPositionInfo *posInfo, bool *hasFix)
+    hasFix = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaDataEPKciP'
+        '16QGeoPositionInfoPb',
+        self._bytesOf(data), size, self._addressOf(posInfo),
+        ctypes.addressof(hasFix),
+    )
+    return given, hasFix.value
+
+  @overload(QByteArrayView, QGeoPositionInfo)
+  @overload(QByteArrayView, NoneType)
+  def parsePosInfoFromNmeaData(
+      self,
+      data: QByteArrayView,
+      posInfo: Optional[QGeoPositionInfo],
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QNmeaPositionInfoSource::parsePosInfoFromNmeaData(QByteArrayView data,
+    QGeoPositionInfo *posInfo, bool *hasFix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeapositioninfosource.html
+
+    Parameters
+    ----------
+
+    data : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    posInfo : Optional[QGeoPositionInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'hasFix'.
+    """
+    #  bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(QByteArrayView
+    #      data, QGeoPositionInfo *posInfo, bool *hasFix)
+    hasFix = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaDataE14QBy'
+        'teArrayViewP16QGeoPositionInfoPb',
+        self._valueOf(data), self._addressOf(posInfo),
+        ctypes.addressof(hasFix),
+    )
+    return given, hasFix.value

@@ -99,6 +99,12 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiResourceUpdateBatch'
 
+  #  What C++ makes a QRhiResourceUpdateBatch of, unasked, where a
+  #  QRhiResourceUpdateBatch is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QRhiResourceUpdateBatch is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -56,8 +56,8 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QQmlTypeNameCache::QQmlTypeNameCache(const
-    QQmlRefPointer<QQmlImports> &imports)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlImports> &imports)': names
+    'QQmlRefPointer<QQmlImports>', which has no cute class yet.
   - Qt's 'QQmlTypeNameCache::~QQmlTypeNameCache()': the destructor: Python
     never removes a C++ QQmlTypeNameCache.
 
@@ -154,6 +154,13 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlTypeNameCache::Result'
+
+    #  What C++ makes a QQmlTypeNameCache::Result of, unasked, where a
+    #  QQmlTypeNameCache::Result is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQmlTypeNameCache::Result is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QQmlImportRef', 'QQmlType', 'int',)
 
     #  Qt's '~QQmlTypeNameCache::Result()'. Naming it makes this a value
     #  class: Python owns every C++ QQmlTypeNameCache::Result behind a cute
@@ -478,14 +485,14 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlTypeNameCache::QQmlTypeNameCache(const
-    QQmlRefPointer<QQmlImports> &imports)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlImports> &imports)': names
+    'QQmlRefPointer<QQmlImports>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeNameCache.__init__' has no cute function yet. Qt's "
         "'QQmlTypeNameCache::QQmlTypeNameCache(const "
-        "QQmlRefPointer<QQmlImports> &imports)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlRefPointer<QQmlImports> &imports)': names "
+        "'QQmlRefPointer<QQmlImports>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

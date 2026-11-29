@@ -51,11 +51,13 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     &state)': names 'QRhiPassResourceTracker::BufferAccess', which has no
     cute class yet.
   - Qt's 'const QVarLengthFlatMap<QRhiBuffer *, Buffer, 12>
-    &QRhiPassResourceTracker::buffers() const': gives a type Python has no
-    way to take yet.
+    &QRhiPassResourceTracker::buffers() const': gives
+    'QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, 12>',
+    which has no cute class yet.
   - Qt's 'const QVarLengthFlatMap<QRhiTexture *, Texture, 12>
-    &QRhiPassResourceTracker::textures() const': gives a type Python has no
-    way to take yet.
+    &QRhiPassResourceTracker::textures() const': gives
+    'QVarLengthFlatMap<QRhiTexture *, QRhiPassResourceTracker::Texture, 12>',
+    which has no cute class yet.
   - Qt's 'QRhiPassResourceTracker::~QRhiPassResourceTracker()': the
     destructor: Python removes its C++ QRhiPassResourceTracker by it, and has
     no other use for it.
@@ -620,14 +622,16 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   def buffers(*__, **_) -> Never:
     """
     Qt's 'const QVarLengthFlatMap<QRhiBuffer *, Buffer, 12>
-    &QRhiPassResourceTracker::buffers() const': gives a type Python has no
-    way to take yet.
+    &QRhiPassResourceTracker::buffers() const': gives
+    'QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, 12>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRhiPassResourceTracker.buffers' has no cute function yet. Qt's "
         "'const QVarLengthFlatMap<QRhiBuffer *, Buffer, 12> "
-        "&QRhiPassResourceTracker::buffers() const': gives a type Python "
-        "has no way to take yet.")
+        "&QRhiPassResourceTracker::buffers() const': gives "
+        "'QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, "
+        "12>', which has no cute class yet.")
 
   @staticmethod
   def registerBuffer(*__, **_) -> Never:
@@ -666,11 +670,14 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   def textures(*__, **_) -> Never:
     """
     Qt's 'const QVarLengthFlatMap<QRhiTexture *, Texture, 12>
-    &QRhiPassResourceTracker::textures() const': gives a type Python has no
-    way to take yet.
+    &QRhiPassResourceTracker::textures() const': gives
+    'QVarLengthFlatMap<QRhiTexture *, QRhiPassResourceTracker::Texture, 12>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRhiPassResourceTracker.textures' has no cute function yet. Qt's "
         "'const QVarLengthFlatMap<QRhiTexture *, Texture, 12> "
-        "&QRhiPassResourceTracker::textures() const': gives a type Python "
-        "has no way to take yet.")
+        "&QRhiPassResourceTracker::textures() const': gives "
+        "'QVarLengthFlatMap<QRhiTexture *, "
+        "QRhiPassResourceTracker::Texture, 12>', which has no cute class "
+        "yet.")

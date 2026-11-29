@@ -53,6 +53,7 @@ else:
   QResizeEvent = WAIT['QResizeEvent']
   QShowEvent = WAIT['QShowEvent']
   QTextCharFormat = WAIT['QTextCharFormat']
+  QTextEditPrivate = WAIT['QTextEditPrivate']
   QTimerEvent = WAIT['QTimerEvent']
   QUrl = WAIT['QUrl']
   QVariant = WAIT['QVariant']
@@ -107,7 +108,7 @@ class QTextEdit(QAbstractScrollArea):
   'focusOutEvent', 'showEvent', 'changeEvent', 'wheelEvent',
   'createMimeDataFromSelection', 'canInsertFromMimeData',
   'insertFromMimeData', 'inputMethodEvent', 'scrollContentsBy',
-  'doSetTextCursor', 'zoomInF'. It can be made from Python, in 2 ways; see
+  'doSetTextCursor', 'zoomInF'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -122,11 +123,10 @@ class QTextEdit(QAbstractScrollArea):
   - Qt's 'QTextEdit::~QTextEdit()': the destructor: Python never removes a
     C++ QTextEdit.
   - Qt's 'void QTextEdit::setExtraSelections(const QList<ExtraSelection>
-    &selections)': takes a type Python has no way to hand over yet.
+    &selections)': names 'QList<QTextEdit::ExtraSelection>', which has no
+    cute class yet.
   - Qt's 'QList<ExtraSelection> QTextEdit::extraSelections() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QTextEdit::QTextEdit(QTextEditPrivate &dd, QWidget *parent)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1651,6 +1651,36 @@ class QTextEdit(QAbstractScrollArea):
         text, self._addressOf(parent),
     ))
 
+  @overload(QTextEditPrivate, QWidget)
+  @overload(QTextEditPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QTextEditPrivate,
+      parent: Optional[QWidget],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTextEdit::QTextEdit(QTextEditPrivate
+    &dd, QWidget *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#QTextEdit
+
+    Parameters
+    ----------
+
+    dd : QTextEditPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTextEdit::QTextEdit(QTextEditPrivate &dd, QWidget *parent)
+    self._noteCreation(QTextEdit, lambda: Rituals.call(
+        'ritual_ZN9QTextEditC1ER16QTextEditPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2649,7 +2679,7 @@ class QTextEdit(QAbstractScrollArea):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QTextEdit::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -2658,7 +2688,7 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    e : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2667,7 +2697,7 @@ class QTextEdit(QAbstractScrollArea):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN9QTextEdit16inputMethodEventEP17QInputMethodEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(int, int)
   def scrollContentsBy(self, dx: int, dy: int) -> None:
@@ -2742,9 +2772,11 @@ class QTextEdit(QAbstractScrollArea):
   def setExtraSelections(*__, **_) -> Never:
     """
     Qt's 'void QTextEdit::setExtraSelections(const QList<ExtraSelection>
-    &selections)': takes a type Python has no way to hand over yet.
+    &selections)': names 'QList<QTextEdit::ExtraSelection>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QTextEdit.setExtraSelections' has no cute function yet. Qt's "
         "'void QTextEdit::setExtraSelections(const QList<ExtraSelection> "
-        "&selections)': takes a type Python has no way to hand over yet.")
+        "&selections)': names 'QList<QTextEdit::ExtraSelection>', which has "
+        "no cute class yet.")

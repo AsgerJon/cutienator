@@ -12,6 +12,7 @@ QQsbCollection binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,14 +21,15 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QDataStream
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDataStream = WAIT['QDataStream']
 
 
 class QQsbCollection(CuteMixin, metaclass=MetaCute):
@@ -39,8 +41,9 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQsbCollection that has a ritual and that Python can
-  call so far, 1 name in all: 'addEntry'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 4 names in all: 'addEntry', 'extractEntry', 'readEndHeader',
+  'writeEndHeader'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,19 +52,12 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     removes a C++ QQsbCollection.
   - Qt's 'EntryMap QQsbCollection::availableEntries() const': gives a type
     Python has no way to take yet.
-  - Qt's 'bool QQsbCollection::extractEntry(Entry entry, EntryDesc
-    &entryDesc)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QQsbCollection::readEndHeader(QDataStream &ds, qint64
-    *startPos, quint8 *version)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQsbCollection::writeEndHeader(QDataStream &ds, qint64
-    startPos, quint8 version, quint64 magic)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'bool QQsbCollection::readEndHeader(QIODevice *device, EntryMap
     *entries, quint8 *version)': names 'QQsbCollection::EntryMap', which has
     no cute class yet.
   - Qt's 'void QQsbCollection::writeEndHeader(QIODevice *device, const
-    EntryMap &entries)': takes a type Python has no way to hand over yet.
+    EntryMap &entries)': names 'QQsbCollection::EntryMap', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -80,9 +76,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQsbCollection.
   - Each name of Qt's QQsbCollection that has no cute function yet,
-    'availableEntries', 'extractEntry', 'readEndHeader', 'toFeatureSet',
-    'writeEndHeader', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'availableEntries', 'toFeatureSet', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQsbCollection, each a class in here as in
@@ -285,8 +280,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     ------------------------------------------
 
     - Qt's 'QByteArray QQsbCollection::EntryDesc::generateSha(const
-      QByteArray &materialKey, const FeatureSet &featureSet)': takes a type
-      Python has no way to hand over yet.
+      QByteArray &materialKey, const FeatureSet &featureSet)': names
+      'QQsbCollection::FeatureSet', which has no cute class yet.
     - Qt's 'QQsbCollection::EntryDesc::~EntryDesc()': the destructor: Python
       removes its C++ QQsbCollection::EntryDesc by it, and has no other use
       for it.
@@ -518,6 +513,100 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     )
     return QQsbCollection.Entry._cuteOwning(address)
 
+  @overload(Entry, EntryDesc)
+  def extractEntry(self, entry: Entry, entryDesc: EntryDesc) -> bool:
+    """
+    Calls Qt's 'bool QQsbCollection::extractEntry(Entry entry, EntryDesc
+    &entryDesc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#extractEntry
+
+    Parameters
+    ----------
+
+    entry : Entry
+      Passed on as a value: Qt reads the C++ QQsbCollection::Entry, which
+      stays Python's own.
+
+    entryDesc : EntryDesc
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQsbCollection::extractEntry(Entry entry, EntryDesc &entryDesc)
+    return self.uglySide.call(
+        'ritual_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE',
+        self._valueOf(entry), self._addressOf(entryDesc),
+    )
+
+  @overload(QDataStream)
+  def readEndHeader(self, ds: QDataStream) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QQsbCollection::readEndHeader(QDataStream &ds, qint64
+    *startPos, quint8 *version)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#readEndHeader
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'startPos' and 'version'.
+    """
+    #  bool QQsbCollection::readEndHeader(QDataStream &ds, qint64 *startPos,
+    #      quint8 *version)
+    startPos = ctypes.c_longlong()
+    version = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZN14QQsbCollection13readEndHeaderER11QDataStreamPxPh',
+        self._addressOf(ds), ctypes.addressof(startPos),
+        ctypes.addressof(version),
+    )
+    return given, startPos.value, version.value
+
+  @overload(QDataStream, int, int, int)
+  def writeEndHeader(
+      self,
+      ds: QDataStream,
+      startPos: int,
+      version: int,
+      magic: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QQsbCollection::writeEndHeader(QDataStream &ds, qint64
+    startPos, quint8 version, quint64 magic)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#writeEndHeader
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    startPos : int
+      Passed on as it is.
+
+    version : int
+      Passed on as it is.
+
+    magic : int
+      Passed on as it is.
+    """
+    #  void QQsbCollection::writeEndHeader(QDataStream &ds, qint64 startPos,
+    #      quint8 version, quint64 magic)
+    self.uglySide.call(
+        'ritual_ZN14QQsbCollection14writeEndHeaderER11QDataStreamxhy',
+        self._addressOf(ds), startPos, version, magic,
+    )
+
   @staticmethod
   def availableEntries(*__, **_) -> Never:
     """
@@ -530,35 +619,6 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def extractEntry(*__, **_) -> Never:
-    """
-    Qt's 'bool QQsbCollection::extractEntry(Entry entry, EntryDesc
-    &entryDesc)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQsbCollection.extractEntry' has no cute function yet. Qt's 'bool "
-        "QQsbCollection::extractEntry(Entry entry, EntryDesc &entryDesc)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def readEndHeader(*__, **_) -> Never:
-    """
-    - Qt's 'bool QQsbCollection::readEndHeader(QDataStream &ds, qint64
-      *startPos, quint8 *version)': takes a type Python has no way to hand
-      over yet.
-    - Qt's 'bool QQsbCollection::readEndHeader(QIODevice *device, EntryMap
-      *entries, quint8 *version)': names 'QQsbCollection::EntryMap', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQsbCollection.readEndHeader' has no cute function yet. Qt's "
-        "'bool QQsbCollection::readEndHeader(QDataStream &ds, qint64 "
-        "*startPos, quint8 *version)': takes a type Python has no way to "
-        "hand over yet. Qt's 'bool QQsbCollection::readEndHeader(QIODevice "
-        "*device, EntryMap *entries, quint8 *version)': names "
-        "'QQsbCollection::EntryMap', which has no cute class yet.")
-
-  @staticmethod
   def toFeatureSet(*__, **_) -> Never:
     """
     Qt's 'QQsbCollection::toFeatureSet': a template: a pattern and no single
@@ -568,20 +628,3 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         "'QQsbCollection.toFeatureSet' has no cute function yet. Qt's "
         "'QQsbCollection::toFeatureSet': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def writeEndHeader(*__, **_) -> Never:
-    """
-    - Qt's 'void QQsbCollection::writeEndHeader(QDataStream &ds, qint64
-      startPos, quint8 version, quint64 magic)': takes a type Python has no
-      way to hand over yet.
-    - Qt's 'void QQsbCollection::writeEndHeader(QIODevice *device, const
-      EntryMap &entries)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQsbCollection.writeEndHeader' has no cute function yet. Qt's "
-        "'void QQsbCollection::writeEndHeader(QDataStream &ds, qint64 "
-        "startPos, quint8 version, quint64 magic)': takes a type Python has "
-        "no way to hand over yet. Qt's 'void "
-        "QQsbCollection::writeEndHeader(QIODevice *device, const EntryMap "
-        "&entries)': takes a type Python has no way to hand over yet.")

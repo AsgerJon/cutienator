@@ -74,11 +74,12 @@ class QSimpleResource(QAbstractFormBuilder):
     qdesigner_internal::QSimpleResource.
   - Qt's 'bool qdesigner_internal::QSimpleResource::addFakeMethods(const
     DomSlots *domSlots, QStringList &fakeSlots, QStringList &fakeSignals)':
-    takes a type Python has no way to hand over yet.
+    names 'QStringList', which has no cute class yet.
   - Qt's 'void
     qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDatabase(
     const QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
-    &custom_widget_list)': takes a type Python has no way to hand over yet.
+    &custom_widget_list)': names 'QList<DomCustomWidget *>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -615,26 +616,27 @@ class QSimpleResource(QAbstractFormBuilder):
     Qt's 'void
     qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDatabase(
     const QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
-    &custom_widget_list)': takes a type Python has no way to hand over yet.
+    &custom_widget_list)': names 'QList<DomCustomWidget *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QSimpleResource.addCustomWidgetsToWidgetDatabas"
         "e' has no cute function yet. Qt's 'void "
         "qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDataba"
         "se(const QDesignerFormEditorInterface *core, QList<DomCustomWidget "
-        "*> &custom_widget_list)': takes a type Python has no way to hand "
-        "over yet.")
+        "*> &custom_widget_list)': names 'QList<DomCustomWidget *>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def addFakeMethods(*__, **_) -> Never:
     """
     Qt's 'bool qdesigner_internal::QSimpleResource::addFakeMethods(const
     DomSlots *domSlots, QStringList &fakeSlots, QStringList &fakeSignals)':
-    takes a type Python has no way to hand over yet.
+    names 'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QSimpleResource.addFakeMethods' has no cute "
         "function yet. Qt's 'bool "
         "qdesigner_internal::QSimpleResource::addFakeMethods(const DomSlots "
         "*domSlots, QStringList &fakeSlots, QStringList &fakeSignals)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QStringList', which has no cute class yet.")

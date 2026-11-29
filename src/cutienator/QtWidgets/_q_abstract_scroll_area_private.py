@@ -13,6 +13,7 @@ QAbstractScrollAreaPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import Qt
 from . import QFramePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QPoint
   from . import QAbstractScrollArea, QScrollBar
@@ -52,11 +53,11 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
   -----------
 
   Every function of Qt's QAbstractScrollAreaPrivate that has a ritual and
-  that Python can call so far, 10 names in all: 'q_func', 'replaceScrollBar',
-  'layoutChildren', 'scrollBarPolicyChanged', 'canStartScrollingAt',
-  'setScrollBarTransient', '_q_showOrHideScrollBars', 'contentsOffset',
-  'viewportEvent', 'defaultSingleStep'. It can be made from Python, in 1 way;
-  see '__init__'.
+  that Python can call so far, 11 names in all: 'q_func', 'replaceScrollBar',
+  'layoutChildren', 'layoutChildren_helper', 'scrollBarPolicyChanged',
+  'canStartScrollingAt', 'setScrollBarTransient', '_q_showOrHideScrollBars',
+  'contentsOffset', 'viewportEvent', 'defaultSingleStep'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,6 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
     *QAbstractScrollAreaPrivate::q_func()' takes.
   - Qt's 'QAbstractScrollAreaPrivate::~QAbstractScrollAreaPrivate()': the
     destructor: Python never removes a C++ QAbstractScrollAreaPrivate.
-  - Qt's 'void QAbstractScrollAreaPrivate::layoutChildren_helper(bool
-    *needHorizontalScrollbar, bool *needVerticalScrollbar)': takes a number
-    to change where it is.
 
   What has no ritual
   ------------------
@@ -89,9 +87,8 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
     is as in C++.
   - Python never removes the C++ QAbstractScrollAreaPrivate.
   - Each name of Qt's QAbstractScrollAreaPrivate that has no cute function
-    yet, '_q_hslide', '_q_vslide', 'flashScrollBars',
-    'layoutChildren_helper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '_q_hslide', '_q_vslide', 'flashScrollBars', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,11 +357,37 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
         'ritual_ZN26QAbstractScrollAreaPrivate14layoutChildrenEv',
     )
 
+  def layoutChildren_helper(self) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'void QAbstractScrollAreaPrivate::layoutChildren_helper(bool
+    *needHorizontalScrollbar, bool *needVerticalScrollbar)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractscrollareaprivate.html
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt left in 'needHorizontalScrollbar' and 'needVerticalScrollbar',
+      in that order.
+    """
+    #  void QAbstractScrollAreaPrivate::layoutChildren_helper(bool
+    #      *needHorizontalScrollbar, bool *needVerticalScrollbar)
+    needHorizontalScrollbar = ctypes.c_bool()
+    needVerticalScrollbar = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN26QAbstractScrollAreaPrivate21layoutChildren_helperEPbS0_',
+        ctypes.addressof(needHorizontalScrollbar),
+        ctypes.addressof(needVerticalScrollbar),
+    )
+    return needHorizontalScrollbar.value, needVerticalScrollbar.value
+
   @overload(Qt.Orientation, Qt.ScrollBarPolicy)
   def scrollBarPolicyChanged(
       self,
-      a0: Qt.Orientation,
-      a1: Qt.ScrollBarPolicy,
+      orientation: Qt.Orientation,
+      policy: Qt.ScrollBarPolicy,
   ) -> None:
     """
     Calls Qt's 'void
@@ -377,10 +400,10 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
-    a1 : Qt.ScrollBarPolicy
+    policy : Qt.ScrollBarPolicy
       Passed on as its number.
     """
     #  void
@@ -393,7 +416,7 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
       ritual = (
           'ritual_own_ZN26QAbstractScrollAreaPrivate22scrollBarPolicyChange'
           'dEN2Qt11OrientationENS0_15ScrollBarPolicyE')
-    self.uglySide.call(ritual, a0.value, a1.value)
+    self.uglySide.call(ritual, orientation.value, policy.value)
 
   def _q_showOrHideScrollBars(self) -> None:
     """
@@ -469,17 +492,3 @@ class QAbstractScrollAreaPrivate(QFramePrivate):
         "leans on 'QScrollBarPrivate::flash()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def layoutChildren_helper(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractScrollAreaPrivate::layoutChildren_helper(bool
-    *needHorizontalScrollbar, bool *needVerticalScrollbar)': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractScrollAreaPrivate.layoutChildren_helper' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractScrollAreaPrivate::layoutChildren_helper(bool "
-        "*needHorizontalScrollbar, bool *needVerticalScrollbar)': takes a "
-        "number to change where it is.")

@@ -71,6 +71,13 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::Input::MovingAverage'
 
+  #  What C++ makes a Qt3DInput::Input::MovingAverage of, unasked, where a
+  #  Qt3DInput::Input::MovingAverage is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DInput::Input::MovingAverage is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~Qt3DInput::Input::MovingAverage()'. Naming it makes this a value
   #  class: Python owns every C++ Qt3DInput::Input::MovingAverage behind a
   #  cute one, and removes it by this ritual.

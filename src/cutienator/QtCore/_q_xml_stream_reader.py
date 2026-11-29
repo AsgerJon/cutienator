@@ -787,7 +787,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(bool)
-  def setNamespaceProcessing(self, a0: bool) -> None:
+  def setNamespaceProcessing(self, enable: bool) -> None:
     """
     Calls Qt's 'void QXmlStreamReader::setNamespaceProcessing(bool a0)'.
 
@@ -797,12 +797,12 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QXmlStreamReader::setNamespaceProcessing(bool a0)
     self.uglySide.call(
-        'ritual_ZN16QXmlStreamReader22setNamespaceProcessingEb', a0,
+        'ritual_ZN16QXmlStreamReader22setNamespaceProcessingEb', enable,
     )
 
   @overload(int)

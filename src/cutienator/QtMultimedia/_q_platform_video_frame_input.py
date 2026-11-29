@@ -140,6 +140,12 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformVideoFrameInput'
 
+  #  What C++ makes a QPlatformVideoFrameInput of, unasked, where a
+  #  QPlatformVideoFrameInput is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QPlatformVideoFrameInput is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVideoFrameFormat',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -254,7 +260,7 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setActive(self, a0: bool) -> None:
+  def setActive(self, active: bool) -> None:
     """
     Calls Qt's 'void QPlatformVideoFrameInput::setActive(bool a0)'.
 
@@ -264,11 +270,13 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
     Parameters
     ----------
 
-    a0 : bool
+    active : bool
       Passed on as it is.
     """
     #  void QPlatformVideoFrameInput::setActive(bool a0)
-    self.uglySide.call('ritual_ZN24QPlatformVideoFrameInput9setActiveEb', a0)
+    self.uglySide.call(
+        'ritual_ZN24QPlatformVideoFrameInput9setActiveEb', active,
+    )
 
   @overload(QMediaInputEncoderInterface)
   @overload(NoneType)

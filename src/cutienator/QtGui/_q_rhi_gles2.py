@@ -469,6 +469,13 @@ class QRhiGles2(QRhiImplementation):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QRhiGles2::OffscreenFrame'
 
+    #  What C++ makes a QRhiGles2::OffscreenFrame of, unasked, where a
+    #  QRhiGles2::OffscreenFrame is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QRhiGles2::OffscreenFrame is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QRhiImplementation',)
+
     #  Fallback Variables
 
     #  Private Variables

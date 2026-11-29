@@ -13,6 +13,7 @@ QAbstractProxyModelPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import Qt, QAbstractItemModelPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QAbstractItemModel, QAbstractProxyModel, QModelIndex
 else:
@@ -50,14 +51,15 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
   -----------
 
   Every function of Qt's QAbstractProxyModelPrivate that has a ritual and
-  that Python can call so far, 14 names in all: 'q_func',
+  that Python can call so far, 15 names in all: 'q_func',
   'setModelForwarder', 'modelChangedForwarder', 'getModelForwarder',
   '_qt_property_model_offset', '_q_sourceModelDestroyed',
   '_q_sourceModelRowsAboutToBeInserted', '_q_sourceModelRowsInserted',
   '_q_sourceModelRowsRemoved', '_q_sourceModelColumnsAboutToBeInserted',
   '_q_sourceModelColumnsInserted', '_q_sourceModelColumnsRemoved',
-  'scheduleHeaderUpdate', 'emitHeaderDataChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'mapDropCoordinatesToSource', 'scheduleHeaderUpdate',
+  'emitHeaderDataChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +69,6 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
     *QAbstractProxyModelPrivate::q_func()' takes.
   - Qt's 'QAbstractProxyModelPrivate::~QAbstractProxyModelPrivate()': the
     destructor: Python never removes a C++ QAbstractProxyModelPrivate.
-  - Qt's 'void QAbstractProxyModelPrivate::mapDropCoordinatesToSource(int
-    row, int column, const QModelIndex &parent, int *source_row, int
-    *source_column, QModelIndex *source_parent) const': takes a number to
-    change where it is.
 
   What to expect
   --------------
@@ -83,9 +81,6 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractProxyModelPrivate.
-  - Each name of Qt's QAbstractProxyModelPrivate that has no cute function
-    yet, 'mapDropCoordinatesToSource', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,6 +507,60 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
         self._valueOf(parent), first, last,
     )
 
+  @overload(int, int, QModelIndex, QModelIndex)
+  @overload(int, int, QModelIndex, NoneType)
+  def mapDropCoordinatesToSource(
+      self,
+      row: int,
+      column: int,
+      parent: QModelIndex,
+      source_parent: Optional[QModelIndex],
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void
+    QAbstractProxyModelPrivate::mapDropCoordinatesToSource(int row, int
+    column, const QModelIndex &parent, int *source_row, int *source_column,
+    QModelIndex *source_parent) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractproxymodelprivate.html
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    parent : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    source_parent : Optional[QModelIndex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'source_row' and 'source_column', in that order.
+    """
+    #  void QAbstractProxyModelPrivate::mapDropCoordinatesToSource(int row,
+    #      int column, const QModelIndex &parent, int *source_row, int
+    #      *source_column, QModelIndex *source_parent) const
+    source_row = ctypes.c_int()
+    source_column = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK26QAbstractProxyModelPrivate26mapDropCoordinatesToSource'
+        'EiiRK11QModelIndexPiS3_PS0_',
+        row, column, self._valueOf(parent), ctypes.addressof(source_row),
+        ctypes.addressof(source_column), self._addressOf(source_parent),
+    )
+    return source_row.value, source_column.value
+
   @overload(Qt.Orientation)
   def scheduleHeaderUpdate(self, orientation: Qt.Orientation) -> None:
     """
@@ -547,19 +596,3 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
     self.uglySide.call(
         'ritual_ZN26QAbstractProxyModelPrivate21emitHeaderDataChangedEv',
     )
-
-  @staticmethod
-  def mapDropCoordinatesToSource(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractProxyModelPrivate::mapDropCoordinatesToSource(int
-    row, int column, const QModelIndex &parent, int *source_row, int
-    *source_column, QModelIndex *source_parent) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractProxyModelPrivate.mapDropCoordinatesToSource' has no "
-        "cute function yet. Qt's 'void "
-        "QAbstractProxyModelPrivate::mapDropCoordinatesToSource(int row, "
-        "int column, const QModelIndex &parent, int *source_row, int "
-        "*source_column, QModelIndex *source_parent) const': takes a number "
-        "to change where it is.")

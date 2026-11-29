@@ -7,16 +7,18 @@ QSpinBox binding of the Qt C++
 #  QtWidgets/qspinbox.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtGui import QValidator
 from . import QAbstractSpinBox, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -42,13 +44,13 @@ class QSpinBox(QAbstractSpinBox):
   -----------
 
   Every function of Qt's QSpinBox that has a ritual and that Python can call
-  so far, 25 names in all: 'metaObject', 'tr', 'value', 'prefix',
+  so far, 27 names in all: 'metaObject', 'tr', 'value', 'prefix',
   'setPrefix', 'suffix', 'setSuffix', 'cleanText', 'singleStep',
   'setSingleStep', 'minimum', 'setMinimum', 'maximum', 'setMaximum',
   'setRange', 'stepType', 'setStepType', 'displayIntegerBase',
-  'setDisplayIntegerBase', 'event', 'valueFromText', 'textFromValue',
-  'setValue', 'valueChanged', 'textChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setDisplayIntegerBase', 'event', 'validate', 'valueFromText',
+  'textFromValue', 'fixup', 'setValue', 'valueChanged', 'textChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +61,6 @@ class QSpinBox(QAbstractSpinBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSpinBox::~QSpinBox()': the destructor: Python never removes a C++
     QSpinBox.
-  - Qt's 'QValidator::State QSpinBox::validate(QString &input, int &pos)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSpinBox::fixup(QString &str) const': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QSpinBoxPrivate *QSpinBox::d_func()': gives 'QSpinBoxPrivate',
     which has no cute class yet.
   - Qt's 'const QSpinBoxPrivate *QSpinBox::d_func() const': gives
@@ -306,6 +304,46 @@ class QSpinBox(QAbstractSpinBox):
     """
     #  int QSpinBox::displayIntegerBase() const
     return self.uglySide.call('ritual_ZNK8QSpinBox18displayIntegerBaseEv')
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QSpinBox::validate(QString &input, int
+    &pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspinbox.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QSpinBox::validate(QString &input, int &pos) const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK8QSpinBox8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   @overload(str)
   def valueFromText(self, text: str) -> int:
@@ -581,6 +619,31 @@ class QSpinBox(QAbstractSpinBox):
       ritual = 'ritual_own_ZN8QSpinBox5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
 
+  @overload(str)
+  def fixup(self, str: str) -> str:
+    """
+    Calls Qt's 'void QSpinBox::fixup(QString &str) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspinbox.html#fixup
+
+    Parameters
+    ----------
+
+    str : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'str', in that order.
+    """
+    #  void QSpinBox::fixup(QString &str) const
+    str = Rituals.holdText(str)
+    self.uglySide.call('ritual_ZNK8QSpinBox5fixupER7QString', str)
+    return Rituals.releaseText(str)
+
   @overload(int)
   def valueChanged(self, a0: int) -> None:
     """
@@ -598,7 +661,7 @@ class QSpinBox(QAbstractSpinBox):
     self.uglySide.call('ritual_ZN8QSpinBox12valueChangedEi', a0)
 
   @overload(str)
-  def textChanged(self, a0: str) -> None:
+  def textChanged(self, text: str) -> None:
     """
     Calls Qt's 'void QSpinBox::textChanged(const QString &a0)'.
 
@@ -607,8 +670,8 @@ class QSpinBox(QAbstractSpinBox):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QSpinBox::textChanged(const QString &a0)
-    self.uglySide.call('ritual_ZN8QSpinBox11textChangedERK7QString', a0)
+    self.uglySide.call('ritual_ZN8QSpinBox11textChangedERK7QString', text)

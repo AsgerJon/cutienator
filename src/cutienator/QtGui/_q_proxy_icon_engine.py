@@ -23,12 +23,13 @@ from . import QIcon, QIconEngine
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QDataStream, QRect, QSize
   from . import QPainter, QPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QPainter = WAIT['QPainter']
   QPixmap = WAIT['QPixmap']
   QRect = WAIT['QRect']
@@ -51,18 +52,15 @@ class QProxyIconEngine(QIconEngine):
   -----------
 
   Every function of Qt's QProxyIconEngine that has a ritual and that Python
-  can call so far, 12 names in all: 'paint', 'actualSize', 'pixmap',
-  'addPixmap', 'addFile', 'key', 'clone', 'availableSizes', 'iconName',
-  'isNull', 'scaledPixmap', 'proxiedEngine'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 14 names in all: 'paint', 'actualSize', 'pixmap',
+  'addPixmap', 'addFile', 'key', 'clone', 'read', 'write', 'availableSizes',
+  'iconName', 'isNull', 'scaledPixmap', 'proxiedEngine'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QProxyIconEngine::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'bool QProxyIconEngine::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QProxyIconEngine::virtual_hook(int id, void *data)': names
     'void', which has no cute class yet.
 
@@ -157,6 +155,26 @@ class QProxyIconEngine(QIconEngine):
       ritual = 'ritual_own_ZNK16QProxyIconEngine5cloneEv'
     address = self.uglySide.call(ritual)
     return QIconEngine._cuteAt(address)
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QProxyIconEngine::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qproxyiconengine.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QProxyIconEngine::write(QDataStream &out) const
+    return self.uglySide.call(
+        'ritual_ZNK16QProxyIconEngine5writeER11QDataStream',
+        self._addressOf(out),
+    )
 
   def proxiedEngine(self) -> Optional[QIconEngine]:
     """
@@ -431,6 +449,26 @@ class QProxyIconEngine(QIconEngine):
           'n4ModeENS6_5StateE')
     self.uglySide.call(
         ritual, fileName, self._valueOf(size), mode.value, state.value,
+    )
+
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QProxyIconEngine::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qproxyiconengine.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QProxyIconEngine::read(QDataStream &in)
+    return self.uglySide.call(
+        'ritual_ZN16QProxyIconEngine4readER11QDataStream',
+        self._addressOf(in_),
     )
 
   @overload()

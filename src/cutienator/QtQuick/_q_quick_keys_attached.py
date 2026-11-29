@@ -178,7 +178,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickKeysAttached]:
     """
     Calls Qt's 'QQuickKeysAttached
@@ -190,7 +190,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -205,7 +205,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN18QQuickKeysAttached21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     return QQuickKeysAttached._cuteAt(address)
 
@@ -253,6 +253,12 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
       'QQuickItemKeyFilter':
           'ritual_cast_QQuickKeysAttached_QQuickItemKeyFilter',
   }
+
+  #  What C++ makes a QQuickKeysAttached of, unasked, where a
+  #  QQuickKeysAttached is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickKeysAttached is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickKeysAttached Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -397,7 +403,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     )
 
   @overload(Priority)
-  def setPriority(self, a0: Priority) -> None:
+  def setPriority(self, order: Priority) -> None:
     """
     Calls Qt's 'void QQuickKeysAttached::setPriority(Priority a0)'.
 
@@ -407,12 +413,13 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Priority
+    order : Priority
       Passed on as its number.
     """
     #  void QQuickKeysAttached::setPriority(Priority a0)
     self.uglySide.call(
-        'ritual_ZN18QQuickKeysAttached11setPriorityENS_8PriorityE', a0.value,
+        'ritual_ZN18QQuickKeysAttached11setPriorityENS_8PriorityE',
+        order.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1503,7 +1510,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
   @overload(NoneType, bool)
   def inputMethodEvent(
       self,
-      a0: Optional[QInputMethodEvent],
+      event: Optional[QInputMethodEvent],
       post: bool,
   ) -> None:
     """
@@ -1516,7 +1523,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    event : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1532,7 +1539,7 @@ class QQuickKeysAttached(QObject, QQuickItemKeyFilter):
       ritual = (
           'ritual_own_ZN18QQuickKeysAttached16inputMethodEventEP17QInputMet'
           'hodEventb')
-    self.uglySide.call(ritual, self._addressOf(a0), post)
+    self.uglySide.call(ritual, self._addressOf(event), post)
 
   @overload(QKeyEvent)
   @overload(NoneType)

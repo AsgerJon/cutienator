@@ -1062,7 +1062,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN8QPainter14setBrushOriginEii', x, y)
 
   @overload(QPoint)
-  def setBrushOrigin(self, a0: QPoint) -> None:
+  def setBrushOrigin(self, p: QPoint) -> None:
     """
     Calls Qt's 'void QPainter::setBrushOrigin(const QPoint &a0)'.
 
@@ -1071,17 +1071,17 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QPoint
+    p : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
     #  void QPainter::setBrushOrigin(const QPoint &a0)
     self.uglySide.call(
-        'ritual_ZN8QPainter14setBrushOriginERK6QPoint', self._valueOf(a0),
+        'ritual_ZN8QPainter14setBrushOriginERK6QPoint', self._valueOf(p),
     )
 
   @overload(QPointF)
-  def setBrushOrigin(self, a0: QPointF) -> None:
+  def setBrushOrigin(self, p: QPointF) -> None:
     """
     Calls Qt's 'void QPainter::setBrushOrigin(const QPointF &a0)'.
 
@@ -1090,14 +1090,14 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QPointF
+    p : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
     #  void QPainter::setBrushOrigin(const QPointF &a0)
     self.uglySide.call(
         'ritual_ZN8QPainter14setBrushOriginERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(p, 'QPointF'),
     )
 
   @overload(QBrush)
@@ -1139,7 +1139,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   @overload(QRectF, Qt.ClipOperation)
   def setClipRect(
       self,
-      a0: QRectF,
+      rect: QRectF,
       op: Qt.ClipOperation = Qt.ClipOperation.ReplaceClip,
   ) -> None:
     """
@@ -1151,7 +1151,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -1162,14 +1162,14 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::setClipRect(const QRectF &a0, Qt::ClipOperation op)
     self.uglySide.call(
         'ritual_ZN8QPainter11setClipRectERK6QRectFN2Qt13ClipOperationE',
-        self._valueOf(a0), op.value,
+        self._valueOf(rect), op.value,
     )
 
   @overload(QRect)
   @overload(QRect, Qt.ClipOperation)
   def setClipRect(
       self,
-      a0: QRect,
+      rect: QRect,
       op: Qt.ClipOperation = Qt.ClipOperation.ReplaceClip,
   ) -> None:
     """
@@ -1181,7 +1181,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     op : Qt.ClipOperation
@@ -1191,7 +1191,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::setClipRect(const QRect &a0, Qt::ClipOperation op)
     self.uglySide.call(
         'ritual_ZN8QPainter11setClipRectERK5QRectN2Qt13ClipOperationE',
-        self._valueOf(a0), op.value,
+        self._valueOf(rect), op.value,
     )
 
   @overload(int, int, int, int)
@@ -1240,7 +1240,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   @overload(QRegion, Qt.ClipOperation)
   def setClipRegion(
       self,
-      a0: QRegion,
+      r: QRegion,
       op: Qt.ClipOperation = Qt.ClipOperation.ReplaceClip,
   ) -> None:
     """
@@ -1252,7 +1252,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRegion
+    r : QRegion
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
       own.
 
@@ -1263,7 +1263,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::setClipRegion(const QRegion &a0, Qt::ClipOperation op)
     self.uglySide.call(
         'ritual_ZN8QPainter13setClipRegionERK7QRegionN2Qt13ClipOperationE',
-        self._valueOf(a0), op.value,
+        self._valueOf(r), op.value,
     )
 
   @overload(QPainterPath)
@@ -1590,7 +1590,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
 
   @overload(QPaintDevice)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QPaintDevice]) -> None:
+  def __init__(self, pd: Optional[QPaintDevice]) -> None:
     """
     Notes what was given, for Qt's 'QPainter::QPainter(QPaintDevice *a0)',
     which is called at the first use.
@@ -1600,14 +1600,14 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPaintDevice]
+    pd : Optional[QPaintDevice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QPainter::QPainter(QPaintDevice *a0)
     self._noteCreation(QPainter, lambda: Rituals.call(
         'ritual_ZN8QPainterC1EP12QPaintDevice',
-        self._addressOf(a0, 'QPaintDevice'),
+        self._addressOf(pd, 'QPaintDevice'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1650,7 +1650,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
 
   @overload(QPaintDevice)
   @overload(NoneType)
-  def begin(self, a0: Optional[QPaintDevice]) -> bool:
+  def begin(self, pd: Optional[QPaintDevice]) -> bool:
     """
     Calls Qt's 'bool QPainter::begin(QPaintDevice *a0)'.
 
@@ -1659,14 +1659,14 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPaintDevice]
+    pd : Optional[QPaintDevice]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QPainter::begin(QPaintDevice *a0)
     return self.uglySide.call(
         'ritual_ZN8QPainter5beginEP12QPaintDevice',
-        self._addressOf(a0, 'QPaintDevice'),
+        self._addressOf(pd, 'QPaintDevice'),
     )
 
   def end(self) -> bool:
@@ -2937,7 +2937,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect, int, int)
-  def drawArc(self, a0: QRect, a: int, alen: int) -> None:
+  def drawArc(self, r: QRect, a: int, alen: int) -> None:
     """
     Calls Qt's 'void QPainter::drawArc(const QRect &a0, int a, int alen)'.
 
@@ -2946,7 +2946,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     a : int
@@ -2957,7 +2957,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawArc(const QRect &a0, int a, int alen)
     self.uglySide.call(
-        'ritual_ZN8QPainter7drawArcERK5QRectii', self._valueOf(a0), a, alen,
+        'ritual_ZN8QPainter7drawArcERK5QRectii', self._valueOf(r), a, alen,
     )
 
   @overload(int, int, int, int, int, int)
@@ -3071,7 +3071,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect, int, int)
-  def drawPie(self, a0: QRect, a: int, alen: int) -> None:
+  def drawPie(self, r: QRect, a: int, alen: int) -> None:
     """
     Calls Qt's 'void QPainter::drawPie(const QRect &a0, int a, int alen)'.
 
@@ -3080,7 +3080,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     a : int
@@ -3091,7 +3091,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawPie(const QRect &a0, int a, int alen)
     self.uglySide.call(
-        'ritual_ZN8QPainter7drawPieERK5QRectii', self._valueOf(a0), a, alen,
+        'ritual_ZN8QPainter7drawPieERK5QRectii', self._valueOf(r), a, alen,
     )
 
   @overload(QRectF, int, int)
@@ -3164,7 +3164,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect, int, int)
-  def drawChord(self, a0: QRect, a: int, alen: int) -> None:
+  def drawChord(self, r: QRect, a: int, alen: int) -> None:
     """
     Calls Qt's 'void QPainter::drawChord(const QRect &a0, int a, int alen)'.
 
@@ -3173,7 +3173,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     a : int
@@ -3184,8 +3184,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawChord(const QRect &a0, int a, int alen)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawChordERK5QRectii',
-        self._valueOf(a0), a, alen,
+        'ritual_ZN8QPainter9drawChordERK5QRectii', self._valueOf(r), a, alen,
     )
 
   @overload(QRectF, float, float)
@@ -3410,9 +3409,9 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   @overload(QRect, QPixmap, QPoint)
   def drawTiledPixmap(
       self,
-      a0: QRect,
-      a1: QPixmap,
-      a2: Optional[QPoint] = None,
+      r: QRect,
+      pixmap: QPixmap,
+      sp: Optional[QPoint] = None,
   ) -> None:
     """
     Calls Qt's 'void QPainter::drawTiledPixmap(const QRect &a0, const QPixmap
@@ -3423,25 +3422,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
-    a1 : QPixmap
+    pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
 
-    a2 : Optional[QPoint]
+    sp : Optional[QPoint]
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own. May be left out, as in Qt: a new 'QPoint()' is then passed on.
     """
     #  void QPainter::drawTiledPixmap(const QRect &a0, const QPixmap &a1,
     #      const QPoint &a2)
-    if a2 is None:
+    if sp is None:
       from ..QtCore import QPoint
-      a2 = QPoint()
+      sp = QPoint()
     self.uglySide.call(
         'ritual_ZN8QPainter15drawTiledPixmapERK5QRectRK7QPixmapRK6QPoint',
-        self._valueOf(a0), self._valueOf(a1), self._valueOf(a2),
+        self._valueOf(r), self._valueOf(pixmap), self._valueOf(sp),
     )
 
   @overload(QPointF, QPicture)
@@ -4907,7 +4906,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF, QBrush)
-  def fillRect(self, a0: QRectF, a1: QBrush) -> None:
+  def fillRect(self, r: QRectF, a1: QBrush) -> None:
     """
     Calls Qt's 'void QPainter::fillRect(const QRectF &a0, const QBrush &a1)'.
 
@@ -4916,7 +4915,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRectF
+    r : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -4927,7 +4926,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::fillRect(const QRectF &a0, const QBrush &a1)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK6QRectFRK6QBrush',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(r), self._valueOf(a1),
     )
 
   @overload(int, int, int, int, QBrush)
@@ -4964,7 +4963,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect, QBrush)
-  def fillRect(self, a0: QRect, a1: QBrush) -> None:
+  def fillRect(self, r: QRect, a1: QBrush) -> None:
     """
     Calls Qt's 'void QPainter::fillRect(const QRect &a0, const QBrush &a1)'.
 
@@ -4973,7 +4972,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     a1 : QBrush
@@ -4983,11 +4982,11 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::fillRect(const QRect &a0, const QBrush &a1)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK5QRectRK6QBrush',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(r), self._valueOf(a1),
     )
 
   @overload(QRectF, QColor)
-  def fillRect(self, a0: QRectF, color: QColor) -> None:
+  def fillRect(self, r: QRectF, color: QColor) -> None:
     """
     Calls Qt's 'void QPainter::fillRect(const QRectF &a0, const QColor
     &color)'.
@@ -4997,7 +4996,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRectF
+    r : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -5008,7 +5007,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::fillRect(const QRectF &a0, const QColor &color)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK6QRectFRK6QColor',
-        self._valueOf(a0), self._valueOf(color),
+        self._valueOf(r), self._valueOf(color),
     )
 
   @overload(int, int, int, int, QColor)
@@ -5046,7 +5045,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRect, QColor)
-  def fillRect(self, a0: QRect, color: QColor) -> None:
+  def fillRect(self, r: QRect, color: QColor) -> None:
     """
     Calls Qt's 'void QPainter::fillRect(const QRect &a0, const QColor
     &color)'.
@@ -5056,7 +5055,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     color : QColor
@@ -5066,7 +5065,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::fillRect(const QRect &a0, const QColor &color)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK5QRectRK6QColor',
-        self._valueOf(a0), self._valueOf(color),
+        self._valueOf(r), self._valueOf(color),
     )
 
   @overload(int, int, int, int, Qt.GlobalColor)
@@ -5328,7 +5327,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QRectF)
-  def eraseRect(self, a0: QRectF) -> None:
+  def eraseRect(self, r: QRectF) -> None:
     """
     Calls Qt's 'void QPainter::eraseRect(const QRectF &a0)'.
 
@@ -5337,13 +5336,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRectF
+    r : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
     #  void QPainter::eraseRect(const QRectF &a0)
     self.uglySide.call(
-        'ritual_ZN8QPainter9eraseRectERK6QRectF', self._valueOf(a0),
+        'ritual_ZN8QPainter9eraseRectERK6QRectF', self._valueOf(r),
     )
 
   @overload(int, int, int, int)
@@ -5372,7 +5371,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN8QPainter9eraseRectEiiii', x, y, w, h)
 
   @overload(QRect)
-  def eraseRect(self, a0: QRect) -> None:
+  def eraseRect(self, r: QRect) -> None:
     """
     Calls Qt's 'void QPainter::eraseRect(const QRect &a0)'.
 
@@ -5381,12 +5380,12 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QPainter::eraseRect(const QRect &a0)
     self.uglySide.call(
-        'ritual_ZN8QPainter9eraseRectERK5QRect', self._valueOf(a0),
+        'ritual_ZN8QPainter9eraseRectERK5QRect', self._valueOf(r),
     )
 
   def beginNativePainting(self) -> None:

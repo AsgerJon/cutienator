@@ -45,7 +45,7 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString
     &inputFileName, const QList<QQmlJS::DiagnosticMessage> &diagnostics)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
   - Qt's 'QQmlJSCompileError::~QQmlJSCompileError()': the destructor: Python
     removes its C++ QQmlJSCompileError by it, and has no other use for it.
 
@@ -205,10 +205,11 @@ class QQmlJSCompileError(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString
     &inputFileName, const QList<QQmlJS::DiagnosticMessage> &diagnostics)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCompileError.appendDiagnostics' has no cute function yet. "
         "Qt's 'void QQmlJSCompileError::appendDiagnostics(const QString "
         "&inputFileName, const QList<QQmlJS::DiagnosticMessage> "
-        "&diagnostics)': takes a type Python has no way to hand over yet.")
+        "&diagnostics)': names 'QList<QQmlJS::DiagnosticMessage>', which "
+        "has no cute class yet.")

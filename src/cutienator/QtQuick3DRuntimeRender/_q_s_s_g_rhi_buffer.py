@@ -14,13 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
-from ..QtGui import QRhiCommandBuffer
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtGui import QRhiBuffer, QRhiCommandBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtGui import QRhiBuffer
+  from . import QSSGRhiContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRhiContext = WAIT['QSSGRhiContext']
 
 
 class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
@@ -33,16 +41,11 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRhiBuffer that has a ritual and that Python can
   call so far, 4 names in all: 'buffer', 'stride', 'numVertices',
-  'indexFormat'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'indexFormat'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context,
-    QRhiBuffer::Type type, QRhiBuffer::UsageFlags usageMask, quint32 stride,
-    qsizetype size, QRhiCommandBuffer::IndexFormat indexFormat)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QSSGRhiBuffer::~QSSGRhiBuffer()': the destructor: Python never
     removes a C++ QSSGRhiBuffer.
 
@@ -62,9 +65,6 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRhiBuffer.
-  - Each name of Qt's QSSGRhiBuffer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,7 +106,6 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiBuffer *QSSGRhiBuffer::buffer() const
     address = self.uglySide.call('ritual_ZNK13QSSGRhiBuffer6bufferEv')
-    from ..QtGui import QRhiBuffer
     return QRhiBuffer._cuteAt(address)
 
   def stride(self) -> int:
@@ -163,20 +162,62 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRhiContext, QRhiBuffer.Type, QRhiBuffer.UsageFlags, int, int)
+  @overload(
+      QSSGRhiContext, QRhiBuffer.Type, QRhiBuffer.UsageFlags, int, int,
+      QRhiCommandBuffer.IndexFormat,
+  )
+  def __init__(
+      self,
+      context: QSSGRhiContext,
+      type: QRhiBuffer.Type,
+      usageMask: QRhiBuffer.UsageFlags,
+      stride: int,
+      size: int,
+      indexFormat: QRhiCommandBuffer.IndexFormat = (
+          QRhiCommandBuffer.IndexFormat.IndexUInt16),
+  ) -> None:
     """
-    Qt's 'QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context,
-    QRhiBuffer::Type type, QRhiBuffer::UsageFlags usageMask, quint32 stride,
-    qsizetype size, QRhiCommandBuffer::IndexFormat indexFormat)': takes a
-    type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context, QRhiBuffer::Type
+    type, QRhiBuffer::UsageFlags usageMask, quint32 stride, qsizetype size,
+    QRhiCommandBuffer::IndexFormat indexFormat)', which is called at the
+    first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhibuffer.html#QSSGRhiBuffer
+
+    Parameters
+    ----------
+
+    context : QSSGRhiContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QRhiBuffer.Type
+      Passed on as its number.
+
+    usageMask : QRhiBuffer.UsageFlags
+      Passed on as its number.
+
+    stride : int
+      Passed on as it is.
+
+    size : int
+      Passed on as it is.
+
+    indexFormat : QRhiCommandBuffer.IndexFormat
+      Passed on as its number. May be left out, as in Qt: it is then
+      QRhiCommandBuffer.IndexFormat.IndexUInt16.
     """
-    raise NotImplementedError(
-        "'QSSGRhiBuffer.__init__' has no cute function yet. Qt's "
-        "'QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context, "
-        "QRhiBuffer::Type type, QRhiBuffer::UsageFlags usageMask, quint32 "
-        "stride, qsizetype size, QRhiCommandBuffer::IndexFormat "
-        "indexFormat)': takes a type Python has no way to hand over yet.")
+    #  QSSGRhiBuffer::QSSGRhiBuffer(QSSGRhiContext &context, QRhiBuffer::Type
+    #      type, QRhiBuffer::UsageFlags usageMask, quint32 stride, qsizetype
+    #      size, QRhiCommandBuffer::IndexFormat indexFormat)
+    self._noteCreation(QSSGRhiBuffer, lambda: Rituals.call(
+        'ritual_ZN13QSSGRhiBufferC1ER14QSSGRhiContextN10QRhiBuffer4TypeE6QF'
+        'lagsINS2_9UsageFlagEEjxN17QRhiCommandBuffer11IndexFormatE',
+        self._addressOf(context), type.value, usageMask.value, stride, size,
+        indexFormat.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

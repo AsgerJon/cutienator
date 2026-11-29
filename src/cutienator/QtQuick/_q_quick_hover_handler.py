@@ -24,13 +24,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
-  from ..QtGui import QPointerEvent
+  from ..QtGui import QEventPoint, QPointerEvent
   from . import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QEventPoint = WAIT['QEventPoint']
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
 
@@ -52,10 +53,10 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   -----------
 
   Every function of Qt's QQuickHoverHandler that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'event', 'isHovered',
+  can call so far, 12 names in all: 'metaObject', 'tr', 'event', 'isHovered',
   'isBlocking', 'setBlocking', 'hoveredChanged', 'blockingChanged',
-  'componentComplete', 'wantsPointerEvent', 'setHovered'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'componentComplete', 'wantsPointerEvent', 'handleEventPoint', 'setHovered'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +67,6 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickHoverHandler::~QQuickHoverHandler()': the destructor: Python
     never removes a C++ QQuickHoverHandler.
-  - Qt's 'void QQuickHoverHandler::handleEventPoint(QPointerEvent *ev,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
   - Qt's 'QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()': gives
     'QQuickHoverHandlerPrivate', which has no cute class yet.
   - Qt's 'const QQuickHoverHandlerPrivate *QQuickHoverHandler::d_func()
@@ -304,7 +303,7 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickHoverHandler::event(QEvent *a0)'.
 
@@ -313,7 +312,7 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -321,7 +320,7 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     ritual = 'ritual_ZN18QQuickHoverHandler5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QQuickHoverHandler5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   def hoveredChanged(self) -> None:
     """
@@ -381,3 +380,36 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
           'ritual_own_ZN18QQuickHoverHandler17wantsPointerEventEP13QPointer'
           'Event')
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      ev: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickHoverHandler::handleEventPoint(QPointerEvent *ev,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickhoverhandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    ev : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickHoverHandler::handleEventPoint(QPointerEvent *ev,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN18QQuickHoverHandler16handleEventPointEP13QPointerEventR1'
+        '1QEventPoint',
+        self._addressOf(ev), self._addressOf(point),
+    )

@@ -86,6 +86,12 @@ class QQmlProfilerHelper(QQmlProfilerDefinitions):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlProfilerHelper'
 
+  #  What C++ makes a QQmlProfilerHelper of, unasked, where a
+  #  QQmlProfilerHelper is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlProfilerHelper is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlProfiler',)
+
   #  Qt's '~QQmlProfilerHelper()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlProfilerHelper behind a cute one, and removes it by
   #  this ritual.

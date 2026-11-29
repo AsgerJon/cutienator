@@ -45,6 +45,7 @@ else:
   QKeyEvent = WAIT['QKeyEvent']
   QMouseEvent = WAIT['QMouseEvent']
   QQmlComponent = WAIT['QQmlComponent']
+  QQuickTextEditPrivate = WAIT['QQuickTextEditPrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
   QTextBlock = WAIT['QTextBlock']
@@ -126,7 +127,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'mousePressEvent',
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'mouseMoveEvent',
   'inputMethodEvent', 'updatePaintNode', 'updatePolish', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,8 +138,6 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTextEdit::~QQuickTextEdit()': the destructor: Python never
     removes a C++ QQuickTextEdit.
-  - Qt's 'QQuickTextEdit::QQuickTextEdit(QQuickTextEditPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickTextEditPrivate *QQuickTextEdit::d_func() const': takes
     in Python what 'QQuickTextEditPrivate *QQuickTextEdit::d_func()' takes.
 
@@ -292,6 +291,12 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
       'QQuickTextInterface':
           'ritual_cast_QQuickTextEdit_QQuickTextInterface',
   }
+
+  #  What C++ makes a QQuickTextEdit of, unasked, where a QQuickTextEdit is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTextEdit is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem', 'QQuickTextEditPrivate',)
 
   #  A C++ QQuickTextEdit Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -895,7 +900,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     return QUrl._cuteOwning(address)
 
   @overload(int)
-  def positionToRectangle(self, a0: int) -> QRectF:
+  def positionToRectangle(self, pos: int) -> QRectF:
     """
     Calls Qt's 'QRectF QQuickTextEdit::positionToRectangle(int a0) const'.
 
@@ -905,7 +910,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
 
     Returns
@@ -916,7 +921,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     """
     #  QRectF QQuickTextEdit::positionToRectangle(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK14QQuickTextEdit19positionToRectangleEi', a0,
+        'ritual_ZNK14QQuickTextEdit19positionToRectangleEi', pos,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -1211,7 +1216,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setText(self, a0: str) -> None:
+  def setText(self, text: str) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::setText(const QString &a0)'.
 
@@ -1220,11 +1225,11 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickTextEdit::setText(const QString &a0)
-    self.uglySide.call('ritual_ZN14QQuickTextEdit7setTextERK7QString', a0)
+    self.uglySide.call('ritual_ZN14QQuickTextEdit7setTextERK7QString', text)
 
   @overload(TextFormat)
   def setTextFormat(self, format: TextFormat) -> None:
@@ -1414,7 +1419,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setCursorDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setCursorDelegate(self, c: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::setCursorDelegate(QQmlComponent *a0)'.
 
@@ -1424,14 +1429,14 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    c : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTextEdit::setCursorDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickTextEdit17setCursorDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(c),
     )
 
   @overload(bool)
@@ -1528,7 +1533,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(bool)
-  def setSelectByKeyboard(self, a0: bool) -> None:
+  def setSelectByKeyboard(self, on: bool) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::setSelectByKeyboard(bool a0)'.
 
@@ -1538,16 +1543,16 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    on : bool
       Passed on as it is.
     """
     #  void QQuickTextEdit::setSelectByKeyboard(bool a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickTextEdit19setSelectByKeyboardEb', a0,
+        'ritual_ZN14QQuickTextEdit19setSelectByKeyboardEb', on,
     )
 
   @overload(bool)
-  def setSelectByMouse(self, a0: bool) -> None:
+  def setSelectByMouse(self, on: bool) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::setSelectByMouse(bool a0)'.
 
@@ -1557,11 +1562,11 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    on : bool
       Passed on as it is.
     """
     #  void QQuickTextEdit::setSelectByMouse(bool a0)
-    self.uglySide.call('ritual_ZN14QQuickTextEdit16setSelectByMouseEb', a0)
+    self.uglySide.call('ritual_ZN14QQuickTextEdit16setSelectByMouseEb', on)
 
   @overload(SelectionMode)
   def setMouseSelectionMode(self, mode: SelectionMode) -> None:
@@ -1586,7 +1591,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(bool)
-  def setReadOnly(self, a0: bool) -> None:
+  def setReadOnly(self, r: bool) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::setReadOnly(bool a0)'.
 
@@ -1595,11 +1600,11 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : bool
+    r : bool
       Passed on as it is.
     """
     #  void QQuickTextEdit::setReadOnly(bool a0)
-    self.uglySide.call('ritual_ZN14QQuickTextEdit11setReadOnlyEb', a0)
+    self.uglySide.call('ritual_ZN14QQuickTextEdit11setReadOnlyEb', r)
 
   @overload(QUrl)
   def setBaseUrl(self, url: QUrl) -> None:
@@ -1808,6 +1813,39 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     #  QQuickTextEdit::QQuickTextEdit(QQuickItem *parent)
     self._noteCreation(QQuickTextEdit, lambda: Rituals.call(
         'ritual_ZN14QQuickTextEditC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickTextEditPrivate)
+  @overload(QQuickTextEditPrivate, QQuickItem)
+  @overload(QQuickTextEditPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTextEditPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextEdit::QQuickTextEdit(QQuickTextEditPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktextedit.html#QQuickTextEdit
+
+    Parameters
+    ----------
+
+    dd : QQuickTextEditPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickTextEdit::QQuickTextEdit(QQuickTextEditPrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickTextEdit, lambda: Rituals.call(
+        'ritual_ZN14QQuickTextEditC1ER21QQuickTextEditPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2838,7 +2876,12 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     self.uglySide.call('ritual_ZN14QQuickTextEdit13q_textChangedEv')
 
   @overload(int, int, int)
-  def q_contentsChange(self, a0: int, a1: int, a2: int) -> None:
+  def q_contentsChange(
+      self,
+      pos: int,
+      charsRemoved: int,
+      charsAdded: int,
+  ) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::q_contentsChange(int a0, int a1, int
     a2)'.
@@ -2849,18 +2892,19 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
 
-    a1 : int
+    charsRemoved : int
       Passed on as it is.
 
-    a2 : int
+    charsAdded : int
       Passed on as it is.
     """
     #  void QQuickTextEdit::q_contentsChange(int a0, int a1, int a2)
     self.uglySide.call(
-        'ritual_ZN14QQuickTextEdit16q_contentsChangeEiii', a0, a1, a2,
+        'ritual_ZN14QQuickTextEdit16q_contentsChangeEiii',
+        pos, charsRemoved, charsAdded,
     )
 
   def updateSelection(self) -> None:
@@ -3168,7 +3212,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickTextEdit::event(QEvent *a0)'.
 
@@ -3177,7 +3221,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3185,11 +3229,11 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     ritual = 'ritual_ZN14QQuickTextEdit5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickTextEdit5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::keyPressEvent(QKeyEvent *a0)'.
 
@@ -3198,7 +3242,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3206,11 +3250,11 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     ritual = 'ritual_ZN14QQuickTextEdit13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickTextEdit13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyReleaseEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickTextEdit::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -3220,7 +3264,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3228,7 +3272,7 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     ritual = 'ritual_ZN14QQuickTextEdit15keyReleaseEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickTextEdit15keyReleaseEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QFocusEvent)
   @overload(NoneType)

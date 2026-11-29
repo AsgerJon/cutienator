@@ -97,6 +97,12 @@ class QAccessibleQuickTextInput(QAccessibleQuickItem, QAccessibleEditableTextInt
           'ritual_cast_QAccessibleQuickTextInput_QAccessibleEditableTextInterface',
   }
 
+  #  What C++ makes a QAccessibleQuickTextInput of, unasked, where a
+  #  QAccessibleQuickTextInput is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QAccessibleQuickTextInput is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickTextInput',)
+
   #  Fallback Variables
 
   #  Private Variables

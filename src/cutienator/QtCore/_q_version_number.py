@@ -7,6 +7,7 @@ QVersionNumber binding of the Qt C++
 #  QtCore/qversionnumber.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class QVersionNumber(CuteMixin, metaclass=MetaCute):
@@ -33,11 +34,11 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVersionNumber that has a ritual and that Python can
-  call so far, 18 names in all: 'isNull', 'isNormalized', 'majorVersion',
+  call so far, 19 names in all: 'isNull', 'isNormalized', 'majorVersion',
   'minorVersion', 'microVersion', 'normalized', 'segmentAt', 'segmentCount',
-  'isPrefixOf', 'compare', 'commonPrefix', 'toString', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 4
-  ways; see '__init__'.
+  'isPrefixOf', 'compare', 'commonPrefix', 'toString', 'fromString',
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made
+  from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'const_iterator QVersionNumber::constEnd() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QVersionNumber QVersionNumber::fromString(QAnyStringView string,
-    qsizetype *suffixIndex)': takes a number to change where it is.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QVersionNumber &version)':
     an operator between other classes, written inside this one.
   - Qt's 'QVersionNumber::~QVersionNumber()': the destructor: Python removes
@@ -94,7 +93,7 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QVersionNumber.
   - Each name of Qt's QVersionNumber that has no cute function yet, 'begin',
     'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend', 'end',
-    'fromString', 'rbegin', 'rend', 'segments', holds a function that raises
+    'rbegin', 'rend', 'segments', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -162,6 +161,38 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
     )
     return QVersionNumber._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  def fromString(string: str) -> Tuple[QVersionNumber, int]:
+    """
+    Calls Qt's 'QVersionNumber QVersionNumber::fromString(QAnyStringView
+    string, qsizetype *suffixIndex)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#fromString
+
+    Parameters
+    ----------
+
+    string : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[QVersionNumber, int]
+      A new cute QVersionNumber around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'suffixIndex'.
+    """
+    #  QVersionNumber QVersionNumber::fromString(QAnyStringView string,
+    #      qsizetype *suffixIndex)
+    suffixIndex = ctypes.c_longlong()
+    address = Rituals.call(
+        'ritual_ZN14QVersionNumber10fromStringE14QAnyStringViewPx',
+        string, ctypes.addressof(suffixIndex),
+    )
+    given = QVersionNumber._cuteOwning(address)
+    return given, suffixIndex.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,21 +724,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         "'QVersionNumber.end' has no cute function yet. Qt's "
         "'const_iterator QVersionNumber::end() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def fromString(*__, **_) -> Never:
-    """
-    - Qt's 'QVersionNumber QVersionNumber::fromString(QAnyStringView string,
-      qsizetype *suffixIndex)': takes a number to change where it is.
-    - Qt's 'QVersionNumber::fromString': a template: a pattern and no single
-      function.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.fromString' has no cute function yet. Qt's "
-        "'QVersionNumber QVersionNumber::fromString(QAnyStringView string, "
-        "qsizetype *suffixIndex)': takes a number to change where it is. "
-        "Qt's 'QVersionNumber::fromString': a template: a pattern and no "
-        "single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

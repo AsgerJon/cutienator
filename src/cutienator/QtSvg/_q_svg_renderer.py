@@ -170,6 +170,12 @@ class QSvgRenderer(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgRenderer'
 
+  #  What C++ makes a QSvgRenderer of, unasked, where a QSvgRenderer is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSvgRenderer is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'str', 'QByteArray', 'QXmlStreamReader',)
+
   #  A C++ QSvgRenderer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -526,7 +532,7 @@ class QSvgRenderer(QObject):
     self.uglySide.call('ritual_ZN12QSvgRenderer18setFramesPerSecondEi', num)
 
   @overload(int)
-  def setCurrentFrame(self, a0: int) -> None:
+  def setCurrentFrame(self, frame: int) -> None:
     """
     Calls Qt's 'void QSvgRenderer::setCurrentFrame(int a0)'.
 
@@ -535,11 +541,11 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    a0 : int
+    frame : int
       Passed on as it is.
     """
     #  void QSvgRenderer::setCurrentFrame(int a0)
-    self.uglySide.call('ritual_ZN12QSvgRenderer15setCurrentFrameEi', a0)
+    self.uglySide.call('ritual_ZN12QSvgRenderer15setCurrentFrameEi', frame)
 
   @overload(bool)
   def setAnimationEnabled(self, enable: bool) -> None:

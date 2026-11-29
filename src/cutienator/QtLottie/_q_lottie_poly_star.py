@@ -24,7 +24,7 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QLottieSpatialProperty
+  from . import QLottieRenderer, QLottieSpatialProperty
   from ..QtCore import QJsonObject, QPointF
   from ..QtGui import QPainterPath
 else:
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,23 +55,21 @@ class QLottiePolyStar(QLottieShape):
   -----------
 
   Every function of Qt's QLottiePolyStar that has a ritual and that Python
-  can call so far, 14 names in all: 'clone', 'parse', 'updateProperties',
-  'acceptsTrim', 'position', 'outerRadius', 'innerRadius', 'startAngle',
-  'pointCount', 'isPolygonModeEnabled', 'isAnimated', 'positionProperty',
-  'fallbackPath', 'buildPath'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 15 names in all: 'clone', 'parse', 'updateProperties',
+  'render', 'acceptsTrim', 'position', 'outerRadius', 'innerRadius',
+  'startAngle', 'pointCount', 'isPolygonModeEnabled', 'isAnimated',
+  'positionProperty', 'fallbackPath', 'buildPath'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottiePolyStar::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QLottieProperty<qreal>
-    &QLottiePolyStar::outerRadiusProperty() const': gives a type Python has
-    no way to take yet.
+    &QLottiePolyStar::outerRadiusProperty() const': gives
+    'QLottieProperty<qreal>', which has no cute class yet.
   - Qt's 'const QLottieProperty<qreal>
-    &QLottiePolyStar::innerRadiusProperty() const': gives a type Python has
-    no way to take yet.
+    &QLottiePolyStar::innerRadiusProperty() const': gives
+    'QLottieProperty<qreal>', which has no cute class yet.
   - Qt's 'QLottiePolyStar::~QLottiePolyStar()': the destructor: Python
     removes its C++ QLottiePolyStar by it, and has no other use for it.
 
@@ -102,6 +101,12 @@ class QLottiePolyStar(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottiePolyStar'
+
+  #  What C++ makes a QLottiePolyStar of, unasked, where a QLottiePolyStar is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottiePolyStar is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottiePolyStar Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -399,6 +404,27 @@ class QLottiePolyStar(QLottieShape):
       ritual = 'ritual_own_ZN15QLottiePolyStar16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottiePolyStar::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiepolystar.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottiePolyStar::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK15QLottiePolyStar6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   def buildPath(self) -> None:
     """
     Calls Qt's 'void QLottiePolyStar::buildPath()'.
@@ -412,24 +438,24 @@ class QLottiePolyStar(QLottieShape):
   def innerRadiusProperty(*__, **_) -> Never:
     """
     Qt's 'const QLottieProperty<qreal>
-    &QLottiePolyStar::innerRadiusProperty() const': gives a type Python has
-    no way to take yet.
+    &QLottiePolyStar::innerRadiusProperty() const': gives
+    'QLottieProperty<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLottiePolyStar.innerRadiusProperty' has no cute function yet. "
         "Qt's 'const QLottieProperty<qreal> "
-        "&QLottiePolyStar::innerRadiusProperty() const': gives a type "
-        "Python has no way to take yet.")
+        "&QLottiePolyStar::innerRadiusProperty() const': gives "
+        "'QLottieProperty<qreal>', which has no cute class yet.")
 
   @staticmethod
   def outerRadiusProperty(*__, **_) -> Never:
     """
     Qt's 'const QLottieProperty<qreal>
-    &QLottiePolyStar::outerRadiusProperty() const': gives a type Python has
-    no way to take yet.
+    &QLottiePolyStar::outerRadiusProperty() const': gives
+    'QLottieProperty<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLottiePolyStar.outerRadiusProperty' has no cute function yet. "
         "Qt's 'const QLottieProperty<qreal> "
-        "&QLottiePolyStar::outerRadiusProperty() const': gives a type "
-        "Python has no way to take yet.")
+        "&QLottiePolyStar::outerRadiusProperty() const': gives "
+        "'QLottieProperty<qreal>', which has no cute class yet.")

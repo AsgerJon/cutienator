@@ -88,8 +88,8 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     'QQmlTableInstanceModel::DestructionMode', whose class cannot be named
     here.
   - Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const QModelIndex
-    &begin, const QModelIndex &end, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    &begin, const QModelIndex &end, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -227,6 +227,12 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTableInstanceModel'
+
+  #  What C++ makes a QQmlTableInstanceModel of, unasked, where a
+  #  QQmlTableInstanceModel is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlTableInstanceModel is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlContext',)
 
   #  A C++ QQmlTableInstanceModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -413,7 +419,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   @overload(QObject, NoneType)
   @overload(NoneType, QObject)
   @overload(NoneType, NoneType)
-  def indexOf(self, a0: Optional[QObject], a1: Optional[QObject]) -> int:
+  def indexOf(self, item: Optional[QObject], a1: Optional[QObject]) -> int:
     """
     Calls Qt's 'int QQmlTableInstanceModel::indexOf(QObject *a0, QObject *a1)
     const'.
@@ -424,7 +430,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    item : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -438,7 +444,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
       ritual = 'ritual_own_ZNK22QQmlTableInstanceModel7indexOfEP7QObjectS1_'
     return self.uglySide.call(
         ritual,
-        self._addressOf(a0, 'QObject'), self._addressOf(a1, 'QObject'),
+        self._addressOf(item, 'QObject'), self._addressOf(a1, 'QObject'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,7 +475,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQmlTableInstanceModel::setDelegate(QQmlComponent *a0)'.
 
@@ -479,14 +485,14 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlTableInstanceModel::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN22QQmlTableInstanceModel11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(QQmlDelegateModel.DelegateModelAccess)
@@ -552,7 +558,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     )
 
   @overload(QList[QByteArray])
-  def setWatchedRoles(self, a0: QList[QByteArray]) -> None:
+  def setWatchedRoles(self, roles: QList[QByteArray]) -> None:
     """
     Calls Qt's 'void QQmlTableInstanceModel::setWatchedRoles(const
     QList<QByteArray> &a0)'.
@@ -563,7 +569,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : QList[QByteArray]
+    roles : QList[QByteArray]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -573,7 +579,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     self.uglySide.call(
         'ritual_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI10QByt'
         'eArrayE',
-        self._valueOf(a0),
+        self._valueOf(roles),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -877,7 +883,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     )
 
   @overload(int)
-  def cancel(self, a0: int) -> None:
+  def cancel(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlTableInstanceModel::cancel(int a0)'.
 
@@ -886,14 +892,14 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlTableInstanceModel::cancel(int a0)
     ritual = 'ritual_ZN22QQmlTableInstanceModel6cancelEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QQmlTableInstanceModel6cancelEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int)
   def drainReusableItemsPool(self, maxPoolTime: int) -> None:
@@ -993,7 +999,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     return QQmlIncubator.Status(self.uglySide.call(ritual, index))
 
   @overload(int, str)
-  def variantValue(self, a0: int, a1: str) -> QVariant:
+  def variantValue(self, index: int, role: str) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlTableInstanceModel::variantValue(int a0, const
     QString &a1)'.
@@ -1004,10 +1010,10 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : str
+    role : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -1022,7 +1028,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN22QQmlTableInstanceModel12variantValueEiRK7QString')
-    address = self.uglySide.call(ritual, a0, a1)
+    address = self.uglySide.call(ritual, index, role)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -1283,14 +1289,14 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   def dataChangedCallback(*__, **_) -> Never:
     """
     Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const QModelIndex
-    &begin, const QModelIndex &end, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    &begin, const QModelIndex &end, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTableInstanceModel.dataChangedCallback' has no cute function "
         "yet. Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const "
         "QModelIndex &begin, const QModelIndex &end, const QList<int> "
-        "&roles)': takes a type Python has no way to hand over yet.")
+        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def destroyModelItem(*__, **_) -> Never:

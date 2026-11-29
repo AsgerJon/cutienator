@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -16,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,16 +38,14 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusVariant that has a ritual and that Python can
-  call so far, 2 names in all: 'setVariant', 'variant'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 3 names in all: 'swap', 'setVariant', 'variant'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDBusVariant::QDBusVariant(QVariant &&v)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'void QDBusVariant::swap(QDBusVariant &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QDBusVariant::~QDBusVariant()': the destructor: Python removes its
     C++ QDBusVariant by it, and has no other use for it.
 
@@ -64,9 +61,6 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusVariant back gives a copy the ritual made for
     Python, in a new cute QDBusVariant.
-  - Each name of Qt's QDBusVariant that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,16 +197,24 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDBusVariant) -> None:
     """
-    Qt's 'void QDBusVariant::swap(QDBusVariant &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QDBusVariant::swap(QDBusVariant &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusvariant.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusVariant
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDBusVariant.swap' has no cute function yet. Qt's 'void "
-        "QDBusVariant::swap(QDBusVariant &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QDBusVariant::swap(QDBusVariant &other)
+    self.uglySide.call(
+        'ritual_ZN12QDBusVariant4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QMap<QString, QDBusVariant>': the QMap from text to QDBusVariant,

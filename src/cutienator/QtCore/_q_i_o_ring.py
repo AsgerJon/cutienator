@@ -46,8 +46,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QIORing::waitForRequest(RequestHandle handle, QDeadlineTimer
     deadline)': names 'RequestHandleTag', which has no cute class yet.
   - Qt's 'QueuedRequestStatus
-    QIORing::queueRequestInternal(GenericRequestType &request)': takes a type
-    Python has no way to hand over yet.
+    QIORing::queueRequestInternal(GenericRequestType &request)': names
+    'QIORing::GenericRequestType', which has no cute class yet.
   - Qt's 'ReadWriteStatus QIORing::handleReadCompletion(size_t value,
     QSpan<std::byte> *destinations, void *voidExtra, SetResultFn setResult)':
     names 'QSpan<std::byte>', which has no cute class yet.
@@ -452,14 +452,14 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   def queueRequestInternal(*__, **_) -> Never:
     """
     Qt's 'QueuedRequestStatus
-    QIORing::queueRequestInternal(GenericRequestType &request)': takes a type
-    Python has no way to hand over yet.
+    QIORing::queueRequestInternal(GenericRequestType &request)': names
+    'QIORing::GenericRequestType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QIORing.queueRequestInternal' has no cute function yet. Qt's "
         "'QueuedRequestStatus "
-        "QIORing::queueRequestInternal(GenericRequestType &request)': takes "
-        "a type Python has no way to hand over yet.")
+        "QIORing::queueRequestInternal(GenericRequestType &request)': names "
+        "'QIORing::GenericRequestType', which has no cute class yet.")
 
   @staticmethod
   def setFileErrorResult(*__, **_) -> Never:

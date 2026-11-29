@@ -91,8 +91,8 @@ class Settings(QObject):
   - Qt's 'int QtVirtualKeyboard::Settings::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QtVirtualKeyboard::Settings::setInputMethodHints(const
-    Qt::InputMethodHints &inputMethodHints)': takes a type Python has no way
-    to hand over yet.
+    Qt::InputMethodHints &inputMethodHints)': names 'Qt::InputMethodHints',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -195,6 +195,13 @@ class Settings(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::Settings'
+
+  #  What C++ makes a QtVirtualKeyboard::Settings of, unasked, where a
+  #  QtVirtualKeyboard::Settings is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QtVirtualKeyboard::Settings is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QtVirtualKeyboard::Settings Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -1617,12 +1624,12 @@ class Settings(QObject):
   def setInputMethodHints(*__, **_) -> Never:
     """
     Qt's 'void QtVirtualKeyboard::Settings::setInputMethodHints(const
-    Qt::InputMethodHints &inputMethodHints)': takes a type Python has no way
-    to hand over yet.
+    Qt::InputMethodHints &inputMethodHints)': names 'Qt::InputMethodHints',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtVirtualKeyboard.Settings.setInputMethodHints' has no cute "
         "function yet. Qt's 'void "
         "QtVirtualKeyboard::Settings::setInputMethodHints(const "
-        "Qt::InputMethodHints &inputMethodHints)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt::InputMethodHints &inputMethodHints)': names "
+        "'Qt::InputMethodHints', which has no cute class yet.")

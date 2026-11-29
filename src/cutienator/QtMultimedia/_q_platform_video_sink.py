@@ -324,7 +324,7 @@ class QPlatformVideoSink(QObject):
 
   @overload(QRhi)
   @overload(NoneType)
-  def setRhi(self, a0: Optional[QRhi]) -> None:
+  def setRhi(self, rhi: Optional[QRhi]) -> None:
     """
     Calls Qt's 'void QPlatformVideoSink::setRhi(QRhi *a0)'.
 
@@ -333,7 +333,7 @@ class QPlatformVideoSink(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QRhi]
+    rhi : Optional[QRhi]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -341,7 +341,7 @@ class QPlatformVideoSink(QObject):
     ritual = 'ritual_ZN18QPlatformVideoSink6setRhiEP4QRhi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QPlatformVideoSink6setRhiEP4QRhi'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(rhi))
 
   @overload(int)
   def setWinId(self, a0: int) -> None:
@@ -403,7 +403,7 @@ class QPlatformVideoSink(QObject):
     self.uglySide.call(ritual, a0)
 
   @overload(Qt.AspectRatioMode)
-  def setAspectRatioMode(self, a0: Qt.AspectRatioMode) -> None:
+  def setAspectRatioMode(self, mode: Qt.AspectRatioMode) -> None:
     """
     Calls Qt's 'void
     QPlatformVideoSink::setAspectRatioMode(Qt::AspectRatioMode a0)'.
@@ -414,7 +414,7 @@ class QPlatformVideoSink(QObject):
     Parameters
     ----------
 
-    a0 : Qt.AspectRatioMode
+    mode : Qt.AspectRatioMode
       Passed on as its number.
     """
     #  void QPlatformVideoSink::setAspectRatioMode(Qt::AspectRatioMode a0)
@@ -425,7 +425,7 @@ class QPlatformVideoSink(QObject):
       ritual = (
           'ritual_own_ZN18QPlatformVideoSink18setAspectRatioModeEN2Qt15Aspe'
           'ctRatioModeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, mode.value)
 
   @overload(float)
   def setBrightness(self, a0: float) -> None:

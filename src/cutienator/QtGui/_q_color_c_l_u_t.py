@@ -20,8 +20,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QColorVector
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,15 +41,13 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorCLUT that has a ritual and that Python can
-  call so far, 3 names in all: 'interpolate', 'isEmpty', 'apply'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 4 names in all: 'interpolate', 'interpolateIn', 'isEmpty',
+  'apply'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QColorCLUT::interpolateIn(QColorVector &a, const QColorVector
-    &b, float t)': takes a type Python has no way to hand over yet.
   - Qt's 'QColorCLUT::~QColorCLUT()': the destructor: Python removes its C++
     QColorCLUT by it, and has no other use for it.
 
@@ -66,9 +62,6 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QColorCLUT back gives a copy the ritual made for
     Python, in a new cute QColorCLUT.
-  - Each name of Qt's QColorCLUT that has no cute function yet,
-    'interpolateIn', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +109,36 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     )
     from . import QColorVector
     return QColorVector._cuteOwning(address)
+
+  @staticmethod
+  @overload(QColorVector, QColorVector, float)
+  def interpolateIn(a: QColorVector, b: QColorVector, t: float) -> None:
+    """
+    Calls Qt's 'void QColorCLUT::interpolateIn(QColorVector &a, const
+    QColorVector &b, float t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorclut.html#interpolateIn
+
+    Parameters
+    ----------
+
+    a : QColorVector
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    b : QColorVector
+      Passed on as a value: Qt reads the C++ QColorVector, which stays
+      Python's own.
+
+    t : float
+      Passed on as it is.
+    """
+    #  void QColorCLUT::interpolateIn(QColorVector &a, const QColorVector &b,
+    #      float t)
+    Rituals.call(
+        'ritual_ZN10QColorCLUT13interpolateInER12QColorVectorRKS0_f',
+        CuteMixin._addressOf(a), CuteMixin._valueOf(b), t,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,14 +235,3 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def interpolateIn(*__, **_) -> Never:
-    """
-    Qt's 'void QColorCLUT::interpolateIn(QColorVector &a, const QColorVector
-    &b, float t)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QColorCLUT.interpolateIn' has no cute function yet. Qt's 'void "
-        "QColorCLUT::interpolateIn(QColorVector &a, const QColorVector &b, "
-        "float t)': takes a type Python has no way to hand over yet.")

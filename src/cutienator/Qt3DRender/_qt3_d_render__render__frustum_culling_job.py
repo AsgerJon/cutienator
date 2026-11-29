@@ -66,8 +66,8 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   - Qt's 'void Qt3DRender::Render::FrustumCullingJob::operator delete(void
     *ptr)': an operator Python has no name for.
   - Qt's 'const std::vector<Entity *>
-    &Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': gives
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
   - Qt's 'void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e,
     const Plane *planes)': names
     'Qt3DRender::Render::FrustumCullingJob::Plane', which has no cute class
@@ -350,11 +350,12 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   def visibleEntities(*__, **_) -> Never:
     """
     Qt's 'const std::vector<Entity *>
-    &Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': gives a
-    type Python has no way to take yet.
+    &Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': gives
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.FrustumCullingJob.visibleEntities' has no cute "
         "function yet. Qt's 'const std::vector<Entity *> "
         "&Qt3DRender::Render::FrustumCullingJob::visibleEntities() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'std::vector<Qt3DRender::Render::Entity *>', which has no "
+        "cute class yet.")

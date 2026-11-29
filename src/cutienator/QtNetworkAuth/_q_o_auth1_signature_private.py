@@ -51,7 +51,8 @@ class QOAuth1SignaturePrivate(QSharedData):
   - Qt's 'QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const QUrl &url,
     QOAuth1Signature::HttpRequestMethod method, const QMultiMap<QString,
     QVariant> &parameters, const QString &clientSharedKey, const QString
-    &tokenSecret)': takes a type Python has no way to hand over yet.
+    &tokenSecret)': names 'QMultiMap<QString, QVariant>', which has no cute
+    class yet.
   - Qt's 'QOAuth1SignaturePrivate::~QOAuth1SignaturePrivate()': the
     destructor: Python removes its C++ QOAuth1SignaturePrivate by it, and has
     no other use for it.

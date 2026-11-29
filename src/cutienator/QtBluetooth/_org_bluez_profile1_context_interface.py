@@ -220,7 +220,7 @@ class OrgBluezProfile1ContextInterface(QObject):
   def NewConnection(
       self,
       a0: QDBusObjectPath,
-      a1: QDBusUnixFileDescriptor,
+      descriptor: QDBusUnixFileDescriptor,
       a2: QMap[str, QVariant],
   ) -> None:
     """
@@ -238,7 +238,7 @@ class OrgBluezProfile1ContextInterface(QObject):
       Passed on as a value: Qt reads the C++ QDBusObjectPath, which stays
       Python's own.
 
-    a1 : QDBusUnixFileDescriptor
+    descriptor : QDBusUnixFileDescriptor
       Passed on as a value: Qt reads the C++ QDBusUnixFileDescriptor, which
       stays Python's own.
 
@@ -253,7 +253,7 @@ class OrgBluezProfile1ContextInterface(QObject):
     self.uglySide.call(
         'ritual_ZN32OrgBluezProfile1ContextInterface13NewConnectionERK15QDB'
         'usObjectPathRK23QDBusUnixFileDescriptorRK4QMapI7QString8QVariantE',
-        self._valueOf(a0), self._valueOf(a1), self._valueOf(a2),
+        self._valueOf(a0), self._valueOf(descriptor), self._valueOf(a2),
     )
 
   @overload(QDBusObjectPath)

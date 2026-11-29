@@ -12,6 +12,7 @@ QStringHashNode binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -104,6 +105,12 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringHashNode'
 
+  #  What C++ makes a QStringHashNode of, unasked, where a QStringHashNode is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QStringHashNode is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHashedString', 'QHashedCStringRef',)
+
   #  Qt's '~QStringHashNode()'. Naming it makes this a value class: Python
   #  owns every C++ QStringHashNode behind a cute one, and removes it by this
   #  ritual.
@@ -170,7 +177,7 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QStringHashNode::cStrData() const
     chars = self.uglySide.call('ritual_ZNK15QStringHashNode8cStrDataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload(WAIT['QV4.Value'])
   def equals(self, string: QV4.Value) -> bool:

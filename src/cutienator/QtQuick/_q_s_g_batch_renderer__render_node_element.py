@@ -90,6 +90,13 @@ class RenderNodeElement(QSGBatchRenderer.Element):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGBatchRenderer::RenderNodeElement'
 
+  #  What C++ makes a QSGBatchRenderer::RenderNodeElement of, unasked, where
+  #  a QSGBatchRenderer::RenderNodeElement is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGBatchRenderer::RenderNodeElement is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QSGRenderNode',)
+
   #  Qt's '~QSGBatchRenderer::RenderNodeElement()'. Naming it makes this a
   #  value class: Python owns every C++ QSGBatchRenderer::RenderNodeElement
   #  behind a cute one, and removes it by this ritual.

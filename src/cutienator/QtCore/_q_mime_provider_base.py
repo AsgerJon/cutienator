@@ -17,11 +17,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QByteArray, QMimeGlobMatchResult, QMimeMagicResult
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QMimeGlobMatchResult = WAIT['QMimeGlobMatchResult']
+  QMimeMagicResult = WAIT['QMimeMagicResult']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,29 +46,24 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeProviderBase that has a ritual and that Python
-  can call so far, 13 names in all: 'isValid', 'isInternalDatabase',
-  'knowsMimeType', 'resolveAlias', 'hasGlobDeleteAll', 'globPatterns',
-  'icon', 'genericIcon', 'ensureLoaded', 'directory', 'overrideProvider',
-  'setOverrideProvider', 'isMimeTypeGlobsExcluded'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 15 names in all: 'isValid', 'isInternalDatabase',
+  'knowsMimeType', 'addFileNameMatches', 'resolveAlias', 'findByMagic',
+  'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'ensureLoaded',
+  'directory', 'overrideProvider', 'setOverrideProvider',
+  'isMimeTypeGlobsExcluded'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMimeProviderBase::~QMimeProviderBase()': the destructor: Python
     never removes a C++ QMimeProviderBase.
-  - Qt's 'void QMimeProviderBase::addFileNameMatches(const QString &fileName,
-    QMimeGlobMatchResult &result)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QMimeProviderBase::addParents(const QString &mime, QStringList
-    &result)': takes a type Python has no way to hand over yet.
+    &result)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QMimeProviderBase::addAliases(const QString &name, QStringList
-    &result)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QMimeProviderBase::findByMagic(const QByteArray &data,
-    QMimeMagicResult &result)': takes a type Python has no way to hand over
-    yet.
+    &result)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash
     QMimeProviderBase::localeComments(const QString &name)': gives a type
     Python has no way to take yet.
@@ -83,9 +87,9 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMimeProviderBase.
   - Each name of Qt's QMimeProviderBase that has no cute function yet,
-    '__init__', 'addAliases', 'addAllMimeTypes', 'addFileNameMatches',
-    'addParents', 'findByMagic', 'localeComments', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addAliases', 'addAllMimeTypes', 'addParents',
+    'localeComments', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,6 +387,37 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QMimeProviderBase13knowsMimeTypeERK7QString', name,
     )
 
+  @overload(str, QMimeGlobMatchResult)
+  def addFileNameMatches(
+      self,
+      fileName: str,
+      result: QMimeGlobMatchResult,
+  ) -> None:
+    """
+    Calls Qt's 'void QMimeProviderBase::addFileNameMatches(const QString
+    &fileName, QMimeGlobMatchResult &result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeproviderbase.html#addFileNameMatches
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QMimeGlobMatchResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeProviderBase::addFileNameMatches(const QString &fileName,
+    #      QMimeGlobMatchResult &result)
+    self.uglySide.call(
+        'ritual_ZN17QMimeProviderBase18addFileNameMatchesERK7QStringR20QMim'
+        'eGlobMatchResult',
+        fileName, self._addressOf(result),
+    )
+
   @overload(str)
   def resolveAlias(self, name: str) -> str:
     """
@@ -407,6 +442,33 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     #  QString QMimeProviderBase::resolveAlias(const QString &name)
     return self.uglySide.call(
         'ritual_ZN17QMimeProviderBase12resolveAliasERK7QString', name,
+    )
+
+  @overload(QByteArray, QMimeMagicResult)
+  def findByMagic(self, data: QByteArray, result: QMimeMagicResult) -> None:
+    """
+    Calls Qt's 'void QMimeProviderBase::findByMagic(const QByteArray &data,
+    QMimeMagicResult &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#findByMagic
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    result : QMimeMagicResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeProviderBase::findByMagic(const QByteArray &data,
+    #      QMimeMagicResult &result)
+    self.uglySide.call(
+        'ritual_ZN17QMimeProviderBase11findByMagicERK10QByteArrayR16QMimeMa'
+        'gicResult',
+        self._valueOf(data), self._addressOf(result),
     )
 
   @overload(str)
@@ -521,62 +583,36 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   def addAliases(*__, **_) -> Never:
     """
     Qt's 'void QMimeProviderBase::addAliases(const QString &name, QStringList
-    &result)': takes a type Python has no way to hand over yet.
+    &result)': names 'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMimeProviderBase.addAliases' has no cute function yet. Qt's "
         "'void QMimeProviderBase::addAliases(const QString &name, "
-        "QStringList &result)': takes a type Python has no way to hand over "
-        "yet.")
+        "QStringList &result)': names 'QStringList', which has no cute "
+        "class yet.")
 
   @staticmethod
   def addAllMimeTypes(*__, **_) -> Never:
     """
     Qt's 'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QMimeType>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMimeProviderBase.addAllMimeTypes' has no cute function yet. Qt's "
         "'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> "
-        "&result)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def addFileNameMatches(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeProviderBase::addFileNameMatches(const QString &fileName,
-    QMimeGlobMatchResult &result)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QMimeProviderBase.addFileNameMatches' has no cute function yet. "
-        "Qt's 'void QMimeProviderBase::addFileNameMatches(const QString "
-        "&fileName, QMimeGlobMatchResult &result)': takes a type Python has "
-        "no way to hand over yet.")
+        "&result)': names 'QList<QMimeType>', which has no cute class yet.")
 
   @staticmethod
   def addParents(*__, **_) -> Never:
     """
     Qt's 'void QMimeProviderBase::addParents(const QString &mime, QStringList
-    &result)': takes a type Python has no way to hand over yet.
+    &result)': names 'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMimeProviderBase.addParents' has no cute function yet. Qt's "
         "'void QMimeProviderBase::addParents(const QString &mime, "
-        "QStringList &result)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def findByMagic(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeProviderBase::findByMagic(const QByteArray &data,
-    QMimeMagicResult &result)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMimeProviderBase.findByMagic' has no cute function yet. Qt's "
-        "'void QMimeProviderBase::findByMagic(const QByteArray &data, "
-        "QMimeMagicResult &result)': takes a type Python has no way to hand "
-        "over yet.")
+        "QStringList &result)': names 'QStringList', which has no cute "
+        "class yet.")
 
   @staticmethod
   def localeComments(*__, **_) -> Never:

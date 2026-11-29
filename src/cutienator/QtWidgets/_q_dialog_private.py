@@ -287,7 +287,7 @@ class QDialogPrivate(QWidgetPrivate):
 
   @overload(QPushButton)
   @overload(NoneType)
-  def setDefault(self, a0: Optional[QPushButton]) -> None:
+  def setDefault(self, pushButton: Optional[QPushButton]) -> None:
     """
     Calls Qt's 'void QDialogPrivate::setDefault(QPushButton *a0)'.
 
@@ -296,19 +296,19 @@ class QDialogPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPushButton]
+    pushButton : Optional[QPushButton]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QDialogPrivate::setDefault(QPushButton *a0)
     self.uglySide.call(
         'ritual_ZN14QDialogPrivate10setDefaultEP11QPushButton',
-        self._addressOf(a0),
+        self._addressOf(pushButton),
     )
 
   @overload(QPushButton)
   @overload(NoneType)
-  def setMainDefault(self, a0: Optional[QPushButton]) -> None:
+  def setMainDefault(self, pushButton: Optional[QPushButton]) -> None:
     """
     Calls Qt's 'void QDialogPrivate::setMainDefault(QPushButton *a0)'.
 
@@ -317,14 +317,14 @@ class QDialogPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPushButton]
+    pushButton : Optional[QPushButton]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QDialogPrivate::setMainDefault(QPushButton *a0)
     self.uglySide.call(
         'ritual_ZN14QDialogPrivate14setMainDefaultEP11QPushButton',
-        self._addressOf(a0),
+        self._addressOf(pushButton),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +461,10 @@ class QDialogPrivate(QWidgetPrivate):
 
   @overload(QPlatformDialogHelper)
   @overload(NoneType)
-  def helperPrepareShow(self, a0: Optional[QPlatformDialogHelper]) -> None:
+  def helperPrepareShow(
+      self,
+      helper: Optional[QPlatformDialogHelper],
+  ) -> None:
     """
     Calls Qt's 'void QDialogPrivate::helperPrepareShow(QPlatformDialogHelper
     *a0)'.
@@ -472,7 +475,7 @@ class QDialogPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformDialogHelper]
+    helper : Optional[QPlatformDialogHelper]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -484,13 +487,13 @@ class QDialogPrivate(QWidgetPrivate):
       ritual = (
           'ritual_own_ZN14QDialogPrivate17helperPrepareShowEP21QPlatformDia'
           'logHelper')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(helper))
 
   @overload(QDialog.DialogCode, QPlatformDialogHelper)
   @overload(QDialog.DialogCode, NoneType)
   def helperDone(
       self,
-      a0: QDialog.DialogCode,
+      code: QDialog.DialogCode,
       a1: Optional[QPlatformDialogHelper],
   ) -> None:
     """
@@ -502,7 +505,7 @@ class QDialogPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : QDialog.DialogCode
+    code : QDialog.DialogCode
       Passed on as its number.
 
     a1 : Optional[QPlatformDialogHelper]
@@ -518,4 +521,4 @@ class QDialogPrivate(QWidgetPrivate):
       ritual = (
           'ritual_own_ZN14QDialogPrivate10helperDoneEN7QDialog10DialogCodeE'
           'P21QPlatformDialogHelper')
-    self.uglySide.call(ritual, a0.value, self._addressOf(a1))
+    self.uglySide.call(ritual, code.value, self._addressOf(a1))

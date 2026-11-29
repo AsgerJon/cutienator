@@ -12,6 +12,7 @@ QQuickItemViewPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -26,7 +27,7 @@ from . import QQuickFlickablePrivate, QQuickItemViewTransitionChangeListener
 from ..QtQmlModels import QQmlChangeSet, QQmlInstanceModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QObject, QRectF
   from ..QtQml import QAbstractAnimationJob, QQmlComponent
@@ -70,7 +71,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   -----------
 
   Every function of Qt's QQuickItemViewPrivate that has a ritual and that
-  Python can call so far, 84 names in all: 'q_func', 'get', 'isValid',
+  Python can call so far, 87 names in all: 'q_func', 'get', 'isValid',
   'position', 'size', 'startPosition', 'endPosition', 'contentStartOffset',
   'findLastVisibleIndex', 'visibleItem', 'firstItemInView',
   'findLastIndexInView', 'mapFromModel', 'init', 'clear', 'updateViewport',
@@ -78,8 +79,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'releaseItem', 'itemDestroyed', 'createHighlightItem',
   'createComponentItem', 'initializeComponentItem', 'updateTrackedItem',
   'updateUnrequestedIndexes', 'updateUnrequestedPositions',
-  'updateVisibleIndex', 'calculatedMinExtent', 'calculatedMaxExtent',
-  'applyDelegateModelAccessChange', 'removeItem',
+  'updateVisibleIndex', 'minExtentForAxis', 'maxExtentForAxis',
+  'calculatedMinExtent', 'calculatedMaxExtent',
+  'applyDelegateModelAccessChange', 'applyRemovalChange', 'removeItem',
   'updateSizeChangesBeforeVisiblePos', 'repositionFirstItem',
   'createTransitioner', 'prepareVisibleItemTransitions',
   'prepareNonVisibleItemTransition', 'viewItemTransitionFinished',
@@ -107,22 +109,13 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     in Python what 'QQuickItemView *QQuickItemViewPrivate::q_func()' takes.
   - Qt's 'QQuickItemViewPrivate::~QQuickItemViewPrivate()': the destructor:
     Python never removes a C++ QQuickItemViewPrivate.
-  - Qt's 'qreal QQuickItemViewPrivate::minExtentForAxis(const AxisData
-    &axisData, bool forXAxis) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'qreal QQuickItemViewPrivate::maxExtentForAxis(const AxisData
-    &axisData, bool forXAxis) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'bool QQuickItemViewPrivate::applyRemovalChange(const
-    QQmlChangeSet::Change &removal, ChangeResult *changeResult, int
-    *removedCount)': takes a number to change where it is.
   - Qt's 'void QQuickItemViewPrivate::prepareRemoveTransitions(
     QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *> *removedItems)': names
     'QMultiHash<QQmlChangeSet::MoveKey, FxViewItem *>', which has no cute
     class yet.
   - Qt's 'int QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey
-    key, const QList<QQmlChangeSet::Change> &changes) const': takes a type
-    Python has no way to hand over yet.
+    key, const QList<QQmlChangeSet::Change> &changes) const': names
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'bool QQuickItemViewPrivate::applyInsertionChange(const
     QQmlChangeSet::Change &insert, ChangeResult *changeResult,
     QList<FxViewItem *> *newItems, QList<MovedItem> *movingIntoView)': names
@@ -149,9 +142,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   - Python never removes the C++ QQuickItemViewPrivate.
   - Each name of Qt's QQuickItemViewPrivate that has no cute function yet,
     '__init__', 'applyDelegateChange', 'applyInsertionChange',
-    'applyModelChanges', 'applyPendingChanges', 'applyRemovalChange',
-    'connectModel', 'disconnectModel', 'emitCountChanged',
-    'findMoveKeyIndex', 'layout', 'maxExtentForAxis', 'minExtentForAxis',
+    'applyModelChanges', 'applyPendingChanges', 'connectModel',
+    'disconnectModel', 'emitCountChanged', 'findMoveKeyIndex', 'layout',
     'positionViewAtIndex', 'prepareRemoveTransitions', 'refill',
     'refillOrLayout', 'regenerate', 'updateCurrent', holds a function that
     raises 'NotImplementedError', and its docstring says why.
@@ -194,8 +186,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     ------------------------------------------
 
     - Qt's 'QQuickItemViewPrivate::ChangeResult::ChangeResult(const
-      QQmlNullableValue<qreal> &p)': takes a type Python has no way to hand
-      over yet.
+      QQmlNullableValue<qreal> &p)': names 'QQmlNullableValue<qreal>', which
+      has no cute class yet.
     - Qt's 'QQuickItemViewPrivate::ChangeResult::~ChangeResult()': the
       destructor: Python removes its C++ QQuickItemViewPrivate::ChangeResult
       by it, and has no other use for it.
@@ -1083,6 +1075,68 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
 
+  @overload(QQuickFlickablePrivate.AxisData, bool)
+  def minExtentForAxis(
+      self,
+      axisData: QQuickFlickablePrivate.AxisData,
+      forXAxis: bool,
+  ) -> float:
+    """
+    Calls Qt's 'qreal QQuickItemViewPrivate::minExtentForAxis(const AxisData
+    &axisData, bool forXAxis) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html#minExtentForAxis
+
+    Parameters
+    ----------
+
+    axisData : QQuickFlickablePrivate.AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    forXAxis : bool
+      Passed on as it is.
+    """
+    #  qreal QQuickItemViewPrivate::minExtentForAxis(const AxisData
+    #      &axisData, bool forXAxis) const
+    return self.uglySide.call(
+        'ritual_ZNK21QQuickItemViewPrivate16minExtentForAxisERKN22QQuickFli'
+        'ckablePrivate8AxisDataEb',
+        self._addressOf(axisData), forXAxis,
+    )
+
+  @overload(QQuickFlickablePrivate.AxisData, bool)
+  def maxExtentForAxis(
+      self,
+      axisData: QQuickFlickablePrivate.AxisData,
+      forXAxis: bool,
+  ) -> float:
+    """
+    Calls Qt's 'qreal QQuickItemViewPrivate::maxExtentForAxis(const AxisData
+    &axisData, bool forXAxis) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html#maxExtentForAxis
+
+    Parameters
+    ----------
+
+    axisData : QQuickFlickablePrivate.AxisData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    forXAxis : bool
+      Passed on as it is.
+    """
+    #  qreal QQuickItemViewPrivate::maxExtentForAxis(const AxisData
+    #      &axisData, bool forXAxis) const
+    return self.uglySide.call(
+        'ritual_ZNK21QQuickItemViewPrivate16maxExtentForAxisERKN22QQuickFli'
+        'ckablePrivate8AxisDataEb',
+        self._addressOf(axisData), forXAxis,
+    )
+
   def calculatedMinExtent(self) -> float:
     """
     Calls Qt's 'qreal QQuickItemViewPrivate::calculatedMinExtent() const'.
@@ -1123,7 +1177,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   @overload(NoneType)
   def getAttachedObject(
       self,
-      a0: Optional[QObject],
+      object: Optional[QObject],
   ) -> Optional[QQuickItemViewAttached]:
     """
     Calls Qt's 'QQuickItemViewAttached
@@ -1135,7 +1189,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1154,7 +1208,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       ritual = (
           'ritual_own_ZNK21QQuickItemViewPrivate17getAttachedObjectEPK7QObj'
           'ect')
-    address = self.uglySide.call(ritual, self._addressOf(a0, 'QObject'))
+    address = self.uglySide.call(ritual, self._addressOf(object, 'QObject'))
     from . import QQuickItemViewAttached
     return QQuickItemViewAttached._cuteAt(address)
 
@@ -1344,7 +1398,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def needsRefillForAddedOrRemovedIndex(self, a0: int) -> bool:
+  def needsRefillForAddedOrRemovedIndex(self, modelIndex: int) -> bool:
     """
     Calls Qt's 'bool
     QQuickItemViewPrivate::needsRefillForAddedOrRemovedIndex(int a0) const'.
@@ -1355,7 +1409,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     Parameters
     ----------
 
-    a0 : int
+    modelIndex : int
       Passed on as it is.
     """
     #  bool QQuickItemViewPrivate::needsRefillForAddedOrRemovedIndex(int a0)
@@ -1367,7 +1421,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       ritual = (
           'ritual_own_ZNK21QQuickItemViewPrivate33needsRefillForAddedOrRemo'
           'vedIndexEi')
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, modelIndex)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1694,7 +1748,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def initializeComponentItem(self, a0: Optional[QQuickItem]) -> None:
+  def initializeComponentItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void
     QQuickItemViewPrivate::initializeComponentItem(QQuickItem *a0) const'.
@@ -1705,7 +1759,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1718,7 +1772,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       ritual = (
           'ritual_own_ZNK21QQuickItemViewPrivate23initializeComponentItemEP'
           '10QQuickItem')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(item))
 
   def updateTrackedItem(self) -> None:
     """
@@ -1780,6 +1834,50 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     self.uglySide.call(
         'ritual_ZN21QQuickItemViewPrivate30applyDelegateModelAccessChangeEv',
     )
+
+  @overload(QQmlChangeSet.Change, ChangeResult)
+  @overload(QQmlChangeSet.Change, NoneType)
+  def applyRemovalChange(
+      self,
+      removal: QQmlChangeSet.Change,
+      changeResult: Optional[ChangeResult],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQuickItemViewPrivate::applyRemovalChange(const
+    QQmlChangeSet::Change &removal, ChangeResult *changeResult, int
+    *removedCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewprivate.html#applyRemovalChange
+
+    Parameters
+    ----------
+
+    removal : QQmlChangeSet.Change
+      Passed on as a value: Qt reads the C++ QQmlChangeSet::Change, which
+      stays Python's own.
+
+    changeResult : Optional[ChangeResult]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'removedCount'.
+    """
+    #  bool QQuickItemViewPrivate::applyRemovalChange(const
+    #      QQmlChangeSet::Change &removal, ChangeResult *changeResult, int
+    #      *removedCount)
+    removedCount = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN21QQuickItemViewPrivate18applyRemovalChangeERKN13QQmlChan'
+        'geSet6ChangeEPNS_12ChangeResultEPi',
+        self._valueOf(removal), self._addressOf(changeResult),
+        ctypes.addressof(removedCount),
+    )
+    return given, removedCount.value
 
   @overload(FxViewItem, QQmlChangeSet.Change, ChangeResult)
   @overload(FxViewItem, QQmlChangeSet.Change, NoneType)
@@ -2518,7 +2616,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
 
   @overload(FxViewItem)
   @overload(NoneType)
-  def initializeViewItem(self, a0: Optional[FxViewItem]) -> None:
+  def initializeViewItem(self, item: Optional[FxViewItem]) -> None:
     """
     Calls Qt's 'void QQuickItemViewPrivate::initializeViewItem(FxViewItem
     *a0)'.
@@ -2529,7 +2627,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     Parameters
     ----------
 
-    a0 : Optional[FxViewItem]
+    item : Optional[FxViewItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2540,7 +2638,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       ritual = (
           'ritual_own_ZN21QQuickItemViewPrivate18initializeViewItemEP10FxVi'
           'ewItem')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(item))
 
   def initializeCurrentItem(self) -> None:
     """
@@ -2589,7 +2687,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       self,
       item: Optional[QQuickItem],
       change: QQuickGeometryChange,
-      a2: QRectF,
+      oldGeometry: QRectF,
   ) -> None:
     """
     Calls Qt's 'void QQuickItemViewPrivate::itemGeometryChanged(QQuickItem
@@ -2609,7 +2707,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
-    a2 : QRectF
+    oldGeometry : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
@@ -2624,7 +2722,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
           'ickItem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
         ritual,
-        self._addressOf(item), self._valueOf(change), self._valueOf(a2),
+        self._addressOf(item), self._valueOf(change),
+        self._valueOf(oldGeometry),
     )
 
   @staticmethod
@@ -2688,19 +2787,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         "that could be taken.")
 
   @staticmethod
-  def applyRemovalChange(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickItemViewPrivate::applyRemovalChange(const
-    QQmlChangeSet::Change &removal, ChangeResult *changeResult, int
-    *removedCount)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.applyRemovalChange' has no cute function "
-        "yet. Qt's 'bool QQuickItemViewPrivate::applyRemovalChange(const "
-        "QQmlChangeSet::Change &removal, ChangeResult *changeResult, int "
-        "*removedCount)': takes a number to change where it is.")
-
-  @staticmethod
   def connectModel(*__, **_) -> Never:
     """
     Qt's 'void QQuickItemViewPrivate::connectModel(QQuickItemView *q,
@@ -2750,15 +2836,15 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   def findMoveKeyIndex(*__, **_) -> Never:
     """
     Qt's 'int QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey
-    key, const QList<QQmlChangeSet::Change> &changes) const': takes a type
-    Python has no way to hand over yet.
+    key, const QList<QQmlChangeSet::Change> &changes) const': names
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickItemViewPrivate.findMoveKeyIndex' has no cute function yet. "
         "Qt's 'int "
         "QQuickItemViewPrivate::findMoveKeyIndex(QQmlChangeSet::MoveKey "
-        "key, const QList<QQmlChangeSet::Change> &changes) const': takes a "
-        "type Python has no way to hand over yet.")
+        "key, const QList<QQmlChangeSet::Change> &changes) const': names "
+        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
 
   @staticmethod
   def layout(*__, **_) -> Never:
@@ -2773,32 +2859,6 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
         "'QQuickItemViewPrivate::emitCountChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def maxExtentForAxis(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickItemViewPrivate::maxExtentForAxis(const AxisData
-    &axisData, bool forXAxis) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.maxExtentForAxis' has no cute function yet. "
-        "Qt's 'qreal QQuickItemViewPrivate::maxExtentForAxis(const AxisData "
-        "&axisData, bool forXAxis) const': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def minExtentForAxis(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQuickItemViewPrivate::minExtentForAxis(const AxisData
-    &axisData, bool forXAxis) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewPrivate.minExtentForAxis' has no cute function yet. "
-        "Qt's 'qreal QQuickItemViewPrivate::minExtentForAxis(const AxisData "
-        "&axisData, bool forXAxis) const': takes a type Python has no way "
-        "to hand over yet.")
 
   @staticmethod
   def positionViewAtIndex(*__, **_) -> Never:

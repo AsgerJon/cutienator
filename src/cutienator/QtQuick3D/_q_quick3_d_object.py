@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,8 +54,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   'setState', 'childItems', 'parentItem', 'update', 'setParentItem',
   'parentChanged', 'childrenChanged', 'stateChanged', 'updateSpatialNode',
   'markAllDirty', 'itemChange', 'classBegin', 'componentComplete',
-  'isComponentComplete', 'preSync'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isComponentComplete', 'preSync'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +70,6 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     inner workings.
   - Qt's 'QQuick3DObject::~QQuick3DObject()': the destructor: Python never
     removes a C++ QQuick3DObject.
-  - Qt's 'QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd,
-    QQuick3DObject *parent)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -174,6 +172,15 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQuick3DObject::ItemChangeData'
+
+    #  What C++ makes a QQuick3DObject::ItemChangeData of, unasked, where a
+    #  QQuick3DObject::ItemChangeData is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QQuick3DObject::ItemChangeData is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = (
+        'QQuick3DObject', 'QQuick3DSceneManager', 'float', 'bool',
+    )
 
     #  Qt's '~QQuick3DObject::ItemChangeData()'. Naming it makes this a value
     #  class: Python owns every C++ QQuick3DObject::ItemChangeData behind a
@@ -592,6 +599,39 @@ class QQuick3DObject(QObject, QQmlParserStatus):
         'ritual_ZN14QQuick3DObjectC1EPS_', self._addressOf(parent),
     ))
 
+  @overload(QQuick3DObjectPrivate)
+  @overload(QQuick3DObjectPrivate, THIS)
+  @overload(QQuick3DObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DObjectPrivate,
+      parent: Optional[QQuick3DObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd, QQuick3DObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dobject.html#QQuick3DObject
+
+    Parameters
+    ----------
+
+    dd : QQuick3DObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DObject::QQuick3DObject(QQuick3DObjectPrivate &dd,
+    #      QQuick3DObject *parent)
+    self._noteCreation(QQuick3DObject, lambda: Rituals.call(
+        'ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -720,7 +760,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     self.uglySide.call(ritual)
 
   @overload(ItemChange, ItemChangeData)
-  def itemChange(self, a0: ItemChange, a1: ItemChangeData) -> None:
+  def itemChange(self, ItemChange: ItemChange, a1: ItemChangeData) -> None:
     """
     Calls Qt's 'void QQuick3DObject::itemChange(ItemChange a0, const
     ItemChangeData &a1)'.
@@ -730,7 +770,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : ItemChange
+    ItemChange : ItemChange
       Passed on as its number.
 
     a1 : ItemChangeData
@@ -746,7 +786,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       ritual = (
           'ritual_own_ZN14QQuick3DObject10itemChangeENS_10ItemChangeERKNS_1'
           '4ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, ItemChange.value, self._valueOf(a1))
 
   def classBegin(self) -> None:
     """

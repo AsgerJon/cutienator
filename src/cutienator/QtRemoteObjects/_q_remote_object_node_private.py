@@ -64,8 +64,8 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   - Qt's 'QRemoteObjectNodePrivate::~QRemoteObjectNodePrivate()': the
     destructor: Python never removes a C++ QRemoteObjectNodePrivate.
   - Qt's 'void QRemoteObjectNodePrivate::onRemoteObjectSourceRemoved(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
   - Qt's 'const QRemoteObjectNode *QRemoteObjectNodePrivate::q_func() const':
     takes in Python what 'QRemoteObjectNode
     *QRemoteObjectNodePrivate::q_func()' takes.
@@ -707,15 +707,15 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   def onRemoteObjectSourceRemoved(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectNodePrivate::onRemoteObjectSourceRemoved(const
-    QRemoteObjectSourceLocation &entry)': takes a type Python has no way to
-    hand over yet.
+    QRemoteObjectSourceLocation &entry)': names
+    'QRemoteObjectSourceLocation', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectNodePrivate.onRemoteObjectSourceRemoved' has no cute "
         "function yet. Qt's 'void "
         "QRemoteObjectNodePrivate::onRemoteObjectSourceRemoved(const "
-        "QRemoteObjectSourceLocation &entry)': takes a type Python has no "
-        "way to hand over yet.")
+        "QRemoteObjectSourceLocation &entry)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def openConnectionIfNeeded(*__, **_) -> Never:

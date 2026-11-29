@@ -20,20 +20,23 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtGui import QRhiCommandBuffer, QRhiComputePipeline
+  from ..QtGui import QRhi, QRhiCommandBuffer, QRhiComputePipeline
   from ..QtGui import QRhiGraphicsPipeline, QRhiRenderPassDescriptor
   from ..QtGui import QRhiRenderTarget, QRhiShaderResourceBindings
   from ..QtGui import QRhiTexture, QShader
   from . import QSSGComputePipelineStateKey, QSSGGraphicsPipelineStateKey
-  from . import QSSGRenderInstanceTable, QSSGRenderMesh, QSSGRenderModel
-  from . import QSSGRhiContext, QSSGRhiGraphicsPipelineState
-  from . import QSSGRhiShaderResourceBindingList
+  from . import QSSGRenderGraphObject, QSSGRenderInstanceTable
+  from . import QSSGRenderMesh, QSSGRenderModel, QSSGRhiContext
+  from . import QSSGRhiDrawCallData, QSSGRhiDrawCallDataKey
+  from . import QSSGRhiGraphicsPipelineState, QSSGRhiInstanceBufferData
+  from . import QSSGRhiParticleData, QSSGRhiShaderResourceBindingList
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QRhi = WAIT['QRhi']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
   QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
   QRhiRenderTarget = WAIT['QRhiRenderTarget']
@@ -41,10 +44,13 @@ else:
   QRhiTexture = WAIT['QRhiTexture']
   QSSGComputePipelineStateKey = WAIT['QSSGComputePipelineStateKey']
   QSSGGraphicsPipelineStateKey = WAIT['QSSGGraphicsPipelineStateKey']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGRenderInstanceTable = WAIT['QSSGRenderInstanceTable']
   QSSGRenderMesh = WAIT['QSSGRenderMesh']
   QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRhiContext = WAIT['QSSGRhiContext']
+  QSSGRhiDrawCallData = WAIT['QSSGRhiDrawCallData']
+  QSSGRhiDrawCallDataKey = WAIT['QSSGRhiDrawCallDataKey']
   QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGRhiShaderResourceBindingList = WAIT['QSSGRhiShaderResourceBindingList']
   QShader = WAIT['QShader']
@@ -67,42 +73,23 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiContextPrivate that has a ritual and that
-  Python can call so far, 19 names in all: 'q_func', 'get',
+  Python can call so far, 24 names in all: 'q_func', 'get',
   'shaderDebuggingEnabled', 'editorMode', 'setMainRenderPassDescriptor',
   'setCommandBuffer', 'setRenderTarget', 'setMainPassSampleCount',
   'setMainPassViewCount', 'releaseCachedResources', 'registerTexture',
-  'releaseTexture', 'registerMesh', 'releaseMesh', 'srb', 'pipeline',
-  'computePipeline', 'cleanupDrawCallData', 'releaseInstanceBuffer'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'releaseTexture', 'registerMesh', 'releaseMesh', 'srb', 'releaseCachedSrb',
+  'pipeline', 'computePipeline', 'drawCallData', 'releaseDrawCallData',
+  'cleanupDrawCallData', 'instanceBufferData', 'releaseInstanceBuffer',
+  'particleData'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QSSGRhiContext *QSSGRhiContextPrivate::q_func() const': takes
     in Python what 'QSSGRhiContext *QSSGRhiContextPrivate::q_func()' takes.
-  - Qt's 'QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext
-    &rhiCtx, QRhi *rhi_)': takes a type Python has no way to hand over yet.
   - Qt's 'const QSSGRhiContextPrivate *QSSGRhiContextPrivate::get(const
     QSSGRhiContext *q)': takes in Python what 'QSSGRhiContextPrivate
     *QSSGRhiContextPrivate::get(QSSGRhiContext *q)' takes.
-  - Qt's 'void
-    QSSGRhiContextPrivate::releaseCachedSrb(QSSGRhiShaderResourceBindingList
-    &bindings)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSSGRhiDrawCallData &QSSGRhiContextPrivate::drawCallData(const
-    QSSGRhiDrawCallDataKey &key)': gives a type Python has no way to take
-    yet.
-  - Qt's 'void QSSGRhiContextPrivate::releaseDrawCallData(QSSGRhiDrawCallData
-    &dcd)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSSGRhiInstanceBufferData
-    &QSSGRhiContextPrivate::instanceBufferData(QSSGRenderInstanceTable
-    *instanceTable)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiInstanceBufferData
-    &QSSGRhiContextPrivate::instanceBufferData(const QSSGRenderModel
-    *model)': gives a type Python has no way to take yet.
-  - Qt's 'QSSGRhiParticleData &QSSGRhiContextPrivate::particleData(const
-    QSSGRenderGraphObject *particlesOrModel)': gives a type Python has no way
-    to take yet.
   - Qt's 'QSSGRhiContextPrivate::~QSSGRhiContextPrivate()': the destructor:
     Python removes its C++ QSSGRhiContextPrivate by it, and has no other use
     for it.
@@ -119,10 +106,6 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRhiContextPrivate back gives a copy the ritual
     made for Python, in a new cute QSSGRhiContextPrivate.
-  - Each name of Qt's QSSGRhiContextPrivate that has no cute function yet,
-    '__init__', 'drawCallData', 'instanceBufferData', 'particleData',
-    'releaseCachedSrb', 'releaseDrawCallData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,17 +326,34 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRhiContext, QRhi)
+  @overload(QSSGRhiContext, NoneType)
+  def __init__(self, rhiCtx: QSSGRhiContext, rhi_: Optional[QRhi]) -> None:
     """
-    Qt's 'QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext
-    &rhiCtx, QRhi *rhi_)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext &rhiCtx,
+    QRhi *rhi_)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#QSSGRhiContextPrivate
+
+    Parameters
+    ----------
+
+    rhiCtx : QSSGRhiContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    rhi_ : Optional[QRhi]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.__init__' has no cute function yet. Qt's "
-        "'QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext "
-        "&rhiCtx, QRhi *rhi_)': takes a type Python has no way to hand over "
-        "yet.")
+    #  QSSGRhiContextPrivate::QSSGRhiContextPrivate(QSSGRhiContext &rhiCtx,
+    #      QRhi *rhi_)
+    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.call(
+        'ritual_ZN21QSSGRhiContextPrivateC1ER14QSSGRhiContextP4QRhi',
+        self._addressOf(rhiCtx), self._addressOf(rhi_),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,6 +531,34 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QRhiShaderResourceBindings
     return QRhiShaderResourceBindings._cuteAt(address)
+
+  @overload(QSSGRhiShaderResourceBindingList)
+  def releaseCachedSrb(
+      self,
+      bindings: QSSGRhiShaderResourceBindingList,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRhiContextPrivate::releaseCachedSrb(QSSGRhiShaderResourceBindingList
+    &bindings)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#releaseCachedSrb
+
+    Parameters
+    ----------
+
+    bindings : QSSGRhiShaderResourceBindingList
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRhiContextPrivate::releaseCachedSrb(
+    #      QSSGRhiShaderResourceBindingList &bindings)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate16releaseCachedSrbER32QSSGRhiShade'
+        'rResourceBindingList',
+        self._addressOf(bindings),
+    )
 
   @overload(
       QSSGRhiGraphicsPipelineState, QRhiRenderPassDescriptor,
@@ -730,6 +758,66 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QRhiComputePipeline
     return QRhiComputePipeline._cuteAt(address)
 
+  @overload(QSSGRhiDrawCallDataKey)
+  def drawCallData(
+      self,
+      key: QSSGRhiDrawCallDataKey,
+  ) -> Optional[QSSGRhiDrawCallData]:
+    """
+    Calls Qt's 'QSSGRhiDrawCallData
+    &QSSGRhiContextPrivate::drawCallData(const QSSGRhiDrawCallDataKey &key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#drawCallData
+
+    Parameters
+    ----------
+
+    key : QSSGRhiDrawCallDataKey
+      Passed on as a value: Qt reads the C++ QSSGRhiDrawCallDataKey, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiDrawCallData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGRhiDrawCallData &QSSGRhiContextPrivate::drawCallData(const
+    #      QSSGRhiDrawCallDataKey &key)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate12drawCallDataERK22QSSGRhiDrawCall'
+        'DataKey',
+        self._valueOf(key),
+    )
+    from . import QSSGRhiDrawCallData
+    return QSSGRhiDrawCallData._cuteAt(address)
+
+  @overload(QSSGRhiDrawCallData)
+  def releaseDrawCallData(self, dcd: QSSGRhiDrawCallData) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRhiContextPrivate::releaseDrawCallData(QSSGRhiDrawCallData &dcd)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#releaseDrawCallData
+
+    Parameters
+    ----------
+
+    dcd : QSSGRhiDrawCallData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRhiContextPrivate::releaseDrawCallData(QSSGRhiDrawCallData
+    #      &dcd)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate19releaseDrawCallDataER19QSSGRhiDr'
+        'awCallData',
+        self._addressOf(dcd),
+    )
+
   @overload(QSSGRenderModel)
   @overload(NoneType)
   def cleanupDrawCallData(self, model: Optional[QSSGRenderModel]) -> None:
@@ -754,6 +842,83 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
         'erModel',
         self._addressOf(model),
     )
+
+  @overload(QSSGRenderInstanceTable)
+  @overload(NoneType)
+  def instanceBufferData(
+      self,
+      instanceTable: Optional[QSSGRenderInstanceTable],
+  ) -> Optional[QSSGRhiInstanceBufferData]:
+    """
+    Calls Qt's 'QSSGRhiInstanceBufferData
+    &QSSGRhiContextPrivate::instanceBufferData(QSSGRenderInstanceTable
+    *instanceTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#instanceBufferData
+
+    Parameters
+    ----------
+
+    instanceTable : Optional[QSSGRenderInstanceTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiInstanceBufferData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGRhiInstanceBufferData
+    #      &QSSGRhiContextPrivate::instanceBufferData(QSSGRenderInstanceTable
+    #      *instanceTable)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate18instanceBufferDataEP23QSSGRender'
+        'InstanceTable',
+        self._addressOf(instanceTable),
+    )
+    from . import QSSGRhiInstanceBufferData
+    return QSSGRhiInstanceBufferData._cuteAt(address)
+
+  @overload(QSSGRenderModel)
+  def instanceBufferData(
+      self,
+      model: Optional[QSSGRenderModel],
+  ) -> Optional[QSSGRhiInstanceBufferData]:
+    """
+    Calls Qt's 'QSSGRhiInstanceBufferData
+    &QSSGRhiContextPrivate::instanceBufferData(const QSSGRenderModel
+    *model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#instanceBufferData
+
+    Parameters
+    ----------
+
+    model : Optional[QSSGRenderModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiInstanceBufferData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGRhiInstanceBufferData
+    #      &QSSGRhiContextPrivate::instanceBufferData(const QSSGRenderModel
+    #      *model)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate18instanceBufferDataEPK15QSSGRende'
+        'rModel',
+        self._addressOf(model),
+    )
+    from . import QSSGRhiInstanceBufferData
+    return QSSGRhiInstanceBufferData._cuteAt(address)
 
   @overload(QSSGRenderInstanceTable)
   @overload(NoneType)
@@ -784,73 +949,40 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
         self._addressOf(instanceTable),
     )
 
-  @staticmethod
-  def drawCallData(*__, **_) -> Never:
+  @overload(QSSGRenderGraphObject)
+  @overload(NoneType)
+  def particleData(
+      self,
+      particlesOrModel: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRhiParticleData]:
     """
-    Qt's 'QSSGRhiDrawCallData &QSSGRhiContextPrivate::drawCallData(const
-    QSSGRhiDrawCallDataKey &key)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.drawCallData' has no cute function yet. "
-        "Qt's 'QSSGRhiDrawCallData "
-        "&QSSGRhiContextPrivate::drawCallData(const QSSGRhiDrawCallDataKey "
-        "&key)': gives a type Python has no way to take yet.")
+    Calls Qt's 'QSSGRhiParticleData
+    &QSSGRhiContextPrivate::particleData(const QSSGRenderGraphObject
+    *particlesOrModel)'.
 
-  @staticmethod
-  def instanceBufferData(*__, **_) -> Never:
-    """
-    - Qt's 'QSSGRhiInstanceBufferData
-      &QSSGRhiContextPrivate::instanceBufferData(QSSGRenderInstanceTable
-      *instanceTable)': gives a type Python has no way to take yet.
-    - Qt's 'QSSGRhiInstanceBufferData
-      &QSSGRhiContextPrivate::instanceBufferData(const QSSGRenderModel
-      *model)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.instanceBufferData' has no cute function "
-        "yet. Qt's 'QSSGRhiInstanceBufferData "
-        "&QSSGRhiContextPrivate::instanceBufferData(QSSGRenderInstanceTable "
-        "*instanceTable)': gives a type Python has no way to take yet. Qt's "
-        "'QSSGRhiInstanceBufferData "
-        "&QSSGRhiContextPrivate::instanceBufferData(const QSSGRenderModel "
-        "*model)': gives a type Python has no way to take yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#particleData
 
-  @staticmethod
-  def particleData(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRhiParticleData &QSSGRhiContextPrivate::particleData(const
-    QSSGRenderGraphObject *particlesOrModel)': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.particleData' has no cute function yet. "
-        "Qt's 'QSSGRhiParticleData "
-        "&QSSGRhiContextPrivate::particleData(const QSSGRenderGraphObject "
-        "*particlesOrModel)': gives a type Python has no way to take yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def releaseCachedSrb(*__, **_) -> Never:
+    particlesOrModel : Optional[QSSGRenderGraphObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiParticleData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    Qt's 'void
-    QSSGRhiContextPrivate::releaseCachedSrb(QSSGRhiShaderResourceBindingList
-    &bindings)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.releaseCachedSrb' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGRhiContextPrivate::releaseCachedSrb(QSSGRhiShaderResourceBindin"
-        "gList &bindings)': takes a type Python has no way to hand over yet."
+    #  QSSGRhiParticleData &QSSGRhiContextPrivate::particleData(const
+    #      QSSGRenderGraphObject *particlesOrModel)
+    address = self.uglySide.call(
+        'ritual_ZN21QSSGRhiContextPrivate12particleDataEPK21QSSGRenderGraph'
+        'Object',
+        self._addressOf(particlesOrModel),
     )
-
-  @staticmethod
-  def releaseDrawCallData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiContextPrivate::releaseDrawCallData(QSSGRhiDrawCallData
-    &dcd)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextPrivate.releaseDrawCallData' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGRhiContextPrivate::releaseDrawCallData(QSSGRhiDrawCallData "
-        "&dcd)': takes a type Python has no way to hand over yet.")
+    from . import QSSGRhiParticleData
+    return QSSGRhiParticleData._cuteAt(address)

@@ -104,7 +104,7 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   @staticmethod
   @overload(QAbstractSocket)
   @overload(NoneType)
-  def pauseSocketNotifiers(a0: Optional[QAbstractSocket]) -> None:
+  def pauseSocketNotifiers(socket: Optional[QAbstractSocket]) -> None:
     """
     Calls Qt's 'void
     QAbstractSocketPrivate::pauseSocketNotifiers(QAbstractSocket *a0)'.
@@ -115,7 +115,7 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractSocket]
+    socket : Optional[QAbstractSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -123,13 +123,13 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Rituals.call(
         'ritual_ZN22QAbstractSocketPrivate20pauseSocketNotifiersEP15QAbstra'
         'ctSocket',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(socket),
     )
 
   @staticmethod
   @overload(QAbstractSocket)
   @overload(NoneType)
-  def resumeSocketNotifiers(a0: Optional[QAbstractSocket]) -> None:
+  def resumeSocketNotifiers(socket: Optional[QAbstractSocket]) -> None:
     """
     Calls Qt's 'void
     QAbstractSocketPrivate::resumeSocketNotifiers(QAbstractSocket *a0)'.
@@ -140,7 +140,7 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractSocket]
+    socket : Optional[QAbstractSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -149,14 +149,14 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Rituals.call(
         'ritual_ZN22QAbstractSocketPrivate21resumeSocketNotifiersEP15QAbstr'
         'actSocket',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(socket),
     )
 
   @staticmethod
   @overload(QAbstractSocket)
   @overload(NoneType)
   def getSocketEngine(
-      a0: Optional[QAbstractSocket],
+      socket: Optional[QAbstractSocket],
   ) -> Optional[QAbstractSocketEngine]:
     """
     Calls Qt's 'QAbstractSocketEngine
@@ -168,7 +168,7 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Parameters
     ----------
 
-    a0 : Optional[QAbstractSocket]
+    socket : Optional[QAbstractSocket]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -184,7 +184,7 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     address = Rituals.call(
         'ritual_ZN22QAbstractSocketPrivate15getSocketEngineEP15QAbstractSoc'
         'ket',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(socket),
     )
     from . import QAbstractSocketEngine
     return QAbstractSocketEngine._cuteAt(address)

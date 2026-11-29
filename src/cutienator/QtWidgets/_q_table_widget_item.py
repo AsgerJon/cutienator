@@ -18,9 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QSize, QVariant
+  from ..QtCore import QDataStream, QSize, QVariant
   from ..QtGui import QBrush, QFont, QIcon
   from . import QTableModel, QTableWidget
 else:
@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
   QSize = WAIT['QSize']
@@ -47,14 +48,14 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTableWidgetItem that has a ritual and that Python
-  can call so far, 35 names in all: 'clone', 'tableWidget', 'row', 'column',
+  can call so far, 37 names in all: 'clone', 'tableWidget', 'row', 'column',
   'setSelected', 'isSelected', 'flags', 'setFlags', 'text', 'setText',
   'icon', 'setIcon', 'statusTip', 'setStatusTip', 'toolTip', 'setToolTip',
   'whatsThis', 'setWhatsThis', 'font', 'setFont', 'textAlignment',
   'setTextAlignment', 'background', 'setBackground', 'foreground',
   'setForeground', 'checkState', 'setCheckState', 'sizeHint', 'setSizeHint',
-  'data', 'setData', '__lt__', 'type', 'tableModel'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'data', 'setData', '__lt__', 'read', 'write', 'type', 'tableModel'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +65,6 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QTableWidgetItem::setTextAlignment(Qt::Alignment alignment)':
     takes in Python what 'void
     QTableWidgetItem::setTextAlignment(Qt::AlignmentFlag alignment)' takes.
-  - Qt's 'void QTableWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QTableWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QTableWidgetItem &QTableWidgetItem::operator=(const
     QTableWidgetItem &other)': assignment: Python binds a name and has no
     operator for it.
@@ -84,9 +81,6 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTableWidgetItem back gives a copy the ritual made
     for Python, in a new cute QTableWidgetItem.
-  - Each name of Qt's QTableWidgetItem that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QTableWidgetItem, each a class in here as in
@@ -946,27 +940,45 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> None:
     """
-    Qt's 'void QTableWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTableWidgetItem.read' has no cute function yet. Qt's 'void "
-        "QTableWidgetItem::read(QDataStream &in)': takes a type Python has "
-        "no way to hand over yet.")
+    Calls Qt's 'void QTableWidgetItem::read(QDataStream &in)'.
 
-  @staticmethod
-  def write(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QTableWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
+    #  void QTableWidgetItem::read(QDataStream &in)
+    self.uglySide.call(
+        'ritual_ZN16QTableWidgetItem4readER11QDataStream',
+        self._addressOf(in_),
+    )
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> None:
     """
-    raise NotImplementedError(
-        "'QTableWidgetItem.write' has no cute function yet. Qt's 'void "
-        "QTableWidgetItem::write(QDataStream &out) const': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void QTableWidgetItem::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtablewidgetitem.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTableWidgetItem::write(QDataStream &out) const
+    self.uglySide.call(
+        'ritual_ZNK16QTableWidgetItem5writeER11QDataStream',
+        self._addressOf(out),
+    )
 
 
 #  Qt's 'QList<QTableWidgetItem *>': the list of QTableWidgetItem, which

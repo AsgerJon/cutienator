@@ -49,11 +49,11 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
     Python removes its C++ QOpcUaBrowseRequest by it, and has no other use
     for it.
   - Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const
-    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': takes a type
-    Python has no way to hand over yet.
+    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names
+    'QOpcUaBrowseRequest::BrowseDirection', which has no cute class yet.
   - Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const
-    QOpcUa::NodeClasses &nodeClassMask)': takes a type Python has no way to
-    hand over yet.
+    QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -334,24 +334,25 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   def setBrowseDirection(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const
-    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': takes a type
-    Python has no way to hand over yet.
+    QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names
+    'QOpcUaBrowseRequest::BrowseDirection', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaBrowseRequest.setBrowseDirection' has no cute function yet. "
         "Qt's 'void QOpcUaBrowseRequest::setBrowseDirection(const "
-        "QOpcUaBrowseRequest::BrowseDirection &browseDirection)': takes a "
-        "type Python has no way to hand over yet.")
+        "QOpcUaBrowseRequest::BrowseDirection &browseDirection)': names "
+        "'QOpcUaBrowseRequest::BrowseDirection', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setNodeClassMask(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const
-    QOpcUa::NodeClasses &nodeClassMask)': takes a type Python has no way to
-    hand over yet.
+    QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaBrowseRequest.setNodeClassMask' has no cute function yet. "
         "Qt's 'void QOpcUaBrowseRequest::setNodeClassMask(const "
-        "QOpcUa::NodeClasses &nodeClassMask)': takes a type Python has no "
-        "way to hand over yet.")
+        "QOpcUa::NodeClasses &nodeClassMask)': names 'QOpcUa::NodeClasses', "
+        "which has no cute class yet.")

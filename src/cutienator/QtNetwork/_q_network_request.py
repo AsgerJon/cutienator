@@ -54,8 +54,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkRequest that has a ritual and that Python
-  can call so far, 34 names in all: '__eq__', '__ne__', 'url', 'setUrl',
-  'headers', 'setHeaders', 'header', 'setHeader', 'hasRawHeader',
+  can call so far, 35 names in all: 'swap', '__eq__', '__ne__', 'url',
+  'setUrl', 'headers', 'setHeaders', 'header', 'setHeader', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'setRawHeader', 'attribute', 'setAttribute',
   'sslConfiguration', 'setSslConfiguration', 'setOriginatingObject',
   'originatingObject', 'priority', 'setPriority', 'maximumRedirectsAllowed',
@@ -75,8 +75,6 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QNetworkRequest &QNetworkRequest::operator=(const QNetworkRequest
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNetworkRequest::swap(QNetworkRequest &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QNetworkRequest::setHeaders(QHttpHeaders &&newHeaders)': takes
     a type Python has no way to hand over yet.
   - Qt's 'std::chrono::seconds
@@ -123,7 +121,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QNetworkRequest that has no cute function yet,
     'doSetIdleTimeBeforeProbes', 'doSetIntervalBetweenProbes',
     'setTcpKeepAliveIdleTimeBeforeProbes',
-    'setTcpKeepAliveIntervalBetweenProbes', 'swap',
+    'setTcpKeepAliveIntervalBetweenProbes',
     'tcpKeepAliveIdleTimeBeforeProbes', 'tcpKeepAliveIntervalBetweenProbes',
     'transferTimeoutAsDuration', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -1094,6 +1092,25 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QNetworkRequest) -> None:
+    """
+    Calls Qt's 'void QNetworkRequest::swap(QNetworkRequest &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkRequest::swap(QNetworkRequest &other)
+    self.uglySide.call(
+        'ritual_ZN15QNetworkRequest4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def doSetIdleTimeBeforeProbes(*__, **_) -> Never:
     """
@@ -1146,17 +1163,6 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         "QNetworkRequest::setTcpKeepAliveIntervalBetweenProbes(std::chrono::"
         "seconds interval)': takes a type Python has no way to hand over "
         "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkRequest::swap(QNetworkRequest &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequest.swap' has no cute function yet. Qt's 'void "
-        "QNetworkRequest::swap(QNetworkRequest &other)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def tcpKeepAliveIdleTimeBeforeProbes(*__, **_) -> Never:

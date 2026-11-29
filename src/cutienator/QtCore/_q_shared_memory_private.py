@@ -205,6 +205,12 @@ class QSharedMemoryPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSharedMemoryPrivate'
 
+  #  What C++ makes a QSharedMemoryPrivate of, unasked, where a
+  #  QSharedMemoryPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSharedMemoryPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QNativeIpcKey.Type',)
+
   #  Fallback Variables
 
   #  Private Variables

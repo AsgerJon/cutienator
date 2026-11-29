@@ -39,15 +39,17 @@ class QSSGManagedRhiTexture(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'const std::unique_ptr<QRhiTexture>
-    &QSSGManagedRhiTexture::texture() const': gives a type Python has no way
-    to take yet.
+    &QSSGManagedRhiTexture::texture() const': gives
+    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
   - Qt's 'QSSGManagedRhiTexture::QSSGManagedRhiTexture(const
     std::shared_ptr<QSSGUserRenderPassManager> &manager, QRhiTexture
-    *texture, Private a2)': takes a type Python has no way to hand over yet.
+    *texture, Private a2)': names
+    'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute class
+    yet.
   - Qt's 'QSSGManagedRhiTexture::~QSSGManagedRhiTexture()': the destructor:
     Python never removes a C++ QSSGManagedRhiTexture.
-  - Qt's 'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': names
+    'QSSGManagedRhiTexture::Ptr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -168,23 +170,23 @@ class QSSGManagedRhiTexture(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def make_copy(*__, **_) -> Never:
     """
-    Qt's 'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': names
+    'QSSGManagedRhiTexture::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGManagedRhiTexture.make_copy' has no cute function yet. Qt's "
-        "'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': takes a "
-        "type Python has no way to hand over yet.")
+        "'Ptr QSSGManagedRhiTexture::make_copy(const Ptr &other)': names "
+        "'QSSGManagedRhiTexture::Ptr', which has no cute class yet.")
 
   @staticmethod
   def texture(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QRhiTexture>
-    &QSSGManagedRhiTexture::texture() const': gives a type Python has no way
-    to take yet.
+    &QSSGManagedRhiTexture::texture() const': gives
+    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGManagedRhiTexture.texture' has no cute function yet. Qt's "
         "'const std::unique_ptr<QRhiTexture> "
-        "&QSSGManagedRhiTexture::texture() const': gives a type Python has "
-        "no way to take yet.")
+        "&QSSGManagedRhiTexture::texture() const': gives "
+        "'std::unique_ptr<QRhiTexture>', which has no cute class yet.")

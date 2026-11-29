@@ -7,6 +7,7 @@ QDate binding of the Qt C++
 #  QtCore/qdatetime.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,14 +18,15 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional, Tuple
 
-  from . import QCalendar, QDateTime, QTimeZone
+  from . import QCalendar, QDataStream, QDateTime, QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCalendar = WAIT['QCalendar']
+  QDataStream = WAIT['QDataStream']
   QTimeZone = WAIT['QTimeZone']
 
 
@@ -41,26 +43,22 @@ class QDate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDate that has a ritual and that Python can call so
-  far, 32 names in all: 'isNull', 'isValid', 'year', 'month', 'day',
-  'dayOfWeek', 'dayOfYear', 'daysInMonth', 'daysInYear', 'startOfDay',
-  'endOfDay', 'toString', 'setDate', 'addDays', 'addMonths', 'addYears',
-  'daysTo', 'currentDate', 'fromString', 'isLeapYear', 'fromJulianDay',
-  'toJulianDay', 'nullJd', 'minJd', 'maxJd', 'unixEpochJd', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  far, 35 names in all: 'isNull', 'isValid', 'year', 'month', 'day',
+  'dayOfWeek', 'dayOfYear', 'daysInMonth', 'daysInYear', 'weekNumber',
+  'startOfDay', 'endOfDay', 'toString', 'setDate', 'getDate', 'addDays',
+  'addMonths', 'addYears', 'daysTo', 'currentDate', 'fromString',
+  'isLeapYear', 'fromJulianDay', 'toJulianDay', 'nullJd', 'minJd', 'maxJd',
+  'unixEpochJd', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QDate::weekNumber(int *yearNum) const': takes a number to
-    change where it is.
   - Qt's 'QString QDate::toString(QStringView format) const': takes in Python
     what 'QString QDate::toString(const QString &format) const' takes.
   - Qt's 'QString QDate::toString(QStringView format, QCalendar cal) const':
     takes in Python what 'QString QDate::toString(const QString &format,
     QCalendar cal) const' takes.
-  - Qt's 'void QDate::getDate(int *year, int *month, int *day) const': takes
-    a number to change where it is.
   - Qt's 'QDate QDate::fromString(const QString &string, Qt::DateFormat
     format)': takes in Python what 'QDate QDate::fromString(QStringView
     string, Qt::DateFormat format)' takes.
@@ -95,8 +93,6 @@ class QDate(CuteMixin, metaclass=MetaCute):
     name for.
   - Qt's 'QDate operator--(QDate &date, int a1)': an operator Python has no
     name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, QDate a1)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QDate &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'QDate::~QDate()': the destructor: Python removes its C++ QDate by
@@ -113,9 +109,6 @@ class QDate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDate back gives a copy the ritual made for Python,
     in a new cute QDate.
-  - Each name of Qt's QDate that has no cute function yet, 'getDate',
-    'weekNumber', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,6 +633,25 @@ class QDate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK5QDate10daysInYearE9QCalendar', self._valueOf(cal),
     )
+
+  def weekNumber(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QDate::weekNumber(int *yearNum) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdate.html#weekNumber
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'yearNum'.
+    """
+    #  int QDate::weekNumber(int *yearNum) const
+    yearNum = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK5QDate10weekNumberEPi', ctypes.addressof(yearNum),
+    )
+    return given, yearNum.value
 
   @overload(Qt.TimeSpec)
   @overload(Qt.TimeSpec, int)
@@ -1264,6 +1276,44 @@ class QDate(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, QDate a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdate.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, QDate a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStream5QDate',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1372,24 +1422,25 @@ class QDate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def getDate(*__, **_) -> Never:
+  def getDate(self) -> Tuple[int, int, int]:
     """
-    Qt's 'void QDate::getDate(int *year, int *month, int *day) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDate.getDate' has no cute function yet. Qt's 'void "
-        "QDate::getDate(int *year, int *month, int *day) const': takes a "
-        "number to change where it is.")
+    Calls Qt's 'void QDate::getDate(int *year, int *month, int *day) const'.
 
-  @staticmethod
-  def weekNumber(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qdate.html#getDate
+
+    Returns
+    -------
+
+    Tuple[int, int, int]
+      What Qt left in 'year', 'month' and 'day', in that order.
     """
-    Qt's 'int QDate::weekNumber(int *yearNum) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QDate.weekNumber' has no cute function yet. Qt's 'int "
-        "QDate::weekNumber(int *yearNum) const': takes a number to change "
-        "where it is.")
+    #  void QDate::getDate(int *year, int *month, int *day) const
+    year = ctypes.c_int()
+    month = ctypes.c_int()
+    day = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK5QDate7getDateEPiS0_S0_',
+        ctypes.addressof(year), ctypes.addressof(month),
+        ctypes.addressof(day),
+    )
+    return year.value, month.value, day.value

@@ -86,6 +86,12 @@ class QDomProcessingInstruction(QDomNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomProcessingInstruction'
 
+  #  What C++ makes a QDomProcessingInstruction of, unasked, where a
+  #  QDomProcessingInstruction is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QDomProcessingInstruction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomProcessingInstructionPrivate',)
+
   #  Qt's '~QDomProcessingInstruction()'. Naming it makes this a value class:
   #  Python owns every C++ QDomProcessingInstruction behind a cute one, and
   #  removes it by this ritual.

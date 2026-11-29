@@ -178,6 +178,12 @@ class QMdiSubWindow(QWidget):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMdiSubWindow'
 
+  #  What C++ makes a QMdiSubWindow of, unasked, where a QMdiSubWindow is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMdiSubWindow is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  A C++ QMdiSubWindow Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -321,7 +327,7 @@ class QMdiSubWindow(QWidget):
     return self.uglySide.call('ritual_ZNK13QMdiSubWindow8isShadedEv')
 
   @overload(SubWindowOption)
-  def testOption(self, a0: SubWindowOption) -> bool:
+  def testOption(self, option: SubWindowOption) -> bool:
     """
     Calls Qt's 'bool QMdiSubWindow::testOption(SubWindowOption a0) const'.
 
@@ -330,13 +336,13 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    a0 : SubWindowOption
+    option : SubWindowOption
       Passed on as its number.
     """
     #  bool QMdiSubWindow::testOption(SubWindowOption a0) const
     return self.uglySide.call(
         'ritual_ZNK13QMdiSubWindow10testOptionENS_15SubWindowOptionE',
-        a0.value,
+        option.value,
     )
 
   def keyboardSingleStep(self) -> int:

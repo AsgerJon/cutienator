@@ -12,6 +12,7 @@ QDateTimeParser binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,9 +23,10 @@ from ..occult import Rituals
 from . import QMetaType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QCalendar, QDate, QDateTime, QLocale, QTime, QTimeZone
+  from . import QCalendar, QDate, QDateTime, QLocale, QString, QTime
+  from . import QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,6 +35,7 @@ else:
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
   QLocale = WAIT['QLocale']
+  QString = WAIT['QString']
   QTime = WAIT['QTime']
   QTimeZone = WAIT['QTimeZone']
 
@@ -54,13 +57,14 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTimeParser that has a ritual and that Python
-  can call so far, 25 names in all: 'parse', 'fromString', 'parseFormat',
+  can call so far, 28 names in all: 'parse', 'fromString', 'parseFormat',
   'fieldInfo', 'setDefaultLocale', 'displayText', 'setCalendar',
-  'sectionMaxSize', 'sectionText', 'scanString', 'potentialValue',
-  'baseDate', 'sectionSize', 'sectionPos', 'sectionNode', 'sectionType',
-  'getDigit', 'absoluteMax', 'absoluteMin', 'skipToNextSection', 'stateName',
-  'getMinimum', 'getMaximum', 'cursorPosition', 'locale'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'sectionMaxSize', 'sectionText', 'scanString', 'findMonth', 'findDay',
+  'potentialValue', 'baseDate', 'sectionSize', 'sectionPos', 'sectionNode',
+  'sectionType', 'getDigit', 'setDigit', 'absoluteMax', 'absoluteMin',
+  'skipToNextSection', 'stateName', 'getMinimum', 'getMaximum',
+  'cursorPosition', 'locale'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +74,6 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   - Qt's 'ParsedSection QDateTimeParser::parseSection(const QDateTime
     &currentValue, int sectionIndex, int offset) const': gives a type Python
     has no way to take yet.
-  - Qt's 'int QDateTimeParser::findMonth(QStringView str, int monthstart, int
-    sectionIndex, int year, QString *monthName, int *used) const': takes a
-    number to change where it is.
-  - Qt's 'int QDateTimeParser::findDay(QStringView str, int intDaystart, int
-    sectionIndex, QString *dayName, int *used) const': takes a number to
-    change where it is.
   - Qt's 'ParsedSection QDateTimeParser::findUtcOffset(QStringView str, int
     mode) const': gives a type Python has no way to take yet.
   - Qt's 'ParsedSection QDateTimeParser::findTimeZoneName(QStringView str,
@@ -85,7 +83,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     QDateTime &when, int maxVal, int minVal, int mode) const': gives a type
     Python has no way to take yet.
   - Qt's 'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int
-    *used) const': takes a type Python has no way to hand over yet.
+    *used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose class
+    cannot be named here.
   - Qt's 'bool QDateTimeParser::potentialValue(const QString &str, int min,
     int max, int index, const QDateTime &currentValue, int insert) const':
     takes in Python what 'bool QDateTimeParser::potentialValue(QStringView
@@ -93,8 +92,6 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     insert) const' takes.
   - Qt's 'QString QDateTimeParser::getAmPmText(AmPm ap, Case cs) const':
     names the enum 'QDateTimeParser::Case', whose class cannot be named here.
-  - Qt's 'bool QDateTimeParser::setDigit(QDateTime &t, int index, int newval)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'bool QDateTimeParser::skipToNextSection(int section, const
     QDateTime &current, const QString &sectionText) const': takes in Python
     what 'bool QDateTimeParser::skipToNextSection(int section, const
@@ -113,9 +110,9 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QDateTimeParser back gives a copy the ritual made for
     Python, in a new cute QDateTimeParser.
   - Each name of Qt's QDateTimeParser that has no cute function yet,
-    'findAmPm', 'findDay', 'findMonth', 'findTimeZone', 'findTimeZoneName',
-    'findUtcOffset', 'getAmPmText', 'parseSection', 'setDigit', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'findAmPm', 'findTimeZone', 'findTimeZoneName', 'findUtcOffset',
+    'getAmPmText', 'parseSection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDateTimeParser, each a class in here as in
@@ -869,6 +866,109 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     )
     return QDateTimeParser.StateNode._cuteOwning(address)
 
+  @overload(str, int, int, int)
+  @overload(str, int, int, int, QString)
+  @overload(str, int, int, int, NoneType)
+  def findMonth(
+      self,
+      str: str,
+      monthstart: int,
+      sectionIndex: int,
+      year: int,
+      monthName: Optional[QString] = None,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QDateTimeParser::findMonth(QStringView str, int
+    monthstart, int sectionIndex, int year, QString *monthName, int *used)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#findMonth
+
+    Parameters
+    ----------
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    monthstart : int
+      Passed on as it is.
+
+    sectionIndex : int
+      Passed on as it is.
+
+    year : int
+      Passed on as it is.
+
+    monthName : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'used'.
+    """
+    #  int QDateTimeParser::findMonth(QStringView str, int monthstart, int
+    #      sectionIndex, int year, QString *monthName, int *used) const
+    used = ctypes.c_int()
+    given = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser9findMonthE11QStringViewiiiP7QStringPi',
+        str, monthstart, sectionIndex, year, self._addressOf(monthName),
+        ctypes.addressof(used),
+    )
+    return given, used.value
+
+  @overload(str, int, int)
+  @overload(str, int, int, QString)
+  @overload(str, int, int, NoneType)
+  def findDay(
+      self,
+      str: str,
+      intDaystart: int,
+      sectionIndex: int,
+      dayName: Optional[QString] = None,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QDateTimeParser::findDay(QStringView str, int
+    intDaystart, int sectionIndex, QString *dayName, int *used) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#findDay
+
+    Parameters
+    ----------
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    intDaystart : int
+      Passed on as it is.
+
+    sectionIndex : int
+      Passed on as it is.
+
+    dayName : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'used'.
+    """
+    #  int QDateTimeParser::findDay(QStringView str, int intDaystart, int
+    #      sectionIndex, QString *dayName, int *used) const
+    used = ctypes.c_int()
+    given = self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser7findDayE11QStringViewiiP7QStringPi',
+        str, intDaystart, sectionIndex, self._addressOf(dayName),
+        ctypes.addressof(used),
+    )
+    return given, used.value
+
   @overload(str, int, int, int, QDateTime, int)
   def potentialValue(
       self,
@@ -1339,6 +1439,35 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
         self._valueOf(calendar),
     )
 
+  @overload(QDateTime, int, int)
+  def setDigit(self, t: QDateTime, index: int, newval: int) -> bool:
+    """
+    Calls Qt's 'bool QDateTimeParser::setDigit(QDateTime &t, int index, int
+    newval) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeparser.html#setDigit
+
+    Parameters
+    ----------
+
+    t : QDateTime
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    index : int
+      Passed on as it is.
+
+    newval : int
+      Passed on as it is.
+    """
+    #  bool QDateTimeParser::setDigit(QDateTime &t, int index, int newval)
+    #      const
+    return self._callAs(
+        'QDateTimeParser',
+        'ritual_ZNK15QDateTimeParser8setDigitER9QDateTimeii',
+        self._addressOf(t), index, newval,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1435,38 +1564,14 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   def findAmPm(*__, **_) -> Never:
     """
     Qt's 'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int
-    *used) const': takes a type Python has no way to hand over yet.
+    *used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose class
+    cannot be named here.
     """
     raise NotImplementedError(
         "'QDateTimeParser.findAmPm' has no cute function yet. Qt's "
         "'AmPmFinder QDateTimeParser::findAmPm(QString &str, int index, int "
-        "*used) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def findDay(*__, **_) -> Never:
-    """
-    Qt's 'int QDateTimeParser::findDay(QStringView str, int intDaystart, int
-    sectionIndex, QString *dayName, int *used) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findDay' has no cute function yet. Qt's 'int "
-        "QDateTimeParser::findDay(QStringView str, int intDaystart, int "
-        "sectionIndex, QString *dayName, int *used) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def findMonth(*__, **_) -> Never:
-    """
-    Qt's 'int QDateTimeParser::findMonth(QStringView str, int monthstart, int
-    sectionIndex, int year, QString *monthName, int *used) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.findMonth' has no cute function yet. Qt's 'int "
-        "QDateTimeParser::findMonth(QStringView str, int monthstart, int "
-        "sectionIndex, int year, QString *monthName, int *used) const': "
-        "takes a number to change where it is.")
+        "*used) const': gives the enum 'QDateTimeParser::AmPmFinder', whose "
+        "class cannot be named here.")
 
   @staticmethod
   def findTimeZone(*__, **_) -> Never:
@@ -1529,14 +1634,3 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
         "'ParsedSection QDateTimeParser::parseSection(const QDateTime "
         "&currentValue, int sectionIndex, int offset) const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def setDigit(*__, **_) -> Never:
-    """
-    Qt's 'bool QDateTimeParser::setDigit(QDateTime &t, int index, int newval)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDateTimeParser.setDigit' has no cute function yet. Qt's 'bool "
-        "QDateTimeParser::setDigit(QDateTime &t, int index, int newval) "
-        "const': takes a type Python has no way to hand over yet.")

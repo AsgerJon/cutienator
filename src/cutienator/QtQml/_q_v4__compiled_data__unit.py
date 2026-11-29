@@ -12,6 +12,7 @@ QV4::CompiledData::Unit binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDateTime, QString
 else:
@@ -48,10 +49,10 @@ class Unit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Unit that has a ritual and that
-  Python can call so far, 17 names in all: 'qmlUnit', 'isSingleton',
+  Python can call so far, 18 names in all: 'qmlUnit', 'isSingleton',
   'isListPropertyAssignReplace', 'isListPropertyAssignReplaceIfNotDefault',
   'stringAtInternal', 'functionAt', 'classAt', 'templateObjectAt', 'blockAt',
-  'lookupTable', 'regexpAt', 'translations', 'importEntryTable',
+  'lookupTable', 'regexpAt', 'jsClassAt', 'translations', 'importEntryTable',
   'localExportEntryTable', 'indirectExportEntryTable',
   'starExportEntryTable', 'verifyHeader'. None can be made from Python: one
   comes out of a function of another class that gives one back.
@@ -77,8 +78,6 @@ class Unit(CuteMixin, metaclass=MetaCute):
   - Qt's 'const quint64_le *QV4::CompiledData::Unit::constants() const':
     gives 'QSpecialInteger<QLittleEndianStorageType<unsigned long long>>',
     which has no cute class yet.
-  - Qt's 'const JSClassMember *QV4::CompiledData::Unit::jsClassAt(int idx,
-    int *nMembers) const': takes a number to change where it is.
   - Qt's 'const quint32_le
     *QV4::CompiledData::Unit::translationContextIndex() const': gives
     'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which has no
@@ -106,9 +105,9 @@ class Unit(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QV4::CompiledData::Unit.
   - Each name of Qt's QV4::CompiledData::Unit that has no cute function yet,
     'blockOffsetTable', 'classOffsetTable', 'constants',
-    'functionOffsetTable', 'jsClassAt', 'moduleRequestTable',
-    'templateObjectOffsetTable', 'translationContextIndex', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'functionOffsetTable', 'moduleRequestTable', 'templateObjectOffsetTable',
+    'translationContextIndex', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,6 +388,41 @@ class Unit(CuteMixin, metaclass=MetaCute):
     )
     return QV4.CompiledData.RegExp._cuteAt(address)
 
+  @overload(int)
+  def jsClassAt(
+      self,
+      idx: int,
+  ) -> Tuple[Optional[QV4.CompiledData.JSClassMember], int]:
+    """
+    Calls Qt's 'const JSClassMember *QV4::CompiledData::Unit::jsClassAt(int
+    idx, int *nMembers) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-unit.html#jsClassAt
+
+    Parameters
+    ----------
+
+    idx : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QV4.CompiledData.JSClassMember], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'nMembers'.
+    """
+    #  const JSClassMember *QV4::CompiledData::Unit::jsClassAt(int idx, int
+    #      *nMembers) const
+    nMembers = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK3QV412CompiledData4Unit9jsClassAtEiPi',
+        idx, ctypes.addressof(nMembers),
+    )
+    given = QV4.CompiledData.JSClassMember._cuteAt(address)
+    return given, nMembers.value
+
   def translations(self) -> Optional[QV4.CompiledData.TranslationData]:
     """
     Calls Qt's 'const TranslationData
@@ -622,17 +656,6 @@ class Unit(CuteMixin, metaclass=MetaCute):
         "*QV4::CompiledData::Unit::functionOffsetTable() const': gives "
         "'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def jsClassAt(*__, **_) -> Never:
-    """
-    Qt's 'const JSClassMember *QV4::CompiledData::Unit::jsClassAt(int idx,
-    int *nMembers) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.CompiledData.Unit.jsClassAt' has no cute function yet. Qt's "
-        "'const JSClassMember *QV4::CompiledData::Unit::jsClassAt(int idx, "
-        "int *nMembers) const': takes a number to change where it is.")
 
   @staticmethod
   def moduleRequestTable(*__, **_) -> Never:

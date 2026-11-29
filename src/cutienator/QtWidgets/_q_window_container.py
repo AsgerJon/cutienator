@@ -448,7 +448,7 @@ class QWindowContainer(QWidget):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], ev: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], ev: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWindowContainer::eventFilter(QObject *a0, QEvent *ev)'.
 
@@ -457,7 +457,7 @@ class QWindowContainer(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -471,5 +471,5 @@ class QWindowContainer(QWidget):
       ritual = (
           'ritual_own_ZN16QWindowContainer11eventFilterEP7QObjectP6QEvent')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(ev),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(ev),
     )

@@ -327,7 +327,7 @@ class QWebEngineNewWindowRequest(QObject):
 
   @overload(QWebEnginePage)
   @overload(NoneType)
-  def openIn(self, a0: Optional[QWebEnginePage]) -> None:
+  def openIn(self, page: Optional[QWebEnginePage]) -> None:
     """
     Calls Qt's 'void QWebEngineNewWindowRequest::openIn(QWebEnginePage *a0)'.
 
@@ -337,12 +337,12 @@ class QWebEngineNewWindowRequest(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QWebEnginePage]
+    page : Optional[QWebEnginePage]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWebEngineNewWindowRequest::openIn(QWebEnginePage *a0)
     self.uglySide.call(
         'ritual_ZN26QWebEngineNewWindowRequest6openInEP14QWebEnginePage',
-        self._addressOf(a0),
+        self._addressOf(page),
     )

@@ -7,6 +7,7 @@ QQmlExpression binding of the Qt C++
 #  QtQml/qqmlexpression.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,9 +17,9 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QVariant
   from . import QQmlContext, QQmlEngine, QQmlError, QQmlExpressionPrivate
   from . import QQmlScriptString
 else:
@@ -26,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlContext = WAIT['QQmlContext']
+  QQmlExpressionPrivate = WAIT['QQmlExpressionPrivate']
   QQmlScriptString = WAIT['QQmlScriptString']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,12 +47,12 @@ class QQmlExpression(QObject):
   -----------
 
   Every function of Qt's QQmlExpression that has a ritual and that Python can
-  call so far, 18 names in all: 'metaObject', 'tr', 'engine', 'context',
+  call so far, 19 names in all: 'metaObject', 'tr', 'engine', 'context',
   'expression', 'setExpression', 'notifyOnValueChanged',
   'setNotifyOnValueChanged', 'sourceFile', 'lineNumber', 'columnNumber',
   'setSourceLocation', 'scopeObject', 'hasError', 'clearError', 'error',
-  'valueChanged', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'evaluate', 'valueChanged', 'd_func'. It can be made from Python, in 4
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +63,6 @@ class QQmlExpression(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlExpression::~QQmlExpression()': the destructor: Python never
     removes a C++ QQmlExpression.
-  - Qt's 'QVariant QQmlExpression::evaluate(bool *valueIsUndefined)': takes a
-    number to change where it is.
-  - Qt's 'QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQmlExpressionPrivate *QQmlExpression::d_func() const': takes
     in Python what 'QQmlExpressionPrivate *QQmlExpression::d_func()' takes.
 
@@ -87,9 +85,6 @@ class QQmlExpression(QObject):
   - Qt tells when it has removed the C++ QQmlExpression. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlExpression that has no cute function yet,
-    'evaluate', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,7 +321,7 @@ class QQmlExpression(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setExpression(self, a0: str) -> None:
+  def setExpression(self, expression: str) -> None:
     """
     Calls Qt's 'void QQmlExpression::setExpression(const QString &a0)'.
 
@@ -335,16 +330,16 @@ class QQmlExpression(QObject):
     Parameters
     ----------
 
-    a0 : str
+    expression : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlExpression::setExpression(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN14QQmlExpression13setExpressionERK7QString', a0,
+        'ritual_ZN14QQmlExpression13setExpressionERK7QString', expression,
     )
 
   @overload(bool)
-  def setNotifyOnValueChanged(self, a0: bool) -> None:
+  def setNotifyOnValueChanged(self, notifyOnChange: bool) -> None:
     """
     Calls Qt's 'void QQmlExpression::setNotifyOnValueChanged(bool a0)'.
 
@@ -354,12 +349,13 @@ class QQmlExpression(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    notifyOnChange : bool
       Passed on as it is.
     """
     #  void QQmlExpression::setNotifyOnValueChanged(bool a0)
     self.uglySide.call(
-        'ritual_ZN14QQmlExpression23setNotifyOnValueChangedEb', a0,
+        'ritual_ZN14QQmlExpression23setNotifyOnValueChangedEb',
+        notifyOnChange,
     )
 
   @overload(str, int)
@@ -438,7 +434,7 @@ class QQmlExpression(QObject):
       a0: Optional[QQmlContext],
       a1: Optional[QObject],
       a2: str,
-      a3: Optional[QObject] = None,
+      parent: Optional[QObject] = None,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -461,7 +457,7 @@ class QQmlExpression(QObject):
     a2 : str
       Passed on as it is: a QString is made of it for the call.
 
-    a3 : Optional[QObject]
+    parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
@@ -470,7 +466,7 @@ class QQmlExpression(QObject):
     self._noteCreation(QQmlExpression, lambda: Rituals.call(
         'ritual_ZN14QQmlExpressionC1EP11QQmlContextP7QObjectRK7QStringS3_',
         self._addressOf(a0), self._addressOf(a1, 'QObject'), a2,
-        self._addressOf(a3, 'QObject'),
+        self._addressOf(parent, 'QObject'),
     ))
 
   @overload(QQmlScriptString)
@@ -493,7 +489,7 @@ class QQmlExpression(QObject):
       a0: QQmlScriptString,
       a1: Optional[QQmlContext] = None,
       a2: Optional[QObject] = None,
-      a3: Optional[QObject] = None,
+      parent: Optional[QObject] = None,
   ) -> None:
     """
     Notes what was given, for Qt's 'QQmlExpression::QQmlExpression(const
@@ -517,7 +513,7 @@ class QQmlExpression(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
 
-    a3 : Optional[QObject]
+    parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
@@ -527,7 +523,39 @@ class QQmlExpression(QObject):
         'ritual_ZN14QQmlExpressionC1ERK16QQmlScriptStringP11QQmlContextP7QO'
         'bjectS6_',
         self._valueOf(a0), self._addressOf(a1), self._addressOf(a2,
-        'QObject'), self._addressOf(a3, 'QObject'),
+        'QObject'), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQmlExpressionPrivate, QObject)
+  @overload(QQmlExpressionPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQmlExpressionPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#QQmlExpression
+
+    Parameters
+    ----------
+
+    dd : QQmlExpressionPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQmlExpression::QQmlExpression(QQmlExpressionPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QQmlExpression, lambda: Rituals.call(
+        'ritual_ZN14QQmlExpressionC1ER21QQmlExpressionPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,6 +587,29 @@ class QQmlExpression(QObject):
     #  void QQmlExpression::clearError()
     self.uglySide.call('ritual_ZN14QQmlExpression10clearErrorEv')
 
+  def evaluate(self) -> Tuple[QVariant, bool]:
+    """
+    Calls Qt's 'QVariant QQmlExpression::evaluate(bool *valueIsUndefined)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlexpression.html#evaluate
+
+    Returns
+    -------
+
+    Tuple[QVariant, bool]
+      A new cute QVariant around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'valueIsUndefined'.
+    """
+    #  QVariant QQmlExpression::evaluate(bool *valueIsUndefined)
+    valueIsUndefined = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN14QQmlExpression8evaluateEPb',
+        ctypes.addressof(valueIsUndefined),
+    )
+    from ..QtCore import QVariant
+    given = QVariant._cuteOwning(address)
+    return given, valueIsUndefined.value
+
   def valueChanged(self) -> None:
     """
     Calls Qt's 'void QQmlExpression::valueChanged()'.
@@ -585,14 +636,3 @@ class QQmlExpression(QObject):
     address = self.uglySide.call('ritual_ZN14QQmlExpression6d_funcEv')
     from . import QQmlExpressionPrivate
     return QQmlExpressionPrivate._cuteAt(address)
-
-  @staticmethod
-  def evaluate(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQmlExpression::evaluate(bool *valueIsUndefined)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlExpression.evaluate' has no cute function yet. Qt's 'QVariant "
-        "QQmlExpression::evaluate(bool *valueIsUndefined)': takes a number "
-        "to change where it is.")

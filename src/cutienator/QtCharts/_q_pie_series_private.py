@@ -24,7 +24,7 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QLegend, QLegendMarker, QPieSeries
 else:
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   ChartTheme = WAIT['ChartTheme']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
   QPieSeries = WAIT['QtCharts:QPieSeries']
@@ -53,15 +54,15 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QPieSeriesPrivate that has a ritual and that Python
-  can call so far, 25 names in all: 'metaObject', 'tr', 'initializeDomain',
-  'initializeAxes', 'initializeGraphics', 'initializeTheme',
-  'createLegendMarkers', 'defaultAxisType', 'createDefaultAxis',
-  'updateDerivativeData', 'setSizes', 'fromSeries', 'calculatedDataChanged',
-  'pieSizeChanged', 'pieStartAngleChanged', 'pieEndAngleChanged',
-  'horizontalPositionChanged', 'verticalPositionChanged',
-  'sliceValueChanged', 'sliceClicked', 'sliceHovered', 'slicePressed',
-  'sliceReleased', 'sliceDoubleClicked', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 26 names in all: 'metaObject', 'tr', 'initializeDomain',
+  'initializeAxes', 'initializeGraphics', 'initializeAnimations',
+  'initializeTheme', 'createLegendMarkers', 'defaultAxisType',
+  'createDefaultAxis', 'updateDerivativeData', 'setSizes', 'fromSeries',
+  'calculatedDataChanged', 'pieSizeChanged', 'pieStartAngleChanged',
+  'pieEndAngleChanged', 'horizontalPositionChanged',
+  'verticalPositionChanged', 'sliceValueChanged', 'sliceClicked',
+  'sliceHovered', 'slicePressed', 'sliceReleased', 'sliceDoubleClicked',
+  'q_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,10 +73,6 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSeriesPrivate::~QPieSeriesPrivate()': the destructor: Python
     never removes a C++ QPieSeriesPrivate.
-  - Qt's 'void
-    QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions options,
-    int duration, QEasingCurve &curve)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'const QPieSeries *QPieSeriesPrivate::q_func() const': takes in
     Python what 'QPieSeries *QPieSeriesPrivate::q_func()' takes.
 
@@ -187,6 +184,12 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPieSeriesPrivate'
+
+  #  What C++ makes a QPieSeriesPrivate of, unasked, where a
+  #  QPieSeriesPrivate is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QPieSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPieSeries',)
 
   #  A C++ QPieSeriesPrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -435,6 +438,42 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
           'ritual_own_ZN17QPieSeriesPrivate18initializeGraphicsEP13QGraphic'
           'sItem')
     self.uglySide.call(ritual, self._addressOf(parent, 'QGraphicsItem'))
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions options,
+    int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpieseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPieSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    #      options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN6QChar'
+        't15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(int, ChartTheme)
   @overload(int, NoneType)

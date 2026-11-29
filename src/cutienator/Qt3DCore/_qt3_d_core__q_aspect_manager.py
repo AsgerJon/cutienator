@@ -70,17 +70,18 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
   - Qt's 'Qt3DCore::QAspectManager::~QAspectManager()': the destructor:
     Python never removes a C++ Qt3DCore::QAspectManager.
   - Qt's 'void Qt3DCore::QAspectManager::setRootEntity(Qt3DCore::QEntity
-    *root, const QList<QNode *> &nodes)': takes a type Python has no way to
-    hand over yet.
+    *root, const QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>',
+    which has no cute class yet.
   - Qt's 'void Qt3DCore::QAspectManager::addNodes(const QList<QNode *>
-    &nodes)': takes a type Python has no way to hand over yet.
+    &nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute class yet.
   - Qt's 'void Qt3DCore::QAspectManager::removeNodes(const QList<QNode *>
-    &nodes)': takes a type Python has no way to hand over yet.
+    &nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute class yet.
   - Qt's 'const QList<QAbstractAspect *> &Qt3DCore::QAspectManager::aspects()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<Qt3DCore::QAbstractAspect *>', which has no cute
+    class yet.
   - Qt's 'QList<QNode *> Qt3DCore::QAspectManager::lookupNodes(const
-    QList<QNodeId> &ids) const': takes a type Python has no way to hand over
-    yet.
+    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -708,46 +709,49 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
   def addNodes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAspectManager::addNodes(const QList<QNode *>
-    &nodes)': takes a type Python has no way to hand over yet.
+    &nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectManager.addNodes' has no cute function yet. Qt's "
         "'void Qt3DCore::QAspectManager::addNodes(const QList<QNode *> "
-        "&nodes)': takes a type Python has no way to hand over yet.")
+        "&nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def aspects(*__, **_) -> Never:
     """
     Qt's 'const QList<QAbstractAspect *> &Qt3DCore::QAspectManager::aspects()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<Qt3DCore::QAbstractAspect *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectManager.aspects' has no cute function yet. Qt's "
         "'const QList<QAbstractAspect *> "
-        "&Qt3DCore::QAspectManager::aspects() const': gives a type Python "
-        "has no way to take yet.")
+        "&Qt3DCore::QAspectManager::aspects() const': gives "
+        "'QList<Qt3DCore::QAbstractAspect *>', which has no cute class yet.")
 
   @staticmethod
   def removeNodes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAspectManager::removeNodes(const QList<QNode *>
-    &nodes)': takes a type Python has no way to hand over yet.
+    &nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectManager.removeNodes' has no cute function yet. "
         "Qt's 'void Qt3DCore::QAspectManager::removeNodes(const QList<QNode "
-        "*> &nodes)': takes a type Python has no way to hand over yet.")
+        "*> &nodes)': names 'QList<Qt3DCore::QNode *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setRootEntity(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAspectManager::setRootEntity(Qt3DCore::QEntity
-    *root, const QList<QNode *> &nodes)': takes a type Python has no way to
-    hand over yet.
+    *root, const QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectManager.setRootEntity' has no cute function yet. "
         "Qt's 'void "
         "Qt3DCore::QAspectManager::setRootEntity(Qt3DCore::QEntity *root, "
-        "const QList<QNode *> &nodes)': takes a type Python has no way to "
-        "hand over yet.")
+        "const QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', "
+        "which has no cute class yet.")

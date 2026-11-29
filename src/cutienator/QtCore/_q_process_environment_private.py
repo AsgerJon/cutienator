@@ -126,6 +126,13 @@ class QProcessEnvironmentPrivate(QSharedData):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QProcessEnvironmentPrivate::MutexLocker'
 
+    #  What C++ makes a QProcessEnvironmentPrivate::MutexLocker of, unasked,
+    #  where a QProcessEnvironmentPrivate::MutexLocker is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QProcessEnvironmentPrivate::MutexLocker is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QProcessEnvironmentPrivate',)
+
     #  Fallback Variables
 
     #  Private Variables

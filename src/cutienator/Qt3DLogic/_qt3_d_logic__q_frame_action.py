@@ -40,7 +40,7 @@ class QFrameAction(Qt3DCore.QComponent):
 
   Every function of Qt's Qt3DLogic::QFrameAction that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'triggered',
-  'd_func', 'onTriggered'. It can be made from Python, in 1 way; see
+  'd_func', 'onTriggered'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -52,8 +52,6 @@ class QFrameAction(Qt3DCore.QComponent):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DLogic::QFrameAction::~QFrameAction()': the destructor: Python
     never removes a C++ Qt3DLogic::QFrameAction.
-  - Qt's 'Qt3DLogic::QFrameAction::QFrameAction(QFrameActionPrivate &dd,
-    QNode *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QFrameActionPrivate *Qt3DLogic::QFrameAction::d_func()
     const': takes in Python what 'QFrameActionPrivate
     *Qt3DLogic::QFrameAction::d_func()' takes.
@@ -135,6 +133,12 @@ class QFrameAction(Qt3DCore.QComponent):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DLogic::QFrameAction'
 
+  #  What C++ makes a Qt3DLogic::QFrameAction of, unasked, where a
+  #  Qt3DLogic::QFrameAction is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  Qt3DLogic::QFrameAction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DLogic.QFrameActionPrivate',)
+
   #  A C++ Qt3DLogic::QFrameAction Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -213,6 +217,41 @@ class QFrameAction(Qt3DCore.QComponent):
     self._noteCreation(QFrameAction, lambda: Rituals.call(
         'ritual_ZN9Qt3DLogic12QFrameActionC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'])
+  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DLogic.QFrameActionPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DLogic.QFrameActionPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DLogic::QFrameAction::QFrameAction(QFrameActionPrivate &dd, QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dlogic-qframeaction.html#QFrameAction
+
+    Parameters
+    ----------
+
+    dd : Qt3DLogic.QFrameActionPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DLogic::QFrameAction::QFrameAction(QFrameActionPrivate &dd, QNode
+    #      *parent)
+    self._noteCreation(QFrameAction, lambda: Rituals.call(
+        'ritual_ZN9Qt3DLogic12QFrameActionC1ERNS_19QFrameActionPrivateEPN8Q'
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

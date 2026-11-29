@@ -18,13 +18,18 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QDBusArgument, QDBusDemarshaller, QDBusMarshaller
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDBusArgument = WAIT['QDBusArgument']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,17 +45,15 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusArgumentPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'checkRead', 'marshaller',
-  'demarshaller', 'create'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 5 names in all: 'checkRead', 'marshaller',
+  'demarshaller', 'create', 'd'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDBusArgumentPrivate::~QDBusArgumentPrivate()': the destructor:
     Python never removes a C++ QDBusArgumentPrivate.
-  - Qt's 'QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -74,9 +77,8 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QDBusArgumentPrivate.
   - Each name of Qt's QDBusArgumentPrivate that has no cute function yet,
-    '__init__', 'checkReadAndDetach', 'checkWrite', 'createSignature', 'd',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'checkReadAndDetach', 'checkWrite', 'createSignature', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDBusArgumentPrivate, each a class in here as
@@ -150,6 +152,36 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QDBusArgument
     return QDBusArgument._cuteOwning(address)
+
+  @staticmethod
+  @overload(QDBusArgument)
+  def d(q: QDBusArgument) -> Optional[QDBusArgumentPrivate]:
+    """
+    Calls Qt's 'QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument
+    &q)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusargumentprivate.html#d
+
+    Parameters
+    ----------
+
+    q : QDBusArgument
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDBusArgumentPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)
+    address = Rituals.call(
+        'ritual_ZN20QDBusArgumentPrivate1dER13QDBusArgument',
+        CuteMixin._addressOf(q),
+    )
+    return QDBusArgumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,14 +335,3 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
         "type)': leans on 'qdbus_loadLibDBus()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def d(*__, **_) -> Never:
-    """
-    Qt's 'QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusArgumentPrivate.d' has no cute function yet. Qt's "
-        "'QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)': "
-        "takes a type Python has no way to hand over yet.")

@@ -59,12 +59,15 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     *node, const VersionType version,
     QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms,
     QSSGGlobalRenderNodeData::InstanceTransformStore &instanceTransforms)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute
+    class yet.
   - Qt's 'bool
     QSSGRenderDataHelpers::updateGlobalNodeDataIndexed(QSSGRenderNode *node,
     const VersionType version, QSSGGlobalRenderNodeData::GlobalTransformStore
     &globalTransforms, QSSGGlobalRenderNodeData::GlobalOpacityStore
-    &globalOpacities)': takes a type Python has no way to hand over yet.
+    &globalOpacities)': names
+    'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute class
+    yet.
   - Qt's 'QSSGRenderDataHelpers::~QSSGRenderDataHelpers()': the destructor:
     Python removes its C++ QSSGRenderDataHelpers by it, and has no other use
     for it.
@@ -265,7 +268,8 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     *node, const VersionType version,
     QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms,
     QSSGGlobalRenderNodeData::InstanceTransformStore &instanceTransforms)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderDataHelpers.calcInstanceTransforms' has no cute "
@@ -274,8 +278,9 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
         "*node, const VersionType version, "
         "QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms, "
         "QSSGGlobalRenderNodeData::InstanceTransformStore "
-        "&instanceTransforms)': takes a type Python has no way to hand over "
-        "yet.")
+        "&instanceTransforms)': names "
+        "'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no "
+        "cute class yet.")
 
   @staticmethod
   def updateGlobalNodeDataIndexed(*__, **_) -> Never:
@@ -284,7 +289,9 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
     QSSGRenderDataHelpers::updateGlobalNodeDataIndexed(QSSGRenderNode *node,
     const VersionType version, QSSGGlobalRenderNodeData::GlobalTransformStore
     &globalTransforms, QSSGGlobalRenderNodeData::GlobalOpacityStore
-    &globalOpacities)': takes a type Python has no way to hand over yet.
+    &globalOpacities)': names
+    'QSSGGlobalRenderNodeData::GlobalTransformStore', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderDataHelpers.updateGlobalNodeDataIndexed' has no cute "
@@ -293,4 +300,5 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
         "*node, const VersionType version, "
         "QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms, "
         "QSSGGlobalRenderNodeData::GlobalOpacityStore &globalOpacities)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QSSGGlobalRenderNodeData::GlobalTransformStore', which has "
+        "no cute class yet.")

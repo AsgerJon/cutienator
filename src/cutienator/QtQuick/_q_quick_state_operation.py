@@ -23,12 +23,13 @@ from ..QtCore import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QObjectPrivate
   from . import QQuickState, QQuickStateAction, QQuickStateOperationPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QObjectPrivate = WAIT['QObjectPrivate']
   QQuickState = WAIT['QQuickState']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,7 +50,7 @@ class QQuickStateOperation(QObject):
 
   Every function of Qt's QQuickStateOperation that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'actions',
-  'state', 'setState', 'd_func'. It can be made from Python, in 1 way; see
+  'state', 'setState', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,8 +62,6 @@ class QQuickStateOperation(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickStateOperation::qt_qmlMarker_anonymous()': one of Qt's
     own inner workings.
-  - Qt's 'QQuickStateOperation::QQuickStateOperation(QObjectPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickStateOperationPrivate *QQuickStateOperation::d_func()
     const': takes in Python what 'QQuickStateOperationPrivate
     *QQuickStateOperation::d_func()' takes.
@@ -142,6 +141,12 @@ class QQuickStateOperation(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickStateOperation'
+
+  #  What C++ makes a QQuickStateOperation of, unasked, where a
+  #  QQuickStateOperation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickStateOperation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QObjectPrivate',)
 
   #  The functions Qt calls itself that QQuickStateOperation is the first to
   #  declare and that cannot be handed to Python yet, each as Qt declares it.
@@ -264,6 +269,41 @@ class QQuickStateOperation(QObject):
     self._noteCreation(QQuickStateOperation, lambda: Rituals.call(
         'ritual_ZN20QQuickStateOperationC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickStateOperation::QQuickStateOperation(QObjectPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickstateoperation.html#QQuickStateOperation
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickStateOperation::QQuickStateOperation(QObjectPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QQuickStateOperation, lambda: Rituals.call(
+        'ritual_ZN20QQuickStateOperationC1ER14QObjectPrivateP7QObject',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

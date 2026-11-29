@@ -20,11 +20,12 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QHash, QList, QObject
+from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDir, QJsonObject, QMetaObject, QString
+  from ..QtCore import QDir, QJsonObject, QMetaObject, QString, QUrl
   from . import QSSGAssetImporterPluginInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -33,6 +34,7 @@ else:
   QDir = WAIT['QDir']
   QJsonObject = WAIT['QJsonObject']
   QString = WAIT['QString']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -64,12 +66,6 @@ class QSSGAssetImportManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSSGAssetImportManager::~QSSGAssetImportManager()': the destructor:
     Python never removes a C++ QSSGAssetImportManager.
-  - Qt's 'ImportState QSSGAssetImportManager::importFile(const QUrl &url,
-    QSSGSceneDesc::Scene &scene, QString *error)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'ImportState QSSGAssetImportManager::importFile(const QUrl &url,
-    QSSGSceneDesc::Scene &scene, const QJsonObject &options, QString
-    *error)': takes a type Python has no way to hand over yet.
   - Qt's 'QHash<QString, QStringList>
     QSSGAssetImportManager::getSupportedExtensions() const': gives a type
     Python has no way to take yet.
@@ -410,6 +406,110 @@ class QSSGAssetImportManager(QObject):
         'ritual_ZN22QSSGAssetImportManager10importFileERK7QStringRK4QDirRK1'
         '1QJsonObjectPS0_',
         filename, self._valueOf(outputPath), self._valueOf(options),
+        self._addressOf(error),
+    ))
+
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'])
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'], QString)
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'], NoneType)
+  def importFile(
+      self,
+      url: QUrl,
+      scene: QSSGSceneDesc.Scene,
+      error: Optional[QString] = None,
+  ) -> ImportState:
+    """
+    Calls Qt's 'ImportState QSSGAssetImportManager::importFile(const QUrl
+    &url, QSSGSceneDesc::Scene &scene, QString *error)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgassetimportmanager.html#importFile
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    scene : QSSGSceneDesc.Scene
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    error : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    ImportState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ImportState(number)'
+      gives.
+    """
+    #  ImportState QSSGAssetImportManager::importFile(const QUrl &url,
+    #      QSSGSceneDesc::Scene &scene, QString *error)
+    return QSSGAssetImportManager.ImportState(self.uglySide.call(
+        'ritual_ZN22QSSGAssetImportManager10importFileERK4QUrlRN13QSSGScene'
+        'Desc5SceneEP7QString',
+        self._valueOf(url), self._addressOf(scene), self._addressOf(error),
+    ))
+
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'], QJsonObject)
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'], QJsonObject, QString)
+  @overload(QUrl, WAIT['QSSGSceneDesc.Scene'], QJsonObject, NoneType)
+  def importFile(
+      self,
+      url: QUrl,
+      scene: QSSGSceneDesc.Scene,
+      options: Optional[QJsonObject] = None,
+      error: Optional[QString] = None,
+  ) -> ImportState:
+    """
+    Calls Qt's 'ImportState QSSGAssetImportManager::importFile(const QUrl
+    &url, QSSGSceneDesc::Scene &scene, const QJsonObject &options, QString
+    *error)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgassetimportmanager.html#importFile
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    scene : QSSGSceneDesc.Scene
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    options : Optional[QJsonObject]
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own. May be left out, as in Qt: a new 'QJsonObject()' is then
+      passed on.
+
+    error : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    ImportState
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'ImportState(number)'
+      gives.
+    """
+    #  ImportState QSSGAssetImportManager::importFile(const QUrl &url,
+    #      QSSGSceneDesc::Scene &scene, const QJsonObject &options, QString
+    #      *error)
+    if options is None:
+      from ..QtCore import QJsonObject
+      options = QJsonObject()
+    return QSSGAssetImportManager.ImportState(self.uglySide.call(
+        'ritual_ZN22QSSGAssetImportManager10importFileERK4QUrlRN13QSSGScene'
+        'Desc5SceneERK11QJsonObjectP7QString',
+        self._valueOf(url), self._addressOf(scene), self._valueOf(options),
         self._addressOf(error),
     ))
 

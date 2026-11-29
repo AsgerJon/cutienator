@@ -7,6 +7,7 @@ QPicture binding of the Qt C++
 #  QtGui/qpicture.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,14 +20,16 @@ from . import QPaintDevice
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QIODevice, QRect
+  from ..QtCore import QDataStream, QIODevice, QRect
   from . import QPaintEngine, QPainter, QPicturePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QIODevice = WAIT['QIODevice']
   QPainter = WAIT['QPainter']
+  QPicturePrivate = WAIT['QPicturePrivate']
   QRect = WAIT['QRect']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,10 +53,10 @@ class QPicture(QPaintDevice):
   -----------
 
   Every function of Qt's QPicture that has a ritual and that Python can call
-  so far, 15 names in all: 'd_func', 'isNull', 'devType', 'size', 'data',
+  so far, 18 names in all: 'd_func', 'isNull', 'devType', 'size', 'data',
   'setData', 'play', 'load', 'save', 'boundingRect', 'setBoundingRect',
-  'detach', 'isDetached', 'paintEngine', 'metric'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'swap', 'detach', 'isDetached', '__rlshift__', 'paintEngine', 'metric',
+  'exec'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,18 +69,11 @@ class QPicture(QPaintDevice):
     Python binds a name and has no operator for it.
   - Qt's 'QPicture &QPicture::operator=(QPicture &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPicture::swap(QPicture &other)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &in, const QPicture &p)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QPicture &p)': an operator
     between other classes, written inside this one.
-  - Qt's 'QPicture::QPicture(QPicturePrivate &data)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QPicture::exec(QPainter *p, QDataStream &ds, int i)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'DataPtr &QPicture::data_ptr()': gives a type Python has no way to
-    take yet.
+  - Qt's 'DataPtr &QPicture::data_ptr()': gives
+    'QExplicitlySharedDataPointer<QPicturePrivate>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -91,8 +87,8 @@ class QPicture(QPaintDevice):
   - A function giving a QPicture back gives a copy the ritual made for
     Python, in a new cute QPicture.
   - Each name of Qt's QPicture that has no cute function yet, 'data_ptr',
-    'exec', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +102,12 @@ class QPicture(QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPicture'
+
+  #  What C++ makes a QPicture of, unasked, where a QPicture is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPicture is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPicturePrivate',)
 
   #  A C++ QPicture Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -182,7 +184,7 @@ class QPicture(QPaintDevice):
     """
     #  const char *QPicture::data() const
     chars = self.uglySide.call('ritual_ZNK8QPicture4dataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def boundingRect(self) -> QRect:
     """
@@ -304,6 +306,44 @@ class QPicture(QPaintDevice):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDataStream)
+  def __rlshift__(self, in_: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &in, const QPicture &p)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#operator<<
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &in, const QPicture &p)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK8QPicture',
+        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,6 +386,26 @@ class QPicture(QPaintDevice):
     #  QPicture::QPicture(const QPicture &a0)
     self._noteCreation(QPicture, lambda: Rituals.call(
         'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0),
+    ))
+
+  @overload(QPicturePrivate)
+  def __init__(self, data: QPicturePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QPicture::QPicture(QPicturePrivate
+    &data)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#QPicture
+
+    Parameters
+    ----------
+
+    data : QPicturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPicture::QPicture(QPicturePrivate &data)
+    self._noteCreation(QPicture, lambda: Rituals.call(
+        'ritual_ZN8QPictureC1ER15QPicturePrivate', self._addressOf(data),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,6 +538,23 @@ class QPicture(QPaintDevice):
     #  bool QPicture::save(const QString &fileName)
     return self.uglySide.call('ritual_ZN8QPicture4saveERK7QString', fileName)
 
+  @overload(THIS)
+  def swap(self, other: QPicture) -> None:
+    """
+    Calls Qt's 'void QPicture::swap(QPicture &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#swap
+
+    Parameters
+    ----------
+
+    other : QPicture
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPicture::swap(QPicture &other)
+    self.uglySide.call('ritual_ZN8QPicture4swapERS_', self._addressOf(other))
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QPicture::detach()'.
@@ -487,35 +564,43 @@ class QPicture(QPaintDevice):
     #  void QPicture::detach()
     self.uglySide.call('ritual_ZN8QPicture6detachEv')
 
-  @staticmethod
-  def data_ptr(*__, **_) -> Never:
+  @overload(QPainter, QDataStream, int)
+  @overload(NoneType, QDataStream, int)
+  def exec(self, p: Optional[QPainter], ds: QDataStream, i: int) -> bool:
     """
-    Qt's 'DataPtr &QPicture::data_ptr()': gives a type Python has no way to
-    take yet.
+    Calls Qt's 'bool QPicture::exec(QPainter *p, QDataStream &ds, int i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpicture.html#exec
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    i : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QPicture.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QPicture::data_ptr()': gives a type Python has no way to take yet."
+    #  bool QPicture::exec(QPainter *p, QDataStream &ds, int i)
+    return self.uglySide.call(
+        'ritual_ZN8QPicture4execEP8QPainterR11QDataStreami',
+        self._addressOf(p), self._addressOf(ds), i,
     )
 
   @staticmethod
-  def exec(*__, **_) -> Never:
+  def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'bool QPicture::exec(QPainter *p, QDataStream &ds, int i)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPicture.exec' has no cute function yet. Qt's 'bool "
-        "QPicture::exec(QPainter *p, QDataStream &ds, int i)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPicture::swap(QPicture &other)': takes a type Python has no
-    way to hand over yet.
+    Qt's 'DataPtr &QPicture::data_ptr()': gives
+    'QExplicitlySharedDataPointer<QPicturePrivate>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
-        "'QPicture.swap' has no cute function yet. Qt's 'void "
-        "QPicture::swap(QPicture &other)': takes a type Python has no way "
-        "to hand over yet.")
+        "'QPicture.data_ptr' has no cute function yet. Qt's 'DataPtr "
+        "&QPicture::data_ptr()': gives "
+        "'QExplicitlySharedDataPointer<QPicturePrivate>', which has no cute "
+        "class yet.")

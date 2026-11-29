@@ -191,6 +191,12 @@ class QLocalSocket(QIODevice):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLocalSocket'
 
+  #  What C++ makes a QLocalSocket of, unasked, where a QLocalSocket is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLocalSocket is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QLocalSocket Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -841,7 +847,7 @@ class QLocalSocket(QIODevice):
 
   @overload(str, int)
   @overload(NoneType, int)
-  def writeData(self, a0: Optional[str], a1: int) -> int:
+  def writeData(self, data: Optional[str], a1: int) -> int:
     """
     Calls Qt's 'qint64 QLocalSocket::writeData(const char *a0, qint64 a1)'.
 
@@ -850,7 +856,7 @@ class QLocalSocket(QIODevice):
     Parameters
     ----------
 
-    a0 : Optional[str]
+    data : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
     a1 : int
@@ -858,7 +864,7 @@ class QLocalSocket(QIODevice):
     """
     #  qint64 QLocalSocket::writeData(const char *a0, qint64 a1)
     return self.uglySide.call(
-        'ritual_ZN12QLocalSocket9writeDataEPKcx', self._bytesOf(a0), a1,
+        'ritual_ZN12QLocalSocket9writeDataEPKcx', self._bytesOf(data), a1,
     )
 
   @staticmethod

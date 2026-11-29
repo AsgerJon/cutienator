@@ -12,6 +12,7 @@ QXYSeriesPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,13 +25,14 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QPointF, QRectF
+  from ..QtCore import QEasingCurve, QMetaObject, QPointF, QRectF
   from ..QtGui import QPainter
   from . import QLegend, QLegendMarker, QXYSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEasingCurve = WAIT['QEasingCurve']
   QLegend = WAIT['QLegend']
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
@@ -53,12 +55,13 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QXYSeriesPrivate that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'initializeDomain',
-  'initializeAxes', 'createLegendMarkers', 'defaultAxisType',
-  'createDefaultAxis', 'drawPointLabels', 'drawBestFitLine',
-  'isPointSelected', 'isMarkerSizeDefault', 'setMarkerSize', 'seriesUpdated',
-  'q_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  can call so far, 16 names in all: 'metaObject', 'tr', 'initializeDomain',
+  'initializeAxes', 'initializeAnimations', 'createLegendMarkers',
+  'defaultAxisType', 'createDefaultAxis', 'drawPointLabels',
+  'drawBestFitLine', 'setPointSelected', 'isPointSelected',
+  'isMarkerSizeDefault', 'setMarkerSize', 'seriesUpdated', 'q_func'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,18 +70,12 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     own inner workings.
   - Qt's 'int QXYSeriesPrivate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    QXYSeriesPrivate::initializeAnimations(QChart::AnimationOptions options,
-    int duration, QEasingCurve &curve)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter *painter,
     const QList<QPointF> &points, const int offset, const QHash<int, int>
     &offsets, const QList<int> &indexesToSkip, const QHash<int, QString>
-    &customLabels)': takes a type Python has no way to hand over yet.
+    &customLabels)': names 'QHash<int, int>', which has no cute class yet.
   - Qt's 'QPair<qreal, qreal> QXYSeriesPrivate::bestFitLineEquation(bool &ok)
-    const': takes a number to change where it is.
-  - Qt's 'void QXYSeriesPrivate::setPointSelected(int index, bool selected,
-    bool &callSignal)': takes a number to change where it is.
+    const': gives a type Python has no way to take yet.
   - Qt's 'QList<qreal> QXYSeriesPrivate::colorByData() const': gives a type
     Python has no way to take yet.
   - Qt's 'bool QXYSeriesPrivate::setPointConfiguration(const int index, const
@@ -110,9 +107,8 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QXYSeriesPrivate that has no cute function yet,
     '__init__', 'bestFitLineEquation', 'colorByData',
-    'drawSeriesPointLabels', 'setPointConfiguration', 'setPointSelected',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'drawSeriesPointLabels', 'setPointConfiguration', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +277,48 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, bool, bool)
+  def setPointSelected(
+      self,
+      index: int,
+      selected: bool,
+      callSignal: bool,
+  ) -> bool:
+    """
+    Calls Qt's 'void QXYSeriesPrivate::setPointSelected(int index, bool
+    selected, bool &callSignal)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseriesprivate.html#setPointSelected
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    selected : bool
+      Passed on as it is.
+
+    callSignal : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'callSignal', in that order.
+    """
+    #  void QXYSeriesPrivate::setPointSelected(int index, bool selected, bool
+    #      &callSignal)
+    callSignal = ctypes.c_bool(callSignal)
+    self.uglySide.call(
+        'ritual_ZN16QXYSeriesPrivate16setPointSelectedEibRb',
+        index, selected, ctypes.addressof(callSignal),
+    )
+    return callSignal.value
+
   @overload(float)
   def setMarkerSize(self, markerSize: float) -> None:
     """
@@ -370,6 +408,42 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QXYSeriesPrivate14initializeAxesEv'
     self.uglySide.call(ritual)
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QXYSeriesPrivate::initializeAnimations(QChart::AnimationOptions options,
+    int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseriesprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QXYSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    #      options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN16QXYSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart'
+        '15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(QLegend)
   @overload(NoneType)
@@ -541,13 +615,13 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   def bestFitLineEquation(*__, **_) -> Never:
     """
     Qt's 'QPair<qreal, qreal> QXYSeriesPrivate::bestFitLineEquation(bool &ok)
-    const': takes a number to change where it is.
+    const': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QXYSeriesPrivate.bestFitLineEquation' has no cute function yet. "
         "Qt's 'QPair<qreal, qreal> "
-        "QXYSeriesPrivate::bestFitLineEquation(bool &ok) const': takes a "
-        "number to change where it is.")
+        "QXYSeriesPrivate::bestFitLineEquation(bool &ok) const': gives a "
+        "type Python has no way to take yet.")
 
   @staticmethod
   def colorByData(*__, **_) -> Never:
@@ -566,15 +640,15 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter *painter,
     const QList<QPointF> &points, const int offset, const QHash<int, int>
     &offsets, const QList<int> &indexesToSkip, const QHash<int, QString>
-    &customLabels)': takes a type Python has no way to hand over yet.
+    &customLabels)': names 'QHash<int, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QXYSeriesPrivate.drawSeriesPointLabels' has no cute function yet. "
         "Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter "
         "*painter, const QList<QPointF> &points, const int offset, const "
         "QHash<int, int> &offsets, const QList<int> &indexesToSkip, const "
-        "QHash<int, QString> &customLabels)': takes a type Python has no "
-        "way to hand over yet.")
+        "QHash<int, QString> &customLabels)': names 'QHash<int, int>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setPointConfiguration(*__, **_) -> Never:
@@ -588,14 +662,3 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
         "Qt's 'bool QXYSeriesPrivate::setPointConfiguration(const int "
         "index, const QXYSeries::PointConfiguration key, const QVariant "
         "&value)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setPointSelected(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeriesPrivate::setPointSelected(int index, bool selected,
-    bool &callSignal)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QXYSeriesPrivate.setPointSelected' has no cute function yet. Qt's "
-        "'void QXYSeriesPrivate::setPointSelected(int index, bool selected, "
-        "bool &callSignal)': takes a number to change where it is.")

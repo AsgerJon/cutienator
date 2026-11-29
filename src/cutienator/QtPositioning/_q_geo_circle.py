@@ -19,11 +19,13 @@ from . import QGeoShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QDataStream
   from . import QGeoCirclePrivate, QGeoCoordinate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QGeoCoordinate = WAIT['QGeoCoordinate']
 
 
@@ -43,9 +45,9 @@ class QGeoCircle(QGeoShape):
   -----------
 
   Every function of Qt's QGeoCircle that has a ritual and that Python can
-  call so far, 9 names in all: 'setCenter', 'center', 'setRadius', 'radius',
-  'translate', 'translated', 'extendCircle', 'toString', 'd_func'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  call so far, 10 names in all: 'setCenter', 'center', 'setRadius', 'radius',
+  'translate', 'translated', 'extendCircle', 'toString', 'd_func',
+  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +58,6 @@ class QGeoCircle(QGeoShape):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'const QGeoCirclePrivate *QGeoCircle::d_func() const': takes in
     Python what 'QGeoCirclePrivate *QGeoCircle::d_func()' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoCircle
-    &circle)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoCircle &circle)':
     an operator between other classes, written inside this one.
 
@@ -90,6 +90,12 @@ class QGeoCircle(QGeoShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoCircle'
+
+  #  What C++ makes a QGeoCircle of, unasked, where a QGeoCircle is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QGeoCircle is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGeoCoordinate', 'QGeoShape',)
 
   #  Qt's '~QGeoCircle()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoCircle behind a cute one, and removes it by this ritual.
@@ -230,6 +236,45 @@ class QGeoCircle(QGeoShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoCircle
+    &circle)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeocircle.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoCircle &circle)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK10QGeoCircle',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

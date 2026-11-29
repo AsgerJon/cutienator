@@ -14,10 +14,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QIOOperation
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
+from ..occult import Rituals
+from . import QIOOperation, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from . import QIOOperationPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIOOperationPrivate = WAIT['QIOOperationPrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QIOReadWriteOperationBase(QIOOperation):
@@ -32,18 +47,14 @@ class QIOReadWriteOperationBase(QIOOperation):
   -----------
 
   Every function of Qt's QIOReadWriteOperationBase that has a ritual and that
-  Python can call so far, 2 names in all: 'offset', 'numBytesProcessed'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'offset', 'numBytesProcessed'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QIOReadWriteOperationBase::~QIOReadWriteOperationBase()': the
     destructor: Python never removes a C++ QIOReadWriteOperationBase.
-  - Qt's
-    'QIOReadWriteOperationBase::QIOReadWriteOperationBase(QIOOperationPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -64,9 +75,6 @@ class QIOReadWriteOperationBase(QIOOperation):
   - Qt tells when it has removed the C++ QIOReadWriteOperationBase. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QIOReadWriteOperationBase that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,19 +146,40 @@ class QIOReadWriteOperationBase(QIOOperation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QIOOperationPrivate)
+  @overload(QIOOperationPrivate, QObject)
+  @overload(QIOOperationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QIOOperationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QIOReadWriteOperationBase::QIOReadWriteOperationBase(QIOOperationPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qioreadwriteoperationbase.html
+
+    Parameters
+    ----------
+
+    dd : QIOOperationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QIOReadWriteOperationBase.__init__' has no cute function yet. "
-        "Qt's "
-        "'QIOReadWriteOperationBase::QIOReadWriteOperationBase(QIOOperationP"
-        "rivate &dd, QObject *parent)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QIOReadWriteOperationBase::QIOReadWriteOperationBase(
+    #      QIOOperationPrivate &dd, QObject *parent)
+    self._noteCreation(QIOReadWriteOperationBase, lambda: Rituals.call(
+        'ritual_ZN25QIOReadWriteOperationBaseC1ER19QIOOperationPrivateP7QOb'
+        'ject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

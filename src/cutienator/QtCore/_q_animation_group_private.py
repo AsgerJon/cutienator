@@ -200,7 +200,7 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
     return QAnimationGroup._cuteAt(address)
 
   @overload(int)
-  def animationInsertedAt(self, a0: int) -> None:
+  def animationInsertedAt(self, index: int) -> None:
     """
     Calls Qt's 'void QAnimationGroupPrivate::animationInsertedAt(qsizetype
     a0)'.
@@ -211,20 +211,20 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QAnimationGroupPrivate::animationInsertedAt(qsizetype a0)
     ritual = 'ritual_ZN22QAnimationGroupPrivate19animationInsertedAtEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QAnimationGroupPrivate19animationInsertedAtEx'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int, QAbstractAnimation)
   @overload(int, NoneType)
   def animationRemoved(
       self,
-      a0: int,
+      index: int,
       a1: Optional[QAbstractAnimation],
   ) -> None:
     """
@@ -237,7 +237,7 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     a1 : Optional[QAbstractAnimation]
@@ -253,7 +253,7 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
       ritual = (
           'ritual_own_ZN22QAnimationGroupPrivate16animationRemovedExP18QAbs'
           'tractAnimation')
-    self.uglySide.call(ritual, a0, self._addressOf(a1))
+    self.uglySide.call(ritual, index, self._addressOf(a1))
 
   @overload(bool)
   def clear(self, onDestruction: bool) -> None:

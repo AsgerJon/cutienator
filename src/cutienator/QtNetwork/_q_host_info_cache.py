@@ -12,6 +12,7 @@ QHostInfoCache binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
   from . import QHostInfo
 else:
@@ -39,14 +40,8 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfoCache that has a ritual and that Python can
-  call so far, 4 names in all: 'put', 'clear', 'isEnabled', 'setEnabled'. It
-  can be made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QHostInfo QHostInfoCache::get(const QString &name, bool *valid)':
-    takes a number to change where it is.
+  call so far, 5 names in all: 'get', 'put', 'clear', 'isEnabled',
+  'setEnabled'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -59,9 +54,6 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHostInfoCache.
-  - Each name of Qt's QHostInfoCache that has no cute function yet, 'get',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +145,37 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def get(self, name: str) -> Tuple[QHostInfo, bool]:
+    """
+    Calls Qt's 'QHostInfo QHostInfoCache::get(const QString &name, bool
+    *valid)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfocache.html#get
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[QHostInfo, bool]
+      A new cute QHostInfo around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'valid'.
+    """
+    #  QHostInfo QHostInfoCache::get(const QString &name, bool *valid)
+    valid = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN14QHostInfoCache3getERK7QStringPb',
+        name, ctypes.addressof(valid),
+    )
+    from . import QHostInfo
+    given = QHostInfo._cuteOwning(address)
+    return given, valid.value
+
   @overload(str, QHostInfo)
   def put(self, name: str, info: QHostInfo) -> None:
     """
@@ -194,14 +217,3 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
     """
     #  bool QHostInfoCache::isEnabled()
     return self.uglySide.call('ritual_ZN14QHostInfoCache9isEnabledEv')
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QHostInfo QHostInfoCache::get(const QString &name, bool *valid)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QHostInfoCache.get' has no cute function yet. Qt's 'QHostInfo "
-        "QHostInfoCache::get(const QString &name, bool *valid)': takes a "
-        "number to change where it is.")

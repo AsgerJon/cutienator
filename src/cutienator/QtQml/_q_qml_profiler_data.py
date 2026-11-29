@@ -72,6 +72,12 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlProfilerData'
 
+  #  What C++ makes a QQmlProfilerData of, unasked, where a QQmlProfilerData
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlProfilerData is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QQmlProfilerData()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlProfilerData behind a cute one, and removes it by
   #  this ritual.

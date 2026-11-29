@@ -30,6 +30,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  Q3DGraphsWidgetItemPrivate = WAIT['Q3DGraphsWidgetItemPrivate']
   QAbstract3DSeries = WAIT['QtGraphs:QAbstract3DSeries']
   QColor = WAIT['QColor']
   QCustom3DItem = WAIT['QtGraphs:QCustom3DItem']
@@ -112,8 +113,8 @@ class Q3DGraphsWidgetItem(QObject):
   'rotationEnabledChanged', 'panEnabledChanged', 'dragModeChanged',
   'selectionEnabledChanged', 'ambientLightStrengthChanged',
   'lightStrengthChanged', 'shadowStrengthChanged', 'lightColorChanged',
-  'gridLineTypeChanged', 'd_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'gridLineTypeChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,17 +129,14 @@ class Q3DGraphsWidgetItem(QObject):
   - Qt's 'Q3DGraphsWidgetItem::~Q3DGraphsWidgetItem()': the destructor:
     Python never removes a C++ Q3DGraphsWidgetItem.
   - Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
-    QtGraphs3D::ShadowQuality &shadowQuality)': takes a type Python has no
-    way to hand over yet.
+    QtGraphs3D::ShadowQuality &shadowQuality)': names
+    'QtGraphs3D::ShadowQuality', which has no cute class yet.
   - Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const
-    QtGraphs3D::SelectionFlags &selectionMode)': takes a type Python has no
-    way to hand over yet.
+    QtGraphs3D::SelectionFlags &selectionMode)': names
+    'QtGraphs3D::SelectionFlags', which has no cute class yet.
   - Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate
-    &dd, QObject *parent, const QString &graph)': takes a type Python has no
-    way to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
   - Qt's 'const Q3DGraphsWidgetItemPrivate *Q3DGraphsWidgetItem::d_func()
     const': takes in Python what 'Q3DGraphsWidgetItemPrivate
     *Q3DGraphsWidgetItem::d_func()' takes.
@@ -163,7 +161,7 @@ class Q3DGraphsWidgetItem(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Q3DGraphsWidgetItem that has no cute function yet,
-    '__init__', 'renderToImage', 'setGridLineType', 'setSelectionMode',
+    'renderToImage', 'setGridLineType', 'setSelectionMode',
     'setShadowQuality', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -1917,18 +1915,44 @@ class Q3DGraphsWidgetItem(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(Q3DGraphsWidgetItemPrivate, QObject, str)
+  @overload(Q3DGraphsWidgetItemPrivate, NoneType, str)
+  def __init__(
+      self,
+      dd: Q3DGraphsWidgetItemPrivate,
+      parent: Optional[QObject],
+      graph: str,
+  ) -> None:
     """
-    Qt's 'Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate
-    &dd, QObject *parent, const QString &graph)': takes a type Python has no
-    way to hand over yet.
+    Notes what was given, for Qt's
+    'Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate &dd,
+    QObject *parent, const QString &graph)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q3dgraphswidgetitem.html#Q3DGraphsWidgetItem
+
+    Parameters
+    ----------
+
+    dd : Q3DGraphsWidgetItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    graph : str
+      Passed on as it is: a QString is made of it for the call.
     """
-    raise NotImplementedError(
-        "'Q3DGraphsWidgetItem.__init__' has no cute function yet. Qt's "
-        "'Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivat"
-        "e &dd, QObject *parent, const QString &graph)': takes a type "
-        "Python has no way to hand over yet.")
+    #  Q3DGraphsWidgetItem::Q3DGraphsWidgetItem(Q3DGraphsWidgetItemPrivate
+    #      &dd, QObject *parent, const QString &graph)
+    self._noteCreation(Q3DGraphsWidgetItem, lambda: Rituals.call(
+        'ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QO'
+        'bjectRK7QString',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'), graph,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3314,37 +3338,37 @@ class Q3DGraphsWidgetItem(QObject):
   def setGridLineType(*__, **_) -> Never:
     """
     Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const
-    QtGraphs3D::GridLineType &gridLineType)': takes a type Python has no way
-    to hand over yet.
+    QtGraphs3D::GridLineType &gridLineType)': names
+    'QtGraphs3D::GridLineType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Q3DGraphsWidgetItem.setGridLineType' has no cute function yet. "
         "Qt's 'void Q3DGraphsWidgetItem::setGridLineType(const "
-        "QtGraphs3D::GridLineType &gridLineType)': takes a type Python has "
-        "no way to hand over yet.")
+        "QtGraphs3D::GridLineType &gridLineType)': names "
+        "'QtGraphs3D::GridLineType', which has no cute class yet.")
 
   @staticmethod
   def setSelectionMode(*__, **_) -> Never:
     """
     Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const
-    QtGraphs3D::SelectionFlags &selectionMode)': takes a type Python has no
-    way to hand over yet.
+    QtGraphs3D::SelectionFlags &selectionMode)': names
+    'QtGraphs3D::SelectionFlags', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Q3DGraphsWidgetItem.setSelectionMode' has no cute function yet. "
         "Qt's 'void Q3DGraphsWidgetItem::setSelectionMode(const "
-        "QtGraphs3D::SelectionFlags &selectionMode)': takes a type Python "
-        "has no way to hand over yet.")
+        "QtGraphs3D::SelectionFlags &selectionMode)': names "
+        "'QtGraphs3D::SelectionFlags', which has no cute class yet.")
 
   @staticmethod
   def setShadowQuality(*__, **_) -> Never:
     """
     Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const
-    QtGraphs3D::ShadowQuality &shadowQuality)': takes a type Python has no
-    way to hand over yet.
+    QtGraphs3D::ShadowQuality &shadowQuality)': names
+    'QtGraphs3D::ShadowQuality', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Q3DGraphsWidgetItem.setShadowQuality' has no cute function yet. "
         "Qt's 'void Q3DGraphsWidgetItem::setShadowQuality(const "
-        "QtGraphs3D::ShadowQuality &shadowQuality)': takes a type Python "
-        "has no way to hand over yet.")
+        "QtGraphs3D::ShadowQuality &shadowQuality)': names "
+        "'QtGraphs3D::ShadowQuality', which has no cute class yet.")

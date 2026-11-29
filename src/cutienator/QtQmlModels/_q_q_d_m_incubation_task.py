@@ -108,7 +108,7 @@ class QQDMIncubationTask(QQmlIncubator):
 
   @overload(QObject)
   @overload(NoneType)
-  def setInitialState(self, a0: Optional[QObject]) -> None:
+  def setInitialState(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQDMIncubationTask::setInitialState(QObject *a0)'.
 
@@ -118,7 +118,7 @@ class QQDMIncubationTask(QQmlIncubator):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -126,7 +126,7 @@ class QQDMIncubationTask(QQmlIncubator):
     ritual = 'ritual_ZN18QQDMIncubationTask15setInitialStateEP7QObject'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QQDMIncubationTask15setInitialStateEP7QObject'
-    self.uglySide.call(ritual, self._addressOf(a0, 'QObject'))
+    self.uglySide.call(ritual, self._addressOf(o, 'QObject'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,7 +181,7 @@ class QQDMIncubationTask(QQmlIncubator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlIncubator.Status)
-  def statusChanged(self, a0: QQmlIncubator.Status) -> None:
+  def statusChanged(self, status: QQmlIncubator.Status) -> None:
     """
     Calls Qt's 'void QQDMIncubationTask::statusChanged(Status a0)'.
 
@@ -191,14 +191,14 @@ class QQDMIncubationTask(QQmlIncubator):
     Parameters
     ----------
 
-    a0 : QQmlIncubator.Status
+    status : QQmlIncubator.Status
       Passed on as its number.
     """
     #  void QQDMIncubationTask::statusChanged(Status a0)
     self.uglySide.call(
         'ritual_ZN18QQDMIncubationTask13statusChangedEN13QQmlIncubator6Stat'
         'usE',
-        a0.value,
+        status.value,
     )
 
   @staticmethod

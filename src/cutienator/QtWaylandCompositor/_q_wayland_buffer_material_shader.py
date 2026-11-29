@@ -17,10 +17,22 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtQuick import QSGMaterialShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtQuick import QSGMaterial
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGMaterial = WAIT['QSGMaterial']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
@@ -32,16 +44,13 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandBufferMaterialShader that has a ritual and
-  that Python can call so far, 1 name in all: 'setupExternalOESShader'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 2 names in all: 'updateUniformData',
+  'setupExternalOESShader'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QWaylandBufferMaterialShader::updateUniformData(RenderState
-    &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'void QWaylandBufferMaterialShader::updateSampledImage(RenderState
     &state, int binding, QSGTexture **texture, QSGMaterial *newMaterial,
     QSGMaterial *oldMaterial)': takes a type Python has no way to hand over
@@ -144,6 +153,48 @@ class QWaylandBufferMaterialShader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, NoneType)
+  @overload(QSGMaterialShader.RenderState, NoneType, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, NoneType, NoneType)
+  def updateUniformData(
+      self,
+      state: QSGMaterialShader.RenderState,
+      newMaterial: Optional[QSGMaterial],
+      oldMaterial: Optional[QSGMaterial],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QWaylandBufferMaterialShader::updateUniformData(RenderState &state,
+    QSGMaterial *newMaterial, QSGMaterial *oldMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandbuffermaterialshader.html
+
+    Parameters
+    ----------
+
+    state : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    newMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    oldMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QWaylandBufferMaterialShader::updateUniformData(RenderState
+    #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+    return self.uglySide.call(
+        'ritual_ZN28QWaylandBufferMaterialShader17updateUniformDataERN17QSG'
+        'MaterialShader11RenderStateEP11QSGMaterialS4_',
+        self._addressOf(state), self._addressOf(newMaterial),
+        self._addressOf(oldMaterial),
+    )
 
   @overload(str)
   def setupExternalOESShader(self, shaderFilename: str) -> None:

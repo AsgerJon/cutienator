@@ -121,8 +121,8 @@ class QAbstractItemView(QAbstractScrollArea):
   - Qt's 'QAbstractItemView::~QAbstractItemView()': the destructor: Python
     never removes a C++ QAbstractItemView.
   - Qt's 'void QAbstractItemView::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    const QModelIndex &bottomRight, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
     cursorAction, Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -3577,14 +3577,14 @@ class QAbstractItemView(QAbstractScrollArea):
   def dataChanged(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemView::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    const QModelIndex &bottomRight, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemView.dataChanged' has no cute function yet. Qt's "
         "'void QAbstractItemView::dataChanged(const QModelIndex &topLeft, "
-        "const QModelIndex &bottomRight, const QList<int> &roles)': takes a "
-        "type Python has no way to hand over yet.")
+        "const QModelIndex &bottomRight, const QList<int> &roles)': names "
+        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def dropIndicatorPosition(*__, **_) -> Never:

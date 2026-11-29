@@ -81,50 +81,52 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     QV4::CompiledData::Unit *unit)': gives a type Python has no way to take
     yet.
   - Qt's 'void QQmlTypeLoader::loadWithStaticData(const QQmlDataBlob::Ptr
-    &blob, const QByteArray &data, Mode mode)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': takes a
-    type Python has no way to hand over yet.
+    &blob, const QByteArray &data, Mode mode)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
+  - Qt's 'void QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'QQmlNetworkAccessManagerFactoryPtrConst
     QQmlTypeLoader::networkAccessManagerFactory() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QQmlTypeLoader::trimCache(const QQmlTypeLoaderSharedDataPtr
-    &data)': takes a type Python has no way to hand over yet.
+    &data)': names 'QQmlTypeLoaderSharedDataPtr', which has no cute class
+    yet.
   - Qt's 'void QQmlTypeLoader::loadThread(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoader::loadWithStaticDataThread(const
-    QQmlDataBlob::Ptr &a0, const QByteArray &a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlDataBlob::Ptr &a0, const QByteArray &a1)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
   - Qt's 'void QQmlTypeLoader::loadWithCachedUnitThread(const
-    QQmlDataBlob::Ptr &blob, const QQmlPrivate::CachedQmlUnit *unit)': takes
-    a type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &blob, const QQmlPrivate::CachedQmlUnit *unit)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-    QByteArray &a1, DataOrigin a2)': takes a type Python has no way to hand
-    over yet.
+    QByteArray &a1, DataOrigin a2)': names 'QQmlDataBlob::Ptr', which has no
+    cute class yet.
   - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-    QString &fileName, bool exists)': takes a type Python has no way to hand
-    over yet.
+    QString &fileName, bool exists)': names 'QQmlDataBlob::Ptr', which has no
+    cute class yet.
   - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-    QQmlDataBlob::SourceCodeData &a1)': takes a type Python has no way to
-    hand over yet.
+    QQmlDataBlob::SourceCodeData &a1)': names 'QQmlDataBlob::Ptr', which has
+    no cute class yet.
   - Qt's 'void QQmlTypeLoader::setCachedUnit(const QQmlDataBlob::Ptr &blob,
-    const QQmlPrivate::CachedQmlUnit *unit)': takes a type Python has no way
-    to hand over yet.
+    const QQmlPrivate::CachedQmlUnit *unit)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
   - Qt's 'QStringList QQmlTypeLoader::importPathList(PathType type) const':
     names the enum 'QQmlTypeLoader::PathType', whose class cannot be named
     here.
   - Qt's 'LocalQmldirResult
     QQmlTypeLoader::locateLocalQmldir(QQmlTypeLoader::Blob *blob, const
     QQmlTypeLoader::Blob::PendingImportPtr &import, QList<QQmlError>
-    *errors)': takes a type Python has no way to hand over yet.
+    *errors)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no
+    cute class yet.
   - Qt's 'void QQmlTypeLoader::load(const QQmlDataBlob::Ptr &blob, Mode
-    mode)': takes a type Python has no way to hand over yet.
+    mode)': names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoader::loadWithCachedUnit(const QQmlDataBlob::Ptr
-    &blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': takes a type
-    Python has no way to hand over yet.
+    &blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoader::updateTypeCacheTrimThreshold(const
-    QQmlTypeLoaderSharedDataPtr &data)': takes a type Python has no way to
-    hand over yet.
+    QQmlTypeLoaderSharedDataPtr &data)': names 'QQmlTypeLoaderSharedDataPtr',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -199,56 +201,58 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       removes a C++ QQmlTypeLoader::Blob.
     - Qt's 'void QQmlTypeLoader::Blob::importQmldirScripts(const
       PendingImportPtr &import, const QQmlTypeLoaderQmldirContent &qmldir,
-      const QUrl &qmldirUrl)': takes a type Python has no way to hand over
-      yet.
+      const QUrl &qmldirUrl)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::handleLocalQmldirForImport(const
       PendingImportPtr &import, const QString &qmldirFilePath, const QString
-      &qmldirUrl, QList<QQmlError> *errors)': takes a type Python has no way
-      to hand over yet.
+      &qmldirUrl, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addImport(const
       QV4::CompiledData::Import *import, QQmlImports::ImportFlags a1,
       QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no cute
       class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addImport(const PendingImportPtr
-      &import, QList<QQmlError> *errors)': takes a type Python has no way to
-      hand over yet.
+      &import, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::fetchQmldir(const QUrl &url, const
       PendingImportPtr &import, int priority, QList<QQmlError> *errors)':
-      takes a type Python has no way to hand over yet.
+      names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class
+      yet.
     - Qt's 'bool QQmlTypeLoader::Blob::updateQmldir(const
       QQmlRefPointer<QQmlQmldirData> &data, const PendingImportPtr &import,
-      QList<QQmlError> *errors)': takes a type Python has no way to hand over
-      yet.
+      QList<QQmlError> *errors)': names 'QQmlRefPointer<QQmlQmldirData>',
+      which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addScriptImport(const PendingImportPtr
-      &import)': takes a type Python has no way to hand over yet.
+      &import)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no
+      cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addFileImport(const PendingImportPtr
-      &import, QList<QQmlError> *errors)': takes a type Python has no way to
-      hand over yet.
+      &import, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::addLibraryImport(const
-      PendingImportPtr &import, QList<QQmlError> *errors)': takes a type
-      Python has no way to hand over yet.
+      PendingImportPtr &import, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::qmldirDataAvailable(const
-      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)': takes a
-      type Python has no way to hand over yet.
+      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)': names
+      'QQmlRefPointer<QQmlQmldirData>', which has no cute class yet.
     - Qt's 'void QQmlTypeLoader::Blob::scriptImported(const
       QQmlRefPointer<QQmlScriptBlob> &a0, const QV4::CompiledData::Location
-      &a1, const QString &a2, const QString &a3)': takes a type Python has no
-      way to hand over yet.
+      &a1, const QString &a2, const QString &a3)': names
+      'QQmlRefPointer<QQmlScriptBlob>', which has no cute class yet.
     - Qt's 'void QQmlTypeLoader::Blob::dependencyComplete(const
-      QQmlDataBlob::Ptr &a0)': takes a type Python has no way to hand over
-      yet.
+      QQmlDataBlob::Ptr &a0)': names 'QQmlDataBlob::Ptr', which has no cute
+      class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::loadImportDependencies(const
       PendingImportPtr &currentImport, const QString &qmldirUri,
-      QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': takes a
-      type Python has no way to hand over yet.
+      QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::registerPendingTypes(const
-      PendingImportPtr &import)': takes a type Python has no way to hand over
-      yet.
+      PendingImportPtr &import)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
     - Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
       QList<QQmlDirParser::Import> &imports, const QString &qualifier,
       QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': takes a type Python has no way to
-      hand over yet.
+      flags, QList<QQmlError> *errors)': names
+      'QList<QQmlDirParser::Import>', which has no cute class yet.
 
     What has no ritual
     ------------------
@@ -300,8 +304,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
 
       - Qt's 'QQmlTypeLoader::Blob::PendingImport::PendingImport(const
         QQmlRefPointer<Blob> &blob, const QV4::CompiledData::Import *import,
-        QQmlImports::ImportFlags flags)': takes a type Python has no way to
-        hand over yet.
+        QQmlImports::ImportFlags flags)': names
+        'QQmlRefPointer<QQmlTypeLoader::Blob>', which has no cute class yet.
       - Qt's 'QQmlTypeLoader::Blob::PendingImport::~PendingImport()': the
         destructor: Python removes its C++
         QQmlTypeLoader::Blob::PendingImport by it, and has no other use for
@@ -593,14 +597,15 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     def addFileImport(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::addFileImport(const PendingImportPtr
-      &import, QList<QQmlError> *errors)': takes a type Python has no way to
-      hand over yet.
+      &import, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.addFileImport' has no cute function yet. "
           "Qt's 'bool QQmlTypeLoader::Blob::addFileImport(const "
-          "PendingImportPtr &import, QList<QQmlError> *errors)': takes a "
-          "type Python has no way to hand over yet.")
+          "PendingImportPtr &import, QList<QQmlError> *errors)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def addImport(*__, **_) -> Never:
@@ -610,8 +615,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no
         cute class yet.
       - Qt's 'bool QQmlTypeLoader::Blob::addImport(const PendingImportPtr
-        &import, QList<QQmlError> *errors)': takes a type Python has no way
-        to hand over yet.
+        &import, QList<QQmlError> *errors)': names
+        'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class
+        yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.addImport' has no cute function yet. Qt's "
@@ -620,77 +626,85 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "QList<QQmlError> *errors)': names 'QList<QQmlError>', which has "
           "no cute class yet. Qt's 'bool "
           "QQmlTypeLoader::Blob::addImport(const PendingImportPtr &import, "
-          "QList<QQmlError> *errors)': takes a type Python has no way to "
-          "hand over yet.")
+          "QList<QQmlError> *errors)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def addLibraryImport(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::addLibraryImport(const
-      PendingImportPtr &import, QList<QQmlError> *errors)': takes a type
-      Python has no way to hand over yet.
+      PendingImportPtr &import, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.addLibraryImport' has no cute function yet. "
           "Qt's 'bool QQmlTypeLoader::Blob::addLibraryImport(const "
-          "PendingImportPtr &import, QList<QQmlError> *errors)': takes a "
-          "type Python has no way to hand over yet.")
+          "PendingImportPtr &import, QList<QQmlError> *errors)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def addScriptImport(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::addScriptImport(const PendingImportPtr
-      &import)': takes a type Python has no way to hand over yet.
+      &import)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no
+      cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.addScriptImport' has no cute function yet. "
           "Qt's 'bool QQmlTypeLoader::Blob::addScriptImport(const "
-          "PendingImportPtr &import)': takes a type Python has no way to "
-          "hand over yet.")
+          "PendingImportPtr &import)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def fetchQmldir(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::fetchQmldir(const QUrl &url, const
       PendingImportPtr &import, int priority, QList<QQmlError> *errors)':
-      takes a type Python has no way to hand over yet.
+      names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class
+      yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.fetchQmldir' has no cute function yet. Qt's "
           "'bool QQmlTypeLoader::Blob::fetchQmldir(const QUrl &url, const "
           "PendingImportPtr &import, int priority, QList<QQmlError> "
-          "*errors)': takes a type Python has no way to hand over yet.")
+          "*errors)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which "
+          "has no cute class yet.")
 
     @staticmethod
     def handleLocalQmldirForImport(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::handleLocalQmldirForImport(const
       PendingImportPtr &import, const QString &qmldirFilePath, const QString
-      &qmldirUrl, QList<QQmlError> *errors)': takes a type Python has no way
-      to hand over yet.
+      &qmldirUrl, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.handleLocalQmldirForImport' has no cute "
           "function yet. Qt's 'bool "
           "QQmlTypeLoader::Blob::handleLocalQmldirForImport(const "
           "PendingImportPtr &import, const QString &qmldirFilePath, const "
-          "QString &qmldirUrl, QList<QQmlError> *errors)': takes a type "
-          "Python has no way to hand over yet.")
+          "QString &qmldirUrl, QList<QQmlError> *errors)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def importQmldirScripts(*__, **_) -> Never:
       """
       Qt's 'void QQmlTypeLoader::Blob::importQmldirScripts(const
       PendingImportPtr &import, const QQmlTypeLoaderQmldirContent &qmldir,
-      const QUrl &qmldirUrl)': takes a type Python has no way to hand over
-      yet.
+      const QUrl &qmldirUrl)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.importQmldirScripts' has no cute function "
           "yet. Qt's 'void QQmlTypeLoader::Blob::importQmldirScripts(const "
           "PendingImportPtr &import, const QQmlTypeLoaderQmldirContent "
-          "&qmldir, const QUrl &qmldirUrl)': takes a type Python has no way "
-          "to hand over yet.")
+          "&qmldir, const QUrl &qmldirUrl)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def loadDependentImports(*__, **_) -> Never:
@@ -698,8 +712,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
       QList<QQmlDirParser::Import> &imports, const QString &qualifier,
       QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': takes a type Python has no way to
-      hand over yet.
+      flags, QList<QQmlError> *errors)': names
+      'QList<QQmlDirParser::Import>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.loadDependentImports' has no cute function "
@@ -707,15 +721,16 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "QList<QQmlDirParser::Import> &imports, const QString &qualifier, "
           "QTypeRevision version, quint8 precedence, "
           "QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': "
-          "takes a type Python has no way to hand over yet.")
+          "names 'QList<QQmlDirParser::Import>', which has no cute class "
+          "yet.")
 
     @staticmethod
     def loadImportDependencies(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::loadImportDependencies(const
       PendingImportPtr &currentImport, const QString &qmldirUri,
-      QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': takes a
-      type Python has no way to hand over yet.
+      QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.loadImportDependencies' has no cute "
@@ -723,63 +738,67 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "QQmlTypeLoader::Blob::loadImportDependencies(const "
           "PendingImportPtr &currentImport, const QString &qmldirUri, "
           "QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': "
-          "takes a type Python has no way to hand over yet.")
+          "names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no "
+          "cute class yet.")
 
     @staticmethod
     def qmldirDataAvailable(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::qmldirDataAvailable(const
-      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)': takes a
-      type Python has no way to hand over yet.
+      QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)': names
+      'QQmlRefPointer<QQmlQmldirData>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.qmldirDataAvailable' has no cute function "
           "yet. Qt's 'bool QQmlTypeLoader::Blob::qmldirDataAvailable(const "
           "QQmlRefPointer<QQmlQmldirData> &a0, QList<QQmlError> *a1)': "
-          "takes a type Python has no way to hand over yet.")
+          "names 'QQmlRefPointer<QQmlQmldirData>', which has no cute class "
+          "yet.")
 
     @staticmethod
     def registerPendingTypes(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::registerPendingTypes(const
-      PendingImportPtr &import)': takes a type Python has no way to hand over
-      yet.
+      PendingImportPtr &import)': names
+      'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.registerPendingTypes' has no cute function "
           "yet. Qt's 'bool QQmlTypeLoader::Blob::registerPendingTypes(const "
-          "PendingImportPtr &import)': takes a type Python has no way to "
-          "hand over yet.")
+          "PendingImportPtr &import)': names "
+          "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute "
+          "class yet.")
 
     @staticmethod
     def scriptImported(*__, **_) -> Never:
       """
       Qt's 'void QQmlTypeLoader::Blob::scriptImported(const
       QQmlRefPointer<QQmlScriptBlob> &a0, const QV4::CompiledData::Location
-      &a1, const QString &a2, const QString &a3)': takes a type Python has no
-      way to hand over yet.
+      &a1, const QString &a2, const QString &a3)': names
+      'QQmlRefPointer<QQmlScriptBlob>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.scriptImported' has no cute function yet. "
           "Qt's 'void QQmlTypeLoader::Blob::scriptImported(const "
           "QQmlRefPointer<QQmlScriptBlob> &a0, const "
           "QV4::CompiledData::Location &a1, const QString &a2, const "
-          "QString &a3)': takes a type Python has no way to hand over yet.")
+          "QString &a3)': names 'QQmlRefPointer<QQmlScriptBlob>', which has "
+          "no cute class yet.")
 
     @staticmethod
     def updateQmldir(*__, **_) -> Never:
       """
       Qt's 'bool QQmlTypeLoader::Blob::updateQmldir(const
       QQmlRefPointer<QQmlQmldirData> &data, const PendingImportPtr &import,
-      QList<QQmlError> *errors)': takes a type Python has no way to hand over
-      yet.
+      QList<QQmlError> *errors)': names 'QQmlRefPointer<QQmlQmldirData>',
+      which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.updateQmldir' has no cute function yet. "
           "Qt's 'bool QQmlTypeLoader::Blob::updateQmldir(const "
           "QQmlRefPointer<QQmlQmldirData> &data, const PendingImportPtr "
-          "&import, QList<QQmlError> *errors)': takes a type Python has no "
-          "way to hand over yet.")
+          "&import, QList<QQmlError> *errors)': names "
+          "'QQmlRefPointer<QQmlQmldirData>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,6 +902,12 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTypeLoader'
+
+  #  What C++ makes a QQmlTypeLoader of, unasked, where a QQmlTypeLoader is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlTypeLoader is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.ExecutionEngine',)
 
   #  Fallback Variables
 
@@ -1494,8 +1519,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def initializeEngine(
       self,
-      a0: Optional[QQmlEngineExtensionInterface],
-      a1: Optional[str],
+      iface: Optional[QQmlEngineExtensionInterface],
+      uri: Optional[str],
   ) -> None:
     """
     Calls Qt's 'void
@@ -1508,11 +1533,11 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlEngineExtensionInterface]
+    iface : Optional[QQmlEngineExtensionInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    uri : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  void QQmlTypeLoader::initializeEngine(QQmlEngineExtensionInterface
@@ -1520,16 +1545,16 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QQmlTypeLoader16initializeEngineEP28QQmlEngineExtension'
         'InterfacePKc',
-        self._addressOf(a0, 'QQmlEngineExtensionInterface'),
-        self._bytesOf(a1),
+        self._addressOf(iface, 'QQmlEngineExtensionInterface'),
+        self._bytesOf(uri),
     )
 
   @overload(QQmlExtensionInterface, str)
   @overload(QQmlExtensionInterface, NoneType)
   def initializeEngine(
       self,
-      a0: Optional[QQmlExtensionInterface],
-      a1: Optional[str],
+      iface: Optional[QQmlExtensionInterface],
+      uri: Optional[str],
   ) -> None:
     """
     Calls Qt's 'void QQmlTypeLoader::initializeEngine(QQmlExtensionInterface
@@ -1541,11 +1566,11 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlExtensionInterface]
+    iface : Optional[QQmlExtensionInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[str]
+    uri : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  void QQmlTypeLoader::initializeEngine(QQmlExtensionInterface *a0,
@@ -1553,7 +1578,7 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QQmlTypeLoader16initializeEngineEP22QQmlExtensionInterf'
         'acePKc',
-        self._addressOf(a0, 'QQmlExtensionInterface'), self._bytesOf(a1),
+        self._addressOf(iface, 'QQmlExtensionInterface'), self._bytesOf(uri),
     )
 
   def invalidate(self) -> None:
@@ -1738,7 +1763,7 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
 
   @overload(QNetworkReply)
   @overload(NoneType)
-  def networkReplyFinished(self, a0: Optional[QNetworkReply]) -> None:
+  def networkReplyFinished(self, reply: Optional[QNetworkReply]) -> None:
     """
     Calls Qt's 'void QQmlTypeLoader::networkReplyFinished(QNetworkReply
     *a0)'.
@@ -1749,23 +1774,23 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QNetworkReply]
+    reply : Optional[QNetworkReply]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlTypeLoader::networkReplyFinished(QNetworkReply *a0)
     self.uglySide.call(
         'ritual_ZN14QQmlTypeLoader20networkReplyFinishedEP13QNetworkReply',
-        self._addressOf(a0),
+        self._addressOf(reply),
     )
 
   @overload(QNetworkReply, int, int)
   @overload(NoneType, int, int)
   def networkReplyProgress(
       self,
-      a0: Optional[QNetworkReply],
-      a1: int,
-      a2: int,
+      reply: Optional[QNetworkReply],
+      bytesReceived: int,
+      bytesTotal: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlTypeLoader::networkReplyProgress(QNetworkReply *a0,
@@ -1777,21 +1802,21 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QNetworkReply]
+    reply : Optional[QNetworkReply]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : int
+    bytesReceived : int
       Passed on as it is.
 
-    a2 : int
+    bytesTotal : int
       Passed on as it is.
     """
     #  void QQmlTypeLoader::networkReplyProgress(QNetworkReply *a0, qint64
     #      a1, qint64 a2)
     self.uglySide.call(
         'ritual_ZN14QQmlTypeLoader20networkReplyProgressEP13QNetworkReplyxx',
-        self._addressOf(a0), a1, a2,
+        self._addressOf(reply), bytesReceived, bytesTotal,
     )
 
   def clearQmldirInfo(self) -> None:
@@ -1849,13 +1874,13 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def drop(*__, **_) -> Never:
     """
-    Qt's 'void QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.drop' has no cute function yet. Qt's 'void "
-        "QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlTypeLoader::drop(const QQmlDataBlob::Ptr &blob)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def finalizeBlob(*__, **_) -> Never:
@@ -1995,75 +2020,75 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   def load(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::load(const QQmlDataBlob::Ptr &blob, Mode
-    mode)': takes a type Python has no way to hand over yet.
+    mode)': names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.load' has no cute function yet. Qt's 'void "
         "QQmlTypeLoader::load(const QQmlDataBlob::Ptr &blob, Mode mode)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::loadThread(const QQmlDataBlob::Ptr &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.loadThread' has no cute function yet. Qt's 'void "
-        "QQmlTypeLoader::loadThread(const QQmlDataBlob::Ptr &a0)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlTypeLoader::loadThread(const QQmlDataBlob::Ptr &a0)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithCachedUnit(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::loadWithCachedUnit(const QQmlDataBlob::Ptr
-    &blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': takes a type
-    Python has no way to hand over yet.
+    &blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.loadWithCachedUnit' has no cute function yet. Qt's "
         "'void QQmlTypeLoader::loadWithCachedUnit(const QQmlDataBlob::Ptr "
-        "&blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': takes "
-        "a type Python has no way to hand over yet.")
+        "&blob, const QQmlPrivate::CachedQmlUnit *unit, Mode mode)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithCachedUnitThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::loadWithCachedUnitThread(const
-    QQmlDataBlob::Ptr &blob, const QQmlPrivate::CachedQmlUnit *unit)': takes
-    a type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &blob, const QQmlPrivate::CachedQmlUnit *unit)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.loadWithCachedUnitThread' has no cute function "
         "yet. Qt's 'void QQmlTypeLoader::loadWithCachedUnitThread(const "
         "QQmlDataBlob::Ptr &blob, const QQmlPrivate::CachedQmlUnit *unit)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithStaticData(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::loadWithStaticData(const QQmlDataBlob::Ptr
-    &blob, const QByteArray &data, Mode mode)': takes a type Python has no
-    way to hand over yet.
+    &blob, const QByteArray &data, Mode mode)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.loadWithStaticData' has no cute function yet. Qt's "
         "'void QQmlTypeLoader::loadWithStaticData(const QQmlDataBlob::Ptr "
-        "&blob, const QByteArray &data, Mode mode)': takes a type Python "
-        "has no way to hand over yet.")
+        "&blob, const QByteArray &data, Mode mode)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithStaticDataThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::loadWithStaticDataThread(const
-    QQmlDataBlob::Ptr &a0, const QByteArray &a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlDataBlob::Ptr &a0, const QByteArray &a1)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.loadWithStaticDataThread' has no cute function "
         "yet. Qt's 'void QQmlTypeLoader::loadWithStaticDataThread(const "
-        "QQmlDataBlob::Ptr &a0, const QByteArray &a1)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlDataBlob::Ptr &a0, const QByteArray &a1)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def locateLocalQmldir(*__, **_) -> Never:
@@ -2071,15 +2096,17 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Qt's 'LocalQmldirResult
     QQmlTypeLoader::locateLocalQmldir(QQmlTypeLoader::Blob *blob, const
     QQmlTypeLoader::Blob::PendingImportPtr &import, QList<QQmlError>
-    *errors)': takes a type Python has no way to hand over yet.
+    *errors)': names 'QQmlTypeLoader::Blob::PendingImportPtr', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.locateLocalQmldir' has no cute function yet. Qt's "
         "'LocalQmldirResult "
         "QQmlTypeLoader::locateLocalQmldir(QQmlTypeLoader::Blob *blob, "
         "const QQmlTypeLoader::Blob::PendingImportPtr &import, "
-        "QList<QQmlError> *errors)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<QQmlError> *errors)': names "
+        "'QQmlTypeLoader::Blob::PendingImportPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def networkAccessManagerFactory(*__, **_) -> Never:
@@ -2098,38 +2125,38 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   def setCachedUnit(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::setCachedUnit(const QQmlDataBlob::Ptr &blob,
-    const QQmlPrivate::CachedQmlUnit *unit)': takes a type Python has no way
-    to hand over yet.
+    const QQmlPrivate::CachedQmlUnit *unit)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.setCachedUnit' has no cute function yet. Qt's "
         "'void QQmlTypeLoader::setCachedUnit(const QQmlDataBlob::Ptr &blob, "
-        "const QQmlPrivate::CachedQmlUnit *unit)': takes a type Python has "
-        "no way to hand over yet.")
+        "const QQmlPrivate::CachedQmlUnit *unit)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def setData(*__, **_) -> Never:
     """
     - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-      QByteArray &a1, DataOrigin a2)': takes a type Python has no way to hand
-      over yet.
+      QByteArray &a1, DataOrigin a2)': names 'QQmlDataBlob::Ptr', which has
+      no cute class yet.
     - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-      QString &fileName, bool exists)': takes a type Python has no way to
-      hand over yet.
+      QString &fileName, bool exists)': names 'QQmlDataBlob::Ptr', which has
+      no cute class yet.
     - Qt's 'void QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const
-      QQmlDataBlob::SourceCodeData &a1)': takes a type Python has no way to
-      hand over yet.
+      QQmlDataBlob::SourceCodeData &a1)': names 'QQmlDataBlob::Ptr', which
+      has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.setData' has no cute function yet. Qt's 'void "
         "QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const "
-        "QByteArray &a1, DataOrigin a2)': takes a type Python has no way to "
-        "hand over yet. Qt's 'void QQmlTypeLoader::setData(const "
+        "QByteArray &a1, DataOrigin a2)': names 'QQmlDataBlob::Ptr', which "
+        "has no cute class yet. Qt's 'void QQmlTypeLoader::setData(const "
         "QQmlDataBlob::Ptr &a0, const QString &fileName, bool exists)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
+        "names 'QQmlDataBlob::Ptr', which has no cute class yet. Qt's 'void "
         "QQmlTypeLoader::setData(const QQmlDataBlob::Ptr &a0, const "
-        "QQmlDataBlob::SourceCodeData &a1)': takes a type Python has no way "
-        "to hand over yet.")
+        "QQmlDataBlob::SourceCodeData &a1)': names 'QQmlDataBlob::Ptr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setModulePluginProcessingDone(*__, **_) -> Never:
@@ -2165,11 +2192,11 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
   def updateTypeCacheTrimThreshold(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoader::updateTypeCacheTrimThreshold(const
-    QQmlTypeLoaderSharedDataPtr &data)': takes a type Python has no way to
-    hand over yet.
+    QQmlTypeLoaderSharedDataPtr &data)': names 'QQmlTypeLoaderSharedDataPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoader.updateTypeCacheTrimThreshold' has no cute function "
         "yet. Qt's 'void QQmlTypeLoader::updateTypeCacheTrimThreshold(const "
-        "QQmlTypeLoaderSharedDataPtr &data)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlTypeLoaderSharedDataPtr &data)': names "
+        "'QQmlTypeLoaderSharedDataPtr', which has no cute class yet.")

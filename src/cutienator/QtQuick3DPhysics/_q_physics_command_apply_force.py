@@ -41,8 +41,8 @@ class QPhysicsCommandApplyForce(QPhysicsCommand):
   - Qt's 'QPhysicsCommandApplyForce::~QPhysicsCommandApplyForce()': the
     destructor: Python never removes a C++ QPhysicsCommandApplyForce.
   - Qt's 'void QPhysicsCommandApplyForce::execute(const QDynamicRigidBody
-    &rigidBody, physx::PxRigidBody &body)': takes a type Python has no way to
-    hand over yet.
+    &rigidBody, physx::PxRigidBody &body)': names 'physx::PxRigidBody', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

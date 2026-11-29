@@ -14,10 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QV4
 
 
 class ScopedProperty(CuteMixin, metaclass=MetaCute):
@@ -32,14 +33,12 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::ScopedProperty yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::ScopedProperty yet. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::ScopedProperty::ScopedProperty(Scope &scope)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'Property *QV4::ScopedProperty::operator->()': an operator Python
     has no name for.
   - Qt's 'const Property *QV4::ScopedProperty::operator const QV4::Property
@@ -61,9 +60,6 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::ScopedProperty back gives a copy the ritual made
     for Python, in a new cute QV4::ScopedProperty.
-  - Each name of Qt's QV4::ScopedProperty that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -77,6 +73,12 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::ScopedProperty'
+
+  #  What C++ makes a QV4::ScopedProperty of, unasked, where a
+  #  QV4::ScopedProperty is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QV4::ScopedProperty is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.Scope',)
 
   #  Qt's '~QV4::ScopedProperty()'. Naming it makes this a value class:
   #  Python owns every C++ QV4::ScopedProperty behind a cute one, and removes
@@ -111,16 +113,27 @@ class ScopedProperty(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QV4.Scope'])
+  def __init__(self, scope: QV4.Scope) -> None:
     """
-    Qt's 'QV4::ScopedProperty::ScopedProperty(Scope &scope)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QV4::ScopedProperty::ScopedProperty(Scope
+    &scope)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedproperty.html#ScopedProperty
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QV4.ScopedProperty.__init__' has no cute function yet. Qt's "
-        "'QV4::ScopedProperty::ScopedProperty(Scope &scope)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QV4::ScopedProperty::ScopedProperty(Scope &scope)
+    self._noteCreation(ScopedProperty, lambda: Rituals.call(
+        'ritual_ZN3QV414ScopedPropertyC1ERNS_5ScopeE',
+        self._addressOf(scope),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -85,7 +85,7 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
-  def getAndRef(a0: Optional[QObject]) -> Optional[ExternalRefCountData]:
+  def getAndRef(obj: Optional[QObject]) -> Optional[ExternalRefCountData]:
     """
     Calls Qt's 'ExternalRefCountData
     *QtSharedPointer::ExternalRefCountData::getAndRef(const QObject *a0)'.
@@ -96,7 +96,7 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -113,7 +113,7 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN15QtSharedPointer20ExternalRefCountData9getAndRefEPK7QObj'
         'ect',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     return ExternalRefCountData._cuteAt(address)
 

@@ -81,7 +81,7 @@ class StringCtor(QV4.FunctionObject):
       f: Optional[QV4.FunctionObject],
       argv: Optional[QV4.Value],
       argc: int,
-      a3: Optional[QV4.Value],
+      newTarget: Optional[QV4.Value],
   ) -> int:
     """
     Calls Qt's 'ReturnedValue QV4::StringCtor::virtualCallAsConstructor(const
@@ -104,7 +104,7 @@ class StringCtor(QV4.FunctionObject):
     argc : int
       Passed on as it is.
 
-    a3 : Optional[QV4.Value]
+    newTarget : Optional[QV4.Value]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -114,7 +114,7 @@ class StringCtor(QV4.FunctionObject):
         'ritual_ZN3QV410StringCtor24virtualCallAsConstructorEPKNS_14Functio'
         'nObjectEPKNS_5ValueEiS6_',
         CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
-        CuteMixin._addressOf(a3),
+        CuteMixin._addressOf(newTarget),
     )
 
   @staticmethod
@@ -127,7 +127,7 @@ class StringCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def virtualCall(
-      a0: Optional[QV4.FunctionObject],
+      m: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -142,7 +142,7 @@ class StringCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    m : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -162,7 +162,7 @@ class StringCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410StringCtor11virtualCallEPKNS_14FunctionObjectEPKNS_'
         '5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(m), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -176,7 +176,7 @@ class StringCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_fromCharCode(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -192,7 +192,7 @@ class StringCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -213,7 +213,7 @@ class StringCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410StringCtor19method_fromCharCodeEPKNS_14FunctionObje'
         'ctEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -227,7 +227,7 @@ class StringCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_fromCodePoint(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -243,7 +243,7 @@ class StringCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -264,7 +264,7 @@ class StringCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410StringCtor20method_fromCodePointEPKNS_14FunctionObj'
         'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -278,7 +278,7 @@ class StringCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_raw(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -293,7 +293,7 @@ class StringCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -313,7 +313,7 @@ class StringCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410StringCtor10method_rawEPKNS_14FunctionObjectEPKNS_5'
         'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

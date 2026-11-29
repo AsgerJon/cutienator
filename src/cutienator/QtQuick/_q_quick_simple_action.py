@@ -102,6 +102,12 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSimpleAction'
 
+  #  What C++ makes a QQuickSimpleAction of, unasked, where a
+  #  QQuickSimpleAction is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickSimpleAction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickStateAction',)
+
   #  Qt's '~QQuickSimpleAction()'. Naming it makes this a value class: Python
   #  owns every C++ QQuickSimpleAction behind a cute one, and removes it by
   #  this ritual.

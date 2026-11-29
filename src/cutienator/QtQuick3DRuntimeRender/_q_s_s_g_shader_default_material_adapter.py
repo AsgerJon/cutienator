@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QSSGRenderDefaultMaterial, QSSGShaderMaterialAdapter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QVector3D, QVector4D
   from . import QSSGRenderImage
@@ -59,16 +62,11 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   'lineWidth', 'heightAmount', 'minHeightSamples', 'maxHeightSamples',
   'clearcoatAmount', 'clearcoatRoughnessAmount', 'clearcoatNormalStrength',
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
-  'attenuationColor'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'attenuationColor'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QSSGShaderDefaultMaterialAdapter::QSSGShaderDefaultMaterialAdapter(const
-    QSSGRenderDefaultMaterial &material)': takes a type Python has no way to
-    hand over yet.
   - Qt's
     'QSSGShaderDefaultMaterialAdapter::~QSSGShaderDefaultMaterialAdapter()':
     the destructor: Python removes its C++ QSSGShaderDefaultMaterialAdapter
@@ -87,9 +85,6 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   - A function giving a QSSGShaderDefaultMaterialAdapter back gives a copy
     the ritual made for Python, in a new cute
     QSSGShaderDefaultMaterialAdapter.
-  - Each name of Qt's QSSGShaderDefaultMaterialAdapter that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +98,13 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGShaderDefaultMaterialAdapter'
+
+  #  What C++ makes a QSSGShaderDefaultMaterialAdapter of, unasked, where a
+  #  QSSGShaderDefaultMaterialAdapter is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSSGShaderDefaultMaterialAdapter is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderDefaultMaterial',)
 
   #  Qt's '~QSSGShaderDefaultMaterialAdapter()'. Naming it makes this a value
   #  class: Python owns every C++ QSSGShaderDefaultMaterialAdapter behind a
@@ -137,20 +139,32 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderDefaultMaterial)
+  def __init__(self, material: QSSGRenderDefaultMaterial) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QSSGShaderDefaultMaterialAdapter::QSSGShaderDefaultMaterialAdapter(const
-    QSSGRenderDefaultMaterial &material)': takes a type Python has no way to
-    hand over yet.
+    QSSGRenderDefaultMaterial &material)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderdefaultmaterialadapter.html
+
+    Parameters
+    ----------
+
+    material : QSSGRenderDefaultMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGShaderDefaultMaterialAdapter.__init__' has no cute function "
-        "yet. Qt's "
-        "'QSSGShaderDefaultMaterialAdapter::QSSGShaderDefaultMaterialAdapter"
-        "(const QSSGRenderDefaultMaterial &material)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QSSGShaderDefaultMaterialAdapter::
+    #      QSSGShaderDefaultMaterialAdapter(const QSSGRenderDefaultMaterial
+    #      &material)
+    self._noteCreation(
+        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.call(
+            'ritual_ZN32QSSGShaderDefaultMaterialAdapterC1ERK25QSSGRenderDe'
+            'faultMaterial',
+            self._addressOf(material),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

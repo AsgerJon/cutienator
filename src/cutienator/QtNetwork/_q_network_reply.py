@@ -30,6 +30,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
+  QNetworkReplyPrivate = WAIT['QNetworkReplyPrivate']
   QSslConfiguration = WAIT['QSslConfiguration']
   QSslError = WAIT['QSslError']
   QSslPreSharedKeyAuthenticator = WAIT['QSslPreSharedKeyAuthenticator']
@@ -53,7 +54,7 @@ class QNetworkReply(QIODevice):
   -----------
 
   Every function of Qt's QNetworkReply that has a ritual and that Python can
-  call so far, 49 names in all: 'metaObject', 'tr', 'close', 'isSequential',
+  call so far, 50 names in all: 'metaObject', 'tr', 'close', 'isSequential',
   'readBufferSize', 'setReadBufferSize', 'manager', 'operation', 'request',
   'error', 'isFinished', 'isRunning', 'url', 'header', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'headers', 'attribute', 'sslConfiguration',
@@ -64,8 +65,9 @@ class QNetworkReply(QIODevice):
   'uploadProgress', 'downloadProgress', 'writeData', 'setOperation',
   'setRequest', 'setError', 'setFinished', 'setUrl', 'setHeader',
   'setRawHeader', 'setHeaders', 'setWellKnownHeader', 'setAttribute',
-  'setSslConfigurationImplementation', 'ignoreSslErrorsImplementation',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'sslConfigurationImplementation', 'setSslConfigurationImplementation',
+  'ignoreSslErrorsImplementation', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,14 +79,9 @@ class QNetworkReply(QIODevice):
   - Qt's 'QNetworkReply::~QNetworkReply()': the destructor: Python never
     removes a C++ QNetworkReply.
   - Qt's 'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QNetworkReply::QNetworkReply(QNetworkReplyPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    gives 'QList<QNetworkReply::RawHeaderPair>', which has no cute class yet.
   - Qt's 'void QNetworkReply::setHeaders(QHttpHeaders &&newHeaders)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void
-    QNetworkReply::sslConfigurationImplementation(QSslConfiguration &a0)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'const QNetworkReplyPrivate *QNetworkReply::d_func() const': takes
     in Python what 'QNetworkReplyPrivate *QNetworkReply::d_func()' takes.
 
@@ -108,8 +105,8 @@ class QNetworkReply(QIODevice):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNetworkReply that has no cute function yet,
-    'rawHeaderPairs', 'sslConfigurationImplementation', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'rawHeaderPairs', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QNetworkReply, each a class in here as in
@@ -700,7 +697,7 @@ class QNetworkReply(QIODevice):
     )
 
   @overload(bool)
-  def setFinished(self, a0: bool) -> None:
+  def setFinished(self, finished: bool) -> None:
     """
     Calls Qt's 'void QNetworkReply::setFinished(bool a0)'.
 
@@ -709,11 +706,11 @@ class QNetworkReply(QIODevice):
     Parameters
     ----------
 
-    a0 : bool
+    finished : bool
       Passed on as it is.
     """
     #  void QNetworkReply::setFinished(bool a0)
-    self.uglySide.call('ritual_ZN13QNetworkReply11setFinishedEb', a0)
+    self.uglySide.call('ritual_ZN13QNetworkReply11setFinishedEb', finished)
 
   @overload(QUrl)
   def setUrl(self, url: QUrl) -> None:
@@ -932,6 +929,38 @@ class QNetworkReply(QIODevice):
     self._noteCreation(QNetworkReply, lambda: Rituals.call(
         'ritual_ZN13QNetworkReplyC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QNetworkReplyPrivate, QObject)
+  @overload(QNetworkReplyPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QNetworkReplyPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkReply::QNetworkReply(QNetworkReplyPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkreply.html#QNetworkReply
+
+    Parameters
+    ----------
+
+    dd : QNetworkReplyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QNetworkReply::QNetworkReply(QNetworkReplyPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QNetworkReply, lambda: Rituals.call(
+        'ritual_ZN13QNetworkReplyC1ER20QNetworkReplyPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1224,6 +1253,31 @@ class QNetworkReply(QIODevice):
         'ritual_ZN13QNetworkReply9writeDataEPKcx', self._bytesOf(data), len,
     )
 
+  @overload(QSslConfiguration)
+  def sslConfigurationImplementation(self, a0: QSslConfiguration) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkReply::sslConfigurationImplementation(QSslConfiguration &a0)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreply.html#sslConfigurationImplementation
+
+    Parameters
+    ----------
+
+    a0 : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkReply::sslConfigurationImplementation(QSslConfiguration
+    #      &a0) const
+    self.uglySide.call(
+        'ritual_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslC'
+        'onfiguration',
+        self._addressOf(a0),
+    )
+
   @overload(QList[QSslError])
   def ignoreSslErrorsImplementation(self, a0: QList[QSslError]) -> None:
     """
@@ -1271,22 +1325,10 @@ class QNetworkReply(QIODevice):
   def rawHeaderPairs(*__, **_) -> Never:
     """
     Qt's 'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<QNetworkReply::RawHeaderPair>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkReply.rawHeaderPairs' has no cute function yet. Qt's "
         "'const QList<RawHeaderPair> &QNetworkReply::rawHeaderPairs() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def sslConfigurationImplementation(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QNetworkReply::sslConfigurationImplementation(QSslConfiguration &a0)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkReply.sslConfigurationImplementation' has no cute "
-        "function yet. Qt's 'void "
-        "QNetworkReply::sslConfigurationImplementation(QSslConfiguration "
-        "&a0) const': takes a type Python has no way to hand over yet.")
+        "const': gives 'QList<QNetworkReply::RawHeaderPair>', which has no "
+        "cute class yet.")

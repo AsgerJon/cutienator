@@ -60,8 +60,8 @@ class QAspectEngine(QObject):
   - Qt's 'QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects() const':
     gives a type Python has no way to take yet.
   - Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
-    QList<QNodeId> &ids) const': takes a type Python has no way to hand over
-    yet.
+    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
+    no cute class yet.
   - Qt's 'const QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
     const': takes in Python what 'QAspectEnginePrivate
     *Qt3DCore::QAspectEngine::d_func()' takes.
@@ -525,14 +525,14 @@ class QAspectEngine(QObject):
   def lookupNodes(*__, **_) -> Never:
     """
     Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
-    QList<QNodeId> &ids) const': takes a type Python has no way to hand over
-    yet.
+    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectEngine.lookupNodes' has no cute function yet. "
         "Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const "
-        "QList<QNodeId> &ids) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def rootEntity(*__, **_) -> Never:

@@ -67,7 +67,7 @@ class QIdentityProxyModelPrivate(QAbstractProxyModelPrivate):
     destructor: Python never removes a C++ QIdentityProxyModelPrivate.
   - Qt's 'void QIdentityProxyModelPrivate::sourceDataChanged(const
     QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
-    &roles)': takes a type Python has no way to hand over yet.
+    &roles)': names 'QList<int>', which has no cute class yet.
 
   What to expect
   --------------
@@ -799,11 +799,11 @@ class QIdentityProxyModelPrivate(QAbstractProxyModelPrivate):
     """
     Qt's 'void QIdentityProxyModelPrivate::sourceDataChanged(const
     QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
-    &roles)': takes a type Python has no way to hand over yet.
+    &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QIdentityProxyModelPrivate.sourceDataChanged' has no cute "
         "function yet. Qt's 'void "
         "QIdentityProxyModelPrivate::sourceDataChanged(const QModelIndex "
         "&topLeft, const QModelIndex &bottomRight, const QList<int> "
-        "&roles)': takes a type Python has no way to hand over yet.")
+        "&roles)': names 'QList<int>', which has no cute class yet.")

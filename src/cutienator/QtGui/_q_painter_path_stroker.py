@@ -51,7 +51,7 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPainterPathStroker::~QPainterPathStroker()': the destructor:
     Python never removes a C++ QPainterPathStroker.
   - Qt's 'void QPainterPathStroker::setDashPattern(const QList<qreal>
-    &dashPattern)': takes a type Python has no way to hand over yet.
+    &dashPattern)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> QPainterPathStroker::dashPattern() const': gives a
     type Python has no way to take yet.
 

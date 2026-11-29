@@ -69,7 +69,8 @@ class QPixmapFilter(QObject):
   - Qt's 'QPixmapFilter::~QPixmapFilter()': the destructor: Python never
     removes a C++ QPixmapFilter.
   - Qt's 'QPixmapFilter::QPixmapFilter(QPixmapFilterPrivate &d, FilterType
-    type, QObject *parent)': takes a type Python has no way to hand over yet.
+    type, QObject *parent)': names 'QPixmapFilterPrivate', which has no cute
+    class yet.
 
   What has no ritual
   ------------------

@@ -13,6 +13,7 @@ QV4::Heap::SharedArrayBuffer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -56,11 +57,11 @@ class SharedArrayBuffer(QV4.Heap.Object):
   - Qt's 'char *QV4::Heap::SharedArrayBuffer::arrayData()': gives 'char',
     which has no cute class yet.
   - Qt's 'const QArrayDataPointer<const char>
-    &QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': gives a
-    type Python has no way to take yet.
+    &QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': gives
+    'QArrayDataPointer<const char>', which has no cute class yet.
   - Qt's 'QArrayDataPointer<char>
-    &QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives a type Python
-    has no way to take yet.
+    &QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives
+    'QArrayDataPointer<char>', which has no cute class yet.
 
   What to expect
   --------------
@@ -133,7 +134,7 @@ class SharedArrayBuffer(QV4.Heap.Object):
     chars = self.uglySide.call(
         'ritual_ZNK3QV44Heap17SharedArrayBuffer14constArrayDataEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def arrayDataLength(self) -> int:
     """
@@ -310,24 +311,25 @@ class SharedArrayBuffer(QV4.Heap.Object):
   def arrayDataPointer(*__, **_) -> Never:
     """
     Qt's 'QArrayDataPointer<char>
-    &QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives a type Python
-    has no way to take yet.
+    &QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives
+    'QArrayDataPointer<char>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.Heap.SharedArrayBuffer.arrayDataPointer' has no cute function "
         "yet. Qt's 'QArrayDataPointer<char> "
-        "&QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives a type "
-        "Python has no way to take yet.")
+        "&QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives "
+        "'QArrayDataPointer<char>', which has no cute class yet.")
 
   @staticmethod
   def constArrayDataPointer(*__, **_) -> Never:
     """
     Qt's 'const QArrayDataPointer<const char>
-    &QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': gives a
-    type Python has no way to take yet.
+    &QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': gives
+    'QArrayDataPointer<const char>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.Heap.SharedArrayBuffer.constArrayDataPointer' has no cute "
         "function yet. Qt's 'const QArrayDataPointer<const char> "
         "&QV4::Heap::SharedArrayBuffer::constArrayDataPointer() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QArrayDataPointer<const char>', which has no cute class yet."
+    )

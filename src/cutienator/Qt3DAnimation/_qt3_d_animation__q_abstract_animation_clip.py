@@ -18,7 +18,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -41,8 +41,8 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
 
   Every function of Qt's Qt3DAnimation::QAbstractAnimationClip that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'duration', 'durationChanged', 'd_func'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'duration', 'durationChanged', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +55,6 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
   - Qt's 'Qt3DAnimation::QAbstractAnimationClip::~QAbstractAnimationClip()':
     the destructor: Python never removes a C++
     Qt3DAnimation::QAbstractAnimationClip.
-  - Qt's 'Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(
-    QAbstractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QAbstractAnimationClipPrivate
     *Qt3DAnimation::QAbstractAnimationClip::d_func() const': takes in Python
     what 'QAbstractAnimationClipPrivate
@@ -83,9 +80,6 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
     Qt3DAnimation::QAbstractAnimationClip. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
-  - Each name of Qt's Qt3DAnimation::QAbstractAnimationClip that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +138,13 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAbstractAnimationClip'
+
+  #  What C++ makes a Qt3DAnimation::QAbstractAnimationClip of, unasked,
+  #  where a Qt3DAnimation::QAbstractAnimationClip is taken: the one argument
+  #  of each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a Qt3DAnimation::QAbstractAnimationClip is taken makes one
+  #  of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DAnimation.QAbstractAnimationClipPrivate',)
 
   #  A C++ Qt3DAnimation::QAbstractAnimationClip Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -214,19 +215,43 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DAnimation.QAbstractAnimationClipPrivate'])
+  @overload(
+      WAIT['Qt3DAnimation.QAbstractAnimationClipPrivate'], Qt3DCore.QNode,
+  )
+  @overload(WAIT['Qt3DAnimation.QAbstractAnimationClipPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAbstractAnimationClipPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(
-    QAbstractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)': takes a
-    type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(
+    QAbstractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qabstractanimationclip.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAbstractAnimationClipPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAbstractAnimationClip.__init__' has no cute "
-        "function yet. Qt's "
-        "'Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(QAbs"
-        "tractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)': takes a "
-        "type Python has no way to hand over yet.")
+    #  Qt3DAnimation::QAbstractAnimationClip::QAbstractAnimationClip(
+    #      QAbstractAnimationClipPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractAnimationClip, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation22QAbstractAnimationClipC1ERNS_29QAbstract'
+        'AnimationClipPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

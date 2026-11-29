@@ -70,14 +70,14 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   - Qt's 'QQuickShortcut::~QQuickShortcut()': the destructor: Python never
     removes a C++ QQuickShortcut.
   - Qt's 'void QQuickShortcut::setEnabled(Shortcut &shortcut, bool enabled)':
-    takes a type Python has no way to hand over yet.
+    names 'QQuickShortcut::Shortcut', which has no cute class yet.
   - Qt's 'void QQuickShortcut::setAutoRepeat(Shortcut &shortcut, bool
-    repeat)': takes a type Python has no way to hand over yet.
+    repeat)': names 'QQuickShortcut::Shortcut', which has no cute class yet.
   - Qt's 'void QQuickShortcut::grabShortcut(Shortcut &shortcut,
-    Qt::ShortcutContext context)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': takes a
-    type Python has no way to hand over yet.
+    Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', which
+    has no cute class yet.
+  - Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names
+    'QQuickShortcut::Shortcut', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -592,22 +592,22 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   def grabShortcut(*__, **_) -> Never:
     """
     Qt's 'void QQuickShortcut::grabShortcut(Shortcut &shortcut,
-    Qt::ShortcutContext context)': takes a type Python has no way to hand
-    over yet.
+    Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickShortcut.grabShortcut' has no cute function yet. Qt's 'void "
         "QQuickShortcut::grabShortcut(Shortcut &shortcut, "
-        "Qt::ShortcutContext context)': takes a type Python has no way to "
-        "hand over yet.")
+        "Qt::ShortcutContext context)': names 'QQuickShortcut::Shortcut', "
+        "which has no cute class yet.")
 
   @staticmethod
   def ungrabShortcut(*__, **_) -> Never:
     """
-    Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names
+    'QQuickShortcut::Shortcut', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickShortcut.ungrabShortcut' has no cute function yet. Qt's "
-        "'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': takes a "
-        "type Python has no way to hand over yet.")
+        "'void QQuickShortcut::ungrabShortcut(Shortcut &shortcut)': names "
+        "'QQuickShortcut::Shortcut', which has no cute class yet.")

@@ -48,18 +48,13 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderKeyPropertyBase that has a ritual and that
-  Python can call so far, 4 names in all: 'getOffset', 'setOffset', 'getIdx',
-  'getBoolValue'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'getOffset', 'setOffset', 'getIdx',
+  'internalToString', 'getBoolValue'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr,
-    const QByteArrayView &inBuffer) const': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr,
-    const QByteArrayView &name, bool inValue)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QSSGShaderKeyPropertyBase::~QSSGShaderKeyPropertyBase()': the
     destructor: Python removes its C++ QSSGShaderKeyPropertyBase by it, and
     has no other use for it.
@@ -82,7 +77,7 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGShaderKeyPropertyBase back gives a copy the
     ritual made for Python, in a new cute QSSGShaderKeyPropertyBase.
   - Each name of Qt's QSSGShaderKeyPropertyBase that has no cute function
-    yet, 'getMaskTemplate', 'internalToString', holds a function that raises
+    yet, 'getMaskTemplate', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -246,6 +241,74 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray, QByteArrayView)
+  def internalToString(
+      self,
+      ioStr: QByteArray,
+      inBuffer: QByteArrayView,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray
+    &ioStr, const QByteArrayView &inBuffer) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeypropertybase.html#internalToString
+
+    Parameters
+    ----------
+
+    ioStr : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inBuffer : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+    """
+    #  void QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr,
+    #      const QByteArrayView &inBuffer) const
+    self.uglySide.call(
+        'ritual_ZNK25QSSGShaderKeyPropertyBase16internalToStringER10QByteAr'
+        'rayRK14QByteArrayView',
+        self._addressOf(ioStr), self._valueOf(inBuffer),
+    )
+
+  @staticmethod
+  @overload(QByteArray, QByteArrayView, bool)
+  def internalToString(
+      ioStr: QByteArray,
+      name: QByteArrayView,
+      inValue: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray
+    &ioStr, const QByteArrayView &name, bool inValue)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeypropertybase.html#internalToString
+
+    Parameters
+    ----------
+
+    ioStr : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    name : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    inValue : bool
+      Passed on as it is.
+    """
+    #  void QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr,
+    #      const QByteArrayView &name, bool inValue)
+    Rituals.call(
+        'ritual_ZN25QSSGShaderKeyPropertyBase16internalToStringER10QByteArr'
+        'ayRK14QByteArrayViewb',
+        CuteMixin._addressOf(ioStr), CuteMixin._valueOf(name), inValue,
+    )
+
   @staticmethod
   def getMaskTemplate(*__, **_) -> Never:
     """
@@ -256,23 +319,3 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
         "'QSSGShaderKeyPropertyBase.getMaskTemplate' has no cute function "
         "yet. Qt's 'QSSGShaderKeyPropertyBase::getMaskTemplate': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def internalToString(*__, **_) -> Never:
-    """
-    - Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray
-      &ioStr, const QByteArrayView &inBuffer) const': takes a type Python has
-      no way to hand over yet.
-    - Qt's 'void QSSGShaderKeyPropertyBase::internalToString(QByteArray
-      &ioStr, const QByteArrayView &name, bool inValue)': takes a type Python
-      has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderKeyPropertyBase.internalToString' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr, "
-        "const QByteArrayView &inBuffer) const': takes a type Python has no "
-        "way to hand over yet. Qt's 'void "
-        "QSSGShaderKeyPropertyBase::internalToString(QByteArray &ioStr, "
-        "const QByteArrayView &name, bool inValue)': takes a type Python "
-        "has no way to hand over yet.")

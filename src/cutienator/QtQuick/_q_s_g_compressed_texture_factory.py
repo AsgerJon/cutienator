@@ -84,6 +84,13 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGCompressedTextureFactory'
 
+  #  What C++ makes a QSGCompressedTextureFactory of, unasked, where a
+  #  QSGCompressedTextureFactory is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGCompressedTextureFactory is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QTextureFileData',)
+
   #  A C++ QSGCompressedTextureFactory Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -105,7 +112,7 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
   @overload(NoneType)
   def createTexture(
       self,
-      a0: Optional[QQuickWindow],
+      window: Optional[QQuickWindow],
   ) -> Optional[QSGTexture]:
     """
     Calls Qt's 'QSGTexture
@@ -117,7 +124,7 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -137,7 +144,7 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
       ritual = (
           'ritual_own_ZNK27QSGCompressedTextureFactory13createTextureEP12QQ'
           'uickWindow')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(window))
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 

@@ -57,8 +57,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
     removes a C++ QQmlTypeData.
   - Qt's 'void QQmlTypeData::scriptImported(const
     QQmlRefPointer<QQmlScriptBlob> &blob, const QV4::CompiledData::Location
-    &location, const QString &nameSpace, const QString &qualifier)': takes a
-    type Python has no way to hand over yet.
+    &location, const QString &nameSpace, const QString &qualifier)': names
+    'QQmlRefPointer<QQmlScriptBlob>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -568,7 +568,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
     self.uglySide.call('ritual_ZN12QQmlTypeData4doneEv')
 
   @overload(QQmlDataBlob.SourceCodeData)
-  def dataReceived(self, a0: QQmlDataBlob.SourceCodeData) -> None:
+  def dataReceived(self, data: QQmlDataBlob.SourceCodeData) -> None:
     """
     Calls Qt's 'void QQmlTypeData::dataReceived(const SourceCodeData &a0)'.
 
@@ -577,7 +577,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
     Parameters
     ----------
 
-    a0 : QQmlDataBlob.SourceCodeData
+    data : QQmlDataBlob.SourceCodeData
       Passed on as a value: Qt reads the C++ QQmlDataBlob::SourceCodeData,
       which stays Python's own.
     """
@@ -585,7 +585,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
     self.uglySide.call(
         'ritual_ZN12QQmlTypeData12dataReceivedERKN12QQmlDataBlob14SourceCod'
         'eDataE',
-        self._valueOf(a0),
+        self._valueOf(data),
     )
 
   @overload(WAIT['QQmlPrivate.CachedQmlUnit'])

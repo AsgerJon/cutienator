@@ -42,9 +42,9 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QVertexIndexVector::setDataUint(const QList<quint32> &data)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint32>', which has no cute class yet.
   - Qt's 'void QVertexIndexVector::setDataUshort(const QList<quint16>
-    &data)': takes a type Python has no way to hand over yet.
+    &data)': names 'QList<quint16>', which has no cute class yet.
   - Qt's 'const void *QVertexIndexVector::data() const': gives 'void', which
     has no cute class yet.
   - Qt's 'QVertexIndexVector::~QVertexIndexVector()': the destructor: Python
@@ -186,20 +186,20 @@ class QVertexIndexVector(CuteMixin, metaclass=MetaCute):
   def setDataUint(*__, **_) -> Never:
     """
     Qt's 'void QVertexIndexVector::setDataUint(const QList<quint32> &data)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVertexIndexVector.setDataUint' has no cute function yet. Qt's "
         "'void QVertexIndexVector::setDataUint(const QList<quint32> "
-        "&data)': takes a type Python has no way to hand over yet.")
+        "&data)': names 'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def setDataUshort(*__, **_) -> Never:
     """
     Qt's 'void QVertexIndexVector::setDataUshort(const QList<quint16>
-    &data)': takes a type Python has no way to hand over yet.
+    &data)': names 'QList<quint16>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVertexIndexVector.setDataUshort' has no cute function yet. Qt's "
         "'void QVertexIndexVector::setDataUshort(const QList<quint16> "
-        "&data)': takes a type Python has no way to hand over yet.")
+        "&data)': names 'QList<quint16>', which has no cute class yet.")

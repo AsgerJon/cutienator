@@ -185,7 +185,7 @@ class QAccessibleTree(QAccessibleTable):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, iface: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int QAccessibleTree::indexOfChild(const QAccessibleInterface
     *a0) const'.
@@ -195,7 +195,7 @@ class QAccessibleTree(QAccessibleTable):
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    iface : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -208,7 +208,7 @@ class QAccessibleTree(QAccessibleTable):
           'ritual_own_ZNK15QAccessibleTree12indexOfChildEPK20QAccessibleInt'
           'erface')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QAccessibleInterface'),
+        ritual, self._addressOf(iface, 'QAccessibleInterface'),
     )
 
   def rowCount(self) -> int:

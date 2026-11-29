@@ -12,6 +12,7 @@ QHttpServerParser binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QHttpServerResponder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice
   from ..QtNetwork import QHostAddress
@@ -55,16 +56,15 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerParser that has a ritual and that Python
-  can call so far, 10 names in all: 'parseRequestLine', 'sendContinue',
-  'readBodyFast', 'readRequestBodyRaw', 'sendError', 'isUrlSizeAllowed',
-  'clear', 'contentLength', 'headerField', 'getClientIpAddressAndPort'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 11 names in all: 'parseRequestLine', 'sendContinue',
+  'readBodyFast', 'readRequestBodyRaw', 'getChunkSize', 'sendError',
+  'isUrlSizeAllowed', 'clear', 'contentLength', 'headerField',
+  'getClientIpAddressAndPort'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'qsizetype QHttpServerParser::getChunkSize(QIODevice *socket,
-    qsizetype *chunkSize)': takes a number to change where it is.
   - Qt's 'QHttpServerParser::~QHttpServerParser()': the destructor: Python
     removes its C++ QHttpServerParser by it, and has no other use for it.
 
@@ -88,9 +88,8 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpServerParser back gives a copy the ritual made
     for Python, in a new cute QHttpServerParser.
   - Each name of Qt's QHttpServerParser that has no cute function yet,
-    'getChunkSize', 'parse', 'readHeader', 'readRequestBodyChunked',
-    'readRequestLine', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'parse', 'readHeader', 'readRequestBodyChunked', 'readRequestLine', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpServerParser, each a class in here as in
@@ -386,6 +385,38 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
         self._addressOf(socket), size,
     )
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def getChunkSize(self, socket: Optional[QIODevice]) -> Tuple[int, int]:
+    """
+    Calls Qt's 'qsizetype QHttpServerParser::getChunkSize(QIODevice *socket,
+    qsizetype *chunkSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverparser.html#getChunkSize
+
+    Parameters
+    ----------
+
+    socket : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'chunkSize'.
+    """
+    #  qsizetype QHttpServerParser::getChunkSize(QIODevice *socket, qsizetype
+    #      *chunkSize)
+    chunkSize = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN17QHttpServerParser12getChunkSizeEP9QIODevicePx',
+        self._addressOf(socket), ctypes.addressof(chunkSize),
+    )
+    return given, chunkSize.value
+
   @overload(QIODevice, QHttpServerResponder.StatusCode)
   @overload(NoneType, QHttpServerResponder.StatusCode)
   def sendError(
@@ -447,17 +478,6 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerParser::clear()
     self.uglySide.call('ritual_ZN17QHttpServerParser5clearEv')
-
-  @staticmethod
-  def getChunkSize(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QHttpServerParser::getChunkSize(QIODevice *socket,
-    qsizetype *chunkSize)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QHttpServerParser.getChunkSize' has no cute function yet. Qt's "
-        "'qsizetype QHttpServerParser::getChunkSize(QIODevice *socket, "
-        "qsizetype *chunkSize)': takes a number to change where it is.")
 
   @staticmethod
   def parse(*__, **_) -> Never:

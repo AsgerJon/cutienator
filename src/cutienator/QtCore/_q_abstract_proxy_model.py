@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractProxyModelPrivate = WAIT['QAbstractProxyModelPrivate']
   QItemSelection = WAIT['QItemSelection']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
@@ -55,7 +56,7 @@ class QAbstractProxyModel(QAbstractItemModel):
   'sort', 'span', 'hasChildren', 'sibling', 'mimeData', 'canDropMimeData',
   'dropMimeData', 'mimeTypes', 'supportedDragActions',
   'supportedDropActions', 'roleNames', 'sourceModelChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +73,6 @@ class QAbstractProxyModel(QAbstractItemModel):
   - Qt's 'QModelIndex QAbstractProxyModel::createSourceIndex(int row, int
     col, void *internalPtr) const': names 'void', which has no cute class
     yet.
-  - Qt's 'QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate
-    &a0, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
     const': takes in Python what 'QAbstractProxyModelPrivate
     *QAbstractProxyModel::d_func()' takes.
@@ -1037,6 +1036,40 @@ class QAbstractProxyModel(QAbstractItemModel):
     self._noteCreation(QAbstractProxyModel, lambda: Rituals.call(
         'ritual_ZN19QAbstractProxyModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractProxyModelPrivate, QObject)
+  @overload(QAbstractProxyModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractProxyModelPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate &a0,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractproxymodel.html#QAbstractProxyModel
+
+    Parameters
+    ----------
+
+    dd : QAbstractProxyModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAbstractProxyModel::QAbstractProxyModel(QAbstractProxyModelPrivate
+    #      &a0, QObject *parent)
+    self._noteCreation(QAbstractProxyModel, lambda: Rituals.call(
+        'ritual_ZN19QAbstractProxyModelC1ER26QAbstractProxyModelPrivateP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

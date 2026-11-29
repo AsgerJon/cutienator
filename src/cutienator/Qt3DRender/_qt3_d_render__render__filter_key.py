@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -23,7 +24,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
 
@@ -45,8 +46,9 @@ class FilterKey(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::FilterKey that has a ritual and
-  that Python can call so far, 4 names in all: 'cleanup', 'value', 'name',
-  'syncFromFrontEnd'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 5 names in all: 'cleanup', 'value', 'name',
+  'syncFromFrontEnd', 'equals'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +59,6 @@ class FilterKey(Qt3DRender.Render.BackendNode):
     operator between other classes, written inside this one.
   - Qt's 'bool operator!=(const FilterKey &lhs, const FilterKey &rhs)': an
     operator between other classes, written inside this one.
-  - Qt's 'bool Qt3DRender::Render::FilterKey::equals(const FilterKey &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -71,9 +71,6 @@ class FilterKey(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::FilterKey.
-  - Each name of Qt's Qt3DRender::Render::FilterKey that has no cute function
-    yet, 'equals', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +139,29 @@ class FilterKey(Qt3DRender.Render.BackendNode):
     #  const QString &Qt3DRender::Render::FilterKey::name() const
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender6Render9FilterKey4nameEv',
+    )
+
+  @overload(THIS)
+  def equals(self, other: FilterKey) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::Render::FilterKey::equals(const FilterKey
+    &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-filterkey.html#equals
+
+    Parameters
+    ----------
+
+    other : FilterKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DRender::Render::FilterKey::equals(const FilterKey &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render9FilterKey6equalsERKS1_',
+        self._addressOf(other),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,14 +259,3 @@ class FilterKey(Qt3DRender.Render.BackendNode):
           'ritual_own_ZN10Qt3DRender6Render9FilterKey16syncFromFrontEndEPKN'
           '8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool Qt3DRender::Render::FilterKey::equals(const FilterKey &other)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.FilterKey.equals' has no cute function yet. "
-        "Qt's 'bool Qt3DRender::Render::FilterKey::equals(const FilterKey "
-        "&other) const': takes a type Python has no way to hand over yet.")

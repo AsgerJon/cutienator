@@ -23,9 +23,9 @@ from ..QtCore import QList
 from . import QSvgNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QPointF, QSizeF
+  from ..QtCore import QPointF, QRectF, QSizeF
   from ..QtGui import QPainter
   from . import QSvgExtraStates, QSvgTspan
 else:
@@ -34,6 +34,7 @@ else:
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
+  QRectF = WAIT['QRectF']
   QSizeF = WAIT['QSizeF']
   QSvgExtraStates = WAIT['QSvgExtraStates']
   QSvgTspan = WAIT['QSvgTspan']
@@ -55,27 +56,17 @@ class QSvgText(QSvgNode):
   -----------
 
   Every function of Qt's QSvgText that has a ritual and that Python can call
-  so far, 11 names in all: 'setTextArea', 'type', 'separateFillStroke',
-  'addTspan', 'tspans', 'addText', 'addLineBreak', 'setWhitespaceMode',
-  'position', 'size', 'whitespaceMode'. It can be made from Python, in 1 way;
-  see '__init__'.
+  so far, 16 names in all: 'setTextArea', 'drawCommand', 'shouldDrawNode',
+  'type', 'separateFillStroke', 'addTspan', 'tspans', 'addText',
+  'addLineBreak', 'setWhitespaceMode', 'internalFastBounds',
+  'internalBounds', 'position', 'size', 'whitespaceMode', 'draw_helper'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgText::~QSvgText()': the destructor: Python never removes a C++
     QSvgText.
-  - Qt's 'void QSvgText::drawCommand(QPainter *p, QSvgExtraStates &states)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgText::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgText::internalFastBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgText::internalBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgText::draw_helper(QPainter *p, QSvgExtraStates &states,
-    QRectF *boundingRect) const': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -87,9 +78,6 @@ class QSvgText(QSvgNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgText.
-  - Each name of Qt's QSvgText that has no cute function yet, 'draw_helper',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSvgText, each a class in here as in C++, and
@@ -132,6 +120,37 @@ class QSvgText(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgText::shouldDrawNode(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtext.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgText::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK8QSvgText14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   def type(self) -> QSvgNode.Type:
     """
@@ -204,6 +223,85 @@ class QSvgText(QSvgNode):
     address = self.uglySide.call('ritual_ZNK8QSvgText6tspansEv')
     from . import QSvgTspan
     return QList[QSvgTspan]._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalFastBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgText::internalFastBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtext.html#internalFastBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgText::internalFastBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgText18internalFastBoundsEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgText::internalBounds(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtext.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgText::internalBounds(QPainter *p, QSvgExtraStates &states)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgText14internalBoundsEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def position(self) -> QPointF:
     """
@@ -358,6 +456,36 @@ class QSvgText(QSvgNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgText::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtext.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgText::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN8QSvgText11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
   @overload(QSvgTspan)
   @overload(NoneType)
   def addTspan(self, tspan: Optional[QSvgTspan]) -> None:
@@ -403,15 +531,44 @@ class QSvgText(QSvgNode):
     #  void QSvgText::addLineBreak()
     self.uglySide.call('ritual_ZN8QSvgText12addLineBreakEv')
 
-  @staticmethod
-  def draw_helper(*__, **_) -> Never:
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  @overload(QPainter, QSvgExtraStates, QRectF)
+  @overload(QPainter, QSvgExtraStates, NoneType)
+  @overload(NoneType, QSvgExtraStates, QRectF)
+  @overload(NoneType, QSvgExtraStates, NoneType)
+  def draw_helper(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      boundingRect: Optional[QRectF] = None,
+  ) -> None:
     """
-    Qt's 'void QSvgText::draw_helper(QPainter *p, QSvgExtraStates &states,
-    QRectF *boundingRect) const': takes a type Python has no way to hand over
-    yet.
+    Calls Qt's 'void QSvgText::draw_helper(QPainter *p, QSvgExtraStates
+    &states, QRectF *boundingRect) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtext.html#draw_helper
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    boundingRect : Optional[QRectF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QSvgText.draw_helper' has no cute function yet. Qt's 'void "
-        "QSvgText::draw_helper(QPainter *p, QSvgExtraStates &states, QRectF "
-        "*boundingRect) const': takes a type Python has no way to hand over "
-        "yet.")
+    #  void QSvgText::draw_helper(QPainter *p, QSvgExtraStates &states,
+    #      QRectF *boundingRect) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgText11draw_helperEP8QPainterR15QSvgExtraStatesP6QRe'
+        'ctF',
+        self._addressOf(p), self._addressOf(states),
+        self._addressOf(boundingRect),
+    )

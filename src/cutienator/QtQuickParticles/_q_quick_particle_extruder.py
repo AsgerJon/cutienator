@@ -261,7 +261,7 @@ class QQuickParticleExtruder(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRectF)
-  def extrude(self, a0: QRectF) -> QPointF:
+  def extrude(self, rect: QRectF) -> QPointF:
     """
     Calls Qt's 'QPointF QQuickParticleExtruder::extrude(const QRectF &a0)'.
 
@@ -271,7 +271,7 @@ class QQuickParticleExtruder(QObject):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -285,7 +285,7 @@ class QQuickParticleExtruder(QObject):
     ritual = 'ritual_ZN22QQuickParticleExtruder7extrudeERK6QRectF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QQuickParticleExtruder7extrudeERK6QRectF'
-    address = self.uglySide.call(ritual, self._valueOf(a0))
+    address = self.uglySide.call(ritual, self._valueOf(rect))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 

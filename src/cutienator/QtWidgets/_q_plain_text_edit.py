@@ -48,6 +48,7 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPagedPaintDevice = WAIT['QPagedPaintDevice']
   QPaintEvent = WAIT['QPaintEvent']
+  QPlainTextEditPrivate = WAIT['QPlainTextEditPrivate']
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QRegularExpression = WAIT['QRegularExpression']
@@ -106,7 +107,7 @@ class QPlainTextEdit(QAbstractScrollArea):
   'insertFromMimeData', 'inputMethodEvent', 'scrollContentsBy',
   'doSetTextCursor', 'firstVisibleBlock', 'contentOffset',
   'blockBoundingRect', 'blockBoundingGeometry', 'getPaintContext', 'zoomInF'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +121,10 @@ class QPlainTextEdit(QAbstractScrollArea):
   - Qt's 'QPlainTextEdit::~QPlainTextEdit()': the destructor: Python never
     removes a C++ QPlainTextEdit.
   - Qt's 'void QPlainTextEdit::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': takes a type Python has
-    no way to hand over yet.
+    QList<QTextEdit::ExtraSelection> &selections)': names
+    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
   - Qt's 'QList<QTextEdit::ExtraSelection> QPlainTextEdit::extraSelections()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -1332,6 +1331,38 @@ class QPlainTextEdit(QAbstractScrollArea):
         text, self._addressOf(parent),
     ))
 
+  @overload(QPlainTextEditPrivate, QWidget)
+  @overload(QPlainTextEditPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QPlainTextEditPrivate,
+      parent: Optional[QWidget],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaintextedit.html#QPlainTextEdit
+
+    Parameters
+    ----------
+
+    dd : QPlainTextEditPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QPlainTextEdit::QPlainTextEdit(QPlainTextEditPrivate &dd, QWidget
+    #      *parent)
+    self._noteCreation(QPlainTextEdit, lambda: Rituals.call(
+        'ritual_ZN14QPlainTextEditC1ER21QPlainTextEditPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2387,7 +2418,7 @@ class QPlainTextEdit(QAbstractScrollArea):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QPlainTextEdit::inputMethodEvent(QInputMethodEvent
     *a0)'.
@@ -2398,7 +2429,7 @@ class QPlainTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    e : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2409,7 +2440,7 @@ class QPlainTextEdit(QAbstractScrollArea):
       ritual = (
           'ritual_own_ZN14QPlainTextEdit16inputMethodEventEP17QInputMethodE'
           'vent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(int, int)
   def scrollContentsBy(self, dx: int, dy: int) -> None:
@@ -2489,11 +2520,11 @@ class QPlainTextEdit(QAbstractScrollArea):
   def setExtraSelections(*__, **_) -> Never:
     """
     Qt's 'void QPlainTextEdit::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': takes a type Python has
-    no way to hand over yet.
+    QList<QTextEdit::ExtraSelection> &selections)': names
+    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlainTextEdit.setExtraSelections' has no cute function yet. Qt's "
         "'void QPlainTextEdit::setExtraSelections(const "
-        "QList<QTextEdit::ExtraSelection> &selections)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QTextEdit::ExtraSelection> &selections)': names "
+        "'QList<QTextEdit::ExtraSelection>', which has no cute class yet.")

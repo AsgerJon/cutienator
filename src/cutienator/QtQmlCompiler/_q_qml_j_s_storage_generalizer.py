@@ -51,8 +51,8 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
   - Qt's 'QQmlJSStorageGeneralizer::QQmlJSStorageGeneralizer(const
     QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations)': takes a type Python has no
-    way to hand over yet.
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
   - Qt's 'Verdict
     QQmlJSStorageGeneralizer::startInstruction(QV4::Moth::Instr::Type a0)':
     gives the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot
@@ -125,8 +125,8 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
     Qt's 'QQmlJSStorageGeneralizer::QQmlJSStorageGeneralizer(const
     QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations)': takes a type Python has no
-    way to hand over yet.
+    const InstructionAnnotations &annotations)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSStorageGeneralizer.__init__' has no cute function yet. Qt's "
@@ -134,7 +134,8 @@ class QQmlJSStorageGeneralizer(QQmlJSCompilePass):
         "QV4::Compiler::JSUnitGenerator *jsUnitGenerator, const "
         "QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger, const "
         "BasicBlocks &basicBlocks, const InstructionAnnotations "
-        "&annotations)': takes a type Python has no way to hand over yet.")
+        "&annotations)': names 'QQmlJSCompilePass::BasicBlocks', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

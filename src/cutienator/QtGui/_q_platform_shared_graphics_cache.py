@@ -57,14 +57,14 @@ class QPlatformSharedGraphicsCache(QObject):
   - Qt's 'int QPlatformSharedGraphicsCache::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QPlatformSharedGraphicsCache::requestItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::insertItems(const QByteArray
     &cacheId, const QList<quint32> &itemIds, const QList<QImage> &items)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint32>', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
   - Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
     *bufferId)': names 'void', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
@@ -76,15 +76,15 @@ class QPlatformSharedGraphicsCache(QObject):
   - Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
     *bufferId)': names 'void', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsAvailable(const QByteArray
     &cacheId, void *bufferId, const QList<quint32> &itemIds, const
     QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
     yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsInvalidated(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)': takes a type Python
-    has no way to hand over yet.
+    QByteArray &cacheId, const QList<quint32> &itemIds)': names
+    'QList<quint32>', which has no cute class yet.
   - Qt's 'void QPlatformSharedGraphicsCache::itemsUpdated(const QByteArray
     &cacheId, void *bufferId, const QList<quint32> &itemIds, const
     QList<QPoint> &positionsInBuffer)': names 'void', which has no cute class
@@ -457,14 +457,14 @@ class QPlatformSharedGraphicsCache(QObject):
     """
     Qt's 'void QPlatformSharedGraphicsCache::insertItems(const QByteArray
     &cacheId, const QList<quint32> &itemIds, const QList<QImage> &items)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSharedGraphicsCache.insertItems' has no cute function "
         "yet. Qt's 'void QPlatformSharedGraphicsCache::insertItems(const "
         "QByteArray &cacheId, const QList<quint32> &itemIds, const "
-        "QList<QImage> &items)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<QImage> &items)': names 'QList<quint32>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def itemsAvailable(*__, **_) -> Never:
@@ -485,28 +485,28 @@ class QPlatformSharedGraphicsCache(QObject):
   def itemsInvalidated(*__, **_) -> Never:
     """
     Qt's 'void QPlatformSharedGraphicsCache::itemsInvalidated(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)': takes a type Python
-    has no way to hand over yet.
+    QByteArray &cacheId, const QList<quint32> &itemIds)': names
+    'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSharedGraphicsCache.itemsInvalidated' has no cute "
         "function yet. Qt's 'void "
         "QPlatformSharedGraphicsCache::itemsInvalidated(const QByteArray "
-        "&cacheId, const QList<quint32> &itemIds)': takes a type Python has "
-        "no way to hand over yet.")
+        "&cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def itemsMissing(*__, **_) -> Never:
     """
     Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSharedGraphicsCache.itemsMissing' has no cute function "
         "yet. Qt's 'void QPlatformSharedGraphicsCache::itemsMissing(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': takes a type "
-        "Python has no way to hand over yet.")
+        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
+        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def itemsUpdated(*__, **_) -> Never:
@@ -539,27 +539,27 @@ class QPlatformSharedGraphicsCache(QObject):
   def releaseItems(*__, **_) -> Never:
     """
     Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSharedGraphicsCache.releaseItems' has no cute function "
         "yet. Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': takes a type "
-        "Python has no way to hand over yet.")
+        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
+        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def requestItems(*__, **_) -> Never:
     """
     Qt's 'void QPlatformSharedGraphicsCache::requestItems(const QByteArray
-    &cacheId, const QList<quint32> &itemIds)': takes a type Python has no way
-    to hand over yet.
+    &cacheId, const QList<quint32> &itemIds)': names 'QList<quint32>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformSharedGraphicsCache.requestItems' has no cute function "
         "yet. Qt's 'void QPlatformSharedGraphicsCache::requestItems(const "
-        "QByteArray &cacheId, const QList<quint32> &itemIds)': takes a type "
-        "Python has no way to hand over yet.")
+        "QByteArray &cacheId, const QList<quint32> &itemIds)': names "
+        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def sizeOfBuffer(*__, **_) -> Never:

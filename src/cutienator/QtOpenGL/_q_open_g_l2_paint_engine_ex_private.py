@@ -25,15 +25,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QRect
-  from ..QtGui import QBrush
-  from . import QOpenGLRect
+  from ..QtGui import QBrush, QVectorPath
+  from . import QOpenGL2PEXVertexArray, QOpenGLRect
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QOpenGL2PEXVertexArray = WAIT['QOpenGL2PEXVertexArray']
   QOpenGLRect = WAIT['QOpenGLRect']
   QRect = WAIT['QRect']
+  QVectorPath = WAIT['QVectorPath']
 
 
 class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
@@ -49,13 +51,14 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   -----------
 
   Every function of Qt's QOpenGL2PaintEngineExPrivate that has a ritual and
-  that Python can call so far, 15 names in all: 'updateMatrix',
+  that Python can call so far, 18 names in all: 'updateMatrix',
   'updateCompositionMode', 'activateTextureUnit', 'resetGLState',
-  'composite', 'setBrush', 'useSimpleShader', 'clearClip',
-  'resetClipIfNeeded', 'updateClipScissorTest', 'setScissor',
-  'regenerateClip', 'systemStateChanged', 'setVertexAttribArrayEnabled',
-  'syncGlState'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'drawVertexArrays', 'composite', 'fillStencilWithVertexArray', 'setBrush',
+  'useSimpleShader', 'clearClip', 'writeClip', 'resetClipIfNeeded',
+  'updateClipScissorTest', 'setScissor', 'regenerateClip',
+  'systemStateChanged', 'setVertexAttribArrayEnabled', 'syncGlState'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,24 +81,15 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   - Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float
     *data, int *stops, int stopCount, GLenum primitive)': names 'float',
     which has no cute class yet.
-  - Qt's 'void
-    QOpenGL2PaintEngineExPrivate::drawVertexArrays(QOpenGL2PEXVertexArray
-    &vertexArray, GLenum primitive)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const
     float *data, int count, int *stops, int stopCount, const QOpenGLRect
     &bounds, StencilFillMode mode)': names 'float', which has no cute class
     yet.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(
-    QOpenGL2PEXVertexArray &vertexArray, bool useWindingFill)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
     newMode)': names the enum 'EngineMode', whose class cannot be named here.
   - Qt's 'GLuint QOpenGL2PaintEngineExPrivate::location(const
     QOpenGLEngineShaderManager::Uniform uniform)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::writeClip(const QVectorPath
-    &path, uint value)': takes a type Python has no way to hand over yet.
   - Qt's 'QOpenGLEngineShaderManager
     *QOpenGL2PaintEngineExPrivate::shaderManagerForEngine(
     QOpenGL2PaintEngineEx *engine)': names 'QOpenGL2PaintEngineEx', which has
@@ -125,12 +119,11 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   - Python never removes the C++ QOpenGL2PaintEngineExPrivate.
   - Each name of Qt's QOpenGL2PaintEngineExPrivate that has no cute function
     yet, '__init__', 'bindTexture', 'cleanupVectorPath', 'drawCachedGlyphs',
-    'drawPixmapFragments', 'drawTexture', 'drawVertexArrays', 'fill',
-    'fillStencilWithVertexArray', 'getData', 'location',
+    'drawPixmapFragments', 'drawTexture', 'fill', 'getData', 'location',
     'prepareForCachedGlyphDraw', 'prepareForDraw', 'shaderManagerForEngine',
     'stroke', 'transferMode', 'updateBrushTexture', 'updateBrushUniforms',
-    'updateTexture', 'uploadData', 'uploadIndexData', 'writeClip', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'updateTexture', 'uploadData', 'uploadIndexData', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGL2PaintEngineExPrivate, each a class in
@@ -368,6 +361,38 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'ritual_ZN28QOpenGL2PaintEngineExPrivate12resetGLStateEv',
     )
 
+  @overload(QOpenGL2PEXVertexArray, int)
+  def drawVertexArrays(
+      self,
+      vertexArray: QOpenGL2PEXVertexArray,
+      primitive: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QOpenGL2PaintEngineExPrivate::drawVertexArrays(QOpenGL2PEXVertexArray
+    &vertexArray, GLenum primitive)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#drawVertexArrays
+
+    Parameters
+    ----------
+
+    vertexArray : QOpenGL2PEXVertexArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    primitive : int
+      Passed on as it is.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::drawVertexArrays(
+    #      QOpenGL2PEXVertexArray &vertexArray, GLenum primitive)
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysER22QOpen'
+        'GL2PEXVertexArrayj',
+        self._addressOf(vertexArray), primitive,
+    )
+
   @overload(QOpenGLRect)
   def composite(self, boundingRect: QOpenGLRect) -> None:
     """
@@ -389,6 +414,38 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     self.uglySide.call(
         'ritual_ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect',
         self._valueOf(boundingRect),
+    )
+
+  @overload(QOpenGL2PEXVertexArray, bool)
+  def fillStencilWithVertexArray(
+      self,
+      vertexArray: QOpenGL2PEXVertexArray,
+      useWindingFill: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(
+    QOpenGL2PEXVertexArray &vertexArray, bool useWindingFill)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    vertexArray : QOpenGL2PEXVertexArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    useWindingFill : bool
+      Passed on as it is.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(
+    #      QOpenGL2PEXVertexArray &vertexArray, bool useWindingFill)
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArra'
+        'yER22QOpenGL2PEXVertexArrayb',
+        self._addressOf(vertexArray), useWindingFill,
     )
 
   def useSimpleShader(self) -> None:
@@ -420,6 +477,32 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     #  void QOpenGL2PaintEngineExPrivate::clearClip(uint value)
     self.uglySide.call(
         'ritual_ZN28QOpenGL2PaintEngineExPrivate9clearClipEj', value,
+    )
+
+  @overload(QVectorPath, int)
+  def writeClip(self, path: QVectorPath, value: int) -> None:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::writeClip(const
+    QVectorPath &path, uint value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#writeClip
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : int
+      Passed on as it is.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::writeClip(const QVectorPath &path,
+    #      uint value)
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate9writeClipERK11QVectorPathj',
+        self._addressOf(path), value,
     )
 
   def resetClipIfNeeded(self) -> None:
@@ -574,27 +657,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "for it that could be told from the rest.")
 
   @staticmethod
-  def drawVertexArrays(*__, **_) -> Never:
-    """
-    - Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float
-      *data, int *stops, int stopCount, GLenum primitive)': names 'float',
-      which has no cute class yet.
-    - Qt's 'void
-      QOpenGL2PaintEngineExPrivate::drawVertexArrays(QOpenGL2PEXVertexArray
-      &vertexArray, GLenum primitive)': takes a type Python has no way to
-      hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.drawVertexArrays' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float *data, "
-        "int *stops, int stopCount, GLenum primitive)': names 'float', "
-        "which has no cute class yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::drawVertexArrays(QOpenGL2PEXVertexArr"
-        "ay &vertexArray, GLenum primitive)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
   def fill(*__, **_) -> Never:
     """
     Qt's 'void QOpenGL2PaintEngineExPrivate::fill(const QVectorPath &path)':
@@ -608,28 +670,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "&path)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
         "identifier 'QOpenGL2PEVectorPathCache'.")
-
-  @staticmethod
-  def fillStencilWithVertexArray(*__, **_) -> Never:
-    """
-    - Qt's 'void
-      QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const float
-      *data, int count, int *stops, int stopCount, const QOpenGLRect &bounds,
-      StencilFillMode mode)': names 'float', which has no cute class yet.
-    - Qt's 'void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(
-      QOpenGL2PEXVertexArray &vertexArray, bool useWindingFill)': takes a
-      type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.fillStencilWithVertexArray' has no "
-        "cute function yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const "
-        "float *data, int count, int *stops, int stopCount, const "
-        "QOpenGLRect &bounds, StencilFillMode mode)': names 'float', which "
-        "has no cute class yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(QOpenGL2PE"
-        "XVertexArray &vertexArray, bool useWindingFill)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def getData(*__, **_) -> Never:
@@ -804,15 +844,3 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "QOpenGL2PaintEngineExPrivate::uploadIndexData(const void *data, "
         "GLenum indexValueType, GLuint count)': names 'void', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def writeClip(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::writeClip(const QVectorPath
-    &path, uint value)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.writeClip' has no cute function yet. "
-        "Qt's 'void QOpenGL2PaintEngineExPrivate::writeClip(const "
-        "QVectorPath &path, uint value)': takes a type Python has no way to "
-        "hand over yet.")

@@ -156,6 +156,12 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
           'ritual_cast_QQuickStateChangeScript_QQuickStateActionEvent',
   }
 
+  #  What C++ makes a QQuickStateChangeScript of, unasked, where a
+  #  QQuickStateChangeScript is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickStateChangeScript is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickStateChangeScript Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -256,7 +262,7 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlScriptString)
-  def setScript(self, a0: QQmlScriptString) -> None:
+  def setScript(self, s: QQmlScriptString) -> None:
     """
     Calls Qt's 'void QQuickStateChangeScript::setScript(const
     QQmlScriptString &a0)'.
@@ -267,18 +273,18 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : QQmlScriptString
+    s : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
     """
     #  void QQuickStateChangeScript::setScript(const QQmlScriptString &a0)
     self.uglySide.call(
         'ritual_ZN23QQuickStateChangeScript9setScriptERK16QQmlScriptString',
-        self._valueOf(a0),
+        self._valueOf(s),
     )
 
   @overload(str)
-  def setName(self, a0: str) -> None:
+  def setName(self, n: str) -> None:
     """
     Calls Qt's 'void QQuickStateChangeScript::setName(const QString &a0)'.
 
@@ -288,12 +294,12 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
     Parameters
     ----------
 
-    a0 : str
+    n : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickStateChangeScript::setName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN23QQuickStateChangeScript7setNameERK7QString', a0,
+        'ritual_ZN23QQuickStateChangeScript7setNameERK7QString', n,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

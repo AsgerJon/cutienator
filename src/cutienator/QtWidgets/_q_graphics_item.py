@@ -7,6 +7,7 @@ QGraphicsItem binding of the Qt C++
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QPointF, QRectF, QSize, QVariant
   from ..QtGui import QCursor, QFocusEvent, QInputMethodEvent, QKeyEvent
@@ -38,6 +39,7 @@ else:
   QFocusEvent = WAIT['QFocusEvent']
   QGraphicsEffect = WAIT['QGraphicsEffect']
   QGraphicsItemGroup = WAIT['QGraphicsItemGroup']
+  QGraphicsItemPrivate = WAIT['QGraphicsItemPrivate']
   QGraphicsSceneContextMenuEvent = WAIT['QGraphicsSceneContextMenuEvent']
   QGraphicsSceneDragDropEvent = WAIT['QGraphicsSceneDragDropEvent']
   QGraphicsSceneHoverEvent = WAIT['QGraphicsSceneHoverEvent']
@@ -71,7 +73,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsItem that has a ritual and that Python can
-  call so far, 163 names in all: 'scene', 'parentItem', 'topLevelItem',
+  call so far, 164 names in all: 'scene', 'parentItem', 'topLevelItem',
   'parentObject', 'parentWidget', 'topLevelWidget', 'window', 'panel',
   'setParentItem', 'childItems', 'isWidget', 'isWindow', 'isPanel',
   'toGraphicsObject', 'group', 'setGroup', 'flags', 'setFlag', 'setFlags',
@@ -88,19 +90,20 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   'focusItem', 'focusScopeItem', 'grabMouse', 'ungrabMouse', 'grabKeyboard',
   'ungrabKeyboard', 'pos', 'x', 'setX', 'y', 'setY', 'scenePos', 'setPos',
   'moveBy', 'ensureVisible', 'transform', 'sceneTransform',
-  'deviceTransform', 'setTransform', 'resetTransform', 'setRotation',
-  'rotation', 'setScale', 'scale', 'transformations', 'setTransformations',
-  'transformOriginPoint', 'setTransformOriginPoint', 'advance', 'zValue',
-  'setZValue', 'stackBefore', 'boundingRect', 'childrenBoundingRect',
-  'sceneBoundingRect', 'shape', 'isClipped', 'clipPath', 'contains',
-  'collidesWithItem', 'collidesWithPath', 'collidingItems', 'isObscured',
-  'isObscuredBy', 'opaqueArea', 'boundingRegion',
-  'boundingRegionGranularity', 'setBoundingRegionGranularity', 'paint',
-  'update', 'scroll', 'mapToItem', 'mapToParent', 'mapToScene',
-  'mapRectToItem', 'mapRectToParent', 'mapRectToScene', 'mapFromItem',
-  'mapFromParent', 'mapFromScene', 'mapRectFromItem', 'mapRectFromParent',
-  'mapRectFromScene', 'isAncestorOf', 'commonAncestorItem', 'isUnderMouse',
-  'data', 'setData', 'inputMethodHints', 'setInputMethodHints', 'type',
+  'deviceTransform', 'itemTransform', 'setTransform', 'resetTransform',
+  'setRotation', 'rotation', 'setScale', 'scale', 'transformations',
+  'setTransformations', 'transformOriginPoint', 'setTransformOriginPoint',
+  'advance', 'zValue', 'setZValue', 'stackBefore', 'boundingRect',
+  'childrenBoundingRect', 'sceneBoundingRect', 'shape', 'isClipped',
+  'clipPath', 'contains', 'collidesWithItem', 'collidesWithPath',
+  'collidingItems', 'isObscured', 'isObscuredBy', 'opaqueArea',
+  'boundingRegion', 'boundingRegionGranularity',
+  'setBoundingRegionGranularity', 'paint', 'update', 'scroll', 'mapToItem',
+  'mapToParent', 'mapToScene', 'mapRectToItem', 'mapRectToParent',
+  'mapRectToScene', 'mapFromItem', 'mapFromParent', 'mapFromScene',
+  'mapRectFromItem', 'mapRectFromParent', 'mapRectFromScene', 'isAncestorOf',
+  'commonAncestorItem', 'isUnderMouse', 'data', 'setData',
+  'inputMethodHints', 'setInputMethodHints', 'type',
   'installSceneEventFilter', 'removeSceneEventFilter', 'updateMicroFocus',
   'sceneEventFilter', 'sceneEvent', 'contextMenuEvent', 'dragEnterEvent',
   'dragLeaveEvent', 'dragMoveEvent', 'dropEvent', 'focusInEvent',
@@ -109,7 +112,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'wheelEvent',
   'inputMethodEvent', 'inputMethodQuery', 'itemChange', 'extension',
   'addToIndex', 'removeFromIndex', 'prepareGeometryChange', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,16 +124,12 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     takes.
   - Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem
     **blockingPanel) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QTransform QGraphicsItem::itemTransform(const QGraphicsItem *other,
-    bool *ok) const': takes a number to change where it is.
   - Qt's 'bool QGraphicsItem::supportsExtension(Extension extension) const':
     names the enum 'QGraphicsItem::Extension', whose class cannot be named
     here.
   - Qt's 'void QGraphicsItem::setExtension(Extension extension, const
     QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
     class cannot be named here.
-  - Qt's 'QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd,
-    QGraphicsItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QGraphicsItemPrivate *QGraphicsItem::d_func() const': takes
     in Python what 'QGraphicsItemPrivate *QGraphicsItem::d_func()' takes.
 
@@ -151,9 +150,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGraphicsItem.
   - Each name of Qt's QGraphicsItem that has no cute function yet,
-    'isBlockedByModalPanel', 'itemTransform', 'setExtension',
-    'supportsExtension', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'isBlockedByModalPanel', 'setExtension', 'supportsExtension', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGraphicsItem, each a class in here as in
@@ -1250,6 +1248,43 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QTransform
     return QTransform._cuteOwning(address)
+
+  @overload(THIS)
+  @overload(NoneType)
+  def itemTransform(
+      self,
+      other: Optional[QGraphicsItem],
+  ) -> Tuple[QTransform, bool]:
+    """
+    Calls Qt's 'QTransform QGraphicsItem::itemTransform(const QGraphicsItem
+    *other, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#itemTransform
+
+    Parameters
+    ----------
+
+    other : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[QTransform, bool]
+      A new cute QTransform around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'ok'.
+    """
+    #  QTransform QGraphicsItem::itemTransform(const QGraphicsItem *other,
+    #      bool *ok) const
+    ok = ctypes.c_bool()
+    address = self._callAs(
+        'QGraphicsItem', 'ritual_ZNK13QGraphicsItem13itemTransformEPKS_Pb',
+        self._addressOf(other, 'QGraphicsItem'), ctypes.addressof(ok),
+    )
+    from ..QtGui import QTransform
+    given = QTransform._cuteOwning(address)
+    return given, ok.value
 
   def rotation(self) -> float:
     """
@@ -4435,6 +4470,38 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         self._addressOf(parent, 'QGraphicsItem'),
     ))
 
+  @overload(QGraphicsItemPrivate, THIS)
+  @overload(QGraphicsItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGraphicsItemPrivate,
+      parent: Optional[QGraphicsItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem
+
+    Parameters
+    ----------
+
+    dd : QGraphicsItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGraphicsItem::QGraphicsItem(QGraphicsItemPrivate &dd, QGraphicsItem
+    #      *parent)
+    self._noteCreation(QGraphicsItem, lambda: Rituals.call(
+        'ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5562,17 +5629,6 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         "Qt's 'bool QGraphicsItem::isBlockedByModalPanel(QGraphicsItem "
         "**blockingPanel) const': takes a type Python has no way to hand "
         "over yet.")
-
-  @staticmethod
-  def itemTransform(*__, **_) -> Never:
-    """
-    Qt's 'QTransform QGraphicsItem::itemTransform(const QGraphicsItem *other,
-    bool *ok) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsItem.itemTransform' has no cute function yet. Qt's "
-        "'QTransform QGraphicsItem::itemTransform(const QGraphicsItem "
-        "*other, bool *ok) const': takes a number to change where it is.")
 
   @staticmethod
   def setExtension(*__, **_) -> Never:

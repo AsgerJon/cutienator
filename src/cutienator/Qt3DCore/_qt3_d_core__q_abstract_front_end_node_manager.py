@@ -47,7 +47,8 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     Qt3DCore::QAbstractFrontEndNodeManager.
   - Qt's 'QList<QNode *>
     Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
-    &ids) const': takes a type Python has no way to hand over yet.
+    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -238,11 +239,12 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QList<QNode *>
     Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
-    &ids) const': takes a type Python has no way to hand over yet.
+    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractFrontEndNodeManager.lookupNodes' has no cute "
         "function yet. Qt's 'QList<QNode *> "
         "Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const "
-        "QList<QNodeId> &ids) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', "
+        "which has no cute class yet.")

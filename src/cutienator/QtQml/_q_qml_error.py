@@ -45,7 +45,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlError that has a ritual and that Python can call
-  so far, 13 names in all: 'isValid', 'url', 'setUrl', 'description',
+  so far, 14 names in all: 'swap', 'isValid', 'url', 'setUrl', 'description',
   'setDescription', 'line', 'setLine', 'column', 'setColumn', 'object',
   'setObject', 'toString', '__eq__'. It can be made from Python, in 2 ways;
   see '__init__'.
@@ -61,8 +61,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlError::~QQmlError()': the destructor: Python removes its C++
     QQmlError by it, and has no other use for it.
-  - Qt's 'void QQmlError::swap(QQmlError &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QtMsgType QQmlError::messageType() const': gives the enum
     'QtMsgType', whose class cannot be named here.
   - Qt's 'void QQmlError::setMessageType(QtMsgType messageType)': names the
@@ -80,8 +78,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlError back gives a copy the ritual made for
     Python, in a new cute QQmlError.
   - Each name of Qt's QQmlError that has no cute function yet, 'messageType',
-    'setMessageType', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setMessageType', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +207,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def setUrl(self, a0: QUrl) -> None:
+  def setUrl(self, url: QUrl) -> None:
     """
     Calls Qt's 'void QQmlError::setUrl(const QUrl &a0)'.
 
@@ -218,16 +216,16 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlError::setUrl(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN9QQmlError6setUrlERK4QUrl', self._valueOf(a0),
+        'ritual_ZN9QQmlError6setUrlERK4QUrl', self._valueOf(url),
     )
 
   @overload(str)
-  def setDescription(self, a0: str) -> None:
+  def setDescription(self, description: str) -> None:
     """
     Calls Qt's 'void QQmlError::setDescription(const QString &a0)'.
 
@@ -236,14 +234,16 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    description : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQmlError::setDescription(const QString &a0)
-    self.uglySide.call('ritual_ZN9QQmlError14setDescriptionERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN9QQmlError14setDescriptionERK7QString', description,
+    )
 
   @overload(int)
-  def setLine(self, a0: int) -> None:
+  def setLine(self, line: int) -> None:
     """
     Calls Qt's 'void QQmlError::setLine(int a0)'.
 
@@ -252,14 +252,14 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    line : int
       Passed on as it is.
     """
     #  void QQmlError::setLine(int a0)
-    self.uglySide.call('ritual_ZN9QQmlError7setLineEi', a0)
+    self.uglySide.call('ritual_ZN9QQmlError7setLineEi', line)
 
   @overload(int)
-  def setColumn(self, a0: int) -> None:
+  def setColumn(self, column: int) -> None:
     """
     Calls Qt's 'void QQmlError::setColumn(int a0)'.
 
@@ -268,15 +268,15 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    column : int
       Passed on as it is.
     """
     #  void QQmlError::setColumn(int a0)
-    self.uglySide.call('ritual_ZN9QQmlError9setColumnEi', a0)
+    self.uglySide.call('ritual_ZN9QQmlError9setColumnEi', column)
 
   @overload(QObject)
   @overload(NoneType)
-  def setObject(self, a0: Optional[QObject]) -> None:
+  def setObject(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlError::setObject(QObject *a0)'.
 
@@ -285,14 +285,14 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlError::setObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN9QQmlError9setObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,7 +350,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QQmlError) -> None:
+  def __init__(self, other: QQmlError) -> None:
     """
     Notes what was given, for Qt's 'QQmlError::QQmlError(const QQmlError
     &a0)', which is called at the first use.
@@ -360,13 +360,13 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlError
+    other : QQmlError
       Passed on as a value: Qt reads the C++ QQmlError, which stays Python's
       own.
     """
     #  QQmlError::QQmlError(const QQmlError &a0)
     self._noteCreation(QQmlError, lambda: Rituals.call(
-        'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(a0),
+        'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,6 +389,25 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QQmlError) -> None:
+    """
+    Calls Qt's 'void QQmlError::swap(QQmlError &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlerror.html#swap
+
+    Parameters
+    ----------
+
+    other : QQmlError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlError::swap(QQmlError &other)
+    self.uglySide.call(
+        'ritual_ZN9QQmlError4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def messageType(*__, **_) -> Never:
     """
@@ -410,17 +429,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
         "'QQmlError.setMessageType' has no cute function yet. Qt's 'void "
         "QQmlError::setMessageType(QtMsgType messageType)': names the enum "
         "'QtMsgType', whose class cannot be named here.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlError::swap(QQmlError &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlError.swap' has no cute function yet. Qt's 'void "
-        "QQmlError::swap(QQmlError &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QQmlError>': the list of QQmlError, which 'QList[QQmlError]'

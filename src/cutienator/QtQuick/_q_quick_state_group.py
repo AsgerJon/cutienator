@@ -162,6 +162,12 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQuickStateGroup_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQuickStateGroup of, unasked, where a QQuickStateGroup
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickStateGroup is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickStateGroup Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -264,7 +270,7 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setState(self, a0: str) -> None:
+  def setState(self, state: str) -> None:
     """
     Calls Qt's 'void QQuickStateGroup::setState(const QString &a0)'.
 
@@ -273,11 +279,13 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    state : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickStateGroup::setState(const QString &a0)
-    self.uglySide.call('ritual_ZN16QQuickStateGroup8setStateERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN16QQuickStateGroup8setStateERK7QString', state,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +302,7 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
   @overload()
   @overload(QObject)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QObject] = None) -> None:
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
     Notes what was given, for Qt's
     'QQuickStateGroup::QQuickStateGroup(QObject *a0)', which is called at the
@@ -306,14 +314,14 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickStateGroup::QQuickStateGroup(QObject *a0)
     self._noteCreation(QQuickStateGroup, lambda: Rituals.call(
         'ritual_ZN16QQuickStateGroupC1EP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

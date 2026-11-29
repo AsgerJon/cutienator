@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QAbstractHttpServer
@@ -20,7 +20,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QHttpServerPrivate, QHttpServerRouter
+  from . import QHttpServerPrivate, QHttpServerRequest, QHttpServerResponder
+  from . import QHttpServerRouter
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QHttpServerRequest = WAIT['QHttpServerRequest']
+  QHttpServerResponder = WAIT['QHttpServerResponder']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,9 +46,9 @@ class QHttpServer(QAbstractHttpServer):
   -----------
 
   Every function of Qt's QHttpServer that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'd_func', 'router',
-  'clearMissingHandler'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 7 names in all: 'metaObject', 'tr', 'd_func', 'router',
+  'clearMissingHandler', 'handleRequest', 'missingHandler'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +69,6 @@ class QHttpServer(QAbstractHttpServer):
   - Qt's 'void QHttpServer::addAfterRequestHandlerImpl(const QObject
     *context, QtPrivate::QSlotObjectBase *handler)': names
     'QtPrivate::QSlotObjectBase', which has no cute class yet.
-  - Qt's 'bool QHttpServer::handleRequest(const QHttpServerRequest &request,
-    QHttpServerResponder &responder)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QHttpServer::missingHandler(const QHttpServerRequest &request,
-    QHttpServerResponder &responder)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QHttpServer::sendResponse(QHttpServerResponse &&response,
     const QHttpServerRequest &request, QHttpServerResponder &&responder)':
     takes a type Python has no way to hand over yet.
@@ -290,6 +291,68 @@ class QHttpServer(QAbstractHttpServer):
     """
     #  void QHttpServer::clearMissingHandler()
     self.uglySide.call('ritual_ZN11QHttpServer19clearMissingHandlerEv')
+
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def handleRequest(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QHttpServer::handleRequest(const QHttpServerRequest
+    &request, QHttpServerResponder &responder)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#handleRequest
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QHttpServer::handleRequest(const QHttpServerRequest &request,
+    #      QHttpServerResponder &responder)
+    return self.uglySide.call(
+        'ritual_ZN11QHttpServer13handleRequestERK18QHttpServerRequestR20QHt'
+        'tpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
+
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def missingHandler(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> None:
+    """
+    Calls Qt's 'void QHttpServer::missingHandler(const QHttpServerRequest
+    &request, QHttpServerResponder &responder)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#missingHandler
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpServer::missingHandler(const QHttpServerRequest &request,
+    #      QHttpServerResponder &responder)
+    self.uglySide.call(
+        'ritual_ZN11QHttpServer14missingHandlerERK18QHttpServerRequestR20QH'
+        'ttpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
 
   @staticmethod
   def addAfterRequestHandler(*__, **_) -> Never:

@@ -577,7 +577,7 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
   @overload(NoneType, QRectF, NoneType)
   def drawStyledItemContents(
       self,
-      a0: Optional[QQStyleKitDelegateProperties],
+      props: Optional[QQStyleKitDelegateProperties],
       rect: QRectF,
       p: Optional[QPainter],
   ) -> None:
@@ -592,7 +592,7 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQStyleKitDelegateProperties]
+    props : Optional[QQStyleKitDelegateProperties]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -610,7 +610,7 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
     self.uglySide.call(
         'ritual_ZNK21QStyleKitStylePrivate22drawStyledItemContentsEPK28QQSt'
         'yleKitDelegatePropertiesRK6QRectFP8QPainter',
-        self._addressOf(a0), self._valueOf(rect), self._addressOf(p),
+        self._addressOf(props), self._valueOf(rect), self._addressOf(p),
     )
 
   @overload(QQStyleKitImageProperties, QRectF, float, QPainter)

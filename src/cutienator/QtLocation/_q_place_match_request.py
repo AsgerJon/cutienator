@@ -43,9 +43,9 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceMatchRequest that has a ritual and that Python
-  can call so far, 9 names in all: '__eq__', '__ne__', 'places', 'setPlaces',
-  'setResults', 'parameters', 'setParameters', 'clear', 'isEqual'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 10 names in all: 'swap', '__eq__', '__ne__', 'places',
+  'setPlaces', 'setResults', 'parameters', 'setParameters', 'clear',
+  'isEqual'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceMatchRequest
     &QPlaceMatchRequest::operator=(QPlaceMatchRequest &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceMatchRequest::swap(QPlaceMatchRequest &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()': gives
     'QPlaceMatchRequestPrivate', which has no cute class yet.
   - Qt's 'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func()
@@ -80,8 +78,8 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlaceMatchRequest back gives a copy the ritual made
     for Python, in a new cute QPlaceMatchRequest.
   - Each name of Qt's QPlaceMatchRequest that has no cute function yet,
-    'd_func', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'd_func', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,6 +374,25 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaceMatchRequest) -> None:
+    """
+    Calls Qt's 'void QPlaceMatchRequest::swap(QPlaceMatchRequest &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacematchrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceMatchRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaceMatchRequest::swap(QPlaceMatchRequest &other)
+    self.uglySide.call(
+        'ritual_ZN18QPlaceMatchRequest4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QPlaceMatchRequest::clear()'.
@@ -400,14 +417,3 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
         "'const QPlaceMatchRequestPrivate *QPlaceMatchRequest::d_func() "
         "const': gives 'QPlaceMatchRequestPrivate', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaceMatchRequest::swap(QPlaceMatchRequest &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceMatchRequest.swap' has no cute function yet. Qt's 'void "
-        "QPlaceMatchRequest::swap(QPlaceMatchRequest &other)': takes a type "
-        "Python has no way to hand over yet.")

@@ -54,7 +54,8 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
   - Qt's 'void
     Qt3DRender::Render::QRenderPlugin::registerBackendType(QRenderAspect
     *aspect, const QMetaObject &obj, const Qt3DCore::QBackendNodeMapperPtr
-    &functor)': takes a type Python has no way to hand over yet.
+    &functor)': names 'Qt3DCore::QBackendNodeMapperPtr', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -270,12 +271,13 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
     Qt's 'void
     Qt3DRender::Render::QRenderPlugin::registerBackendType(QRenderAspect
     *aspect, const QMetaObject &obj, const Qt3DCore::QBackendNodeMapperPtr
-    &functor)': takes a type Python has no way to hand over yet.
+    &functor)': names 'Qt3DCore::QBackendNodeMapperPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.QRenderPlugin.registerBackendType' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::Render::QRenderPlugin::registerBackendType(QRenderAspec"
         "t *aspect, const QMetaObject &obj, const "
-        "Qt3DCore::QBackendNodeMapperPtr &functor)': takes a type Python "
-        "has no way to hand over yet.")
+        "Qt3DCore::QBackendNodeMapperPtr &functor)': names "
+        "'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.")

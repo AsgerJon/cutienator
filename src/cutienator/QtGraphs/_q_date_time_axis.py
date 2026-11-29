@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDateTime = WAIT['QDateTime']
+  QDateTimeAxisPrivate = WAIT['QtGraphs:QDateTimeAxisPrivate']
   QTimeZone = WAIT['QTimeZone']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +54,7 @@ class QDateTimeAxis(QAbstractAxis):
   'setTickCount', 'minChanged', 'maxChanged', 'labelFormatChanged',
   'tickIntervalChanged', 'subTickCountChanged', 'timeZoneChanged',
   'zoomChanged', 'panChanged', 'visualMinChanged', 'visualMaxChanged',
-  'tickCountChanged', 'd_func'. It can be made from Python, in 1 way; see
+  'tickCountChanged', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -65,8 +66,6 @@ class QDateTimeAxis(QAbstractAxis):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDateTimeAxis::~QDateTimeAxis()': the destructor: Python never
     removes a C++ QDateTimeAxis.
-  - Qt's 'QDateTimeAxis::QDateTimeAxis(QDateTimeAxisPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QDateTimeAxisPrivate *QDateTimeAxis::d_func() const': takes
     in Python what 'QDateTimeAxisPrivate *QDateTimeAxis::d_func()' takes.
 
@@ -147,6 +146,12 @@ class QDateTimeAxis(QAbstractAxis):
   __qt_class__ = 'QDateTimeAxis'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QDateTimeAxis of, unasked, where a QDateTimeAxis is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDateTimeAxis is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDateTimeAxisPrivate',)
 
   #  A C++ QDateTimeAxis Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -592,6 +597,38 @@ class QDateTimeAxis(QAbstractAxis):
     self._noteCreation(QDateTimeAxis, lambda: Rituals.call(
         'ritual_ZN13QDateTimeAxisC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QDateTimeAxisPrivate)
+  @overload(QDateTimeAxisPrivate, QObject)
+  @overload(QDateTimeAxisPrivate, NoneType)
+  def __init__(
+      self,
+      d: QDateTimeAxisPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDateTimeAxis::QDateTimeAxis(QDateTimeAxisPrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdatetimeaxis.html#QDateTimeAxis
+
+    Parameters
+    ----------
+
+    d : QDateTimeAxisPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QDateTimeAxis::QDateTimeAxis(QDateTimeAxisPrivate &d, QObject *parent)
+    self._noteCreation(QDateTimeAxis, lambda: Rituals.call(
+        'ritual_ZN13QDateTimeAxisC1ER20QDateTimeAxisPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

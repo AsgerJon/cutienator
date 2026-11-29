@@ -79,7 +79,7 @@ class SymbolCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, int, QV4.Value)
   @overload(NoneType, NoneType, int, NoneType)
   def virtualCallAsConstructor(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       argv: Optional[QV4.Value],
       argc: int,
       newTarget: Optional[QV4.Value],
@@ -95,7 +95,7 @@ class SymbolCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -116,7 +116,7 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410SymbolCtor24virtualCallAsConstructorEPKNS_14Functio'
         'nObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
         CuteMixin._addressOf(newTarget),
     )
 
@@ -130,7 +130,7 @@ class SymbolCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_for(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -145,7 +145,7 @@ class SymbolCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -165,7 +165,7 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410SymbolCtor10method_forEPKNS_14FunctionObjectEPKNS_5'
         'ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -179,7 +179,7 @@ class SymbolCtor(QV4.FunctionObject):
   @overload(NoneType, NoneType, QV4.Value, int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_keyFor(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -194,7 +194,7 @@ class SymbolCtor(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -214,7 +214,7 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV410SymbolCtor13method_keyForEPKNS_14FunctionObjectEPKN'
         'S_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

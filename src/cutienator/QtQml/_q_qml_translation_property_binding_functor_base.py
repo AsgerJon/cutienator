@@ -44,11 +44,13 @@ class QQmlTranslationPropertyBindingFunctorBase(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'const QQmlRefPointer<QV4::ExecutableCompilationUnit>
     &QQmlTranslationPropertyBindingFunctorBase::compilationUnit() const':
-    gives a type Python has no way to take yet.
+    gives 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
   - Qt's 'QQmlTranslationPropertyBindingFunctorBase::
     QQmlTranslationPropertyBindingFunctorBase(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': takes
-    a type Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlTranslationPropertyBindingFunctorBase::
     ~QQmlTranslationPropertyBindingFunctorBase()': the destructor: Python
     removes its C++ QQmlTranslationPropertyBindingFunctorBase by it, and has
@@ -129,8 +131,9 @@ class QQmlTranslationPropertyBindingFunctorBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlTranslationPropertyBindingFunctorBase::
     QQmlTranslationPropertyBindingFunctorBase(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': takes
-    a type Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlTranslationPropertyBindingFunctorBase.__init__' has no cute "
@@ -138,7 +141,8 @@ class QQmlTranslationPropertyBindingFunctorBase(CuteMixin, metaclass=MetaCute):
         "'QQmlTranslationPropertyBindingFunctorBase::QQmlTranslationProperty"
         "BindingFunctorBase(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has "
+        "no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,14 +169,16 @@ class QQmlTranslationPropertyBindingFunctorBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const QQmlRefPointer<QV4::ExecutableCompilationUnit>
     &QQmlTranslationPropertyBindingFunctorBase::compilationUnit() const':
-    gives a type Python has no way to take yet.
+    gives 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlTranslationPropertyBindingFunctorBase.compilationUnit' has no "
         "cute function yet. Qt's 'const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> "
         "&QQmlTranslationPropertyBindingFunctorBase::compilationUnit() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def translate(*__, **_) -> Never:

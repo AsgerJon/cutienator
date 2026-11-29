@@ -67,8 +67,8 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedPointer<QFontDialogOptions> QQuickFontDialogImpl::options()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQuickFontDialogImpl::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFontDialogOptions> &options)': names
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickFontDialogImplPrivate *QQuickFontDialogImpl::d_func()
     const': takes in Python what 'QQuickFontDialogImplPrivate
     *QQuickFontDialogImpl::d_func()' takes.
@@ -489,11 +489,11 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QQuickFontDialogImpl::setOptions(const
-    QSharedPointer<QFontDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFontDialogOptions> &options)': names
+    'QSharedPointer<QFontDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickFontDialogImpl.setOptions' has no cute function yet. Qt's "
         "'void QQuickFontDialogImpl::setOptions(const "
-        "QSharedPointer<QFontDialogOptions> &options)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QFontDialogOptions> &options)': names "
+        "'QSharedPointer<QFontDialogOptions>', which has no cute class yet.")

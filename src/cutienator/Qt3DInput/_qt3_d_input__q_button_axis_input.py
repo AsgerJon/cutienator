@@ -57,9 +57,9 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   - Qt's 'QList<int> Qt3DInput::QButtonAxisInput::buttons() const': gives a
     type Python has no way to take yet.
   - Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QButtonAxisInputPrivate
     *Qt3DInput::QButtonAxisInput::d_func() const': takes in Python what
     'QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()' takes.
@@ -440,22 +440,22 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   def buttonsChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QButtonAxisInput.buttonsChanged' has no cute function "
         "yet. Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const "
-        "QList<int> &buttons)': takes a type Python has no way to hand over "
+        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
   def setButtons(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QButtonAxisInput.setButtons' has no cute function yet. "
         "Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const "
-        "QList<int> &buttons)': takes a type Python has no way to hand over "
+        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
         "yet.")

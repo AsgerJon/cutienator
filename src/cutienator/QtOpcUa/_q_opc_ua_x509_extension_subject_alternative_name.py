@@ -56,8 +56,9 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
     removes its C++ QOpcUaX509ExtensionSubjectAlternativeName by it, and has
     no other use for it.
   - Qt's 'const QList<std::pair<Type, QString>>
-    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives a
-    type Python has no way to take yet.
+    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives
+    'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
+    QString>>', which has no cute class yet.
 
   What to expect
   --------------
@@ -192,7 +193,7 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
         ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaX509ExtensionSubjectAlternativeName) -> None:
+  def __init__(self, rhs: QOpcUaX509ExtensionSubjectAlternativeName) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaX509ExtensionSubjectAlternativeName::
@@ -206,7 +207,7 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : QOpcUaX509ExtensionSubjectAlternativeName
+    rhs : QOpcUaX509ExtensionSubjectAlternativeName
       Passed on as a value: Qt reads the C++
       QOpcUaX509ExtensionSubjectAlternativeName, which stays Python's own.
     """
@@ -216,7 +217,7 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
     self._noteCreation(
         QOpcUaX509ExtensionSubjectAlternativeName, lambda: Rituals.call(
             'ritual_ZN41QOpcUaX509ExtensionSubjectAlternativeNameC1ERKS_',
-            self._valueOf(a0),
+            self._valueOf(rhs),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,11 +270,14 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
   def entries(*__, **_) -> Never:
     """
     Qt's 'const QList<std::pair<Type, QString>>
-    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives a
-    type Python has no way to take yet.
+    &QOpcUaX509ExtensionSubjectAlternativeName::entries() const': gives
+    'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type,
+    QString>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaX509ExtensionSubjectAlternativeName.entries' has no cute "
         "function yet. Qt's 'const QList<std::pair<Type, QString>> "
         "&QOpcUaX509ExtensionSubjectAlternativeName::entries() const': "
-        "gives a type Python has no way to take yet.")
+        "gives "
+        "'QList<std::pair<QOpcUaX509ExtensionSubjectAlternativeName::Type, "
+        "QString>>', which has no cute class yet.")

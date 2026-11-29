@@ -16,9 +16,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
   """
@@ -34,12 +31,12 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLPixelTransferOptions that has a ritual and
-  that Python can call so far, 16 names in all: 'setAlignment', 'alignment',
-  'setSkipImages', 'skipImages', 'setSkipRows', 'skipRows', 'setSkipPixels',
-  'skipPixels', 'setImageHeight', 'imageHeight', 'setRowLength', 'rowLength',
-  'setLeastSignificantByteFirst', 'isLeastSignificantBitFirst',
-  'setSwapBytesEnabled', 'isSwapBytesEnabled'. It can be made from Python, in
-  2 ways; see '__init__'.
+  that Python can call so far, 17 names in all: 'swap', 'setAlignment',
+  'alignment', 'setSkipImages', 'skipImages', 'setSkipRows', 'skipRows',
+  'setSkipPixels', 'skipPixels', 'setImageHeight', 'imageHeight',
+  'setRowLength', 'rowLength', 'setLeastSignificantByteFirst',
+  'isLeastSignificantBitFirst', 'setSwapBytesEnabled', 'isSwapBytesEnabled'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +50,6 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLPixelTransferOptions::~QOpenGLPixelTransferOptions()': the
     destructor: Python removes its C++ QOpenGLPixelTransferOptions by it, and
     has no other use for it.
-  - Qt's 'void QOpenGLPixelTransferOptions::swap(QOpenGLPixelTransferOptions
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -68,9 +63,6 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLPixelTransferOptions back gives a copy the
     ritual made for Python, in a new cute QOpenGLPixelTransferOptions.
-  - Each name of Qt's QOpenGLPixelTransferOptions that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +392,7 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpenGLPixelTransferOptions) -> None:
+  def __init__(self, rhs: QOpenGLPixelTransferOptions) -> None:
     """
     Notes what was given, for Qt's
     'QOpenGLPixelTransferOptions::QOpenGLPixelTransferOptions(const
@@ -412,14 +404,14 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpenGLPixelTransferOptions
+    rhs : QOpenGLPixelTransferOptions
       Passed on as a value: Qt reads the C++ QOpenGLPixelTransferOptions,
       which stays Python's own.
     """
     #  QOpenGLPixelTransferOptions::QOpenGLPixelTransferOptions(const
     #      QOpenGLPixelTransferOptions &a0)
     self._noteCreation(QOpenGLPixelTransferOptions, lambda: Rituals.call(
-        'ritual_ZN27QOpenGLPixelTransferOptionsC1ERKS_', self._valueOf(a0),
+        'ritual_ZN27QOpenGLPixelTransferOptionsC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,14 +434,25 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QOpenGLPixelTransferOptions) -> None:
     """
-    Qt's 'void QOpenGLPixelTransferOptions::swap(QOpenGLPixelTransferOptions
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QOpenGLPixelTransferOptions::swap(QOpenGLPixelTransferOptions &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglpixeltransferoptions.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpenGLPixelTransferOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QOpenGLPixelTransferOptions.swap' has no cute function yet. Qt's "
-        "'void "
-        "QOpenGLPixelTransferOptions::swap(QOpenGLPixelTransferOptions "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QOpenGLPixelTransferOptions::swap(QOpenGLPixelTransferOptions
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN27QOpenGLPixelTransferOptions4swapERS_',
+        self._addressOf(other),
+    )

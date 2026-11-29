@@ -66,7 +66,7 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   - Qt's 'QItemSelectionModelPrivate::~QItemSelectionModelPrivate()': the
     destructor: Python never removes a C++ QItemSelectionModelPrivate.
   - Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
-    &r)': takes a type Python has no way to hand over yet.
+    &r)': names 'QList<QItemSelectionRange>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -526,13 +526,14 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   def remove(*__, **_) -> Never:
     """
     Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
-    &r)': takes a type Python has no way to hand over yet.
+    &r)': names 'QList<QItemSelectionRange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QItemSelectionModelPrivate.remove' has no cute function yet. Qt's "
         "'void "
         "QItemSelectionModelPrivate::remove(QList<QItemSelectionRange> "
-        "&r)': takes a type Python has no way to hand over yet.")
+        "&r)': names 'QList<QItemSelectionRange>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def triggerLayoutChanged(*__, **_) -> Never:

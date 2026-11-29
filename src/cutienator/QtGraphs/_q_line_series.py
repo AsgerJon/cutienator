@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObject
 from . import QAbstractSeries, QXYSeries
@@ -22,6 +22,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtCharts import QLineSeriesPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QLineSeriesPrivate = WAIT['QLineSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +51,7 @@ class QLineSeries(QXYSeries):
   'setDashOffset', 'dataPointCoordinatesAt', 'widthChanged',
   'capStyleChanged', 'joinStyleChanged', 'lineStyleChanged',
   'strokeStyleChanged', 'dashOffsetChanged', 'componentComplete', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +65,9 @@ class QLineSeries(QXYSeries):
   - Qt's 'QList<qreal> QLineSeries::dashPattern() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QLineSeries::setDashPattern(const QList<qreal> &pattern)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'void QLineSeries::dashPatternChanged(const QList<qreal>
-    &newDashPattern)': takes a type Python has no way to hand over yet.
-  - Qt's 'QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
+    &newDashPattern)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QLineSeriesPrivate *QLineSeries::d_func() const': takes in
     Python what 'QLineSeriesPrivate *QLineSeries::d_func()' takes.
 
@@ -173,6 +176,12 @@ class QLineSeries(QXYSeries):
   __qt_class__ = 'QLineSeries'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QLineSeries of, unasked, where a QLineSeries is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QLineSeries is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QLineSeriesPrivate',)
 
   #  A C++ QLineSeries Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -452,6 +461,38 @@ class QLineSeries(QXYSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QLineSeriesPrivate)
+  @overload(QLineSeriesPrivate, QObject)
+  @overload(QLineSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QLineSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlineseries.html#QLineSeries
+
+    Parameters
+    ----------
+
+    dd : QLineSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QLineSeries::QLineSeries(QLineSeriesPrivate &dd, QObject *parent)
+    self._noteCreation(QLineSeries, lambda: Rituals.call(
+        'ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -670,21 +711,21 @@ class QLineSeries(QXYSeries):
   def dashPatternChanged(*__, **_) -> Never:
     """
     Qt's 'void QLineSeries::dashPatternChanged(const QList<qreal>
-    &newDashPattern)': takes a type Python has no way to hand over yet.
+    &newDashPattern)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLineSeries.dashPatternChanged' has no cute function yet. Qt's "
         "'void QLineSeries::dashPatternChanged(const QList<qreal> "
-        "&newDashPattern)': takes a type Python has no way to hand over yet."
-    )
+        "&newDashPattern)': names 'QList<qreal>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setDashPattern(*__, **_) -> Never:
     """
     Qt's 'void QLineSeries::setDashPattern(const QList<qreal> &pattern)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLineSeries.setDashPattern' has no cute function yet. Qt's 'void "
-        "QLineSeries::setDashPattern(const QList<qreal> &pattern)': takes a "
-        "type Python has no way to hand over yet.")
+        "QLineSeries::setDashPattern(const QList<qreal> &pattern)': names "
+        "'QList<qreal>', which has no cute class yet.")

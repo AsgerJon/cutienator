@@ -91,6 +91,12 @@ class QQmlSizeValueType(QSize):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlSizeValueType'
 
+  #  What C++ makes a QQmlSizeValueType of, unasked, where a
+  #  QQmlSizeValueType is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQmlSizeValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSize', 'QSizeF',)
+
   #  Qt's '~QQmlSizeValueType()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlSizeValueType behind a cute one, and removes it by
   #  this ritual.
@@ -146,7 +152,7 @@ class QQmlSizeValueType(QSize):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setWidth(self, a0: int) -> None:
+  def setWidth(self, w: int) -> None:
     """
     Calls Qt's 'void QQmlSizeValueType::setWidth(int a0)'.
 
@@ -155,14 +161,14 @@ class QQmlSizeValueType(QSize):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  void QQmlSizeValueType::setWidth(int a0)
-    self.uglySide.call('ritual_ZN17QQmlSizeValueType8setWidthEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlSizeValueType8setWidthEi', w)
 
   @overload(int)
-  def setHeight(self, a0: int) -> None:
+  def setHeight(self, h: int) -> None:
     """
     Calls Qt's 'void QQmlSizeValueType::setHeight(int a0)'.
 
@@ -171,11 +177,11 @@ class QQmlSizeValueType(QSize):
     Parameters
     ----------
 
-    a0 : int
+    h : int
       Passed on as it is.
     """
     #  void QQmlSizeValueType::setHeight(int a0)
-    self.uglySide.call('ritual_ZN17QQmlSizeValueType9setHeightEi', a0)
+    self.uglySide.call('ritual_ZN17QQmlSizeValueType9setHeightEi', h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,6 +13,7 @@ qdesigner_internal::LayoutAlignmentCommand binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import Qt
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtWidgets import QWidget
   from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
@@ -55,17 +56,9 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
   -----------
 
   Every function of Qt's qdesigner_internal::LayoutAlignmentCommand that has
-  a ritual and that Python can call so far, 4 names in all: 'init', 'redo',
-  'undo', 'applyAlignment'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'Qt::Alignment
-    qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const
-    QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)': takes a
-    number to change where it is.
+  a ritual and that Python can call so far, 5 names in all: 'init', 'redo',
+  'undo', 'alignmentOf', 'applyAlignment'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -83,14 +76,58 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ qdesigner_internal::LayoutAlignmentCommand.
-  - Each name of Qt's qdesigner_internal::LayoutAlignmentCommand that has no
-    cute function yet, 'alignmentOf', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QWidget)
+  @overload(QDesignerFormEditorInterface, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  def alignmentOf(
+      core: Optional[QDesignerFormEditorInterface],
+      w: Optional[QWidget],
+  ) -> Tuple[Qt.Alignment, bool]:
+    """
+    Calls Qt's 'Qt::Alignment
+    qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const
+    QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutalignmentcommand.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[Qt.Alignment, bool]
+      The value standing for the combination Qt gave back. Then what Qt left
+      in 'enabled'.
+    """
+    #  Qt::Alignment
+    #      qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const
+    #      QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)
+    enabled = ctypes.c_bool()
+    given = Qt.Alignment(Rituals.call(
+        'ritual_ZN18qdesigner_internal22LayoutAlignmentCommand11alignmentOf'
+        'EPK28QDesignerFormEditorInterfaceP7QWidgetPb',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+        ctypes.addressof(enabled),
+    ))
+    return given, enabled.value
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget, Qt.Alignment)
@@ -274,18 +311,3 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
       ritual = (
           'ritual_own_ZN18qdesigner_internal22LayoutAlignmentCommand4undoEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def alignmentOf(*__, **_) -> Never:
-    """
-    Qt's 'Qt::Alignment
-    qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const
-    QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.LayoutAlignmentCommand.alignmentOf' has no "
-        "cute function yet. Qt's 'Qt::Alignment "
-        "qdesigner_internal::LayoutAlignmentCommand::alignmentOf(const "
-        "QDesignerFormEditorInterface *core, QWidget *w, bool *enabled)': "
-        "takes a number to change where it is.")

@@ -80,15 +80,15 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   - Qt's 'QDynamicRigidBody::~QDynamicRigidBody()': the destructor: Python
     never removes a C++ QDynamicRigidBody.
   - Qt's 'QQueue<QPhysicsCommand *> &QDynamicRigidBody::commandQueue()':
-    gives a type Python has no way to take yet.
+    gives 'QQueue<QPhysicsCommand *>', which has no cute class yet.
   - Qt's 'void QDynamicRigidBody::setMassMode(const MassMode newMassMode)':
     takes a type Python has no way to hand over yet.
   - Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<float>', which has no cute class yet.
   - Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float>
-    &newInertiaMatrix)': takes a type Python has no way to hand over yet.
+    &newInertiaMatrix)': names 'QList<float>', which has no cute class yet.
   - Qt's 'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': gives
-    a type Python has no way to take yet.
+    'QGenericMatrix<3, 3, float>', which has no cute class yet.
   - Qt's 'QAbstractPhysXNode *QDynamicRigidBody::createPhysXBackend()': gives
     'QAbstractPhysXNode', which has no cute class yet.
 
@@ -1336,45 +1336,45 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   def commandQueue(*__, **_) -> Never:
     """
     Qt's 'QQueue<QPhysicsCommand *> &QDynamicRigidBody::commandQueue()':
-    gives a type Python has no way to take yet.
+    gives 'QQueue<QPhysicsCommand *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDynamicRigidBody.commandQueue' has no cute function yet. Qt's "
         "'QQueue<QPhysicsCommand *> &QDynamicRigidBody::commandQueue()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QQueue<QPhysicsCommand *>', which has no cute class yet.")
 
   @staticmethod
   def inertiaMatrix(*__, **_) -> Never:
     """
     Qt's 'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': gives
-    a type Python has no way to take yet.
+    'QGenericMatrix<3, 3, float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDynamicRigidBody.inertiaMatrix' has no cute function yet. Qt's "
         "'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QGenericMatrix<3, 3, float>', which has no cute class yet.")
 
   @staticmethod
   def readInertiaMatrix(*__, **_) -> Never:
     """
     Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDynamicRigidBody.readInertiaMatrix' has no cute function yet. "
         "Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QList<float>', which has no cute class yet.")
 
   @staticmethod
   def setInertiaMatrix(*__, **_) -> Never:
     """
     Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float>
-    &newInertiaMatrix)': takes a type Python has no way to hand over yet.
+    &newInertiaMatrix)': names 'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDynamicRigidBody.setInertiaMatrix' has no cute function yet. "
         "Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float> "
-        "&newInertiaMatrix)': takes a type Python has no way to hand over "
+        "&newInertiaMatrix)': names 'QList<float>', which has no cute class "
         "yet.")
 
   @staticmethod

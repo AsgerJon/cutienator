@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractOAuth2Private = WAIT['QAbstractOAuth2Private']
   QByteArray = WAIT['QByteArray']
   QDateTime = WAIT['QDateTime']
   QHttpMultiPart = WAIT['QHttpMultiPart']
@@ -69,7 +70,7 @@ class QAbstractOAuth2(QAbstractOAuth):
   'nonceModeChanged', 'nonceChanged', 'idTokenChanged', 'tokenUrlChanged',
   'sslConfigurationChanged', 'error', 'serverReportedErrorOccurred',
   'authorizationCallbackReceived', 'setResponseType', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,22 +86,20 @@ class QAbstractOAuth2(QAbstractOAuth):
   - Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
   - Qt's 'std::chrono::seconds QAbstractOAuth2::refreshLeadTime() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QAbstractOAuth2::setRefreshLeadTime(std::chrono::seconds
     leadTime)': takes a type Python has no way to hand over yet.
   - Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
   - Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
   - Qt's 'void QAbstractOAuth2::refreshLeadTimeChanged(std::chrono::seconds
     leadTime)': takes a type Python has no way to hand over yet.
-  - Qt's 'QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'void QAbstractOAuth2::setNetworkRequestModifierImpl(const QObject
     *context, QtPrivate::QSlotObjectBase *slot)': names
     'QtPrivate::QSlotObjectBase', which has no cute class yet.
@@ -789,6 +788,40 @@ class QAbstractOAuth2(QAbstractOAuth):
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.call(
         'ritual_ZN15QAbstractOAuth2C1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractOAuth2Private)
+  @overload(QAbstractOAuth2Private, QObject)
+  @overload(QAbstractOAuth2Private, NoneType)
+  def __init__(
+      self,
+      a0: QAbstractOAuth2Private,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#QAbstractOAuth2
+
+    Parameters
+    ----------
+
+    a0 : QAbstractOAuth2Private
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractOAuth2::QAbstractOAuth2(QAbstractOAuth2Private &a0, QObject
+    #      *parent)
+    self._noteCreation(QAbstractOAuth2, lambda: Rituals.call(
+        'ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject',
+        self._addressOf(a0), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1685,14 +1718,14 @@ class QAbstractOAuth2(QAbstractOAuth):
   def grantedScopeTokensChanged(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2.grantedScopeTokensChanged' has no cute function "
         "yet. Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const "
-        "QSet<QByteArray> &tokens)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def refreshLeadTime(*__, **_) -> Never:
@@ -1732,14 +1765,14 @@ class QAbstractOAuth2(QAbstractOAuth):
   def requestedScopeTokensChanged(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2.requestedScopeTokensChanged' has no cute function "
         "yet. Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const "
-        "QSet<QByteArray> &tokens)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setNetworkRequestModifier(*__, **_) -> Never:
@@ -1782,11 +1815,11 @@ class QAbstractOAuth2(QAbstractOAuth):
   def setRequestedScopeTokens(*__, **_) -> Never:
     """
     Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
-    QSet<QByteArray> &tokens)': takes a type Python has no way to hand over
-    yet.
+    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QAbstractOAuth2.setRequestedScopeTokens' has no cute function "
         "yet. Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const "
-        "QSet<QByteArray> &tokens)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
+        "cute class yet.")

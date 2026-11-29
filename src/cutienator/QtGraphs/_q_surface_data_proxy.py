@@ -28,6 +28,7 @@ else:
   QPoint = WAIT['QPoint']
   QSurface3DSeries = WAIT['QtGraphs:QSurface3DSeries']
   QSurfaceDataItem = WAIT['QtGraphs:QSurfaceDataItem']
+  QSurfaceDataProxyPrivate = WAIT['QtGraphs:QSurfaceDataProxyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,7 +52,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
   'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
   'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +78,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   - Qt's 'void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
     QSurfaceDataArray rows)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -421,6 +420,41 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.call(
         'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QSurfaceDataProxyPrivate)
+  @overload(QSurfaceDataProxyPrivate, QObject)
+  @overload(QSurfaceDataProxyPrivate, NoneType)
+  def __init__(
+      self,
+      d: QSurfaceDataProxyPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurfacedataproxy.html#QSurfaceDataProxy
+
+    Parameters
+    ----------
+
+    d : QSurfaceDataProxyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSurfaceDataProxy::QSurfaceDataProxy(QSurfaceDataProxyPrivate &d,
+    #      QObject *parent)
+    self._noteCreation(QSurfaceDataProxy, lambda: Rituals.call(
+        'ritual_ZN17QSurfaceDataProxyC1ER24QSurfaceDataProxyPrivateP7QObjec'
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

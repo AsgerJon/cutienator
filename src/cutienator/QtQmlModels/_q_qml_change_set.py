@@ -50,22 +50,22 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     its C++ QQmlChangeSet by it, and has no other use for it.
   - Qt's 'QQmlChangeSet &QQmlChangeSet::operator=(const QQmlChangeSet
     &changeSet)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QQmlChangeSet::insert(const QList<Change> &inserts)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
+  - Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
+  - Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
+  - Qt's 'void QQmlChangeSet::insert(const QList<Change> &inserts)': names
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'void QQmlChangeSet::remove(const QList<Change> &removes,
-    QList<Change> *inserts)': takes a type Python has no way to hand over
-    yet.
+    QList<Change> *inserts)': names 'QList<QQmlChangeSet::Change>', which has
+    no cute class yet.
   - Qt's 'void QQmlChangeSet::move(const QList<Change> &removes, const
-    QList<Change> &inserts)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQmlChangeSet::change(const QList<Change> &changes)': takes a
-    type Python has no way to hand over yet.
+    QList<Change> &inserts)': names 'QList<QQmlChangeSet::Change>', which has
+    no cute class yet.
+  - Qt's 'void QQmlChangeSet::change(const QList<Change> &changes)': names
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'void QQmlChangeSet::remove(QList<Change> *removes, QList<Change>
     *inserts)': names 'QList<QQmlChangeSet::Change>', which has no cute class
     yet.
@@ -768,32 +768,32 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def changes(*__, **_) -> Never:
     """
-    Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlChangeSet.changes' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::changes() const': gives a type "
-        "Python has no way to take yet.")
+        "QList<Change> &QQmlChangeSet::changes() const': gives "
+        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
 
   @staticmethod
   def inserts(*__, **_) -> Never:
     """
-    Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlChangeSet.inserts' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::inserts() const': gives a type "
-        "Python has no way to take yet.")
+        "QList<Change> &QQmlChangeSet::inserts() const': gives "
+        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
 
   @staticmethod
   def removes(*__, **_) -> Never:
     """
-    Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives
+    'QList<QQmlChangeSet::Change>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlChangeSet.removes' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::removes() const': gives a type "
-        "Python has no way to take yet.")
+        "QList<Change> &QQmlChangeSet::removes() const': gives "
+        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")

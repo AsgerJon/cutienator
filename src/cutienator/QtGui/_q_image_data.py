@@ -62,10 +62,10 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     QImageData by it, and has no other use for it.
   - Qt's 'QImageData *QImageData::create(uchar *data, int w, int h, qsizetype
     bpl, QImage::Format format, bool readOnly, QImageCleanupFunction
-    cleanupFunction, void *cleanupInfo)': takes a number to change where it
-    is.
-  - Qt's 'QImageData *QImageData::get(QImage &img)': takes a type Python has
-    no way to hand over yet.
+    cleanupFunction, void *cleanupInfo)': takes a type Python has no way to
+    hand over yet.
+  - Qt's 'const QImageData *QImageData::get(const QImage &img)': takes in
+    Python what 'QImageData *QImageData::get(QImage &img)' takes.
 
   What to expect
   --------------
@@ -240,7 +240,7 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   @overload(QImage)
   def get(img: QImage) -> Optional[QImageData]:
     """
-    Calls Qt's 'const QImageData *QImageData::get(const QImage &img)'.
+    Calls Qt's 'QImageData *QImageData::get(QImage &img)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qimagedata.html#get
 
@@ -248,8 +248,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     ----------
 
     img : QImage
-      Passed on as a value: Qt reads the C++ QImage, which stays Python's
-      own.
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
     Returns
     -------
@@ -258,9 +258,9 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QImageData *QImageData::get(const QImage &img)
+    #  QImageData *QImageData::get(QImage &img)
     address = Rituals.call(
-        'ritual_ZN10QImageData3getERK6QImage', CuteMixin._valueOf(img),
+        'ritual_ZN10QImageData3getER6QImage', CuteMixin._addressOf(img),
     )
     return QImageData._cuteAt(address)
 
@@ -432,7 +432,7 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   def convertInPlace(
       self,
       newFormat: QImage.Format,
-      a1: Qt.ImageConversionFlags,
+      flags: Qt.ImageConversionFlags,
   ) -> bool:
     """
     Calls Qt's 'bool QImageData::convertInPlace(QImage::Format newFormat,
@@ -446,7 +446,7 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     newFormat : QImage.Format
       Passed on as its number.
 
-    a1 : Qt.ImageConversionFlags
+    flags : Qt.ImageConversionFlags
       Passed on as its number.
     """
     #  bool QImageData::convertInPlace(QImage::Format newFormat,
@@ -454,5 +454,5 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN10QImageData14convertInPlaceEN6QImage6FormatE6QFlagsIN2Qt'
         '19ImageConversionFlagEE',
-        newFormat.value, a1.value,
+        newFormat.value, flags.value,
     )

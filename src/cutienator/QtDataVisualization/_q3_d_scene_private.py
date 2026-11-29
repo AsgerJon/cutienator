@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect, QSize
   from ..QtGui import QVector3D
@@ -52,10 +53,10 @@ class Q3DScenePrivate(QObject):
   -----------
 
   Every function of Qt's Q3DScenePrivate that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'setViewport',
-  'setViewportSize', 'setWindowSize', 'windowSize', 'calculateSubViewports',
-  'updateGLViewport', 'updateGLSubViewports', 'glViewport',
-  'glPrimarySubViewport', 'glSecondarySubViewport',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'sync',
+  'setViewport', 'setViewportSize', 'setWindowSize', 'windowSize',
+  'calculateSubViewports', 'updateGLViewport', 'updateGLSubViewports',
+  'glViewport', 'glPrimarySubViewport', 'glSecondarySubViewport',
   'setLightPositionRelativeToCamera', 'markDirty', 'isInArea', 'needRender'.
   It can be made from Python, in 1 way; see '__init__'.
 
@@ -68,8 +69,6 @@ class Q3DScenePrivate(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DScenePrivate::~Q3DScenePrivate()': the destructor: Python never
     removes a C++ Q3DScenePrivate.
-  - Qt's 'void Q3DScenePrivate::sync(Q3DScenePrivate &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -90,9 +89,6 @@ class Q3DScenePrivate(QObject):
   - Qt tells when it has removed the C++ Q3DScenePrivate. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Q3DScenePrivate that has no cute function yet, 'sync',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +147,12 @@ class Q3DScenePrivate(QObject):
   __qt_class__ = 'Q3DScenePrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
+
+  #  What C++ makes a Q3DScenePrivate of, unasked, where a Q3DScenePrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a Q3DScenePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Q3DScene',)
 
   #  A C++ Q3DScenePrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -387,6 +389,25 @@ class Q3DScenePrivate(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def sync(self, other: Q3DScenePrivate) -> None:
+    """
+    Calls Qt's 'void Q3DScenePrivate::sync(Q3DScenePrivate &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dsceneprivate.html#sync
+
+    Parameters
+    ----------
+
+    other : Q3DScenePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Q3DScenePrivate::sync(Q3DScenePrivate &other)
+    self.uglySide.call(
+        'ritual_ZN15Q3DScenePrivate4syncERS_', self._addressOf(other),
+    )
+
   def calculateSubViewports(self) -> None:
     """
     Calls Qt's 'void Q3DScenePrivate::calculateSubViewports()'.
@@ -491,14 +512,3 @@ class Q3DScenePrivate(QObject):
     """
     #  void Q3DScenePrivate::needRender()
     self.uglySide.call('ritual_ZN15Q3DScenePrivate10needRenderEv')
-
-  @staticmethod
-  def sync(*__, **_) -> Never:
-    """
-    Qt's 'void Q3DScenePrivate::sync(Q3DScenePrivate &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Q3DScenePrivate.sync' has no cute function yet. Qt's 'void "
-        "Q3DScenePrivate::sync(Q3DScenePrivate &other)': takes a type "
-        "Python has no way to hand over yet.")

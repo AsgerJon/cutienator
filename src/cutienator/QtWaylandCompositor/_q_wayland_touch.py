@@ -144,6 +144,12 @@ class QWaylandTouch(QWaylandObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandTouch'
 
+  #  What C++ makes a QWaylandTouch of, unasked, where a QWaylandTouch is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWaylandTouch is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWaylandSeat',)
+
   #  A C++ QWaylandTouch Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

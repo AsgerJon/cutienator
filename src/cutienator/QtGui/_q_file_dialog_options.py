@@ -551,7 +551,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setWindowTitle(self, a0: str) -> None:
+  def setWindowTitle(self, title: str) -> None:
     """
     Calls Qt's 'void QFileDialogOptions::setWindowTitle(const QString &a0)'.
 
@@ -561,12 +561,12 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    title : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogOptions::setWindowTitle(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QFileDialogOptions14setWindowTitleERK7QString', a0,
+        'ritual_ZN18QFileDialogOptions14setWindowTitleERK7QString', title,
     )
 
   @overload(FileDialogOption)
@@ -852,7 +852,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QUrl)
-  def setInitialDirectory(self, a0: QUrl) -> None:
+  def setInitialDirectory(self, directory: QUrl) -> None:
     """
     Calls Qt's 'void QFileDialogOptions::setInitialDirectory(const QUrl
     &a0)'.
@@ -863,17 +863,17 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    directory : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QFileDialogOptions::setInitialDirectory(const QUrl &a0)
     self.uglySide.call(
         'ritual_ZN18QFileDialogOptions19setInitialDirectoryERK4QUrl',
-        self._valueOf(a0),
+        self._valueOf(directory),
     )
 
   @overload(str)
-  def setInitiallySelectedMimeTypeFilter(self, a0: str) -> None:
+  def setInitiallySelectedMimeTypeFilter(self, filter: str) -> None:
     """
     Calls Qt's 'void
     QFileDialogOptions::setInitiallySelectedMimeTypeFilter(const QString
@@ -885,7 +885,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    filter : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogOptions::setInitiallySelectedMimeTypeFilter(const
@@ -893,11 +893,11 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QFileDialogOptions34setInitiallySelectedMimeTypeFilterE'
         'RK7QString',
-        a0,
+        filter,
     )
 
   @overload(str)
-  def setInitiallySelectedNameFilter(self, a0: str) -> None:
+  def setInitiallySelectedNameFilter(self, filter: str) -> None:
     """
     Calls Qt's 'void QFileDialogOptions::setInitiallySelectedNameFilter(const
     QString &a0)'.
@@ -908,7 +908,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    filter : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QFileDialogOptions::setInitiallySelectedNameFilter(const QString
@@ -916,11 +916,11 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QFileDialogOptions30setInitiallySelectedNameFilterERK7Q'
         'String',
-        a0,
+        filter,
     )
 
   @overload(QList[QUrl])
-  def setInitiallySelectedFiles(self, a0: QList[QUrl]) -> None:
+  def setInitiallySelectedFiles(self, files: QList[QUrl]) -> None:
     """
     Calls Qt's 'void QFileDialogOptions::setInitiallySelectedFiles(const
     QList<QUrl> &a0)'.
@@ -931,7 +931,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QList[QUrl]
+    files : QList[QUrl]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -941,7 +941,7 @@ class QFileDialogOptions(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QFileDialogOptions25setInitiallySelectedFilesERK5QListI'
         '4QUrlE',
-        self._valueOf(a0),
+        self._valueOf(files),
     )
 
   @overload(QStringList)

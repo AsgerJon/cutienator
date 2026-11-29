@@ -135,7 +135,7 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickState)
   @overload(NoneType)
-  def setState(self, a0: Optional[QQuickState]) -> None:
+  def setState(self, s: Optional[QQuickState]) -> None:
     """
     Calls Qt's 'void QQuickTransitionManager::setState(QQuickState *a0)'.
 
@@ -145,14 +145,14 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickState]
+    s : Optional[QQuickState]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickTransitionManager::setState(QQuickState *a0)
     self.uglySide.call(
         'ritual_ZN23QQuickTransitionManager8setStateEP11QQuickState',
-        self._addressOf(a0),
+        self._addressOf(s),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +210,7 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   @overload(QList[QQuickStateAction], NoneType, NoneType)
   def transition(
       self,
-      a0: QList[QQuickStateAction],
+      list: QList[QQuickStateAction],
       transition: Optional[QQuickTransition],
       defaultTarget: Optional[QObject] = None,
   ) -> None:
@@ -225,7 +225,7 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QList[QQuickStateAction]
+    list : QList[QQuickStateAction]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -244,7 +244,7 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN23QQuickTransitionManager10transitionERK5QListI17QQuickSt'
         'ateActionEP16QQuickTransitionP7QObject',
-        self._valueOf(a0), self._addressOf(transition),
+        self._valueOf(list), self._addressOf(transition),
         self._addressOf(defaultTarget, 'QObject'),
     )
 

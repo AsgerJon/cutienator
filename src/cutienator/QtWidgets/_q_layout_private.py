@@ -12,6 +12,7 @@ QLayoutPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,10 +20,10 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
-from . import QSizePolicy
+from . import QSizePolicy, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QLayout, QLayoutItem, QSpacerItem, QWidget, QWidgetItem
 else:
@@ -50,17 +51,16 @@ class QLayoutPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QLayoutPrivate that has a ritual and that Python can
-  call so far, 8 names in all: 'q_func', 'doResize', 'reparentChildWidgets',
-  'checkWidget', 'checkLayout', 'createWidgetItem', 'createSpacerItem',
-  'replaceAt'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'q_func', 'getMargin', 'doResize',
+  'reparentChildWidgets', 'checkWidget', 'checkLayout', 'createWidgetItem',
+  'createSpacerItem', 'replaceAt'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QLayout *QLayoutPrivate::q_func() const': takes in Python
     what 'QLayout *QLayoutPrivate::q_func()' takes.
-  - Qt's 'void QLayoutPrivate::getMargin(int *result, int userMargin,
-    QStyle::PixelMetric pm) const': takes a number to change where it is.
 
   What to expect
   --------------
@@ -73,9 +73,6 @@ class QLayoutPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QLayoutPrivate.
-  - Each name of Qt's QLayoutPrivate that has no cute function yet,
-    'getMargin', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,6 +333,38 @@ class QLayoutPrivate(QObjectPrivate):
     from . import QLayout
     return QLayout._cuteAt(address)
 
+  @overload(int, QStyle.PixelMetric)
+  def getMargin(self, userMargin: int, pm: QStyle.PixelMetric) -> int:
+    """
+    Calls Qt's 'void QLayoutPrivate::getMargin(int *result, int userMargin,
+    QStyle::PixelMetric pm) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlayoutprivate.html#getMargin
+
+    Parameters
+    ----------
+
+    userMargin : int
+      Passed on as it is.
+
+    pm : QStyle.PixelMetric
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'result', in that order.
+    """
+    #  void QLayoutPrivate::getMargin(int *result, int userMargin,
+    #      QStyle::PixelMetric pm) const
+    result = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK14QLayoutPrivate9getMarginEPiiN6QStyle11PixelMetricE',
+        ctypes.addressof(result), userMargin, pm.value,
+    )
+    return result.value
+
   def doResize(self) -> None:
     """
     Calls Qt's 'void QLayoutPrivate::doResize()'.
@@ -406,15 +435,3 @@ class QLayoutPrivate(QObjectPrivate):
     )
     from . import QLayoutItem
     return QLayoutItem._cuteAt(address)
-
-  @staticmethod
-  def getMargin(*__, **_) -> Never:
-    """
-    Qt's 'void QLayoutPrivate::getMargin(int *result, int userMargin,
-    QStyle::PixelMetric pm) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLayoutPrivate.getMargin' has no cute function yet. Qt's 'void "
-        "QLayoutPrivate::getMargin(int *result, int userMargin, "
-        "QStyle::PixelMetric pm) const': takes a number to change where it "
-        "is.")

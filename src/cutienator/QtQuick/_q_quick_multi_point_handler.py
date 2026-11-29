@@ -20,7 +20,7 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QPointingDevice
-from . import QQuickPointerDeviceHandler
+from . import QQuickPointerDeviceHandler, QQuickPointerHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,14 +56,15 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   -----------
 
   Every function of Qt's QQuickMultiPointHandler that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr',
+  Python can call so far, 23 names in all: 'metaObject', 'tr',
   'minimumPointCount', 'setMinimumPointCount', 'maximumPointCount',
   'setMaximumPointCount', 'centroid', 'minimumPointCountChanged',
   'maximumPointCountChanged', 'centroidChanged', 'wantsPointerEvent',
-  'handlePointerEventImpl', 'onActiveChanged', 'hasCurrentPoints',
-  'eligiblePoints', 'averageTouchPointDistance', 'averageStartingDistance',
-  'acceptPoints', 'grabPoints', 'moveTarget', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'handlePointerEventImpl', 'onActiveChanged', 'onGrabChanged',
+  'mutableCentroid', 'hasCurrentPoints', 'eligiblePoints',
+  'averageTouchPointDistance', 'averageStartingDistance', 'acceptPoints',
+  'grabPoints', 'moveTarget', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,20 +73,14 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     Qt's own inner workings.
   - Qt's 'int QQuickMultiPointHandler::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickMultiPointHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QList<QQuickHandlerPoint>
-    &QQuickMultiPointHandler::currentPoints()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QQuickHandlerPoint &QQuickMultiPointHandler::mutableCentroid()':
-    gives a type Python has no way to take yet.
+    &QQuickMultiPointHandler::currentPoints()': gives
+    'QList<QQuickHandlerPoint>', which has no cute class yet.
   - Qt's 'QList<PointData> QQuickMultiPointHandler::angles(const QPointF
     &ref) const': gives a type Python has no way to take yet.
   - Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const
-    QList<PointData> &old, const QList<PointData> &newAngles)': takes a type
-    Python has no way to hand over yet.
+    QList<PointData> &old, const QList<PointData> &newAngles)': names
+    'QList<QQuickMultiPointHandler::PointData>', which has no cute class yet.
   - Qt's 'const QQuickMultiPointHandlerPrivate
     *QQuickMultiPointHandler::d_func() const': takes in Python what
     'QQuickMultiPointHandlerPrivate *QQuickMultiPointHandler::d_func()'
@@ -113,8 +108,8 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickMultiPointHandler that has no cute function yet,
     'angles', 'averageAngleDelta', 'averageStartingAngle',
-    'averageTouchPointAngle', 'currentPoints', 'mutableCentroid', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'averageTouchPointAngle', 'currentPoints', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,6 +476,85 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
       ritual = 'ritual_own_ZN23QQuickMultiPointHandler15onActiveChangedEv'
     self.uglySide.call(ritual)
 
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, QPointerEvent,
+      QEventPoint,
+  )
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, NoneType,
+      QEventPoint,
+  )
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickMultiPointHandler::onGrabChanged(QQuickPointerHandler *grabber,
+    QPointingDevice::GrabTransition transition, QPointerEvent *event,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickMultiPointHandler::onGrabChanged(QQuickPointerHandler
+    #      *grabber, QPointingDevice::GrabTransition transition,
+    #      QPointerEvent *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN23QQuickMultiPointHandler13onGrabChangedEP20QQuickPointer'
+        'HandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEven'
+        'tPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(event),
+        self._addressOf(point),
+    )
+
+  def mutableCentroid(self) -> Optional[QQuickHandlerPoint]:
+    """
+    Calls Qt's 'QQuickHandlerPoint
+    &QQuickMultiPointHandler::mutableCentroid()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmultipointhandler.html#mutableCentroid
+
+    Returns
+    -------
+
+    Optional[QQuickHandlerPoint]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQuickHandlerPoint &QQuickMultiPointHandler::mutableCentroid()
+    address = self.uglySide.call(
+        'ritual_ZN23QQuickMultiPointHandler15mutableCentroidEv',
+    )
+    from . import QQuickHandlerPoint
+    return QQuickHandlerPoint._cuteAt(address)
+
   @overload(QPointerEvent)
   @overload(NoneType)
   def hasCurrentPoints(self, event: Optional[QPointerEvent]) -> bool:
@@ -706,14 +780,15 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   def averageAngleDelta(*__, **_) -> Never:
     """
     Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const
-    QList<PointData> &old, const QList<PointData> &newAngles)': takes a type
-    Python has no way to hand over yet.
+    QList<PointData> &old, const QList<PointData> &newAngles)': names
+    'QList<QQuickMultiPointHandler::PointData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickMultiPointHandler.averageAngleDelta' has no cute function "
         "yet. Qt's 'qreal QQuickMultiPointHandler::averageAngleDelta(const "
-        "QList<PointData> &old, const QList<PointData> &newAngles)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<PointData> &old, const QList<PointData> &newAngles)': names "
+        "'QList<QQuickMultiPointHandler::PointData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def averageStartingAngle(*__, **_) -> Never:
@@ -765,23 +840,11 @@ class QQuickMultiPointHandler(QQuickPointerDeviceHandler):
   def currentPoints(*__, **_) -> Never:
     """
     Qt's 'QList<QQuickHandlerPoint>
-    &QQuickMultiPointHandler::currentPoints()': gives a type Python has no
-    way to take yet.
+    &QQuickMultiPointHandler::currentPoints()': gives
+    'QList<QQuickHandlerPoint>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickMultiPointHandler.currentPoints' has no cute function yet. "
         "Qt's 'QList<QQuickHandlerPoint> "
-        "&QQuickMultiPointHandler::currentPoints()': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def mutableCentroid(*__, **_) -> Never:
-    """
-    Qt's 'QQuickHandlerPoint &QQuickMultiPointHandler::mutableCentroid()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickMultiPointHandler.mutableCentroid' has no cute function "
-        "yet. Qt's 'QQuickHandlerPoint "
-        "&QQuickMultiPointHandler::mutableCentroid()': gives a type Python "
-        "has no way to take yet.")
+        "&QQuickMultiPointHandler::currentPoints()': gives "
+        "'QList<QQuickHandlerPoint>', which has no cute class yet.")

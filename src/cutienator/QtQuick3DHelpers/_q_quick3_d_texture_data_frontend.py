@@ -60,8 +60,8 @@ class QQuick3DTextureDataFrontend(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QQuick3DTextureDataFrontend::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuick3DTextureDataFrontend::setFormat(const
-    QQuick3DTextureData::Format &newFormat)': takes a type Python has no way
-    to hand over yet.
+    QQuick3DTextureData::Format &newFormat)': names
+    'QQuick3DTextureData::Format', which has no cute class yet.
 
   What has no ritual
   ------------------

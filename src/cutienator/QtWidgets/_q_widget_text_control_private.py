@@ -1256,7 +1256,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void
     QWidgetTextControlPrivate::inputMethodEvent(QInputMethodEvent *a0)'.
@@ -1267,7 +1267,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    e : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1276,7 +1276,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN25QWidgetTextControlPrivate16inputMethodEventEP17QInputMe'
         'thodEvent',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @overload()
@@ -1409,7 +1409,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     self.uglySide.call('ritual_ZN25QWidgetTextControlPrivate11_q_copyLinkEv')
 
   @overload(QTextBlock)
-  def _q_updateBlock(self, a0: QTextBlock) -> None:
+  def _q_updateBlock(self, block: QTextBlock) -> None:
     """
     Calls Qt's 'void QWidgetTextControlPrivate::_q_updateBlock(const
     QTextBlock &a0)'.
@@ -1420,7 +1420,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QTextBlock
+    block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
@@ -1428,7 +1428,7 @@ class QWidgetTextControlPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN25QWidgetTextControlPrivate14_q_updateBlockERK10QTextBloc'
         'k',
-        self._valueOf(a0),
+        self._valueOf(block),
     )
 
   def _q_documentLayoutChanged(self) -> None:

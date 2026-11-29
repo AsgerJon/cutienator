@@ -51,26 +51,18 @@ class QSvgRect(QSvgNode):
   -----------
 
   Every function of Qt's QSvgRect that has a ritual and that Python can call
-  so far, 4 names in all: 'type', 'separateFillStroke', 'rect', 'radius'. It
-  can be made from Python, in 1 way; see '__init__'.
+  so far, 8 names in all: 'type', 'separateFillStroke', 'drawCommand',
+  'internalFastBounds', 'internalBounds', 'decoratedInternalBounds', 'rect',
+  'radius'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgRect::~QSvgRect()': the destructor: Python never removes a C++
     QSvgRect.
-  - Qt's 'void QSvgRect::drawCommand(QPainter *p, QSvgExtraStates &states)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgRect::internalFastBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
   - Qt's 'QRectF QSvgRect::internalBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgRect::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QRectF QSvgRect::internalBounds(QPainter *p, QSvgExtraStates
-    &states, BoundsMode mode) const': takes a type Python has no way to hand
-    over yet.
+    &states, BoundsMode mode) const': names the enum 'QSvgNode::BoundsMode',
+    whose class cannot be named here.
 
   What to expect
   --------------
@@ -167,6 +159,126 @@ class QSvgRect(QSvgNode):
           'ritual_own_ZNK8QSvgRect18separateFillStrokeEPK8QPainterRK15QSvgE'
           'xtraStates')
     return self.uglySide.call(ritual, self._addressOf(a0), self._valueOf(a1))
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalFastBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgRect::internalFastBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgrect.html#internalFastBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgRect::internalFastBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgRect18internalFastBoundsEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgRect::internalBounds(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgrect.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgRect::internalBounds(QPainter *p, QSvgExtraStates &states)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgRect14internalBoundsEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedInternalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgRect::decoratedInternalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgrect.html#decoratedInternalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgRect::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgRect23decoratedInternalBoundsEP8QPainterR15QSvgExtr'
+        'aStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def rect(self) -> QRectF:
     """
@@ -280,3 +392,33 @@ class QSvgRect(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgRect::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgrect.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgRect::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN8QSvgRect11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

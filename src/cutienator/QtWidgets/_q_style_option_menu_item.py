@@ -116,6 +116,12 @@ class QStyleOptionMenuItem(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionMenuItem'
 
+  #  What C++ makes a QStyleOptionMenuItem of, unasked, where a
+  #  QStyleOptionMenuItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionMenuItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionMenuItem()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionMenuItem behind a cute one, and
   #  removes it by this ritual.

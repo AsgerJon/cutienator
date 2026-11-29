@@ -149,6 +149,12 @@ class QQuickFlipable(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFlipable'
 
+  #  What C++ makes a QQuickFlipable of, unasked, where a QQuickFlipable is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickFlipable is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickFlipable Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -225,7 +231,7 @@ class QQuickFlipable(QQuickItem):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setFront(self, a0: Optional[QQuickItem]) -> None:
+  def setFront(self, front: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickFlipable::setFront(QQuickItem *a0)'.
 
@@ -234,19 +240,19 @@ class QQuickFlipable(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    front : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickFlipable::setFront(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickFlipable8setFrontEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(front),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setBack(self, a0: Optional[QQuickItem]) -> None:
+  def setBack(self, back: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickFlipable::setBack(QQuickItem *a0)'.
 
@@ -255,14 +261,14 @@ class QQuickFlipable(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    back : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickFlipable::setBack(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickFlipable7setBackEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(back),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

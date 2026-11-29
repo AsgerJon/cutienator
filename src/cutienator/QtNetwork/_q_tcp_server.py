@@ -7,6 +7,7 @@ QTcpServer binding of the Qt C++
 #  QtNetwork/qtcpserver.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QHostAddress, QNetworkProxy, QTcpServerPrivate, QTcpSocket
@@ -27,6 +28,7 @@ else:
   #  see 'WAIT'.
   QHostAddress = WAIT['QHostAddress']
   QNetworkProxy = WAIT['QNetworkProxy']
+  QTcpServerPrivate = WAIT['QTcpServerPrivate']
   QTcpSocket = WAIT['QTcpSocket']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,15 +48,15 @@ class QTcpServer(QObject):
   -----------
 
   Every function of Qt's QTcpServer that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'listen', 'close',
+  call so far, 28 names in all: 'metaObject', 'tr', 'listen', 'close',
   'isListening', 'setMaxPendingConnections', 'maxPendingConnections',
   'setListenBacklogSize', 'listenBacklogSize', 'serverPort', 'serverAddress',
-  'socketDescriptor', 'setSocketDescriptor', 'hasPendingConnections',
-  'nextPendingConnection', 'serverError', 'errorString', 'pauseAccepting',
-  'resumeAccepting', 'setProxy', 'proxy', 'incomingConnection',
-  'addPendingConnection', 'newConnection', 'pendingConnectionAvailable',
-  'acceptError', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'socketDescriptor', 'setSocketDescriptor', 'waitForNewConnection',
+  'hasPendingConnections', 'nextPendingConnection', 'serverError',
+  'errorString', 'pauseAccepting', 'resumeAccepting', 'setProxy', 'proxy',
+  'incomingConnection', 'addPendingConnection', 'newConnection',
+  'pendingConnectionAvailable', 'acceptError', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,11 +67,6 @@ class QTcpServer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTcpServer::~QTcpServer()': the destructor: Python never removes a
     C++ QTcpServer.
-  - Qt's 'bool QTcpServer::waitForNewConnection(int msec, bool *timedOut)':
-    takes a number to change where it is.
-  - Qt's 'QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
-    QTcpServerPrivate &dd, QObject *parent)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'const QTcpServerPrivate *QTcpServer::d_func() const': takes in
     Python what 'QTcpServerPrivate *QTcpServer::d_func()' takes.
 
@@ -91,9 +88,6 @@ class QTcpServer(QObject):
   - Qt tells when it has removed the C++ QTcpServer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QTcpServer that has no cute function yet,
-    'waitForNewConnection', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,6 +450,46 @@ class QTcpServer(QObject):
         self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QAbstractSocket.SocketType, QTcpServerPrivate)
+  @overload(QAbstractSocket.SocketType, QTcpServerPrivate, QObject)
+  @overload(QAbstractSocket.SocketType, QTcpServerPrivate, NoneType)
+  def __init__(
+      self,
+      socketType: QAbstractSocket.SocketType,
+      dd: QTcpServerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
+    QTcpServerPrivate &dd, QObject *parent)', which is called at the first
+    use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcpserver.html#QTcpServer
+
+    Parameters
+    ----------
+
+    socketType : QAbstractSocket.SocketType
+      Passed on as its number.
+
+    dd : QTcpServerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QTcpServer::QTcpServer(QAbstractSocket::SocketType socketType,
+    #      QTcpServerPrivate &dd, QObject *parent)
+    self._noteCreation(QTcpServer, lambda: Rituals.call(
+        'ritual_ZN10QTcpServerC1EN15QAbstractSocket10SocketTypeER17QTcpServ'
+        'erPrivateP7QObject',
+        socketType.value, self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,6 +543,36 @@ class QTcpServer(QObject):
     """
     #  void QTcpServer::close()
     self.uglySide.call('ritual_ZN10QTcpServer5closeEv')
+
+  @overload()
+  @overload(int)
+  def waitForNewConnection(self, msec: int = 0) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QTcpServer::waitForNewConnection(int msec, bool
+    *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtcpserver.html#waitForNewConnection
+
+    Parameters
+    ----------
+
+    msec : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QTcpServer::waitForNewConnection(int msec, bool *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN10QTcpServer20waitForNewConnectionEiPb',
+        msec, ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
 
   def nextPendingConnection(self) -> Optional[QTcpSocket]:
     """
@@ -652,17 +716,6 @@ class QTcpServer(QObject):
     address = self.uglySide.call('ritual_ZN10QTcpServer6d_funcEv')
     from . import QTcpServerPrivate
     return QTcpServerPrivate._cuteAt(address)
-
-  @staticmethod
-  def waitForNewConnection(*__, **_) -> Never:
-    """
-    Qt's 'bool QTcpServer::waitForNewConnection(int msec, bool *timedOut)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QTcpServer.waitForNewConnection' has no cute function yet. Qt's "
-        "'bool QTcpServer::waitForNewConnection(int msec, bool *timedOut)': "
-        "takes a number to change where it is.")
 
 
 #  Qt's 'QList<QTcpServer *>': the list of QTcpServer, which

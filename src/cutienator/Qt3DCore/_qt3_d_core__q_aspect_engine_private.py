@@ -61,8 +61,8 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     const': takes in Python what 'QAspectEngine
     *Qt3DCore::QAspectEnginePrivate::q_func()' takes.
   - Qt's 'QList<QNode *> Qt3DCore::QAspectEnginePrivate::lookupNodes(const
-    QList<QNodeId> &ids) const': takes a type Python has no way to hand over
-    yet.
+    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
+    no cute class yet.
 
   What to expect
   --------------

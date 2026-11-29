@@ -21,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QByteArray
 else:
@@ -63,16 +63,22 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
     'QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(QByteArray
     &&a)': takes a type Python has no way to hand over yet.
   - Qt's 'ReadSpans &QtPrivate::QIOOperationDataStorage::getReadSpans()':
-    gives a type Python has no way to take yet.
+    gives 'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute class
+    yet.
   - Qt's 'const ReadSpans &QtPrivate::QIOOperationDataStorage::getReadSpans()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute
+    class yet.
   - Qt's 'WriteSpans &QtPrivate::QIOOperationDataStorage::getWriteSpans()':
-    gives a type Python has no way to take yet.
+    gives 'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute
+    class yet.
   - Qt's 'const WriteSpans
-    &QtPrivate::QIOOperationDataStorage::getWriteSpans() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QByteArray &QtPrivate::QIOOperationDataStorage::getByteArray()':
-    gives a type Python has no way to take yet.
+    &QtPrivate::QIOOperationDataStorage::getWriteSpans() const': gives
+    'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute class
+    yet.
+  - Qt's 'const QByteArray
+    &QtPrivate::QIOOperationDataStorage::getByteArray() const': takes in
+    Python what 'QByteArray
+    &QtPrivate::QIOOperationDataStorage::getByteArray()' takes.
   - Qt's 'QtPrivate::QIOOperationDataStorage::~QIOOperationDataStorage()':
     the destructor: Python removes its C++ QtPrivate::QIOOperationDataStorage
     by it, and has no other use for it.
@@ -181,28 +187,6 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9QtPrivate23QIOOperationDataStorage17containsByteArrayEv',
     )
 
-  def getByteArray(self) -> QByteArray:
-    """
-    Calls Qt's 'const QByteArray
-    &QtPrivate::QIOOperationDataStorage::getByteArray() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtprivate-qiooperationdatastorage.html
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  const QByteArray &QtPrivate::QIOOperationDataStorage::getByteArray()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK9QtPrivate23QIOOperationDataStorage12getByteArrayEv',
-    )
-    from . import QByteArray
-    return QByteArray._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,22 +262,47 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getByteArray(self) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray
+    &QtPrivate::QIOOperationDataStorage::getByteArray()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qiooperationdatastorage.html
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QtPrivate::QIOOperationDataStorage::getByteArray()
+    address = self.uglySide.call(
+        'ritual_ZN9QtPrivate23QIOOperationDataStorage12getByteArrayEv',
+    )
+    from . import QByteArray
+    return QByteArray._cuteAt(address)
+
   @staticmethod
   def getReadSpans(*__, **_) -> Never:
     """
     - Qt's 'ReadSpans &QtPrivate::QIOOperationDataStorage::getReadSpans()':
-      gives a type Python has no way to take yet.
+      gives 'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute class
+      yet.
     - Qt's 'const ReadSpans
-      &QtPrivate::QIOOperationDataStorage::getReadSpans() const': gives a
-      type Python has no way to take yet.
+      &QtPrivate::QIOOperationDataStorage::getReadSpans() const': gives
+      'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtPrivate.QIOOperationDataStorage.getReadSpans' has no cute "
         "function yet. Qt's 'ReadSpans "
-        "&QtPrivate::QIOOperationDataStorage::getReadSpans()': gives a type "
-        "Python has no way to take yet. Qt's 'const ReadSpans "
+        "&QtPrivate::QIOOperationDataStorage::getReadSpans()': gives "
+        "'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute class "
+        "yet. Qt's 'const ReadSpans "
         "&QtPrivate::QIOOperationDataStorage::getReadSpans() const': gives "
-        "a type Python has no way to take yet.")
+        "'QVarLengthArray<QSpan<std::byte>, 10>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def getValue(*__, **_) -> Never:
@@ -310,15 +319,19 @@ class QIOOperationDataStorage(CuteMixin, metaclass=MetaCute):
   def getWriteSpans(*__, **_) -> Never:
     """
     - Qt's 'WriteSpans &QtPrivate::QIOOperationDataStorage::getWriteSpans()':
-      gives a type Python has no way to take yet.
+      gives 'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute
+      class yet.
     - Qt's 'const WriteSpans
-      &QtPrivate::QIOOperationDataStorage::getWriteSpans() const': gives a
-      type Python has no way to take yet.
+      &QtPrivate::QIOOperationDataStorage::getWriteSpans() const': gives
+      'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute class
+      yet.
     """
     raise NotImplementedError(
         "'QtPrivate.QIOOperationDataStorage.getWriteSpans' has no cute "
         "function yet. Qt's 'WriteSpans "
-        "&QtPrivate::QIOOperationDataStorage::getWriteSpans()': gives a "
-        "type Python has no way to take yet. Qt's 'const WriteSpans "
+        "&QtPrivate::QIOOperationDataStorage::getWriteSpans()': gives "
+        "'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute "
+        "class yet. Qt's 'const WriteSpans "
         "&QtPrivate::QIOOperationDataStorage::getWriteSpans() const': gives "
-        "a type Python has no way to take yet.")
+        "'QVarLengthArray<QSpan<const std::byte>, 10>', which has no cute "
+        "class yet.")

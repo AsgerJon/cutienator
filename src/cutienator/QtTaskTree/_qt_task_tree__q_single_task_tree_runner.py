@@ -37,8 +37,8 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     destructor: Python never removes a C++ QtTaskTree::QSingleTaskTreeRunner.
   - Qt's 'void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group
     &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': takes a type Python has no way to hand
-    over yet.
+    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -216,12 +216,12 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group
     &recipe, const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    &doneHandler, CallDone callDone)': takes a type Python has no way to hand
-    over yet.
+    &doneHandler, CallDone callDone)': names 'QtTaskTree::TreeSetupHandler',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.QSingleTaskTreeRunner.startImpl' has no cute function "
         "yet. Qt's 'void QtTaskTree::QSingleTaskTreeRunner::startImpl(const "
         "Group &recipe, const TreeSetupHandler &setupHandler, const "
-        "TreeDoneHandler &doneHandler, CallDone callDone)': takes a type "
-        "Python has no way to hand over yet.")
+        "TreeDoneHandler &doneHandler, CallDone callDone)': names "
+        "'QtTaskTree::TreeSetupHandler', which has no cute class yet.")

@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QOpcUaExpandedNodeId
 else:
@@ -40,9 +40,10 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaBrowsePathTarget that has a ritual and that
-  Python can call so far, 6 names in all: '__eq__', 'targetId',
-  'setTargetId', 'remainingPathIndex', 'setRemainingPathIndex',
-  'isFullyResolved'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: '__eq__', 'targetId',
+  'targetIdRef', 'setTargetId', 'remainingPathIndex',
+  'setRemainingPathIndex', 'isFullyResolved'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +54,6 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaBrowsePathTarget::~QOpcUaBrowsePathTarget()': the destructor:
     Python removes its C++ QOpcUaBrowsePathTarget by it, and has no other use
     for it.
-  - Qt's 'QOpcUaExpandedNodeId &QOpcUaBrowsePathTarget::targetIdRef()': gives
-    a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -68,9 +67,6 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaBrowsePathTarget back gives a copy the ritual
     made for Python, in a new cute QOpcUaBrowsePathTarget.
-  - Each name of Qt's QOpcUaBrowsePathTarget that has no cute function yet,
-    'targetIdRef', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +253,7 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaBrowsePathTarget) -> None:
+  def __init__(self, rhs: QOpcUaBrowsePathTarget) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget(const
@@ -269,14 +265,14 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaBrowsePathTarget
+    rhs : QOpcUaBrowsePathTarget
       Passed on as a value: Qt reads the C++ QOpcUaBrowsePathTarget, which
       stays Python's own.
     """
     #  QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget(const
     #      QOpcUaBrowsePathTarget &a0)
     self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaBrowsePathTargetC1ERKS_', self._valueOf(a0),
+        'ritual_ZN22QOpcUaBrowsePathTargetC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,17 +295,26 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def targetIdRef(*__, **_) -> Never:
+  def targetIdRef(self) -> Optional[QOpcUaExpandedNodeId]:
     """
-    Qt's 'QOpcUaExpandedNodeId &QOpcUaBrowsePathTarget::targetIdRef()': gives
-    a type Python has no way to take yet.
+    Calls Qt's 'QOpcUaExpandedNodeId &QOpcUaBrowsePathTarget::targetIdRef()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuabrowsepathtarget.html#targetIdRef
+
+    Returns
+    -------
+
+    Optional[QOpcUaExpandedNodeId]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QOpcUaBrowsePathTarget.targetIdRef' has no cute function yet. "
-        "Qt's 'QOpcUaExpandedNodeId "
-        "&QOpcUaBrowsePathTarget::targetIdRef()': gives a type Python has "
-        "no way to take yet.")
+    #  QOpcUaExpandedNodeId &QOpcUaBrowsePathTarget::targetIdRef()
+    address = self.uglySide.call(
+        'ritual_ZN22QOpcUaBrowsePathTarget11targetIdRefEv',
+    )
+    from . import QOpcUaExpandedNodeId
+    return QOpcUaExpandedNodeId._cuteAt(address)
 
 
 #  Qt's 'QList<QOpcUaBrowsePathTarget>': the list of QOpcUaBrowsePathTarget,

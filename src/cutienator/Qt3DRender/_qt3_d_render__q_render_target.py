@@ -40,7 +40,7 @@ class QRenderTarget(Qt3DCore.QComponent):
 
   Every function of Qt's Qt3DRender::QRenderTarget that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'addOutput',
-  'removeOutput', 'd_func'. It can be made from Python, in 1 way; see
+  'removeOutput', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,9 +54,6 @@ class QRenderTarget(Qt3DCore.QComponent):
     Python never removes a C++ Qt3DRender::QRenderTarget.
   - Qt's 'QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
     const': gives a type Python has no way to take yet.
-  - Qt's 'Qt3DRender::QRenderTarget::QRenderTarget(QRenderTargetPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QRenderTargetPrivate *Qt3DRender::QRenderTarget::d_func()
     const': takes in Python what 'QRenderTargetPrivate
     *Qt3DRender::QRenderTarget::d_func()' takes.
@@ -219,6 +216,41 @@ class QRenderTarget(Qt3DCore.QComponent):
     self._noteCreation(QRenderTarget, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender13QRenderTargetC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QRenderTargetPrivate'])
+  @overload(WAIT['Qt3DRender.QRenderTargetPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QRenderTargetPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QRenderTargetPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderTarget::QRenderTarget(QRenderTargetPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendertarget.html#QRenderTarget
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QRenderTargetPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QRenderTarget::QRenderTarget(QRenderTargetPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QRenderTarget, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender13QRenderTargetC1ERNS_20QRenderTargetPrivateE'
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

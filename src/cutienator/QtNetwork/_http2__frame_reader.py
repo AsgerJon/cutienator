@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from . import Http2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QIODevice
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIODevice = WAIT['QIODevice']
 
 
 class FrameReader(CuteMixin, metaclass=MetaCute):
@@ -32,22 +42,14 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Http2::FrameReader yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Every function of Qt's Http2::FrameReader that has a ritual and that Python
+  can call so far, 5 names in all: 'read', 'inboundFrame', 'readHeader',
+  'readPayload', 'discardPayload'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'FrameStatus Http2::FrameReader::read(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'Frame &Http2::FrameReader::inboundFrame()': gives a type Python has
-    no way to take yet.
-  - Qt's 'bool Http2::FrameReader::readHeader(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool Http2::FrameReader::readPayload(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool Http2::FrameReader::discardPayload(QIODevice &socket)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'Http2::FrameReader::~FrameReader()': the destructor: Python removes
     its C++ Http2::FrameReader by it, and has no other use for it.
 
@@ -63,10 +65,6 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Http2::FrameReader back gives a copy the ritual made
     for Python, in a new cute Http2::FrameReader.
-  - Each name of Qt's Http2::FrameReader that has no cute function yet,
-    'discardPayload', 'inboundFrame', 'read', 'readHeader', 'readPayload',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,57 +132,111 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def discardPayload(*__, **_) -> Never:
+  @overload(QIODevice)
+  def read(self, socket: QIODevice) -> Http2.FrameStatus:
     """
-    Qt's 'bool Http2::FrameReader::discardPayload(QIODevice &socket)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameReader.discardPayload' has no cute function yet. Qt's "
-        "'bool Http2::FrameReader::discardPayload(QIODevice &socket)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'FrameStatus Http2::FrameReader::read(QIODevice &socket)'.
 
-  @staticmethod
-  def inboundFrame(*__, **_) -> Never:
-    """
-    Qt's 'Frame &Http2::FrameReader::inboundFrame()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameReader.inboundFrame' has no cute function yet. Qt's "
-        "'Frame &Http2::FrameReader::inboundFrame()': gives a type Python "
-        "has no way to take yet.")
+    Qt's own words: https://doc.qt.io/qt-6/http2-framereader.html#read
 
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'FrameStatus Http2::FrameReader::read(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameReader.read' has no cute function yet. Qt's "
-        "'FrameStatus Http2::FrameReader::read(QIODevice &socket)': takes a "
-        "type Python has no way to hand over yet.")
+    Parameters
+    ----------
 
-  @staticmethod
-  def readHeader(*__, **_) -> Never:
-    """
-    Qt's 'bool Http2::FrameReader::readHeader(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameReader.readHeader' has no cute function yet. Qt's "
-        "'bool Http2::FrameReader::readHeader(QIODevice &socket)': takes a "
-        "type Python has no way to hand over yet.")
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
-  @staticmethod
-  def readPayload(*__, **_) -> Never:
+    Returns
+    -------
+
+    Http2.FrameStatus
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'Http2.FrameStatus(number)' gives.
     """
-    Qt's 'bool Http2::FrameReader::readPayload(QIODevice &socket)': takes a
-    type Python has no way to hand over yet.
+    #  FrameStatus Http2::FrameReader::read(QIODevice &socket)
+    return Http2.FrameStatus(self.uglySide.call(
+        'ritual_ZN5Http211FrameReader4readER9QIODevice',
+        self._addressOf(socket),
+    ))
+
+  def inboundFrame(self) -> Optional[Http2.Frame]:
     """
-    raise NotImplementedError(
-        "'Http2.FrameReader.readPayload' has no cute function yet. Qt's "
-        "'bool Http2::FrameReader::readPayload(QIODevice &socket)': takes a "
-        "type Python has no way to hand over yet.")
+    Calls Qt's 'Frame &Http2::FrameReader::inboundFrame()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/http2-framereader.html#inboundFrame
+
+    Returns
+    -------
+
+    Optional[Http2.Frame]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  Frame &Http2::FrameReader::inboundFrame()
+    address = self.uglySide.call(
+        'ritual_ZN5Http211FrameReader12inboundFrameEv',
+    )
+    return Http2.Frame._cuteAt(address)
+
+  @overload(QIODevice)
+  def readHeader(self, socket: QIODevice) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameReader::readHeader(QIODevice &socket)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framereader.html#readHeader
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Http2::FrameReader::readHeader(QIODevice &socket)
+    return self.uglySide.call(
+        'ritual_ZN5Http211FrameReader10readHeaderER9QIODevice',
+        self._addressOf(socket),
+    )
+
+  @overload(QIODevice)
+  def readPayload(self, socket: QIODevice) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameReader::readPayload(QIODevice &socket)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framereader.html#readPayload
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Http2::FrameReader::readPayload(QIODevice &socket)
+    return self.uglySide.call(
+        'ritual_ZN5Http211FrameReader11readPayloadER9QIODevice',
+        self._addressOf(socket),
+    )
+
+  @overload(QIODevice)
+  def discardPayload(self, socket: QIODevice) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameReader::discardPayload(QIODevice &socket)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/http2-framereader.html#discardPayload
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Http2::FrameReader::discardPayload(QIODevice &socket)
+    return self.uglySide.call(
+        'ritual_ZN5Http211FrameReader14discardPayloadER9QIODevice',
+        self._addressOf(socket),
+    )

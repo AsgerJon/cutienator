@@ -20,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QColor
@@ -32,6 +32,7 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QPointF = WAIT['QPointF']
+  QQuickAbstractColorPickerPrivate = WAIT['QQuickAbstractColorPickerPrivate']
   QQuickItem = WAIT['QQuickItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,9 +55,8 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
   'setPressed', 'handle', 'setHandle', 'implicitHandleWidth',
   'implicitHandleHeight', 'colorChanged', 'pressedChanged', 'handleChanged',
   'implicitHandleWidthChanged', 'implicitHandleHeightChanged', 'colorPicked',
-  'colorAt', 'componentComplete', 'updateColor', 'd_func'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'colorAt', 'componentComplete', 'updateColor', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'QQuickAbstractColorPicker::~QQuickAbstractColorPicker()': the
     destructor: Python never removes a C++ QQuickAbstractColorPicker.
-  - Qt's 'QQuickAbstractColorPicker::QQuickAbstractColorPicker(
-    QQuickAbstractColorPickerPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QQuickAbstractColorPickerPrivate
     *QQuickAbstractColorPicker::d_func() const': takes in Python what
     'QQuickAbstractColorPickerPrivate *QQuickAbstractColorPicker::d_func()'
@@ -96,9 +93,6 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickAbstractColorPicker. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickAbstractColorPicker that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,19 +514,40 @@ class QQuickAbstractColorPicker(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickAbstractColorPickerPrivate, QQuickItem)
+  @overload(QQuickAbstractColorPickerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickAbstractColorPickerPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
     """
-    Qt's 'QQuickAbstractColorPicker::QQuickAbstractColorPicker(
-    QQuickAbstractColorPickerPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQuickAbstractColorPicker::QQuickAbstractColorPicker(
+    QQuickAbstractColorPickerPrivate &dd, QQuickItem *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractcolorpicker.html
+
+    Parameters
+    ----------
+
+    dd : QQuickAbstractColorPickerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickAbstractColorPicker.__init__' has no cute function yet. "
-        "Qt's "
-        "'QQuickAbstractColorPicker::QQuickAbstractColorPicker(QQuickAbstrac"
-        "tColorPickerPrivate &dd, QQuickItem *parent)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QQuickAbstractColorPicker::QQuickAbstractColorPicker(
+    #      QQuickAbstractColorPickerPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickAbstractColorPicker, lambda: Rituals.call(
+        'ritual_ZN25QQuickAbstractColorPickerC1ER32QQuickAbstractColorPicke'
+        'rPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -34,23 +35,21 @@ class QInputMethodEvent(QEvent):
   Every function of Qt's QInputMethodEvent that has a ritual and that Python
   can call so far, 6 names in all: 'clone', 'setCommitString',
   'preeditString', 'commitString', 'replacementStart', 'replacementLength'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QInputMethodEvent &QInputMethodEvent::operator=(const
     QInputMethodEvent &other)': assignment: Python binds a name and has no
     operator for it.
   - Qt's 'QInputMethodEvent::~QInputMethodEvent()': the destructor: Python
     never removes a C++ QInputMethodEvent.
   - Qt's 'QInputMethodEvent::QInputMethodEvent(const QString &preeditText,
-    const QList<Attribute> &attributes)': takes a type Python has no way to
-    hand over yet.
+    const QList<Attribute> &attributes)': names
+    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'const QList<Attribute> &QInputMethodEvent::attributes() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'bool operator==(const QInputMethodEvent::Attribute &lhs, const
     QInputMethodEvent::Attribute &rhs)': an operator between other classes,
     written inside this one.
@@ -390,6 +389,28 @@ class QInputMethodEvent(QEvent):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __init__(self, a0: QInputMethodEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputmethodevent.html#QInputMethodEvent
+
+    Parameters
+    ----------
+
+    a0 : QInputMethodEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)
+    self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
+        'ritual_ZN17QInputMethodEventC1ERKS_', self._addressOf(a0),
+    ))
+
   @overload()
   def __init__(self) -> None:
     """
@@ -428,9 +449,10 @@ class QInputMethodEvent(QEvent):
   def attributes(*__, **_) -> Never:
     """
     Qt's 'const QList<Attribute> &QInputMethodEvent::attributes() const':
-    gives a type Python has no way to take yet.
+    gives 'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QInputMethodEvent.attributes' has no cute function yet. Qt's "
         "'const QList<Attribute> &QInputMethodEvent::attributes() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<QInputMethodEvent::Attribute>', which has no cute "
+        "class yet.")

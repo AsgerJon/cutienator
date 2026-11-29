@@ -26,6 +26,7 @@ else:
   #  see 'WAIT'.
   QTextDocument = WAIT['QTextDocument']
   QTextFormat = WAIT['QTextFormat']
+  QTextObjectPrivate = WAIT['QTextObjectPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +47,7 @@ class QTextObject(QObject):
   Every function of Qt's QTextObject that has a ritual and that Python can
   call so far, 8 names in all: 'metaObject', 'tr', 'setFormat', 'format',
   'formatIndex', 'document', 'objectIndex', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,6 @@ class QTextObject(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextObject::~QTextObject()': the destructor: Python never removes
     a C++ QTextObject.
-  - Qt's 'QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument
-    *doc)': takes a type Python has no way to hand over yet.
   - Qt's 'const QTextObjectPrivate *QTextObject::d_func() const': takes in
     Python what 'QTextObjectPrivate *QTextObject::d_func()' takes.
 
@@ -281,6 +280,37 @@ class QTextObject(QObject):
     #  QTextObject::QTextObject(QTextDocument *doc)
     self._noteCreation(QTextObject, lambda: Rituals.call(
         'ritual_ZN11QTextObjectC1EP13QTextDocument', self._addressOf(doc),
+    ))
+
+  @overload(QTextObjectPrivate, QTextDocument)
+  @overload(QTextObjectPrivate, NoneType)
+  def __init__(
+      self,
+      p: QTextObjectPrivate,
+      doc: Optional[QTextDocument],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextobject.html#QTextObject
+
+    Parameters
+    ----------
+
+    p : QTextObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    doc : Optional[QTextDocument]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTextObject::QTextObject(QTextObjectPrivate &p, QTextDocument *doc)
+    self._noteCreation(QTextObject, lambda: Rituals.call(
+        'ritual_ZN11QTextObjectC1ER18QTextObjectPrivateP13QTextDocument',
+        self._addressOf(p), self._addressOf(doc),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

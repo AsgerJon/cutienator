@@ -139,6 +139,12 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformAudioBufferInput'
 
+  #  What C++ makes a QPlatformAudioBufferInput of, unasked, where a
+  #  QPlatformAudioBufferInput is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QPlatformAudioBufferInput is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAudioFormat',)
+
   #  Fallback Variables
 
   #  Private Variables

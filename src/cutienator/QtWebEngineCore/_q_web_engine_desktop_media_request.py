@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractListModel, QModelIndex
 else:
@@ -41,7 +41,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineDesktopMediaRequest that has a ritual and
-  that Python can call so far, 5 names in all: 'screensModel',
+  that Python can call so far, 6 names in all: 'swap', 'screensModel',
   'windowsModel', 'selectScreen', 'selectWindow', 'cancel'. It can be made
   from Python, in 2 ways; see '__init__'.
 
@@ -61,9 +61,6 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineDesktopMediaRequest
     &QWebEngineDesktopMediaRequest::operator=(QWebEngineDesktopMediaRequest
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void
-    QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(
     QtWebEngineCore::DesktopMediaController *controller)': names
     'QtWebEngineCore::DesktopMediaController', which has no cute class yet.
@@ -85,9 +82,6 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineDesktopMediaRequest back gives a copy the
     ritual made for Python, in a new cute QWebEngineDesktopMediaRequest.
-  - Each name of Qt's QWebEngineDesktopMediaRequest that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +234,30 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QWebEngineDesktopMediaRequest) -> None:
+    """
+    Calls Qt's 'void
+    QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginedesktopmediarequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineDesktopMediaRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN29QWebEngineDesktopMediaRequest4swapERS_',
+        self._addressOf(other),
+    )
+
   @overload(QModelIndex)
   def selectScreen(self, index: QModelIndex) -> None:
     """
@@ -297,16 +315,3 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineDesktopMediaRequest::cancel() const
     self.uglySide.call('ritual_ZNK29QWebEngineDesktopMediaRequest6cancelEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineDesktopMediaRequest.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest "
-        "&other)': takes a type Python has no way to hand over yet.")

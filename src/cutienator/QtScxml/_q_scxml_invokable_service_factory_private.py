@@ -45,8 +45,8 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
     QScxmlInvokableServiceFactoryPrivate(const
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
 
   What to expect
   --------------
@@ -111,8 +111,8 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
     QScxmlInvokableServiceFactoryPrivate(const
     QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlInvokableServiceFactoryPrivate.__init__' has no cute "
@@ -120,8 +120,9 @@ class QScxmlInvokableServiceFactoryPrivate(QObjectPrivate):
         "'QScxmlInvokableServiceFactoryPrivate::QScxmlInvokableServiceFactor"
         "yPrivate(const QScxmlExecutableContent::InvokeInfo &invokeInfo, "
         "const QList<QScxmlExecutableContent::StringId> &names, const "
-        "QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names "
+        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

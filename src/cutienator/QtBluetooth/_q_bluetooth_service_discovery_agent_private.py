@@ -372,7 +372,7 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QBluetoothDeviceDiscoveryAgent.Error)
   def _q_deviceDiscoveryError(
       self,
-      a0: QBluetoothDeviceDiscoveryAgent.Error,
+      newError: QBluetoothDeviceDiscoveryAgent.Error,
   ) -> None:
     """
     Calls Qt's 'void
@@ -385,7 +385,7 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QBluetoothDeviceDiscoveryAgent.Error
+    newError : QBluetoothDeviceDiscoveryAgent.Error
       Passed on as its number.
     """
     #  void QBluetoothServiceDiscoveryAgentPrivate::_q_deviceDiscoveryError(
@@ -393,7 +393,7 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN38QBluetoothServiceDiscoveryAgentPrivate23_q_deviceDiscov'
         'eryErrorEN30QBluetoothDeviceDiscoveryAgent5ErrorE',
-        a0.value,
+        newError.value,
     )
 
   @staticmethod

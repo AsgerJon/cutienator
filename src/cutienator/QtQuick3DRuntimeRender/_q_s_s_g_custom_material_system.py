@@ -22,12 +22,16 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSSGRenderContextInterface
+  from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
+  from . import QSSGRenderModel, QSSGRenderSubset
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
+  QSSGRenderModel = WAIT['QSSGRenderModel']
+  QSSGRenderSubset = WAIT['QSSGRenderSubset']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,9 +47,9 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCustomMaterialSystem that has a ritual and that
-  Python can call so far, 2 names in all: 'setRenderContextInterface',
-  'releaseCachedResources'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 3 names in all: 'setRenderContextInterface',
+  'releaseCachedResources', 'prepareForRender'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +61,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     &shaderPipeline)': names 'char', which has no cute class yet.
   - Qt's 'QSSGCustomMaterialSystem::~QSSGCustomMaterialSystem()': the
     destructor: Python never removes a C++ QSSGCustomMaterialSystem.
-  - Qt's 'bool QSSGCustomMaterialSystem::prepareForRender(const
-    QSSGRenderModel &inModel, const QSSGRenderSubset &inSubset,
-    QSSGRenderCustomMaterial &inMaterial)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGCustomMaterialSystem::shadersForCustomMaterial(
     QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial
@@ -68,14 +68,14 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGShaderDefaultMaterialKeyProperties
     &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
     &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
   - Qt's 'void QSSGCustomMaterialSystem::updateUniformsForCustomMaterial(
     QSSGRhiShaderPipeline &shaderPipeline, QSSGRhiContext *rhiCtx, const
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes a
-    type Python has no way to hand over yet.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
+    'char', which has no cute class yet.
   - Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
     QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
     QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
@@ -92,8 +92,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state, qsizetype userPassIndex)': takes a type Python has no way to hand
-    over yet.
+    &state, qsizetype userPassIndex)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -112,10 +112,10 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGCustomMaterialSystem.
   - Each name of Qt's QSSGCustomMaterialSystem that has no cute function yet,
-    'applyRhiShaderPropertyValues', 'prepareForRender',
-    'rhiPrepareRenderable', 'rhiRenderRenderable', 'setShaderResources',
-    'shadersForCustomMaterial', 'updateUniformsForCustomMaterial', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'applyRhiShaderPropertyValues', 'rhiPrepareRenderable',
+    'rhiRenderRenderable', 'setShaderResources', 'shadersForCustomMaterial',
+    'updateUniformsForCustomMaterial', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +233,46 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QSSGCustomMaterialSystem22releaseCachedResourcesEv',
     )
 
+  @overload(QSSGRenderModel, QSSGRenderSubset, QSSGRenderCustomMaterial)
+  def prepareForRender(
+      self,
+      inModel: QSSGRenderModel,
+      inSubset: QSSGRenderSubset,
+      inMaterial: QSSGRenderCustomMaterial,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGCustomMaterialSystem::prepareForRender(const
+    QSSGRenderModel &inModel, const QSSGRenderSubset &inSubset,
+    QSSGRenderCustomMaterial &inMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html#prepareForRender
+
+    Parameters
+    ----------
+
+    inModel : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inSubset : QSSGRenderSubset
+      Passed on as a value: Qt reads the C++ QSSGRenderSubset, which stays
+      Python's own.
+
+    inMaterial : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGCustomMaterialSystem::prepareForRender(const QSSGRenderModel
+    #      &inModel, const QSSGRenderSubset &inSubset,
+    #      QSSGRenderCustomMaterial &inMaterial)
+    return self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem16prepareForRenderERK15QSSGRend'
+        'erModelRK16QSSGRenderSubsetR24QSSGRenderCustomMaterial',
+        self._addressOf(inModel), self._valueOf(inSubset),
+        self._addressOf(inMaterial),
+    )
+
   @staticmethod
   def applyRhiShaderPropertyValues(*__, **_) -> Never:
     """
@@ -248,21 +288,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "*ubufData, const QSSGRenderCustomMaterial &inMaterial, "
         "QSSGRhiShaderPipeline &shaderPipeline)': names 'char', which has "
         "no cute class yet.")
-
-  @staticmethod
-  def prepareForRender(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGCustomMaterialSystem::prepareForRender(const
-    QSSGRenderModel &inModel, const QSSGRenderSubset &inSubset,
-    QSSGRenderCustomMaterial &inMaterial)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.prepareForRender' has no cute function "
-        "yet. Qt's 'bool QSSGCustomMaterialSystem::prepareForRender(const "
-        "QSSGRenderModel &inModel, const QSSGRenderSubset &inSubset, "
-        "QSSGRenderCustomMaterial &inMaterial)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def rhiPrepareRenderable(*__, **_) -> Never:
@@ -296,8 +321,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state, qsizetype userPassIndex)': takes a type Python has no way to hand
-    over yet.
+    &state, qsizetype userPassIndex)': names the enum
+    'QSSGRenderTextureCubeFace', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.rhiRenderRenderable' has no cute "
@@ -306,7 +331,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "*rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport, "
         "QSSGRenderTextureCubeFace cubeFace, const "
         "QSSGRhiGraphicsPipelineState &state, qsizetype userPassIndex)': "
-        "takes a type Python has no way to hand over yet.")
+        "names the enum 'QSSGRenderTextureCubeFace', whose class cannot be "
+        "named here.")
 
   @staticmethod
   def setShaderResources(*__, **_) -> Never:
@@ -335,7 +361,7 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGShaderDefaultMaterialKeyProperties
     &defaultMaterialShaderKeyProperties, const QSSGShaderFeatures
     &featureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.shadersForCustomMaterial' has no cute "
@@ -346,8 +372,7 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "QSSGShaderDefaultMaterialKeyProperties "
         "&defaultMaterialShaderKeyProperties, const QSSGShaderFeatures "
         "&featureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': takes a type Python has no way to hand over "
-        "yet.")
+        "&shaderAugmentation)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def updateUniformsForCustomMaterial(*__, **_) -> Never:
@@ -357,8 +382,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes a
-    type Python has no way to hand over yet.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
+    'char', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.updateUniformsForCustomMaterial' has no "
@@ -369,5 +394,5 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial "
         "&material, QSSGSubsetRenderable &renderable, const "
         "QSSGRenderCameraList &cameras, const QVector2D *depthAdjust, const "
-        "QMatrix4x4 *alteredModelViewProjection)': takes a type Python has "
-        "no way to hand over yet.")
+        "QMatrix4x4 *alteredModelViewProjection)': names 'char', which has "
+        "no cute class yet.")

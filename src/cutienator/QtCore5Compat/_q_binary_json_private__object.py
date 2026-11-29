@@ -13,6 +13,7 @@ QBinaryJsonPrivate::Object binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import WAIT
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
 
 class Object(QBinaryJsonPrivate.Base):
@@ -42,9 +43,9 @@ class Object(QBinaryJsonPrivate.Base):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::Object that has a ritual and
-  that Python can call so far, 1 name in all: 'entryAt'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 2 names in all: 'entryAt', 'indexOf'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class Object(QBinaryJsonPrivate.Base):
   - Qt's 'Entry *QBinaryJsonPrivate::Object::entryAt(uint i)': takes in
     Python what 'const Entry *QBinaryJsonPrivate::Object::entryAt(uint i)
     const' takes.
-  - Qt's 'uint QBinaryJsonPrivate::Object::indexOf(QStringView key, bool
-    *exists) const': takes a number to change where it is.
   - Qt's 'QBinaryJsonPrivate::Object::~Object()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::Object by it, and has no other use
     for it.
@@ -76,8 +75,8 @@ class Object(QBinaryJsonPrivate.Base):
   - A function giving a QBinaryJsonPrivate::Object back gives a copy the
     ritual made for Python, in a new cute QBinaryJsonPrivate::Object.
   - Each name of Qt's QBinaryJsonPrivate::Object that has no cute function
-    yet, 'indexOf', 'isValidHelper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'isValidHelper', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +136,36 @@ class Object(QBinaryJsonPrivate.Base):
     )
     return QBinaryJsonPrivate.Entry._cuteAt(address)
 
+  @overload(str)
+  def indexOf(self, key: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QBinaryJsonPrivate::Object::indexOf(QStringView key,
+    bool *exists) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-object.html#indexOf
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'exists'.
+    """
+    #  uint QBinaryJsonPrivate::Object::indexOf(QStringView key, bool
+    #      *exists) const
+    exists = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK18QBinaryJsonPrivate6Object7indexOfE11QStringViewPb',
+        key, ctypes.addressof(exists),
+    )
+    return given, exists.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,17 +201,6 @@ class Object(QBinaryJsonPrivate.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def indexOf(*__, **_) -> Never:
-    """
-    Qt's 'uint QBinaryJsonPrivate::Object::indexOf(QStringView key, bool
-    *exists) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.Object.indexOf' has no cute function yet. Qt's "
-        "'uint QBinaryJsonPrivate::Object::indexOf(QStringView key, bool "
-        "*exists) const': takes a number to change where it is.")
 
   @staticmethod
   def isValidHelper(*__, **_) -> Never:

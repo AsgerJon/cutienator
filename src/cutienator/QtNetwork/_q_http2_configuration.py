@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   """
@@ -32,13 +29,13 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttp2Configuration that has a ritual and that
-  Python can call so far, 15 names in all: 'setServerPushEnabled',
+  Python can call so far, 16 names in all: 'setServerPushEnabled',
   'serverPushEnabled', 'setHuffmanCompressionEnabled',
   'huffmanCompressionEnabled', 'setSessionReceiveWindowSize',
   'sessionReceiveWindowSize', 'setStreamReceiveWindowSize',
   'streamReceiveWindowSize', 'setMaxFrameSize', 'maxFrameSize',
-  'setMaxConcurrentStreams', 'maxConcurrentStreams', 'isEqual', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  'setMaxConcurrentStreams', 'maxConcurrentStreams', 'swap', 'isEqual',
+  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +51,6 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttp2Configuration::~QHttp2Configuration()': the destructor:
     Python removes its C++ QHttp2Configuration by it, and has no other use
     for it.
-  - Qt's 'void QHttp2Configuration::swap(QHttp2Configuration &other)': takes
-    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -69,9 +64,6 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHttp2Configuration back gives a copy the ritual made
     for Python, in a new cute QHttp2Configuration.
-  - Each name of Qt's QHttp2Configuration that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,13 +452,21 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QHttp2Configuration) -> None:
     """
-    Qt's 'void QHttp2Configuration::swap(QHttp2Configuration &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QHttp2Configuration::swap(QHttp2Configuration &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttp2configuration.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttp2Configuration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHttp2Configuration.swap' has no cute function yet. Qt's 'void "
-        "QHttp2Configuration::swap(QHttp2Configuration &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QHttp2Configuration::swap(QHttp2Configuration &other)
+    self.uglySide.call(
+        'ritual_ZN19QHttp2Configuration4swapERS_', self._addressOf(other),
+    )

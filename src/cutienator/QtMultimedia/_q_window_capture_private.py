@@ -16,7 +16,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QWindowCapture
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWindowCapture = WAIT['QWindowCapture']
 
 
 class QWindowCapturePrivate(QObjectPrivate):
@@ -31,15 +43,9 @@ class QWindowCapturePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QWindowCapturePrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'setIgnoreCursor',
+  Python can call so far, 3 names in all: 'get', 'setIgnoreCursor',
   'setIgnoreDropShadow'. None can be made from Python: one comes out of a
   function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QWindowCapturePrivate *QWindowCapturePrivate::get(QWindowCapture
-    &capture)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -57,6 +63,37 @@ class QWindowCapturePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QWindowCapture)
+  def get(capture: QWindowCapture) -> Optional[QWindowCapturePrivate]:
+    """
+    Calls Qt's 'QWindowCapturePrivate
+    *QWindowCapturePrivate::get(QWindowCapture &capture)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowcaptureprivate.html#get
+
+    Parameters
+    ----------
+
+    capture : QWindowCapture
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QWindowCapturePrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QWindowCapturePrivate *QWindowCapturePrivate::get(QWindowCapture
+    #      &capture)
+    address = Rituals.call(
+        'ritual_ZN21QWindowCapturePrivate3getER14QWindowCapture',
+        CuteMixin._addressOf(capture),
+    )
+    return QWindowCapturePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,7 +120,7 @@ class QWindowCapturePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setIgnoreCursor(self, a0: bool) -> None:
+  def setIgnoreCursor(self, ignore: bool) -> None:
     """
     Calls Qt's 'void QWindowCapturePrivate::setIgnoreCursor(bool a0)'.
 
@@ -93,16 +130,16 @@ class QWindowCapturePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    ignore : bool
       Passed on as it is.
     """
     #  void QWindowCapturePrivate::setIgnoreCursor(bool a0)
     self.uglySide.call(
-        'ritual_ZN21QWindowCapturePrivate15setIgnoreCursorEb', a0,
+        'ritual_ZN21QWindowCapturePrivate15setIgnoreCursorEb', ignore,
     )
 
   @overload(bool)
-  def setIgnoreDropShadow(self, a0: bool) -> None:
+  def setIgnoreDropShadow(self, ignore: bool) -> None:
     """
     Calls Qt's 'void QWindowCapturePrivate::setIgnoreDropShadow(bool a0)'.
 
@@ -112,12 +149,12 @@ class QWindowCapturePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    ignore : bool
       Passed on as it is.
     """
     #  void QWindowCapturePrivate::setIgnoreDropShadow(bool a0)
     self.uglySide.call(
-        'ritual_ZN21QWindowCapturePrivate19setIgnoreDropShadowEb', a0,
+        'ritual_ZN21QWindowCapturePrivate19setIgnoreDropShadowEb', ignore,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

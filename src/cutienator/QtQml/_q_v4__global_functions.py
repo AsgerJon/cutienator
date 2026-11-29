@@ -92,7 +92,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_parseFloat(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -108,7 +108,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -129,7 +129,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN3QV415GlobalFunctions17method_parseFloatEPKNS_14FunctionO'
         'bjectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -250,7 +250,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_decodeURI(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -266,7 +266,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -287,7 +287,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN3QV415GlobalFunctions16method_decodeURIEPKNS_14FunctionOb'
         'jectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -303,7 +303,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_escape(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -319,7 +319,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -339,7 +339,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN3QV415GlobalFunctions13method_escapeEPKNS_14FunctionObjec'
         'tEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 
@@ -355,7 +355,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, WAIT['QV4.Value'], int)
   @overload(NoneType, NoneType, NoneType, int)
   def method_unescape(
-      a0: Optional[QV4.FunctionObject],
+      b: Optional[QV4.FunctionObject],
       thisObject: Optional[QV4.Value],
       argv: Optional[QV4.Value],
       argc: int,
@@ -371,7 +371,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    b : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -392,7 +392,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN3QV415GlobalFunctions15method_unescapeEPKNS_14FunctionObj'
         'ectEPKNS_5ValueES6_i',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
         CuteMixin._addressOf(argv), argc,
     )
 

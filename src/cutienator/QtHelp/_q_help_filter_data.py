@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVersionNumber
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,9 +38,9 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHelpFilterData that has a ritual and that Python
-  can call so far, 5 names in all: '__eq__', 'setComponents', 'setVersions',
-  'components', 'versions'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 6 names in all: '__eq__', 'swap', 'setComponents',
+  'setVersions', 'components', 'versions'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +53,6 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QHelpFilterData &QHelpFilterData::operator=(QHelpFilterData
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHelpFilterData::swap(QHelpFilterData &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -70,9 +66,6 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QHelpFilterData back gives a copy the ritual made for
     Python, in a new cute QHelpFilterData.
-  - Each name of Qt's QHelpFilterData that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,13 +275,21 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QHelpFilterData) -> None:
     """
-    Qt's 'void QHelpFilterData::swap(QHelpFilterData &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QHelpFilterData::swap(QHelpFilterData &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpfilterdata.html#swap
+
+    Parameters
+    ----------
+
+    other : QHelpFilterData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHelpFilterData.swap' has no cute function yet. Qt's 'void "
-        "QHelpFilterData::swap(QHelpFilterData &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QHelpFilterData::swap(QHelpFilterData &other)
+    self.uglySide.call(
+        'ritual_ZN15QHelpFilterData4swapERS_', self._addressOf(other),
+    )

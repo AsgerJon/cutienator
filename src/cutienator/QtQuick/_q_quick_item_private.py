@@ -221,8 +221,8 @@ class QQuickItemPrivate(QObjectPrivate):
   - Qt's 'QDebug &operator<<(QDebug &dbg, QQuickItemPrivate::ChangeTypes
     types)': an operator between other classes, written inside this one.
   - Qt's 'void QQuickItemPrivate::setSizePolicy(const QLayoutPolicy::Policy
-    &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': takes a
-    type Python has no way to hand over yet.
+    &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': names
+    'QLayoutPolicy::Policy', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1905,7 +1905,7 @@ class QQuickItemPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setState(self, a0: str) -> None:
+  def setState(self, state: str) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::setState(const QString &a0)'.
 
@@ -1914,12 +1914,12 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : str
+    state : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickItemPrivate::setState(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN17QQuickItemPrivate8setStateERK7QString', a0,
+        'ritual_ZN17QQuickItemPrivate8setStateERK7QString', state,
     )
 
   @overload(QObject)
@@ -1954,7 +1954,7 @@ class QQuickItemPrivate(QObjectPrivate):
     return QObject._cuteAt(address)
 
   @overload(bool)
-  def setCulled(self, a0: bool) -> None:
+  def setCulled(self, cull: bool) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::setCulled(bool a0)'.
 
@@ -1963,14 +1963,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    cull : bool
       Passed on as it is.
     """
     #  void QQuickItemPrivate::setCulled(bool a0)
-    self.uglySide.call('ritual_ZN17QQuickItemPrivate9setCulledEb', a0)
+    self.uglySide.call('ritual_ZN17QQuickItemPrivate9setCulledEb', cull)
 
   @overload(QEvent.Type)
-  def setFocusIfNeeded(self, a0: QEvent.Type) -> bool:
+  def setFocusIfNeeded(self, eventType: QEvent.Type) -> bool:
     """
     Calls Qt's 'bool QQuickItemPrivate::setFocusIfNeeded(QEvent::Type a0)'.
 
@@ -1980,13 +1980,13 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QEvent.Type
+    eventType : QEvent.Type
       Passed on as its number.
     """
     #  bool QQuickItemPrivate::setFocusIfNeeded(QEvent::Type a0)
     return self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate16setFocusIfNeededEN6QEvent4TypeE',
-        a0.value,
+        eventType.value,
     )
 
   @overload(Qt.FocusReason)
@@ -2194,7 +2194,7 @@ class QQuickItemPrivate(QObjectPrivate):
     )
 
   @overload(bool)
-  def setEffectiveVisibleRecur(self, a0: bool) -> bool:
+  def setEffectiveVisibleRecur(self, newEffectiveVisible: bool) -> bool:
     """
     Calls Qt's 'bool QQuickItemPrivate::setEffectiveVisibleRecur(bool a0)'.
 
@@ -2204,12 +2204,13 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    newEffectiveVisible : bool
       Passed on as it is.
     """
     #  bool QQuickItemPrivate::setEffectiveVisibleRecur(bool a0)
     return self.uglySide.call(
-        'ritual_ZN17QQuickItemPrivate24setEffectiveVisibleRecurEb', a0,
+        'ritual_ZN17QQuickItemPrivate24setEffectiveVisibleRecurEb',
+        newEffectiveVisible,
     )
 
   @overload(QQuickItem, bool)
@@ -2217,7 +2218,7 @@ class QQuickItemPrivate(QObjectPrivate):
   def setEffectiveEnableRecur(
       self,
       scope: Optional[QQuickItem],
-      a1: bool,
+      newEffectiveEnable: bool,
   ) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::setEffectiveEnableRecur(QQuickItem
@@ -2233,7 +2234,7 @@ class QQuickItemPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : bool
+    newEffectiveEnable : bool
       Passed on as it is.
     """
     #  void QQuickItemPrivate::setEffectiveEnableRecur(QQuickItem *scope,
@@ -2241,7 +2242,7 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate23setEffectiveEnableRecurEP10QQuickIte'
         'mb',
-        self._addressOf(scope), a1,
+        self._addressOf(scope), newEffectiveEnable,
     )
 
   @overload(bool)
@@ -2504,7 +2505,7 @@ class QQuickItemPrivate(QObjectPrivate):
 
   @overload(QObject)
   @overload(NoneType)
-  def _q_resourceObjectDeleted(self, a0: Optional[QObject]) -> None:
+  def _q_resourceObjectDeleted(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::_q_resourceObjectDeleted(QObject
     *a0)'.
@@ -2515,14 +2516,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::_q_resourceObjectDeleted(QObject *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate24_q_resourceObjectDeletedEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )
 
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -2655,7 +2656,7 @@ class QQuickItemPrivate(QObjectPrivate):
   @overload(NoneType, ChangeTypes)
   def removeItemChangeListener(
       self,
-      a0: Optional[QQuickItemChangeListener],
+      listener: Optional[QQuickItemChangeListener],
       types: ChangeTypes,
   ) -> None:
     """
@@ -2669,7 +2670,7 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItemChangeListener]
+    listener : Optional[QQuickItemChangeListener]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2681,7 +2682,7 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate24removeItemChangeListenerEP24QQuickIt'
         'emChangeListener6QFlagsINS_10ChangeTypeEE',
-        self._addressOf(a0, 'QQuickItemChangeListener'), types.value,
+        self._addressOf(listener, 'QQuickItemChangeListener'), types.value,
     )
 
   @overload(QQuickItemChangeListener, QQuickGeometryChange)
@@ -2783,7 +2784,7 @@ class QQuickItemPrivate(QObjectPrivate):
     )
 
   @overload(DirtyType)
-  def dirty(self, a0: DirtyType) -> None:
+  def dirty(self, type: DirtyType) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::dirty(DirtyType a0)'.
 
@@ -2792,12 +2793,12 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : DirtyType
+    type : DirtyType
       Passed on as its number.
     """
     #  void QQuickItemPrivate::dirty(DirtyType a0)
     self.uglySide.call(
-        'ritual_ZN17QQuickItemPrivate5dirtyENS_9DirtyTypeE', a0.value,
+        'ritual_ZN17QQuickItemPrivate5dirtyENS_9DirtyTypeE', type.value,
     )
 
   def addToDirtyList(self) -> None:
@@ -2822,7 +2823,7 @@ class QQuickItemPrivate(QObjectPrivate):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def addChild(self, a0: Optional[QQuickItem]) -> None:
+  def addChild(self, child: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::addChild(QQuickItem *a0)'.
 
@@ -2831,19 +2832,19 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    child : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::addChild(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate8addChildEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(child),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def removeChild(self, a0: Optional[QQuickItem]) -> None:
+  def removeChild(self, child: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::removeChild(QQuickItem *a0)'.
 
@@ -2852,14 +2853,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    child : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::removeChild(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate11removeChildEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(child),
     )
 
   def siblingOrderChanged(self) -> None:
@@ -2898,7 +2899,7 @@ class QQuickItemPrivate(QObjectPrivate):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def refWindow(self, a0: Optional[QQuickWindow]) -> None:
+  def refWindow(self, c: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::refWindow(QQuickWindow *a0)'.
 
@@ -2907,14 +2908,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    c : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::refWindow(QQuickWindow *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate9refWindowEP12QQuickWindow',
-        self._addressOf(a0),
+        self._addressOf(c),
     )
 
   def derefWindow(self) -> None:
@@ -2959,7 +2960,7 @@ class QQuickItemPrivate(QObjectPrivate):
 
   @overload(QTransform)
   @overload(NoneType)
-  def itemToParentTransform(self, a0: Optional[QTransform]) -> None:
+  def itemToParentTransform(self, t: Optional[QTransform]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::itemToParentTransform(QTransform *a0)
     const'.
@@ -2970,14 +2971,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QTransform]
+    t : Optional[QTransform]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::itemToParentTransform(QTransform *a0) const
     self.uglySide.call(
         'ritual_ZNK17QQuickItemPrivate21itemToParentTransformEP10QTransform',
-        self._addressOf(a0),
+        self._addressOf(t),
     )
 
   def xChanged(self) -> None:
@@ -3234,7 +3235,7 @@ class QQuickItemPrivate(QObjectPrivate):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def deliverKeyEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def deliverKeyEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::deliverKeyEvent(QKeyEvent *a0)'.
 
@@ -3244,19 +3245,19 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::deliverKeyEvent(QKeyEvent *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate15deliverKeyEventEP9QKeyEvent',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @overload(QKeyEvent, bool)
   @overload(NoneType, bool)
-  def filterKeyEvent(self, a0: Optional[QKeyEvent], post: bool) -> bool:
+  def filterKeyEvent(self, e: Optional[QKeyEvent], post: bool) -> bool:
     """
     Calls Qt's 'bool QQuickItemPrivate::filterKeyEvent(QKeyEvent *a0, bool
     post)'.
@@ -3267,7 +3268,7 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -3277,12 +3278,12 @@ class QQuickItemPrivate(QObjectPrivate):
     #  bool QQuickItemPrivate::filterKeyEvent(QKeyEvent *a0, bool post)
     return self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate14filterKeyEventEP9QKeyEventb',
-        self._addressOf(a0), post,
+        self._addressOf(e), post,
     )
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def deliverInputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def deliverInputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void
     QQuickItemPrivate::deliverInputMethodEvent(QInputMethodEvent *a0)'.
@@ -3293,7 +3294,7 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    e : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3301,12 +3302,12 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate23deliverInputMethodEventEP17QInputMet'
         'hodEvent',
-        self._addressOf(a0),
+        self._addressOf(e),
     )
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def deliverShortcutOverrideEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def deliverShortcutOverrideEvent(self, event: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void
     QQuickItemPrivate::deliverShortcutOverrideEvent(QKeyEvent *a0)'.
@@ -3317,7 +3318,7 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    event : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3325,12 +3326,12 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate28deliverShortcutOverrideEventEP9QKeyE'
         'vent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QEvent)
   @overload(NoneType)
-  def deliverPointerEvent(self, a0: Optional[QEvent]) -> None:
+  def deliverPointerEvent(self, event: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::deliverPointerEvent(QEvent *a0)'.
 
@@ -3340,14 +3341,14 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemPrivate::deliverPointerEvent(QEvent *a0)
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate19deliverPointerEventEP6QEvent',
-        self._addressOf(a0),
+        self._addressOf(event),
     )
 
   @overload(QPointerEvent)
@@ -3356,7 +3357,7 @@ class QQuickItemPrivate(QObjectPrivate):
   @overload(NoneType, bool)
   def handlePointerEvent(
       self,
-      a0: Optional[QPointerEvent],
+      event: Optional[QPointerEvent],
       avoidGrabbers: bool = False,
   ) -> bool:
     """
@@ -3369,7 +3370,7 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QPointerEvent]
+    event : Optional[QPointerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -3384,7 +3385,7 @@ class QQuickItemPrivate(QObjectPrivate):
       ritual = (
           'ritual_own_ZN17QQuickItemPrivate18handlePointerEventEP13QPointer'
           'Eventb')
-    return self.uglySide.call(ritual, self._addressOf(a0), avoidGrabbers)
+    return self.uglySide.call(ritual, self._addressOf(event), avoidGrabbers)
 
   @overload(QContextMenuEvent)
   @overload(NoneType)
@@ -3539,8 +3540,8 @@ class QQuickItemPrivate(QObjectPrivate):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      data: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickItemPrivate::itemChange(QQuickItem::ItemChange a0,
@@ -3551,10 +3552,10 @@ class QQuickItemPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    data : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -3563,7 +3564,7 @@ class QQuickItemPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QQuickItemPrivate10itemChangeEN10QQuickItem10ItemChange'
         'ERKNS0_14ItemChangeDataE',
-        a0.value, self._valueOf(a1),
+        change.value, self._valueOf(data),
     )
 
   def enableSubtreeChangeNotificationsForParentHierachy(self) -> None:
@@ -3865,14 +3866,14 @@ class QQuickItemPrivate(QObjectPrivate):
   def setSizePolicy(*__, **_) -> Never:
     """
     Qt's 'void QQuickItemPrivate::setSizePolicy(const QLayoutPolicy::Policy
-    &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': takes a
-    type Python has no way to hand over yet.
+    &horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': names
+    'QLayoutPolicy::Policy', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickItemPrivate.setSizePolicy' has no cute function yet. Qt's "
         "'void QQuickItemPrivate::setSizePolicy(const QLayoutPolicy::Policy "
         "&horizontalPolicy, const QLayoutPolicy::Policy &verticalPolicy)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QLayoutPolicy::Policy', which has no cute class yet.")
 
   @staticmethod
   def states(*__, **_) -> Never:

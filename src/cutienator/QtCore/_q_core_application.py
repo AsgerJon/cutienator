@@ -27,6 +27,7 @@ else:
   #  see 'WAIT'.
   QAbstractEventDispatcher = WAIT['QAbstractEventDispatcher']
   QAbstractNativeEventFilter = WAIT['QAbstractNativeEventFilter']
+  QCoreApplicationPrivate = WAIT['QCoreApplicationPrivate']
   QDeadlineTimer = WAIT['QDeadlineTimer']
   QEvent = WAIT['QEvent']
   QPermission = WAIT['QPermission']
@@ -66,7 +67,7 @@ class QCoreApplication(QObject):
   'organizationNameChanged', 'organizationDomainChanged',
   'applicationNameChanged', 'applicationVersionChanged', 'event',
   'compressEvent', 'sendSpontaneousEvent', 'notifyInternal2', 'forwardEvent'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,8 +83,6 @@ class QCoreApplication(QObject):
     never removes a C++ QCoreApplication.
   - Qt's 'void *QCoreApplication::resolveInterface(const char *name, int
     revision) const': gives 'void', which has no cute class yet.
-  - Qt's 'QCoreApplication::QCoreApplication(QCoreApplicationPrivate &p)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QCoreApplication::requestPermissionImpl(const QPermission
     &permission, QtPrivate::QSlotObjectBase *slotObj, const QObject
     *context)': names 'QtPrivate::QSlotObjectBase', which has no cute class
@@ -807,7 +806,7 @@ class QCoreApplication(QObject):
 
   @staticmethod
   @overload(QStringList)
-  def setLibraryPaths(a0: QStringList) -> None:
+  def setLibraryPaths(paths: QStringList) -> None:
     """
     Calls Qt's 'void QCoreApplication::setLibraryPaths(const QStringList
     &a0)'.
@@ -818,7 +817,7 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : QStringList
+    paths : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -826,7 +825,7 @@ class QCoreApplication(QObject):
     #  void QCoreApplication::setLibraryPaths(const QStringList &a0)
     Rituals.call(
         'ritual_ZN16QCoreApplication15setLibraryPathsERK5QListI7QStringE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(paths),
     )
 
   @staticmethod
@@ -848,7 +847,7 @@ class QCoreApplication(QObject):
 
   @staticmethod
   @overload(str)
-  def addLibraryPath(a0: str) -> None:
+  def addLibraryPath(path: str) -> None:
     """
     Calls Qt's 'void QCoreApplication::addLibraryPath(const QString &a0)'.
 
@@ -858,17 +857,17 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : str
+    path : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::addLibraryPath(const QString &a0)
     Rituals.call(
-        'ritual_ZN16QCoreApplication14addLibraryPathERK7QString', a0,
+        'ritual_ZN16QCoreApplication14addLibraryPathERK7QString', path,
     )
 
   @staticmethod
   @overload(str)
-  def removeLibraryPath(a0: str) -> None:
+  def removeLibraryPath(path: str) -> None:
     """
     Calls Qt's 'void QCoreApplication::removeLibraryPath(const QString &a0)'.
 
@@ -878,12 +877,12 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : str
+    path : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QCoreApplication::removeLibraryPath(const QString &a0)
     Rituals.call(
-        'ritual_ZN16QCoreApplication17removeLibraryPathERK7QString', a0,
+        'ritual_ZN16QCoreApplication17removeLibraryPathERK7QString', path,
     )
 
   @staticmethod
@@ -1099,7 +1098,7 @@ class QCoreApplication(QObject):
   @overload(NoneType, NoneType)
   def notifyInternal2(
       receiver: Optional[QObject],
-      a1: Optional[QEvent],
+      event: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::notifyInternal2(QObject *receiver,
@@ -1115,14 +1114,15 @@ class QCoreApplication(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QCoreApplication::notifyInternal2(QObject *receiver, QEvent *a1)
     return Rituals.call(
         'ritual_ZN16QCoreApplication15notifyInternal2EP7QObjectP6QEvent',
-        CuteMixin._addressOf(receiver, 'QObject'), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event),
     )
 
   @staticmethod
@@ -1179,6 +1179,12 @@ class QCoreApplication(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoreApplication'
+
+  #  What C++ makes a QCoreApplication of, unasked, where a QCoreApplication
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCoreApplication is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCoreApplicationPrivate',)
 
   #  A C++ QCoreApplication Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1286,6 +1292,30 @@ class QCoreApplication(QObject):
     ))
     self._getUglySide()
 
+  @overload(QCoreApplicationPrivate)
+  def __init__(self, p: QCoreApplicationPrivate) -> None:
+    """
+    Calls Qt's 'QCoreApplication::QCoreApplication(QCoreApplicationPrivate
+    &p)' at once: nearly every other object of Qt can only be made after the
+    application.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreapplication.html#QCoreApplication
+
+    Parameters
+    ----------
+
+    p : QCoreApplicationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCoreApplication::QCoreApplication(QCoreApplicationPrivate &p)
+    self._noteCreation(QCoreApplication, lambda: Rituals.call(
+        'ritual_ZN16QCoreApplicationC1ER23QCoreApplicationPrivate',
+        self._addressOf(p),
+    ))
+    self._getUglySide()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1328,7 +1358,11 @@ class QCoreApplication(QObject):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def notify(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def notify(
+      self,
+      receiver: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::notify(QObject *a0, QEvent *a1)'.
 
@@ -1337,11 +1371,11 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1350,7 +1384,7 @@ class QCoreApplication(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QCoreApplication6notifyEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(receiver, 'QObject'), self._addressOf(event),
     )
 
   @overload(QPermission)
@@ -1503,7 +1537,7 @@ class QCoreApplication(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::event(QEvent *a0)'.
 
@@ -1512,7 +1546,7 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1520,7 +1554,7 @@ class QCoreApplication(QObject):
     ritual = 'ritual_ZN16QCoreApplication5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QCoreApplication5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent, QObject, QPostEventList)
   @overload(QEvent, QObject, NoneType)
@@ -1532,9 +1566,9 @@ class QCoreApplication(QObject):
   @overload(NoneType, NoneType, NoneType)
   def compressEvent(
       self,
-      a0: Optional[QEvent],
+      event: Optional[QEvent],
       receiver: Optional[QObject],
-      a2: Optional[QPostEventList],
+      postedEvents: Optional[QPostEventList],
   ) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::compressEvent(QEvent *a0, QObject
@@ -1546,7 +1580,7 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1554,7 +1588,7 @@ class QCoreApplication(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : Optional[QPostEventList]
+    postedEvents : Optional[QPostEventList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1569,8 +1603,8 @@ class QCoreApplication(QObject):
           'P14QPostEventList')
     return self.uglySide.call(
         ritual,
-        self._addressOf(a0), self._addressOf(receiver, 'QObject'),
-        self._addressOf(a2),
+        self._addressOf(event), self._addressOf(receiver, 'QObject'),
+        self._addressOf(postedEvents),
     )
 
   @staticmethod

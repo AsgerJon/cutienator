@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QUrl
   from . import QPlaceIcon
 else:
@@ -41,9 +39,9 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceSupplier that has a ritual and that Python can
-  call so far, 12 names in all: '__eq__', '__ne__', 'name', 'setName',
-  'supplierId', 'setSupplierId', 'url', 'setUrl', 'icon', 'setIcon',
-  'isEmpty', 'isEqual'. It can be made from Python, in 2 ways; see
+  call so far, 13 names in all: 'swap', '__eq__', '__ne__', 'name',
+  'setName', 'supplierId', 'setSupplierId', 'url', 'setUrl', 'icon',
+  'setIcon', 'isEmpty', 'isEqual'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,8 +55,6 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaceSupplier &QPlaceSupplier::operator=(QPlaceSupplier &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceSupplier::swap(QPlaceSupplier &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -77,9 +73,6 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceSupplier back gives a copy the ritual made for
     Python, in a new cute QPlaceSupplier.
-  - Each name of Qt's QPlaceSupplier that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,13 +399,21 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPlaceSupplier) -> None:
     """
-    Qt's 'void QPlaceSupplier::swap(QPlaceSupplier &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QPlaceSupplier::swap(QPlaceSupplier &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacesupplier.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceSupplier
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPlaceSupplier.swap' has no cute function yet. Qt's 'void "
-        "QPlaceSupplier::swap(QPlaceSupplier &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QPlaceSupplier::swap(QPlaceSupplier &other)
+    self.uglySide.call(
+        'ritual_ZN14QPlaceSupplier4swapERS_', self._addressOf(other),
+    )

@@ -15,10 +15,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtGui import QRhi
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhi = WAIT['QRhi']
 
 
 class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
@@ -34,8 +41,10 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QVideoFrameTexturesHandles yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Every function of Qt's QVideoFrameTexturesHandles that has a ritual and
+  that Python can call so far, 1 name in all: 'textureHandle'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,8 +52,6 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
   - Qt's 'QVideoFrameTexturesHandles::~QVideoFrameTexturesHandles()': the
     destructor: Python removes its C++ QVideoFrameTexturesHandles by it, and
     has no other use for it.
-  - Qt's 'quint64 QVideoFrameTexturesHandles::textureHandle(QRhi &a0, int
-    a1)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -58,9 +65,6 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVideoFrameTexturesHandles back gives a copy the
     ritual made for Python, in a new cute QVideoFrameTexturesHandles.
-  - Each name of Qt's QVideoFrameTexturesHandles that has no cute function
-    yet, 'textureHandle', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,13 +143,28 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def textureHandle(*__, **_) -> Never:
+  @overload(QRhi, int)
+  def textureHandle(self, a0: QRhi, a1: int) -> int:
     """
-    Qt's 'quint64 QVideoFrameTexturesHandles::textureHandle(QRhi &a0, int
-    a1)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'quint64 QVideoFrameTexturesHandles::textureHandle(QRhi &a0,
+    int a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetextureshandles.html#textureHandle
+
+    Parameters
+    ----------
+
+    a0 : QRhi
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QVideoFrameTexturesHandles.textureHandle' has no cute function "
-        "yet. Qt's 'quint64 QVideoFrameTexturesHandles::textureHandle(QRhi "
-        "&a0, int a1)': takes a type Python has no way to hand over yet.")
+    #  quint64 QVideoFrameTexturesHandles::textureHandle(QRhi &a0, int a1)
+    return self._callAs(
+        'QVideoFrameTexturesHandles',
+        'ritual_ZN26QVideoFrameTexturesHandles13textureHandleER4QRhii',
+        self._addressOf(a0), a1,
+    )

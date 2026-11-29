@@ -55,7 +55,7 @@ class QQuickFrame(QQuickPane):
   - Qt's 'int QQuickFrame::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickFrame::QQuickFrame(QQuickFramePrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QQuickFramePrivate', which has no cute class yet.
   - Qt's 'QQuickFramePrivate *QQuickFrame::d_func()': gives
     'QQuickFramePrivate', which has no cute class yet.
   - Qt's 'const QQuickFramePrivate *QQuickFrame::d_func() const': gives

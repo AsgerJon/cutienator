@@ -21,8 +21,9 @@ from ..occult import Rituals
 from . import QQuickSinglePointHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QMetaProperty
   from . import QQuickWheelHandler
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,8 +49,8 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
   -----------
 
   Every function of Qt's QQuickWheelHandlerPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 3 names in all: 'q_func', 'get',
+  'targetMetaProperty'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
     *QQuickWheelHandlerPrivate::get(const QQuickWheelHandler *q)': takes in
     Python what 'QQuickWheelHandlerPrivate
     *QQuickWheelHandlerPrivate::get(QQuickWheelHandler *q)' takes.
-  - Qt's 'QMetaProperty &QQuickWheelHandlerPrivate::targetMetaProperty()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -75,9 +74,6 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickWheelHandlerPrivate.
-  - Each name of Qt's QQuickWheelHandlerPrivate that has no cute function
-    yet, 'targetMetaProperty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +138,28 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def targetMetaProperty(self) -> Optional[QMetaProperty]:
+    """
+    Calls Qt's 'QMetaProperty
+    &QQuickWheelHandlerPrivate::targetMetaProperty() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwheelhandlerprivate.html#targetMetaProperty
+
+    Returns
+    -------
+
+    Optional[QMetaProperty]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QMetaProperty &QQuickWheelHandlerPrivate::targetMetaProperty() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QQuickWheelHandlerPrivate18targetMetaPropertyEv',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,15 +232,3 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
     )
     from . import QQuickWheelHandler
     return QQuickWheelHandler._cuteAt(address)
-
-  @staticmethod
-  def targetMetaProperty(*__, **_) -> Never:
-    """
-    Qt's 'QMetaProperty &QQuickWheelHandlerPrivate::targetMetaProperty()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickWheelHandlerPrivate.targetMetaProperty' has no cute "
-        "function yet. Qt's 'QMetaProperty "
-        "&QQuickWheelHandlerPrivate::targetMetaProperty() const': gives a "
-        "type Python has no way to take yet.")

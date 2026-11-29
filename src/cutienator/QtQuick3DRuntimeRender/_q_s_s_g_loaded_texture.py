@@ -61,7 +61,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     removes its C++ QSSGLoadedTexture by it, and has no other use for it.
   - Qt's 'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
     QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
-    &inFormat)': takes a type Python has no way to hand over yet.
+    &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -366,10 +367,12 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const
     QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
-    &inFormat)': takes a type Python has no way to hand over yet.
+    &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGLoadedTexture.loadHdrImage' has no cute function yet. Qt's "
         "'QSSGLoadedTexture *QSSGLoadedTexture::loadHdrImage(const "
         "QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat "
-        "&inFormat)': takes a type Python has no way to hand over yet.")
+        "&inFormat)': names 'QSharedPointer<QIODevice>', which has no cute "
+        "class yet.")

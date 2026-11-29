@@ -578,7 +578,7 @@ class QQmlInstanceModel(QObject):
     ))
 
   @overload(int)
-  def cancel(self, a0: int) -> None:
+  def cancel(self, index: int) -> None:
     """
     Calls Qt's 'void QQmlInstanceModel::cancel(int a0)'.
 
@@ -587,14 +587,14 @@ class QQmlInstanceModel(QObject):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void QQmlInstanceModel::cancel(int a0)
     ritual = 'ritual_ZN17QQmlInstanceModel6cancelEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlInstanceModel6cancelEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, index)
 
   @overload(int, str)
   def stringValue(self, index: int, role: str) -> str:
@@ -625,7 +625,7 @@ class QQmlInstanceModel(QObject):
     )
 
   @overload(int, str)
-  def variantValue(self, a0: int, a1: str) -> QVariant:
+  def variantValue(self, index: int, role: str) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlInstanceModel::variantValue(int a0, const
     QString &a1)'.
@@ -636,10 +636,10 @@ class QQmlInstanceModel(QObject):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : str
+    role : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -650,7 +650,8 @@ class QQmlInstanceModel(QObject):
     """
     #  QVariant QQmlInstanceModel::variantValue(int a0, const QString &a1)
     address = self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel12variantValueEiRK7QString', a0, a1,
+        'ritual_ZN17QQmlInstanceModel12variantValueEiRK7QString',
+        index, role,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)

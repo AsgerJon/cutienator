@@ -47,7 +47,7 @@ class QConeGeometry(Qt3DCore.QGeometry):
   'setBottomRadius', 'setRings', 'setSlices', 'setLength',
   'hasTopEndcapChanged', 'hasBottomEndcapChanged', 'topRadiusChanged',
   'bottomRadiusChanged', 'ringsChanged', 'slicesChanged', 'lengthChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QConeGeometry(Qt3DCore.QGeometry):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QConeGeometry::~QConeGeometry()': the destructor:
     Python never removes a C++ Qt3DExtras::QConeGeometry.
-  - Qt's 'Qt3DExtras::QConeGeometry::QConeGeometry(QConeGeometryPrivate &dd,
-    QNode *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QConeGeometryPrivate *Qt3DExtras::QConeGeometry::d_func()
     const': takes in Python what 'QConeGeometryPrivate
     *Qt3DExtras::QConeGeometry::d_func()' takes.
@@ -140,6 +138,12 @@ class QConeGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QConeGeometry'
+
+  #  What C++ makes a Qt3DExtras::QConeGeometry of, unasked, where a
+  #  Qt3DExtras::QConeGeometry is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  Qt3DExtras::QConeGeometry is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DExtras.QConeGeometryPrivate',)
 
   #  A C++ Qt3DExtras::QConeGeometry Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -532,6 +536,41 @@ class QConeGeometry(Qt3DCore.QGeometry):
     self._noteCreation(QConeGeometry, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras13QConeGeometryC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DExtras.QConeGeometryPrivate'])
+  @overload(WAIT['Qt3DExtras.QConeGeometryPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DExtras.QConeGeometryPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DExtras.QConeGeometryPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QConeGeometry::QConeGeometry(QConeGeometryPrivate &dd, QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qconegeometry.html#QConeGeometry
+
+    Parameters
+    ----------
+
+    dd : Qt3DExtras.QConeGeometryPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DExtras::QConeGeometry::QConeGeometry(QConeGeometryPrivate &dd,
+    #      QNode *parent)
+    self._noteCreation(QConeGeometry, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras13QConeGeometryC1ERNS_20QConeGeometryPrivateE'
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

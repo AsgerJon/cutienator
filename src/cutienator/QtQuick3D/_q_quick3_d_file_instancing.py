@@ -12,6 +12,7 @@ QQuick3DFileInstancing binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..occult import Rituals
 from . import QQuick3DInstancing, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QIODevice, QMetaObject, QUrl
+  from ..QtCore import QByteArray, QIODevice, QMetaObject, QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,10 +50,11 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
   -----------
 
   Every function of Qt's QQuick3DFileInstancing that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'source',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'source',
   'setSource', 'loadFromBinaryFile', 'loadFromXmlFile', 'writeToBinaryFile',
-  'instanceCount', 'instanceCountChanged', 'sourceChanged', 'loadFromFile'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'instanceCount', 'instanceCountChanged', 'sourceChanged',
+  'getInstanceBuffer', 'loadFromFile'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +65,6 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DFileInstancing::~QQuick3DFileInstancing()': the destructor:
     Python never removes a C++ QQuick3DFileInstancing.
-  - Qt's 'QByteArray QQuick3DFileInstancing::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -382,6 +382,32 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
     """
     #  void QQuick3DFileInstancing::sourceChanged()
     self.uglySide.call('ritual_ZN22QQuick3DFileInstancing13sourceChangedEv')
+
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray QQuick3DFileInstancing::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dfileinstancing.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray QQuick3DFileInstancing::getInstanceBuffer(int
+    #      *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN22QQuick3DFileInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
 
   @overload(QUrl)
   def loadFromFile(self, source: QUrl) -> bool:

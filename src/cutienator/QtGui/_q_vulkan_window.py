@@ -76,18 +76,18 @@ class QVulkanWindow(QWindow):
     QVulkanWindow::supportedDeviceExtensions()': gives a type Python has no
     way to take yet.
   - Qt's 'void QVulkanWindow::setEnabledFeaturesModifier(const
-    EnabledFeaturesModifier &modifier)': takes a type Python has no way to
-    hand over yet.
+    EnabledFeaturesModifier &modifier)': names
+    'QVulkanWindow::EnabledFeaturesModifier', which has no cute class yet.
   - Qt's 'void
     QVulkanWindow::setEnabledFeaturesModifier(EnabledFeatures2Modifier
     modifier)': takes a type Python has no way to hand over yet.
   - Qt's 'void QVulkanWindow::setPreferredColorFormats(const QList<VkFormat>
-    &formats)': takes a type Python has no way to hand over yet.
+    &formats)': names 'QList<VkFormat>', which has no cute class yet.
   - Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()': gives a type
     Python has no way to take yet.
   - Qt's 'void QVulkanWindow::setQueueCreateInfoModifier(const
-    QueueCreateInfoModifier &modifier)': takes a type Python has no way to
-    hand over yet.
+    QueueCreateInfoModifier &modifier)': names
+    'QVulkanWindow::QueueCreateInfoModifier', which has no cute class yet.
   - Qt's 'VkPhysicalDevice QVulkanWindow::physicalDevice() const': gives a
     type Python has no way to take yet.
   - Qt's 'const VkPhysicalDeviceProperties
@@ -694,7 +694,7 @@ class QVulkanWindow(QWindow):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QVulkanWindow::event(QEvent *a0)'.
 
@@ -703,7 +703,7 @@ class QVulkanWindow(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -711,7 +711,7 @@ class QVulkanWindow(QWindow):
     ritual = 'ritual_ZN13QVulkanWindow5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QVulkanWindow5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @staticmethod
   def availablePhysicalDevices(*__, **_) -> Never:
@@ -897,8 +897,8 @@ class QVulkanWindow(QWindow):
   def setEnabledFeaturesModifier(*__, **_) -> Never:
     """
     - Qt's 'void QVulkanWindow::setEnabledFeaturesModifier(const
-      EnabledFeaturesModifier &modifier)': takes a type Python has no way to
-      hand over yet.
+      EnabledFeaturesModifier &modifier)': names
+      'QVulkanWindow::EnabledFeaturesModifier', which has no cute class yet.
     - Qt's 'void
       QVulkanWindow::setEnabledFeaturesModifier(EnabledFeatures2Modifier
       modifier)': takes a type Python has no way to hand over yet.
@@ -906,8 +906,9 @@ class QVulkanWindow(QWindow):
     raise NotImplementedError(
         "'QVulkanWindow.setEnabledFeaturesModifier' has no cute function "
         "yet. Qt's 'void QVulkanWindow::setEnabledFeaturesModifier(const "
-        "EnabledFeaturesModifier &modifier)': takes a type Python has no "
-        "way to hand over yet. Qt's 'void "
+        "EnabledFeaturesModifier &modifier)': names "
+        "'QVulkanWindow::EnabledFeaturesModifier', which has no cute class "
+        "yet. Qt's 'void "
         "QVulkanWindow::setEnabledFeaturesModifier(EnabledFeatures2Modifier "
         "modifier)': takes a type Python has no way to hand over yet.")
 
@@ -915,26 +916,27 @@ class QVulkanWindow(QWindow):
   def setPreferredColorFormats(*__, **_) -> Never:
     """
     Qt's 'void QVulkanWindow::setPreferredColorFormats(const QList<VkFormat>
-    &formats)': takes a type Python has no way to hand over yet.
+    &formats)': names 'QList<VkFormat>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVulkanWindow.setPreferredColorFormats' has no cute function yet. "
         "Qt's 'void QVulkanWindow::setPreferredColorFormats(const "
-        "QList<VkFormat> &formats)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<VkFormat> &formats)': names 'QList<VkFormat>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setQueueCreateInfoModifier(*__, **_) -> Never:
     """
     Qt's 'void QVulkanWindow::setQueueCreateInfoModifier(const
-    QueueCreateInfoModifier &modifier)': takes a type Python has no way to
-    hand over yet.
+    QueueCreateInfoModifier &modifier)': names
+    'QVulkanWindow::QueueCreateInfoModifier', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVulkanWindow.setQueueCreateInfoModifier' has no cute function "
         "yet. Qt's 'void QVulkanWindow::setQueueCreateInfoModifier(const "
-        "QueueCreateInfoModifier &modifier)': takes a type Python has no "
-        "way to hand over yet.")
+        "QueueCreateInfoModifier &modifier)': names "
+        "'QVulkanWindow::QueueCreateInfoModifier', which has no cute class "
+        "yet.")
 
   @staticmethod
   def supportedDeviceExtensions(*__, **_) -> Never:

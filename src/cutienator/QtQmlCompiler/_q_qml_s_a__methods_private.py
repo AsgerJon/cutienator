@@ -63,8 +63,8 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     QQmlSA::MethodsPrivate::constEnd() const': gives a type Python has no way
     to take yet.
   - Qt's 'QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
-    QMultiHash<QString, QQmlJSMetaMethod> &a0)': takes a type Python has no
-    way to hand over yet.
+    QMultiHash<QString, QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString,
+    QQmlJSMetaMethod>', which has no cute class yet.
 
   What to expect
   --------------
@@ -130,7 +130,7 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlSA.Method.Methods)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.Method.Methods]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.Method.Methods]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::MethodsPrivate::MethodsPrivate(QQmlSA::Method::Methods *a0)',
@@ -142,22 +142,22 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Method.Methods]
+    iface : Optional[QQmlSA.Method.Methods]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QQmlSA::MethodsPrivate::MethodsPrivate(QQmlSA::Method::Methods *a0)
     self._noteCreation(MethodsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14MethodsPrivateC1EPNS_6Method7MethodsE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(QQmlSA.Method.Methods, THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.Method.Methods],
-      a1: MethodsPrivate,
+      iface: Optional[QQmlSA.Method.Methods],
+      other: MethodsPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -170,11 +170,11 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Method.Methods]
+    iface : Optional[QQmlSA.Method.Methods]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : MethodsPrivate
+    other : MethodsPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::MethodsPrivate, which
       stays Python's own.
     """
@@ -182,7 +182,7 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     #      const MethodsPrivate &a1)
     self._noteCreation(MethodsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14MethodsPrivateC1EPNS_6Method7MethodsERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,12 +252,12 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   def createMethods(*__, **_) -> Never:
     """
     Qt's 'QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
-    QMultiHash<QString, QQmlJSMetaMethod> &a0)': takes a type Python has no
-    way to hand over yet.
+    QMultiHash<QString, QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString,
+    QQmlJSMetaMethod>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlSA.MethodsPrivate.createMethods' has no cute function yet. "
         "Qt's 'QQmlSA::Method::Methods "
         "QQmlSA::MethodsPrivate::createMethods(const QMultiHash<QString, "
-        "QQmlJSMetaMethod> &a0)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString, "
+        "QQmlJSMetaMethod>', which has no cute class yet.")

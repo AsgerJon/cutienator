@@ -213,6 +213,13 @@ class QOpenGLEngineShaderManager(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLEngineShaderManager'
 
+  #  What C++ makes a QOpenGLEngineShaderManager of, unasked, where a
+  #  QOpenGLEngineShaderManager is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QOpenGLEngineShaderManager is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QOpenGLContext',)
+
   #  A C++ QOpenGLEngineShaderManager Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -313,7 +320,7 @@ class QOpenGLEngineShaderManager(QObject):
     )
 
   @overload(OpacityMode)
-  def setOpacityMode(self, a0: OpacityMode) -> None:
+  def setOpacityMode(self, mode: OpacityMode) -> None:
     """
     Calls Qt's 'void QOpenGLEngineShaderManager::setOpacityMode(OpacityMode
     a0)'.
@@ -324,18 +331,18 @@ class QOpenGLEngineShaderManager(QObject):
     Parameters
     ----------
 
-    a0 : OpacityMode
+    mode : OpacityMode
       Passed on as its number.
     """
     #  void QOpenGLEngineShaderManager::setOpacityMode(OpacityMode a0)
     self.uglySide.call(
         'ritual_ZN26QOpenGLEngineShaderManager14setOpacityModeENS_11Opacity'
         'ModeE',
-        a0.value,
+        mode.value,
     )
 
   @overload(MaskType)
-  def setMaskType(self, a0: MaskType) -> None:
+  def setMaskType(self, type: MaskType) -> None:
     """
     Calls Qt's 'void QOpenGLEngineShaderManager::setMaskType(MaskType a0)'.
 
@@ -345,17 +352,17 @@ class QOpenGLEngineShaderManager(QObject):
     Parameters
     ----------
 
-    a0 : MaskType
+    type : MaskType
       Passed on as its number.
     """
     #  void QOpenGLEngineShaderManager::setMaskType(MaskType a0)
     self.uglySide.call(
         'ritual_ZN26QOpenGLEngineShaderManager11setMaskTypeENS_8MaskTypeE',
-        a0.value,
+        type.value,
     )
 
   @overload(QPainter.CompositionMode)
-  def setCompositionMode(self, a0: QPainter.CompositionMode) -> None:
+  def setCompositionMode(self, mode: QPainter.CompositionMode) -> None:
     """
     Calls Qt's 'void
     QOpenGLEngineShaderManager::setCompositionMode(QPainter::CompositionMode
@@ -367,7 +374,7 @@ class QOpenGLEngineShaderManager(QObject):
     Parameters
     ----------
 
-    a0 : QPainter.CompositionMode
+    mode : QPainter.CompositionMode
       Passed on as its number.
     """
     #  void QOpenGLEngineShaderManager::setCompositionMode(QPainter::
@@ -375,7 +382,7 @@ class QOpenGLEngineShaderManager(QObject):
     self.uglySide.call(
         'ritual_ZN26QOpenGLEngineShaderManager18setCompositionModeEN8QPaint'
         'er15CompositionModeE',
-        a0.value,
+        mode.value,
     )
 
   @overload(QOpenGLCustomShaderStage)

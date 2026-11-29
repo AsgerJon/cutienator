@@ -9,10 +9,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QGrpcInterceptionContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
 
 
 class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
@@ -23,7 +30,8 @@ class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcCancelInterceptor yet. None can be made from
+  Every function of Qt's QGrpcCancelInterceptor that has a ritual and that
+  Python can call so far, 1 name in all: 'onCancel'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -31,8 +39,6 @@ class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QGrpcCancelInterceptor::~QGrpcCancelInterceptor()': the destructor:
     Python never removes a C++ QGrpcCancelInterceptor.
-  - Qt's 'void QGrpcCancelInterceptor::onCancel(QGrpcInterceptionContext
-    &context)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -45,9 +51,6 @@ class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcCancelInterceptor.
-  - Each name of Qt's QGrpcCancelInterceptor that has no cute function yet,
-    'onCancel', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,13 +124,26 @@ class QGrpcCancelInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onCancel(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext)
+  def onCancel(self, context: QGrpcInterceptionContext) -> None:
     """
-    Qt's 'void QGrpcCancelInterceptor::onCancel(QGrpcInterceptionContext
-    &context)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QGrpcCancelInterceptor::onCancel(QGrpcInterceptionContext &context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccancelinterceptor.html#onCancel
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcCancelInterceptor.onCancel' has no cute function yet. Qt's "
-        "'void QGrpcCancelInterceptor::onCancel(QGrpcInterceptionContext "
-        "&context)': takes a type Python has no way to hand over yet.")
+    #  void QGrpcCancelInterceptor::onCancel(QGrpcInterceptionContext
+    #      &context)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcCancelInterceptor8onCancelER24QGrpcInterceptionCon'
+        'text',
+        self._addressOf(context),
+    )

@@ -85,6 +85,13 @@ class vec2(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoMapItemUtils::vec2'
 
+  #  What C++ makes a QDeclarativeGeoMapItemUtils::vec2 of, unasked, where a
+  #  QDeclarativeGeoMapItemUtils::vec2 is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QDeclarativeGeoMapItemUtils::vec2 is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDoubleVector2D',)
+
   #  Qt's '~QDeclarativeGeoMapItemUtils::vec2()'. Naming it makes this a
   #  value class: Python owns every C++ QDeclarativeGeoMapItemUtils::vec2
   #  behind a cute one, and removes it by this ritual.

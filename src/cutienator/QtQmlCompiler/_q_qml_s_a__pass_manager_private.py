@@ -46,10 +46,11 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::PassManagerPrivate that has a ritual and
-  that Python can call so far, 9 names in all: 'get', 'createPassManager',
-  'deletePassManager', 'analyze', 'analyzeWrite', 'analyzeRead',
-  'analyzeCall', 'analyzeBinding', 'addBindingSourceLocations'. It can be
-  made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 11 names in all: 'get', 'createPassManager',
+  'deletePassManager', 'analyze', 'visitor', 'resolver', 'analyzeWrite',
+  'analyzeRead', 'analyzeCall', 'analyzeBinding',
+  'addBindingSourceLocations'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,12 +67,6 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     shared_ptr<PropertyPass> pass, QAnyStringView typeName, QAnyStringView
     propertyName, bool allowInheritance)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'QQmlJSImportVisitor *QQmlSA::PassManagerPrivate::visitor(const
-    QQmlSA::PassManager &a0)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QQmlJSTypeResolver *QQmlSA::PassManagerPrivate::resolver(const
-    QQmlSA::PassManager &a0)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QSet<PropertyPass *>
     QQmlSA::PassManagerPrivate::findPropertyUsePasses(const QQmlSA::Element
     &element, const QString &propertyName)': gives a type Python has no way
@@ -97,9 +92,8 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QQmlSA::PassManagerPrivate.
   - Each name of Qt's QQmlSA::PassManagerPrivate that has no cute function
     yet, 'findPropertyUsePasses', 'hasImportedModule', 'registerElementPass',
-    'registerPropertyPass', 'registerPropertyPassOnBuiltinType', 'resolver',
-    'visitor', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'registerPropertyPass', 'registerPropertyPassOnBuiltinType', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +203,72 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
         'ManagerE',
         CuteMixin._addressOf(q),
     )
+
+  @staticmethod
+  @overload(WAIT['QQmlSA.PassManager'])
+  def visitor(manager: QQmlSA.PassManager) -> Optional[QQmlJSImportVisitor]:
+    """
+    Calls Qt's 'QQmlJSImportVisitor
+    *QQmlSA::PassManagerPrivate::visitor(const QQmlSA::PassManager &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html#visitor
+
+    Parameters
+    ----------
+
+    manager : QQmlSA.PassManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQmlJSImportVisitor]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlJSImportVisitor *QQmlSA::PassManagerPrivate::visitor(const
+    #      QQmlSA::PassManager &a0)
+    address = Rituals.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate7visitorERKNS_11PassManagerE',
+        CuteMixin._addressOf(manager),
+    )
+    from . import QQmlJSImportVisitor
+    return QQmlJSImportVisitor._cuteAt(address)
+
+  @staticmethod
+  @overload(WAIT['QQmlSA.PassManager'])
+  def resolver(manager: QQmlSA.PassManager) -> Optional[QQmlJSTypeResolver]:
+    """
+    Calls Qt's 'QQmlJSTypeResolver
+    *QQmlSA::PassManagerPrivate::resolver(const QQmlSA::PassManager &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html#resolver
+
+    Parameters
+    ----------
+
+    manager : QQmlSA.PassManager
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQmlJSTypeResolver]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQmlJSTypeResolver *QQmlSA::PassManagerPrivate::resolver(const
+    #      QQmlSA::PassManager &a0)
+    address = Rituals.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate8resolverERKNS_11PassManagerE',
+        CuteMixin._addressOf(manager),
+    )
+    from . import QQmlJSTypeResolver
+    return QQmlJSTypeResolver._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,29 +712,3 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
         "shared_ptr<PropertyPass> pass, QAnyStringView typeName, "
         "QAnyStringView propertyName, bool allowInheritance)': takes a type "
         "Python has no way to hand over yet.")
-
-  @staticmethod
-  def resolver(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSTypeResolver *QQmlSA::PassManagerPrivate::resolver(const
-    QQmlSA::PassManager &a0)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.resolver' has no cute function yet. "
-        "Qt's 'QQmlJSTypeResolver "
-        "*QQmlSA::PassManagerPrivate::resolver(const QQmlSA::PassManager "
-        "&a0)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def visitor(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSImportVisitor *QQmlSA::PassManagerPrivate::visitor(const
-    QQmlSA::PassManager &a0)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.visitor' has no cute function yet. Qt's "
-        "'QQmlJSImportVisitor *QQmlSA::PassManagerPrivate::visitor(const "
-        "QQmlSA::PassManager &a0)': takes a type Python has no way to hand "
-        "over yet.")

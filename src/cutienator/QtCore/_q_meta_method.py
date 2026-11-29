@@ -7,6 +7,7 @@ QMetaMethod binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -49,20 +50,18 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaMethod that has a ritual and that Python can
-  call so far, 27 names in all: 'methodSignature', 'name', 'nameView',
+  call so far, 28 names in all: 'methodSignature', 'name', 'nameView',
   'typeName', 'returnType', 'returnMetaType', 'parameterCount',
-  'parameterType', 'parameterMetaType', 'parameterTypes',
-  'parameterTypeName', 'parameterNames', 'tag', 'access', 'methodType',
-  'attributes', 'methodIndex', 'relativeMethodIndex', 'revision', 'isConst',
-  'enclosingMetaObject', 'invoke', 'isValid', 'fromRelativeMethodIndex',
-  'fromRelativeConstructorIndex', '__eq__', '__ne__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'parameterType', 'parameterMetaType', 'getParameterTypes',
+  'parameterTypes', 'parameterTypeName', 'parameterNames', 'tag', 'access',
+  'methodType', 'attributes', 'methodIndex', 'relativeMethodIndex',
+  'revision', 'isConst', 'enclosingMetaObject', 'invoke', 'isValid',
+  'fromRelativeMethodIndex', 'fromRelativeConstructorIndex', '__eq__',
+  '__ne__'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMetaMethod::getParameterTypes(int *types) const': takes a
-    number to change where it is.
   - Qt's 'bool QMetaMethod::invokeOnGadget(void *gadget,
     QGenericReturnArgument returnValue, QGenericArgument val0,
     QGenericArgument val1, QGenericArgument val2, QGenericArgument val3,
@@ -82,7 +81,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, void
     **a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QMetaMethod::QMetaMethod(const QMetaObject *metaObject, const Data
-    &data_)': takes a type Python has no way to hand over yet.
+    &data_)': names 'QMetaMethod::Data', which has no cute class yet.
   - Qt's 'QMetaMethod::~QMetaMethod()': the destructor: Python removes its
     C++ QMetaMethod by it, and has no other use for it.
 
@@ -104,9 +103,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   - A function giving a QMetaMethod back gives a copy the ritual made for
     Python, in a new cute QMetaMethod.
   - Each name of Qt's QMetaMethod that has no cute function yet,
-    'fromSignal', 'fromSignalImpl', 'getParameterTypes', 'invokeImpl',
-    'invokeOnGadget', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'fromSignal', 'fromSignalImpl', 'invokeImpl', 'invokeOnGadget', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMetaMethod, each a class in here as in C++,
@@ -314,7 +312,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaMethod::typeName() const
     chars = self.uglySide.call('ritual_ZNK11QMetaMethod8typeNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def returnType(self) -> int:
     """
@@ -469,7 +467,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaMethod::tag() const
     chars = self.uglySide.call('ritual_ZNK11QMetaMethod3tagEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def access(self) -> Access:
     """
@@ -1099,6 +1097,26 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def getParameterTypes(self) -> int:
+    """
+    Calls Qt's 'void QMetaMethod::getParameterTypes(int *types) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#getParameterTypes
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'types', in that order.
+    """
+    #  void QMetaMethod::getParameterTypes(int *types) const
+    types = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QMetaMethod17getParameterTypesEPi',
+        ctypes.addressof(types),
+    )
+    return types.value
+
   @staticmethod
   def fromSignal(*__, **_) -> Never:
     """
@@ -1120,17 +1138,6 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         "'QMetaMethod.fromSignalImpl' has no cute function yet. Qt's "
         "'QMetaMethod QMetaMethod::fromSignalImpl(const QMetaObject *a0, "
         "void **a1)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getParameterTypes(*__, **_) -> Never:
-    """
-    Qt's 'void QMetaMethod::getParameterTypes(int *types) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMetaMethod.getParameterTypes' has no cute function yet. Qt's "
-        "'void QMetaMethod::getParameterTypes(int *types) const': takes a "
-        "number to change where it is.")
 
   @staticmethod
   def invokeImpl(*__, **_) -> Never:

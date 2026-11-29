@@ -12,6 +12,7 @@ QSocks5SocketEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,15 +21,16 @@ from ..cute import WAIT
 from . import QAbstractSocket, QAbstractSocketEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QDeadlineTimer, QMetaObject
   from . import QHostAddress, QIpPacketHeader, QNetworkInterface
   from . import QNetworkProxy, QSocks5SocketEnginePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDeadlineTimer = WAIT['QDeadlineTimer']
   QHostAddress = WAIT['QHostAddress']
   QIpPacketHeader = WAIT['QIpPacketHeader']
   QNetworkInterface = WAIT['QNetworkInterface']
@@ -52,13 +54,14 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
   -----------
 
   Every function of Qt's QSocks5SocketEngine that has a ritual and that
-  Python can call so far, 30 names in all: 'metaObject', 'initialize',
+  Python can call so far, 33 names in all: 'metaObject', 'initialize',
   'setProxy', 'socketDescriptor', 'isValid', 'connectToHost',
   'connectToHostByName', 'bind', 'listen', 'accept', 'close',
   'bytesAvailable', 'write', 'joinMulticastGroup', 'leaveMulticastGroup',
   'multicastInterface', 'setMulticastInterface', 'hasPendingDatagrams',
   'pendingDatagramSize', 'writeDatagram', 'bytesToWrite', 'option',
-  'setOption', 'isReadNotificationEnabled', 'setReadNotificationEnabled',
+  'setOption', 'waitForRead', 'waitForWrite', 'waitForReadOrWrite',
+  'isReadNotificationEnabled', 'setReadNotificationEnabled',
   'isWriteNotificationEnabled', 'setWriteNotificationEnabled',
   'isExceptionNotificationEnabled', 'setExceptionNotificationEnabled',
   'd_func'. None can be made from Python: one comes out of a function of
@@ -76,13 +79,6 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
   - Qt's 'qint64 QSocks5SocketEngine::readDatagram(char *data, qint64 maxlen,
     QIpPacketHeader *a2, PacketHeaderOptions a3)': names 'char', which has no
     cute class yet.
-  - Qt's 'bool QSocks5SocketEngine::waitForRead(QDeadlineTimer deadline, bool
-    *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QSocks5SocketEngine::waitForWrite(QDeadlineTimer deadline,
-    bool *timedOut)': takes a number to change where it is.
-  - Qt's 'bool QSocks5SocketEngine::waitForReadOrWrite(bool *readyToRead,
-    bool *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
-    deadline, bool *timedOut)': takes a number to change where it is.
   - Qt's 'const QSocks5SocketEnginePrivate *QSocks5SocketEngine::d_func()
     const': takes in Python what 'QSocks5SocketEnginePrivate
     *QSocks5SocketEngine::d_func()' takes.
@@ -810,7 +806,7 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
       self,
       data: Optional[str],
       len: int,
-      a2: QIpPacketHeader,
+      header: QIpPacketHeader,
   ) -> int:
     """
     Calls Qt's 'qint64 QSocks5SocketEngine::writeDatagram(const char *data,
@@ -828,7 +824,7 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     len : int
       Passed on as it is.
 
-    a2 : QIpPacketHeader
+    header : QIpPacketHeader
       Passed on as a value: Qt reads the C++ QIpPacketHeader, which stays
       Python's own.
     """
@@ -837,8 +833,120 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     return self.uglySide.call(
         'ritual_ZN19QSocks5SocketEngine13writeDatagramEPKcxRK15QIpPacketHea'
         'der',
-        self._bytesOf(data), len, self._valueOf(a2),
+        self._bytesOf(data), len, self._valueOf(header),
     )
+
+  @overload(QDeadlineTimer)
+  def waitForRead(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSocks5SocketEngine::waitForRead(QDeadlineTimer
+    deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5socketengine.html#waitForRead
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QSocks5SocketEngine::waitForRead(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN19QSocks5SocketEngine11waitForReadE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(QDeadlineTimer)
+  def waitForWrite(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QSocks5SocketEngine::waitForWrite(QDeadlineTimer
+    deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5socketengine.html#waitForWrite
+
+    Parameters
+    ----------
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'timedOut'.
+    """
+    #  bool QSocks5SocketEngine::waitForWrite(QDeadlineTimer deadline, bool
+    #      *timedOut)
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN19QSocks5SocketEngine12waitForWriteE14QDeadlineTimerPb',
+        self._valueOf(deadline), ctypes.addressof(timedOut),
+    )
+    return given, timedOut.value
+
+  @overload(bool, bool, QDeadlineTimer)
+  def waitForReadOrWrite(
+      self,
+      checkRead: bool,
+      checkWrite: bool,
+      deadline: QDeadlineTimer,
+  ) -> Tuple[bool, bool, bool, bool]:
+    """
+    Calls Qt's 'bool QSocks5SocketEngine::waitForReadOrWrite(bool
+    *readyToRead, bool *readyToWrite, bool checkRead, bool checkWrite,
+    QDeadlineTimer deadline, bool *timedOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5socketengine.html#waitForReadOrWrite
+
+    Parameters
+    ----------
+
+    checkRead : bool
+      Passed on as it is.
+
+    checkWrite : bool
+      Passed on as it is.
+
+    deadline : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool, bool, bool]
+      What Qt gave back. Then what Qt left in 'readyToRead', 'readyToWrite'
+      and 'timedOut'.
+    """
+    #  bool QSocks5SocketEngine::waitForReadOrWrite(bool *readyToRead, bool
+    #      *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
+    #      deadline, bool *timedOut)
+    readyToRead = ctypes.c_bool()
+    readyToWrite = ctypes.c_bool()
+    timedOut = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN19QSocks5SocketEngine18waitForReadOrWriteEPbS0_bb14QDeadl'
+        'ineTimerS0_',
+        ctypes.addressof(readyToRead), ctypes.addressof(readyToWrite),
+        checkRead, checkWrite, self._valueOf(deadline),
+        ctypes.addressof(timedOut),
+    )
+    return given, readyToRead.value, readyToWrite.value, timedOut.value
 
   def d_func(self) -> Optional[QSocks5SocketEnginePrivate]:
     """

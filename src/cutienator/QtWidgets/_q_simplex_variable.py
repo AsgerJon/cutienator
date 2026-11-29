@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -28,16 +29,14 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSimplexVariable yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QSimplexVariable yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSimplexVariable::~QSimplexVariable()': the destructor: Python
     never removes a C++ QSimplexVariable.
-  - Qt's 'QSimplexVariable::QSimplexVariable(const QSimplexVariable &a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSimplexVariable::QSimplexVariable(QSimplexVariable &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QSimplexVariable &QSimplexVariable::operator=(const
@@ -111,6 +110,27 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
     #  QSimplexVariable::QSimplexVariable()
     self._noteCreation(QSimplexVariable, lambda: Rituals.call(
         'ritual_ZN16QSimplexVariableC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QSimplexVariable) -> None:
+    """
+    Notes what was given, for Qt's 'QSimplexVariable::QSimplexVariable(const
+    QSimplexVariable &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsimplexvariable.html#QSimplexVariable
+
+    Parameters
+    ----------
+
+    a0 : QSimplexVariable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSimplexVariable::QSimplexVariable(const QSimplexVariable &a0)
+    self._noteCreation(QSimplexVariable, lambda: Rituals.call(
+        'ritual_ZN16QSimplexVariableC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

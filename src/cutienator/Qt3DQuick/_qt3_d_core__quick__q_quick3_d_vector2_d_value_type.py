@@ -487,7 +487,7 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DVector2DValueType::setX(qreal
     a0)'.
@@ -498,16 +498,16 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DVector2DValueType::setX(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueType4setXEd', a0,
+        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueType4setXEd', x,
     )
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DVector2DValueType::setY(qreal
     a0)'.
@@ -518,12 +518,12 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DVector2DValueType::setY(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueType4setYEd', a0,
+        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueType4setYEd', y,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

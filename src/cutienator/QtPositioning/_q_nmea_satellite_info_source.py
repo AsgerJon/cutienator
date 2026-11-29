@@ -64,21 +64,21 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     destructor: Python never removes a C++ QNmeaSatelliteInfoSource.
   - Qt's 'QGeoSatelliteInfo::SatelliteSystem
     QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char *data,
-    int size, QList<int> &pnrsInUse)': takes a type Python has no way to hand
-    over yet.
+    int size, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
+    class yet.
   - Qt's 'QGeoSatelliteInfo::SatelliteSystem
     QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayView
-    data, QList<int> &pnrsInUse)': takes a type Python has no way to hand
-    over yet.
+    data, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
+    class yet.
   - Qt's 'SatelliteInfoParseStatus
     QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char *data,
     int size, QList<QGeoSatelliteInfo> &infos,
-    QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python has no
-    way to hand over yet.
+    QGeoSatelliteInfo::SatelliteSystem &system)': names
+    'QList<QGeoSatelliteInfo>', which has no cute class yet.
   - Qt's 'SatelliteInfoParseStatus
     QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView data,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': takes a type Python has no way to hand over yet.
+    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -559,44 +559,46 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     - Qt's 'SatelliteInfoParseStatus
       QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char *data,
       int size, QList<QGeoSatelliteInfo> &infos,
-      QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python has
-      no way to hand over yet.
+      QGeoSatelliteInfo::SatelliteSystem &system)': names
+      'QList<QGeoSatelliteInfo>', which has no cute class yet.
     - Qt's 'SatelliteInfoParseStatus
       QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView
       data, QList<QGeoSatelliteInfo> &infos,
-      QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python has
-      no way to hand over yet.
+      QGeoSatelliteInfo::SatelliteSystem &system)': names
+      'QList<QGeoSatelliteInfo>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNmeaSatelliteInfoSource.parseSatelliteInfoFromNmea' has no cute "
         "function yet. Qt's 'SatelliteInfoParseStatus "
         "QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char "
         "*data, int size, QList<QGeoSatelliteInfo> &infos, "
-        "QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python "
-        "has no way to hand over yet. Qt's 'SatelliteInfoParseStatus "
+        "QGeoSatelliteInfo::SatelliteSystem &system)': names "
+        "'QList<QGeoSatelliteInfo>', which has no cute class yet. Qt's "
+        "'SatelliteInfoParseStatus "
         "QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView"
         " data, QList<QGeoSatelliteInfo> &infos, "
-        "QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python "
-        "has no way to hand over yet.")
+        "QGeoSatelliteInfo::SatelliteSystem &system)': names "
+        "'QList<QGeoSatelliteInfo>', which has no cute class yet.")
 
   @staticmethod
   def parseSatellitesInUseFromNmea(*__, **_) -> Never:
     """
     - Qt's 'QGeoSatelliteInfo::SatelliteSystem
       QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
-      *data, int size, QList<int> &pnrsInUse)': takes a type Python has no
-      way to hand over yet.
+      *data, int size, QList<int> &pnrsInUse)': names 'QList<int>', which has
+      no cute class yet.
     - Qt's 'QGeoSatelliteInfo::SatelliteSystem
       QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayView
-      data, QList<int> &pnrsInUse)': takes a type Python has no way to hand
-      over yet.
+      data, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QNmeaSatelliteInfoSource.parseSatellitesInUseFromNmea' has no "
         "cute function yet. Qt's 'QGeoSatelliteInfo::SatelliteSystem "
         "QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char "
-        "*data, int size, QList<int> &pnrsInUse)': takes a type Python has "
-        "no way to hand over yet. Qt's 'QGeoSatelliteInfo::SatelliteSystem "
+        "*data, int size, QList<int> &pnrsInUse)': names 'QList<int>', "
+        "which has no cute class yet. Qt's "
+        "'QGeoSatelliteInfo::SatelliteSystem "
         "QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayVi"
-        "ew data, QList<int> &pnrsInUse)': takes a type Python has no way "
-        "to hand over yet.")
+        "ew data, QList<int> &pnrsInUse)': names 'QList<int>', which has no "
+        "cute class yet.")

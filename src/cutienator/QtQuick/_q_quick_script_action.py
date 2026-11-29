@@ -70,7 +70,8 @@ class QQuickScriptAction(QQuickAbstractAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickScriptAction::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -147,6 +148,12 @@ class QQuickScriptAction(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScriptAction'
+
+  #  What C++ makes a QQuickScriptAction of, unasked, where a
+  #  QQuickScriptAction is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickScriptAction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickScriptAction Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -226,7 +233,7 @@ class QQuickScriptAction(QQuickAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlScriptString)
-  def setScript(self, a0: QQmlScriptString) -> None:
+  def setScript(self, script: QQmlScriptString) -> None:
     """
     Calls Qt's 'void QQuickScriptAction::setScript(const QQmlScriptString
     &a0)'.
@@ -236,18 +243,18 @@ class QQuickScriptAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : QQmlScriptString
+    script : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
     """
     #  void QQuickScriptAction::setScript(const QQmlScriptString &a0)
     self.uglySide.call(
         'ritual_ZN18QQuickScriptAction9setScriptERK16QQmlScriptString',
-        self._valueOf(a0),
+        self._valueOf(script),
     )
 
   @overload(str)
-  def setStateChangeScriptName(self, a0: str) -> None:
+  def setStateChangeScriptName(self, name: str) -> None:
     """
     Calls Qt's 'void QQuickScriptAction::setStateChangeScriptName(const
     QString &a0)'.
@@ -258,13 +265,13 @@ class QQuickScriptAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickScriptAction::setStateChangeScriptName(const QString &a0)
     self.uglySide.call(
         'ritual_ZN18QQuickScriptAction24setStateChangeScriptNameERK7QString',
-        a0,
+        name,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

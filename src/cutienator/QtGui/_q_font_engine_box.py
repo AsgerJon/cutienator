@@ -12,6 +12,7 @@ QFontEngineBox binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import WAIT
 from . import QFontEngine, QTextItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QChar
   from . import QFixed, QGlyphLayout, QImage, QPaintEngine, QPainterPath
@@ -52,21 +53,18 @@ class QFontEngineBox(QFontEngine):
   -----------
 
   Every function of Qt's QFontEngineBox that has a ritual and that Python can
-  call so far, 17 names in all: 'glyphIndex', 'recalcAdvances', 'draw',
-  'addOutlineToPath', 'boundingBox', 'cloneWithSize', 'emSquareSize',
-  'ascent', 'capHeight', 'descent', 'leading', 'maxCharWidth',
-  'minLeftBearing', 'minRightBearing', 'alphaMapForGlyph', 'canRender',
-  'size'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  call so far, 18 names in all: 'glyphIndex', 'stringToCMap',
+  'recalcAdvances', 'draw', 'addOutlineToPath', 'boundingBox',
+  'cloneWithSize', 'emSquareSize', 'ascent', 'capHeight', 'descent',
+  'leading', 'maxCharWidth', 'minLeftBearing', 'minRightBearing',
+  'alphaMapForGlyph', 'canRender', 'size'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontEngineBox::~QFontEngineBox()': the destructor: Python never
     removes a C++ QFontEngineBox.
-  - Qt's 'int QFontEngineBox::stringToCMap(const QChar *str, int len,
-    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -136,6 +134,57 @@ class QFontEngineBox(QFontEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK14QFontEngineBox10glyphIndexEj'
     return self.uglySide.call(ritual, ucs4)
+
+  @overload(QChar, int, QGlyphLayout, QFontEngine.ShaperFlags)
+  @overload(QChar, int, NoneType, QFontEngine.ShaperFlags)
+  @overload(NoneType, int, QGlyphLayout, QFontEngine.ShaperFlags)
+  @overload(NoneType, int, NoneType, QFontEngine.ShaperFlags)
+  def stringToCMap(
+      self,
+      str: Optional[QChar],
+      len: int,
+      glyphs: Optional[QGlyphLayout],
+      flags: QFontEngine.ShaperFlags,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QFontEngineBox::stringToCMap(const QChar *str, int len,
+    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontenginebox.html#stringToCMap
+
+    Parameters
+    ----------
+
+    str : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    glyphs : Optional[QGlyphLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : QFontEngine.ShaperFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'nglyphs'.
+    """
+    #  int QFontEngineBox::stringToCMap(const QChar *str, int len,
+    #      QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const
+    nglyphs = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK14QFontEngineBox12stringToCMapEPK5QChariP12QGlyphLayoutP'
+        'i6QFlagsIN11QFontEngine10ShaperFlagEE',
+        self._addressOf(str), len, self._addressOf(glyphs, 'QGlyphLayout'),
+        ctypes.addressof(nglyphs), flags.value,
+    )
+    return given, nglyphs.value
 
   @overload(float)
   def cloneWithSize(self, pixelSize: float) -> Optional[QFontEngine]:
@@ -398,8 +447,8 @@ class QFontEngineBox(QFontEngine):
   @overload(NoneType, QFontEngine.ShaperFlags)
   def recalcAdvances(
       self,
-      a0: Optional[QGlyphLayout],
-      a1: QFontEngine.ShaperFlags,
+      glyphs: Optional[QGlyphLayout],
+      ShaperFlags: QFontEngine.ShaperFlags,
   ) -> None:
     """
     Calls Qt's 'void QFontEngineBox::recalcAdvances(QGlyphLayout *a0,
@@ -410,11 +459,11 @@ class QFontEngineBox(QFontEngine):
     Parameters
     ----------
 
-    a0 : Optional[QGlyphLayout]
+    glyphs : Optional[QGlyphLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QFontEngine.ShaperFlags
+    ShaperFlags : QFontEngine.ShaperFlags
       Passed on as its number.
     """
     #  void QFontEngineBox::recalcAdvances(QGlyphLayout *a0, ShaperFlags a1)
@@ -426,7 +475,9 @@ class QFontEngineBox(QFontEngine):
       ritual = (
           'ritual_own_ZNK14QFontEngineBox14recalcAdvancesEP12QGlyphLayout6Q'
           'FlagsIN11QFontEngine10ShaperFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QGlyphLayout'), a1.value)
+    self.uglySide.call(
+        ritual, self._addressOf(glyphs, 'QGlyphLayout'), ShaperFlags.value,
+    )
 
   @overload(QPaintEngine, float, float, QTextItemInt)
   @overload(NoneType, float, float, QTextItemInt)

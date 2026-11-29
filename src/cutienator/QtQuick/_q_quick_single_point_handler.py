@@ -19,21 +19,24 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtGui import QPointingDevice
-from . import QQuickPointerDeviceHandler
+from . import QQuickPointerDeviceHandler, QQuickPointerHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
-  from ..QtGui import QPointerEvent
+  from ..QtCore import QMetaObject, QPointF
+  from ..QtGui import QEventPoint, QPointerEvent
   from . import QQuickHandlerPoint, QQuickItem
   from . import QQuickSinglePointHandlerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEventPoint = WAIT['QEventPoint']
+  QPointF = WAIT['QPointF']
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
+  QQuickSinglePointHandlerPrivate = WAIT['QQuickSinglePointHandlerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,10 +56,11 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
   -----------
 
   Every function of Qt's QQuickSinglePointHandler that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'point',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'point',
   'pointChanged', 'wantsPointerEvent', 'handlePointerEventImpl',
-  'setIgnoreAdditionalPoints', 'setPointId', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'handleEventPoint', 'onGrabChanged', 'setIgnoreAdditionalPoints',
+  'moveTarget', 'setPointId', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,18 +69,6 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     of Qt's own inner workings.
   - Qt's 'int QQuickSinglePointHandler::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickSinglePointHandler::QQuickSinglePointHandler(
-    QQuickSinglePointHandlerPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QQuickSinglePointHandler::handleEventPoint(QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQuickSinglePointHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQuickSinglePointHandler::moveTarget(QPointF pos, QEventPoint
-    &point)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickSinglePointHandlerPrivate
     *QQuickSinglePointHandler::d_func() const': takes in Python what
     'QQuickSinglePointHandlerPrivate *QQuickSinglePointHandler::d_func()'
@@ -103,8 +95,8 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickSinglePointHandler that has no cute function yet,
-    'currentPoint', 'handleEventPoint', 'moveTarget', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'currentPoint', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +308,41 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
         self._addressOf(parent),
     ))
 
+  @overload(QQuickSinglePointHandlerPrivate, QQuickItem)
+  @overload(QQuickSinglePointHandlerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickSinglePointHandlerPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickSinglePointHandler::QQuickSinglePointHandler(
+    QQuickSinglePointHandlerPrivate &dd, QQuickItem *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksinglepointhandler.html
+
+    Parameters
+    ----------
+
+    dd : QQuickSinglePointHandlerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickSinglePointHandler::QQuickSinglePointHandler(
+    #      QQuickSinglePointHandlerPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.call(
+        'ritual_ZN24QQuickSinglePointHandlerC1ER31QQuickSinglePointHandlerP'
+        'rivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +428,124 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
           'P13QPointerEvent')
     self.uglySide.call(ritual, self._addressOf(event))
 
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def handleEventPoint(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickSinglePointHandler::handleEventPoint(QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksinglepointhandler.html#handleEventPoint
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickSinglePointHandler::handleEventPoint(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN24QQuickSinglePointHandler16handleEventPointEP13QPointerE'
+        'ventR11QEventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
+
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, QPointerEvent,
+      QEventPoint,
+  )
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, NoneType,
+      QEventPoint,
+  )
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickSinglePointHandler::onGrabChanged(QQuickPointerHandler *grabber,
+    QPointingDevice::GrabTransition transition, QPointerEvent *event,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksinglepointhandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickSinglePointHandler::onGrabChanged(QQuickPointerHandler
+    #      *grabber, QPointingDevice::GrabTransition transition,
+    #      QPointerEvent *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN24QQuickSinglePointHandler13onGrabChangedEP20QQuickPointe'
+        'rHandlerN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEve'
+        'ntPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(event),
+        self._addressOf(point),
+    )
+
+  @overload(QPointF, QEventPoint)
+  def moveTarget(self, pos: QPointF, point: QEventPoint) -> None:
+    """
+    Calls Qt's 'void QQuickSinglePointHandler::moveTarget(QPointF pos,
+    QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksinglepointhandler.html#moveTarget
+
+    Parameters
+    ----------
+
+    pos : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickSinglePointHandler::moveTarget(QPointF pos, QEventPoint
+    #      &point)
+    self.uglySide.call(
+        'ritual_ZN24QQuickSinglePointHandler10moveTargetE7QPointFR11QEventP'
+        'oint',
+        self._valueOf(pos, 'QPointF'), self._addressOf(point),
+    )
+
   def d_func(self) -> Optional[QQuickSinglePointHandlerPrivate]:
     """
     Calls Qt's 'QQuickSinglePointHandlerPrivate
@@ -444,29 +589,3 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def handleEventPoint(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickSinglePointHandler::handleEventPoint(QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickSinglePointHandler.handleEventPoint' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickSinglePointHandler::handleEventPoint(QPointerEvent *event, "
-        "QEventPoint &point)': takes a type Python has no way to hand over "
-        "yet.")
-
-  @staticmethod
-  def moveTarget(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickSinglePointHandler::moveTarget(QPointF pos, QEventPoint
-    &point)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickSinglePointHandler.moveTarget' has no cute function yet. "
-        "Qt's 'void QQuickSinglePointHandler::moveTarget(QPointF pos, "
-        "QEventPoint &point)': takes a type Python has no way to hand over "
-        "yet.")

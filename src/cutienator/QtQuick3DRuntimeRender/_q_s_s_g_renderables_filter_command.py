@@ -18,9 +18,17 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from . import QSSGCommand
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QDebug
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QSSGRenderablesFilterCommand(QSSGCommand):
@@ -39,14 +47,13 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderablesFilterCommand yet. It can be made from
+  Every function of Qt's QSSGRenderablesFilterCommand that has a ritual and
+  that Python can call so far, 1 name in all: 'addDebug'. It can be made from
   Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGRenderablesFilterCommand::addDebug(QDebug &stream) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSSGRenderablesFilterCommand::~QSSGRenderablesFilterCommand()': the
     destructor: Python removes its C++ QSSGRenderablesFilterCommand by it,
     and has no other use for it.
@@ -159,3 +166,25 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGRenderablesFilterCommand::addDebug(QDebug &stream)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderablesfiltercommand.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderablesFilterCommand::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK28QSSGRenderablesFilterCommand8addDebugER6QDebug',
+        self._addressOf(stream),
+    )

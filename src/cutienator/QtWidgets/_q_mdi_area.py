@@ -183,6 +183,12 @@ class QMdiArea(QAbstractScrollArea):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMdiArea'
 
+  #  What C++ makes a QMdiArea of, unasked, where a QMdiArea is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QMdiArea is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  A C++ QMdiArea Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

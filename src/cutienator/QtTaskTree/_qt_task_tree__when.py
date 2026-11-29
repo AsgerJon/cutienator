@@ -29,20 +29,19 @@ class When(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::When that has a ritual and that Python
-  can call so far, 1 name in all: '__rshift__'. It can be made from Python,
-  in 1 way; see '__init__'.
+  can call so far, 2 names in all: 'swap', '__rshift__'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::When::When(const BarrierKickerGetter &kicker,
-    WorkflowPolicy policy)': takes a type Python has no way to hand over yet.
+    WorkflowPolicy policy)': names 'QtTaskTree::BarrierKickerGetter', which
+    has no cute class yet.
   - Qt's 'When &QtTaskTree::When::operator=(const When &other)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::When::When(When &&other)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'void QtTaskTree::When::swap(When &other)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -62,8 +61,8 @@ class When(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::When.
   - Each name of Qt's QtTaskTree::When that has no cute function yet,
-    'kickerForSignal', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'kickerForSignal', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +182,25 @@ class When(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: When) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::When::swap(When &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-when.html#swap
+
+    Parameters
+    ----------
+
+    other : When
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::When::swap(When &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree4When4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def kickerForSignal(*__, **_) -> Never:
     """
@@ -193,14 +211,3 @@ class When(CuteMixin, metaclass=MetaCute):
         "'QtTaskTree.When.kickerForSignal' has no cute function yet. Qt's "
         "'QtTaskTree::When::kickerForSignal': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::When::swap(When &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.When.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::When::swap(When &other)': takes a type Python has no "
-        "way to hand over yet.")

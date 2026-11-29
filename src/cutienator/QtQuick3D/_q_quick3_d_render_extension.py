@@ -21,10 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from . import QQuick3DObjectPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,7 +47,7 @@ class QQuick3DRenderExtension(QQuick3DObject):
 
   Every function of Qt's QQuick3DRenderExtension that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'updateSpatialNode'. It can be made from Python, in 1 way; see '__init__'.
+  'updateSpatialNode'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +60,6 @@ class QQuick3DRenderExtension(QQuick3DObject):
     Qt's own inner workings.
   - Qt's 'QQuick3DRenderExtension::~QQuick3DRenderExtension()': the
     destructor: Python never removes a C++ QQuick3DRenderExtension.
-  - Qt's
-    'QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
-    &dd, QQuick3DObject *parent)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -219,6 +217,41 @@ class QQuick3DRenderExtension(QQuick3DObject):
     self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.call(
         'ritual_ZN23QQuick3DRenderExtensionC1EP14QQuick3DObject',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuick3DObjectPrivate)
+  @overload(QQuick3DObjectPrivate, QQuick3DObject)
+  @overload(QQuick3DObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DObjectPrivate,
+      parent: Optional[QQuick3DObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
+    &dd, QQuick3DObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderextension.html
+
+    Parameters
+    ----------
+
+    dd : QQuick3DObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DRenderExtension::QQuick3DRenderExtension(QQuick3DObjectPrivate
+    #      &dd, QQuick3DObject *parent)
+    self._noteCreation(QQuick3DRenderExtension, lambda: Rituals.call(
+        'ritual_ZN23QQuick3DRenderExtensionC1ER21QQuick3DObjectPrivateP14QQ'
+        'uick3DObject',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

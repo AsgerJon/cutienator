@@ -84,6 +84,12 @@ class QSvgRectF(QRectF):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgRectF'
 
+  #  What C++ makes a QSvgRectF of, unasked, where a QSvgRectF is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSvgRectF is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRectF',)
+
   #  Qt's '~QSvgRectF()'. Naming it makes this a value class: Python owns
   #  every C++ QSvgRectF behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN9QSvgRectFD1Ev'

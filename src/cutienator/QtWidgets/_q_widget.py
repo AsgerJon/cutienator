@@ -78,6 +78,7 @@ else:
   QStyle = WAIT['QStyle']
   QTabletEvent = WAIT['QTabletEvent']
   QWheelEvent = WAIT['QWheelEvent']
+  QWidgetPrivate = WAIT['QWidgetPrivate']
   QWindow = WAIT['QWindow']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -163,8 +164,8 @@ class QWidget(QObject, QPaintDevice):
   'inputMethodQuery', 'inputMethodHints', 'setInputMethodHints',
   'updateMicroFocus', 'create', 'destroy', 'focusNextPrevChild',
   'focusNextChild', 'focusPreviousChild', 'setBackingStore',
-  'testAttribute_helper', 'takeLayout'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'testAttribute_helper', 'takeLayout'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,8 +182,6 @@ class QWidget(QObject, QPaintDevice):
     widgets)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QWidget::nativeEvent(const QByteArray &eventType, void
     *message, qintptr *result)': names 'void', which has no cute class yet.
-  - Qt's 'QWidget::QWidget(QWidgetPrivate &d, QWidget *parent,
-    Qt::WindowFlags f)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -273,7 +272,10 @@ class QWidget(QObject, QPaintDevice):
   @overload(THIS, NoneType)
   @overload(NoneType, THIS)
   @overload(NoneType, NoneType)
-  def setTabOrder(a0: Optional[QWidget], a1: Optional[QWidget]) -> None:
+  def setTabOrder(
+      first: Optional[QWidget],
+      second: Optional[QWidget],
+  ) -> None:
     """
     Calls Qt's 'void QWidget::setTabOrder(QWidget *a0, QWidget *a1)'.
 
@@ -282,18 +284,18 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    first : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QWidget]
+    second : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::setTabOrder(QWidget *a0, QWidget *a1)
     Rituals.call(
         'ritual_ZN7QWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
     )
 
   @staticmethod
@@ -334,7 +336,7 @@ class QWidget(QObject, QPaintDevice):
 
   @staticmethod
   @overload(int)
-  def find(a0: int) -> Optional[QWidget]:
+  def find(id: int) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QWidget::find(WId a0)'.
 
@@ -343,7 +345,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
 
     Returns
@@ -354,7 +356,7 @@ class QWidget(QObject, QPaintDevice):
       no object.
     """
     #  QWidget *QWidget::find(WId a0)
-    address = Rituals.call('ritual_ZN7QWidget4findEy', a0)
+    address = Rituals.call('ritual_ZN7QWidget4findEy', id)
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -818,7 +820,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(THIS)
   @overload(NoneType)
-  def isEnabledTo(self, a0: Optional[QWidget]) -> bool:
+  def isEnabledTo(self, ancestor: Optional[QWidget]) -> bool:
     """
     Calls Qt's 'bool QWidget::isEnabledTo(const QWidget *a0) const'.
 
@@ -827,13 +829,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    ancestor : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QWidget::isEnabledTo(const QWidget *a0) const
     return self.uglySide.call(
-        'ritual_ZNK7QWidget11isEnabledToEPKS_', self._addressOf(a0),
+        'ritual_ZNK7QWidget11isEnabledToEPKS_', self._addressOf(ancestor),
     )
 
   def frameGeometry(self) -> QRect:
@@ -1130,7 +1132,7 @@ class QWidget(QObject, QPaintDevice):
     return QSize._cuteOwning(address)
 
   @overload(QPointF)
-  def mapToGlobal(self, a0: QPointF) -> QPointF:
+  def mapToGlobal(self, pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapToGlobal(const QPointF &a0) const'.
 
@@ -1139,7 +1141,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1152,13 +1154,13 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapToGlobal(const QPointF &a0) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget11mapToGlobalERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(QPoint)
-  def mapToGlobal(self, a0: QPoint) -> QPoint:
+  def mapToGlobal(self, pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapToGlobal(const QPoint &a0) const'.
 
@@ -1167,7 +1169,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1179,13 +1181,13 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPoint QWidget::mapToGlobal(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget11mapToGlobalERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK7QWidget11mapToGlobalERK6QPoint', self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
   @overload(QPointF)
-  def mapFromGlobal(self, a0: QPointF) -> QPointF:
+  def mapFromGlobal(self, pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapFromGlobal(const QPointF &a0) const'.
 
@@ -1194,7 +1196,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1207,13 +1209,13 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapFromGlobal(const QPointF &a0) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget13mapFromGlobalERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(QPoint)
-  def mapFromGlobal(self, a0: QPoint) -> QPoint:
+  def mapFromGlobal(self, pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapFromGlobal(const QPoint &a0) const'.
 
@@ -1222,7 +1224,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1234,13 +1236,13 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPoint QWidget::mapFromGlobal(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget13mapFromGlobalERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK7QWidget13mapFromGlobalERK6QPoint', self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
   @overload(QPointF)
-  def mapToParent(self, a0: QPointF) -> QPointF:
+  def mapToParent(self, pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapToParent(const QPointF &a0) const'.
 
@@ -1249,7 +1251,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1262,13 +1264,13 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapToParent(const QPointF &a0) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget11mapToParentERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(QPoint)
-  def mapToParent(self, a0: QPoint) -> QPoint:
+  def mapToParent(self, pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapToParent(const QPoint &a0) const'.
 
@@ -1277,7 +1279,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1289,13 +1291,13 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPoint QWidget::mapToParent(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget11mapToParentERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK7QWidget11mapToParentERK6QPoint', self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
   @overload(QPointF)
-  def mapFromParent(self, a0: QPointF) -> QPointF:
+  def mapFromParent(self, pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapFromParent(const QPointF &a0) const'.
 
@@ -1304,7 +1306,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1317,13 +1319,13 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapFromParent(const QPointF &a0) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget13mapFromParentERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(QPoint)
-  def mapFromParent(self, a0: QPoint) -> QPoint:
+  def mapFromParent(self, pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapFromParent(const QPoint &a0) const'.
 
@@ -1332,7 +1334,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1344,14 +1346,14 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QPoint QWidget::mapFromParent(const QPoint &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QWidget13mapFromParentERK6QPoint', self._valueOf(a0),
+        'ritual_ZNK7QWidget13mapFromParentERK6QPoint', self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
   @overload(THIS, QPointF)
   @overload(NoneType, QPointF)
-  def mapTo(self, a0: Optional[QWidget], a1: QPointF) -> QPointF:
+  def mapTo(self, parent: Optional[QWidget], pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapTo(const QWidget *a0, const QPointF &a1)
     const'.
@@ -1361,11 +1363,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1378,14 +1380,14 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapTo(const QWidget *a0, const QPointF &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget5mapToEPKS_RK7QPointF',
-        self._addressOf(a0), self._valueOf(a1, 'QPointF'),
+        self._addressOf(parent), self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(THIS, QPoint)
   @overload(NoneType, QPoint)
-  def mapTo(self, a0: Optional[QWidget], a1: QPoint) -> QPoint:
+  def mapTo(self, parent: Optional[QWidget], pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapTo(const QWidget *a0, const QPoint &a1)
     const'.
@@ -1395,11 +1397,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1412,14 +1414,14 @@ class QWidget(QObject, QPaintDevice):
     #  QPoint QWidget::mapTo(const QWidget *a0, const QPoint &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget5mapToEPKS_RK6QPoint',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(parent), self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
   @overload(THIS, QPointF)
   @overload(NoneType, QPointF)
-  def mapFrom(self, a0: Optional[QWidget], a1: QPointF) -> QPointF:
+  def mapFrom(self, parent: Optional[QWidget], pos: QPointF) -> QPointF:
     """
     Calls Qt's 'QPointF QWidget::mapFrom(const QWidget *a0, const QPointF
     &a1) const'.
@@ -1429,11 +1431,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPointF
+    pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
@@ -1446,14 +1448,14 @@ class QWidget(QObject, QPaintDevice):
     #  QPointF QWidget::mapFrom(const QWidget *a0, const QPointF &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget7mapFromEPKS_RK7QPointF',
-        self._addressOf(a0), self._valueOf(a1, 'QPointF'),
+        self._addressOf(parent), self._valueOf(pos, 'QPointF'),
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
   @overload(THIS, QPoint)
   @overload(NoneType, QPoint)
-  def mapFrom(self, a0: Optional[QWidget], a1: QPoint) -> QPoint:
+  def mapFrom(self, parent: Optional[QWidget], pos: QPoint) -> QPoint:
     """
     Calls Qt's 'QPoint QWidget::mapFrom(const QWidget *a0, const QPoint &a1)
     const'.
@@ -1463,11 +1465,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
@@ -1480,7 +1482,7 @@ class QWidget(QObject, QPaintDevice):
     #  QPoint QWidget::mapFrom(const QWidget *a0, const QPoint &a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QWidget7mapFromEPKS_RK6QPoint',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(parent), self._valueOf(pos),
     )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
@@ -2111,7 +2113,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(THIS)
   @overload(NoneType)
-  def isVisibleTo(self, a0: Optional[QWidget]) -> bool:
+  def isVisibleTo(self, ancestor: Optional[QWidget]) -> bool:
     """
     Calls Qt's 'bool QWidget::isVisibleTo(const QWidget *a0) const'.
 
@@ -2120,13 +2122,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    ancestor : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QWidget::isVisibleTo(const QWidget *a0) const
     return self.uglySide.call(
-        'ritual_ZNK7QWidget11isVisibleToEPKS_', self._addressOf(a0),
+        'ritual_ZNK7QWidget11isVisibleToEPKS_', self._addressOf(ancestor),
     )
 
   def isHidden(self) -> bool:
@@ -2239,7 +2241,7 @@ class QWidget(QObject, QPaintDevice):
     return QSizePolicy._cuteOwning(address)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, w: int) -> int:
     """
     Calls Qt's 'int QWidget::heightForWidth(int a0) const'.
 
@@ -2248,14 +2250,14 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    w : int
       Passed on as it is.
     """
     #  int QWidget::heightForWidth(int a0) const
     ritual = 'ritual_ZNK7QWidget14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QWidget14heightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, w)
 
   def hasHeightForWidth(self) -> bool:
     """
@@ -2552,7 +2554,7 @@ class QWidget(QObject, QPaintDevice):
     return QWidget._cuteAt(address)
 
   @overload(Qt.WidgetAttribute)
-  def testAttribute(self, a0: Qt.WidgetAttribute) -> bool:
+  def testAttribute(self, attribute: Qt.WidgetAttribute) -> bool:
     """
     Calls Qt's 'bool QWidget::testAttribute(Qt::WidgetAttribute a0) const'.
 
@@ -2561,12 +2563,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Qt.WidgetAttribute
+    attribute : Qt.WidgetAttribute
       Passed on as its number.
     """
     #  bool QWidget::testAttribute(Qt::WidgetAttribute a0) const
     return self.uglySide.call(
-        'ritual_ZNK7QWidget13testAttributeEN2Qt15WidgetAttributeE', a0.value,
+        'ritual_ZNK7QWidget13testAttributeEN2Qt15WidgetAttributeE',
+        attribute.value,
     )
 
   def paintEngine(self) -> Optional[QPaintEngine]:
@@ -2674,7 +2677,7 @@ class QWidget(QObject, QPaintDevice):
     return QScreen._cuteAt(address)
 
   @overload(QPaintDevice.PaintDeviceMetric)
-  def metric(self, a0: QPaintDevice.PaintDeviceMetric) -> int:
+  def metric(self, m: QPaintDevice.PaintDeviceMetric) -> int:
     """
     Calls Qt's 'int QWidget::metric(PaintDeviceMetric a0) const'.
 
@@ -2683,7 +2686,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPaintDevice.PaintDeviceMetric
+    m : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
     #  int QWidget::metric(PaintDeviceMetric a0) const
@@ -2692,7 +2695,7 @@ class QWidget(QObject, QPaintDevice):
       ritual = (
           'ritual_own_ZNK7QWidget6metricEN12QPaintDevice17PaintDeviceMetric'
           'E')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, m.value)
 
   @overload(QPoint)
   @overload(NoneType)
@@ -2745,7 +2748,7 @@ class QWidget(QObject, QPaintDevice):
     return QPainter._cuteAt(address)
 
   @overload(Qt.InputMethodQuery)
-  def inputMethodQuery(self, a0: Qt.InputMethodQuery) -> QVariant:
+  def inputMethodQuery(self, query: Qt.InputMethodQuery) -> QVariant:
     """
     Calls Qt's 'QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0)
     const'.
@@ -2755,7 +2758,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Qt.InputMethodQuery
+    query : Qt.InputMethodQuery
       Passed on as its number.
 
     Returns
@@ -2769,7 +2772,7 @@ class QWidget(QObject, QPaintDevice):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE')
-    address = self.uglySide.call(ritual, a0.value)
+    address = self.uglySide.call(ritual, query.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -2791,7 +2794,7 @@ class QWidget(QObject, QPaintDevice):
     ))
 
   @overload(Qt.WidgetAttribute)
-  def testAttribute_helper(self, a0: Qt.WidgetAttribute) -> bool:
+  def testAttribute_helper(self, attribute: Qt.WidgetAttribute) -> bool:
     """
     Calls Qt's 'bool QWidget::testAttribute_helper(Qt::WidgetAttribute a0)
     const'.
@@ -2801,13 +2804,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Qt.WidgetAttribute
+    attribute : Qt.WidgetAttribute
       Passed on as its number.
     """
     #  bool QWidget::testAttribute_helper(Qt::WidgetAttribute a0) const
     return self.uglySide.call(
         'ritual_ZNK7QWidget20testAttribute_helperEN2Qt15WidgetAttributeE',
-        a0.value,
+        attribute.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2816,7 +2819,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(QStyle)
   @overload(NoneType)
-  def setStyle(self, a0: Optional[QStyle]) -> None:
+  def setStyle(self, style: Optional[QStyle]) -> None:
     """
     Calls Qt's 'void QWidget::setStyle(QStyle *a0)'.
 
@@ -2825,13 +2828,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QStyle]
+    style : Optional[QStyle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::setStyle(QStyle *a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget8setStyleEP6QStyle', self._addressOf(a0),
+        'ritual_ZN7QWidget8setStyleEP6QStyle', self._addressOf(style),
     )
 
   @overload(Qt.WindowModality)
@@ -2855,7 +2858,7 @@ class QWidget(QObject, QPaintDevice):
     )
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, enable: bool) -> None:
     """
     Calls Qt's 'void QWidget::setEnabled(bool a0)'.
 
@@ -2864,14 +2867,14 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QWidget::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN7QWidget10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN7QWidget10setEnabledEb', enable)
 
   @overload(bool)
-  def setDisabled(self, a0: bool) -> None:
+  def setDisabled(self, disable: bool) -> None:
     """
     Calls Qt's 'void QWidget::setDisabled(bool a0)'.
 
@@ -2880,14 +2883,14 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : bool
+    disable : bool
       Passed on as it is.
     """
     #  void QWidget::setDisabled(bool a0)
-    self.uglySide.call('ritual_ZN7QWidget11setDisabledEb', a0)
+    self.uglySide.call('ritual_ZN7QWidget11setDisabledEb', disable)
 
   @overload(bool)
-  def setWindowModified(self, a0: bool) -> None:
+  def setWindowModified(self, mod: bool) -> None:
     """
     Calls Qt's 'void QWidget::setWindowModified(bool a0)'.
 
@@ -2896,11 +2899,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : bool
+    mod : bool
       Passed on as it is.
     """
     #  void QWidget::setWindowModified(bool a0)
-    self.uglySide.call('ritual_ZN7QWidget17setWindowModifiedEb', a0)
+    self.uglySide.call('ritual_ZN7QWidget17setWindowModifiedEb', mod)
 
   @overload(QSize)
   def setMinimumSize(self, a0: QSize) -> None:
@@ -3115,7 +3118,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget11setBaseSizeEii', basew, baseh)
 
   @overload(QSize)
-  def setFixedSize(self, a0: QSize) -> None:
+  def setFixedSize(self, s: QSize) -> None:
     """
     Calls Qt's 'void QWidget::setFixedSize(const QSize &a0)'.
 
@@ -3124,12 +3127,12 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QSize
+    s : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QWidget::setFixedSize(const QSize &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget12setFixedSizeERK5QSize', self._valueOf(a0),
+        'ritual_ZN7QWidget12setFixedSizeERK5QSize', self._valueOf(s),
     )
 
   @overload(int, int)
@@ -3184,7 +3187,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget14setFixedHeightEi', h)
 
   @overload(QPalette)
-  def setPalette(self, a0: QPalette) -> None:
+  def setPalette(self, palette: QPalette) -> None:
     """
     Calls Qt's 'void QWidget::setPalette(const QPalette &a0)'.
 
@@ -3193,17 +3196,17 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPalette
+    palette : QPalette
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own.
     """
     #  void QWidget::setPalette(const QPalette &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget10setPaletteERK8QPalette', self._valueOf(a0),
+        'ritual_ZN7QWidget10setPaletteERK8QPalette', self._valueOf(palette),
     )
 
   @overload(QPalette.ColorRole)
-  def setBackgroundRole(self, a0: QPalette.ColorRole) -> None:
+  def setBackgroundRole(self, role: QPalette.ColorRole) -> None:
     """
     Calls Qt's 'void QWidget::setBackgroundRole(QPalette::ColorRole a0)'.
 
@@ -3212,17 +3215,17 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPalette.ColorRole
+    role : QPalette.ColorRole
       Passed on as its number.
     """
     #  void QWidget::setBackgroundRole(QPalette::ColorRole a0)
     self.uglySide.call(
         'ritual_ZN7QWidget17setBackgroundRoleEN8QPalette9ColorRoleE',
-        a0.value,
+        role.value,
     )
 
   @overload(QPalette.ColorRole)
-  def setForegroundRole(self, a0: QPalette.ColorRole) -> None:
+  def setForegroundRole(self, role: QPalette.ColorRole) -> None:
     """
     Calls Qt's 'void QWidget::setForegroundRole(QPalette::ColorRole a0)'.
 
@@ -3231,17 +3234,17 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPalette.ColorRole
+    role : QPalette.ColorRole
       Passed on as its number.
     """
     #  void QWidget::setForegroundRole(QPalette::ColorRole a0)
     self.uglySide.call(
         'ritual_ZN7QWidget17setForegroundRoleEN8QPalette9ColorRoleE',
-        a0.value,
+        role.value,
     )
 
   @overload(QFont)
-  def setFont(self, a0: QFont) -> None:
+  def setFont(self, font: QFont) -> None:
     """
     Calls Qt's 'void QWidget::setFont(const QFont &a0)'.
 
@@ -3250,16 +3253,16 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QFont
+    font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QWidget::setFont(const QFont &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget7setFontERK5QFont', self._valueOf(a0),
+        'ritual_ZN7QWidget7setFontERK5QFont', self._valueOf(font),
     )
 
   @overload(QCursor)
-  def setCursor(self, a0: QCursor) -> None:
+  def setCursor(self, cursor: QCursor) -> None:
     """
     Calls Qt's 'void QWidget::setCursor(const QCursor &a0)'.
 
@@ -3268,13 +3271,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QCursor
+    cursor : QCursor
       Passed on as a value: Qt reads the C++ QCursor, which stays Python's
       own.
     """
     #  void QWidget::setCursor(const QCursor &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget9setCursorERK7QCursor', self._valueOf(a0),
+        'ritual_ZN7QWidget9setCursorERK7QCursor', self._valueOf(cursor),
     )
 
   @overload(bool)
@@ -3369,7 +3372,7 @@ class QWidget(QObject, QPaintDevice):
     )
 
   @overload(str)
-  def setWindowTitle(self, a0: str) -> None:
+  def setWindowTitle(self, title: str) -> None:
     """
     Calls Qt's 'void QWidget::setWindowTitle(const QString &a0)'.
 
@@ -3378,11 +3381,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    title : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setWindowTitle(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget14setWindowTitleERK7QString', a0)
+    self.uglySide.call('ritual_ZN7QWidget14setWindowTitleERK7QString', title)
 
   @overload(str)
   def setStyleSheet(self, styleSheet: str) -> None:
@@ -3421,7 +3424,7 @@ class QWidget(QObject, QPaintDevice):
     )
 
   @overload(str)
-  def setWindowIconText(self, a0: str) -> None:
+  def setWindowIconText(self, iconText: str) -> None:
     """
     Calls Qt's 'void QWidget::setWindowIconText(const QString &a0)'.
 
@@ -3430,14 +3433,16 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    iconText : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setWindowIconText(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget17setWindowIconTextERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN7QWidget17setWindowIconTextERK7QString', iconText,
+    )
 
   @overload(str)
-  def setWindowRole(self, a0: str) -> None:
+  def setWindowRole(self, role: str) -> None:
     """
     Calls Qt's 'void QWidget::setWindowRole(const QString &a0)'.
 
@@ -3446,11 +3451,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    role : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setWindowRole(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget13setWindowRoleERK7QString', a0)
+    self.uglySide.call('ritual_ZN7QWidget13setWindowRoleERK7QString', role)
 
   @overload(str)
   def setWindowFilePath(self, filePath: str) -> None:
@@ -3487,7 +3492,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget16setWindowOpacityEd', level)
 
   @overload(str)
-  def setToolTip(self, a0: str) -> None:
+  def setToolTip(self, s: str) -> None:
     """
     Calls Qt's 'void QWidget::setToolTip(const QString &a0)'.
 
@@ -3496,11 +3501,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setToolTip(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget10setToolTipERK7QString', a0)
+    self.uglySide.call('ritual_ZN7QWidget10setToolTipERK7QString', s)
 
   @overload(int)
   def setToolTipDuration(self, msec: int) -> None:
@@ -3519,7 +3524,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget18setToolTipDurationEi', msec)
 
   @overload(str)
-  def setStatusTip(self, a0: str) -> None:
+  def setStatusTip(self, s: str) -> None:
     """
     Calls Qt's 'void QWidget::setStatusTip(const QString &a0)'.
 
@@ -3528,14 +3533,14 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setStatusTip(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget12setStatusTipERK7QString', a0)
+    self.uglySide.call('ritual_ZN7QWidget12setStatusTipERK7QString', s)
 
   @overload(str)
-  def setWhatsThis(self, a0: str) -> None:
+  def setWhatsThis(self, s: str) -> None:
     """
     Calls Qt's 'void QWidget::setWhatsThis(const QString &a0)'.
 
@@ -3544,11 +3549,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidget::setWhatsThis(const QString &a0)
-    self.uglySide.call('ritual_ZN7QWidget12setWhatsThisERK7QString', a0)
+    self.uglySide.call('ritual_ZN7QWidget12setWhatsThisERK7QString', s)
 
   @overload(str)
   def setAccessibleName(self, name: str) -> None:
@@ -3696,7 +3701,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(THIS)
   @overload(NoneType)
-  def setFocusProxy(self, a0: Optional[QWidget]) -> None:
+  def setFocusProxy(self, w: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QWidget::setFocusProxy(QWidget *a0)'.
 
@@ -3705,13 +3710,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::setFocusProxy(QWidget *a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget13setFocusProxyEPS_', self._addressOf(a0),
+        'ritual_ZN7QWidget13setFocusProxyEPS_', self._addressOf(w),
     )
 
   @overload(Qt.ContextMenuPolicy)
@@ -3855,7 +3860,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget11setGeometryEiiii', x, y, w, h)
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, r: QRect) -> None:
     """
     Calls Qt's 'void QWidget::setGeometry(const QRect &a0)'.
 
@@ -3864,12 +3869,12 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWidget::setGeometry(const QRect &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget11setGeometryERK5QRect', self._valueOf(a0),
+        'ritual_ZN7QWidget11setGeometryERK5QRect', self._valueOf(r),
     )
 
   @overload(Qt.WindowStates)
@@ -3892,7 +3897,7 @@ class QWidget(QObject, QPaintDevice):
     )
 
   @overload(QSizePolicy)
-  def setSizePolicy(self, a0: QSizePolicy) -> None:
+  def setSizePolicy(self, policy: QSizePolicy) -> None:
     """
     Calls Qt's 'void QWidget::setSizePolicy(QSizePolicy a0)'.
 
@@ -3901,13 +3906,14 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QSizePolicy
+    policy : QSizePolicy
       Passed on as a value: Qt reads the C++ QSizePolicy, which stays
       Python's own.
     """
     #  void QWidget::setSizePolicy(QSizePolicy a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget13setSizePolicyE11QSizePolicy', self._valueOf(a0),
+        'ritual_ZN7QWidget13setSizePolicyE11QSizePolicy',
+        self._valueOf(policy),
     )
 
   @overload(QSizePolicy.Policy, QSizePolicy.Policy)
@@ -3996,7 +4002,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(QLayout)
   @overload(NoneType)
-  def setLayout(self, a0: Optional[QLayout]) -> None:
+  def setLayout(self, l: Optional[QLayout]) -> None:
     """
     Calls Qt's 'void QWidget::setLayout(QLayout *a0)'.
 
@@ -4005,13 +4011,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QLayout]
+    l : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::setLayout(QLayout *a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget9setLayoutEP7QLayout', self._addressOf(a0),
+        'ritual_ZN7QWidget9setLayoutEP7QLayout', self._addressOf(l),
     )
 
   @overload(THIS)
@@ -4095,7 +4101,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(Qt.WindowType)
   @overload(Qt.WindowType, bool)
-  def setWindowFlag(self, a0: Qt.WindowType, on: bool = True) -> None:
+  def setWindowFlag(self, flag: Qt.WindowType, on: bool = True) -> None:
     """
     Calls Qt's 'void QWidget::setWindowFlag(Qt::WindowType a0, bool on)'.
 
@@ -4104,7 +4110,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Qt.WindowType
+    flag : Qt.WindowType
       Passed on as its number.
 
     on : bool
@@ -4112,12 +4118,17 @@ class QWidget(QObject, QPaintDevice):
     """
     #  void QWidget::setWindowFlag(Qt::WindowType a0, bool on)
     self.uglySide.call(
-        'ritual_ZN7QWidget13setWindowFlagEN2Qt10WindowTypeEb', a0.value, on,
+        'ritual_ZN7QWidget13setWindowFlagEN2Qt10WindowTypeEb',
+        flag.value, on,
     )
 
   @overload(Qt.WidgetAttribute)
   @overload(Qt.WidgetAttribute, bool)
-  def setAttribute(self, a0: Qt.WidgetAttribute, on: bool = True) -> None:
+  def setAttribute(
+      self,
+      attribute: Qt.WidgetAttribute,
+      on: bool = True,
+  ) -> None:
     """
     Calls Qt's 'void QWidget::setAttribute(Qt::WidgetAttribute a0, bool on)'.
 
@@ -4126,7 +4137,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Qt.WidgetAttribute
+    attribute : Qt.WidgetAttribute
       Passed on as its number.
 
     on : bool
@@ -4135,7 +4146,7 @@ class QWidget(QObject, QPaintDevice):
     #  void QWidget::setAttribute(Qt::WidgetAttribute a0, bool on)
     self.uglySide.call(
         'ritual_ZN7QWidget12setAttributeEN2Qt15WidgetAttributeEb',
-        a0.value, on,
+        attribute.value, on,
     )
 
   @overload(bool)
@@ -4156,7 +4167,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(QScreen)
   @overload(NoneType)
-  def setScreen(self, a0: Optional[QScreen]) -> None:
+  def setScreen(self, screen: Optional[QScreen]) -> None:
     """
     Calls Qt's 'void QWidget::setScreen(QScreen *a0)'.
 
@@ -4165,13 +4176,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QScreen]
+    screen : Optional[QScreen]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::setScreen(QScreen *a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget9setScreenEP7QScreen', self._addressOf(a0),
+        'ritual_ZN7QWidget9setScreenEP7QScreen', self._addressOf(screen),
     )
 
   @overload(Qt.InputMethodHints)
@@ -4259,6 +4270,41 @@ class QWidget(QObject, QPaintDevice):
     self._noteCreation(QWidget, lambda: Rituals.call(
         'ritual_ZN7QWidgetC1EPS_6QFlagsIN2Qt10WindowTypeEE',
         self._addressOf(parent), f.value,
+    ))
+
+  @overload(QWidgetPrivate, THIS, Qt.WindowFlags)
+  @overload(QWidgetPrivate, NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      d: QWidgetPrivate,
+      parent: Optional[QWidget],
+      f: Qt.WindowFlags,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QWidget::QWidget(QWidgetPrivate &d,
+    QWidget *parent, Qt::WindowFlags f)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidget.html#QWidget
+
+    Parameters
+    ----------
+
+    d : QWidgetPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Qt.WindowFlags
+      Passed on as its number.
+    """
+    #  QWidget::QWidget(QWidgetPrivate &d, QWidget *parent, Qt::WindowFlags
+    #      f)
+    self._noteCreation(QWidget, lambda: Rituals.call(
+        'ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(d), self._addressOf(parent), f.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4564,7 +4610,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget9grabMouseEv')
 
   @overload(QCursor)
-  def grabMouse(self, a0: QCursor) -> None:
+  def grabMouse(self, cursor: QCursor) -> None:
     """
     Calls Qt's 'void QWidget::grabMouse(const QCursor &a0)'.
 
@@ -4573,13 +4619,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QCursor
+    cursor : QCursor
       Passed on as a value: Qt reads the C++ QCursor, which stays Python's
       own.
     """
     #  void QWidget::grabMouse(const QCursor &a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget9grabMouseERK7QCursor', self._valueOf(a0),
+        'ritual_ZN7QWidget9grabMouseERK7QCursor', self._valueOf(cursor),
     )
 
   def releaseMouse(self) -> None:
@@ -4884,7 +4930,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(THIS)
   @overload(NoneType)
-  def stackUnder(self, a0: Optional[QWidget]) -> None:
+  def stackUnder(self, w: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QWidget::stackUnder(QWidget *a0)'.
 
@@ -4893,13 +4939,13 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QWidget::stackUnder(QWidget *a0)
     self.uglySide.call(
-        'ritual_ZN7QWidget10stackUnderEPS_', self._addressOf(a0),
+        'ritual_ZN7QWidget10stackUnderEPS_', self._addressOf(w),
     )
 
   @overload(int, int)
@@ -4922,7 +4968,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget4moveEii', x, y)
 
   @overload(QPoint)
-  def move(self, a0: QPoint) -> None:
+  def move(self, p: QPoint) -> None:
     """
     Calls Qt's 'void QWidget::move(const QPoint &a0)'.
 
@@ -4931,12 +4977,12 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QPoint
+    p : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
     #  void QWidget::move(const QPoint &a0)
-    self.uglySide.call('ritual_ZN7QWidget4moveERK6QPoint', self._valueOf(a0))
+    self.uglySide.call('ritual_ZN7QWidget4moveERK6QPoint', self._valueOf(p))
 
   @overload(int, int)
   def resize(self, w: int, h: int) -> None:
@@ -4958,7 +5004,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget6resizeEii', w, h)
 
   @overload(QSize)
-  def resize(self, a0: QSize) -> None:
+  def resize(self, s: QSize) -> None:
     """
     Calls Qt's 'void QWidget::resize(const QSize &a0)'.
 
@@ -4967,13 +5013,11 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : QSize
+    s : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QWidget::resize(const QSize &a0)
-    self.uglySide.call(
-        'ritual_ZN7QWidget6resizeERK5QSize', self._valueOf(a0),
-    )
+    self.uglySide.call('ritual_ZN7QWidget6resizeERK5QSize', self._valueOf(s))
 
   @overload(QByteArray)
   def restoreGeometry(self, geometry: QByteArray) -> bool:
@@ -5052,7 +5096,7 @@ class QWidget(QObject, QPaintDevice):
     self.uglySide.call('ritual_ZN7QWidget6scrollEii', dx, dy)
 
   @overload(int, int, QRect)
-  def scroll(self, dx: int, dy: int, a2: QRect) -> None:
+  def scroll(self, dx: int, dy: int, r: QRect) -> None:
     """
     Calls Qt's 'void QWidget::scroll(int dx, int dy, const QRect &a2)'.
 
@@ -5067,12 +5111,12 @@ class QWidget(QObject, QPaintDevice):
     dy : int
       Passed on as it is.
 
-    a2 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWidget::scroll(int dx, int dy, const QRect &a2)
     self.uglySide.call(
-        'ritual_ZN7QWidget6scrollEiiRK5QRect', dx, dy, self._valueOf(a2),
+        'ritual_ZN7QWidget6scrollEiiRK5QRect', dx, dy, self._valueOf(r),
     )
 
   @overload(QAction)
@@ -6219,7 +6263,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, event: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QWidget::changeEvent(QEvent *a0)'.
 
@@ -6228,7 +6272,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -6236,7 +6280,7 @@ class QWidget(QObject, QPaintDevice):
     ritual = 'ritual_ZN7QWidget11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWidget11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPainter)
   @overload(NoneType)
@@ -6261,7 +6305,7 @@ class QWidget(QObject, QPaintDevice):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QWidget::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -6270,7 +6314,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    event : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -6278,7 +6322,7 @@ class QWidget(QObject, QPaintDevice):
     ritual = 'ritual_ZN7QWidget16inputMethodEventEP17QInputMethodEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWidget16inputMethodEventEP17QInputMethodEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload()
   @overload(Qt.InputMethodQuery)
@@ -6310,7 +6354,7 @@ class QWidget(QObject, QPaintDevice):
   @overload(int, bool, bool)
   def create(
       self,
-      a0: int = 0,
+      window: int = 0,
       initializeWindow: bool = True,
       destroyOldWindow: bool = True,
   ) -> None:
@@ -6323,7 +6367,7 @@ class QWidget(QObject, QPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    window : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
     initializeWindow : bool
@@ -6336,7 +6380,7 @@ class QWidget(QObject, QPaintDevice):
     #      destroyOldWindow)
     self.uglySide.call(
         'ritual_ZN7QWidget6createEybb',
-        a0, initializeWindow, destroyOldWindow,
+        window, initializeWindow, destroyOldWindow,
     )
 
   @overload()

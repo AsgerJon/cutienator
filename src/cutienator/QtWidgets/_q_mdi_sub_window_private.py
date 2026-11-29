@@ -607,7 +607,11 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
 
   @overload(WindowStateAction)
   @overload(WindowStateAction, bool)
-  def setEnabled(self, a0: WindowStateAction, enable: bool = True) -> None:
+  def setEnabled(
+      self,
+      action: WindowStateAction,
+      enable: bool = True,
+  ) -> None:
     """
     Calls Qt's 'void QMdiSubWindowPrivate::setEnabled(WindowStateAction a0,
     bool enable)'.
@@ -618,7 +622,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : WindowStateAction
+    action : WindowStateAction
       Passed on as its number.
 
     enable : bool
@@ -629,7 +633,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     self.uglySide.call(
         'ritual_ZN20QMdiSubWindowPrivate10setEnabledENS_17WindowStateAction'
         'Eb',
-        a0.value, enable,
+        action.value, enable,
     )
 
   @overload()
@@ -945,7 +949,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   @overload(WindowStateAction, str, NoneType)
   def addToSystemMenu(
       self,
-      a0: WindowStateAction,
+      action: WindowStateAction,
       text: str,
       slot: Optional[str],
   ) -> None:
@@ -959,7 +963,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : WindowStateAction
+    action : WindowStateAction
       Passed on as its number.
 
     text : str
@@ -973,7 +977,7 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     self.uglySide.call(
         'ritual_ZN20QMdiSubWindowPrivate15addToSystemMenuENS_17WindowStateA'
         'ctionERK7QStringPKc',
-        a0.value, text, self._bytesOf(slot),
+        action.value, text, self._bytesOf(slot),
     )
 
   def originalWindowTitle(self) -> str:

@@ -53,8 +53,8 @@ class LoadProxyDeviceJob(Qt3DCore.QAspectJob):
     destructor: Python never removes a C++
     Qt3DInput::Input::LoadProxyDeviceJob.
   - Qt's 'void Qt3DInput::Input::LoadProxyDeviceJob::setProxiesToLoad(const
-    QList<Qt3DCore::QNodeId> &proxies)': takes a type Python has no way to
-    hand over yet.
+    QList<Qt3DCore::QNodeId> &proxies)': names 'QList<Qt3DCore::QNodeId>',
+    which has no cute class yet.
   - Qt's 'QList<Qt3DCore::QNodeId>
     Qt3DInput::Input::LoadProxyDeviceJob::proxies() const': gives a type
     Python has no way to take yet.
@@ -233,12 +233,12 @@ class LoadProxyDeviceJob(Qt3DCore.QAspectJob):
   def setProxiesToLoad(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::Input::LoadProxyDeviceJob::setProxiesToLoad(const
-    QList<Qt3DCore::QNodeId> &proxies)': takes a type Python has no way to
-    hand over yet.
+    QList<Qt3DCore::QNodeId> &proxies)': names 'QList<Qt3DCore::QNodeId>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.Input.LoadProxyDeviceJob.setProxiesToLoad' has no cute "
         "function yet. Qt's 'void "
         "Qt3DInput::Input::LoadProxyDeviceJob::setProxiesToLoad(const "
-        "QList<Qt3DCore::QNodeId> &proxies)': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<Qt3DCore::QNodeId> &proxies)': names "
+        "'QList<Qt3DCore::QNodeId>', which has no cute class yet.")

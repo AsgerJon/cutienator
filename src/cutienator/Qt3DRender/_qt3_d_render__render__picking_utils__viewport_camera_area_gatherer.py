@@ -61,8 +61,9 @@ class ViewportCameraAreaGatherer(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool
     Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer::isUnique(
     const std::vector<ViewportCameraAreaDetails> &vcaList, const
-    ViewportCameraAreaDetails &vca) const': takes a type Python has no way to
-    hand over yet.
+    ViewportCameraAreaDetails &vca) const': names
+    'std::vector<Qt3DRender::Render::PickingUtils::
+    ViewportCameraAreaDetails>', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer::
     ~ViewportCameraAreaGatherer()': the destructor: Python removes its C++
     Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer by it, and
@@ -100,6 +101,16 @@ class ViewportCameraAreaGatherer(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer'
+
+  #  What C++ makes a
+  #  Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer of,
+  #  unasked, where a
+  #  Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QNodeId',)
 
   #  Qt's '~Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer()'.
   #  Naming it makes this a value class: Python owns every C++
@@ -271,13 +282,15 @@ class ViewportCameraAreaGatherer(CuteMixin, metaclass=MetaCute):
     Qt's 'bool
     Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer::isUnique(
     const std::vector<ViewportCameraAreaDetails> &vcaList, const
-    ViewportCameraAreaDetails &vca) const': takes a type Python has no way to
-    hand over yet.
+    ViewportCameraAreaDetails &vca) const': names
+    'std::vector<Qt3DRender::Render::PickingUtils::
+    ViewportCameraAreaDetails>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickingUtils.ViewportCameraAreaGatherer.isUnique"
         "' has no cute function yet. Qt's 'bool "
         "Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer::isUni"
         "que(const std::vector<ViewportCameraAreaDetails> &vcaList, const "
-        "ViewportCameraAreaDetails &vca) const': takes a type Python has no "
-        "way to hand over yet.")
+        "ViewportCameraAreaDetails &vca) const': names "
+        "'std::vector<Qt3DRender::Render::PickingUtils::ViewportCameraAreaDe"
+        "tails>', which has no cute class yet.")

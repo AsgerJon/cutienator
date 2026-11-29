@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QAbstractVideoBuffer, QVideoFrame, QVideoFrameTexturesHandles
 
@@ -24,6 +25,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtGui import QMatrix4x4, QRhi
   from . import QVideoFrameFormat
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhi = WAIT['QRhi']
 
 
 class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
@@ -41,9 +47,9 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
   -----------
 
   Every function of Qt's QHwVideoBuffer that has a ritual and that Python can
-  call so far, 5 names in all: 'handleType', 'associatedCurrentThreadRhi',
-  'format', 'externalTextureMatrix', 'isDmaBuf'. It can be made from Python,
-  in 1 way; see '__init__'.
+  call so far, 6 names in all: 'handleType', 'associatedCurrentThreadRhi',
+  'format', 'externalTextureMatrix', 'initTextureConverter', 'isDmaBuf'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +57,8 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
   - Qt's 'QHwVideoBuffer::~QHwVideoBuffer()': the destructor: Python never
     removes a C++ QHwVideoBuffer.
   - Qt's 'QVideoFrameTexturesUPtr QHwVideoBuffer::mapTextures(QRhi &a0,
-    QVideoFrameTexturesUPtr &a1)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QHwVideoBuffer::initTextureConverter(QRhi &a0)': takes a type
-    Python has no way to hand over yet.
+    QVideoFrameTexturesUPtr &a1)': names 'QVideoFrameTexturesUPtr', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -68,8 +72,8 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
     is as in C++.
   - Python never removes the C++ QHwVideoBuffer.
   - Each name of Qt's QHwVideoBuffer that has no cute function yet,
-    'initTextureConverter', 'mapTextures', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'mapTextures', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,26 +302,36 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def initTextureConverter(*__, **_) -> Never:
+  @overload(QRhi)
+  def initTextureConverter(self, a0: QRhi) -> None:
     """
-    Qt's 'void QHwVideoBuffer::initTextureConverter(QRhi &a0)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QHwVideoBuffer::initTextureConverter(QRhi &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhwvideobuffer.html#initTextureConverter
+
+    Parameters
+    ----------
+
+    a0 : QRhi
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QHwVideoBuffer.initTextureConverter' has no cute function yet. "
-        "Qt's 'void QHwVideoBuffer::initTextureConverter(QRhi &a0)': takes "
-        "a type Python has no way to hand over yet.")
+    #  void QHwVideoBuffer::initTextureConverter(QRhi &a0)
+    self.uglySide.call(
+        'ritual_ZN14QHwVideoBuffer20initTextureConverterER4QRhi',
+        self._addressOf(a0),
+    )
 
   @staticmethod
   def mapTextures(*__, **_) -> Never:
     """
     Qt's 'QVideoFrameTexturesUPtr QHwVideoBuffer::mapTextures(QRhi &a0,
-    QVideoFrameTexturesUPtr &a1)': takes a type Python has no way to hand
-    over yet.
+    QVideoFrameTexturesUPtr &a1)': names 'QVideoFrameTexturesUPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QHwVideoBuffer.mapTextures' has no cute function yet. Qt's "
         "'QVideoFrameTexturesUPtr QHwVideoBuffer::mapTextures(QRhi &a0, "
-        "QVideoFrameTexturesUPtr &a1)': takes a type Python has no way to "
-        "hand over yet.")
+        "QVideoFrameTexturesUPtr &a1)': names 'QVideoFrameTexturesUPtr', "
+        "which has no cute class yet.")

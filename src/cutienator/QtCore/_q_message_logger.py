@@ -11,13 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QDebug
+  from . import QDebug, QLoggingCategory
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QLoggingCategory = WAIT['QLoggingCategory']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,23 +44,13 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDebug QMessageLogger::debug(const QLoggingCategory &cat) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDebug QMessageLogger::debug(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::info(const QLoggingCategory &cat) const':
     takes a type Python has no way to hand over yet.
   - Qt's 'QDebug QMessageLogger::info(CategoryFunction catFunc) const': takes
     a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::warning(const QLoggingCategory &cat) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDebug QMessageLogger::warning(CategoryFunction catFunc) const':
     takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::critical(const QLoggingCategory &cat)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QDebug QMessageLogger::critical(CategoryFunction catFunc) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QDebug QMessageLogger::fatal(const QLoggingCategory &cat) const':
     takes a type Python has no way to hand over yet.
   - Qt's 'QDebug QMessageLogger::fatal(CategoryFunction catFunc) const':
     takes a type Python has no way to hand over yet.
@@ -106,6 +101,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   def debug(self) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::debug() const'.
@@ -123,6 +119,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QLoggingCategory)
+  def debug(self, cat: QLoggingCategory) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::debug(const QLoggingCategory &cat)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#debug
+
+    Parameters
+    ----------
+
+    cat : QLoggingCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::debug(const QLoggingCategory &cat) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger5debugERK16QLoggingCategory',
+        self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload()
   def info(self) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::info() const'.
@@ -140,6 +166,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QLoggingCategory)
+  def info(self, cat: QLoggingCategory) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::info(const QLoggingCategory &cat)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#info
+
+    Parameters
+    ----------
+
+    cat : QLoggingCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::info(const QLoggingCategory &cat) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger4infoERK16QLoggingCategory',
+        self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload()
   def warning(self) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::warning() const'.
@@ -157,6 +213,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QLoggingCategory)
+  def warning(self, cat: QLoggingCategory) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::warning(const QLoggingCategory &cat)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#warning
+
+    Parameters
+    ----------
+
+    cat : QLoggingCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::warning(const QLoggingCategory &cat) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger7warningERK16QLoggingCategory',
+        self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload()
   def critical(self) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::critical() const'.
@@ -174,6 +260,36 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QLoggingCategory)
+  def critical(self, cat: QLoggingCategory) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::critical(const QLoggingCategory &cat)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#critical
+
+    Parameters
+    ----------
+
+    cat : QLoggingCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::critical(const QLoggingCategory &cat) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger8criticalERK16QLoggingCategory',
+        self._addressOf(cat),
+    )
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload()
   def fatal(self) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::fatal() const'.
@@ -188,6 +304,35 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QMessageLogger::fatal() const
     address = self.uglySide.call('ritual_ZNK14QMessageLogger5fatalEv')
+    from . import QDebug
+    return QDebug._cuteOwning(address)
+
+  @overload(QLoggingCategory)
+  def fatal(self, cat: QLoggingCategory) -> QDebug:
+    """
+    Calls Qt's 'QDebug QMessageLogger::fatal(const QLoggingCategory &cat)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmessagelogger.html#fatal
+
+    Parameters
+    ----------
+
+    cat : QLoggingCategory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDebug
+      A new cute QDebug around the copy Qt gave back. Python owns it.
+    """
+    #  QDebug QMessageLogger::fatal(const QLoggingCategory &cat) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QMessageLogger5fatalERK16QLoggingCategory',
+        self._addressOf(cat),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 

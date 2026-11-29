@@ -89,8 +89,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
     QSGDefaultRenderContext::getDepthStencilBuffer(const QSize &size, int
     sampleCount)': gives a type Python has no way to take yet.
   - Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
-    QSharedPointer<QSGDepthStencilBuffer> &ds)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QSGDepthStencilBuffer> &ds)': names
+    'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -278,6 +278,12 @@ class QSGDefaultRenderContext(QSGRenderContext):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDefaultRenderContext'
+
+  #  What C++ makes a QSGDefaultRenderContext of, unasked, where a
+  #  QSGDefaultRenderContext is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSGDefaultRenderContext is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGContext',)
 
   #  A C++ QSGDefaultRenderContext Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1036,15 +1042,16 @@ class QSGDefaultRenderContext(QSGRenderContext):
   def addDepthStencilBuffer(*__, **_) -> Never:
     """
     Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
-    QSharedPointer<QSGDepthStencilBuffer> &ds)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QSGDepthStencilBuffer> &ds)': names
+    'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSGDefaultRenderContext.addDepthStencilBuffer' has no cute "
         "function yet. Qt's 'void "
         "QSGDefaultRenderContext::addDepthStencilBuffer(const "
-        "QSharedPointer<QSGDepthStencilBuffer> &ds)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QSGDepthStencilBuffer> &ds)': names "
+        "'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def getDepthStencilBuffer(*__, **_) -> Never:

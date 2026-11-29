@@ -143,6 +143,13 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickSaturationLightnessPickerCanvas'
 
+  #  What C++ makes a QQuickSaturationLightnessPickerCanvas of, unasked,
+  #  where a QQuickSaturationLightnessPickerCanvas is taken: the one argument
+  #  of each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a QQuickSaturationLightnessPickerCanvas is taken makes one
+  #  of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables

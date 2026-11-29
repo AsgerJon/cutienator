@@ -133,6 +133,13 @@ class QScxmlStateMachineExtended(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachineExtended'
 
+  #  What C++ makes a QScxmlStateMachineExtended of, unasked, where a
+  #  QScxmlStateMachineExtended is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QScxmlStateMachineExtended is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

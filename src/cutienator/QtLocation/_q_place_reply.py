@@ -366,7 +366,7 @@ class QPlaceReply(QObject):
   @overload(NoneType, NoneType)
   def __init__(
       self,
-      a0: Optional[QPlaceReplyPrivate],
+      dd: Optional[QPlaceReplyPrivate],
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -379,7 +379,7 @@ class QPlaceReply(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlaceReplyPrivate]
+    dd : Optional[QPlaceReplyPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -390,7 +390,7 @@ class QPlaceReply(QObject):
     #  QPlaceReply::QPlaceReply(QPlaceReplyPrivate *a0, QObject *parent)
     self._noteCreation(QPlaceReply, lambda: Rituals.call(
         'ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

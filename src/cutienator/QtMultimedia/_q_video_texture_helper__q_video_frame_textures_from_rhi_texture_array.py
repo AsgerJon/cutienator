@@ -57,7 +57,8 @@ class QVideoFrameTexturesFromRhiTextureArray(QVideoFrameTextures):
     QVideoTextureHelper::QVideoFrameTexturesFromRhiTextureArray.
   - Qt's 'RhiTextureArray
     &QVideoTextureHelper::QVideoFrameTexturesFromRhiTextureArray::
-    textureArray()': gives a type Python has no way to take yet.
+    textureArray()': gives 'std::array<std::unique_ptr<QRhiTexture>, 3>',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -199,10 +200,12 @@ class QVideoFrameTexturesFromRhiTextureArray(QVideoFrameTextures):
     """
     Qt's 'RhiTextureArray
     &QVideoTextureHelper::QVideoFrameTexturesFromRhiTextureArray::
-    textureArray()': gives a type Python has no way to take yet.
+    textureArray()': gives 'std::array<std::unique_ptr<QRhiTexture>, 3>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVideoTextureHelper.QVideoFrameTexturesFromRhiTextureArray.texture"
         "Array' has no cute function yet. Qt's 'RhiTextureArray "
         "&QVideoTextureHelper::QVideoFrameTexturesFromRhiTextureArray::textu"
-        "reArray()': gives a type Python has no way to take yet.")
+        "reArray()': gives 'std::array<std::unique_ptr<QRhiTexture>, 3>', "
+        "which has no cute class yet.")

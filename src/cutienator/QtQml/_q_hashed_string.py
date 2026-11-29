@@ -203,6 +203,12 @@ class QHashedString(QString):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHashedString'
 
+  #  What C++ makes a QHashedString of, unasked, where a QHashedString is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QHashedString is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QHashedString()'. Naming it makes this a value class: Python owns
   #  every C++ QHashedString behind a cute one, and removes it by this
   #  ritual.

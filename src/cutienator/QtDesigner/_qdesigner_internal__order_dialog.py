@@ -202,6 +202,13 @@ class OrderDialog(QDialog):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::OrderDialog'
 
+  #  What C++ makes a qdesigner_internal::OrderDialog of, unasked, where a
+  #  qdesigner_internal::OrderDialog is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a qdesigner_internal::OrderDialog is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  A C++ qdesigner_internal::OrderDialog Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

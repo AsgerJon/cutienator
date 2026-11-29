@@ -20,12 +20,13 @@ from . import QGeoShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QVariant
+  from ..QtCore import QDataStream, QVariant
   from . import QGeoCoordinate, QGeoPathPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QVariant = WAIT['QVariant']
 
@@ -46,11 +47,12 @@ class QGeoPath(QGeoShape):
   -----------
 
   Every function of Qt's QGeoPath that has a ritual and that Python can call
-  so far, 19 names in all: 'setPath', 'path', 'clearPath', 'setVariantPath',
+  so far, 20 names in all: 'setPath', 'path', 'clearPath', 'setVariantPath',
   'variantPath', 'setWidth', 'width', 'translate', 'translated', 'length',
   'size', 'addCoordinate', 'insertCoordinate', 'replaceCoordinate',
   'coordinateAt', 'containsCoordinate', 'removeCoordinate', 'toString',
-  'd_func'. It can be made from Python, in 4 ways; see '__init__'.
+  'd_func', '__rlshift__'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +63,6 @@ class QGeoPath(QGeoShape):
     Python binds a name and has no operator for it.
   - Qt's 'const QGeoPathPrivate *QGeoPath::d_func() const': takes in Python
     what 'QGeoPathPrivate *QGeoPath::d_func()' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoPath
-    &path)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoPath &path)': an
     operator between other classes, written inside this one.
 
@@ -95,6 +95,12 @@ class QGeoPath(QGeoShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPath'
+
+  #  What C++ makes a QGeoPath of, unasked, where a QGeoPath is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QGeoPath is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QGeoShape',)
 
   #  Qt's '~QGeoPath()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoPath behind a cute one, and removes it by this ritual.
@@ -356,6 +362,45 @@ class QGeoPath(QGeoShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const QGeoPath
+    &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeopath.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoPath &path)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK8QGeoPath',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

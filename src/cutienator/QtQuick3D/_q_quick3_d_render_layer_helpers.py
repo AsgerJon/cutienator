@@ -43,8 +43,9 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
     QQuick3DViewport &view3D, const
     std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
-    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': takes a type Python
-    has no way to hand over yet.
+    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
   - Qt's 'QQuick3DRenderLayerHelpers::~QQuick3DRenderLayerHelpers()': the
     destructor: Python removes its C++ QQuick3DRenderLayerHelpers by it, and
     has no other use for it.
@@ -137,8 +138,9 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
     Qt's 'void QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const
     QQuick3DViewport &view3D, const
     std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer
-    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': takes a type Python
-    has no way to hand over yet.
+    &layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuick3DRenderLayerHelpers.updateLayerNodeHelper' has no cute "
@@ -146,5 +148,6 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
         "QQuick3DRenderLayerHelpers::updateLayerNodeHelper(const "
         "QQuick3DViewport &view3D, const "
         "std::shared_ptr<QSSGRenderContextInterface> &rci, QSSGRenderLayer "
-        "&layerNode, bool &aaIsDirty, bool &temporalIsDirty)': takes a type "
-        "Python has no way to hand over yet.")
+        "&layerNode, bool &aaIsDirty, bool &temporalIsDirty)': names "
+        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
+        "class yet.")

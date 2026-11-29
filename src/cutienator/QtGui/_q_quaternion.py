@@ -7,6 +7,7 @@ QQuaternion binding of the Qt C++
 #  QtGui/qquaternion.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QVector3D, QVector4D
 else:
@@ -45,31 +46,26 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuaternion that has a ritual and that Python can
-  call so far, 43 names in all: 'isNull', 'isIdentity', 'vector',
+  call so far, 45 names in all: 'isNull', 'isIdentity', 'vector',
   'setVector', 'x', 'y', 'z', 'scalar', 'setX', 'setY', 'setZ', 'setScalar',
   'dotProduct', 'length', 'lengthSquared', 'normalized', 'normalize',
   'inverted', 'conjugated', 'rotatedVector', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
   '__rmul__', '__mul__', '__neg__', '__truediv__', 'toVector4D',
-  'fromAxisAndAngle', 'toEulerAngles', 'fromEulerAngles', 'toAxes',
-  'fromAxes', 'getAxes', 'fromDirection', 'rotationTo', 'slerp', 'nlerp'. It
-  can be made from Python, in 5 ways; see '__init__'.
+  'getAxisAndAngle', 'fromAxisAndAngle', 'toEulerAngles', 'getEulerAngles',
+  'fromEulerAngles', 'toAxes', 'fromAxes', 'getAxes', 'fromDirection',
+  'rotationTo', 'slerp', 'nlerp'. It can be made from Python, in 5 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVariant QQuaternion::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'void QQuaternion::getAxisAndAngle(QVector3D *axis, float *angle)
-    const': takes a number to change where it is.
-  - Qt's 'void QQuaternion::getAxisAndAngle(float *x, float *y, float *z,
-    float *angle) const': takes a number to change where it is.
-  - Qt's 'void QQuaternion::getEulerAngles(float *pitch, float *yaw, float
-    *roll) const': takes a number to change where it is.
   - Qt's 'QMatrix3x3 QQuaternion::toRotationMatrix() const': gives a type
     Python has no way to take yet.
   - Qt's 'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3
-    &rot3x3)': takes a type Python has no way to hand over yet.
+    &rot3x3)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'QQuaternion::~QQuaternion()': the destructor: Python removes its
     C++ QQuaternion by it, and has no other use for it.
 
@@ -92,9 +88,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuaternion back gives a copy the ritual made for
     Python, in a new cute QQuaternion.
   - Each name of Qt's QQuaternion that has no cute function yet,
-    'eulerAngles', 'fromRotationMatrix', 'getAxisAndAngle', 'getEulerAngles',
-    'toRotationMatrix', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'eulerAngles', 'fromRotationMatrix', 'toRotationMatrix', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuaternion, each a class in here as in
@@ -1637,6 +1632,88 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  void QQuaternion::normalize()
     self.uglySide.call('ritual_ZN11QQuaternion9normalizeEv')
 
+  @overload(QVector3D)
+  @overload(NoneType)
+  def getAxisAndAngle(self, axis: Optional[QVector3D]) -> float:
+    """
+    Calls Qt's 'void QQuaternion::getAxisAndAngle(QVector3D *axis, float
+    *angle) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#getAxisAndAngle
+
+    Parameters
+    ----------
+
+    axis : Optional[QVector3D]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'angle', in that order.
+    """
+    #  void QQuaternion::getAxisAndAngle(QVector3D *axis, float *angle) const
+    angle = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK11QQuaternion15getAxisAndAngleEP9QVector3DPf',
+        self._addressOf(axis), ctypes.addressof(angle),
+    )
+    return angle.value
+
+  @overload()
+  def getAxisAndAngle(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QQuaternion::getAxisAndAngle(float *x, float *y, float
+    *z, float *angle) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#getAxisAndAngle
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'x', 'y', 'z' and 'angle', in that order.
+    """
+    #  void QQuaternion::getAxisAndAngle(float *x, float *y, float *z, float
+    #      *angle) const
+    x = ctypes.c_float()
+    y = ctypes.c_float()
+    z = ctypes.c_float()
+    angle = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK11QQuaternion15getAxisAndAngleEPfS0_S0_S0_',
+        ctypes.addressof(x), ctypes.addressof(y), ctypes.addressof(z),
+        ctypes.addressof(angle),
+    )
+    return x.value, y.value, z.value, angle.value
+
+  def getEulerAngles(self) -> Tuple[float, float, float]:
+    """
+    Calls Qt's 'void QQuaternion::getEulerAngles(float *pitch, float *yaw,
+    float *roll) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#getEulerAngles
+
+    Returns
+    -------
+
+    Tuple[float, float, float]
+      What Qt left in 'pitch', 'yaw' and 'roll', in that order.
+    """
+    #  void QQuaternion::getEulerAngles(float *pitch, float *yaw, float
+    #      *roll) const
+    pitch = ctypes.c_float()
+    yaw = ctypes.c_float()
+    roll = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK11QQuaternion14getEulerAnglesEPfS0_S0_',
+        ctypes.addressof(pitch), ctypes.addressof(yaw),
+        ctypes.addressof(roll),
+    )
+    return pitch.value, yaw.value, roll.value
+
   @overload(QVector3D, QVector3D, QVector3D)
   @overload(QVector3D, QVector3D, NoneType)
   @overload(QVector3D, NoneType, QVector3D)
@@ -1697,38 +1774,12 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   def fromRotationMatrix(*__, **_) -> Never:
     """
     Qt's 'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3
-    &rot3x3)': takes a type Python has no way to hand over yet.
+    &rot3x3)': names 'QMatrix3x3', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuaternion.fromRotationMatrix' has no cute function yet. Qt's "
         "'QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3 "
-        "&rot3x3)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getAxisAndAngle(*__, **_) -> Never:
-    """
-    - Qt's 'void QQuaternion::getAxisAndAngle(QVector3D *axis, float *angle)
-      const': takes a number to change where it is.
-    - Qt's 'void QQuaternion::getAxisAndAngle(float *x, float *y, float *z,
-      float *angle) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuaternion.getAxisAndAngle' has no cute function yet. Qt's 'void "
-        "QQuaternion::getAxisAndAngle(QVector3D *axis, float *angle) "
-        "const': takes a number to change where it is. Qt's 'void "
-        "QQuaternion::getAxisAndAngle(float *x, float *y, float *z, float "
-        "*angle) const': takes a number to change where it is.")
-
-  @staticmethod
-  def getEulerAngles(*__, **_) -> Never:
-    """
-    Qt's 'void QQuaternion::getEulerAngles(float *pitch, float *yaw, float
-    *roll) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuaternion.getEulerAngles' has no cute function yet. Qt's 'void "
-        "QQuaternion::getEulerAngles(float *pitch, float *yaw, float *roll) "
-        "const': takes a number to change where it is.")
+        "&rot3x3)': names 'QMatrix3x3', which has no cute class yet.")
 
   @staticmethod
   def toRotationMatrix(*__, **_) -> Never:

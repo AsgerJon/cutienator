@@ -202,6 +202,12 @@ class QQuickDrag(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDrag'
 
+  #  What C++ makes a QQuickDrag of, unasked, where a QQuickDrag is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickDrag is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickDrag Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -371,7 +377,7 @@ class QQuickDrag(QObject):
     )
 
   @overload(Axis)
-  def setAxis(self, a0: Axis) -> None:
+  def setAxis(self, a: Axis) -> None:
     """
     Calls Qt's 'void QQuickDrag::setAxis(Axis a0)'.
 
@@ -380,14 +386,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : Axis
+    a : Axis
       Passed on as its number.
     """
     #  void QQuickDrag::setAxis(Axis a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag7setAxisENS_4AxisE', a0.value)
+    self.uglySide.call('ritual_ZN10QQuickDrag7setAxisENS_4AxisE', a.value)
 
   @overload(float)
-  def setXmin(self, a0: float) -> None:
+  def setXmin(self, m: float) -> None:
     """
     Calls Qt's 'void QQuickDrag::setXmin(qreal a0)'.
 
@@ -396,14 +402,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : float
+    m : float
       Passed on as it is.
     """
     #  void QQuickDrag::setXmin(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag7setXminEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag7setXminEd', m)
 
   @overload(float)
-  def setXmax(self, a0: float) -> None:
+  def setXmax(self, m: float) -> None:
     """
     Calls Qt's 'void QQuickDrag::setXmax(qreal a0)'.
 
@@ -412,14 +418,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : float
+    m : float
       Passed on as it is.
     """
     #  void QQuickDrag::setXmax(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag7setXmaxEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag7setXmaxEd', m)
 
   @overload(float)
-  def setYmin(self, a0: float) -> None:
+  def setYmin(self, m: float) -> None:
     """
     Calls Qt's 'void QQuickDrag::setYmin(qreal a0)'.
 
@@ -428,14 +434,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : float
+    m : float
       Passed on as it is.
     """
     #  void QQuickDrag::setYmin(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag7setYminEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag7setYminEd', m)
 
   @overload(float)
-  def setYmax(self, a0: float) -> None:
+  def setYmax(self, m: float) -> None:
     """
     Calls Qt's 'void QQuickDrag::setYmax(qreal a0)'.
 
@@ -444,11 +450,11 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : float
+    m : float
       Passed on as it is.
     """
     #  void QQuickDrag::setYmax(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag7setYmaxEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag7setYmaxEd', m)
 
   @overload(bool)
   def setSmoothed(self, smooth: bool) -> None:
@@ -467,7 +473,7 @@ class QQuickDrag(QObject):
     self.uglySide.call('ritual_ZN10QQuickDrag11setSmoothedEb', smooth)
 
   @overload(float)
-  def setThreshold(self, a0: float) -> None:
+  def setThreshold(self, value: float) -> None:
     """
     Calls Qt's 'void QQuickDrag::setThreshold(qreal a0)'.
 
@@ -476,14 +482,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : float
+    value : float
       Passed on as it is.
     """
     #  void QQuickDrag::setThreshold(qreal a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag12setThresholdEd', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag12setThresholdEd', value)
 
   @overload(bool)
-  def setActive(self, a0: bool) -> None:
+  def setActive(self, drag: bool) -> None:
     """
     Calls Qt's 'void QQuickDrag::setActive(bool a0)'.
 
@@ -492,14 +498,14 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    drag : bool
       Passed on as it is.
     """
     #  void QQuickDrag::setActive(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag9setActiveEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag9setActiveEb', drag)
 
   @overload(bool)
-  def setFilterChildren(self, a0: bool) -> None:
+  def setFilterChildren(self, filter: bool) -> None:
     """
     Calls Qt's 'void QQuickDrag::setFilterChildren(bool a0)'.
 
@@ -508,11 +514,11 @@ class QQuickDrag(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    filter : bool
       Passed on as it is.
     """
     #  void QQuickDrag::setFilterChildren(bool a0)
-    self.uglySide.call('ritual_ZN10QQuickDrag17setFilterChildrenEb', a0)
+    self.uglySide.call('ritual_ZN10QQuickDrag17setFilterChildrenEb', filter)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

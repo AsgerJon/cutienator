@@ -138,6 +138,12 @@ class QQuickItemGrabResult(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemGrabResult'
 
+  #  What C++ makes a QQuickItemGrabResult of, unasked, where a
+  #  QQuickItemGrabResult is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickItemGrabResult is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -309,7 +315,7 @@ class QQuickItemGrabResult(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickItemGrabResult::event(QEvent *a0)'.
 
@@ -318,7 +324,7 @@ class QQuickItemGrabResult(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -326,7 +332,7 @@ class QQuickItemGrabResult(QObject):
     ritual = 'ritual_ZN20QQuickItemGrabResult5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QQuickItemGrabResult5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   def ready(self) -> None:
     """

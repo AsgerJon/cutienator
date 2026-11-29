@@ -17,19 +17,25 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+from ..QtQuick3DRuntimeRender import QSSGRenderLayer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRect, QSize
-  from ..QtQuick3DRuntimeRender import QSSGRenderNode
-  from . import QQuick3DRenderStats, QQuick3DViewport
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderNode
+  from . import QQuick3DRenderStats, QQuick3DSceneEnvironment
+  from . import QQuick3DViewport
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuick3DSceneEnvironment = WAIT['QQuick3DSceneEnvironment']
   QQuick3DViewport = WAIT['QQuick3DViewport']
   QRect = WAIT['QRect']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
   QSSGRenderNode = WAIT['QSSGRenderNode']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,25 +56,24 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DSceneRenderer that has a ritual and that
-  Python can call so far, 13 names in all: 'beginFrame', 'endFrame',
-  'rhiPrepare', 'rhiRender', 'invalidateFramebufferObject', 'surfaceSize',
-  'releaseCachedResources', 'setGlobalPickingEnabled', 'renderStats',
-  'releaseAaDependentRhiResources', 'addNodeToLayer', 'removeNodeFromLayer',
-  'maybeSetupLightmapBaking'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  Python can call so far, 15 names in all: 'getTonemapMode', 'beginFrame',
+  'endFrame', 'rhiPrepare', 'rhiRender', 'invalidateFramebufferObject',
+  'surfaceSize', 'releaseCachedResources', 'setGlobalPickingEnabled',
+  'renderStats', 'releaseAaDependentRhiResources', 'updateLayerNode',
+  'addNodeToLayer', 'removeNodeFromLayer', 'maybeSetupLightmapBaking'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
-    std::shared_ptr<QSSGRenderContextInterface> &rci)': takes a type Python
-    has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &rci)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
   - Qt's 'QQuick3DSceneRenderer::~QQuick3DSceneRenderer()': the destructor:
     Python removes its C++ QQuick3DSceneRenderer by it, and has no other use
     for it.
-  - Qt's 'QSSGRenderLayer::TonemapMode
-    QQuick3DSceneRenderer::getTonemapMode(const QQuick3DSceneEnvironment
-    &environment)': takes a type Python has no way to hand over yet.
   - Qt's 'std::optional<QSSGRenderRay>
     QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)': gives
     a type Python has no way to take yet.
@@ -89,10 +94,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<const QSSGRenderNode *>
     QQuick3DSceneRenderer::syncPickInFrustum(const QSSGFrustum &frustum)':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQuick3DSceneRenderer::updateLayerNode(QSSGRenderLayer
-    &layerNode, const QQuick3DViewport &view3D, const
-    QList<QSSGRenderGraphObject *> &resourceLoaders)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -113,16 +114,52 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuick3DSceneRenderer back gives a copy the ritual
     made for Python, in a new cute QQuick3DSceneRenderer.
   - Each name of Qt's QQuick3DSceneRenderer that has no cute function yet,
-    '__init__', 'getRayFromViewportPos', 'getTonemapMode',
-    'renderToRhiTexture', 'syncPick', 'syncPickAll', 'syncPickClosestPoint',
-    'syncPickInFrustum', 'syncPickOne', 'syncPickSubset', 'synchronize',
-    'updateLayerNode', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'getRayFromViewportPos', 'renderToRhiTexture', 'syncPick',
+    'syncPickAll', 'syncPickClosestPoint', 'syncPickInFrustum',
+    'syncPickOne', 'syncPickSubset', 'synchronize', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QQuick3DSceneEnvironment)
+  def getTonemapMode(
+      environment: QQuick3DSceneEnvironment,
+  ) -> QSSGRenderLayer.TonemapMode:
+    """
+    Calls Qt's 'QSSGRenderLayer::TonemapMode
+    QQuick3DSceneRenderer::getTonemapMode(const QQuick3DSceneEnvironment
+    &environment)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenerenderer.html#getTonemapMode
+
+    Parameters
+    ----------
+
+    environment : QQuick3DSceneEnvironment
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGRenderLayer.TonemapMode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderLayer.TonemapMode(number)' gives.
+    """
+    #  QSSGRenderLayer::TonemapMode
+    #      QQuick3DSceneRenderer::getTonemapMode(const
+    #      QQuick3DSceneEnvironment &environment)
+    return QSSGRenderLayer.TonemapMode(Rituals.call(
+        'ritual_ZN21QQuick3DSceneRenderer14getTonemapModeERK24QQuick3DScene'
+        'Environment',
+        CuteMixin._addressOf(environment),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,14 +247,16 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuick3DSceneRenderer::QQuick3DSceneRenderer(const
-    std::shared_ptr<QSSGRenderContextInterface> &rci)': takes a type Python
-    has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &rci)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuick3DSceneRenderer.__init__' has no cute function yet. Qt's "
         "'QQuick3DSceneRenderer::QQuick3DSceneRenderer(const "
-        "std::shared_ptr<QSSGRenderContextInterface> &rci)': takes a type "
-        "Python has no way to hand over yet.")
+        "std::shared_ptr<QSSGRenderContextInterface> &rci)': names "
+        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,6 +391,47 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QQuick3DSceneRenderer30releaseAaDependentRhiResourcesEv',
     )
 
+  @overload(QSSGRenderLayer, QQuick3DViewport, QList[QSSGRenderGraphObject])
+  def updateLayerNode(
+      self,
+      layerNode: QSSGRenderLayer,
+      view3D: QQuick3DViewport,
+      resourceLoaders: QList[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DSceneRenderer::updateLayerNode(QSSGRenderLayer
+    &layerNode, const QQuick3DViewport &view3D, const
+    QList<QSSGRenderGraphObject *> &resourceLoaders)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dscenerenderer.html#updateLayerNode
+
+    Parameters
+    ----------
+
+    layerNode : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    view3D : QQuick3DViewport
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    resourceLoaders : QList[QSSGRenderGraphObject]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuick3DSceneRenderer::updateLayerNode(QSSGRenderLayer
+    #      &layerNode, const QQuick3DViewport &view3D, const
+    #      QList<QSSGRenderGraphObject *> &resourceLoaders)
+    self.uglySide.call(
+        'ritual_ZN21QQuick3DSceneRenderer15updateLayerNodeER15QSSGRenderLay'
+        'erRK16QQuick3DViewportRK5QListIP21QSSGRenderGraphObjectE',
+        self._addressOf(layerNode), self._addressOf(view3D),
+        self._valueOf(resourceLoaders),
+    )
+
   @overload(QSSGRenderNode)
   @overload(NoneType)
   def addNodeToLayer(self, node: Optional[QSSGRenderNode]) -> None:
@@ -440,20 +520,6 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'std::optional<QSSGRenderRay> "
         "QQuick3DSceneRenderer::getRayFromViewportPos(const QPointF &pos)': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getTonemapMode(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderLayer::TonemapMode
-    QQuick3DSceneRenderer::getTonemapMode(const QQuick3DSceneEnvironment
-    &environment)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneRenderer.getTonemapMode' has no cute function yet. "
-        "Qt's 'QSSGRenderLayer::TonemapMode "
-        "QQuick3DSceneRenderer::getTonemapMode(const "
-        "QQuick3DSceneEnvironment &environment)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def renderToRhiTexture(*__, **_) -> Never:
@@ -562,18 +628,3 @@ class QQuick3DSceneRenderer(CuteMixin, metaclass=MetaCute):
         "and its code in Qt's source does not compile apart from its file: "
         "use of undeclared identifier 'QSSG_synchronize'; did you mean "
         "'synchronize'?.")
-
-  @staticmethod
-  def updateLayerNode(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DSceneRenderer::updateLayerNode(QSSGRenderLayer
-    &layerNode, const QQuick3DViewport &view3D, const
-    QList<QSSGRenderGraphObject *> &resourceLoaders)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DSceneRenderer.updateLayerNode' has no cute function yet. "
-        "Qt's 'void QQuick3DSceneRenderer::updateLayerNode(QSSGRenderLayer "
-        "&layerNode, const QQuick3DViewport &view3D, const "
-        "QList<QSSGRenderGraphObject *> &resourceLoaders)': takes a type "
-        "Python has no way to hand over yet.")

@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDateTime, QUrl
   from . import QWebEngineHistoryItemPrivate
@@ -46,9 +46,9 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHistoryItem that has a ritual and that
-  Python can call so far, 7 names in all: 'originalUrl', 'url', 'title',
-  'lastVisited', 'iconUrl', 'isValid', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Python can call so far, 8 names in all: 'originalUrl', 'url', 'title',
+  'lastVisited', 'iconUrl', 'isValid', 'swap', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +64,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineHistoryItem::~QWebEngineHistoryItem()': the destructor:
     Python removes its C++ QWebEngineHistoryItem by it, and has no other use
     for it.
-  - Qt's 'void QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QWebEngineHistoryItemPrivate *QWebEngineHistoryItem::d_func()
     const': takes in Python what 'QWebEngineHistoryItemPrivate
     *QWebEngineHistoryItem::d_func()' takes.
@@ -82,9 +80,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineHistoryItem back gives a copy the ritual
     made for Python, in a new cute QWebEngineHistoryItem.
-  - Each name of Qt's QWebEngineHistoryItem that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +93,12 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineHistoryItem'
+
+  #  What C++ makes a QWebEngineHistoryItem of, unasked, where a
+  #  QWebEngineHistoryItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QWebEngineHistoryItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWebEngineHistoryItemPrivate',)
 
   #  Qt's '~QWebEngineHistoryItem()'. Naming it makes this a value class:
   #  Python owns every C++ QWebEngineHistoryItem behind a cute one, and
@@ -300,6 +301,26 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QWebEngineHistoryItem) -> None:
+    """
+    Calls Qt's 'void QWebEngineHistoryItem::swap(QWebEngineHistoryItem
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginehistoryitem.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineHistoryItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)
+    self.uglySide.call(
+        'ritual_ZN21QWebEngineHistoryItem4swapERS_', self._addressOf(other),
+    )
+
   def d_func(self) -> Optional[QWebEngineHistoryItemPrivate]:
     """
     Calls Qt's 'QWebEngineHistoryItemPrivate
@@ -318,17 +339,6 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN21QWebEngineHistoryItem6d_funcEv')
     from . import QWebEngineHistoryItemPrivate
     return QWebEngineHistoryItemPrivate._cuteAt(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineHistoryItem.swap' has no cute function yet. Qt's 'void "
-        "QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)': takes "
-        "a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QWebEngineHistoryItem>': the list of QWebEngineHistoryItem,

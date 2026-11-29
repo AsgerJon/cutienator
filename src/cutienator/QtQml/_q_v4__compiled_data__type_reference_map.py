@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute, WAIT
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
@@ -34,16 +37,14 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::TypeReferenceMap yet. None can be
+  Every function of Qt's QV4::CompiledData::TypeReferenceMap that has a
+  ritual and that Python can call so far, 1 name in all: 'add'. None can be
   made from Python: one comes out of a function of another class that gives
   one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'TypeReference &QV4::CompiledData::TypeReferenceMap::add(int
-    nameIndex, const Location &loc)': gives a type Python has no way to take
-    yet.
   - Qt's 'QV4::CompiledData::TypeReferenceMap::~TypeReferenceMap()': the
     destructor: Python removes its C++ QV4::CompiledData::TypeReferenceMap by
     it, and has no other use for it.
@@ -67,8 +68,8 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     QV4::CompiledData::TypeReferenceMap.
   - Each name of Qt's QV4::CompiledData::TypeReferenceMap that has no cute
-    function yet, 'add', 'collectFromObject', 'collectFromObjects', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'collectFromObject', 'collectFromObjects', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,18 +137,44 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def add(*__, **_) -> Never:
+  @overload(int, WAIT['QV4.CompiledData.Location'])
+  def add(
+      self,
+      nameIndex: int,
+      loc: QV4.CompiledData.Location,
+  ) -> Optional[QV4.CompiledData.TypeReference]:
     """
-    Qt's 'TypeReference &QV4::CompiledData::TypeReferenceMap::add(int
-    nameIndex, const Location &loc)': gives a type Python has no way to take
-    yet.
+    Calls Qt's 'TypeReference &QV4::CompiledData::TypeReferenceMap::add(int
+    nameIndex, const Location &loc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-typereferencemap.html#add
+
+    Parameters
+    ----------
+
+    nameIndex : int
+      Passed on as it is.
+
+    loc : QV4.CompiledData.Location
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Location,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QV4.CompiledData.TypeReference]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QV4.CompiledData.TypeReferenceMap.add' has no cute function yet. "
-        "Qt's 'TypeReference &QV4::CompiledData::TypeReferenceMap::add(int "
-        "nameIndex, const Location &loc)': gives a type Python has no way "
-        "to take yet.")
+    #  TypeReference &QV4::CompiledData::TypeReferenceMap::add(int nameIndex,
+    #      const Location &loc)
+    address = self.uglySide.call(
+        'ritual_ZN3QV412CompiledData16TypeReferenceMap3addEiRKNS0_8Location'
+        'E',
+        nameIndex, self._valueOf(loc),
+    )
+    return QV4.CompiledData.TypeReference._cuteAt(address)
 
   @staticmethod
   def collectFromObject(*__, **_) -> Never:

@@ -21,8 +21,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QHstsPolicy
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,18 +38,16 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHstsStore that has a ritual and that Python can
-  call so far, 9 names in all: 'readPolicies', 'addToObserved',
+  call so far, 10 names in all: 'readPolicies', 'addToObserved',
   'synchronize', 'isWritable', 'absoluteFilePath', 'beginHstsGroups',
-  'serializePolicy', 'evictPolicy', 'endHstsGroups'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'serializePolicy', 'deserializePolicy', 'evictPolicy', 'endHstsGroups'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QHstsStore::~QHstsStore()': the destructor: Python never removes a
     C++ QHstsStore.
-  - Qt's 'bool QHstsStore::deserializePolicy(const QString &key, QHstsPolicy
-    &policy)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -68,9 +64,6 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHstsStore.
-  - Each name of Qt's QHstsStore that has no cute function yet,
-    'deserializePolicy', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,6 +260,31 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
         key, self._valueOf(policy),
     )
 
+  @overload(str, QHstsPolicy)
+  def deserializePolicy(self, key: str, policy: QHstsPolicy) -> bool:
+    """
+    Calls Qt's 'bool QHstsStore::deserializePolicy(const QString &key,
+    QHstsPolicy &policy)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhstsstore.html#deserializePolicy
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    policy : QHstsPolicy
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QHstsStore::deserializePolicy(const QString &key, QHstsPolicy
+    #      &policy)
+    return self.uglySide.call(
+        'ritual_ZN10QHstsStore17deserializePolicyERK7QStringR11QHstsPolicy',
+        key, self._addressOf(policy),
+    )
+
   @overload(str)
   def evictPolicy(self, key: str) -> None:
     """
@@ -291,15 +309,3 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
     """
     #  void QHstsStore::endHstsGroups()
     self.uglySide.call('ritual_ZN10QHstsStore13endHstsGroupsEv')
-
-  @staticmethod
-  def deserializePolicy(*__, **_) -> Never:
-    """
-    Qt's 'bool QHstsStore::deserializePolicy(const QString &key, QHstsPolicy
-    &policy)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHstsStore.deserializePolicy' has no cute function yet. Qt's "
-        "'bool QHstsStore::deserializePolicy(const QString &key, "
-        "QHstsPolicy &policy)': takes a type Python has no way to hand over "
-        "yet.")

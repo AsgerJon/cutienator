@@ -45,8 +45,9 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QList<int>
     QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
-    QList<CompiledFunctionOrExpression> &functions)': takes a type Python has
-    no way to hand over yet.
+    QList<CompiledFunctionOrExpression> &functions)': names
+    'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -202,12 +203,14 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QList<int>
     QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
-    QList<CompiledFunctionOrExpression> &functions)': takes a type Python has
-    no way to hand over yet.
+    QList<CompiledFunctionOrExpression> &functions)': names
+    'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QmlIR.JSCodeGen.generateJSCodeForFunctionsAndBindings' has no "
         "cute function yet. Qt's 'QList<int> "
         "QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const "
-        "QList<CompiledFunctionOrExpression> &functions)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<CompiledFunctionOrExpression> &functions)': names "
+        "'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute "
+        "class yet.")

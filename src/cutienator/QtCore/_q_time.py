@@ -12,9 +12,19 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 
 class QTime(CuteMixin, metaclass=MetaCute):
@@ -30,11 +40,12 @@ class QTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTime that has a ritual and that Python can call so
-  far, 23 names in all: 'isNull', 'isValid', 'hour', 'minute', 'second',
+  far, 24 names in all: 'isNull', 'isValid', 'hour', 'minute', 'second',
   'msec', 'toString', 'setHMS', 'addSecs', 'secsTo', 'addMSecs', 'msecsTo',
   'fromMSecsSinceStartOfDay', 'msecsSinceStartOfDay', 'currentTime',
   'fromString', 'ds', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__ge__', '__rlshift__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +61,6 @@ class QTime(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTime QTime::fromString(const QString &string, const QString
     &format)': takes in Python what 'QTime QTime::fromString(QStringView
     string, QStringView format)' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, QTime a1)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTime &a1)': an operator
     between other classes, written inside this one.
   - Qt's 'QTime::~QTime()': the destructor: Python removes its C++ QTime by
@@ -635,6 +644,44 @@ class QTime(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, QTime a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtime.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, QTime a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStream5QTime',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

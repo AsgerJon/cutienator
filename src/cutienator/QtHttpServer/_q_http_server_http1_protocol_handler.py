@@ -50,11 +50,11 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
   -----------
 
   Every function of Qt's QHttpServerHttp1ProtocolHandler that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject',
+  and that Python can call so far, 9 names in all: 'metaObject',
   'startHandlingRequest', 'socketDisconnected', 'write', 'writeBeginChunked',
-  'writeHeader', 'checkKeepAliveTimeout', 'closeConnection'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'writeHeader', 'addConnectionAndKeepAliveHeaders', 'checkKeepAliveTimeout',
+  'closeConnection'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int QHttpServerHttp1ProtocolHandler::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    QHttpServerHttp1ProtocolHandler::addConnectionAndKeepAliveHeaders(
-    QHttpHeaders &headers)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,9 +86,8 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHttpServerHttp1ProtocolHandler that has no cute
-    function yet, '__init__', 'addConnectionAndKeepAliveHeaders',
-    'completeWriting', 'handleReadyRead', 'resumeListening',
-    'writeStatusAndHeaders', holds a function that raises
+    function yet, '__init__', 'completeWriting', 'handleReadyRead',
+    'resumeListening', 'writeStatusAndHeaders', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -407,6 +403,32 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
         self._valueOf(key), self._valueOf(value),
     )
 
+  @overload(QHttpHeaders)
+  def addConnectionAndKeepAliveHeaders(self, headers: QHttpHeaders) -> None:
+    """
+    Calls Qt's 'void
+    QHttpServerHttp1ProtocolHandler::addConnectionAndKeepAliveHeaders(
+    QHttpHeaders &headers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverhttp1protocolhandler.html
+
+    Parameters
+    ----------
+
+    headers : QHttpHeaders
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void
+    #      QHttpServerHttp1ProtocolHandler::addConnectionAndKeepAliveHeaders(
+    #      QHttpHeaders &headers)
+    self.uglySide.call(
+        'ritual_ZN31QHttpServerHttp1ProtocolHandler32addConnectionAndKeepAl'
+        'iveHeadersER12QHttpHeaders',
+        self._addressOf(headers),
+    )
+
   def checkKeepAliveTimeout(self) -> None:
     """
     Calls Qt's 'void
@@ -432,20 +454,6 @@ class QHttpServerHttp1ProtocolHandler(QHttpServerStream):
     self.uglySide.call(
         'ritual_ZN31QHttpServerHttp1ProtocolHandler15closeConnectionEv',
     )
-
-  @staticmethod
-  def addConnectionAndKeepAliveHeaders(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QHttpServerHttp1ProtocolHandler::addConnectionAndKeepAliveHeaders(
-    QHttpHeaders &headers)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerHttp1ProtocolHandler.addConnectionAndKeepAliveHeaders' "
-        "has no cute function yet. Qt's 'void "
-        "QHttpServerHttp1ProtocolHandler::addConnectionAndKeepAliveHeaders(Q"
-        "HttpHeaders &headers)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def completeWriting(*__, **_) -> Never:

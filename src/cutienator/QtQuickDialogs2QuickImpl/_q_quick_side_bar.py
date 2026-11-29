@@ -73,8 +73,8 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
     QQuickSideBar::folderPaths() const': gives a type Python has no way to
     take yet.
   - Qt's 'void QQuickSideBar::setFolderPaths(const
-    QList<QStandardPaths::StandardLocation> &folderPaths)': takes a type
-    Python has no way to hand over yet.
+    QList<QStandardPaths::StandardLocation> &folderPaths)': names
+    'QList<QStandardPaths::StandardLocation>', which has no cute class yet.
   - Qt's 'QList<QStandardPaths::StandardLocation>
     QQuickSideBar::effectiveFolderPaths() const': gives a type Python has no
     way to take yet.
@@ -604,11 +604,12 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
   def setFolderPaths(*__, **_) -> Never:
     """
     Qt's 'void QQuickSideBar::setFolderPaths(const
-    QList<QStandardPaths::StandardLocation> &folderPaths)': takes a type
-    Python has no way to hand over yet.
+    QList<QStandardPaths::StandardLocation> &folderPaths)': names
+    'QList<QStandardPaths::StandardLocation>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickSideBar.setFolderPaths' has no cute function yet. Qt's "
         "'void QQuickSideBar::setFolderPaths(const "
-        "QList<QStandardPaths::StandardLocation> &folderPaths)': takes a "
-        "type Python has no way to hand over yet.")
+        "QList<QStandardPaths::StandardLocation> &folderPaths)': names "
+        "'QList<QStandardPaths::StandardLocation>', which has no cute class "
+        "yet.")

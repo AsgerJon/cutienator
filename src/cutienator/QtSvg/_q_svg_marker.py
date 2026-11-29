@@ -17,20 +17,24 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QSvgNode, QSvgSymbolLike
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,26 +53,15 @@ class QSvgMarker(QSvgSymbolLike):
   -----------
 
   Every function of Qt's QSvgMarker that has a ritual and that Python can
-  call so far, 4 names in all: 'orientation', 'orientationAngle',
-  'markerUnits', 'type'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 8 names in all: 'drawCommand', 'drawMarkersForNode',
+  'markersBoundsForNode', 'orientation', 'orientationAngle', 'markerUnits',
+  'type', 'drawHelper'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgMarker::~QSvgMarker()': the destructor: Python never removes a
     C++ QSvgMarker.
-  - Qt's 'void QSvgMarker::drawCommand(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter *p,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node,
-    QPainter *p, QSvgExtraStates &states)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QSvgMarker::drawHelper(const QSvgNode *node, QPainter *p,
-    QSvgExtraStates &states, QRectF *boundingRect)': takes a type Python has
-    no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +73,6 @@ class QSvgMarker(QSvgSymbolLike):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgMarker.
-  - Each name of Qt's QSvgMarker that has no cute function yet, 'drawHelper',
-    'drawMarkersForNode', 'markersBoundsForNode', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgMarker, each a class in here as in C++,
@@ -112,6 +102,148 @@ class QSvgMarker(QSvgSymbolLike):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSvgNode, QPainter, QSvgExtraStates)
+  @overload(QSvgNode, NoneType, QSvgExtraStates)
+  @overload(NoneType, QPainter, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def drawMarkersForNode(
+      node: Optional[QSvgNode],
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter
+    *p, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmarker.html#drawMarkersForNode
+
+    Parameters
+    ----------
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter *p,
+    #      QSvgExtraStates &states)
+    Rituals.call(
+        'ritual_ZN10QSvgMarker18drawMarkersForNodeEP8QSvgNodeP8QPainterR15Q'
+        'SvgExtraStates',
+        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
+        CuteMixin._addressOf(states),
+    )
+
+  @staticmethod
+  @overload(QSvgNode, QPainter, QSvgExtraStates)
+  @overload(QSvgNode, NoneType, QSvgExtraStates)
+  @overload(NoneType, QPainter, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def markersBoundsForNode(
+      node: Optional[QSvgNode],
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node,
+    QPainter *p, QSvgExtraStates &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgmarker.html#markersBoundsForNode
+
+    Parameters
+    ----------
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node, QPainter
+    #      *p, QSvgExtraStates &states)
+    address = Rituals.call(
+        'ritual_ZN10QSvgMarker20markersBoundsForNodeEPK8QSvgNodeP8QPainterR'
+        '15QSvgExtraStates',
+        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
+        CuteMixin._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSvgNode, QPainter, QSvgExtraStates)
+  @overload(QSvgNode, NoneType, QSvgExtraStates)
+  @overload(NoneType, QPainter, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  @overload(QSvgNode, QPainter, QSvgExtraStates, QRectF)
+  @overload(QSvgNode, QPainter, QSvgExtraStates, NoneType)
+  @overload(QSvgNode, NoneType, QSvgExtraStates, QRectF)
+  @overload(QSvgNode, NoneType, QSvgExtraStates, NoneType)
+  @overload(NoneType, QPainter, QSvgExtraStates, QRectF)
+  @overload(NoneType, QPainter, QSvgExtraStates, NoneType)
+  @overload(NoneType, NoneType, QSvgExtraStates, QRectF)
+  @overload(NoneType, NoneType, QSvgExtraStates, NoneType)
+  def drawHelper(
+      node: Optional[QSvgNode],
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      boundingRect: Optional[QRectF] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgMarker::drawHelper(const QSvgNode *node, QPainter
+    *p, QSvgExtraStates &states, QRectF *boundingRect)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmarker.html#drawHelper
+
+    Parameters
+    ----------
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    boundingRect : Optional[QRectF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  void QSvgMarker::drawHelper(const QSvgNode *node, QPainter *p,
+    #      QSvgExtraStates &states, QRectF *boundingRect)
+    Rituals.call(
+        'ritual_ZN10QSvgMarker10drawHelperEPK8QSvgNodeP8QPainterR15QSvgExtr'
+        'aStatesP6QRectF',
+        CuteMixin._addressOf(node), CuteMixin._addressOf(p),
+        CuteMixin._addressOf(states), CuteMixin._addressOf(boundingRect),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,41 +451,32 @@ class QSvgMarker(QSvgSymbolLike):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def drawHelper(*__, **_) -> Never:
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
     """
-    Qt's 'void QSvgMarker::drawHelper(const QSvgNode *node, QPainter *p,
-    QSvgExtraStates &states, QRectF *boundingRect)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgMarker.drawHelper' has no cute function yet. Qt's 'void "
-        "QSvgMarker::drawHelper(const QSvgNode *node, QPainter *p, "
-        "QSvgExtraStates &states, QRectF *boundingRect)': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void QSvgMarker::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
 
-  @staticmethod
-  def drawMarkersForNode(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter *p,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSvgMarker.drawMarkersForNode' has no cute function yet. Qt's "
-        "'void QSvgMarker::drawMarkersForNode(QSvgNode *node, QPainter *p, "
-        "QSvgExtraStates &states)': takes a type Python has no way to hand "
-        "over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qsvgmarker.html#drawCommand
 
-  @staticmethod
-  def markersBoundsForNode(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node,
-    QPainter *p, QSvgExtraStates &states)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgMarker.markersBoundsForNode' has no cute function yet. Qt's "
-        "'QRectF QSvgMarker::markersBoundsForNode(const QSvgNode *node, "
-        "QPainter *p, QSvgExtraStates &states)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QSvgMarker::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN10QSvgMarker11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

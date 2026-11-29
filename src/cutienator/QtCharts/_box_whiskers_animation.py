@@ -23,13 +23,16 @@ from . import ChartAnimation
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QVariant
-  from . import BoxWhiskersData
+  from ..QtCore import QEasingCurve, QMetaObject, QVariant
+  from . import BoxPlotAnimation, BoxWhiskers, BoxWhiskersData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  BoxPlotAnimation = WAIT['BoxPlotAnimation']
+  BoxWhiskers = WAIT['BoxWhiskers']
   BoxWhiskersData = WAIT['BoxWhiskersData']
+  QEasingCurve = WAIT['QEasingCurve']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,9 +53,8 @@ class BoxWhiskersAnimation(ChartAnimation):
 
   Every function of Qt's BoxWhiskersAnimation that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr', 'interpolated',
-  'updateCurrentValue', 'setup', 'setEndData', 'setStartData'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'updateCurrentValue', 'setup', 'setEndData', 'setStartData'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +63,6 @@ class BoxWhiskersAnimation(ChartAnimation):
     Qt's own inner workings.
   - Qt's 'int BoxWhiskersAnimation::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box,
-    BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve &curve)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'BoxWhiskersAnimation::~BoxWhiskersAnimation()': the destructor:
     Python never removes a C++ BoxWhiskersAnimation.
 
@@ -88,8 +87,8 @@ class BoxWhiskersAnimation(ChartAnimation):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's BoxWhiskersAnimation that has no cute function yet,
-    '__init__', 'moveMedianLine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'moveMedianLine', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,18 +292,53 @@ class BoxWhiskersAnimation(ChartAnimation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(BoxWhiskers, BoxPlotAnimation, int, QEasingCurve)
+  @overload(BoxWhiskers, NoneType, int, QEasingCurve)
+  @overload(NoneType, BoxPlotAnimation, int, QEasingCurve)
+  @overload(NoneType, NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      box: Optional[BoxWhiskers],
+      boxPlotAnimation: Optional[BoxPlotAnimation],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box,
-    BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve &curve)':
-    takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box,
+    BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve &curve)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/boxwhiskersanimation.html#BoxWhiskersAnimation
+
+    Parameters
+    ----------
+
+    box : Optional[BoxWhiskers]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    boxPlotAnimation : Optional[BoxPlotAnimation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'BoxWhiskersAnimation.__init__' has no cute function yet. Qt's "
-        "'BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box, "
-        "BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve "
-        "&curve)': takes a type Python has no way to hand over yet.")
+    #  BoxWhiskersAnimation::BoxWhiskersAnimation(BoxWhiskers *box,
+    #      BoxPlotAnimation *boxPlotAnimation, int duration, QEasingCurve
+    #      &curve)
+    self._noteCreation(BoxWhiskersAnimation, lambda: Rituals.call(
+        'ritual_ZN20BoxWhiskersAnimationC1EP11BoxWhiskersP16BoxPlotAnimatio'
+        'niR12QEasingCurve',
+        self._addressOf(box), self._addressOf(boxPlotAnimation), duration,
+        self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

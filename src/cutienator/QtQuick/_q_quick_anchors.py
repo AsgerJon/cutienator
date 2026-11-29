@@ -183,6 +183,12 @@ class QQuickAnchors(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnchors'
 
+  #  What C++ makes a QQuickAnchors of, unasked, where a QQuickAnchors is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickAnchors is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickAnchors Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -660,7 +666,7 @@ class QQuickAnchors(QObject):
     )
 
   @overload(float)
-  def setLeftMargin(self, a0: float) -> None:
+  def setLeftMargin(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setLeftMargin(qreal a0)'.
 
@@ -669,14 +675,14 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setLeftMargin(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors13setLeftMarginEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickAnchors13setLeftMarginEd', offset)
 
   @overload(float)
-  def setRightMargin(self, a0: float) -> None:
+  def setRightMargin(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setRightMargin(qreal a0)'.
 
@@ -685,14 +691,14 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setRightMargin(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors14setRightMarginEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickAnchors14setRightMarginEd', offset)
 
   @overload(float)
-  def setHorizontalCenterOffset(self, a0: float) -> None:
+  def setHorizontalCenterOffset(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setHorizontalCenterOffset(qreal a0)'.
 
@@ -702,16 +708,16 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setHorizontalCenterOffset(qreal a0)
     self.uglySide.call(
-        'ritual_ZN13QQuickAnchors25setHorizontalCenterOffsetEd', a0,
+        'ritual_ZN13QQuickAnchors25setHorizontalCenterOffsetEd', offset,
     )
 
   @overload(float)
-  def setTopMargin(self, a0: float) -> None:
+  def setTopMargin(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setTopMargin(qreal a0)'.
 
@@ -720,14 +726,14 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setTopMargin(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors12setTopMarginEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickAnchors12setTopMarginEd', offset)
 
   @overload(float)
-  def setBottomMargin(self, a0: float) -> None:
+  def setBottomMargin(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setBottomMargin(qreal a0)'.
 
@@ -736,14 +742,14 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setBottomMargin(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors15setBottomMarginEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickAnchors15setBottomMarginEd', offset)
 
   @overload(float)
-  def setMargins(self, a0: float) -> None:
+  def setMargins(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setMargins(qreal a0)'.
 
@@ -752,14 +758,14 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setMargins(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors10setMarginsEd', a0)
+    self.uglySide.call('ritual_ZN13QQuickAnchors10setMarginsEd', offset)
 
   @overload(float)
-  def setVerticalCenterOffset(self, a0: float) -> None:
+  def setVerticalCenterOffset(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setVerticalCenterOffset(qreal a0)'.
 
@@ -769,16 +775,16 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setVerticalCenterOffset(qreal a0)
     self.uglySide.call(
-        'ritual_ZN13QQuickAnchors23setVerticalCenterOffsetEd', a0,
+        'ritual_ZN13QQuickAnchors23setVerticalCenterOffsetEd', offset,
     )
 
   @overload(float)
-  def setBaselineOffset(self, a0: float) -> None:
+  def setBaselineOffset(self, offset: float) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setBaselineOffset(qreal a0)'.
 
@@ -788,15 +794,17 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : float
+    offset : float
       Passed on as it is.
     """
     #  void QQuickAnchors::setBaselineOffset(qreal a0)
-    self.uglySide.call('ritual_ZN13QQuickAnchors17setBaselineOffsetEd', a0)
+    self.uglySide.call(
+        'ritual_ZN13QQuickAnchors17setBaselineOffsetEd', offset,
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setFill(self, a0: Optional[QQuickItem]) -> None:
+  def setFill(self, f: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setFill(QQuickItem *a0)'.
 
@@ -805,19 +813,18 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    f : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchors::setFill(QQuickItem *a0)
     self.uglySide.call(
-        'ritual_ZN13QQuickAnchors7setFillEP10QQuickItem',
-        self._addressOf(a0),
+        'ritual_ZN13QQuickAnchors7setFillEP10QQuickItem', self._addressOf(f),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setCenterIn(self, a0: Optional[QQuickItem]) -> None:
+  def setCenterIn(self, c: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setCenterIn(QQuickItem *a0)'.
 
@@ -826,18 +833,18 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    c : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchors::setCenterIn(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN13QQuickAnchors11setCenterInEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(c),
     )
 
   @overload(bool)
-  def setAlignWhenCentered(self, a0: bool) -> None:
+  def setAlignWhenCentered(self, aligned: bool) -> None:
     """
     Calls Qt's 'void QQuickAnchors::setAlignWhenCentered(bool a0)'.
 
@@ -847,12 +854,12 @@ class QQuickAnchors(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    aligned : bool
       Passed on as it is.
     """
     #  void QQuickAnchors::setAlignWhenCentered(bool a0)
     self.uglySide.call(
-        'ritual_ZN13QQuickAnchors20setAlignWhenCenteredEb', a0,
+        'ritual_ZN13QQuickAnchors20setAlignWhenCenteredEb', aligned,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -87,6 +87,12 @@ class QQmlScriptStringScanner(QQmlCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlScriptStringScanner'
 
+  #  What C++ makes a QQmlScriptStringScanner of, unasked, where a
+  #  QQmlScriptStringScanner is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQmlScriptStringScanner is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlTypeCompiler',)
+
   #  Qt's '~QQmlScriptStringScanner()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlScriptStringScanner behind a cute one, and
   #  removes it by this ritual.

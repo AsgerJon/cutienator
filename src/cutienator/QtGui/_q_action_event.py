@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -43,13 +44,11 @@ class QActionEvent(QEvent):
 
   Every function of Qt's QActionEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'action', 'before'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QActionEvent::QActionEvent(const QActionEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QActionEvent &QActionEvent::operator=(const QActionEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QActionEvent::~QActionEvent()': the destructor: Python never
@@ -173,6 +172,26 @@ class QActionEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QActionEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QActionEvent::QActionEvent(const
+    QActionEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qactionevent.html#QActionEvent
+
+    Parameters
+    ----------
+
+    a0 : QActionEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QActionEvent::QActionEvent(const QActionEvent &a0)
+    self._noteCreation(QActionEvent, lambda: Rituals.call(
+        'ritual_ZN12QActionEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(int, QAction)
   @overload(int, NoneType)

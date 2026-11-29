@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QColor = WAIT['QColor']
   QScatterDataProxy = WAIT['QtGraphs:QScatterDataProxy']
+  QSpline3DSeriesPrivate = WAIT['QSpline3DSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,7 +53,7 @@ class QSpline3DSeries(QScatter3DSeries):
   'isSplineLooping', 'setSplineColor', 'splineColor', 'setSplineResolution',
   'splineResolution', 'splineVisibilityChanged', 'splineTensionChanged',
   'splineKnottingChanged', 'splineLoopingChanged', 'splineColorChanged',
-  'splineResolutionChanged'. It can be made from Python, in 2 ways; see
+  'splineResolutionChanged'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -69,8 +70,6 @@ class QSpline3DSeries(QScatter3DSeries):
     inner workings.
   - Qt's 'QSpline3DSeries::~QSpline3DSeries()': the destructor: Python never
     removes a C++ QSpline3DSeries.
-  - Qt's 'QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -449,6 +448,40 @@ class QSpline3DSeries(QScatter3DSeries):
     self._noteCreation(QSpline3DSeries, lambda: Rituals.call(
         'ritual_ZN15QSpline3DSeriesC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QSpline3DSeriesPrivate)
+  @overload(QSpline3DSeriesPrivate, QObject)
+  @overload(QSpline3DSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QSpline3DSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspline3dseries.html#QSpline3DSeries
+
+    Parameters
+    ----------
+
+    d : QSpline3DSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSpline3DSeries::QSpline3DSeries(QSpline3DSeriesPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QSpline3DSeries, lambda: Rituals.call(
+        'ritual_ZN15QSpline3DSeriesC1ER22QSpline3DSeriesPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

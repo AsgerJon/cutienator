@@ -34,6 +34,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoTileSpec = WAIT['QGeoTileSpec']
+  QGeoTiledMapPrivate = WAIT['QGeoTiledMapPrivate']
   QGeoTiledMappingManagerEngine = WAIT['QGeoTiledMappingManagerEngine']
   QQuickWindow = WAIT['QQuickWindow']
   QSGNode = WAIT['QSGNode']
@@ -59,7 +60,7 @@ class QGeoTiledMap(QGeoMap):
   'requestManager', 'updateTile', 'setPrefetchStyle', 'prefetchData',
   'clearData', 'capabilities', 'setCopyrightVisible', 'clearScene',
   'updateSceneGraph', 'handleTileVersionChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +74,7 @@ class QGeoTiledMap(QGeoMap):
   - Qt's 'QGeoTiledMap::~QGeoTiledMap()': the destructor: Python never
     removes a C++ QGeoTiledMap.
   - Qt's 'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
-    &visibleTiles)': takes a type Python has no way to hand over yet.
-  - Qt's 'QGeoTiledMap::QGeoTiledMap(QGeoTiledMapPrivate &dd,
-    QGeoTiledMappingManagerEngine *engine, QObject *parent)': takes a type
-    Python has no way to hand over yet.
+    &visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -338,6 +336,48 @@ class QGeoTiledMap(QGeoMap):
         self._addressOf(engine), self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, QObject)
+  @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, NoneType)
+  @overload(QGeoTiledMapPrivate, NoneType, QObject)
+  @overload(QGeoTiledMapPrivate, NoneType, NoneType)
+  def __init__(
+      self,
+      dd: QGeoTiledMapPrivate,
+      engine: Optional[QGeoTiledMappingManagerEngine],
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTiledMap::QGeoTiledMap(QGeoTiledMapPrivate &dd,
+    QGeoTiledMappingManagerEngine *engine, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeotiledmap.html#QGeoTiledMap
+
+    Parameters
+    ----------
+
+    dd : QGeoTiledMapPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    engine : Optional[QGeoTiledMappingManagerEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGeoTiledMap::QGeoTiledMap(QGeoTiledMapPrivate &dd,
+    #      QGeoTiledMappingManagerEngine *engine, QObject *parent)
+    self._noteCreation(QGeoTiledMap, lambda: Rituals.call(
+        'ritual_ZN12QGeoTiledMapC1ER19QGeoTiledMapPrivateP29QGeoTiledMappin'
+        'gManagerEngineP7QObject',
+        self._addressOf(dd), self._addressOf(engine), self._addressOf(parent,
+        'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,7 +521,7 @@ class QGeoTiledMap(QGeoMap):
   @overload(NoneType, NoneType)
   def updateSceneGraph(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       window: Optional[QQuickWindow],
   ) -> Optional[QSGNode]:
     """
@@ -493,7 +533,7 @@ class QGeoTiledMap(QGeoMap):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -517,7 +557,7 @@ class QGeoTiledMap(QGeoMap):
           'ritual_own_ZN12QGeoTiledMap16updateSceneGraphEP7QSGNodeP12QQuick'
           'Window')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(window),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(window),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -536,9 +576,10 @@ class QGeoTiledMap(QGeoMap):
   def evaluateCopyrights(*__, **_) -> Never:
     """
     Qt's 'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
-    &visibleTiles)': takes a type Python has no way to hand over yet.
+    &visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTiledMap.evaluateCopyrights' has no cute function yet. Qt's "
         "'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec> "
-        "&visibleTiles)': takes a type Python has no way to hand over yet.")
+        "&visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute "
+        "class yet.")

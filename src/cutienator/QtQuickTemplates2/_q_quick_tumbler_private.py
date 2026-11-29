@@ -743,9 +743,9 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
   @overload(NoneType, QQuickGeometryChange, QRectF)
   def itemGeometryChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
-      a2: QRectF,
+      item: Optional[QQuickItem],
+      change: QQuickGeometryChange,
+      diff: QRectF,
   ) -> None:
     """
     Calls Qt's 'void QQuickTumblerPrivate::itemGeometryChanged(QQuickItem
@@ -757,15 +757,15 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
-    a2 : QRectF
+    diff : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
@@ -779,5 +779,6 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
           'ritual_own_ZN20QQuickTumblerPrivate19itemGeometryChangedEP10QQui'
           'ckItem20QQuickGeometryChangeRK6QRectF')
     self.uglySide.call(
-        ritual, self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        ritual,
+        self._addressOf(item), self._valueOf(change), self._valueOf(diff),
     )

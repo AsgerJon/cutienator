@@ -17,15 +17,17 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtProtobuf import QProtobufMessage
   from ..QtGrpc import QGrpcClientStream
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGrpcClientStream = WAIT['QGrpcClientStream']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +46,8 @@ class QQmlGrpcClientStreamSender(QObject):
   -----------
 
   Every function of Qt's QQmlGrpcClientStreamSender that has a ritual and
-  that Python can call so far, 2 names in all: 'metaObject', 'tr'. It can be
-  made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 3 names in all: 'metaObject', 'tr',
+  'writeMessageImpl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +58,6 @@ class QQmlGrpcClientStreamSender(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcClientStreamSender::~QQmlGrpcClientStreamSender()': the
     destructor: Python never removes a C++ QQmlGrpcClientStreamSender.
-  - Qt's 'void QQmlGrpcClientStreamSender::writeMessageImpl(const
-    QProtobufMessage &message) const': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QQmlGrpcClientStreamSenderPrivate
     *QQmlGrpcClientStreamSender::d_func()': gives
     'QQmlGrpcClientStreamSenderPrivate', which has no cute class yet.
@@ -85,9 +84,6 @@ class QQmlGrpcClientStreamSender(QObject):
   - Qt tells when it has removed the C++ QQmlGrpcClientStreamSender. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlGrpcClientStreamSender that has no cute function
-    yet, 'writeMessageImpl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,15 +255,26 @@ class QQmlGrpcClientStreamSender(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def writeMessageImpl(*__, **_) -> Never:
+  @overload(QProtobufMessage)
+  def writeMessageImpl(self, message: QProtobufMessage) -> None:
     """
-    Qt's 'void QQmlGrpcClientStreamSender::writeMessageImpl(const
-    QProtobufMessage &message) const': takes a type Python has no way to hand
-    over yet.
+    Calls Qt's 'void QQmlGrpcClientStreamSender::writeMessageImpl(const
+    QProtobufMessage &message) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlgrpcclientstreamsender.html#writeMessageImpl
+
+    Parameters
+    ----------
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QQmlGrpcClientStreamSender.writeMessageImpl' has no cute function "
-        "yet. Qt's 'void QQmlGrpcClientStreamSender::writeMessageImpl(const "
-        "QProtobufMessage &message) const': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QQmlGrpcClientStreamSender::writeMessageImpl(const
+    #      QProtobufMessage &message) const
+    self.uglySide.call(
+        'ritual_ZNK26QQmlGrpcClientStreamSender16writeMessageImplERK16QProt'
+        'obufMessage',
+        self._addressOf(message),
+    )

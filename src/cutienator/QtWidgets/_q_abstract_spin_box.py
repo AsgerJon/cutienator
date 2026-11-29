@@ -7,6 +7,7 @@ QAbstractSpinBox binding of the Qt C++
 #  QtWidgets/qabstractspinbox.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -15,10 +16,11 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
+from ..QtGui import QValidator
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QSize, QTimerEvent, QVariant
   from ..QtGui import QCloseEvent, QContextMenuEvent, QFocusEvent, QHideEvent
@@ -29,6 +31,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractSpinBoxPrivate = WAIT['QAbstractSpinBoxPrivate']
   QCloseEvent = WAIT['QCloseEvent']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QEvent = WAIT['QEvent']
@@ -61,21 +64,22 @@ class QAbstractSpinBox(QWidget):
   -----------
 
   Every function of Qt's QAbstractSpinBox that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'buttonSymbols',
+  can call so far, 59 names in all: 'metaObject', 'tr', 'buttonSymbols',
   'setButtonSymbols', 'setCorrectionMode', 'correctionMode',
   'hasAcceptableInput', 'text', 'specialValueText', 'setSpecialValueText',
   'wrapping', 'setWrapping', 'setReadOnly', 'isReadOnly',
   'setKeyboardTracking', 'keyboardTracking', 'setAlignment', 'alignment',
   'setFrame', 'hasFrame', 'setAccelerated', 'isAccelerated',
   'setGroupSeparatorShown', 'isGroupSeparatorShown', 'sizeHint',
-  'minimumSizeHint', 'interpretText', 'event', 'inputMethodQuery', 'stepBy',
-  'stepUp', 'stepDown', 'selectAll', 'clear', 'resizeEvent', 'keyPressEvent',
-  'keyReleaseEvent', 'wheelEvent', 'focusInEvent', 'focusOutEvent',
-  'contextMenuEvent', 'changeEvent', 'closeEvent', 'hideEvent',
-  'mousePressEvent', 'mouseReleaseEvent', 'mouseMoveEvent', 'timerEvent',
-  'paintEvent', 'showEvent', 'initStyleOption', 'lineEdit', 'setLineEdit',
-  'stepEnabled', 'editingFinished', 'returnPressed', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'minimumSizeHint', 'interpretText', 'event', 'inputMethodQuery',
+  'validate', 'fixup', 'stepBy', 'stepUp', 'stepDown', 'selectAll', 'clear',
+  'resizeEvent', 'keyPressEvent', 'keyReleaseEvent', 'wheelEvent',
+  'focusInEvent', 'focusOutEvent', 'contextMenuEvent', 'changeEvent',
+  'closeEvent', 'hideEvent', 'mousePressEvent', 'mouseReleaseEvent',
+  'mouseMoveEvent', 'timerEvent', 'paintEvent', 'showEvent',
+  'initStyleOption', 'lineEdit', 'setLineEdit', 'stepEnabled',
+  'editingFinished', 'returnPressed', 'd_func'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,6 @@ class QAbstractSpinBox(QWidget):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSpinBox::~QAbstractSpinBox()': the destructor: Python
     never removes a C++ QAbstractSpinBox.
-  - Qt's 'QValidator::State QAbstractSpinBox::validate(QString &input, int
-    &pos) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QAbstractSpinBox::fixup(QString &input) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd,
-    QWidget *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractSpinBoxPrivate *QAbstractSpinBox::d_func() const':
     takes in Python what 'QAbstractSpinBoxPrivate
     *QAbstractSpinBox::d_func()' takes.
@@ -115,9 +113,6 @@ class QAbstractSpinBox(QWidget):
   - Qt tells when it has removed the C++ QAbstractSpinBox. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractSpinBox that has no cute function yet,
-    'fixup', 'validate', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractSpinBox, each a class in here as in
@@ -218,6 +213,12 @@ class QAbstractSpinBox(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSpinBox'
+
+  #  What C++ makes a QAbstractSpinBox of, unasked, where a QAbstractSpinBox
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAbstractSpinBox is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractSpinBoxPrivate',)
 
   #  A C++ QAbstractSpinBox Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -508,7 +509,7 @@ class QAbstractSpinBox(QWidget):
     return QSize._cuteOwning(address)
 
   @overload(Qt.InputMethodQuery)
-  def inputMethodQuery(self, a0: Qt.InputMethodQuery) -> QVariant:
+  def inputMethodQuery(self, query: Qt.InputMethodQuery) -> QVariant:
     """
     Calls Qt's 'QVariant
     QAbstractSpinBox::inputMethodQuery(Qt::InputMethodQuery a0) const'.
@@ -519,7 +520,7 @@ class QAbstractSpinBox(QWidget):
     Parameters
     ----------
 
-    a0 : Qt.InputMethodQuery
+    query : Qt.InputMethodQuery
       Passed on as its number.
 
     Returns
@@ -537,9 +538,50 @@ class QAbstractSpinBox(QWidget):
       ritual = (
           'ritual_own_ZNK16QAbstractSpinBox16inputMethodQueryEN2Qt16InputMe'
           'thodQueryE')
-    address = self.uglySide.call(ritual, a0.value)
+    address = self.uglySide.call(ritual, query.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QAbstractSpinBox::validate(QString &input,
+    int &pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractspinbox.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QAbstractSpinBox::validate(QString &input, int &pos)
+    #      const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK16QAbstractSpinBox8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   def lineEdit(self) -> Optional[QLineEdit]:
     """
@@ -714,7 +756,7 @@ class QAbstractSpinBox(QWidget):
     )
 
   @overload(bool)
-  def setFrame(self, a0: bool) -> None:
+  def setFrame(self, enable: bool) -> None:
     """
     Calls Qt's 'void QAbstractSpinBox::setFrame(bool a0)'.
 
@@ -723,11 +765,11 @@ class QAbstractSpinBox(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QAbstractSpinBox::setFrame(bool a0)
-    self.uglySide.call('ritual_ZN16QAbstractSpinBox8setFrameEb', a0)
+    self.uglySide.call('ritual_ZN16QAbstractSpinBox8setFrameEb', enable)
 
   @overload(bool)
   def setAccelerated(self, on: bool) -> None:
@@ -822,6 +864,40 @@ class QAbstractSpinBox(QWidget):
         'ritual_ZN16QAbstractSpinBoxC1EP7QWidget', self._addressOf(parent),
     ))
 
+  @overload(QAbstractSpinBoxPrivate)
+  @overload(QAbstractSpinBoxPrivate, QWidget)
+  @overload(QAbstractSpinBoxPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractSpinBoxPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractspinbox.html#QAbstractSpinBox
+
+    Parameters
+    ----------
+
+    dd : QAbstractSpinBoxPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractSpinBox::QAbstractSpinBox(QAbstractSpinBoxPrivate &dd,
+    #      QWidget *parent)
+    self._noteCreation(QAbstractSpinBox, lambda: Rituals.call(
+        'ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,6 +948,31 @@ class QAbstractSpinBox(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QAbstractSpinBox5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
+
+  @overload(str)
+  def fixup(self, input: str) -> str:
+    """
+    Calls Qt's 'void QAbstractSpinBox::fixup(QString &input) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractspinbox.html#fixup
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'input', in that order.
+    """
+    #  void QAbstractSpinBox::fixup(QString &input) const
+    input = Rituals.holdText(input)
+    self.uglySide.call('ritual_ZNK16QAbstractSpinBox5fixupER7QString', input)
+    return Rituals.releaseText(input)
 
   @overload(int)
   def stepBy(self, steps: int) -> None:
@@ -1349,25 +1450,3 @@ class QAbstractSpinBox(QWidget):
     address = self.uglySide.call('ritual_ZN16QAbstractSpinBox6d_funcEv')
     from . import QAbstractSpinBoxPrivate
     return QAbstractSpinBoxPrivate._cuteAt(address)
-
-  @staticmethod
-  def fixup(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractSpinBox::fixup(QString &input) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBox.fixup' has no cute function yet. Qt's 'void "
-        "QAbstractSpinBox::fixup(QString &input) const': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def validate(*__, **_) -> Never:
-    """
-    Qt's 'QValidator::State QAbstractSpinBox::validate(QString &input, int
-    &pos) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBox.validate' has no cute function yet. Qt's "
-        "'QValidator::State QAbstractSpinBox::validate(QString &input, int "
-        "&pos) const': takes a type Python has no way to hand over yet.")

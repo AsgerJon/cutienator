@@ -73,10 +73,12 @@ class PromotionTaskMenu(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void qdesigner_internal::PromotionTaskMenu::addActions(
     QDesignerFormWindowInterface *fw, unsigned int flags, ActionList
-    &actionList)': takes a type Python has no way to hand over yet.
+    &actionList)': names 'qdesigner_internal::PromotionTaskMenu::ActionList',
+    which has no cute class yet.
   - Qt's 'void qdesigner_internal::PromotionTaskMenu::addActions(unsigned int
-    flags, ActionList &actionList)': takes a type Python has no way to hand
-    over yet.
+    flags, ActionList &actionList)': names
+    'qdesigner_internal::PromotionTaskMenu::ActionList', which has no cute
+    class yet.
   - Qt's 'PromotionState
     qdesigner_internal::PromotionTaskMenu::createPromotionActions(
     QDesignerFormWindowInterface *formWindow)': gives the enum

@@ -20,8 +20,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QByteArray, QCborArray, QCborContainerPrivate, QCborMap
-  from . import QDateTime, QJsonValue, QLatin1String, QRegularExpression
-  from . import QUrl, QUuid, QVariant
+  from . import QCborStreamWriter, QDateTime, QJsonValue, QLatin1String
+  from . import QRegularExpression, QUrl, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -30,6 +30,7 @@ else:
   QCborArray = WAIT['QCborArray']
   QCborContainerPrivate = WAIT['QCborContainerPrivate']
   QCborMap = WAIT['QCborMap']
+  QCborStreamWriter = WAIT['QCborStreamWriter']
   QDateTime = WAIT['QDateTime']
   QLatin1String = WAIT['QLatin1String']
   QRegularExpression = WAIT['QRegularExpression']
@@ -80,9 +81,6 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     cannot be named here.
   - Qt's 'QCborTag QCborValueConstRef::tag(QCborTag defaultValue) const':
     names the enum 'QCborTag', whose class cannot be named here.
-  - Qt's 'void QCborValueConstRef::toCbor(QCborStreamWriter &writer,
-    QCborValue::EncodingOptions opt) const': takes a type Python has no way
-    to hand over yet.
   - Qt's 'bool operator==(const QCborValue &lhs, const QCborValueConstRef
     &rhs)': takes in Python what 'bool operator==(const QCborValueConstRef
     &lhs, const QCborValue &rhs)' takes.
@@ -1251,6 +1249,39 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(QCborStreamWriter)
+  @overload(QCborStreamWriter, QCborValue.EncodingOptions)
+  def toCbor(
+      self,
+      writer: QCborStreamWriter,
+      opt: QCborValue.EncodingOptions = (
+          QCborValue.EncodingOptions.NoTransformation),
+  ) -> None:
+    """
+    Calls Qt's 'void QCborValueConstRef::toCbor(QCborStreamWriter &writer,
+    QCborValue::EncodingOptions opt) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalueconstref.html#toCbor
+
+    Parameters
+    ----------
+
+    writer : QCborStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    opt : QCborValue.EncodingOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      QCborValue.EncodingOptions.NoTransformation.
+    """
+    #  void QCborValueConstRef::toCbor(QCborStreamWriter &writer,
+    #      QCborValue::EncodingOptions opt) const
+    self.uglySide.call(
+        'ritual_ZNK18QCborValueConstRef6toCborER17QCborStreamWriter6QFlagsI'
+        'N10QCborValue14EncodingOptionEE',
+        self._addressOf(writer), opt.value,
+    )
 
   @overload()
   @overload(QCborValue.DiagnosticNotationOptions)

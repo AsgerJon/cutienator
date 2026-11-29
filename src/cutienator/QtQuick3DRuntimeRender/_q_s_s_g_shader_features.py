@@ -12,6 +12,7 @@ QSSGShaderFeatures binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -137,7 +138,7 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QSSGShaderFeatures14asDefineStringENS_7FeatureE',
         feature.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   @overload(int)

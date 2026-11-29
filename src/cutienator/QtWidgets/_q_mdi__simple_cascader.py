@@ -40,8 +40,8 @@ class SimpleCascader(QMdi.Rearranger):
   ------------------------------------------
 
   - Qt's 'void QMdi::SimpleCascader::rearrange(QList<QWidget *> &widgets,
-    const QRect &domain) const': takes a type Python has no way to hand over
-    yet.
+    const QRect &domain) const': names 'QList<QWidget *>', which has no cute
+    class yet.
   - Qt's 'QMdi::SimpleCascader::~SimpleCascader()': the destructor: Python
     removes its C++ QMdi::SimpleCascader by it, and has no other use for it.
 

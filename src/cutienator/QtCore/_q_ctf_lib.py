@@ -12,6 +12,7 @@ QCtfLib binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -48,9 +49,9 @@ class QCtfLib(QObject):
   -----------
 
   Every function of Qt's QCtfLib that has a ritual and that Python can call
-  so far, 5 names in all: 'metaObject', 'tr', 'tracepointEnabled',
-  'doTracepoint', 'sessionEnabled'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  so far, 6 names in all: 'metaObject', 'tr', 'tracepointEnabled',
+  'doTracepoint', 'sessionEnabled', 'shutdown'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +65,6 @@ class QCtfLib(QObject):
   - Qt's 'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
     QCtfTracePointEvent &point)': gives 'QCtfTracePointPrivate', which has no
     cute class yet.
-  - Qt's 'void QCtfLib::shutdown(bool *shutdown)': takes a number to change
-    where it is.
 
   What has no ritual
   ------------------
@@ -88,7 +87,7 @@ class QCtfLib(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QCtfLib that has no cute function yet, '__init__',
-    'initializeTracepoint', 'shutdown', holds a function that raises
+    'initializeTracepoint', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -332,6 +331,25 @@ class QCtfLib(QObject):
     #  bool QCtfLib::sessionEnabled()
     return self.uglySide.call('ritual_ZN7QCtfLib14sessionEnabledEv')
 
+  def shutdown(self) -> bool:
+    """
+    Calls Qt's 'void QCtfLib::shutdown(bool *shutdown)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qctflib.html#shutdown
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'shutdown', in that order.
+    """
+    #  void QCtfLib::shutdown(bool *shutdown)
+    shutdown = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN7QCtfLib8shutdownEPb', ctypes.addressof(shutdown),
+    )
+    return shutdown.value
+
   @staticmethod
   def initializeTracepoint(*__, **_) -> Never:
     """
@@ -344,14 +362,3 @@ class QCtfLib(QObject):
         "'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const "
         "QCtfTracePointEvent &point)': gives 'QCtfTracePointPrivate', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def shutdown(*__, **_) -> Never:
-    """
-    Qt's 'void QCtfLib::shutdown(bool *shutdown)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QCtfLib.shutdown' has no cute function yet. Qt's 'void "
-        "QCtfLib::shutdown(bool *shutdown)': takes a number to change where "
-        "it is.")

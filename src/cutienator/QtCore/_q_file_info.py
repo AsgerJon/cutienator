@@ -46,24 +46,22 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileInfo that has a ritual and that Python can call
-  so far, 54 names in all: 'setFile', 'exists', 'refresh', 'filePath',
-  'absoluteFilePath', 'canonicalFilePath', 'fileName', 'baseName',
-  'completeBaseName', 'suffix', 'bundleName', 'completeSuffix', 'path',
-  'absolutePath', 'canonicalPath', 'dir', 'absoluteDir', 'isReadable',
-  'isWritable', 'isExecutable', 'isHidden', 'isNativePath', 'isRelative',
-  'isAbsolute', 'makeAbsolute', 'isFile', 'isDir', 'isSymLink',
+  so far, 55 names in all: 'swap', 'setFile', 'exists', 'refresh',
+  'filePath', 'absoluteFilePath', 'canonicalFilePath', 'fileName',
+  'baseName', 'completeBaseName', 'suffix', 'bundleName', 'completeSuffix',
+  'path', 'absolutePath', 'canonicalPath', 'dir', 'absoluteDir',
+  'isReadable', 'isWritable', 'isExecutable', 'isHidden', 'isNativePath',
+  'isRelative', 'isAbsolute', 'makeAbsolute', 'isFile', 'isDir', 'isSymLink',
   'isSymbolicLink', 'isOther', 'isShortcut', 'isAlias', 'isJunction',
   'isRoot', 'isBundle', 'symLinkTarget', 'readSymLink', 'junctionTarget',
   'owner', 'ownerId', 'group', 'groupId', 'permission', 'size', 'birthTime',
   'metadataChangeTime', 'lastModified', 'lastRead', 'caching', 'setCaching',
-  'stat', '__eq__', '__ne__', 'd_func'. It can be made from Python, in 5
+  'stat', '__eq__', '__ne__', 'd_func'. It can be made from Python, in 6
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFileInfo::QFileInfo(const QFileDevice &file)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QFileInfo::QFileInfo(QFileInfo &&other)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QFileInfo::~QFileInfo()': the destructor: Python removes its C++
@@ -72,10 +70,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QFileInfo &QFileInfo::operator=(QFileInfo &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QFileInfo::swap(QFileInfo &other)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QFileInfo::setFile(const QFileDevice &file)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'std::filesystem::path QFileInfo::filesystemFilePath() const': gives
     a type Python has no way to take yet.
   - Qt's 'std::filesystem::path QFileInfo::filesystemAbsoluteFilePath()
@@ -123,9 +117,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     'filesystemAbsoluteFilePath', 'filesystemAbsolutePath',
     'filesystemCanonicalFilePath', 'filesystemCanonicalPath',
     'filesystemFilePath', 'filesystemJunctionTarget', 'filesystemPath',
-    'filesystemReadSymLink', 'filesystemSymLinkTarget', 'permissions',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'filesystemReadSymLink', 'filesystemSymLinkTarget', 'permissions', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -887,6 +880,25 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  void QFileInfo::setFile(const QString &file)
     self.uglySide.call('ritual_ZN9QFileInfo7setFileERK7QString', file)
 
+  @overload(QFileDevice)
+  def setFile(self, file: QFileDevice) -> None:
+    """
+    Calls Qt's 'void QFileInfo::setFile(const QFileDevice &file)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#setFile
+
+    Parameters
+    ----------
+
+    file : QFileDevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFileInfo::setFile(const QFileDevice &file)
+    self.uglySide.call(
+        'ritual_ZN9QFileInfo7setFileERK11QFileDevice', self._addressOf(file),
+    )
+
   @overload(QDir, str)
   def setFile(self, dir: QDir, file: str) -> None:
     """
@@ -1049,6 +1061,26 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QFileInfoC1ERK7QString', file,
     ))
 
+  @overload(QFileDevice)
+  def __init__(self, file: QFileDevice) -> None:
+    """
+    Notes what was given, for Qt's 'QFileInfo::QFileInfo(const QFileDevice
+    &file)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#QFileInfo
+
+    Parameters
+    ----------
+
+    file : QFileDevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QFileInfo::QFileInfo(const QFileDevice &file)
+    self._noteCreation(QFileInfo, lambda: Rituals.call(
+        'ritual_ZN9QFileInfoC1ERK11QFileDevice', self._addressOf(file),
+    ))
+
   @overload(QDir, str)
   def __init__(self, dir: QDir, file: str) -> None:
     """
@@ -1110,6 +1142,25 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QFileInfo) -> None:
+    """
+    Calls Qt's 'void QFileInfo::swap(QFileInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QFileInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFileInfo::swap(QFileInfo &other)
+    self.uglySide.call(
+        'ritual_ZN9QFileInfo4swapERS_', self._addressOf(other),
+    )
 
   def refresh(self) -> None:
     """
@@ -1282,17 +1333,6 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
         "'QFileInfo.permissions' has no cute function yet. Qt's "
         "'QFile::Permissions QFileInfo::permissions() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QFileInfo::swap(QFileInfo &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfo.swap' has no cute function yet. Qt's 'void "
-        "QFileInfo::swap(QFileInfo &other)': takes a type Python has no way "
-        "to hand over yet.")
 
 
 #  Qt's 'QList<QFileInfo>': the list of QFileInfo, which 'QList[QFileInfo]'

@@ -82,7 +82,7 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str, str)
-  def create(a0: str, a1: str) -> Optional[QObject]:
+  def create(key: str, specification: str) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QGenericPluginFactory::create(const QString &a0,
     const QString &a1)'.
@@ -92,10 +92,10 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    key : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : str
+    specification : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -108,7 +108,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     #  QObject *QGenericPluginFactory::create(const QString &a0, const
     #      QString &a1)
     address = Rituals.call(
-        'ritual_ZN21QGenericPluginFactory6createERK7QStringS2_', a0, a1,
+        'ritual_ZN21QGenericPluginFactory6createERK7QStringS2_',
+        key, specification,
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)

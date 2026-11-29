@@ -290,7 +290,7 @@ class QRubberBand(QWidget):
   @overload(Shape)
   @overload(Shape, QWidget)
   @overload(Shape, NoneType)
-  def __init__(self, a0: Shape, a1: Optional[QWidget] = None) -> None:
+  def __init__(self, s: Shape, p: Optional[QWidget] = None) -> None:
     """
     Notes what was given, for Qt's 'QRubberBand::QRubberBand(Shape a0,
     QWidget *a1)', which is called at the first use.
@@ -300,17 +300,17 @@ class QRubberBand(QWidget):
     Parameters
     ----------
 
-    a0 : Shape
+    s : Shape
       Passed on as its number.
 
-    a1 : Optional[QWidget]
+    p : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  QRubberBand::QRubberBand(Shape a0, QWidget *a1)
     self._noteCreation(QRubberBand, lambda: Rituals.call(
         'ritual_ZN11QRubberBandC1ENS_5ShapeEP7QWidget',
-        a0.value, self._addressOf(a1),
+        s.value, self._addressOf(p),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,7 +452,7 @@ class QRubberBand(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QRubberBand::changeEvent(QEvent *a0)'.
 
@@ -461,7 +461,7 @@ class QRubberBand(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -469,11 +469,11 @@ class QRubberBand(QWidget):
     ritual = 'ritual_ZN11QRubberBand11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QShowEvent)
   @overload(NoneType)
-  def showEvent(self, a0: Optional[QShowEvent]) -> None:
+  def showEvent(self, e: Optional[QShowEvent]) -> None:
     """
     Calls Qt's 'void QRubberBand::showEvent(QShowEvent *a0)'.
 
@@ -482,7 +482,7 @@ class QRubberBand(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QShowEvent]
+    e : Optional[QShowEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -490,7 +490,7 @@ class QRubberBand(QWidget):
     ritual = 'ritual_ZN11QRubberBand9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand9showEventEP10QShowEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QResizeEvent)
   @overload(NoneType)

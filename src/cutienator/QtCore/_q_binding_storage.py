@@ -109,7 +109,7 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   @overload(WAIT['QtPrivate.QBindingStatusAccessToken'])
   def status(
       self,
-      a0: QtPrivate.QBindingStatusAccessToken,
+      QBindingStatusAccessToken: QtPrivate.QBindingStatusAccessToken,
   ) -> Optional[QBindingStatus]:
     """
     Calls Qt's 'const QBindingStatus
@@ -120,7 +120,7 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QtPrivate.QBindingStatusAccessToken
+    QBindingStatusAccessToken : QtPrivate.QBindingStatusAccessToken
       Passed on as a value: Qt reads the C++
       QtPrivate::QBindingStatusAccessToken, which stays Python's own.
 
@@ -137,7 +137,7 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK15QBindingStorage6statusEN9QtPrivate25QBindingStatusAcce'
         'ssTokenE',
-        self._valueOf(a0),
+        self._valueOf(QBindingStatusAccessToken),
     )
     from . import QBindingStatus
     return QBindingStatus._cuteAt(address)

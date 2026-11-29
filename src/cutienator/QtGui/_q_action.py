@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QActionGroup = WAIT['QActionGroup']
+  QActionPrivate = WAIT['QActionPrivate']
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
@@ -63,7 +64,7 @@ class QAction(QObject):
   'setEnabled', 'resetEnabled', 'setDisabled', 'setVisible', 'changed',
   'enabledChanged', 'checkableChanged', 'visibleChanged', 'triggered',
   'hovered', 'toggled', 'menuObject', 'setMenuObject'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +77,6 @@ class QAction(QObject):
     what 'QActionPrivate *QAction::d_func()' takes.
   - Qt's 'QAction::~QAction()': the destructor: Python never removes a C++
     QAction.
-  - Qt's 'QAction::QAction(QActionPrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -805,7 +804,7 @@ class QAction(QObject):
     )
 
   @overload(bool)
-  def setAutoRepeat(self, a0: bool) -> None:
+  def setAutoRepeat(self, on: bool) -> None:
     """
     Calls Qt's 'void QAction::setAutoRepeat(bool a0)'.
 
@@ -814,11 +813,11 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    on : bool
       Passed on as it is.
     """
     #  void QAction::setAutoRepeat(bool a0)
-    self.uglySide.call('ritual_ZN7QAction13setAutoRepeatEb', a0)
+    self.uglySide.call('ritual_ZN7QAction13setAutoRepeatEb', on)
 
   @overload(QFont)
   def setFont(self, font: QFont) -> None:
@@ -839,7 +838,7 @@ class QAction(QObject):
     )
 
   @overload(bool)
-  def setCheckable(self, a0: bool) -> None:
+  def setCheckable(self, b: bool) -> None:
     """
     Calls Qt's 'void QAction::setCheckable(bool a0)'.
 
@@ -848,11 +847,11 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QAction::setCheckable(bool a0)
-    self.uglySide.call('ritual_ZN7QAction12setCheckableEb', a0)
+    self.uglySide.call('ritual_ZN7QAction12setCheckableEb', b)
 
   @overload(QVariant)
   def setData(self, var: QVariant) -> None:
@@ -927,7 +926,7 @@ class QAction(QObject):
     )
 
   @overload(bool)
-  def setChecked(self, a0: bool) -> None:
+  def setChecked(self, b: bool) -> None:
     """
     Calls Qt's 'void QAction::setChecked(bool a0)'.
 
@@ -936,14 +935,14 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QAction::setChecked(bool a0)
-    self.uglySide.call('ritual_ZN7QAction10setCheckedEb', a0)
+    self.uglySide.call('ritual_ZN7QAction10setCheckedEb', b)
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, b: bool) -> None:
     """
     Calls Qt's 'void QAction::setEnabled(bool a0)'.
 
@@ -952,11 +951,11 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QAction::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN7QAction10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN7QAction10setEnabledEb', b)
 
   @overload(bool)
   def setDisabled(self, b: bool) -> None:
@@ -975,7 +974,7 @@ class QAction(QObject):
     self.uglySide.call('ritual_ZN7QAction11setDisabledEb', b)
 
   @overload(bool)
-  def setVisible(self, a0: bool) -> None:
+  def setVisible(self, b: bool) -> None:
     """
     Calls Qt's 'void QAction::setVisible(bool a0)'.
 
@@ -984,11 +983,11 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QAction::setVisible(bool a0)
-    self.uglySide.call('ritual_ZN7QAction10setVisibleEb', a0)
+    self.uglySide.call('ritual_ZN7QAction10setVisibleEb', b)
 
   @overload(QObject)
   @overload(NoneType)
@@ -1106,6 +1105,32 @@ class QAction(QObject):
         self._valueOf(icon), text, self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QActionPrivate, QObject)
+  @overload(QActionPrivate, NoneType)
+  def __init__(self, dd: QActionPrivate, parent: Optional[QObject]) -> None:
+    """
+    Notes what was given, for Qt's 'QAction::QAction(QActionPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaction.html#QAction
+
+    Parameters
+    ----------
+
+    dd : QActionPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAction::QAction(QActionPrivate &dd, QObject *parent)
+    self._noteCreation(QAction, lambda: Rituals.call(
+        'ritual_ZN7QActionC1ER14QActionPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1186,7 +1211,7 @@ class QAction(QObject):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QAction::event(QEvent *a0)'.
 
@@ -1195,7 +1220,7 @@ class QAction(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1203,7 +1228,7 @@ class QAction(QObject):
     ritual = 'ritual_ZN7QAction5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QAction5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   def trigger(self) -> None:
     """

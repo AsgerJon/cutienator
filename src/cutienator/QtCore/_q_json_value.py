@@ -18,15 +18,16 @@ from ..occult import Rituals
 from . import QJsonDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QByteArray, QByteArrayView, QDebug, QJsonArray, QJsonObject
-  from . import QJsonParseError, QLatin1String, QVariant
+  from . import QByteArray, QByteArrayView, QDataStream, QDebug, QJsonArray
+  from . import QJsonObject, QJsonParseError, QLatin1String, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QJsonArray = WAIT['QJsonArray']
   QJsonObject = WAIT['QJsonObject']
@@ -52,12 +53,12 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonValue that has a ritual and that Python can
-  call so far, 24 names in all: 'fromVariant', 'toVariant', 'fromJson',
-  'toJson', 'type', 'isNull', 'isBool', 'isDouble', 'isString', 'isArray',
-  'isObject', 'isUndefined', 'toBool', 'toInt', 'toInteger', 'toDouble',
-  'toString', 'toStringView', 'toArray', 'toObject', '__getitem__', '__eq__',
-  '__ne__', '__rlshift__'. It can be made from Python, in 10 ways; see
-  '__init__'.
+  call so far, 25 names in all: 'swap', 'fromVariant', 'toVariant',
+  'fromJson', 'toJson', 'type', 'isNull', 'isBool', 'isDouble', 'isString',
+  'isArray', 'isObject', 'isUndefined', 'toBool', 'toInt', 'toInteger',
+  'toDouble', 'toString', 'toStringView', 'toArray', 'toObject',
+  '__getitem__', '__eq__', '__ne__', '__rlshift__'. It can be made from
+  Python, in 10 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,13 +77,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QJsonValue &QJsonValue::operator=(QJsonValue &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QJsonValue::swap(QJsonValue &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QJsonValue QJsonValue::operator[](QStringView key) const':
     takes in Python what 'const QJsonValue QJsonValue::operator[](const
     QString &key) const' takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QJsonValue &a1)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,8 +97,6 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJsonValue back gives a copy the ritual made for
     Python, in a new cute QJsonValue.
-  - Each name of Qt's QJsonValue that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QJsonValue, each a class in here as in C++,
@@ -196,6 +191,15 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonValue'
+
+  #  What C++ makes a QJsonValue of, unasked, where a QJsonValue is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QJsonValue is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'QJsonValue.Type', 'bool', 'float', 'int', 'str', 'QLatin1String',
+      'QJsonArray', 'QJsonObject',
+  )
 
   #  Qt's '~QJsonValue()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonValue behind a cute one, and removes it by this ritual.
@@ -756,6 +760,36 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QJsonValue
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonvalue.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QJsonValue &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK10QJsonValue',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -985,13 +1019,21 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QJsonValue) -> None:
     """
-    Qt's 'void QJsonValue::swap(QJsonValue &other)': takes a type Python has
-    no way to hand over yet.
+    Calls Qt's 'void QJsonValue::swap(QJsonValue &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonvalue.html#swap
+
+    Parameters
+    ----------
+
+    other : QJsonValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QJsonValue.swap' has no cute function yet. Qt's 'void "
-        "QJsonValue::swap(QJsonValue &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QJsonValue::swap(QJsonValue &other)
+    self.uglySide.call(
+        'ritual_ZN10QJsonValue4swapERS_', self._addressOf(other),
+    )

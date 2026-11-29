@@ -27,6 +27,7 @@ else:
   #  see 'WAIT'.
   QSqlDriver = WAIT['QSqlDriver']
   QSqlError = WAIT['QSqlError']
+  QSqlResultPrivate = WAIT['QSqlResultPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,7 +55,7 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   'record', 'lastInsertId', 'execBatch', 'detachFromResultSet',
   'setNumericalPrecisionPolicy', 'numericalPrecisionPolicy',
   'setPositionalBindingEnabled', 'isPositionalBindingEnabled', 'nextResult',
-  'resetBindCount'. It can be made from Python, in 1 way; see '__init__'.
+  'resetBindCount'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +64,8 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     Python what 'QSqlResultPrivate *QSqlResult::d_func()' takes.
   - Qt's 'QSqlResult::~QSqlResult()': the destructor: Python never removes a
     C++ QSqlResult.
-  - Qt's 'QSqlResult::QSqlResult(QSqlResultPrivate &dd)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVariantList &QSqlResult::boundValues(Qt::Disambiguated_t a0)':
-    gives a type Python has no way to take yet.
+    gives 'QList<QVariant>', which has no cute class yet.
   - Qt's 'BindingSyntax QSqlResult::bindingSyntax() const': gives the enum
     'QSqlResult::BindingSyntax', whose class cannot be named here.
   - Qt's 'void QSqlResult::virtual_hook(int id, void *data)': names 'void',
@@ -103,6 +102,12 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlResult'
+
+  #  What C++ makes a QSqlResult of, unasked, where a QSqlResult is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSqlResult is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSqlResultPrivate',)
 
   #  A C++ QSqlResult Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -906,6 +911,26 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     #  QSqlResult::QSqlResult(const QSqlDriver *db)
     self._noteCreation(QSqlResult, lambda: Rituals.call(
         'ritual_ZN10QSqlResultC1EPK10QSqlDriver', self._addressOf(db),
+    ))
+
+  @overload(QSqlResultPrivate)
+  def __init__(self, dd: QSqlResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QSqlResult::QSqlResult(QSqlResultPrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#QSqlResult
+
+    Parameters
+    ----------
+
+    dd : QSqlResultPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSqlResult::QSqlResult(QSqlResultPrivate &dd)
+    self._noteCreation(QSqlResult, lambda: Rituals.call(
+        'ritual_ZN10QSqlResultC1ER17QSqlResultPrivate', self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

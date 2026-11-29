@@ -53,8 +53,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     C++ QScxmlEvent by it, and has no other use for it.
   - Qt's 'QScxmlEvent &QScxmlEvent::operator=(const QScxmlEvent &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QScxmlEvent::setEventType(const EventType &type)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QScxmlEvent::setEventType(const EventType &type)': names
+    'QScxmlEvent::EventType', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -494,10 +494,10 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def setEventType(*__, **_) -> Never:
     """
-    Qt's 'void QScxmlEvent::setEventType(const EventType &type)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QScxmlEvent::setEventType(const EventType &type)': names
+    'QScxmlEvent::EventType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlEvent.setEventType' has no cute function yet. Qt's 'void "
-        "QScxmlEvent::setEventType(const EventType &type)': takes a type "
-        "Python has no way to hand over yet.")
+        "QScxmlEvent::setEventType(const EventType &type)': names "
+        "'QScxmlEvent::EventType', which has no cute class yet.")

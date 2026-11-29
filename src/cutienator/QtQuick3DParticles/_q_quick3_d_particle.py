@@ -27,12 +27,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QVector3D, QVector4D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from ..QtQuick3D import QQuick3DNode, QQuick3DObjectPrivate
   from . import QQuick3DParticleEmitter, QQuick3DParticleSystem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QQuick3DNode = WAIT['QQuick3DNode']
+  QQuick3DObjectPrivate = WAIT['QQuick3DObjectPrivate']
   QQuick3DParticleEmitter = WAIT['QQuick3DParticleEmitter']
   QQuick3DParticleSystem = WAIT['QQuick3DParticleSystem']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
@@ -71,7 +74,7 @@ class QQuick3DParticle(QQuick3DObject):
   'hasTransparencyChanged', 'sortModeChanged', 'componentComplete', 'reset',
   'doSetMaxAmount', 'updateNodeLayers', 'updateBurstIndex',
   'nextCurrentIndex', 'updateSpatialNode', 'setDepthBias', 'depthBias'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +87,6 @@ class QQuick3DParticle(QQuick3DObject):
     inner workings.
   - Qt's 'QQuick3DParticle::~QQuick3DParticle()': the destructor: Python
     never removes a C++ QQuick3DParticle.
-  - Qt's 'QQuick3DParticle::QQuick3DParticle(QQuick3DObjectPrivate &dd,
-    QQuick3DNode *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -196,6 +197,12 @@ class QQuick3DParticle(QQuick3DObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticle'
+
+  #  What C++ makes a QQuick3DParticle of, unasked, where a QQuick3DParticle
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuick3DParticle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DObject', 'QQuick3DObjectPrivate',)
 
   #  A C++ QQuick3DParticle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -827,6 +834,41 @@ class QQuick3DParticle(QQuick3DObject):
     self._noteCreation(QQuick3DParticle, lambda: Rituals.call(
         'ritual_ZN16QQuick3DParticleC1EP14QQuick3DObject',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuick3DObjectPrivate)
+  @overload(QQuick3DObjectPrivate, QQuick3DNode)
+  @overload(QQuick3DObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuick3DObjectPrivate,
+      parent: Optional[QQuick3DNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DParticle::QQuick3DParticle(QQuick3DObjectPrivate &dd,
+    QQuick3DNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticle.html#QQuick3DParticle
+
+    Parameters
+    ----------
+
+    dd : QQuick3DObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuick3DParticle::QQuick3DParticle(QQuick3DObjectPrivate &dd,
+    #      QQuick3DNode *parent)
+    self._noteCreation(QQuick3DParticle, lambda: Rituals.call(
+        'ritual_ZN16QQuick3DParticleC1ER21QQuick3DObjectPrivateP12QQuick3DN'
+        'ode',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

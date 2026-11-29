@@ -169,6 +169,13 @@ class ZoomMenu(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ZoomMenu'
 
+  #  What C++ makes a qdesigner_internal::ZoomMenu of, unasked, where a
+  #  qdesigner_internal::ZoomMenu is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a qdesigner_internal::ZoomMenu is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -338,7 +345,7 @@ class ZoomMenu(QObject):
 
   @overload(QAction)
   @overload(NoneType)
-  def slotZoomMenu(self, a0: Optional[QAction]) -> None:
+  def slotZoomMenu(self, a: Optional[QAction]) -> None:
     """
     Calls Qt's 'void qdesigner_internal::ZoomMenu::slotZoomMenu(QAction
     *a0)'.
@@ -349,14 +356,14 @@ class ZoomMenu(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    a : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void qdesigner_internal::ZoomMenu::slotZoomMenu(QAction *a0)
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal8ZoomMenu12slotZoomMenuEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(a),
     )
 
   @staticmethod

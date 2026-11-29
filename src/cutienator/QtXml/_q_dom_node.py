@@ -17,8 +17,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QTextStream
   from . import QDomAttr, QDomCDATASection, QDomCharacterData, QDomComment
   from . import QDomDocument, QDomDocumentFragment, QDomDocumentType
   from . import QDomElement, QDomEntity, QDomEntityReference
@@ -29,6 +30,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDomNodePrivate = WAIT['QDomNodePrivate']
+  QTextStream = WAIT['QTextStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,7 +50,7 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomNode that has a ritual and that Python can call
-  so far, 63 names in all: '__eq__', '__ne__', 'insertBefore', 'insertAfter',
+  so far, 64 names in all: '__eq__', '__ne__', 'insertBefore', 'insertAfter',
   'replaceChild', 'removeChild', 'appendChild', 'hasChildNodes', 'cloneNode',
   'normalize', 'isSupported', 'nodeName', 'nodeType', 'parentNode',
   'childNodes', 'firstChild', 'lastChild', 'previousSibling', 'nextSibling',
@@ -60,7 +62,7 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   'namedItem', 'isNull', 'clear', 'toAttr', 'toCDATASection',
   'toDocumentFragment', 'toDocument', 'toDocumentType', 'toElement',
   'toEntityReference', 'toText', 'toEntity', 'toNotation',
-  'toProcessingInstruction', 'toCharacterData', 'toComment',
+  'toProcessingInstruction', 'toCharacterData', 'toComment', 'save',
   'firstChildElement', 'lastChildElement', 'previousSiblingElement',
   'nextSiblingElement', 'lineNumber', 'columnNumber'. It can be made from
   Python, in 3 ways; see '__init__'.
@@ -72,8 +74,6 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QDomNode::~QDomNode()': the destructor: Python removes its C++
     QDomNode by it, and has no other use for it.
-  - Qt's 'void QDomNode::save(QTextStream &a0, int a1, EncodingPolicy a2)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -86,8 +86,6 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDomNode back gives a copy the ritual made for
     Python, in a new cute QDomNode.
-  - Each name of Qt's QDomNode that has no cute function yet, 'save', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDomNode, each a class in here as in C++, and
@@ -133,6 +131,12 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNode'
+
+  #  What C++ makes a QDomNode of, unasked, where a QDomNode is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QDomNode is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDomNodePrivate',)
 
   #  Qt's '~QDomNode()'. Naming it makes this a value class: Python owns
   #  every C++ QDomNode behind a cute one, and removes it by this ritual.
@@ -1351,13 +1355,36 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
     #  void QDomNode::clear()
     self.uglySide.call('ritual_ZN8QDomNode5clearEv')
 
-  @staticmethod
-  def save(*__, **_) -> Never:
+  @overload(QTextStream, int)
+  @overload(QTextStream, int, EncodingPolicy)
+  def save(
+      self,
+      stream: QTextStream,
+      indent: int,
+      encodingPolicy: EncodingPolicy = EncodingPolicy.EncodingFromDocument,
+  ) -> None:
     """
-    Qt's 'void QDomNode::save(QTextStream &a0, int a1, EncodingPolicy a2)
-    const': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QDomNode::save(QTextStream &a0, int a1, EncodingPolicy
+    a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnode.html#save
+
+    Parameters
+    ----------
+
+    stream : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    indent : int
+      Passed on as it is.
+
+    encodingPolicy : EncodingPolicy
+      Passed on as its number. May be left out, as in Qt: it is then
+      EncodingPolicy.EncodingFromDocument.
     """
-    raise NotImplementedError(
-        "'QDomNode.save' has no cute function yet. Qt's 'void "
-        "QDomNode::save(QTextStream &a0, int a1, EncodingPolicy a2) const': "
-        "takes a type Python has no way to hand over yet.")
+    #  void QDomNode::save(QTextStream &a0, int a1, EncodingPolicy a2) const
+    self.uglySide.call(
+        'ritual_ZNK8QDomNode4saveER11QTextStreamiNS_14EncodingPolicyE',
+        self._addressOf(stream), indent, encodingPolicy.value,
+    )

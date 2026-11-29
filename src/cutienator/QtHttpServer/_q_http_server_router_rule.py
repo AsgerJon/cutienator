@@ -20,11 +20,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject, QRegularExpressionMatch
-  from . import QHttpServerRouterRulePrivate
+  from . import QHttpServerResponder, QHttpServerRouterRulePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QHttpServerResponder = WAIT['QHttpServerResponder']
   QHttpServerRouterRulePrivate = WAIT['QHttpServerRouterRulePrivate']
   QRegularExpressionMatch = WAIT['QRegularExpressionMatch']
 
@@ -42,7 +43,7 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouterRule that has a ritual and that
-  Python can call so far, 4 names in all: 'd_func', 'contextObject',
+  Python can call so far, 5 names in all: 'd_func', 'contextObject', 'exec',
   'hasValidMethods', 'matches'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -58,9 +59,6 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     'QtPrivate::QSlotObjectBase', which has no cute class yet.
   - Qt's 'QHttpServerRouterRule::~QHttpServerRouterRule()': the destructor:
     Python never removes a C++ QHttpServerRouterRule.
-  - Qt's 'bool QHttpServerRouterRule::exec(const QHttpServerRequest &request,
-    QHttpServerResponder &responder) const': takes a type Python has no way
-    to hand over yet.
   - Qt's 'bool
     QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMetaType>
     metaTypes, const QHash<QMetaType, QString> &converters)': takes a type
@@ -84,8 +82,8 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QHttpServerRouterRule.
   - Each name of Qt's QHttpServerRouterRule that has no cute function yet,
     'bindCaptured', 'bindCapturedImpl', 'bind_front', 'createPathRegexp',
-    'exec', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +97,12 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerRouterRule'
+
+  #  What C++ makes a QHttpServerRouterRule of, unasked, where a
+  #  QHttpServerRouterRule is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QHttpServerRouterRule is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHttpServerRouterRulePrivate',)
 
   #  A C++ QHttpServerRouterRule Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -153,6 +157,37 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
+
+  @overload(QHttpServerRequest, QHttpServerResponder)
+  def exec(
+      self,
+      request: QHttpServerRequest,
+      responder: QHttpServerResponder,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QHttpServerRouterRule::exec(const QHttpServerRequest
+    &request, QHttpServerResponder &responder) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouterrule.html#exec
+
+    Parameters
+    ----------
+
+    request : QHttpServerRequest
+      Passed on as a value: Qt reads the C++ QHttpServerRequest, which stays
+      Python's own.
+
+    responder : QHttpServerResponder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QHttpServerRouterRule::exec(const QHttpServerRequest &request,
+    #      QHttpServerResponder &responder) const
+    return self.uglySide.call(
+        'ritual_ZNK21QHttpServerRouterRule4execERK18QHttpServerRequestR20QH'
+        'ttpServerResponder',
+        self._valueOf(request), self._addressOf(responder),
+    )
 
   def hasValidMethods(self) -> bool:
     """
@@ -330,16 +365,3 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
         "QHttpServerRouterRule::createPathRegexp(std::initializer_list<QMeta"
         "Type> metaTypes, const QHash<QMetaType, QString> &converters)': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def exec(*__, **_) -> Never:
-    """
-    Qt's 'bool QHttpServerRouterRule::exec(const QHttpServerRequest &request,
-    QHttpServerResponder &responder) const': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerRouterRule.exec' has no cute function yet. Qt's 'bool "
-        "QHttpServerRouterRule::exec(const QHttpServerRequest &request, "
-        "QHttpServerResponder &responder) const': takes a type Python has "
-        "no way to hand over yet.")

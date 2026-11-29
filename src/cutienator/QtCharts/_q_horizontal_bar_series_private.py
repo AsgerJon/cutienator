@@ -90,6 +90,13 @@ class QHorizontalBarSeriesPrivate(QAbstractBarSeriesPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHorizontalBarSeriesPrivate'
 
+  #  What C++ makes a QHorizontalBarSeriesPrivate of, unasked, where a
+  #  QHorizontalBarSeriesPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QHorizontalBarSeriesPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QHorizontalBarSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

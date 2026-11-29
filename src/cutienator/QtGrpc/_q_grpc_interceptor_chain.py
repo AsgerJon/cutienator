@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -30,7 +31,7 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChain that has a ritual and that
-  Python can call so far, 7 names in all: 'clear', 'size', 'isEmpty',
+  Python can call so far, 8 names in all: 'swap', 'clear', 'size', 'isEmpty',
   'empty', 'hasHandlerFor', 'warnNullInterceptor', 'd_func'. It can be made
   from Python, in 1 way; see '__init__'.
 
@@ -44,8 +45,6 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGrpcInterceptorChain
     &QGrpcInterceptorChain::operator=(QGrpcInterceptorChain &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGrpcInterceptorChain::swap(QGrpcInterceptorChain &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
     bindings)': names 'void', which has no cute class yet.
@@ -72,8 +71,8 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QGrpcInterceptorChain.
   - Each name of Qt's QGrpcInterceptorChain that has no cute function yet,
     'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt', 'set',
-    'setHelper', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'setHelper', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +201,26 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QGrpcInterceptorChain) -> None:
+    """
+    Calls Qt's 'void QGrpcInterceptorChain::swap(QGrpcInterceptorChain
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html#swap
+
+    Parameters
+    ----------
+
+    other : QGrpcInterceptorChain
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorChain::swap(QGrpcInterceptorChain &other)
+    self.uglySide.call(
+        'ritual_ZN21QGrpcInterceptorChain4swapERS_', self._addressOf(other),
+    )
 
   def clear(self) -> None:
     """
@@ -344,14 +363,3 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         "'QGrpcInterceptorChain.setHelper' has no cute function yet. Qt's "
         "'QGrpcInterceptorChain::setHelper': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcInterceptorChain::swap(QGrpcInterceptorChain &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.swap' has no cute function yet. Qt's 'void "
-        "QGrpcInterceptorChain::swap(QGrpcInterceptorChain &other)': takes "
-        "a type Python has no way to hand over yet.")

@@ -13,6 +13,7 @@ QtBluetoothPrivate::OrgBluezAdapter1Interface binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -123,7 +124,7 @@ class OrgBluezAdapter1Interface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QtBluetoothPrivate25OrgBluezAdapter1Interface19staticIn'
         'terfaceNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,13 +20,14 @@ from . import Qt, QList, QLocale
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QByteArrayView, QDateTime, QDebug
+  from . import QByteArray, QByteArrayView, QDataStream, QDateTime, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
+  QDataStream = WAIT['QDataStream']
   QDateTime = WAIT['QDateTime']
   QDebug = WAIT['QDebug']
 
@@ -44,10 +45,10 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimeZone that has a ritual and that Python can call
-  so far, 32 names in all: 'isValid', 'fromSecondsAheadOfUtc', 'timeSpec',
-  'fixedSecondsAheadOfUtc', 'isUtcOrFixedOffset', 'asBackendZone',
-  'hasAlternativeName', 'id', 'country', 'comment', 'displayName',
-  'abbreviation', 'offsetFromUtc', 'standardTimeOffset',
+  so far, 33 names in all: 'swap', 'isValid', 'fromSecondsAheadOfUtc',
+  'timeSpec', 'fixedSecondsAheadOfUtc', 'isUtcOrFixedOffset',
+  'asBackendZone', 'hasAlternativeName', 'id', 'country', 'comment',
+  'displayName', 'abbreviation', 'offsetFromUtc', 'standardTimeOffset',
   'daylightTimeOffset', 'hasDaylightTime', 'isDaylightTime', 'offsetData',
   'hasTransitions', 'nextTransition', 'previousTransition',
   'systemTimeZoneId', 'systemTimeZone', 'utc', 'isTimeZoneIdAvailable',
@@ -72,8 +73,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTimeZone &QTimeZone::operator=(QTimeZone &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QTimeZone::swap(QTimeZone &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QTimeZone QTimeZone::fromDurationAheadOfUtc(std::chrono::seconds
     offset)': takes a type Python has no way to hand over yet.
   - Qt's 'QLocale::Territory QTimeZone::territory() const': gives a type
@@ -90,10 +89,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QByteArray> QTimeZone::windowsIdToIanaIds(const QByteArray
     &windowsId, QLocale::Territory territory)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &ds, const QTimeZone &tz)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QTimeZone::QTimeZone(QTimeZonePrivate &dd)': takes a type Python
-    has no way to hand over yet.
+  - Qt's 'QTimeZone::QTimeZone(QTimeZonePrivate &dd)': names
+    'QTimeZonePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -112,8 +109,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   - A function giving a QTimeZone back gives a copy the ritual made for
     Python, in a new cute QTimeZone.
   - Each name of Qt's QTimeZone that has no cute function yet,
-    'fromDurationAheadOfUtc', 'swap', 'territory', 'transitions', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'fromDurationAheadOfUtc', 'territory', 'transitions', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTimeZone, each a class in here as in C++,
@@ -534,6 +531,12 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTimeZone'
+
+  #  What C++ makes a QTimeZone of, unasked, where a QTimeZone is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QTimeZone is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QTimeZone.Initialization',)
 
   #  Qt's '~QTimeZone()'. Naming it makes this a value class: Python owns
   #  every C++ QTimeZone behind a cute one, and removes it by this ritual.
@@ -1056,6 +1059,36 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, ds: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &ds, const QTimeZone
+    &tz)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#operator<<
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &ds, const QTimeZone &tz)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK9QTimeZone',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:
     """
@@ -1208,6 +1241,25 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QTimeZone) -> None:
+    """
+    Calls Qt's 'void QTimeZone::swap(QTimeZone &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#swap
+
+    Parameters
+    ----------
+
+    other : QTimeZone
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTimeZone::swap(QTimeZone &other)
+    self.uglySide.call(
+        'ritual_ZN9QTimeZone4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def fromDurationAheadOfUtc(*__, **_) -> Never:
     """
@@ -1218,17 +1270,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
         "'QTimeZone.fromDurationAheadOfUtc' has no cute function yet. Qt's "
         "'QTimeZone QTimeZone::fromDurationAheadOfUtc(std::chrono::seconds "
         "offset)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTimeZone::swap(QTimeZone &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimeZone.swap' has no cute function yet. Qt's 'void "
-        "QTimeZone::swap(QTimeZone &other)': takes a type Python has no way "
-        "to hand over yet.")
 
   @staticmethod
   def territory(*__, **_) -> Never:

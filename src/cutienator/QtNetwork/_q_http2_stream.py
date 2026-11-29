@@ -79,17 +79,17 @@ class QHttp2Stream(QObject):
   - Qt's 'HPack::HttpHeader QHttp2Stream::receivedHeaders() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QHttp2Stream::headersReceived(const HPack::HttpHeader
-    &headers, bool endStream)': takes a type Python has no way to hand over
-    yet.
+    &headers, bool endStream)': names 'HPack::HttpHeader', which has no cute
+    class yet.
   - Qt's 'bool QHttp2Stream::sendHEADERS(const HPack::HttpHeader &headers,
-    bool endStream, quint8 priority)': takes a type Python has no way to hand
-    over yet.
+    bool endStream, quint8 priority)': names 'HPack::HttpHeader', which has
+    no cute class yet.
   - Qt's 'void QHttp2Stream::transitionState(StateTransition transition)':
     names the enum 'QHttp2Stream::StateTransition', whose class cannot be
     named here.
   - Qt's 'void QHttp2Stream::handleHEADERS(Http2::FrameFlags frameFlags,
-    const HPack::HttpHeader &headers)': takes a type Python has no way to
-    hand over yet.
+    const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -1095,27 +1095,27 @@ class QHttp2Stream(QObject):
   def handleHEADERS(*__, **_) -> Never:
     """
     Qt's 'void QHttp2Stream::handleHEADERS(Http2::FrameFlags frameFlags,
-    const HPack::HttpHeader &headers)': takes a type Python has no way to
-    hand over yet.
+    const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QHttp2Stream.handleHEADERS' has no cute function yet. Qt's 'void "
         "QHttp2Stream::handleHEADERS(Http2::FrameFlags frameFlags, const "
-        "HPack::HttpHeader &headers)': takes a type Python has no way to "
-        "hand over yet.")
+        "HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has "
+        "no cute class yet.")
 
   @staticmethod
   def headersReceived(*__, **_) -> Never:
     """
     Qt's 'void QHttp2Stream::headersReceived(const HPack::HttpHeader
-    &headers, bool endStream)': takes a type Python has no way to hand over
-    yet.
+    &headers, bool endStream)': names 'HPack::HttpHeader', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QHttp2Stream.headersReceived' has no cute function yet. Qt's "
         "'void QHttp2Stream::headersReceived(const HPack::HttpHeader "
-        "&headers, bool endStream)': takes a type Python has no way to hand "
-        "over yet.")
+        "&headers, bool endStream)': names 'HPack::HttpHeader', which has "
+        "no cute class yet.")
 
   @staticmethod
   def receivedHeaders(*__, **_) -> Never:
@@ -1132,14 +1132,14 @@ class QHttp2Stream(QObject):
   def sendHEADERS(*__, **_) -> Never:
     """
     Qt's 'bool QHttp2Stream::sendHEADERS(const HPack::HttpHeader &headers,
-    bool endStream, quint8 priority)': takes a type Python has no way to hand
-    over yet.
+    bool endStream, quint8 priority)': names 'HPack::HttpHeader', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QHttp2Stream.sendHEADERS' has no cute function yet. Qt's 'bool "
         "QHttp2Stream::sendHEADERS(const HPack::HttpHeader &headers, bool "
-        "endStream, quint8 priority)': takes a type Python has no way to "
-        "hand over yet.")
+        "endStream, quint8 priority)': names 'HPack::HttpHeader', which has "
+        "no cute class yet.")
 
   @staticmethod
   def transitionState(*__, **_) -> Never:

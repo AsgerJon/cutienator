@@ -51,13 +51,11 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's ObjectInCreationGCAnchorList that has a ritual and
   that Python can call so far, 2 names in all: 'trackObject', 'canTrack'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
-    QV4::Scope &scope)': takes a type Python has no way to hand over yet.
   - Qt's 'ObjectInCreationGCAnchorList::~ObjectInCreationGCAnchorList()': the
     destructor: Python removes its C++ ObjectInCreationGCAnchorList by it,
     and has no other use for it.
@@ -87,6 +85,13 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ObjectInCreationGCAnchorList'
+
+  #  What C++ makes a ObjectInCreationGCAnchorList of, unasked, where a
+  #  ObjectInCreationGCAnchorList is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a ObjectInCreationGCAnchorList is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QV4.Scope',)
 
   #  Qt's '~ObjectInCreationGCAnchorList()'. Naming it makes this a value
   #  class: Python owns every C++ ObjectInCreationGCAnchorList behind a cute
@@ -146,6 +151,30 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
     #  ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList()
     self._noteCreation(ObjectInCreationGCAnchorList, lambda: Rituals.call(
         'ritual_ZN28ObjectInCreationGCAnchorListC1Ev',
+    ))
+
+  @overload(WAIT['QV4.Scope'])
+  def __init__(self, scope: QV4.Scope) -> None:
+    """
+    Notes what was given, for Qt's
+    'ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
+    QV4::Scope &scope)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/objectincreationgcanchorlist.html
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
+    #      QV4::Scope &scope)
+    self._noteCreation(ObjectInCreationGCAnchorList, lambda: Rituals.call(
+        'ritual_ZN28ObjectInCreationGCAnchorListC1ERKN3QV45ScopeE',
+        self._addressOf(scope),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

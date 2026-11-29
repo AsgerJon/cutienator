@@ -247,8 +247,8 @@ class QAudioDevices(QPlatformAudioDevices):
   @overload(QAudioDevice, QAudioFormat, NoneType)
   def createAudioSource(
       self,
-      a0: QAudioDevice,
-      a1: QAudioFormat,
+      device: QAudioDevice,
+      format: QAudioFormat,
       parent: Optional[QObject],
   ) -> Optional[QPlatformAudioSource]:
     """
@@ -262,11 +262,11 @@ class QAudioDevices(QPlatformAudioDevices):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
-    a1 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
@@ -287,7 +287,7 @@ class QAudioDevices(QPlatformAudioDevices):
     address = self.uglySide.call(
         'ritual_ZN10QtPipeWire13QAudioDevices17createAudioSourceERK12QAudio'
         'DeviceRK12QAudioFormatP7QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
         'QObject'),
     )
     from . import QPlatformAudioSource
@@ -297,8 +297,8 @@ class QAudioDevices(QPlatformAudioDevices):
   @overload(QAudioDevice, QAudioFormat, NoneType)
   def createAudioSink(
       self,
-      a0: QAudioDevice,
-      a1: QAudioFormat,
+      device: QAudioDevice,
+      format: QAudioFormat,
       parent: Optional[QObject],
   ) -> Optional[QPlatformAudioSink]:
     """
@@ -312,11 +312,11 @@ class QAudioDevices(QPlatformAudioDevices):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
-    a1 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
 
@@ -336,7 +336,7 @@ class QAudioDevices(QPlatformAudioDevices):
     address = self.uglySide.call(
         'ritual_ZN10QtPipeWire13QAudioDevices15createAudioSinkERK12QAudioDe'
         'viceRK12QAudioFormatP7QObject',
-        self._valueOf(a0), self._valueOf(a1), self._addressOf(parent,
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
         'QObject'),
     )
     from . import QPlatformAudioSink

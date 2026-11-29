@@ -67,8 +67,8 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
   - Qt's 'Qt3DCore::QEntity
     *Qt3DRender::Render::LoadSceneJob::tryLoadScene(QSceneLoader::Status
     &finalStatus, const QStringList &extensions, const std::function<void
-    (QSceneImporter *)> &importerSetupFunc)': takes a type Python has no way
-    to hand over yet.
+    (QSceneImporter *)> &importerSetupFunc)': names
+    'Qt3DRender::QSceneLoader::Status', which has no cute class yet.
   - Qt's 'const LoadSceneJobPrivate
     *Qt3DRender::Render::LoadSceneJob::d_func() const': takes in Python what
     'LoadSceneJobPrivate *Qt3DRender::Render::LoadSceneJob::d_func()' takes.
@@ -359,13 +359,13 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
     Qt's 'Qt3DCore::QEntity
     *Qt3DRender::Render::LoadSceneJob::tryLoadScene(QSceneLoader::Status
     &finalStatus, const QStringList &extensions, const std::function<void
-    (QSceneImporter *)> &importerSetupFunc)': takes a type Python has no way
-    to hand over yet.
+    (QSceneImporter *)> &importerSetupFunc)': names
+    'Qt3DRender::QSceneLoader::Status', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.LoadSceneJob.tryLoadScene' has no cute function "
         "yet. Qt's 'Qt3DCore::QEntity "
         "*Qt3DRender::Render::LoadSceneJob::tryLoadScene(QSceneLoader::Statu"
         "s &finalStatus, const QStringList &extensions, const "
-        "std::function<void (QSceneImporter *)> &importerSetupFunc)': takes "
-        "a type Python has no way to hand over yet.")
+        "std::function<void (QSceneImporter *)> &importerSetupFunc)': names "
+        "'Qt3DRender::QSceneLoader::Status', which has no cute class yet.")

@@ -65,10 +65,11 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     Python what 'QAbstractItemModel *QQmlAdaptorModel::aim()' takes.
   - Qt's 'QQmlDelegateModelItem *QQmlAdaptorModel::createItem(const
     QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, int index)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute
+    class yet.
   - Qt's 'bool QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *>
-    &items, int index, int count, const QList<int> &roles) const': takes a
-    type Python has no way to hand over yet.
+    &items, int index, int count, const QList<int> &roles) const': names
+    'QList<int>', which has no cute class yet.
 
   What to expect
   --------------
@@ -97,47 +98,26 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlAdaptorModel::Accessors yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Every function of Qt's QQmlAdaptorModel::Accessors that has a ritual and
+    that Python can call so far, 9 names in all: 'rowCount', 'columnCount',
+    'cleanup', 'value', 'replaceWatchedRoles', 'parentModelIndex',
+    'modelIndex', 'canFetchMore', 'fetchMore'. It can be made from Python, in
+    1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QQmlAdaptorModel::Accessors::~Accessors()': the destructor:
       Python never removes a C++ QQmlAdaptorModel::Accessors.
-    - Qt's 'int QQmlAdaptorModel::Accessors::rowCount(const QQmlAdaptorModel
-      &a0) const': takes a type Python has no way to hand over yet.
-    - Qt's 'int QQmlAdaptorModel::Accessors::columnCount(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
-    - Qt's 'void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel &a0)
-      const': takes a type Python has no way to hand over yet.
-    - Qt's 'QVariant QQmlAdaptorModel::Accessors::value(const
-      QQmlAdaptorModel &a0, int a1, const QString &a2) const': takes a type
-      Python has no way to hand over yet.
     - Qt's 'QQmlDelegateModelItem
       *QQmlAdaptorModel::Accessors::createItem(QQmlAdaptorModel &a0, const
       QQmlRefPointer<QQmlDelegateModelItemMetaType> &a1, int a2, int a3, int
-      a4)': takes a type Python has no way to hand over yet.
+      a4)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has
+      no cute class yet.
     - Qt's 'bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel
       &a0, const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
-      QList<int> &a4) const': takes a type Python has no way to hand over
+      QList<int> &a4) const': names 'QList<int>', which has no cute class
       yet.
-    - Qt's 'void
-      QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorModel &a0,
-      const QList<QByteArray> &a1, const QList<QByteArray> &a2) const': takes
-      a type Python has no way to hand over yet.
-    - Qt's 'QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
-    - Qt's 'QVariant QQmlAdaptorModel::Accessors::modelIndex(const
-      QQmlAdaptorModel &a0, int a1) const': takes a type Python has no way to
-      hand over yet.
-    - Qt's 'bool QQmlAdaptorModel::Accessors::canFetchMore(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
-    - Qt's 'void QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0)
-      const': takes a type Python has no way to hand over yet.
 
     What to expect
     --------------
@@ -151,11 +131,16 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QQmlAdaptorModel::Accessors.
     - Each name of Qt's QQmlAdaptorModel::Accessors that has no cute function
-      yet, 'canFetchMore', 'cleanup', 'columnCount', 'createItem',
-      'fetchMore', 'modelIndex', 'notify', 'parentModelIndex',
-      'replaceWatchedRoles', 'rowCount', 'value', holds a function that
-      raises 'NotImplementedError', and its docstring says why.
+      yet, 'createItem', 'notify', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QByteArray = WAIT['QByteArray']
+      QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +223,184 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload(QQmlAdaptorModel)
+    def rowCount(self, parent: QQmlAdaptorModel) -> int:
+      """
+      Calls Qt's 'int QQmlAdaptorModel::Accessors::rowCount(const
+      QQmlAdaptorModel &a0) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#rowCount
+
+      Parameters
+      ----------
+
+      parent : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  int QQmlAdaptorModel::Accessors::rowCount(const QQmlAdaptorModel
+      #      &a0) const
+      return self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors8rowCountERKS_',
+          self._addressOf(parent),
+      )
+
+    @overload(QQmlAdaptorModel)
+    def columnCount(self, parent: QQmlAdaptorModel) -> int:
+      """
+      Calls Qt's 'int QQmlAdaptorModel::Accessors::columnCount(const
+      QQmlAdaptorModel &a0) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#columnCount
+
+      Parameters
+      ----------
+
+      parent : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  int QQmlAdaptorModel::Accessors::columnCount(const QQmlAdaptorModel
+      #      &a0) const
+      return self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors11columnCountERKS_',
+          self._addressOf(parent),
+      )
+
+    @overload(QQmlAdaptorModel, int, str)
+    def value(self, a0: QQmlAdaptorModel, a1: int, a2: str) -> QVariant:
+      """
+      Calls Qt's 'QVariant QQmlAdaptorModel::Accessors::value(const
+      QQmlAdaptorModel &a0, int a1, const QString &a2) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#value
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      a1 : int
+        Passed on as it is.
+
+      a2 : str
+        Passed on as it is: a QString is made of it for the call.
+
+      Returns
+      -------
+
+      QVariant
+        A new cute QVariant around the copy Qt gave back. Python owns it.
+      """
+      #  QVariant QQmlAdaptorModel::Accessors::value(const QQmlAdaptorModel
+      #      &a0, int a1, const QString &a2) const
+      address = self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors5valueERKS_iRK7QString',
+          self._addressOf(a0), a1, a2,
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteOwning(address)
+
+    @overload(QQmlAdaptorModel)
+    def parentModelIndex(self, a0: QQmlAdaptorModel) -> QVariant:
+      """
+      Calls Qt's 'QVariant
+      QQmlAdaptorModel::Accessors::parentModelIndex(const QQmlAdaptorModel
+      &a0) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#parentModelIndex
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      Returns
+      -------
+
+      QVariant
+        A new cute QVariant around the copy Qt gave back. Python owns it.
+      """
+      #  QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const
+      #      QQmlAdaptorModel &a0) const
+      address = self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors16parentModelIndexERKS_',
+          self._addressOf(a0),
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteOwning(address)
+
+    @overload(QQmlAdaptorModel, int)
+    def modelIndex(self, a0: QQmlAdaptorModel, a1: int) -> QVariant:
+      """
+      Calls Qt's 'QVariant QQmlAdaptorModel::Accessors::modelIndex(const
+      QQmlAdaptorModel &a0, int a1) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#modelIndex
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      a1 : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QVariant
+        A new cute QVariant around the copy Qt gave back. Python owns it.
+      """
+      #  QVariant QQmlAdaptorModel::Accessors::modelIndex(const
+      #      QQmlAdaptorModel &a0, int a1) const
+      address = self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors10modelIndexERKS_i',
+          self._addressOf(a0), a1,
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteOwning(address)
+
+    @overload(QQmlAdaptorModel)
+    def canFetchMore(self, a0: QQmlAdaptorModel) -> bool:
+      """
+      Calls Qt's 'bool QQmlAdaptorModel::Accessors::canFetchMore(const
+      QQmlAdaptorModel &a0) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#canFetchMore
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  bool QQmlAdaptorModel::Accessors::canFetchMore(const
+      #      QQmlAdaptorModel &a0) const
+      return self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors12canFetchMoreERKS_',
+          self._addressOf(a0),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,42 +452,95 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def canFetchMore(*__, **_) -> Never:
+    @overload(QQmlAdaptorModel)
+    def cleanup(self, a0: QQmlAdaptorModel) -> None:
       """
-      Qt's 'bool QQmlAdaptorModel::Accessors::canFetchMore(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.canFetchMore' has no cute function "
-          "yet. Qt's 'bool QQmlAdaptorModel::Accessors::canFetchMore(const "
-          "QQmlAdaptorModel &a0) const': takes a type Python has no way to "
-          "hand over yet.")
+      Calls Qt's 'void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel
+      &a0) const'.
 
-    @staticmethod
-    def cleanup(*__, **_) -> Never:
-      """
-      Qt's 'void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel &a0)
-      const': takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.cleanup' has no cute function yet. "
-          "Qt's 'void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel "
-          "&a0) const': takes a type Python has no way to hand over yet.")
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#cleanup
 
-    @staticmethod
-    def columnCount(*__, **_) -> Never:
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      Qt's 'int QQmlAdaptorModel::Accessors::columnCount(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
+      #  void QQmlAdaptorModel::Accessors::cleanup(QQmlAdaptorModel &a0)
+      #      const
+      self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_',
+          self._addressOf(a0),
+      )
+
+    @overload(QQmlAdaptorModel, QList[QByteArray], QList[QByteArray])
+    def replaceWatchedRoles(
+        self,
+        a0: QQmlAdaptorModel,
+        a1: QList[QByteArray],
+        a2: QList[QByteArray],
+    ) -> None:
       """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.columnCount' has no cute function "
-          "yet. Qt's 'int QQmlAdaptorModel::Accessors::columnCount(const "
-          "QQmlAdaptorModel &a0) const': takes a type Python has no way to "
-          "hand over yet.")
+      Calls Qt's 'void
+      QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorModel &a0,
+      const QList<QByteArray> &a1, const QList<QByteArray> &a2) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+
+      a1 : QList[QByteArray]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+
+      a2 : QList[QByteArray]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+      """
+      #  void QQmlAdaptorModel::Accessors::replaceWatchedRoles(
+      #      QQmlAdaptorModel &a0, const QList<QByteArray> &a1, const
+      #      QList<QByteArray> &a2) const
+      self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_R'
+          'K5QListI10QByteArrayES6_',
+          self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+      )
+
+    @overload(QQmlAdaptorModel)
+    def fetchMore(self, a0: QQmlAdaptorModel) -> None:
+      """
+      Calls Qt's 'void
+      QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmladaptormodel-accessors.html#fetchMore
+
+      Parameters
+      ----------
+
+      a0 : QQmlAdaptorModel
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0)
+      #      const
+      self._callAs(
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_',
+          self._addressOf(a0),
+      )
 
     @staticmethod
     def createItem(*__, **_) -> Never:
@@ -332,110 +548,32 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       Qt's 'QQmlDelegateModelItem
       *QQmlAdaptorModel::Accessors::createItem(QQmlAdaptorModel &a0, const
       QQmlRefPointer<QQmlDelegateModelItemMetaType> &a1, int a2, int a3, int
-      a4)': takes a type Python has no way to hand over yet.
+      a4)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has
+      no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlAdaptorModel.Accessors.createItem' has no cute function "
           "yet. Qt's 'QQmlDelegateModelItem "
           "*QQmlAdaptorModel::Accessors::createItem(QQmlAdaptorModel &a0, "
           "const QQmlRefPointer<QQmlDelegateModelItemMetaType> &a1, int a2, "
-          "int a3, int a4)': takes a type Python has no way to hand over "
-          "yet.")
-
-    @staticmethod
-    def fetchMore(*__, **_) -> Never:
-      """
-      Qt's 'void QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0)
-      const': takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.fetchMore' has no cute function yet. "
-          "Qt's 'void "
-          "QQmlAdaptorModel::Accessors::fetchMore(QQmlAdaptorModel &a0) "
-          "const': takes a type Python has no way to hand over yet.")
-
-    @staticmethod
-    def modelIndex(*__, **_) -> Never:
-      """
-      Qt's 'QVariant QQmlAdaptorModel::Accessors::modelIndex(const
-      QQmlAdaptorModel &a0, int a1) const': takes a type Python has no way to
-      hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.modelIndex' has no cute function "
-          "yet. Qt's 'QVariant "
-          "QQmlAdaptorModel::Accessors::modelIndex(const QQmlAdaptorModel "
-          "&a0, int a1) const': takes a type Python has no way to hand over "
-          "yet.")
+          "int a3, int a4)': names "
+          "'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no "
+          "cute class yet.")
 
     @staticmethod
     def notify(*__, **_) -> Never:
       """
       Qt's 'bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel
       &a0, const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
-      QList<int> &a4) const': takes a type Python has no way to hand over
+      QList<int> &a4) const': names 'QList<int>', which has no cute class
       yet.
       """
       raise NotImplementedError(
           "'QQmlAdaptorModel.Accessors.notify' has no cute function yet. "
           "Qt's 'bool QQmlAdaptorModel::Accessors::notify(const "
           "QQmlAdaptorModel &a0, const QList<QQmlDelegateModelItem *> &a1, "
-          "int a2, int a3, const QList<int> &a4) const': takes a type "
-          "Python has no way to hand over yet.")
-
-    @staticmethod
-    def parentModelIndex(*__, **_) -> Never:
-      """
-      Qt's 'QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const
-      QQmlAdaptorModel &a0) const': takes a type Python has no way to hand
-      over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.parentModelIndex' has no cute "
-          "function yet. Qt's 'QVariant "
-          "QQmlAdaptorModel::Accessors::parentModelIndex(const "
-          "QQmlAdaptorModel &a0) const': takes a type Python has no way to "
-          "hand over yet.")
-
-    @staticmethod
-    def replaceWatchedRoles(*__, **_) -> Never:
-      """
-      Qt's 'void
-      QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorModel &a0,
-      const QList<QByteArray> &a1, const QList<QByteArray> &a2) const': takes
-      a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.replaceWatchedRoles' has no cute "
-          "function yet. Qt's 'void "
-          "QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorModel"
-          " &a0, const QList<QByteArray> &a1, const QList<QByteArray> &a2) "
-          "const': takes a type Python has no way to hand over yet.")
-
-    @staticmethod
-    def rowCount(*__, **_) -> Never:
-      """
-      Qt's 'int QQmlAdaptorModel::Accessors::rowCount(const QQmlAdaptorModel
-      &a0) const': takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.rowCount' has no cute function yet. "
-          "Qt's 'int QQmlAdaptorModel::Accessors::rowCount(const "
-          "QQmlAdaptorModel &a0) const': takes a type Python has no way to "
-          "hand over yet.")
-
-    @staticmethod
-    def value(*__, **_) -> Never:
-      """
-      Qt's 'QVariant QQmlAdaptorModel::Accessors::value(const
-      QQmlAdaptorModel &a0, int a1, const QString &a2) const': takes a type
-      Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlAdaptorModel.Accessors.value' has no cute function yet. "
-          "Qt's 'QVariant QQmlAdaptorModel::Accessors::value(const "
-          "QQmlAdaptorModel &a0, int a1, const QString &a2) const': takes a "
-          "type Python has no way to hand over yet.")
+          "int a2, int a3, const QList<int> &a4) const': names "
+          "'QList<int>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +582,7 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(QQmlGuardImpl)
   @overload(NoneType)
-  def objectDestroyedImpl(a0: Optional[QQmlGuardImpl]) -> None:
+  def objectDestroyedImpl(guard: Optional[QQmlGuardImpl]) -> None:
     """
     Calls Qt's 'void QQmlAdaptorModel::objectDestroyedImpl(QQmlGuardImpl
     *a0)'.
@@ -455,14 +593,14 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlGuardImpl]
+    guard : Optional[QQmlGuardImpl]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlAdaptorModel::objectDestroyedImpl(QQmlGuardImpl *a0)
     Rituals.call(
         'ritual_ZN16QQmlAdaptorModel19objectDestroyedImplEP13QQmlGuardImpl',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(guard),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,23 +1005,25 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QQmlDelegateModelItem *QQmlAdaptorModel::createItem(const
     QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, int index)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlAdaptorModel.createItem' has no cute function yet. Qt's "
         "'QQmlDelegateModelItem *QQmlAdaptorModel::createItem(const "
         "QQmlRefPointer<QQmlDelegateModelItemMetaType> &metaType, int "
-        "index)': takes a type Python has no way to hand over yet.")
+        "index)': names 'QQmlRefPointer<QQmlDelegateModelItemMetaType>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def notify(*__, **_) -> Never:
     """
     Qt's 'bool QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *>
-    &items, int index, int count, const QList<int> &roles) const': takes a
-    type Python has no way to hand over yet.
+    &items, int index, int count, const QList<int> &roles) const': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlAdaptorModel.notify' has no cute function yet. Qt's 'bool "
         "QQmlAdaptorModel::notify(const QList<QQmlDelegateModelItem *> "
         "&items, int index, int count, const QList<int> &roles) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<int>', which has no cute class yet.")

@@ -15,14 +15,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QValue3DAxisFormatter
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QValue3DAxisFormatter = WAIT['QtDataVisualization:QValue3DAxisFormatter']
 
 
 class QValue3DAxisFormatterPrivate(QObject):
@@ -37,10 +45,10 @@ class QValue3DAxisFormatterPrivate(QObject):
   -----------
 
   Every function of Qt's QValue3DAxisFormatterPrivate that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'recalculate',
-  'doRecalculate', 'stringForValue', 'positionAt', 'valueAt',
-  'markDirtyNoLabelChange'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 9 names in all: 'metaObject', 'recalculate',
+  'doRecalculate', 'populateCopy', 'doPopulateCopy', 'stringForValue',
+  'positionAt', 'valueAt', 'markDirtyNoLabelChange'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,12 +59,6 @@ class QValue3DAxisFormatterPrivate(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QValue3DAxisFormatterPrivate::~QValue3DAxisFormatterPrivate()': the
     destructor: Python never removes a C++ QValue3DAxisFormatterPrivate.
-  - Qt's 'void
-    QValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter &copy)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    QValue3DAxisFormatterPrivate::doPopulateCopy(QValue3DAxisFormatterPrivate
-    &copy)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,9 +82,8 @@ class QValue3DAxisFormatterPrivate(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QValue3DAxisFormatterPrivate that has no cute function
-    yet, '__init__', 'doPopulateCopy', 'markDirty', 'populateCopy',
-    'setAxis', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, '__init__', 'markDirty', 'setAxis', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +255,54 @@ class QValue3DAxisFormatterPrivate(QObject):
         'ritual_ZN28QValue3DAxisFormatterPrivate13doRecalculateEv',
     )
 
+  @overload(QValue3DAxisFormatter)
+  def populateCopy(self, copy: QValue3DAxisFormatter) -> None:
+    """
+    Calls Qt's 'void
+    QValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter &copy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatterprivate.html#populateCopy
+
+    Parameters
+    ----------
+
+    copy : QValue3DAxisFormatter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter
+    #      &copy)
+    self.uglySide.call(
+        'ritual_ZN28QValue3DAxisFormatterPrivate12populateCopyER21QValue3DA'
+        'xisFormatter',
+        self._addressOf(copy),
+    )
+
+  @overload(THIS)
+  def doPopulateCopy(self, copy: QValue3DAxisFormatterPrivate) -> None:
+    """
+    Calls Qt's 'void
+    QValue3DAxisFormatterPrivate::doPopulateCopy(QValue3DAxisFormatterPrivate
+    &copy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvalue3daxisformatterprivate.html#doPopulateCopy
+
+    Parameters
+    ----------
+
+    copy : QValue3DAxisFormatterPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QValue3DAxisFormatterPrivate::doPopulateCopy(
+    #      QValue3DAxisFormatterPrivate &copy)
+    self.uglySide.call(
+        'ritual_ZN28QValue3DAxisFormatterPrivate14doPopulateCopyERS_',
+        self._addressOf(copy),
+    )
+
   @overload(float, str)
   def stringForValue(self, value: float, format: str) -> str:
     """
@@ -299,19 +348,6 @@ class QValue3DAxisFormatterPrivate(QObject):
     )
 
   @staticmethod
-  def doPopulateCopy(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QValue3DAxisFormatterPrivate::doPopulateCopy(QValue3DAxisFormatterPrivate
-    &copy)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatterPrivate.doPopulateCopy' has no cute function "
-        "yet. Qt's 'void "
-        "QValue3DAxisFormatterPrivate::doPopulateCopy(QValue3DAxisFormatterP"
-        "rivate &copy)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def markDirty(*__, **_) -> Never:
     """
     Qt's 'void QValue3DAxisFormatterPrivate::markDirty(bool labelsChange)':
@@ -324,19 +360,6 @@ class QValue3DAxisFormatterPrivate(QObject):
         "labelsChange)': leans on 'QValue3DAxisPrivate::formatterDirty()', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def populateCopy(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter &copy)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValue3DAxisFormatterPrivate.populateCopy' has no cute function "
-        "yet. Qt's 'void "
-        "QValue3DAxisFormatterPrivate::populateCopy(QValue3DAxisFormatter "
-        "&copy)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def setAxis(*__, **_) -> Never:

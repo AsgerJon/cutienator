@@ -7,6 +7,7 @@ QMatrix4x4 binding of the Qt C++
 #  QtGui/qmatrix4x4.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from ..QtCore import QDebug, QPoint, QPointF, QRect, QRectF
   from . import QQuaternion, QTransform, QVector3D, QVector4D
@@ -49,15 +50,16 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMatrix4x4 that has a ritual and that Python can
-  call so far, 41 names in all: '__call__', 'column', 'setColumn', 'row',
+  call so far, 44 names in all: '__call__', 'column', 'setColumn', 'row',
   'setRow', 'isAffine', 'isIdentity', 'setToIdentity', 'fill', 'determinant',
-  'transposed', '__iadd__', '__isub__', '__imul__', '__itruediv__', '__eq__',
-  '__ne__', '__add__', '__sub__', '__mul__', '__rmul__', '__neg__',
-  '__truediv__', 'scale', 'translate', 'rotate', 'ortho', 'frustum',
-  'perspective', 'lookAt', 'viewport', 'flipCoordinates', 'toTransform',
-  'map', 'mapVector', 'mapRect', 'optimize', '__rlshift__',
-  'projectedRotate', 'flags', 'orthonormalInverse'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'inverted', 'transposed', '__iadd__', '__isub__', '__imul__',
+  '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
+  '__rmul__', '__neg__', '__truediv__', 'scale', 'translate', 'rotate',
+  'ortho', 'frustum', 'perspective', 'lookAt', 'viewport', 'flipCoordinates',
+  'copyDataTo', 'toTransform', 'map', 'mapVector', 'mapRect', 'optimize',
+  '__rlshift__', 'projectedRotate', 'flags', 'orthonormalInverse',
+  'toGenericMatrix_impl'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,20 +68,14 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     has no cute class yet.
   - Qt's 'QMatrix4x4::QMatrix4x4(const float *values, int cols, int rows)':
     names 'float', which has no cute class yet.
-  - Qt's 'QMatrix4x4 QMatrix4x4::inverted(bool *invertible) const': takes a
-    number to change where it is.
   - Qt's 'QMatrix3x3 QMatrix4x4::normalMatrix() const': gives a type Python
     has no way to take yet.
-  - Qt's 'void QMatrix4x4::copyDataTo(float *values) const': takes a number
-    to change where it is.
   - Qt's 'const float *QMatrix4x4::data() const': gives 'float', which has no
     cute class yet.
   - Qt's 'const float *QMatrix4x4::constData() const': gives 'float', which
     has no cute class yet.
   - Qt's 'QVariant QMatrix4x4::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m)
-    const': takes a number to change where it is.
   - Qt's 'QMatrix4x4::~QMatrix4x4()': the destructor: Python removes its C++
     QMatrix4x4 by it, and has no other use for it.
 
@@ -103,8 +99,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   - A function giving a QMatrix4x4 back gives a copy the ritual made for
     Python, in a new cute QMatrix4x4.
   - Each name of Qt's QMatrix4x4 that has no cute function yet, 'constData',
-    'copyDataTo', 'data', 'inverted', 'normalMatrix', 'toGenericMatrix',
-    'toGenericMatrix_impl', holds a function that raises
+    'data', 'normalMatrix', 'toGenericMatrix', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -138,6 +133,12 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMatrix4x4'
+
+  #  What C++ makes a QMatrix4x4 of, unasked, where a QMatrix4x4 is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QMatrix4x4 is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QTransform',)
 
   #  Qt's '~QMatrix4x4()'. Naming it makes this a value class: Python owns
   #  every C++ QMatrix4x4 behind a cute one, and removes it by this ritual.
@@ -229,6 +230,27 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     """
     #  double QMatrix4x4::determinant() const
     return self.uglySide.call('ritual_ZNK10QMatrix4x411determinantEv')
+
+  def inverted(self) -> Tuple[QMatrix4x4, bool]:
+    """
+    Calls Qt's 'QMatrix4x4 QMatrix4x4::inverted(bool *invertible) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#inverted
+
+    Returns
+    -------
+
+    Tuple[QMatrix4x4, bool]
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'invertible'.
+    """
+    #  QMatrix4x4 QMatrix4x4::inverted(bool *invertible) const
+    invertible = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK10QMatrix4x48invertedEPb', ctypes.addressof(invertible),
+    )
+    given = QMatrix4x4._cuteOwning(address)
+    return given, invertible.value
 
   def transposed(self) -> QMatrix4x4:
     """
@@ -1877,6 +1899,25 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  void QMatrix4x4::flipCoordinates()
     self.uglySide.call('ritual_ZN10QMatrix4x415flipCoordinatesEv')
 
+  def copyDataTo(self) -> float:
+    """
+    Calls Qt's 'void QMatrix4x4::copyDataTo(float *values) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#copyDataTo
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'values', in that order.
+    """
+    #  void QMatrix4x4::copyDataTo(float *values) const
+    values = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK10QMatrix4x410copyDataToEPf', ctypes.addressof(values),
+    )
+    return values.value
+
   def optimize(self) -> None:
     """
     Calls Qt's 'void QMatrix4x4::optimize()'.
@@ -1961,6 +2002,38 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QMatrix4x415projectedRotateEffff', angle, x, y, z,
     )
 
+  @overload(int, int)
+  def toGenericMatrix_impl(self, n: int, m: int) -> float:
+    """
+    Calls Qt's 'void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int
+    m) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmatrix4x4.html#toGenericMatrix_impl
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    m : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'dst', in that order.
+    """
+    #  void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m) const
+    dst = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZNK10QMatrix4x420toGenericMatrix_implEPfii',
+        ctypes.addressof(dst), n, m,
+    )
+    return dst.value
+
   @staticmethod
   def constData(*__, **_) -> Never:
     """
@@ -1971,17 +2044,6 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         "'QMatrix4x4.constData' has no cute function yet. Qt's 'const float "
         "*QMatrix4x4::constData() const': gives 'float', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def copyDataTo(*__, **_) -> Never:
-    """
-    Qt's 'void QMatrix4x4::copyDataTo(float *values) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMatrix4x4.copyDataTo' has no cute function yet. Qt's 'void "
-        "QMatrix4x4::copyDataTo(float *values) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def data(*__, **_) -> Never:
@@ -1996,17 +2058,6 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         "*QMatrix4x4::data() const': gives 'float', which has no cute class "
         "yet. Qt's 'float *QMatrix4x4::data()': takes or gives a type that "
         "cannot be passed yet: float *.")
-
-  @staticmethod
-  def inverted(*__, **_) -> Never:
-    """
-    Qt's 'QMatrix4x4 QMatrix4x4::inverted(bool *invertible) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMatrix4x4.inverted' has no cute function yet. Qt's 'QMatrix4x4 "
-        "QMatrix4x4::inverted(bool *invertible) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def normalMatrix(*__, **_) -> Never:
@@ -2029,17 +2080,6 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
         "'QMatrix4x4.toGenericMatrix' has no cute function yet. Qt's "
         "'QMatrix4x4::toGenericMatrix': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def toGenericMatrix_impl(*__, **_) -> Never:
-    """
-    Qt's 'void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMatrix4x4.toGenericMatrix_impl' has no cute function yet. Qt's "
-        "'void QMatrix4x4::toGenericMatrix_impl(float *dst, int n, int m) "
-        "const': takes a number to change where it is.")
 
 
 #  Qt's 'QList<QMatrix4x4>': the list of QMatrix4x4, which

@@ -53,26 +53,25 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Sphere that has a ritual and
-  that Python can call so far, 10 names in all: 'setCenter', 'center',
+  that Python can call so far, 11 names in all: 'setCenter', 'center',
   'isNull', 'setRadius', 'radius', 'clear', 'expandToContain', 'transformed',
-  'id', 'type'. It can be made from Python, in 2 ways; see '__init__'.
+  'transform', 'id', 'type'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void Qt3DRender::Render::Sphere::initializeFromPoints(const
-    QList<Vector3D> &points)': takes a type Python has no way to hand over
-    yet.
+    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
+    class yet.
   - Qt's 'void Qt3DRender::Render::Sphere::expandToContain(const
-    QList<Vector3D> &points)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'Sphere &Qt3DRender::Render::Sphere::transform(const Matrix4x4
-    &mat)': gives a type Python has no way to take yet.
+    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
+    class yet.
   - Qt's 'bool Qt3DRender::Render::Sphere::intersects(const
     RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const': names
     'Vector3D', which has no cute class yet.
   - Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
-    &points)': takes a type Python has no way to hand over yet.
+    &points)': names 'QList<Vector3D>', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::Sphere::~Sphere()': the destructor: Python
     removes its C++ Qt3DRender::Render::Sphere by it, and has no other use
     for it.
@@ -90,8 +89,8 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   - A function giving a Qt3DRender::Render::Sphere back gives a copy the
     ritual made for Python, in a new cute Qt3DRender::Render::Sphere.
   - Each name of Qt's Qt3DRender::Render::Sphere that has no cute function
-    yet, 'fromPoints', 'initializeFromPoints', 'transform', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'fromPoints', 'initializeFromPoints', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +104,13 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::Sphere'
+
+  #  What C++ makes a Qt3DRender::Render::Sphere of, unasked, where a
+  #  Qt3DRender::Render::Sphere is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::Render::Sphere is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QNodeId',)
 
   #  Qt's '~Qt3DRender::Render::Sphere()'. Naming it makes this a value
   #  class: Python owns every C++ Qt3DRender::Render::Sphere behind a cute
@@ -434,39 +440,58 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
         self._valueOf(sphere),
     )
 
+  @overload(QMatrix4x4)
+  def transform(self, mat: QMatrix4x4) -> Optional[Sphere]:
+    """
+    Calls Qt's 'Sphere &Qt3DRender::Render::Sphere::transform(const Matrix4x4
+    &mat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#transform
+
+    Parameters
+    ----------
+
+    mat : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[Sphere]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  Sphere &Qt3DRender::Render::Sphere::transform(const Matrix4x4 &mat)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render6Sphere9transformERK10QMatrix4x4',
+        self._valueOf(mat),
+    )
+    return Sphere._cuteAt(address)
+
   @staticmethod
   def fromPoints(*__, **_) -> Never:
     """
     Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
-    &points)': takes a type Python has no way to hand over yet.
+    &points)': names 'QList<Vector3D>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Sphere.fromPoints' has no cute function yet. "
         "Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const "
-        "QList<Vector3D> &points)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<Vector3D> &points)': names 'QList<Vector3D>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def initializeFromPoints(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::Sphere::initializeFromPoints(const
-    QList<Vector3D> &points)': takes a type Python has no way to hand over
-    yet.
+    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Sphere.initializeFromPoints' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::Render::Sphere::initializeFromPoints(const "
-        "QList<Vector3D> &points)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def transform(*__, **_) -> Never:
-    """
-    Qt's 'Sphere &Qt3DRender::Render::Sphere::transform(const Matrix4x4
-    &mat)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Sphere.transform' has no cute function yet. "
-        "Qt's 'Sphere &Qt3DRender::Render::Sphere::transform(const "
-        "Matrix4x4 &mat)': gives a type Python has no way to take yet.")
+        "QList<Vector3D> &points)': names 'QList<Vector3D>', which has no "
+        "cute class yet.")

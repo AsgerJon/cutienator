@@ -40,7 +40,7 @@ class QLayer(Qt3DCore.QComponent):
   Every function of Qt's Qt3DRender::QLayer that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'recursive',
   'setRecursive', 'recursiveChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QLayer(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLayer::~QLayer()': the destructor: Python never
     removes a C++ Qt3DRender::QLayer.
-  - Qt's 'Qt3DRender::QLayer::QLayer(QLayerPrivate &dd, Qt3DCore::QNode
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QLayerPrivate *Qt3DRender::QLayer::d_func() const': takes in
     Python what 'QLayerPrivate *Qt3DRender::QLayer::d_func()' takes.
 
@@ -235,6 +233,38 @@ class QLayer(Qt3DCore.QComponent):
     self._noteCreation(QLayer, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6QLayerC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QLayerPrivate'])
+  @overload(WAIT['Qt3DRender.QLayerPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QLayerPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QLayerPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DRender::QLayer::QLayer(QLayerPrivate
+    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qlayer.html#QLayer
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QLayerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QLayer::QLayer(QLayerPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QLayer, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6QLayerC1ERNS_13QLayerPrivateEPN8Qt3DCore5QNo'
+        'deE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

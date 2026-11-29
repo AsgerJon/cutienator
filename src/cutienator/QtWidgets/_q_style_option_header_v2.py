@@ -91,6 +91,12 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionHeaderV2'
 
+  #  What C++ makes a QStyleOptionHeaderV2 of, unasked, where a
+  #  QStyleOptionHeaderV2 is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionHeaderV2 is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionHeaderV2()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionHeaderV2 behind a cute one, and
   #  removes it by this ritual.

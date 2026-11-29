@@ -19,11 +19,12 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSerialPortInfoPrivate
+  from . import QSerialPort, QSerialPortInfoPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSerialPort = WAIT['QSerialPort']
   QSerialPortInfoPrivate = WAIT['QSerialPortInfoPrivate']
 
 
@@ -40,11 +41,11 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSerialPortInfo that has a ritual and that Python
-  can call so far, 12 names in all: 'd_func', 'portName', 'systemLocation',
-  'description', 'manufacturer', 'serialNumber', 'vendorIdentifier',
-  'productIdentifier', 'hasVendorIdentifier', 'hasProductIdentifier',
-  'isNull', 'availablePorts'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  can call so far, 13 names in all: 'd_func', 'swap', 'portName',
+  'systemLocation', 'description', 'manufacturer', 'serialNumber',
+  'vendorIdentifier', 'productIdentifier', 'hasVendorIdentifier',
+  'hasProductIdentifier', 'isNull', 'availablePorts'. It can be made from
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,14 +53,10 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QSerialPortInfoPrivate *QSerialPortInfo::d_func() const':
     takes in Python what 'QSerialPortInfoPrivate *QSerialPortInfo::d_func()'
     takes.
-  - Qt's 'QSerialPortInfo::QSerialPortInfo(const QSerialPort &port)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QSerialPortInfo::~QSerialPortInfo()': the destructor: Python
     removes its C++ QSerialPortInfo by it, and has no other use for it.
   - Qt's 'QSerialPortInfo &QSerialPortInfo::operator=(const QSerialPortInfo
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QSerialPortInfo::swap(QSerialPortInfo &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QList<qint32> QSerialPortInfo::standardBaudRates()': gives a type
     Python has no way to take yet.
 
@@ -76,8 +73,8 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   - A function giving a QSerialPortInfo back gives a copy the ritual made for
     Python, in a new cute QSerialPortInfo.
   - Each name of Qt's QSerialPortInfo that has no cute function yet,
-    'standardBaudRates', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'standardBaudRates', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +106,12 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSerialPortInfo'
+
+  #  What C++ makes a QSerialPortInfo of, unasked, where a QSerialPortInfo is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSerialPortInfo is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSerialPortInfoPrivate',)
 
   #  Qt's '~QSerialPortInfo()'. Naming it makes this a value class: Python
   #  owns every C++ QSerialPortInfo behind a cute one, and removes it by this
@@ -292,6 +295,28 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QSerialPortInfoC1Ev',
     ))
 
+  @overload(QSerialPort)
+  def __init__(self, port: QSerialPort) -> None:
+    """
+    Notes what was given, for Qt's 'QSerialPortInfo::QSerialPortInfo(const
+    QSerialPort &port)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportinfo.html#QSerialPortInfo
+
+    Parameters
+    ----------
+
+    port : QSerialPort
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSerialPortInfo::QSerialPortInfo(const QSerialPort &port)
+    self._noteCreation(QSerialPortInfo, lambda: Rituals.call(
+        'ritual_ZN15QSerialPortInfoC1ERK11QSerialPort',
+        self._addressOf(port),
+    ))
+
   @overload(str)
   def __init__(self, name: str) -> None:
     """
@@ -393,6 +418,25 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     from . import QSerialPortInfoPrivate
     return QSerialPortInfoPrivate._cuteAt(address)
 
+  @overload(THIS)
+  def swap(self, other: QSerialPortInfo) -> None:
+    """
+    Calls Qt's 'void QSerialPortInfo::swap(QSerialPortInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qserialportinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QSerialPortInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSerialPortInfo::swap(QSerialPortInfo &other)
+    self.uglySide.call(
+        'ritual_ZN15QSerialPortInfo4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def standardBaudRates(*__, **_) -> Never:
     """
@@ -403,17 +447,6 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
         "'QSerialPortInfo.standardBaudRates' has no cute function yet. Qt's "
         "'QList<qint32> QSerialPortInfo::standardBaudRates()': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSerialPortInfo::swap(QSerialPortInfo &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSerialPortInfo.swap' has no cute function yet. Qt's 'void "
-        "QSerialPortInfo::swap(QSerialPortInfo &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QSerialPortInfo>': the list of QSerialPortInfo, which

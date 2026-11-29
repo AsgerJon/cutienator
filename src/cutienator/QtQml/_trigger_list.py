@@ -74,6 +74,12 @@ class TriggerList(QPropertyChangeTrigger):
   #  The class of Qt this class stands for.
   __qt_class__ = 'TriggerList'
 
+  #  What C++ makes a TriggerList of, unasked, where a TriggerList is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a TriggerList is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QQmlJavaScriptExpression',)
+
   #  Fallback Variables
 
   #  Private Variables

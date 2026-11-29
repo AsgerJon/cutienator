@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -39,13 +40,11 @@ class QMoveEvent(QEvent):
 
   Every function of Qt's QMoveEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'pos', 'oldPos'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QMoveEvent::QMoveEvent(const QMoveEvent &a0)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QMoveEvent &QMoveEvent::operator=(const QMoveEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QMoveEvent::~QMoveEvent()': the destructor: Python never removes a
@@ -166,6 +165,26 @@ class QMoveEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QMoveEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QMoveEvent::QMoveEvent(const QMoveEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmoveevent.html#QMoveEvent
+
+    Parameters
+    ----------
+
+    a0 : QMoveEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QMoveEvent::QMoveEvent(const QMoveEvent &a0)
+    self._noteCreation(QMoveEvent, lambda: Rituals.call(
+        'ritual_ZN10QMoveEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QPoint, QPoint)
   def __init__(self, pos: QPoint, oldPos: QPoint) -> None:

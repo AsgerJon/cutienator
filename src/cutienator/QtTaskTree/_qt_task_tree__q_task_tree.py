@@ -59,14 +59,14 @@ class QTaskTree(QObject):
   - Qt's 'QtTaskTree::QTaskTree::~QTaskTree()': the destructor: Python never
     removes a C++ QtTaskTree::QTaskTree.
   - Qt's 'DoneWith QtTaskTree::QTaskTree::runBlocking(const QFuture<void>
-    &future)': takes a type Python has no way to hand over yet.
+    &future)': names 'QFuture<void>', which has no cute class yet.
   - Qt's 'DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe,
-    const QFuture<void> &future)': takes a type Python has no way to hand
-    over yet.
+    const QFuture<void> &future)': names 'QFuture<void>', which has no cute
+    class yet.
   - Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
     &storage, const StorageBase::StorageHandler &setupHandler, const
-    StorageBase::StorageHandler &doneHandler)': takes a type Python has no
-    way to hand over yet.
+    StorageBase::StorageHandler &doneHandler)': names
+    'QtTaskTree::StorageBase::StorageHandler', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -556,15 +556,16 @@ class QTaskTree(QObject):
     """
     Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
     &storage, const StorageBase::StorageHandler &setupHandler, const
-    StorageBase::StorageHandler &doneHandler)': takes a type Python has no
-    way to hand over yet.
+    StorageBase::StorageHandler &doneHandler)': names
+    'QtTaskTree::StorageBase::StorageHandler', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.QTaskTree.setupStorageHandler' has no cute function "
         "yet. Qt's 'void QtTaskTree::QTaskTree::setupStorageHandler(const "
         "StorageBase &storage, const StorageBase::StorageHandler "
         "&setupHandler, const StorageBase::StorageHandler &doneHandler)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QtTaskTree::StorageBase::StorageHandler', which has no cute "
+        "class yet.")
 
   @staticmethod
   def wrapHandler(*__, **_) -> Never:

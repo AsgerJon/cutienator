@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,6 +33,7 @@ else:
   QPointF = WAIT['QPointF']
   QQmlComponent = WAIT['QQmlComponent']
   QVariant = WAIT['QVariant']
+  QXYSeriesPrivate = WAIT['QXYSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,21 +52,21 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 57 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 58 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'insert', 'clear', 'at', 'find', 'removeMultiple', 'take', 'points',
-  'setColor', 'color', 'setSelectedColor', 'selectedColor', 'count',
-  'values', 'setValues', 'isPointSelected', 'selectPoint', 'deselectPoint',
-  'setPointSelected', 'selectAllPoints', 'deselectAllPoints',
-  'pointDelegate', 'setPointDelegate', 'isDraggable', 'setDraggable',
-  'valueMapping', 'setValueMapping', 'valueMin', 'setValueMin', 'stepSize',
-  'setStepSize', 'pointReplaced', 'pointRemoved', 'pointAdded',
-  'pointsAdded', 'colorChanged', 'selectedColorChanged', 'pointsReplaced',
-  'pointsRemoved', 'selectedPointsChanged', 'pointDelegateChanged',
-  'draggableChanged', 'seriesUpdated', 'countChanged', 'clicked',
-  'doubleClicked', 'pressed', 'released', 'valuesChanged',
-  'valueMappingChanged', 'valueMinChanged', 'stepSizeChanged', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  '__lshift__', 'setColor', 'color', 'setSelectedColor', 'selectedColor',
+  'count', 'values', 'setValues', 'isPointSelected', 'selectPoint',
+  'deselectPoint', 'setPointSelected', 'selectAllPoints',
+  'deselectAllPoints', 'pointDelegate', 'setPointDelegate', 'isDraggable',
+  'setDraggable', 'valueMapping', 'setValueMapping', 'valueMin',
+  'setValueMin', 'stepSize', 'setStepSize', 'pointReplaced', 'pointRemoved',
+  'pointAdded', 'pointsAdded', 'colorChanged', 'selectedColorChanged',
+  'pointsReplaced', 'pointsRemoved', 'selectedPointsChanged',
+  'pointDelegateChanged', 'draggableChanged', 'seriesUpdated',
+  'countChanged', 'clicked', 'doubleClicked', 'pressed', 'released',
+  'valuesChanged', 'valueMappingChanged', 'valueMinChanged',
+  'stepSizeChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,20 +75,14 @@ class QXYSeries(QAbstractSeries):
     inner workings.
   - Qt's 'int QXYSeries::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QXYSeries::~QXYSeries()': the destructor: Python never removes a
     C++ QXYSeries.
-  - Qt's 'QXYSeries &QXYSeries::operator<<(QPointF point)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QXYSeries &QXYSeries::operator<<(const QList<QPointF> &points)':
-    gives a type Python has no way to take yet.
   - Qt's 'void QXYSeries::selectPoints(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
   - Qt's 'void QXYSeries::deselectPoints(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
   - Qt's 'void QXYSeries::toggleSelection(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
   - Qt's 'QList<qsizetype> QXYSeries::selectedPoints() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QXYSeries::qt_qmlMarker_uncreatable()': one of Qt's own inner
@@ -113,7 +108,7 @@ class QXYSeries(QAbstractSeries):
   - Qt tells when it has removed the C++ QXYSeries. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QXYSeries that has no cute function yet, '__init__',
+  - Each name of Qt's QXYSeries that has no cute function yet,
     'deselectPoints', 'selectPoints', 'selectedPoints', 'toggleSelection',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
@@ -621,20 +616,105 @@ class QXYSeries(QAbstractSeries):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPointF)
+  def __lshift__(self, point: QPointF) -> Optional[QXYSeries]:
+    """
+    Calls Qt's 'QXYSeries &QXYSeries::operator<<(QPointF point)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#operator<<
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QXYSeries]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QXYSeries &QXYSeries::operator<<(QPointF point)
+    address = self.uglySide.call(
+        'ritual_ZN9QXYSerieslsE7QPointF', self._valueOf(point, 'QPointF'),
+    )
+    return QXYSeries._cuteAt(address)
+
+  @overload(QList[QPointF])
+  def __lshift__(self, points: QList[QPointF]) -> Optional[QXYSeries]:
+    """
+    Calls Qt's 'QXYSeries &QXYSeries::operator<<(const QList<QPointF>
+    &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#operator<<
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QXYSeries]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QXYSeries &QXYSeries::operator<<(const QList<QPointF> &points)
+    address = self.uglySide.call(
+        'ritual_ZN9QXYSerieslsERK5QListI7QPointFE', self._valueOf(points),
+    )
+    return QXYSeries._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QXYSeriesPrivate)
+  @overload(QXYSeriesPrivate, QObject)
+  @overload(QXYSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QXYSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)': takes
-    a type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QXYSeries::QXYSeries(QXYSeriesPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#QXYSeries
+
+    Parameters
+    ----------
+
+    dd : QXYSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QXYSeries.__init__' has no cute function yet. Qt's "
-        "'QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)': "
-        "takes a type Python has no way to hand over yet.")
+    #  QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)
+    self._noteCreation(QXYSeries, lambda: Rituals.call(
+        'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1375,23 +1455,23 @@ class QXYSeries(QAbstractSeries):
   def deselectPoints(*__, **_) -> Never:
     """
     Qt's 'void QXYSeries::deselectPoints(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QXYSeries.deselectPoints' has no cute function yet. Qt's 'void "
-        "QXYSeries::deselectPoints(const QList<qsizetype> &indexes)': takes "
-        "a type Python has no way to hand over yet.")
+        "QXYSeries::deselectPoints(const QList<qsizetype> &indexes)': names "
+        "'QList<qsizetype>', which has no cute class yet.")
 
   @staticmethod
   def selectPoints(*__, **_) -> Never:
     """
     Qt's 'void QXYSeries::selectPoints(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QXYSeries.selectPoints' has no cute function yet. Qt's 'void "
-        "QXYSeries::selectPoints(const QList<qsizetype> &indexes)': takes a "
-        "type Python has no way to hand over yet.")
+        "QXYSeries::selectPoints(const QList<qsizetype> &indexes)': names "
+        "'QList<qsizetype>', which has no cute class yet.")
 
   @staticmethod
   def selectedPoints(*__, **_) -> Never:
@@ -1408,9 +1488,9 @@ class QXYSeries(QAbstractSeries):
   def toggleSelection(*__, **_) -> Never:
     """
     Qt's 'void QXYSeries::toggleSelection(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QXYSeries.toggleSelection' has no cute function yet. Qt's 'void "
         "QXYSeries::toggleSelection(const QList<qsizetype> &indexes)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qsizetype>', which has no cute class yet.")

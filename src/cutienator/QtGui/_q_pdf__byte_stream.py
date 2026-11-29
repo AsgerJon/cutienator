@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,9 +48,9 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPdf::ByteStream that has a ritual and that Python
-  can call so far, 5 names in all: 'stream', 'clear', 'maxMemorySize',
-  'chunkSize', 'prepareBuffer'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 6 names in all: '__lshift__', 'stream', 'clear',
+  'maxMemorySize', 'chunkSize', 'prepareBuffer'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,12 +59,6 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     its C++ QPdf::ByteStream by it, and has no other use for it.
   - Qt's 'ByteStream &QPdf::ByteStream::operator<<(char chr)': takes a single
     letter as C has it.
-  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(const char *str)': gives a
-    type Python has no way to take yet.
-  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(const QByteArray &str)':
-    gives a type Python has no way to take yet.
-  - Qt's 'ByteStream &QPdf::ByteStream::operator<<(const ByteStream &src)':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -148,6 +143,98 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  @overload(NoneType)
+  def __lshift__(self, str: Optional[str]) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(const char *str)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    str : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(const char *str)
+    address = self.uglySide.call(
+        'ritual_ZN4QPdf10ByteStreamlsEPKc', self._bytesOf(str),
+    )
+    return ByteStream._cuteAt(address)
+
+  @overload(QByteArray)
+  def __lshift__(self, str: QByteArray) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(const QByteArray
+    &str)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    str : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(const QByteArray &str)
+    address = self.uglySide.call(
+        'ritual_ZN4QPdf10ByteStreamlsERK10QByteArray', self._valueOf(str),
+    )
+    return ByteStream._cuteAt(address)
+
+  @overload(THIS)
+  def __lshift__(self, src: ByteStream) -> Optional[ByteStream]:
+    """
+    Calls Qt's 'ByteStream &QPdf::ByteStream::operator<<(const ByteStream
+    &src)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#operator<<
+
+    Parameters
+    ----------
+
+    src : ByteStream
+      Passed on as a value: Qt reads the C++ QPdf::ByteStream, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[ByteStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  ByteStream &QPdf::ByteStream::operator<<(const ByteStream &src)
+    address = self.uglySide.call(
+        'ritual_ZN4QPdf10ByteStreamlsERKS0_', self._valueOf(src),
+    )
+    return ByteStream._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

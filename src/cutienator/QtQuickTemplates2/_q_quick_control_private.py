@@ -1295,7 +1295,7 @@ class QQuickControlPrivate(QQuickItemPrivate):
     )
 
   @overload(Qt.FocusReason)
-  def setLastFocusChangeReason(self, a0: Qt.FocusReason) -> bool:
+  def setLastFocusChangeReason(self, reason: Qt.FocusReason) -> bool:
     """
     Calls Qt's 'bool
     QQuickControlPrivate::setLastFocusChangeReason(Qt::FocusReason a0)'.
@@ -1306,7 +1306,7 @@ class QQuickControlPrivate(QQuickItemPrivate):
     Parameters
     ----------
 
-    a0 : Qt.FocusReason
+    reason : Qt.FocusReason
       Passed on as its number.
     """
     #  bool QQuickControlPrivate::setLastFocusChangeReason(Qt::FocusReason
@@ -1318,7 +1318,7 @@ class QQuickControlPrivate(QQuickItemPrivate):
       ritual = (
           'ritual_own_ZN20QQuickControlPrivate24setLastFocusChangeReasonEN2'
           'Qt11FocusReasonE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, reason.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

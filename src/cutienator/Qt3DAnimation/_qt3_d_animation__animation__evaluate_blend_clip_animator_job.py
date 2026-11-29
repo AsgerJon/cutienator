@@ -55,7 +55,8 @@ class EvaluateBlendClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipA
 
   - Qt's 'void Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::
     setBlendClipAnimator(const HBlendedClipAnimator
-    &blendClipAnimatorHandle)': takes a type Python has no way to hand over
+    &blendClipAnimatorHandle)': names
+    'Qt3DAnimation::Animation::HBlendedClipAnimator', which has no cute class
     yet.
   - Qt's 'HBlendedClipAnimator
     Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::
@@ -251,7 +252,8 @@ class EvaluateBlendClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipA
     """
     Qt's 'void Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::
     setBlendClipAnimator(const HBlendedClipAnimator
-    &blendClipAnimatorHandle)': takes a type Python has no way to hand over
+    &blendClipAnimatorHandle)': names
+    'Qt3DAnimation::Animation::HBlendedClipAnimator', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -259,4 +261,5 @@ class EvaluateBlendClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipA
         "nimator' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::setBlendCli"
         "pAnimator(const HBlendedClipAnimator &blendClipAnimatorHandle)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DAnimation::Animation::HBlendedClipAnimator', which has "
+        "no cute class yet.")

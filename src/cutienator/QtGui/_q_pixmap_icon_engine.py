@@ -25,12 +25,13 @@ from . import QIcon, QIconEngine
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QDataStream, QRect, QSize
   from . import QPainter, QPixmap, QPixmapIconEngineEntry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QPainter = WAIT['QPainter']
   QPixmap = WAIT['QPixmap']
   QPixmapIconEngineEntry = WAIT['QPixmapIconEngineEntry']
@@ -58,20 +59,17 @@ class QPixmapIconEngine(QIconEngine):
   -----------
 
   Every function of Qt's QPixmapIconEngine that has a ritual and that Python
-  can call so far, 14 names in all: 'paint', 'pixmap', 'scaledPixmap',
+  can call so far, 16 names in all: 'paint', 'pixmap', 'scaledPixmap',
   'bestMatch', 'actualSize', 'availableSizes', 'addPixmap', 'addFile',
-  'isNull', 'key', 'clone', 'adjustSize', 'removePixmapEntry', 'tryMatch'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'isNull', 'key', 'clone', 'read', 'write', 'adjustSize',
+  'removePixmapEntry', 'tryMatch'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPixmapIconEngine::~QPixmapIconEngine()': the destructor: Python
     removes its C++ QPixmapIconEngine by it, and has no other use for it.
-  - Qt's 'bool QPixmapIconEngine::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'bool QPixmapIconEngine::write(QDataStream &out) const': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -198,6 +196,26 @@ class QPixmapIconEngine(QIconEngine):
     address = self.uglySide.call(ritual)
     return QIconEngine._cuteAt(address)
 
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QPixmapIconEngine::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmapiconengine.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QPixmapIconEngine::write(QDataStream &out) const
+    return self.uglySide.call(
+        'ritual_ZNK17QPixmapIconEngine5writeER11QDataStream',
+        self._addressOf(out),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,7 +247,7 @@ class QPixmapIconEngine(QIconEngine):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QPixmapIconEngine) -> None:
+  def __init__(self, other: QPixmapIconEngine) -> None:
     """
     Notes what was given, for Qt's
     'QPixmapIconEngine::QPixmapIconEngine(const QPixmapIconEngine &a0)',
@@ -241,13 +259,13 @@ class QPixmapIconEngine(QIconEngine):
     Parameters
     ----------
 
-    a0 : QPixmapIconEngine
+    other : QPixmapIconEngine
       Passed on as a value: Qt reads the C++ QPixmapIconEngine, which stays
       Python's own.
     """
     #  QPixmapIconEngine::QPixmapIconEngine(const QPixmapIconEngine &a0)
     self._noteCreation(QPixmapIconEngine, lambda: Rituals.call(
-        'ritual_ZN17QPixmapIconEngineC1ERKS_', self._valueOf(a0),
+        'ritual_ZN17QPixmapIconEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -635,6 +653,26 @@ class QPixmapIconEngine(QIconEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QPixmapIconEngine6isNullEv'
     return self.uglySide.call(ritual)
+
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QPixmapIconEngine::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmapiconengine.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QPixmapIconEngine::read(QDataStream &in)
+    return self.uglySide.call(
+        'ritual_ZN17QPixmapIconEngine4readER11QDataStream',
+        self._addressOf(in_),
+    )
 
   @overload(QPixmapIconEngineEntry)
   @overload(NoneType)

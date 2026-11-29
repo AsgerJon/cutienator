@@ -180,7 +180,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setStyle(self, a0: str) -> None:
+  def setStyle(self, s: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::PreviewConfiguration::setStyle(const
     QString &a0)'.
@@ -191,7 +191,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::PreviewConfiguration::setStyle(const QString
@@ -199,11 +199,11 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal20PreviewConfiguration8setStyleERK7QS'
         'tring',
-        a0,
+        s,
     )
 
   @overload(str)
-  def setApplicationStyleSheet(self, a0: str) -> None:
+  def setApplicationStyleSheet(self, as_: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::PreviewConfiguration::setApplicationStyleSheet(const
@@ -215,7 +215,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    as_ : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::PreviewConfiguration::
@@ -223,11 +223,11 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal20PreviewConfiguration24setApplicatio'
         'nStyleSheetERK7QString',
-        a0,
+        as_,
     )
 
   @overload(str)
-  def setDeviceSkin(self, a0: str) -> None:
+  def setDeviceSkin(self, s: str) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::PreviewConfiguration::setDeviceSkin(const QString
@@ -239,7 +239,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::PreviewConfiguration::setDeviceSkin(const
@@ -247,7 +247,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal20PreviewConfiguration13setDeviceSkin'
         'ERK7QString',
-        a0,
+        s,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,7 +511,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: PreviewConfiguration) -> None:
+  def __init__(self, o: PreviewConfiguration) -> None:
     """
     Notes what was given, for Qt's
     'qdesigner_internal::PreviewConfiguration::PreviewConfiguration(const
@@ -523,7 +523,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : PreviewConfiguration
+    o : PreviewConfiguration
       Passed on as a value: Qt reads the C++
       qdesigner_internal::PreviewConfiguration, which stays Python's own.
     """
@@ -531,7 +531,7 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
     #      PreviewConfiguration &a0)
     self._noteCreation(PreviewConfiguration, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal20PreviewConfigurationC1ERKS0_',
-        self._valueOf(a0),
+        self._valueOf(o),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

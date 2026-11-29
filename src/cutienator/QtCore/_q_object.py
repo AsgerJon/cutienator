@@ -28,6 +28,7 @@ else:
   QChildEvent = WAIT['QChildEvent']
   QEvent = WAIT['QEvent']
   QMetaMethod = WAIT['QMetaMethod']
+  QObjectPrivate = WAIT['QObjectPrivate']
   QThread = WAIT['QThread']
   QTimerEvent = WAIT['QTimerEvent']
   QVariant = WAIT['QVariant']
@@ -56,7 +57,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
   'objectNameChanged', 'parent', 'inherits', 'deleteLater', 'sender',
   'senderSignalIndex', 'receivers', 'isSignalConnected', 'timerEvent',
   'childEvent', 'customEvent', 'connectNotify', 'disconnectNotify',
-  'doSetObjectName', 'doSetProperty'. It can be made from Python, in 1 way;
+  'doSetObjectName', 'doSetProperty'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -75,16 +76,15 @@ class QObject(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QObject::startTimer(std::chrono::nanoseconds time,
     Qt::TimerType timerType)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'bool QObject::disconnect(QMetaObject::Connection &a0)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'bool QObject::disconnect(QMetaObject::Connection &a0)': takes in
+    Python what 'bool QObject::disconnect(const QMetaObject::Connection &a0)'
+    takes.
   - Qt's 'bool QObject::disconnect(QMetaObject::Connection &&conn)': takes a
     type Python has no way to hand over yet.
   - Qt's 'bool QObject::setProperty(const char *name, QVariant &&value)':
     takes a type Python has no way to hand over yet.
   - Qt's 'const QBindingStorage *QObject::bindingStorage() const': takes in
     Python what 'QBindingStorage *QObject::bindingStorage()' takes.
-  - Qt's 'QObject::QObject(QObjectPrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QMetaObject::Connection QObject::connectImpl(const QObject *sender,
     void **signal, const QObject *receiver, void **slotPtr,
     QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type, const int
@@ -203,7 +203,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       signal: Optional[str],
       receiver: Optional[QObject],
       member: Optional[str],
-      a4: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
+      type: Qt.ConnectionType = Qt.ConnectionType.AutoConnection,
   ) -> QMetaObject.Connection:
     """
     Calls Qt's 'QMetaObject::Connection QObject::connect(const QObject
@@ -229,7 +229,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
     member : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
-    a4 : Qt.ConnectionType
+    type : Qt.ConnectionType
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.ConnectionType.AutoConnection.
 
@@ -247,7 +247,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QObject7connectEPKS_PKcS1_S3_N2Qt14ConnectionTypeE',
         CuteMixin._addressOf(sender, 'QObject'), CuteMixin._bytesOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member), a4.value,
+        CuteMixin._bytesOf(member), type.value,
     )
     return QMetaObject.Connection._cuteOwning(address)
 
@@ -566,7 +566,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QMetaObject.Connection)
-  def disconnect(a0: QMetaObject.Connection) -> bool:
+  def disconnect(connection: QMetaObject.Connection) -> bool:
     """
     Calls Qt's 'bool QObject::disconnect(const QMetaObject::Connection &a0)'.
 
@@ -575,14 +575,14 @@ class QObject(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMetaObject.Connection
+    connection : QMetaObject.Connection
       Passed on as a value: Qt reads the C++ QMetaObject::Connection, which
       stays Python's own.
     """
     #  bool QObject::disconnect(const QMetaObject::Connection &a0)
     return Rituals.call(
         'ritual_ZN7QObject10disconnectERKN11QMetaObject10ConnectionE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(connection),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,6 +596,12 @@ class QObject(CuteMixin, metaclass=MetaCute):
   #  Qt can watch a QObject and tell when it has removed it. Every class
   #  built on this one is a QObject too, and inherits this.
   __watched_by_qt__ = True
+
+  #  What C++ makes a QObject of, unasked, where a QObject is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QObject is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObjectPrivate',)
 
   #  A C++ QObject Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1031,6 +1037,38 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #  QObject::QObject(QObject *parent)
     self._noteCreation(QObject, lambda: Rituals.call(
         'ritual_ZN7QObjectC1EPS_', self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, THIS)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QObject::QObject(QObjectPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#QObject
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QObject::QObject(QObjectPrivate &dd, QObject *parent)
+    self._noteCreation(QObject, lambda: Rituals.call(
+        'ritual_ZN7QObjectC1ER14QObjectPrivatePS_',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

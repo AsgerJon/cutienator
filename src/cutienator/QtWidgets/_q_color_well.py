@@ -190,10 +190,10 @@ class QColorWell(QWellArray):
   @overload(NoneType, int, int, QRect)
   def paintCellContents(
       self,
-      a0: Optional[QPainter],
+      p: Optional[QPainter],
       row: int,
       col: int,
-      a3: QRect,
+      r: QRect,
   ) -> None:
     """
     Calls Qt's 'void QColorWell::paintCellContents(QPainter *a0, int row, int
@@ -204,7 +204,7 @@ class QColorWell(QWellArray):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -214,7 +214,7 @@ class QColorWell(QWellArray):
     col : int
       Passed on as it is.
 
-    a3 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QColorWell::paintCellContents(QPainter *a0, int row, int col,
@@ -225,7 +225,7 @@ class QColorWell(QWellArray):
           'ritual_own_ZN10QColorWell17paintCellContentsEP8QPainteriiRK5QRec'
           't')
     self.uglySide.call(
-        ritual, self._addressOf(a0), row, col, self._valueOf(a3),
+        ritual, self._addressOf(p), row, col, self._valueOf(r),
     )
 
   @overload(QMouseEvent)

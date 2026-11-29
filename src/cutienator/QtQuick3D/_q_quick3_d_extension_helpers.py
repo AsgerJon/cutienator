@@ -38,16 +38,16 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
-    &node)': takes a type Python has no way to hand over yet.
+    &node)': gives the enum 'QSSGNodeId', whose class cannot be named here.
   - Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
-    QQuick3DObject &resource)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose class
+    cannot be named here.
   - Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
-    QQuick3DObject &camera)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose class
+    cannot be named here.
   - Qt's 'QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
-    QQuick3DObject &extension)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &extension)': gives the enum 'QSSGExtensionId', whose
+    class cannot be named here.
   - Qt's 'QSSGRenderGraphObject::Type
     QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)': names the
     enum 'QSSGNodeId', whose class cannot be named here.
@@ -162,39 +162,40 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   def getCameraId(*__, **_) -> Never:
     """
     Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
-    QQuick3DObject &camera)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose class
+    cannot be named here.
     """
     raise NotImplementedError(
         "'QQuick3DExtensionHelpers.getCameraId' has no cute function yet. "
         "Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const "
-        "QQuick3DObject &camera)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose "
+        "class cannot be named here.")
 
   @staticmethod
   def getExtensionId(*__, **_) -> Never:
     """
     Qt's 'QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
-    QQuick3DObject &extension)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &extension)': gives the enum 'QSSGExtensionId', whose
+    class cannot be named here.
     """
     raise NotImplementedError(
         "'QQuick3DExtensionHelpers.getExtensionId' has no cute function "
         "yet. Qt's 'QSSGExtensionId "
         "QQuick3DExtensionHelpers::getExtensionId(const QQuick3DObject "
-        "&extension)': takes a type Python has no way to hand over yet.")
+        "&extension)': gives the enum 'QSSGExtensionId', whose class cannot "
+        "be named here.")
 
   @staticmethod
   def getNodeId(*__, **_) -> Never:
     """
     Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
-    &node)': takes a type Python has no way to hand over yet.
+    &node)': gives the enum 'QSSGNodeId', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QQuick3DExtensionHelpers.getNodeId' has no cute function yet. "
         "Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const "
-        "QQuick3DObject &node)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQuick3DObject &node)': gives the enum 'QSSGNodeId', whose class "
+        "cannot be named here.")
 
   @staticmethod
   def getNodeIdType(*__, **_) -> Never:
@@ -213,14 +214,14 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   def getResourceId(*__, **_) -> Never:
     """
     Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
-    QQuick3DObject &resource)': takes a type Python has no way to hand over
-    yet.
+    QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose class
+    cannot be named here.
     """
     raise NotImplementedError(
         "'QQuick3DExtensionHelpers.getResourceId' has no cute function yet. "
         "Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const "
-        "QQuick3DObject &resource)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose "
+        "class cannot be named here.")
 
   @staticmethod
   def isNull(*__, **_) -> Never:

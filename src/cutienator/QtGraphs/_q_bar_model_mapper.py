@@ -25,6 +25,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
+  QBarModelMapperPrivate = WAIT['QtGraphs:QBarModelMapperPrivate']
   QBarSeries = WAIT['QtGraphs:QBarSeries']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +52,7 @@ class QBarModelMapper(QObject):
   'seriesChanged', 'modelChanged', 'firstBarSetSectionChanged',
   'lastBarSetSectionChanged', 'firstChanged', 'countChanged',
   'orientationChanged', 'onValuesAdded', 'onBarLabelChanged',
-  'onBarValueChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'onBarValueChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QBarModelMapper(QObject):
     takes.
   - Qt's 'QBarModelMapper::~QBarModelMapper()': the destructor: Python never
     removes a C++ QBarModelMapper.
-  - Qt's 'QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +144,12 @@ class QBarModelMapper(QObject):
   __qt_class__ = 'QBarModelMapper'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
+
+  #  What C++ makes a QBarModelMapper of, unasked, where a QBarModelMapper is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QBarModelMapper is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBarModelMapperPrivate',)
 
   #  A C++ QBarModelMapper Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -455,6 +460,40 @@ class QBarModelMapper(QObject):
     self._noteCreation(QBarModelMapper, lambda: Rituals.call(
         'ritual_ZN15QBarModelMapperC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QBarModelMapperPrivate)
+  @overload(QBarModelMapperPrivate, QObject)
+  @overload(QBarModelMapperPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QBarModelMapperPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbarmodelmapper.html#QBarModelMapper
+
+    Parameters
+    ----------
+
+    dd : QBarModelMapperPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QBarModelMapper::QBarModelMapper(QBarModelMapperPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QBarModelMapper, lambda: Rituals.call(
+        'ritual_ZN15QBarModelMapperC1ER22QBarModelMapperPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

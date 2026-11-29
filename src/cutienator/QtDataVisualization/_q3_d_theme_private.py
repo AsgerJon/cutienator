@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import Q3DTheme
@@ -48,8 +49,8 @@ class Q3DThemePrivate(QObject):
   -----------
 
   Every function of Qt's Q3DThemePrivate that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'resetDirtyBits',
-  'isDefaultTheme', 'setDefaultTheme', 'isForcePredefinedType',
+  can call so far, 9 names in all: 'metaObject', 'tr', 'resetDirtyBits',
+  'sync', 'isDefaultTheme', 'setDefaultTheme', 'isForcePredefinedType',
   'setForcePredefinedType', 'needRender'. It can be made from Python, in 1
   way; see '__init__'.
 
@@ -62,8 +63,6 @@ class Q3DThemePrivate(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Q3DThemePrivate::~Q3DThemePrivate()': the destructor: Python never
     removes a C++ Q3DThemePrivate.
-  - Qt's 'bool Q3DThemePrivate::sync(Q3DThemePrivate &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +83,6 @@ class Q3DThemePrivate(QObject):
   - Qt tells when it has removed the C++ Q3DThemePrivate. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Q3DThemePrivate that has no cute function yet, 'sync',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +139,12 @@ class Q3DThemePrivate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DThemePrivate'
+
+  #  What C++ makes a Q3DThemePrivate of, unasked, where a Q3DThemePrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a Q3DThemePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Q3DTheme',)
 
   #  A C++ Q3DThemePrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -285,6 +287,25 @@ class Q3DThemePrivate(QObject):
     #  void Q3DThemePrivate::resetDirtyBits()
     self.uglySide.call('ritual_ZN15Q3DThemePrivate14resetDirtyBitsEv')
 
+  @overload(THIS)
+  def sync(self, other: Q3DThemePrivate) -> bool:
+    """
+    Calls Qt's 'bool Q3DThemePrivate::sync(Q3DThemePrivate &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dthemeprivate.html#sync
+
+    Parameters
+    ----------
+
+    other : Q3DThemePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Q3DThemePrivate::sync(Q3DThemePrivate &other)
+    return self.uglySide.call(
+        'ritual_ZN15Q3DThemePrivate4syncERS_', self._addressOf(other),
+    )
+
   def isDefaultTheme(self) -> bool:
     """
     Calls Qt's 'bool Q3DThemePrivate::isDefaultTheme()'.
@@ -315,14 +336,3 @@ class Q3DThemePrivate(QObject):
     """
     #  void Q3DThemePrivate::needRender()
     self.uglySide.call('ritual_ZN15Q3DThemePrivate10needRenderEv')
-
-  @staticmethod
-  def sync(*__, **_) -> Never:
-    """
-    Qt's 'bool Q3DThemePrivate::sync(Q3DThemePrivate &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Q3DThemePrivate.sync' has no cute function yet. Qt's 'bool "
-        "Q3DThemePrivate::sync(Q3DThemePrivate &other)': takes a type "
-        "Python has no way to hand over yet.")

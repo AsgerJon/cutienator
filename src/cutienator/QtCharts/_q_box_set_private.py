@@ -61,8 +61,8 @@ class QBoxSetPrivate(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QBoxSetPrivate::~QBoxSetPrivate()': the destructor: Python never
     removes a C++ QBoxSetPrivate.
-  - Qt's 'bool QBoxSetPrivate::append(const QList<qreal> &values)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'bool QBoxSetPrivate::append(const QList<qreal> &values)': names
+    'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------

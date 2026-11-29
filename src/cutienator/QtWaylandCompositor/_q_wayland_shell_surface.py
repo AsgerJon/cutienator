@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
+  QWaylandShellSurfacePrivate = WAIT['QWaylandShellSurfacePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,7 +50,7 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   Every function of Qt's QWaylandShellSurface that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
   'createIntegration', 'windowType', 'isModal', 'setModal',
-  'windowTypeChanged', 'modalChanged'. It can be made from Python, in 1 way;
+  'windowTypeChanged', 'modalChanged'. It can be made from Python, in 3 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -64,12 +65,6 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     *QWaylandShellSurface::d_func()' takes.
   - Qt's 'void QWaylandShellSurface::qt_qmlMarker_uncreatable()': one of Qt's
     own inner workings.
-  - Qt's
-    'QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
-    &dd)': takes a type Python has no way to hand over yet.
-  - Qt's 'QWaylandShellSurface::QWaylandShellSurface(QWaylandObject
-    *container, QWaylandShellSurfacePrivate &dd)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -146,6 +141,12 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandShellSurface'
+
+  #  What C++ makes a QWaylandShellSurface of, unasked, where a
+  #  QWaylandShellSurface is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QWaylandShellSurface is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWaylandObject', 'QWaylandShellSurfacePrivate',)
 
   #  A C++ QWaylandShellSurface Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -294,6 +295,64 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShellSurface, lambda: Rituals.call(
         'ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObject',
         self._addressOf(waylandObject),
+    ))
+
+  @overload(QWaylandShellSurfacePrivate)
+  def __init__(self, dd: QWaylandShellSurfacePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandshellsurface.html#QWaylandShellSurface
+
+    Parameters
+    ----------
+
+    dd : QWaylandShellSurfacePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandShellSurface::QWaylandShellSurface(QWaylandShellSurfacePrivate
+    #      &dd)
+    self._noteCreation(QWaylandShellSurface, lambda: Rituals.call(
+        'ritual_ZN20QWaylandShellSurfaceC1ER27QWaylandShellSurfacePrivate',
+        self._addressOf(dd),
+    ))
+
+  @overload(QWaylandObject, QWaylandShellSurfacePrivate)
+  @overload(NoneType, QWaylandShellSurfacePrivate)
+  def __init__(
+      self,
+      container: Optional[QWaylandObject],
+      dd: QWaylandShellSurfacePrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandShellSurface::QWaylandShellSurface(QWaylandObject *container,
+    QWaylandShellSurfacePrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandshellsurface.html#QWaylandShellSurface
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    dd : QWaylandShellSurfacePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWaylandShellSurface::QWaylandShellSurface(QWaylandObject *container,
+    #      QWaylandShellSurfacePrivate &dd)
+    self._noteCreation(QWaylandShellSurface, lambda: Rituals.call(
+        'ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObjectR27QWaylandShel'
+        'lSurfacePrivate',
+        self._addressOf(container), self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -226,6 +226,13 @@ class QQuickRenderControlPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRenderControlPrivate'
 
+  #  What C++ makes a QQuickRenderControlPrivate of, unasked, where a
+  #  QQuickRenderControlPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickRenderControlPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickRenderControl',)
+
   #  A C++ QQuickRenderControlPrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

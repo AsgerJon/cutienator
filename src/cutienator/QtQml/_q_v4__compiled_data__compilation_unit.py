@@ -86,8 +86,8 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     *QV4::CompiledData::CompilationUnit::objectAt(int index) const': gives
     'const CompiledData::Object', which has no cute class yet.
   - Qt's 'bool QV4::CompiledData::CompilationUnit::verifyChecksum(const
-    CompiledData::DependentTypesHasher &dependencyHasher) const': takes a
-    type Python has no way to hand over yet.
+    CompiledData::DependentTypesHasher &dependencyHasher) const': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
   - Qt's 'FunctionIterator
     QV4::CompiledData::CompilationUnit::objectFunctionsBegin(const
     CompiledObject *object) const': names
@@ -467,7 +467,7 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @overload(int, int)
-    def insert(self, a0: int, a1: int) -> None:
+    def insert(self, key: int, value: int) -> None:
       """
       Calls Qt's 'void
       QV4::CompiledData::CompilationUnit::IdToObjectMap::insert(int a0, int
@@ -479,10 +479,10 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      a0 : int
+      key : int
         Passed on as it is.
 
-      a1 : int
+      value : int
         Passed on as it is.
       """
       #  void QV4::CompiledData::CompilationUnit::IdToObjectMap::insert(int
@@ -490,7 +490,7 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMap6inse'
           'rtEii',
-          a0, a1,
+          key, value,
       )
 
     def clear(self) -> None:
@@ -1482,12 +1482,13 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   def verifyChecksum(*__, **_) -> Never:
     """
     Qt's 'bool QV4::CompiledData::CompilationUnit::verifyChecksum(const
-    CompiledData::DependentTypesHasher &dependencyHasher) const': takes a
-    type Python has no way to hand over yet.
+    CompiledData::DependentTypesHasher &dependencyHasher) const': names
+    'QV4::CompiledData::DependentTypesHasher', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.CompilationUnit.verifyChecksum' has no cute "
         "function yet. Qt's 'bool "
         "QV4::CompiledData::CompilationUnit::verifyChecksum(const "
         "CompiledData::DependentTypesHasher &dependencyHasher) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QV4::CompiledData::DependentTypesHasher', which has no cute "
+        "class yet.")

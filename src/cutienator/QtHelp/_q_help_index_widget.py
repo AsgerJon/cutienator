@@ -59,8 +59,8 @@ class QHelpIndexWidget(QListView):
   - Qt's 'int QHelpIndexWidget::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QHelpIndexWidget::linksActivated(const QMultiMap<QString,
-    QUrl> &links, const QString &keyword)': takes a type Python has no way to
-    hand over yet.
+    QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, QUrl>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -368,11 +368,11 @@ class QHelpIndexWidget(QListView):
   def linksActivated(*__, **_) -> Never:
     """
     Qt's 'void QHelpIndexWidget::linksActivated(const QMultiMap<QString,
-    QUrl> &links, const QString &keyword)': takes a type Python has no way to
-    hand over yet.
+    QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, QUrl>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHelpIndexWidget.linksActivated' has no cute function yet. Qt's "
         "'void QHelpIndexWidget::linksActivated(const QMultiMap<QString, "
-        "QUrl> &links, const QString &keyword)': takes a type Python has no "
-        "way to hand over yet.")
+        "QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, "
+        "QUrl>', which has no cute class yet.")

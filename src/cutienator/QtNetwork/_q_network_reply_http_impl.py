@@ -46,14 +46,14 @@ class QNetworkReplyHttpImpl(QNetworkReply):
   -----------
 
   Every function of Qt's QNetworkReplyHttpImpl that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'close', 'abort',
+  Python can call so far, 19 names in all: 'metaObject', 'close', 'abort',
   'bytesAvailable', 'isSequential', 'size', 'setReadBufferSize',
   'canReadLine', 'd_func', 'ignoreSslErrors',
   'ignoreSslErrorsImplementation', 'setSslConfigurationImplementation',
-  'startHttpRequest', 'abortHttpRequest', 'readBufferSizeChanged',
-  'readBufferFreed', 'startHttpRequestSynchronously', 'haveUploadData'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'sslConfigurationImplementation', 'startHttpRequest', 'abortHttpRequest',
+  'readBufferSizeChanged', 'readBufferFreed',
+  'startHttpRequestSynchronously', 'haveUploadData'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QNetworkReplyHttpImpl(QNetworkReply):
   - Qt's 'const QNetworkReplyHttpImplPrivate *QNetworkReplyHttpImpl::d_func()
     const': takes in Python what 'QNetworkReplyHttpImplPrivate
     *QNetworkReplyHttpImpl::d_func()' takes.
-  - Qt's 'void
-    QNetworkReplyHttpImpl::sslConfigurationImplementation(QSslConfiguration
-    &configuration) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -379,6 +376,34 @@ class QNetworkReplyHttpImpl(QNetworkReply):
         'ritual_ZN21QNetworkReplyHttpImpl29ignoreSslErrorsImplementationERK'
         '5QListI9QSslErrorE',
         self._valueOf(errors),
+    )
+
+  @overload(QSslConfiguration)
+  def sslConfigurationImplementation(
+      self,
+      configuration: QSslConfiguration,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QNetworkReplyHttpImpl::sslConfigurationImplementation(QSslConfiguration
+    &configuration) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkreplyhttpimpl.html
+
+    Parameters
+    ----------
+
+    configuration : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkReplyHttpImpl::sslConfigurationImplementation(
+    #      QSslConfiguration &configuration) const
+    self.uglySide.call(
+        'ritual_ZNK21QNetworkReplyHttpImpl30sslConfigurationImplementationE'
+        'R17QSslConfiguration',
+        self._addressOf(configuration),
     )
 
   def startHttpRequest(self) -> None:

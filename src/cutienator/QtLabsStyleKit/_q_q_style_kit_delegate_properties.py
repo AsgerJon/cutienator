@@ -172,6 +172,13 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitDelegateProperties'
 
+  #  What C++ makes a QQStyleKitDelegateProperties of, unasked, where a
+  #  QQStyleKitDelegateProperties is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQStyleKitDelegateProperties is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQSK.PropertyGroup',)
+
   #  Fallback Variables
 
   #  Private Variables

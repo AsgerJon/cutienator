@@ -53,15 +53,16 @@ class QAbstract3DSeriesPrivate(QObject):
   -----------
 
   Every function of Qt's QAbstract3DSeriesPrivate that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'dataProxy',
+  Python can call so far, 25 names in all: 'metaObject', 'dataProxy',
   'setDataProxy', 'setController', 'connectControllerAndProxy',
   'createItemLabel', 'setItemLabelFormat', 'setVisible', 'setMesh',
   'setMeshSmooth', 'setMeshRotation', 'setUserDefinedMesh', 'setColorStyle',
   'setBaseColor', 'setBaseGradient', 'setSingleHighlightColor',
   'setSingleHighlightGradient', 'setMultiHighlightColor',
-  'setMultiHighlightGradient', 'setName', 'itemLabel', 'markItemLabelDirty',
-  'itemLabelDirty', 'setItemLabelVisible'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setMultiHighlightGradient', 'setName', 'resetToTheme', 'itemLabel',
+  'markItemLabelDirty', 'itemLabelDirty', 'setItemLabelVisible'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +73,6 @@ class QAbstract3DSeriesPrivate(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstract3DSeriesPrivate::~QAbstract3DSeriesPrivate()': the
     destructor: Python never removes a C++ QAbstract3DSeriesPrivate.
-  - Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const Q3DTheme &theme,
-    int seriesIndex, bool force)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -97,8 +95,8 @@ class QAbstract3DSeriesPrivate(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstract3DSeriesPrivate that has no cute function yet,
-    '__init__', 'resetToTheme', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -716,6 +714,40 @@ class QAbstract3DSeriesPrivate(QObject):
         'ritual_ZN24QAbstract3DSeriesPrivate15createItemLabelEv',
     )
 
+  @overload(Q3DTheme, int, bool)
+  def resetToTheme(
+      self,
+      theme: Q3DTheme,
+      seriesIndex: int,
+      force: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const Q3DTheme
+    &theme, int seriesIndex, bool force)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstract3dseriesprivate.html#resetToTheme
+
+    Parameters
+    ----------
+
+    theme : Q3DTheme
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    seriesIndex : int
+      Passed on as it is.
+
+    force : bool
+      Passed on as it is.
+    """
+    #  void QAbstract3DSeriesPrivate::resetToTheme(const Q3DTheme &theme, int
+    #      seriesIndex, bool force)
+    self.uglySide.call(
+        'ritual_ZN24QAbstract3DSeriesPrivate12resetToThemeERK8Q3DThemeib',
+        self._addressOf(theme), seriesIndex, force,
+    )
+
   def itemLabel(self) -> str:
     """
     Calls Qt's 'QString QAbstract3DSeriesPrivate::itemLabel()'.
@@ -745,16 +777,3 @@ class QAbstract3DSeriesPrivate(QObject):
     self.uglySide.call(
         'ritual_ZN24QAbstract3DSeriesPrivate18markItemLabelDirtyEv',
     )
-
-  @staticmethod
-  def resetToTheme(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const Q3DTheme &theme,
-    int seriesIndex, bool force)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstract3DSeriesPrivate.resetToTheme' has no cute function yet. "
-        "Qt's 'void QAbstract3DSeriesPrivate::resetToTheme(const Q3DTheme "
-        "&theme, int seriesIndex, bool force)': takes a type Python has no "
-        "way to hand over yet.")

@@ -137,7 +137,7 @@ class QSGClipNode(QSGBasicGeometryNode):
     )
 
   @overload(QRectF)
-  def setClipRect(self, a0: QRectF) -> None:
+  def setClipRect(self, rect: QRectF) -> None:
     """
     Calls Qt's 'void QSGClipNode::setClipRect(const QRectF &a0)'.
 
@@ -146,13 +146,13 @@ class QSGClipNode(QSGBasicGeometryNode):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
     """
     #  void QSGClipNode::setClipRect(const QRectF &a0)
     self.uglySide.call(
-        'ritual_ZN11QSGClipNode11setClipRectERK6QRectF', self._valueOf(a0),
+        'ritual_ZN11QSGClipNode11setClipRectERK6QRectF', self._valueOf(rect),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

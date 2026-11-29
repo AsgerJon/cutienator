@@ -174,6 +174,12 @@ class QQuick3DParticleAffector(QQuick3DNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleAffector'
 
+  #  What C++ makes a QQuick3DParticleAffector of, unasked, where a
+  #  QQuick3DParticleAffector is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuick3DParticleAffector is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  A C++ QQuick3DParticleAffector Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -284,7 +290,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     )
 
   @overload(int)
-  def particle(self, a0: int) -> Optional[QQuick3DParticle]:
+  def particle(self, index: int) -> Optional[QQuick3DParticle]:
     """
     Calls Qt's 'QQuick3DParticle
     *QQuick3DParticleAffector::particle(qsizetype a0) const'.
@@ -295,7 +301,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -308,7 +314,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  QQuick3DParticle *QQuick3DParticleAffector::particle(qsizetype a0)
     #      const
     address = self.uglySide.call(
-        'ritual_ZNK24QQuick3DParticleAffector8particleEx', a0,
+        'ritual_ZNK24QQuick3DParticleAffector8particleEx', index,
     )
     from . import QQuick3DParticle
     return QQuick3DParticle._cuteAt(address)
@@ -421,7 +427,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
 
   @overload(QQuick3DParticle)
   @overload(NoneType)
-  def appendParticle(self, a0: Optional[QQuick3DParticle]) -> None:
+  def appendParticle(self, n: Optional[QQuick3DParticle]) -> None:
     """
     Calls Qt's 'void
     QQuick3DParticleAffector::appendParticle(QQuick3DParticle *a0)'.
@@ -432,7 +438,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DParticle]
+    n : Optional[QQuick3DParticle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -440,7 +446,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN24QQuick3DParticleAffector14appendParticleEP16QQuick3DPar'
         'ticle',
-        self._addressOf(a0),
+        self._addressOf(n),
     )
 
   def clearParticles(self) -> None:
@@ -457,7 +463,11 @@ class QQuick3DParticleAffector(QQuick3DNode):
 
   @overload(int, QQuick3DParticle)
   @overload(int, NoneType)
-  def replaceParticle(self, a0: int, a1: Optional[QQuick3DParticle]) -> None:
+  def replaceParticle(
+      self,
+      index: int,
+      n: Optional[QQuick3DParticle],
+  ) -> None:
     """
     Calls Qt's 'void QQuick3DParticleAffector::replaceParticle(qsizetype a0,
     QQuick3DParticle *a1)'.
@@ -468,10 +478,10 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : Optional[QQuick3DParticle]
+    n : Optional[QQuick3DParticle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -480,7 +490,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN24QQuick3DParticleAffector15replaceParticleExP16QQuick3DP'
         'article',
-        a0, self._addressOf(a1),
+        index, self._addressOf(n),
     )
 
   def removeLastParticle(self) -> None:

@@ -66,7 +66,7 @@ class QQuickKeyframe(QObject):
   - Qt's 'const QQuickKeyframePrivate *QQuickKeyframe::d_func() const': gives
     'QQuickKeyframePrivate', which has no cute class yet.
   - Qt's 'QQuickKeyframe::QQuickKeyframe(QQuickKeyframePrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    *parent)': names 'QQuickKeyframePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -287,7 +287,7 @@ class QQuickKeyframe(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setFrame(self, a0: float) -> None:
+  def setFrame(self, f: float) -> None:
     """
     Calls Qt's 'void QQuickKeyframe::setFrame(qreal a0)'.
 
@@ -296,14 +296,14 @@ class QQuickKeyframe(QObject):
     Parameters
     ----------
 
-    a0 : float
+    f : float
       Passed on as it is.
     """
     #  void QQuickKeyframe::setFrame(qreal a0)
-    self.uglySide.call('ritual_ZN14QQuickKeyframe8setFrameEd', a0)
+    self.uglySide.call('ritual_ZN14QQuickKeyframe8setFrameEd', f)
 
   @overload(QEasingCurve)
-  def setEasing(self, a0: QEasingCurve) -> None:
+  def setEasing(self, e: QEasingCurve) -> None:
     """
     Calls Qt's 'void QQuickKeyframe::setEasing(const QEasingCurve &a0)'.
 
@@ -312,14 +312,14 @@ class QQuickKeyframe(QObject):
     Parameters
     ----------
 
-    a0 : QEasingCurve
+    e : QEasingCurve
       Passed on as a value: Qt reads the C++ QEasingCurve, which stays
       Python's own.
     """
     #  void QQuickKeyframe::setEasing(const QEasingCurve &a0)
     self.uglySide.call(
         'ritual_ZN14QQuickKeyframe9setEasingERK12QEasingCurve',
-        self._valueOf(a0),
+        self._valueOf(e),
     )
 
   @overload(QVariant)

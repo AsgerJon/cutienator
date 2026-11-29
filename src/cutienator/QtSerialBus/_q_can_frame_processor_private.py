@@ -17,10 +17,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QCanFrameProcessor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
@@ -36,16 +37,13 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanFrameProcessorPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'resetErrors', 'setError',
-  'addWarning'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  Python can call so far, 4 names in all: 'resetErrors', 'setError',
+  'addWarning', 'get'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCanFrameProcessorPrivate *QCanFrameProcessorPrivate::get(const
-    QCanFrameProcessor &processor)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QCanFrameProcessorPrivate::~QCanFrameProcessorPrivate()': the
     destructor: Python removes its C++ QCanFrameProcessorPrivate by it, and
     has no other use for it.
@@ -71,13 +69,46 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
     ritual made for Python, in a new cute QCanFrameProcessorPrivate.
   - Each name of Qt's QCanFrameProcessorPrivate that has no cute function
     yet, 'decodeSignal', 'encodeSignal', 'extractUniqueId', 'fillUniqueId',
-    'get', 'parseData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'parseData', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QCanFrameProcessor)
+  def get(
+      processor: QCanFrameProcessor,
+  ) -> Optional[QCanFrameProcessorPrivate]:
+    """
+    Calls Qt's 'QCanFrameProcessorPrivate
+    *QCanFrameProcessorPrivate::get(const QCanFrameProcessor &processor)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanframeprocessorprivate.html#get
+
+    Parameters
+    ----------
+
+    processor : QCanFrameProcessor
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QCanFrameProcessorPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QCanFrameProcessorPrivate *QCanFrameProcessorPrivate::get(const
+    #      QCanFrameProcessor &processor)
+    address = Rituals.call(
+        'ritual_ZN25QCanFrameProcessorPrivate3getERK18QCanFrameProcessor',
+        CuteMixin._addressOf(processor),
+    )
+    return QCanFrameProcessorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,19 +295,6 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'extractMaxBitNum'.")
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QCanFrameProcessorPrivate *QCanFrameProcessorPrivate::get(const
-    QCanFrameProcessor &processor)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QCanFrameProcessorPrivate.get' has no cute function yet. Qt's "
-        "'QCanFrameProcessorPrivate *QCanFrameProcessorPrivate::get(const "
-        "QCanFrameProcessor &processor)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def parseData(*__, **_) -> Never:

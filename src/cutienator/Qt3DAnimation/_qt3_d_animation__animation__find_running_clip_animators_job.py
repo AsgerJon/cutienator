@@ -54,7 +54,9 @@ class FindRunningClipAnimatorsJob(Qt3DCore.QAspectJob):
 
   - Qt's 'void Qt3DAnimation::Animation::FindRunningClipAnimatorsJob::
     setDirtyClipAnimators(const QVector<HClipAnimator>
-    &animationClipHandles)': takes a type Python has no way to hand over yet.
+    &animationClipHandles)': names
+    'QVector<Qt3DAnimation::Animation::HClipAnimator>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -236,11 +238,14 @@ class FindRunningClipAnimatorsJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void Qt3DAnimation::Animation::FindRunningClipAnimatorsJob::
     setDirtyClipAnimators(const QVector<HClipAnimator>
-    &animationClipHandles)': takes a type Python has no way to hand over yet.
+    &animationClipHandles)': names
+    'QVector<Qt3DAnimation::Animation::HClipAnimator>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.FindRunningClipAnimatorsJob.setDirtyClipAn"
         "imators' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::FindRunningClipAnimatorsJob::setDirtyClip"
         "Animators(const QVector<HClipAnimator> &animationClipHandles)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVector<Qt3DAnimation::Animation::HClipAnimator>', which "
+        "has no cute class yet.")

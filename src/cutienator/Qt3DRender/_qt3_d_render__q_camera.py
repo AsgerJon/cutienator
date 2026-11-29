@@ -63,7 +63,7 @@ class QCamera(Qt3DCore.QEntity):
   'bottomChanged', 'topChanged', 'projectionMatrixChanged',
   'exposureChanged', 'positionChanged', 'upVectorChanged',
   'viewCenterChanged', 'viewVectorChanged', 'viewMatrixChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +76,6 @@ class QCamera(Qt3DCore.QEntity):
     removes a C++ Qt3DRender::QCamera.
   - Qt's 'const QCameraPrivate *Qt3DRender::QCamera::d_func() const': takes
     in Python what 'QCameraPrivate *Qt3DRender::QCamera::d_func()' takes.
-  - Qt's 'Qt3DRender::QCamera::QCamera(QCameraPrivate &dd, QNode *parent)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -891,6 +889,39 @@ class QCamera(Qt3DCore.QEntity):
     self._noteCreation(QCamera, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender7QCameraC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QCameraPrivate'])
+  @overload(WAIT['Qt3DRender.QCameraPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QCameraPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QCameraPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QCamera::QCamera(QCameraPrivate &dd, QNode *parent)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qcamera.html#QCamera
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QCameraPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QCamera::QCamera(QCameraPrivate &dd, QNode *parent)
+    self._noteCreation(QCamera, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender7QCameraC1ERNS_14QCameraPrivateEPN8Qt3DCore5Q'
+        'NodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

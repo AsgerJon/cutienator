@@ -391,7 +391,7 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual)
 
   @overload(float)
-  def downloadProgressChanged(self, a0: float) -> None:
+  def downloadProgressChanged(self, p: float) -> None:
     """
     Calls Qt's 'void QQmlNotifyingBlob::downloadProgressChanged(qreal a0)'.
 
@@ -401,11 +401,11 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    p : float
       Passed on as it is.
     """
     #  void QQmlNotifyingBlob::downloadProgressChanged(qreal a0)
     ritual = 'ritual_ZN17QQmlNotifyingBlob23downloadProgressChangedEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlNotifyingBlob23downloadProgressChangedEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, p)

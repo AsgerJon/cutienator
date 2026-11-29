@@ -19,8 +19,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
   from . import QBluetoothUuid
 else:
@@ -44,12 +42,12 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyAdvertisingData that has a ritual and that
-  Python can call so far, 17 names in all: '__eq__', '__ne__',
+  Python can call so far, 18 names in all: '__eq__', '__ne__',
   'setLocalName', 'localName', 'invalidManufacturerId',
   'setManufacturerData', 'manufacturerId', 'manufacturerData',
   'setIncludePowerLevel', 'includePowerLevel', 'setDiscoverability',
   'discoverability', 'setServices', 'services', 'setRawData', 'rawData',
-  'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'swap', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +58,6 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyAdvertisingData
     &QLowEnergyAdvertisingData::operator=(const QLowEnergyAdvertisingData
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,9 +71,6 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLowEnergyAdvertisingData back gives a copy the
     ritual made for Python, in a new cute QLowEnergyAdvertisingData.
-  - Each name of Qt's QLowEnergyAdvertisingData that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QLowEnergyAdvertisingData, each a class in
@@ -569,13 +562,24 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QLowEnergyAdvertisingData) -> None:
     """
-    Qt's 'void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergyadvertisingdata.html#swap
+
+    Parameters
+    ----------
+
+    other : QLowEnergyAdvertisingData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QLowEnergyAdvertisingData.swap' has no cute function yet. Qt's "
-        "'void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData &other)
+    self.uglySide.call(
+        'ritual_ZN25QLowEnergyAdvertisingData4swapERS_',
+        self._addressOf(other),
+    )

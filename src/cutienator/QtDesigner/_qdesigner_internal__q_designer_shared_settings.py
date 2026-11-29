@@ -76,7 +76,9 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'void
     qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(const
-    DeviceProfileList &dp)': takes a type Python has no way to hand over yet.
+    DeviceProfileList &dp)': names
+    'qdesigner_internal::QDesignerSharedSettings::DeviceProfileList', which
+    has no cute class yet.
   - Qt's
     'qdesigner_internal::QDesignerSharedSettings::~QDesignerSharedSettings(
     )': the destructor: Python removes its C++
@@ -898,11 +900,14 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(const
-    DeviceProfileList &dp)': takes a type Python has no way to hand over yet.
+    DeviceProfileList &dp)': names
+    'qdesigner_internal::QDesignerSharedSettings::DeviceProfileList', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QDesignerSharedSettings.setDeviceProfiles' has "
         "no cute function yet. Qt's 'void "
         "qdesigner_internal::QDesignerSharedSettings::setDeviceProfiles(cons"
-        "t DeviceProfileList &dp)': takes a type Python has no way to hand "
-        "over yet.")
+        "t DeviceProfileList &dp)': names "
+        "'qdesigner_internal::QDesignerSharedSettings::DeviceProfileList', "
+        "which has no cute class yet.")

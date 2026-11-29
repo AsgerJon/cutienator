@@ -20,6 +20,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QChar, QDirPrivate, QFileInfo
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDirPrivate = WAIT['QDirPrivate']
 
 
 class QDir(CuteMixin, metaclass=MetaCute):
@@ -35,18 +40,19 @@ class QDir(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDir that has a ritual and that Python can call so
-  far, 58 names in all: 'setPath', 'path', 'absolutePath', 'canonicalPath',
-  'setSearchPaths', 'addSearchPath', 'searchPaths', 'dirName', 'filePath',
-  'absoluteFilePath', 'relativeFilePath', 'toNativeSeparators',
-  'fromNativeSeparators', 'cd', 'cdUp', 'nameFilters', 'setNameFilters',
-  'filter', 'setFilter', 'sorting', 'setSorting', 'count', 'isEmpty',
-  '__getitem__', 'nameFiltersFromString', 'entryList', 'entryInfoList',
-  'rmdir', 'rmpath', 'removeRecursively', 'isReadable', 'exists', 'isRoot',
-  'isRelativePath', 'isAbsolutePath', 'isRelative', 'isAbsolute',
-  'makeAbsolute', 'remove', 'rename', 'drives', 'listSeparator', 'separator',
-  'setCurrent', 'current', 'currentPath', 'home', 'homePath', 'root',
-  'rootPath', 'temp', 'tempPath', 'match', 'cleanPath', 'refresh', '__eq__',
-  '__ne__', 'd_func'. It can be made from Python, in 3 ways; see '__init__'.
+  far, 59 names in all: 'swap', 'setPath', 'path', 'absolutePath',
+  'canonicalPath', 'setSearchPaths', 'addSearchPath', 'searchPaths',
+  'dirName', 'filePath', 'absoluteFilePath', 'relativeFilePath',
+  'toNativeSeparators', 'fromNativeSeparators', 'cd', 'cdUp', 'nameFilters',
+  'setNameFilters', 'filter', 'setFilter', 'sorting', 'setSorting', 'count',
+  'isEmpty', '__getitem__', 'nameFiltersFromString', 'entryList',
+  'entryInfoList', 'rmdir', 'rmpath', 'removeRecursively', 'isReadable',
+  'exists', 'isRoot', 'isRelativePath', 'isAbsolutePath', 'isRelative',
+  'isAbsolute', 'makeAbsolute', 'remove', 'rename', 'drives',
+  'listSeparator', 'separator', 'setCurrent', 'current', 'currentPath',
+  'home', 'homePath', 'root', 'rootPath', 'temp', 'tempPath', 'match',
+  'cleanPath', 'refresh', '__eq__', '__ne__', 'd_func'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +63,6 @@ class QDir(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QDir &QDir::operator=(QDir &&other)': assignment: Python binds a
     name and has no operator for it.
-  - Qt's 'void QDir::swap(QDir &other)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'std::filesystem::path QDir::filesystemPath() const': gives a type
     Python has no way to take yet.
   - Qt's 'std::filesystem::path QDir::filesystemAbsolutePath() const': gives
@@ -71,8 +75,6 @@ class QDir(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QDir::mkpath(const QString &dirPath,
     std::optional<QFile::Permissions> p) const': takes a type Python has no
     way to hand over yet.
-  - Qt's 'QDir::QDir(QDirPrivate &d)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QDirPrivate *QDir::d_func() const': takes in Python what
     'QDirPrivate *QDir::d_func()' takes.
 
@@ -94,8 +96,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     a new cute QDir.
   - Each name of Qt's QDir that has no cute function yet,
     'filesystemAbsolutePath', 'filesystemCanonicalPath', 'filesystemPath',
-    'mkdir', 'mkpath', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'mkdir', 'mkpath', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QDir, each a class in here as in C++, and the
@@ -620,6 +622,12 @@ class QDir(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDir'
+
+  #  What C++ makes a QDir of, unasked, where a QDir is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QDir is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QDir()'. Naming it makes this a value class: Python owns every
   #  C++ QDir behind a cute one, and removes it by this ritual.
@@ -1374,6 +1382,26 @@ class QDir(CuteMixin, metaclass=MetaCute):
         path, nameFilter, sort.value, filter.value,
     ))
 
+  @overload(QDirPrivate)
+  def __init__(self, d: QDirPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QDir::QDir(QDirPrivate &d)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#QDir
+
+    Parameters
+    ----------
+
+    d : QDirPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QDir::QDir(QDirPrivate &d)
+    self._noteCreation(QDir, lambda: Rituals.call(
+        'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1393,6 +1421,23 @@ class QDir(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QDir) -> None:
+    """
+    Calls Qt's 'void QDir::swap(QDir &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdir.html#swap
+
+    Parameters
+    ----------
+
+    other : QDir
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDir::swap(QDir &other)
+    self.uglySide.call('ritual_ZN4QDir4swapERS_', self._addressOf(other))
 
   @overload(str)
   def cd(self, dirName: str) -> bool:
@@ -1560,13 +1605,3 @@ class QDir(CuteMixin, metaclass=MetaCute):
         "QDir::mkpath(const QString &dirPath, "
         "std::optional<QFile::Permissions> p) const': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDir::swap(QDir &other)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDir.swap' has no cute function yet. Qt's 'void QDir::swap(QDir "
-        "&other)': takes a type Python has no way to hand over yet.")

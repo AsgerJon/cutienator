@@ -376,7 +376,7 @@ class QAudioEnginePrivate(QObjectPrivate):
     )
 
   @overload(QAudioEngine.OutputMode)
-  def setOutputMode(self, a0: QAudioEngine.OutputMode) -> None:
+  def setOutputMode(self, mode: QAudioEngine.OutputMode) -> None:
     """
     Calls Qt's 'void
     QAudioEnginePrivate::setOutputMode(QAudioEngine::OutputMode a0)'.
@@ -387,18 +387,18 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QAudioEngine.OutputMode
+    mode : QAudioEngine.OutputMode
       Passed on as its number.
     """
     #  void QAudioEnginePrivate::setOutputMode(QAudioEngine::OutputMode a0)
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate13setOutputModeEN12QAudioEngine10Out'
         'putModeE',
-        a0.value,
+        mode.value,
     )
 
   @overload(bool)
-  def setPaused(self, a0: bool) -> None:
+  def setPaused(self, paused: bool) -> None:
     """
     Calls Qt's 'void QAudioEnginePrivate::setPaused(bool a0)'.
 
@@ -407,14 +407,14 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    paused : bool
       Passed on as it is.
     """
     #  void QAudioEnginePrivate::setPaused(bool a0)
-    self.uglySide.call('ritual_ZN19QAudioEnginePrivate9setPausedEb', a0)
+    self.uglySide.call('ritual_ZN19QAudioEnginePrivate9setPausedEb', paused)
 
   @overload(QAudioDevice)
-  def setOutputDevice(self, a0: QAudioDevice) -> None:
+  def setOutputDevice(self, device: QAudioDevice) -> None:
     """
     Calls Qt's 'void QAudioEnginePrivate::setOutputDevice(const QAudioDevice
     &a0)'.
@@ -425,14 +425,14 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
     """
     #  void QAudioEnginePrivate::setOutputDevice(const QAudioDevice &a0)
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate15setOutputDeviceERK12QAudioDevice',
-        self._valueOf(a0),
+        self._valueOf(device),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,7 +499,7 @@ class QAudioEnginePrivate(QObjectPrivate):
 
   @overload(QAudioRoom)
   @overload(NoneType)
-  def addRoom(self, a0: Optional[QAudioRoom]) -> None:
+  def addRoom(self, room: Optional[QAudioRoom]) -> None:
     """
     Calls Qt's 'void QAudioEnginePrivate::addRoom(QAudioRoom *a0)'.
 
@@ -508,19 +508,19 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAudioRoom]
+    room : Optional[QAudioRoom]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QAudioEnginePrivate::addRoom(QAudioRoom *a0)
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate7addRoomEP10QAudioRoom',
-        self._addressOf(a0),
+        self._addressOf(room),
     )
 
   @overload(QAudioRoom)
   @overload(NoneType)
-  def removeRoom(self, a0: Optional[QAudioRoom]) -> None:
+  def removeRoom(self, room: Optional[QAudioRoom]) -> None:
     """
     Calls Qt's 'void QAudioEnginePrivate::removeRoom(QAudioRoom *a0)'.
 
@@ -530,14 +530,14 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAudioRoom]
+    room : Optional[QAudioRoom]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QAudioEnginePrivate::removeRoom(QAudioRoom *a0)
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate10removeRoomEP10QAudioRoom',
-        self._addressOf(a0),
+        self._addressOf(room),
     )
 
   def updateRoomEffects(self) -> None:
@@ -570,7 +570,7 @@ class QAudioEnginePrivate(QObjectPrivate):
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
-  def addSound(self, a0: Optional[QSpatialAudioSoundPrivate]) -> None:
+  def addSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
     Calls Qt's 'void QAudioEnginePrivate::addSound(QSpatialAudioSoundPrivate
     *a0)'.
@@ -580,7 +580,7 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSpatialAudioSoundPrivate]
+    sound : Optional[QSpatialAudioSoundPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -588,12 +588,12 @@ class QAudioEnginePrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate8addSoundEP25QSpatialAudioSoundPriva'
         'te',
-        self._addressOf(a0),
+        self._addressOf(sound),
     )
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
-  def removeSound(self, a0: Optional[QSpatialAudioSoundPrivate]) -> None:
+  def removeSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
     Calls Qt's 'void
     QAudioEnginePrivate::removeSound(QSpatialAudioSoundPrivate *a0)'.
@@ -604,7 +604,7 @@ class QAudioEnginePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSpatialAudioSoundPrivate]
+    sound : Optional[QSpatialAudioSoundPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -612,7 +612,7 @@ class QAudioEnginePrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN19QAudioEnginePrivate11removeSoundEP25QSpatialAudioSoundP'
         'rivate',
-        self._addressOf(a0),
+        self._addressOf(sound),
     )
 
   @staticmethod

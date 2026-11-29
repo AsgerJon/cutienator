@@ -83,6 +83,12 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRevertAction'
 
+  #  What C++ makes a QQuickRevertAction of, unasked, where a
+  #  QQuickRevertAction is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickRevertAction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlProperty', 'QQuickStateActionEvent',)
+
   #  Qt's '~QQuickRevertAction()'. Naming it makes this a value class: Python
   #  owns every C++ QQuickRevertAction behind a cute one, and removes it by
   #  this ritual.

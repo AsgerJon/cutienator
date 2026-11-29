@@ -9,10 +9,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QBitArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QBitArray = WAIT['QBitArray']
 
 
 class QBitRef(CuteMixin, metaclass=MetaCute):
@@ -28,14 +36,12 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBitRef that has a ritual and that Python can call
-  so far, 1 name in all: '__bool__'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  so far, 1 name in all: '__bool__'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QBitRef::QBitRef(QBitArray &array, qsizetype idx)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool QBitRef::operator!() const': an operator Python has no name
     for.
   - Qt's 'QBitRef &QBitRef::operator=(const QBitRef &val)': assignment:
@@ -56,9 +62,6 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBitRef back gives a copy the ritual made for Python,
     in a new cute QBitRef.
-  - Each name of Qt's QBitRef that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,16 +117,28 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QBitArray, int)
+  def __init__(self, array: QBitArray, idx: int) -> None:
     """
-    Qt's 'QBitRef::QBitRef(QBitArray &array, qsizetype idx)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QBitRef::QBitRef(QBitArray &array,
+    qsizetype idx)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitref.html#QBitRef
+
+    Parameters
+    ----------
+
+    array : QBitArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    idx : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QBitRef.__init__' has no cute function yet. Qt's "
-        "'QBitRef::QBitRef(QBitArray &array, qsizetype idx)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QBitRef::QBitRef(QBitArray &array, qsizetype idx)
+    self._noteCreation(QBitRef, lambda: Rituals.call(
+        'ritual_ZN7QBitRefC1ER9QBitArrayx', self._addressOf(array), idx,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

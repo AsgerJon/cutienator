@@ -174,7 +174,7 @@ class QWindowPrivate(QObjectPrivate):
 
   @staticmethod
   @overload(Qt.WindowStates)
-  def effectiveState(a0: Qt.WindowStates) -> Qt.WindowState:
+  def effectiveState(state: Qt.WindowStates) -> Qt.WindowState:
     """
     Calls Qt's 'Qt::WindowState
     QWindowPrivate::effectiveState(Qt::WindowStates a0)'.
@@ -184,7 +184,7 @@ class QWindowPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Qt.WindowStates
+    state : Qt.WindowStates
       Passed on as its number.
 
     Returns
@@ -199,7 +199,7 @@ class QWindowPrivate(QObjectPrivate):
     return Qt.WindowState(Rituals.call(
         'ritual_ZN14QWindowPrivate14effectiveStateE6QFlagsIN2Qt11WindowStat'
         'eEE',
-        a0.value,
+        state.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -779,7 +779,7 @@ class QWindowPrivate(QObjectPrivate):
     self.uglySide.call('ritual_ZN14QWindowPrivate13_q_clearAlertEv')
 
   @overload(SiblingPosition)
-  def updateSiblingPosition(self, a0: SiblingPosition) -> None:
+  def updateSiblingPosition(self, position: SiblingPosition) -> None:
     """
     Calls Qt's 'void QWindowPrivate::updateSiblingPosition(SiblingPosition
     a0)'.
@@ -790,14 +790,14 @@ class QWindowPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : SiblingPosition
+    position : SiblingPosition
       Passed on as its number.
     """
     #  void QWindowPrivate::updateSiblingPosition(SiblingPosition a0)
     self.uglySide.call(
         'ritual_ZN14QWindowPrivate21updateSiblingPositionENS_15SiblingPosit'
         'ionE',
-        a0.value,
+        position.value,
     )
 
   @overload(bool)

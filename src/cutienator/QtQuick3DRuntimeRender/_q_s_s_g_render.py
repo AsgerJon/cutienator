@@ -17,8 +17,17 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QSSGCommand
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QDebug
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QSSGRender(QSSGCommand):
@@ -36,14 +45,13 @@ class QSSGRender(QSSGCommand):
   What exists
   -----------
 
-  No function of Qt's QSSGRender yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Every function of Qt's QSSGRender that has a ritual and that Python can
+  call so far, 1 name in all: 'addDebug'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGRender::addDebug(QDebug &stream) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QSSGRender::~QSSGRender()': the destructor: Python removes its C++
     QSSGRender by it, and has no other use for it.
 
@@ -156,3 +164,22 @@ class QSSGRender(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGRender::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrender.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRender::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK10QSSGRender8addDebugER6QDebug', self._addressOf(stream),
+    )

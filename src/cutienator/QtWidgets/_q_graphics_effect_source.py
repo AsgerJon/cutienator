@@ -32,6 +32,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGraphicsEffectSourcePrivate = WAIT['QGraphicsEffectSourcePrivate']
   QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
 
@@ -54,8 +55,8 @@ class QGraphicsEffectSource(QObject):
   Every function of Qt's QGraphicsEffectSource that has a ritual and that
   Python can call so far, 11 names in all: 'metaObject', 'tr',
   'graphicsItem', 'widget', 'styleOption', 'isPixmap', 'draw', 'update',
-  'boundingRect', 'pixmap', 'd_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'boundingRect', 'pixmap', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,6 @@ class QGraphicsEffectSource(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsEffectSource::~QGraphicsEffectSource()': the destructor:
     Python never removes a C++ QGraphicsEffectSource.
-  - Qt's 'QGraphicsEffectSource::QGraphicsEffectSource(
-    QGraphicsEffectSourcePrivate &dd, QObject *parent)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QGraphicsEffectSourcePrivate *QGraphicsEffectSource::d_func()
     const': takes in Python what 'QGraphicsEffectSourcePrivate
     *QGraphicsEffectSource::d_func()' takes.
@@ -94,8 +92,8 @@ class QGraphicsEffectSource(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGraphicsEffectSource that has no cute function yet,
-    '__init__', 'deviceRect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'deviceRect', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +150,12 @@ class QGraphicsEffectSource(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsEffectSource'
+
+  #  What C++ makes a QGraphicsEffectSource of, unasked, where a
+  #  QGraphicsEffectSource is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGraphicsEffectSource is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGraphicsEffectSourcePrivate',)
 
   #  A C++ QGraphicsEffectSource Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -370,18 +374,41 @@ class QGraphicsEffectSource(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QGraphicsEffectSourcePrivate)
+  @overload(QGraphicsEffectSourcePrivate, QObject)
+  @overload(QGraphicsEffectSourcePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGraphicsEffectSourcePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QGraphicsEffectSource::QGraphicsEffectSource(
-    QGraphicsEffectSourcePrivate &dd, QObject *parent)': takes a type Python
-    has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QGraphicsEffectSource::QGraphicsEffectSource(
+    QGraphicsEffectSourcePrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicseffectsource.html#QGraphicsEffectSource
+
+    Parameters
+    ----------
+
+    dd : QGraphicsEffectSourcePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QGraphicsEffectSource.__init__' has no cute function yet. Qt's "
-        "'QGraphicsEffectSource::QGraphicsEffectSource(QGraphicsEffectSource"
-        "Private &dd, QObject *parent)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QGraphicsEffectSource::QGraphicsEffectSource(
+    #      QGraphicsEffectSourcePrivate &dd, QObject *parent)
+    self._noteCreation(QGraphicsEffectSource, lambda: Rituals.call(
+        'ritual_ZN21QGraphicsEffectSourceC1ER28QGraphicsEffectSourcePrivate'
+        'P7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

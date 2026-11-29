@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -41,9 +42,9 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMessageAuthenticationCode that has a ritual and
-  that Python can call so far, 6 names in all: 'reset', 'setKey', 'addData',
-  'resultView', 'result', 'hash'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 7 names in all: 'swap', 'reset', 'setKey',
+  'addData', 'resultView', 'result', 'hash'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +57,6 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMessageAuthenticationCode
     &QMessageAuthenticationCode::operator=(QMessageAuthenticationCode
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMessageAuthenticationCode::swap(QMessageAuthenticationCode
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<char>
     buffer, QByteArrayView message, QByteArrayView key,
     QCryptographicHash::Algorithm method)': takes a type Python has no way to
@@ -101,8 +100,8 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMessageAuthenticationCode.
   - Each name of Qt's QMessageAuthenticationCode that has no cute function
-    yet, 'hashInto', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'hashInto', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +308,29 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QMessageAuthenticationCode) -> None:
+    """
+    Calls Qt's 'void
+    QMessageAuthenticationCode::swap(QMessageAuthenticationCode &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmessageauthenticationcode.html#swap
+
+    Parameters
+    ----------
+
+    other : QMessageAuthenticationCode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMessageAuthenticationCode::swap(QMessageAuthenticationCode
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN26QMessageAuthenticationCode4swapERS_',
+        self._addressOf(other),
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QMessageAuthenticationCode::reset()'.
@@ -446,14 +468,3 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
         "QSpan<const QByteArrayView> message, QByteArrayView key, "
         "QCryptographicHash::Algorithm method)': takes a type Python has no "
         "way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QMessageAuthenticationCode::swap(QMessageAuthenticationCode
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMessageAuthenticationCode.swap' has no cute function yet. Qt's "
-        "'void QMessageAuthenticationCode::swap(QMessageAuthenticationCode "
-        "&other)': takes a type Python has no way to hand over yet.")

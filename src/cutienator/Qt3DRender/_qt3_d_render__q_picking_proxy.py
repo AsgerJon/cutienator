@@ -40,7 +40,7 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
 
   Every function of Qt's Qt3DRender::QPickingProxy that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +51,6 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QPickingProxy::~QPickingProxy()': the destructor:
     Python never removes a C++ Qt3DRender::QPickingProxy.
-  - Qt's 'Qt3DRender::QPickingProxy::QPickingProxy(QPickingProxyPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QPickingProxyPrivate *Qt3DRender::QPickingProxy::d_func()
     const': takes in Python what 'QPickingProxyPrivate
     *Qt3DRender::QPickingProxy::d_func()' takes.
@@ -213,6 +210,41 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
     self._noteCreation(QPickingProxy, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender13QPickingProxyC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QPickingProxyPrivate'])
+  @overload(WAIT['Qt3DRender.QPickingProxyPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QPickingProxyPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QPickingProxyPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QPickingProxy::QPickingProxy(QPickingProxyPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qpickingproxy.html#QPickingProxy
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QPickingProxyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QPickingProxy::QPickingProxy(QPickingProxyPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QPickingProxy, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender13QPickingProxyC1ERNS_20QPickingProxyPrivateE'
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

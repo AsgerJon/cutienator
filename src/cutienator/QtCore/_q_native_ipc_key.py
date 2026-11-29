@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
@@ -33,11 +33,12 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeIpcKey that has a ritual and that Python can
-  call so far, 17 names in all: 'legacyDefaultTypeForOs', 'isEmpty',
+  call so far, 19 names in all: 'legacyDefaultTypeForOs', 'swap', 'isEmpty',
   'isValid', 'type', 'setType', 'nativeKey', 'setNativeKey', 'toString',
-  'fromString', 'isSlowPath', 'copy_internal', 'destroy_internal',
-  'setType_internal', 'setNativeKey_internal', 'compare_internal', '__eq__',
-  '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  'fromString', 'isSlowPath', 'copy_internal', 'assign_internal',
+  'destroy_internal', 'setType_internal', 'setNativeKey_internal',
+  'compare_internal', '__eq__', '__ne__'. It can be made from Python, in 4
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,12 +51,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QNativeIpcKey &QNativeIpcKey::operator=(QNativeIpcKey &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNativeIpcKey::swap(QNativeIpcKey &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QNativeIpcKey &QNativeIpcKey::assign_internal(const QNativeIpcKey
-    &other)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -75,8 +72,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   - A function giving a QNativeIpcKey back gives a copy the ritual made for
     Python, in a new cute QNativeIpcKey.
   - Each name of Qt's QNativeIpcKey that has no cute function yet,
-    'assign_internal', 'move_internal', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'move_internal', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QNativeIpcKey, each a class in here as in
@@ -313,7 +310,7 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(Type)
-  def setType_internal(self, a0: Type) -> None:
+  def setType_internal(self, type: Type) -> None:
     """
     Calls Qt's 'void QNativeIpcKey::setType_internal(Type a0)'.
 
@@ -323,12 +320,12 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Type
+    type : Type
       Passed on as its number.
     """
     #  void QNativeIpcKey::setType_internal(Type a0)
     self.uglySide.call(
-        'ritual_ZN13QNativeIpcKey16setType_internalENS_4TypeE', a0.value,
+        'ritual_ZN13QNativeIpcKey16setType_internalENS_4TypeE', type.value,
     )
 
   @overload(str)
@@ -518,6 +515,25 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
+  def swap(self, other: QNativeIpcKey) -> None:
+    """
+    Calls Qt's 'void QNativeIpcKey::swap(QNativeIpcKey &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnativeipckey.html#swap
+
+    Parameters
+    ----------
+
+    other : QNativeIpcKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNativeIpcKey::swap(QNativeIpcKey &other)
+    self.uglySide.call(
+        'ritual_ZN13QNativeIpcKey4swapERS_', self._addressOf(other),
+    )
+
+  @overload(THIS)
   def copy_internal(self, other: QNativeIpcKey) -> None:
     """
     Calls Qt's 'void QNativeIpcKey::copy_internal(const QNativeIpcKey
@@ -537,6 +553,36 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QNativeIpcKey13copy_internalERKS_', self._valueOf(other),
     )
 
+  @overload(THIS)
+  def assign_internal(self, other: QNativeIpcKey) -> Optional[QNativeIpcKey]:
+    """
+    Calls Qt's 'QNativeIpcKey &QNativeIpcKey::assign_internal(const
+    QNativeIpcKey &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnativeipckey.html#assign_internal
+
+    Parameters
+    ----------
+
+    other : QNativeIpcKey
+      Passed on as a value: Qt reads the C++ QNativeIpcKey, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QNativeIpcKey]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNativeIpcKey &QNativeIpcKey::assign_internal(const QNativeIpcKey
+    #      &other)
+    address = self.uglySide.call(
+        'ritual_ZN13QNativeIpcKey15assign_internalERKS_',
+        self._valueOf(other),
+    )
+    return QNativeIpcKey._cuteAt(address)
+
   def destroy_internal(self) -> None:
     """
     Calls Qt's 'void QNativeIpcKey::destroy_internal()'.
@@ -548,17 +594,6 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN13QNativeIpcKey16destroy_internalEv')
 
   @staticmethod
-  def assign_internal(*__, **_) -> Never:
-    """
-    Qt's 'QNativeIpcKey &QNativeIpcKey::assign_internal(const QNativeIpcKey
-    &other)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNativeIpcKey.assign_internal' has no cute function yet. Qt's "
-        "'QNativeIpcKey &QNativeIpcKey::assign_internal(const QNativeIpcKey "
-        "&other)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def move_internal(*__, **_) -> Never:
     """
     Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a
@@ -568,14 +603,3 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
         "'QNativeIpcKey.move_internal' has no cute function yet. Qt's 'void "
         "QNativeIpcKey::move_internal(QNativeIpcKey &&other)': takes a type "
         "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNativeIpcKey::swap(QNativeIpcKey &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNativeIpcKey.swap' has no cute function yet. Qt's 'void "
-        "QNativeIpcKey::swap(QNativeIpcKey &other)': takes a type Python "
-        "has no way to hand over yet.")

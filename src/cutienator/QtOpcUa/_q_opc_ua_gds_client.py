@@ -17,18 +17,19 @@ from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QOpcUaApplicationIdentity, QOpcUaApplicationRecordDataType
-  from . import QOpcUaEndpointDescription, QOpcUaPkiConfiguration
-  from . import QOpcUaX509DistinguishedName
+  from . import QOpcUaAuthenticationInformation, QOpcUaEndpointDescription
+  from . import QOpcUaPkiConfiguration, QOpcUaX509DistinguishedName
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QOpcUaApplicationIdentity = WAIT['QOpcUaApplicationIdentity']
   QOpcUaApplicationRecordDataType = WAIT['QOpcUaApplicationRecordDataType']
+  QOpcUaAuthenticationInformation = WAIT['QOpcUaAuthenticationInformation']
   QOpcUaEndpointDescription = WAIT['QOpcUaEndpointDescription']
   QOpcUaPkiConfiguration = WAIT['QOpcUaPkiConfiguration']
   QOpcUaX509DistinguishedName = WAIT['QOpcUaX509DistinguishedName']
@@ -50,7 +51,7 @@ class QOpcUaGdsClient(QObject):
   -----------
 
   Every function of Qt's QOpcUaGdsClient that has a ritual and that Python
-  can call so far, 32 names in all: 'metaObject', 'tr', 'setBackend',
+  can call so far, 33 names in all: 'metaObject', 'tr', 'setBackend',
   'backend', 'setEndpoint', 'endpoint', 'setPkiConfiguration',
   'pkiConfiguration', 'setApplicationIdentity', 'applicationIdentity',
   'setApplicationRecord', 'applicationRecord', 'applicationId',
@@ -62,7 +63,8 @@ class QOpcUaGdsClient(QObject):
   'unregisterApplication', 'stateChanged', 'errorChanged',
   'applicationRegistered', 'certificateGroupsReceived',
   'certificateUpdateRequired', 'certificateUpdated', 'unregistered',
-  'trustListUpdated'. It can be made from Python, in 1 way; see '__init__'.
+  'trustListUpdated', 'authenticationRequired'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,9 +79,6 @@ class QOpcUaGdsClient(QObject):
     gives 'QOpcUaGdsClientPrivate', which has no cute class yet.
   - Qt's 'QOpcUaGdsClient::~QOpcUaGdsClient()': the destructor: Python never
     removes a C++ QOpcUaGdsClient.
-  - Qt's 'void
-    QOpcUaGdsClient::authenticationRequired(QOpcUaAuthenticationInformation
-    &authInfo)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -100,9 +99,6 @@ class QOpcUaGdsClient(QObject):
   - Qt tells when it has removed the C++ QOpcUaGdsClient. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOpcUaGdsClient that has no cute function yet,
-    'authenticationRequired', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaGdsClient, each a class in here as in
@@ -194,6 +190,12 @@ class QOpcUaGdsClient(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaGdsClient'
+
+  #  What C++ makes a QOpcUaGdsClient of, unasked, where a QOpcUaGdsClient is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QOpcUaGdsClient is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QOpcUaGdsClient Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -841,15 +843,30 @@ class QOpcUaGdsClient(QObject):
     #  void QOpcUaGdsClient::trustListUpdated()
     self.uglySide.call('ritual_ZN15QOpcUaGdsClient16trustListUpdatedEv')
 
-  @staticmethod
-  def authenticationRequired(*__, **_) -> Never:
+  @overload(QOpcUaAuthenticationInformation)
+  def authenticationRequired(
+      self,
+      authInfo: QOpcUaAuthenticationInformation,
+  ) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QOpcUaGdsClient::authenticationRequired(QOpcUaAuthenticationInformation
-    &authInfo)': takes a type Python has no way to hand over yet.
+    &authInfo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuagdsclient.html#authenticationRequired
+
+    Parameters
+    ----------
+
+    authInfo : QOpcUaAuthenticationInformation
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QOpcUaGdsClient.authenticationRequired' has no cute function yet. "
-        "Qt's 'void "
-        "QOpcUaGdsClient::authenticationRequired(QOpcUaAuthenticationInforma"
-        "tion &authInfo)': takes a type Python has no way to hand over yet.")
+    #  void QOpcUaGdsClient::authenticationRequired(
+    #      QOpcUaAuthenticationInformation &authInfo)
+    self.uglySide.call(
+        'ritual_ZN15QOpcUaGdsClient22authenticationRequiredER31QOpcUaAuthen'
+        'ticationInformation',
+        self._addressOf(authInfo),
+    )

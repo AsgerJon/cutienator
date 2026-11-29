@@ -21,8 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomPropertyToolTip, DomStringPropertySpecification
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -30,6 +29,8 @@ else:
   #  see 'WAIT'.
   DomPropertyToolTip = WAIT['DomPropertyToolTip']
   DomStringPropertySpecification = WAIT['DomStringPropertySpecification']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 
 class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
@@ -41,7 +42,7 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomPropertySpecifications that has a ritual and that
-  Python can call so far, 4 names in all: 'elementTooltip',
+  Python can call so far, 6 names in all: 'read', 'write', 'elementTooltip',
   'setElementTooltip', 'elementStringpropertyspecification',
   'setElementStringpropertyspecification'. It can be made from Python, in 1
   way; see '__init__'.
@@ -51,11 +52,6 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'DomPropertySpecifications::~DomPropertySpecifications()': the
     destructor: Python never removes a C++ DomPropertySpecifications.
-  - Qt's 'void DomPropertySpecifications::read(QXmlStreamReader &reader)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void DomPropertySpecifications::write(QXmlStreamWriter &writer,
-    const QString &tagName) const': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -73,9 +69,6 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomPropertySpecifications.
-  - Each name of Qt's DomPropertySpecifications that has no cute function
-    yet, 'read', 'write', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,26 +248,53 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
     """
-    Qt's 'void DomPropertySpecifications::read(QXmlStreamReader &reader)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomPropertySpecifications.read' has no cute function yet. Qt's "
-        "'void DomPropertySpecifications::read(QXmlStreamReader &reader)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void DomPropertySpecifications::read(QXmlStreamReader
+    &reader)'.
 
-  @staticmethod
-  def write(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/dompropertyspecifications.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void DomPropertySpecifications::write(QXmlStreamWriter &writer,
-    const QString &tagName) const': takes a type Python has no way to hand
-    over yet.
+    #  void DomPropertySpecifications::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN25DomPropertySpecifications4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
     """
-    raise NotImplementedError(
-        "'DomPropertySpecifications.write' has no cute function yet. Qt's "
-        "'void DomPropertySpecifications::write(QXmlStreamWriter &writer, "
-        "const QString &tagName) const': takes a type Python has no way to "
-        "hand over yet.")
+    Calls Qt's 'void DomPropertySpecifications::write(QXmlStreamWriter
+    &writer, const QString &tagName) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/dompropertyspecifications.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomPropertySpecifications::write(QXmlStreamWriter &writer, const
+    #      QString &tagName) const
+    self.uglySide.call(
+        'ritual_ZNK25DomPropertySpecifications5writeER16QXmlStreamWriterRK7'
+        'QString',
+        self._addressOf(writer), tagName,
+    )

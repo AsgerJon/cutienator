@@ -248,7 +248,7 @@ class QQuickWidgetPrivate(QWidgetPrivate):
 
   @overload(QObject)
   @overload(NoneType)
-  def setRootObject(self, a0: Optional[QObject]) -> bool:
+  def setRootObject(self, obj: Optional[QObject]) -> bool:
     """
     Calls Qt's 'bool QQuickWidgetPrivate::setRootObject(QObject *a0)'.
 
@@ -258,14 +258,14 @@ class QQuickWidgetPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQuickWidgetPrivate::setRootObject(QObject *a0)
     return self.uglySide.call(
         'ritual_ZN19QQuickWidgetPrivate13setRootObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(obj, 'QObject'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

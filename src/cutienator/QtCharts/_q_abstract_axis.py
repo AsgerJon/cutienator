@@ -16,14 +16,16 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtGui import QBrush, QColor, QFont, QPen
+  from . import QAbstractAxisPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAxisPrivate = WAIT['QtCharts:QAbstractAxisPrivate']
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
   QFont = WAIT['QFont']
@@ -72,8 +74,8 @@ class QAbstractAxis(QObject):
   'titleVisibleChanged', 'titleFontChanged', 'shadesVisibleChanged',
   'shadesColorChanged', 'shadesBorderColorChanged', 'shadesPenChanged',
   'shadesBrushChanged', 'reverseChanged', 'labelsEditableChanged',
-  'labelsTruncatedChanged', 'truncateLabelsChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'labelsTruncatedChanged', 'truncateLabelsChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,8 +84,6 @@ class QAbstractAxis(QObject):
     inner workings.
   - Qt's 'int QAbstractAxis::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QAbstractAxis::~QAbstractAxis()': the destructor: Python never
     removes a C++ QAbstractAxis.
 
@@ -106,9 +106,6 @@ class QAbstractAxis(QObject):
   - Qt tells when it has removed the C++ QAbstractAxis. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractAxis that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractAxis, each a class in here as in
@@ -1244,16 +1241,37 @@ class QAbstractAxis(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxisPrivate)
+  @overload(QAbstractAxisPrivate, QObject)
+  @overload(QAbstractAxisPrivate, NoneType)
+  def __init__(
+      self,
+      d: QAbstractAxisPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractaxis.html#QAbstractAxis
+
+    Parameters
+    ----------
+
+    d : QAbstractAxisPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractAxis.__init__' has no cute function yet. Qt's "
-        "'QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject "
-        "*parent)': takes a type Python has no way to hand over yet.")
+    #  QAbstractAxis::QAbstractAxis(QAbstractAxisPrivate &d, QObject *parent)
+    self._noteCreation(QAbstractAxis, lambda: Rituals.call(
+        'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -37,8 +37,8 @@ class QPhysicsCommand(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPhysicsCommand::~QPhysicsCommand()': the destructor: Python never
     removes a C++ QPhysicsCommand.
   - Qt's 'void QPhysicsCommand::execute(const QDynamicRigidBody &rigidBody,
-    physx::PxRigidBody &body)': takes a type Python has no way to hand over
-    yet.
+    physx::PxRigidBody &body)': names 'physx::PxRigidBody', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -151,11 +151,11 @@ class QPhysicsCommand(CuteMixin, metaclass=MetaCute):
   def execute(*__, **_) -> Never:
     """
     Qt's 'void QPhysicsCommand::execute(const QDynamicRigidBody &rigidBody,
-    physx::PxRigidBody &body)': takes a type Python has no way to hand over
-    yet.
+    physx::PxRigidBody &body)': names 'physx::PxRigidBody', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QPhysicsCommand.execute' has no cute function yet. Qt's 'void "
         "QPhysicsCommand::execute(const QDynamicRigidBody &rigidBody, "
-        "physx::PxRigidBody &body)': takes a type Python has no way to hand "
-        "over yet.")
+        "physx::PxRigidBody &body)': names 'physx::PxRigidBody', which has "
+        "no cute class yet.")

@@ -12,6 +12,7 @@ QV4::ExecutionEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QHash, QMap, QStringList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QDate, QDateTime, QMetaType, QMutex
   from ..QtCore import QObject, QRegularExpression, QTime, QUrl, QVariant
@@ -62,7 +63,7 @@ class ExecutionEngine(QV4.EngineBase):
   -----------
 
   Every function of Qt's QV4::ExecutionEngine that has a ritual and that
-  Python can call so far, 222 names in all: 'jsAlloca', 'jsEngine',
+  Python can call so far, 223 names in all: 'jsAlloca', 'jsEngine',
   'qmlEngine', 'rootContext', 'scriptContext', 'setScriptContext',
   'objectCtor', 'stringCtor', 'symbolCtor', 'numberCtor', 'booleanCtor',
   'arrayCtor', 'functionCtor', 'generatorFunctionCtor', 'dateCtor',
@@ -118,7 +119,7 @@ class ExecutionEngine(QV4.EngineBase):
   'maxGCStackSize', 'safeForAllocLength', 'global_', 'initQmlGlobalObject',
   'initializeGlobal', 'createQtObject', 'freezeObject', 'lockObject',
   'setupXmlHttpRequestExtension', 'setQmlEngine', 'resetQmlEngine',
-  'delayedCallQueue', 'startTimer', 'consoleCountHelper',
+  'delayedCallQueue', 'startTimer', 'stopTimer', 'consoleCountHelper',
   'registrationMutex', 'registerExtension', 'setExtensionData',
   'extensionData', 'trimCompilationUnits', 'trimCompilationUnitsForUrl',
   'diskCacheOptions', 'callInContext', 'setMaxCallDepth', 'maxCallDepth',
@@ -146,8 +147,6 @@ class ExecutionEngine(QV4.EngineBase):
     type, const void *data)': names 'void', which has no cute class yet.
   - Qt's 'void *QV4::ExecutionEngine::xmlHttpRequestData() const': gives
     'void', which has no cute class yet.
-  - Qt's 'qint64 QV4::ExecutionEngine::stopTimer(const QString &timerName,
-    bool *wasRunning)': takes a number to change where it is.
   - Qt's 'QQmlRefPointer<ExecutableCompilationUnit>
     QV4::ExecutionEngine::compilationUnitForUrl(const QUrl &url) const':
     gives a type Python has no way to take yet.
@@ -201,8 +200,8 @@ class ExecutionEngine(QV4.EngineBase):
     'insertCompilationUnit', 'metaTypeFromJS', 'metaTypeToJS',
     'moduleForUrl', 'newInternalClass', 'newVariantObject',
     'registerNativeModule', 'setCppStackProperties', 'stackTrace',
-    'stopTimer', 'typeLoader', 'xmlHttpRequestData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'typeLoader', 'xmlHttpRequestData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::ExecutionEngine, each a class in here as
@@ -929,6 +928,12 @@ class ExecutionEngine(QV4.EngineBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::ExecutionEngine'
+
+  #  What C++ makes a QV4::ExecutionEngine of, unasked, where a
+  #  QV4::ExecutionEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QV4::ExecutionEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QJSEngine',)
 
   #  Fallback Variables
 
@@ -3943,7 +3948,7 @@ class ExecutionEngine(QV4.EngineBase):
 
   @overload(int, Deletable)
   @overload(int, NoneType)
-  def setExtensionData(self, a0: int, a1: Optional[Deletable]) -> None:
+  def setExtensionData(self, index: int, data: Optional[Deletable]) -> None:
     """
     Calls Qt's 'void QV4::ExecutionEngine::setExtensionData(int a0, Deletable
     *a1)'.
@@ -3954,17 +3959,17 @@ class ExecutionEngine(QV4.EngineBase):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : Optional[Deletable]
+    data : Optional[Deletable]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QV4::ExecutionEngine::setExtensionData(int a0, Deletable *a1)
     self.uglySide.call(
         'ritual_ZN3QV415ExecutionEngine16setExtensionDataEiPNS0_9DeletableE',
-        a0, self._addressOf(a1),
+        index, self._addressOf(data),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5932,7 +5937,7 @@ class ExecutionEngine(QV4.EngineBase):
     self.uglySide.call('ritual_ZN3QV415ExecutionEngine14amendExceptionEv')
 
   @overload(QVariant)
-  def fromVariant(self, a0: QVariant) -> int:
+  def fromVariant(self, variant: QVariant) -> int:
     """
     Calls Qt's 'QV4::ReturnedValue QV4::ExecutionEngine::fromVariant(const
     QVariant &a0)'.
@@ -5943,7 +5948,7 @@ class ExecutionEngine(QV4.EngineBase):
     Parameters
     ----------
 
-    a0 : QVariant
+    variant : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -5951,7 +5956,7 @@ class ExecutionEngine(QV4.EngineBase):
     #      &a0)
     return self.uglySide.call(
         'ritual_ZN3QV415ExecutionEngine11fromVariantERK8QVariant',
-        self._valueOf(a0),
+        self._valueOf(variant),
     )
 
   @overload(QVariant, WAIT['QV4.Heap.Object'], int, int)
@@ -6162,6 +6167,35 @@ class ExecutionEngine(QV4.EngineBase):
     self.uglySide.call(
         'ritual_ZN3QV415ExecutionEngine10startTimerERK7QString', timerName,
     )
+
+  @overload(str)
+  def stopTimer(self, timerName: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qint64 QV4::ExecutionEngine::stopTimer(const QString
+    &timerName, bool *wasRunning)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-executionengine.html#stopTimer
+
+    Parameters
+    ----------
+
+    timerName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'wasRunning'.
+    """
+    #  qint64 QV4::ExecutionEngine::stopTimer(const QString &timerName, bool
+    #      *wasRunning)
+    wasRunning = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN3QV415ExecutionEngine9stopTimerERK7QStringPb',
+        timerName, ctypes.addressof(wasRunning),
+    )
+    return given, wasRunning.value
 
   @overload(str, int, int)
   def consoleCountHelper(self, file: str, line: int, column: int) -> int:
@@ -6584,17 +6618,6 @@ class ExecutionEngine(QV4.EngineBase):
         "'QV4.ExecutionEngine.stackTrace' has no cute function yet. Qt's "
         "'StackTrace QV4::ExecutionEngine::stackTrace(int frameLimit) "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def stopTimer(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QV4::ExecutionEngine::stopTimer(const QString &timerName,
-    bool *wasRunning)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QV4.ExecutionEngine.stopTimer' has no cute function yet. Qt's "
-        "'qint64 QV4::ExecutionEngine::stopTimer(const QString &timerName, "
-        "bool *wasRunning)': takes a number to change where it is.")
 
   @staticmethod
   def typeLoader(*__, **_) -> Never:

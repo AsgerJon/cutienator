@@ -42,7 +42,7 @@ class QFrameGraphNode(Qt3DCore.QNode):
   Every function of Qt's Qt3DRender::QFrameGraphNode that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'parentFrameGraphNode', 'onParentChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +53,6 @@ class QFrameGraphNode(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QFrameGraphNode::~QFrameGraphNode()': the destructor:
     Python never removes a C++ Qt3DRender::QFrameGraphNode.
-  - Qt's 'Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QFrameGraphNodePrivate *Qt3DRender::QFrameGraphNode::d_func()
     const': takes in Python what 'QFrameGraphNodePrivate
     *Qt3DRender::QFrameGraphNode::d_func()' takes.
@@ -237,6 +234,41 @@ class QFrameGraphNode(Qt3DCore.QNode):
     self._noteCreation(QFrameGraphNode, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender15QFrameGraphNodeC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'])
+  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QFrameGraphNodePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qframegraphnode.html#QFrameGraphNode
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QFrameGraphNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QFrameGraphNode::QFrameGraphNode(QFrameGraphNodePrivate
+    #      &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QFrameGraphNode, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender15QFrameGraphNodeC1ERNS_22QFrameGraphNodePriv'
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

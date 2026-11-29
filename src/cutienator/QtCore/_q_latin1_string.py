@@ -7,6 +7,7 @@ QLatin1String binding of the Qt C++
 #  QtCore/qlatin1stringview.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QChar, QLatin1Char
 else:
@@ -46,14 +47,16 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLatin1String that has a ritual and that Python can
-  call so far, 44 names in all: 'toString', 'toUtf8', 'latin1', 'size',
+  call so far, 55 names in all: 'toString', 'toUtf8', 'latin1', 'size',
   'data', 'constData', 'constBegin', 'constEnd', 'first', 'last', 'length',
   'isNull', 'isEmpty', 'empty', 'at', '__getitem__', 'front', 'back',
   'compare', 'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf',
-  'count', 'max_size', 'maxSize', 'mid', 'left', 'right', 'sliced',
-  'chopped', 'chop', 'truncate', 'trimmed', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__', 'verify', 'compare_helper', 'equal_helper'.
-  It can be made from Python, in 6 ways; see '__init__'.
+  'count', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'max_size', 'maxSize',
+  'mid', 'left', 'right', 'sliced', 'chopped', 'slice', 'chop', 'truncate',
+  'trimmed', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  'verify', 'compare_helper', 'equal_helper'. It can be made from Python, in
+  6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,26 +64,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QLatin1String::compare(QUtf8StringView other,
     Qt::CaseSensitivity cs) const': takes a type Python has no way to hand
     over yet.
-  - Qt's 'short QLatin1String::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QLatin1String::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'int QLatin1String::toInt(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'uint QLatin1String::toUInt(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'long QLatin1String::toLong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ulong QLatin1String::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QLatin1String::toLongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'qulonglong QLatin1String::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'float QLatin1String::toFloat(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'double QLatin1String::toDouble(bool *ok) const': takes a number to
-    change where it is.
   - Qt's 'const_iterator QLatin1String::begin() const': gives 'value_type',
     which has no cute class yet.
   - Qt's 'const_iterator QLatin1String::cbegin() const': gives 'value_type',
@@ -97,10 +80,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'const_reverse_iterator QLatin1String::crend() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos, qsizetype
-    n)': gives a type Python has no way to take yet.
   - Qt's 'bool operator==(const QChar &lhs, const QLatin1StringView &rhs)':
     takes in Python what 'bool operator==(const QLatin1StringView &lhs, const
     QChar &rhs)' takes.
@@ -174,29 +153,29 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     &rhs)': takes in Python what 'bool operator<=(const QLatin1StringView
     &lhs, const QByteArray &rhs)' takes.
   - Qt's 'bool operator==(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator!=(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<=(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>=(const QLatin1StringView &lhs, const char *const
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator==(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator!=(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator<=(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'bool operator>=(const char *const &lhs, const QLatin1StringView
-    &rhs)': takes a type Python has no way to hand over yet.
+    &rhs)': names 'char *const', which has no cute class yet.
   - Qt's 'QLatin1String::~QLatin1String()': the destructor: Python removes
     its C++ QLatin1String by it, and has no other use for it.
 
@@ -219,10 +198,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QLatin1String.
   - Each name of Qt's QLatin1String that has no cute function yet, 'arg',
     'begin', 'cbegin', 'cend', 'crbegin', 'crend', 'end', 'rbegin', 'rend',
-    'slice', 'toDouble', 'toFloat', 'toInt', 'toLong', 'toLongLong',
-    'toShort', 'toUInt', 'toULong', 'toULongLong', 'toUShort', 'tokenize',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'tokenize', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +418,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLatin1String::latin1() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String6latin1Ev')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def size(self) -> int:
     """
@@ -466,7 +443,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLatin1String::data() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String4dataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constData(self) -> Optional[str]:
     """
@@ -482,7 +459,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLatin1String::constData() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String9constDataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constBegin(self) -> Optional[str]:
     """
@@ -498,7 +475,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLatin1String::constBegin() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String10constBeginEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def constEnd(self) -> Optional[str]:
     """
@@ -514,7 +491,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QLatin1String::constEnd() const
     chars = self.uglySide.call('ritual_ZNK13QLatin1String8constEndEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload()
   def first(self) -> QLatin1Char:
@@ -1530,6 +1507,264 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK13QLatin1String5countE5QCharN2Qt15CaseSensitivityE',
         self._valueOf(ch), cs.value,
     )
+
+  @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QLatin1String::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QLatin1String::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QLatin1String::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QLatin1String::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String8toUShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QLatin1String::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QLatin1String::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QLatin1String::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QLatin1String::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QLatin1String::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QLatin1String::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QLatin1String::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QLatin1String::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QLatin1String::toLongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QLatin1String::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String10toLongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QLatin1String::toULongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QLatin1String::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String11toULongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QLatin1String::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QLatin1String::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QLatin1String::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QLatin1String::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK13QLatin1String8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   def max_size(self) -> int:
     """
@@ -2575,6 +2810,58 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  def slice(self, pos: int) -> Optional[QLatin1String]:
+    """
+    Calls Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QLatin1String]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QLatin1StringView &QLatin1String::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN13QLatin1String5sliceEx', pos)
+    return QLatin1String._cuteAt(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> Optional[QLatin1String]:
+    """
+    Calls Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QLatin1String]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QLatin1StringView &QLatin1String::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call('ritual_ZN13QLatin1String5sliceExx', pos, n)
+    return QLatin1String._cuteAt(address)
+
+  @overload(int)
   def chop(self, n: int) -> None:
     """
     Calls Qt's 'void QLatin1String::chop(qsizetype n)'.
@@ -2724,131 +3011,6 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
         "'QLatin1String.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QLatin1String::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos)': gives a
-      type Python has no way to take yet.
-    - Qt's 'QLatin1StringView &QLatin1String::slice(qsizetype pos, qsizetype
-      n)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.slice' has no cute function yet. Qt's "
-        "'QLatin1StringView &QLatin1String::slice(qsizetype pos)': gives a "
-        "type Python has no way to take yet. Qt's 'QLatin1StringView "
-        "&QLatin1String::slice(qsizetype pos, qsizetype n)': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QLatin1String::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toDouble' has no cute function yet. Qt's 'double "
-        "QLatin1String::toDouble(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QLatin1String::toFloat(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toFloat' has no cute function yet. Qt's 'float "
-        "QLatin1String::toFloat(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QLatin1String::toInt(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toInt' has no cute function yet. Qt's 'int "
-        "QLatin1String::toInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QLatin1String::toLong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toLong' has no cute function yet. Qt's 'long "
-        "QLatin1String::toLong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QLatin1String::toLongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toLongLong' has no cute function yet. Qt's "
-        "'qlonglong QLatin1String::toLongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QLatin1String::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toShort' has no cute function yet. Qt's 'short "
-        "QLatin1String::toShort(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QLatin1String::toUInt(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toUInt' has no cute function yet. Qt's 'uint "
-        "QLatin1String::toUInt(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QLatin1String::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toULong' has no cute function yet. Qt's 'ulong "
-        "QLatin1String::toULong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QLatin1String::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QLatin1String::toULongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QLatin1String::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLatin1String.toUShort' has no cute function yet. Qt's 'ushort "
-        "QLatin1String::toUShort(bool *ok, int base) const': takes a number "
-        "to change where it is.")
 
   @staticmethod
   def tokenize(*__, **_) -> Never:

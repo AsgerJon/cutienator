@@ -61,20 +61,20 @@ class QDownloadNetworkWorker(QObject):
   - Qt's 'int Qt3DCore::QDownloadNetworkWorker::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void Qt3DCore::QDownloadNetworkWorker::submitRequest(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
   - Qt's 'void Qt3DCore::QDownloadNetworkWorker::cancelRequest(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
   - Qt's 'void Qt3DCore::QDownloadNetworkWorker::requestDownloaded(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
   - Qt's 'void Qt3DCore::QDownloadNetworkWorker::onRequestSubmited(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
   - Qt's 'void Qt3DCore::QDownloadNetworkWorker::onRequestCancelled(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -289,68 +289,68 @@ class QDownloadNetworkWorker(QObject):
   def cancelRequest(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadNetworkWorker::cancelRequest(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadNetworkWorker.cancelRequest' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadNetworkWorker::cancelRequest(const "
-        "Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")
 
   @staticmethod
   def onRequestCancelled(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadNetworkWorker::onRequestCancelled(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadNetworkWorker.onRequestCancelled' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadNetworkWorker::onRequestCancelled(const "
-        "Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")
 
   @staticmethod
   def onRequestSubmited(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadNetworkWorker::onRequestSubmited(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadNetworkWorker.onRequestSubmited' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadNetworkWorker::onRequestSubmited(const "
-        "Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")
 
   @staticmethod
   def requestDownloaded(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadNetworkWorker::requestDownloaded(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadNetworkWorker.requestDownloaded' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadNetworkWorker::requestDownloaded(const "
-        "Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")
 
   @staticmethod
   def submitRequest(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QDownloadNetworkWorker::submitRequest(const
-    Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QDownloadRequestPtr &request)': names
+    'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QDownloadNetworkWorker.submitRequest' has no cute "
         "function yet. Qt's 'void "
         "Qt3DCore::QDownloadNetworkWorker::submitRequest(const "
-        "Qt3DCore::QDownloadRequestPtr &request)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QDownloadRequestPtr &request)': names "
+        "'Qt3DCore::QDownloadRequestPtr', which has no cute class yet.")

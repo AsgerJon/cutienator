@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
 from . import QList, QStringList
@@ -24,6 +25,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QByteArray, QFSFileEnginePrivate, QFileInfo
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QFSFileEnginePrivate = WAIT['QFSFileEnginePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,7 +54,7 @@ class QFSFileEngine(QAbstractFileEngine):
   'isRelativePath', 'fileFlags', 'setPermissions', 'id', 'fileName',
   'ownerId', 'owner', 'setFileName', 'handle', 'write', 'cloneTo',
   'isUnnamedFile', 'extension', 'supportsExtension', 'open',
-  'setCurrentPath', 'currentPath', 'drives'. It can be made from Python, in 2
+  'setCurrentPath', 'currentPath', 'drives'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -80,8 +86,6 @@ class QFSFileEngine(QAbstractFileEngine):
   - Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, FILE *fh,
     QFile::FileHandleFlags handleFlags)': names 'FILE', which has no cute
     class yet.
-  - Qt's 'QFSFileEngine::QFSFileEngine(QFSFileEnginePrivate &dd)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'bool QFSFileEngine::rename_helper(const QString &newName,
     RenameMode mode)': names the enum 'QFSFileEngine::RenameMode', whose
     class cannot be named here.
@@ -177,6 +181,12 @@ class QFSFileEngine(QAbstractFileEngine):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFSFileEngine'
+
+  #  What C++ makes a QFSFileEngine of, unasked, where a QFSFileEngine is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QFSFileEngine is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFSFileEnginePrivate',)
 
   #  A C++ QFSFileEngine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -385,7 +395,7 @@ class QFSFileEngine(QAbstractFileEngine):
     return self.uglySide.call(ritual, file.value)
 
   @overload(QAbstractFileEngine.FileOwner)
-  def ownerId(self, a0: QAbstractFileEngine.FileOwner) -> int:
+  def ownerId(self, own: QAbstractFileEngine.FileOwner) -> int:
     """
     Calls Qt's 'uint QFSFileEngine::ownerId(FileOwner a0) const'.
 
@@ -394,7 +404,7 @@ class QFSFileEngine(QAbstractFileEngine):
     Parameters
     ----------
 
-    a0 : QAbstractFileEngine.FileOwner
+    own : QAbstractFileEngine.FileOwner
       Passed on as its number.
     """
     #  uint QFSFileEngine::ownerId(FileOwner a0) const
@@ -405,10 +415,10 @@ class QFSFileEngine(QAbstractFileEngine):
       ritual = (
           'ritual_own_ZNK13QFSFileEngine7ownerIdEN19QAbstractFileEngine9Fil'
           'eOwnerE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, own.value)
 
   @overload(QAbstractFileEngine.FileOwner)
-  def owner(self, a0: QAbstractFileEngine.FileOwner) -> str:
+  def owner(self, own: QAbstractFileEngine.FileOwner) -> str:
     """
     Calls Qt's 'QString QFSFileEngine::owner(FileOwner a0) const'.
 
@@ -417,7 +427,7 @@ class QFSFileEngine(QAbstractFileEngine):
     Parameters
     ----------
 
-    a0 : QAbstractFileEngine.FileOwner
+    own : QAbstractFileEngine.FileOwner
       Passed on as its number.
 
     Returns
@@ -433,7 +443,7 @@ class QFSFileEngine(QAbstractFileEngine):
       ritual = (
           'ritual_own_ZNK13QFSFileEngine5ownerEN19QAbstractFileEngine9FileO'
           'wnerE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, own.value)
 
   def handle(self) -> int:
     """
@@ -592,6 +602,28 @@ class QFSFileEngine(QAbstractFileEngine):
         'ritual_ZN13QFSFileEngineC1ERK7QString', file,
     ))
 
+  @overload(QFSFileEnginePrivate)
+  def __init__(self, dd: QFSFileEnginePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFSFileEngine::QFSFileEngine(QFSFileEnginePrivate &dd)', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#QFSFileEngine
+
+    Parameters
+    ----------
+
+    dd : QFSFileEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QFSFileEngine::QFSFileEngine(QFSFileEnginePrivate &dd)
+    self._noteCreation(QFSFileEngine, lambda: Rituals.call(
+        'ritual_ZN13QFSFileEngineC1ER20QFSFileEnginePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,7 +699,7 @@ class QFSFileEngine(QAbstractFileEngine):
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def seek(self, a0: int) -> bool:
+  def seek(self, pos: int) -> bool:
     """
     Calls Qt's 'bool QFSFileEngine::seek(qint64 a0)'.
 
@@ -676,14 +708,14 @@ class QFSFileEngine(QAbstractFileEngine):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  bool QFSFileEngine::seek(qint64 a0)
     ritual = 'ritual_ZN13QFSFileEngine4seekEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QFSFileEngine4seekEx'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, pos)
 
   def remove(self) -> bool:
     """

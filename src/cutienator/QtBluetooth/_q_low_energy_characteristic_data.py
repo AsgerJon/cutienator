@@ -19,8 +19,6 @@ from ..QtCore import QList
 from . import QBluetooth, QLowEnergyCharacteristic
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
   from . import QBluetoothUuid, QLowEnergyDescriptorData
 else:
@@ -46,12 +44,12 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyCharacteristicData that has a ritual and
-  that Python can call so far, 20 names in all: '__eq__', '__ne__', 'uuid',
+  that Python can call so far, 21 names in all: '__eq__', '__ne__', 'uuid',
   'setUuid', 'value', 'setValue', 'properties', 'setProperties',
   'descriptors', 'setDescriptors', 'addDescriptor', 'setReadConstraints',
   'readConstraints', 'setWriteConstraints', 'writeConstraints',
   'setValueLength', 'minimumValueLength', 'maximumValueLength', 'isValid',
-  'equals'. It can be made from Python, in 2 ways; see '__init__'.
+  'swap', 'equals'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +61,6 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     &QLowEnergyCharacteristicData::operator=(const
     QLowEnergyCharacteristicData &other)': assignment: Python binds a name
     and has no operator for it.
-  - Qt's 'void
-    QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -79,9 +74,6 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLowEnergyCharacteristicData back gives a copy the
     ritual made for Python, in a new cute QLowEnergyCharacteristicData.
-  - Each name of Qt's QLowEnergyCharacteristicData that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,18 +638,28 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
         self._valueOf(descriptor),
     )
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QLowEnergyCharacteristicData) -> None:
     """
-    Qt's 'void
-    QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergycharacteristicdata.html#swap
+
+    Parameters
+    ----------
+
+    other : QLowEnergyCharacteristicData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QLowEnergyCharacteristicData.swap' has no cute function yet. Qt's "
-        "'void "
-        "QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN28QLowEnergyCharacteristicData4swapERS_',
+        self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QLowEnergyCharacteristicData>': the list of

@@ -20,7 +20,7 @@ from . import QtPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QException, QRunnable, QThreadPool
+  from . import QException, QMutex, QRunnable, QThreadPool
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,7 +47,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureInterfaceBase that has a ritual and that
-  Python can call so far, 62 names in all: 'reportStarted', 'reportFinished',
+  Python can call so far, 65 names in all: 'reportStarted', 'reportFinished',
   'reportCanceled', 'reportException', 'reportResultsReady', 'setRunnable',
   'setThreadPool', 'threadPool', 'setFilterMode', 'setProgressRange',
   'progressMinimum', 'progressMaximum', 'isProgressUpdateNeeded',
@@ -60,11 +60,11 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   'setAddResultsIfCanceledEnabled', 'isAddResultsIfCanceledEnabled',
   'setSuspended', 'toggleSuspended', 'reportSuspended', 'setThrottled',
   'waitForFinished', 'waitForNextResult', 'waitForResult', 'waitForResume',
-  'suspendIfRequested', 'hasException', 'resultStoreBase', '__eq__',
-  '__ne__', 'isChainCanceled', 'refT', 'derefT', 'reset',
-  'rethrowPossibleException', 'cleanContinuation', 'runContinuation',
-  'setLaunchAsync', 'launchAsync', 'isRunningOrPending'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'suspendIfRequested', 'mutex', 'hasException', 'exceptionStore',
+  'resultStoreBase', '__eq__', '__ne__', 'swap', 'isChainCanceled', 'refT',
+  'derefT', 'reset', 'rethrowPossibleException', 'cleanContinuation',
+  'runContinuation', 'setLaunchAsync', 'launchAsync', 'isRunningOrPending'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,15 +82,10 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'void QFutureInterfaceBase::reportException(std::exception_ptr e)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'QMutex &QFutureInterfaceBase::mutex() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QtPrivate::ExceptionStore &QFutureInterfaceBase::exceptionStore()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QtPrivate::ResultStoreBase
-    &QFutureInterfaceBase::resultStoreBase()': gives a type Python has no way
-    to take yet.
-  - Qt's 'void QFutureInterfaceBase::swap(QFutureInterfaceBase &other)':
-    takes a type Python has no way to hand over yet.
+  - Qt's 'const QtPrivate::ResultStoreBase
+    &QFutureInterfaceBase::resultStoreBase() const': takes in Python what
+    'QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()'
+    takes.
   - Qt's 'void QFutureInterfaceBase::setContinuation(std::function<void
     (const QFutureInterfaceBase &)> func, void *continuationFutureData,
     ContinuationType type)': takes a type Python has no way to hand over yet.
@@ -121,8 +116,8 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QFutureInterfaceBase back gives a copy the ritual
     made for Python, in a new cute QFutureInterfaceBase.
   - Each name of Qt's QFutureInterfaceBase that has no cute function yet,
-    'exceptionStore', 'get', 'mutex', 'setContinuation', 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'get', 'setContinuation', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFutureInterfaceBase, each a class in here as
@@ -155,6 +150,12 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFutureInterfaceBase'
+
+  #  What C++ makes a QFutureInterfaceBase of, unasked, where a
+  #  QFutureInterfaceBase is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QFutureInterfaceBase is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFutureInterfaceBase.State',)
 
   #  Qt's '~QFutureInterfaceBase()'. Naming it makes this a value class:
   #  Python owns every C++ QFutureInterfaceBase behind a cute one, and
@@ -432,6 +433,24 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK20QFutureInterfaceBase29isAddResultsIfCanceledEnabledEv',
     )
 
+  def mutex(self) -> Optional[QMutex]:
+    """
+    Calls Qt's 'QMutex &QFutureInterfaceBase::mutex() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfutureinterfacebase.html#mutex
+
+    Returns
+    -------
+
+    Optional[QMutex]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QMutex &QFutureInterfaceBase::mutex() const
+    address = self.uglySide.call('ritual_ZNK20QFutureInterfaceBase5mutexEv')
+    from . import QMutex
+    return QMutex._cuteAt(address)
+
   def hasException(self) -> bool:
     """
     Calls Qt's 'bool QFutureInterfaceBase::hasException() const'.
@@ -443,28 +462,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK20QFutureInterfaceBase12hasExceptionEv',
     )
-
-  def resultStoreBase(self) -> QtPrivate.ResultStoreBase:
-    """
-    Calls Qt's 'const QtPrivate::ResultStoreBase
-    &QFutureInterfaceBase::resultStoreBase() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfutureinterfacebase.html#resultStoreBase
-
-    Returns
-    -------
-
-    QtPrivate.ResultStoreBase
-      A new cute QtPrivate::ResultStoreBase around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const QtPrivate::ResultStoreBase
-    #      &QFutureInterfaceBase::resultStoreBase() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QFutureInterfaceBase15resultStoreBaseEv',
-    )
-    return QtPrivate.ResultStoreBase._cuteOwning(address)
 
   def isChainCanceled(self) -> bool:
     """
@@ -1128,6 +1125,68 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QFutureInterfaceBase18suspendIfRequestedEv',
     )
 
+  def exceptionStore(self) -> Optional[QtPrivate.ExceptionStore]:
+    """
+    Calls Qt's 'QtPrivate::ExceptionStore
+    &QFutureInterfaceBase::exceptionStore()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebase.html#exceptionStore
+
+    Returns
+    -------
+
+    Optional[QtPrivate.ExceptionStore]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QtPrivate::ExceptionStore &QFutureInterfaceBase::exceptionStore()
+    address = self.uglySide.call(
+        'ritual_ZN20QFutureInterfaceBase14exceptionStoreEv',
+    )
+    return QtPrivate.ExceptionStore._cuteAt(address)
+
+  def resultStoreBase(self) -> Optional[QtPrivate.ResultStoreBase]:
+    """
+    Calls Qt's 'QtPrivate::ResultStoreBase
+    &QFutureInterfaceBase::resultStoreBase()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebase.html#resultStoreBase
+
+    Returns
+    -------
+
+    Optional[QtPrivate.ResultStoreBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()
+    address = self.uglySide.call(
+        'ritual_ZN20QFutureInterfaceBase15resultStoreBaseEv',
+    )
+    return QtPrivate.ResultStoreBase._cuteAt(address)
+
+  @overload(THIS)
+  def swap(self, other: QFutureInterfaceBase) -> None:
+    """
+    Calls Qt's 'void QFutureInterfaceBase::swap(QFutureInterfaceBase
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfutureinterfacebase.html#swap
+
+    Parameters
+    ----------
+
+    other : QFutureInterfaceBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFutureInterfaceBase::swap(QFutureInterfaceBase &other)
+    self.uglySide.call(
+        'ritual_ZN20QFutureInterfaceBase4swapERS_', self._addressOf(other),
+    )
+
   def reset(self) -> None:
     """
     Calls Qt's 'void QFutureInterfaceBase::reset()'.
@@ -1172,18 +1231,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZNK20QFutureInterfaceBase15runContinuationEv')
 
   @staticmethod
-  def exceptionStore(*__, **_) -> Never:
-    """
-    Qt's 'QtPrivate::ExceptionStore &QFutureInterfaceBase::exceptionStore()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBase.exceptionStore' has no cute function yet. "
-        "Qt's 'QtPrivate::ExceptionStore "
-        "&QFutureInterfaceBase::exceptionStore()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
   def get(*__, **_) -> Never:
     """
     Qt's 'QFutureInterfaceBase::get': a template: a pattern and no single
@@ -1193,17 +1240,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         "'QFutureInterfaceBase.get' has no cute function yet. Qt's "
         "'QFutureInterfaceBase::get': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def mutex(*__, **_) -> Never:
-    """
-    Qt's 'QMutex &QFutureInterfaceBase::mutex() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBase.mutex' has no cute function yet. Qt's "
-        "'QMutex &QFutureInterfaceBase::mutex() const': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def setContinuation(*__, **_) -> Never:
@@ -1227,14 +1263,3 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
         "QObject *context, std::function<void ()> func, const QVariant "
         "&continuationFuture, ContinuationType type)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QFutureInterfaceBase::swap(QFutureInterfaceBase &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBase.swap' has no cute function yet. Qt's 'void "
-        "QFutureInterfaceBase::swap(QFutureInterfaceBase &other)': takes a "
-        "type Python has no way to hand over yet.")

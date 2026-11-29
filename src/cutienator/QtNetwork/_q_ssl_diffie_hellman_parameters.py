@@ -19,7 +19,7 @@ from ..occult import Rituals
 from . import QSsl
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QDebug, QIODevice
 else:
@@ -49,7 +49,7 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslDiffieHellmanParameters that has a ritual and
-  that Python can call so far, 10 names in all: 'defaultParameters',
+  that Python can call so far, 11 names in all: 'defaultParameters', 'swap',
   'fromEncoded', 'isEmpty', 'isValid', 'error', 'errorString', 'isEqual',
   '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
   see '__init__'.
@@ -69,8 +69,6 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslDiffieHellmanParameters
     &QSslDiffieHellmanParameters::operator=(QSslDiffieHellmanParameters
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslDiffieHellmanParameters back gives a copy the
     ritual made for Python, in a new cute QSslDiffieHellmanParameters.
-  - Each name of Qt's QSslDiffieHellmanParameters that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QSslDiffieHellmanParameters, each a class in
@@ -506,14 +501,25 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslDiffieHellmanParameters) -> None:
     """
-    Qt's 'void QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssldiffiehellmanparameters.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslDiffieHellmanParameters
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslDiffieHellmanParameters.swap' has no cute function yet. Qt's "
-        "'void "
-        "QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN27QSslDiffieHellmanParameters4swapERS_',
+        self._addressOf(other),
+    )

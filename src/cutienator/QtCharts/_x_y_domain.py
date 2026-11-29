@@ -12,6 +12,7 @@ XYDomain binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import AbstractDomain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF
 else:
@@ -49,9 +50,10 @@ class XYDomain(AbstractDomain):
   -----------
 
   Every function of Qt's XYDomain that has a ritual and that Python can call
-  so far, 9 names in all: 'metaObject', 'tr', 'type', 'setRange', 'zoomIn',
-  'zoomOut', 'move', 'calculateDomainPoint', 'calculateGeometryPoints'. It
-  can be made from Python, in 1 way; see '__init__'.
+  so far, 10 names in all: 'metaObject', 'tr', 'type', 'setRange', 'zoomIn',
+  'zoomOut', 'move', 'calculateGeometryPoint', 'calculateDomainPoint',
+  'calculateGeometryPoints'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +64,6 @@ class XYDomain(AbstractDomain):
     **a2)': one of Qt's own inner workings.
   - Qt's 'XYDomain::~XYDomain()': the destructor: Python never removes a C++
     XYDomain.
-  - Qt's 'QPointF XYDomain::calculateGeometryPoint(const QPointF &point, bool
-    &ok) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -180,6 +180,48 @@ class XYDomain(AbstractDomain):
     address = self.uglySide.call('ritual_ZNK8XYDomain10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QPointF, bool)
+  def calculateGeometryPoint(
+      self,
+      point: QPointF,
+      ok: bool,
+  ) -> Tuple[QPointF, bool]:
+    """
+    Calls Qt's 'QPointF XYDomain::calculateGeometryPoint(const QPointF
+    &point, bool &ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/xydomain.html#calculateGeometryPoint
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QPointF, bool]
+      A new cute QPointF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QPointF XYDomain::calculateGeometryPoint(const QPointF &point, bool
+    #      &ok) const
+    ok = ctypes.c_bool(ok)
+    address = self.uglySide.call(
+        'ritual_ZNK8XYDomain22calculateGeometryPointERK7QPointFRb',
+        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
+    )
+    from ..QtCore import QPointF
+    given = QPointF._cuteOwning(address)
+    return given, ok.value
 
   @overload(QPointF)
   def calculateDomainPoint(self, point: QPointF) -> QPointF:

@@ -40,7 +40,7 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
     messageType, int detailType, qint64 d1, qint64 d2, const QList<int>
-    &ids)': takes a type Python has no way to hand over yet.
+    &ids)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QQuick3DProfilerData::~QQuick3DProfilerData()': the destructor:
     Python removes its C++ QQuick3DProfilerData by it, and has no other use
     for it.

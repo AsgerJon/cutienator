@@ -16,8 +16,6 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDebug, QSize
   from ..QtGui import QColor
 else:
@@ -41,7 +39,7 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasImage that has a ritual and that Python can
-  call so far, 13 names in all: 'id', 'width', 'height', 'size',
+  call so far, 14 names in all: 'swap', 'id', 'width', 'height', 'size',
   'sizeInBytes', 'devicePixelRatio', 'isNull', 'tintColor', 'setTintColor',
   '__eq__', '__ne__', 'detach', '__rlshift__'. It can be made from Python, in
   2 ways; see '__init__'.
@@ -57,8 +55,6 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QCanvasImage &QCanvasImage::operator=(QCanvasImage &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCanvasImage::swap(QCanvasImage &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QVariant QCanvasImage::operator QVariant() const': an operator
     Python has no name for.
 
@@ -79,9 +75,6 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasImage back gives a copy the ritual made for
     Python, in a new cute QCanvasImage.
-  - Each name of Qt's QCanvasImage that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,6 +379,25 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasImage) -> None:
+    """
+    Calls Qt's 'void QCanvasImage::swap(QCanvasImage &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasimage.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasImage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasImage::swap(QCanvasImage &other)
+    self.uglySide.call(
+        'ritual_ZN12QCanvasImage4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QCanvasImage::detach()'.
@@ -394,14 +406,3 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasImage::detach()
     self.uglySide.call('ritual_ZN12QCanvasImage6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasImage::swap(QCanvasImage &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasImage.swap' has no cute function yet. Qt's 'void "
-        "QCanvasImage::swap(QCanvasImage &other)': takes a type Python has "
-        "no way to hand over yet.")

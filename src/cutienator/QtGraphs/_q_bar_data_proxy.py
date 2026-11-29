@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QBar3DSeries = WAIT['QtGraphs:QBar3DSeries']
   QBarDataItem = WAIT['QtGraphs:QBarDataItem']
+  QBarDataProxyPrivate = WAIT['QtGraphs:QBarDataProxyPrivate']
   QPoint = WAIT['QPoint']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,7 @@ class QBarDataProxy(QAbstractDataProxy):
   'setItem', 'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
   'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
   'rowCountChanged', 'colCountChanged', 'seriesChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +86,6 @@ class QBarDataProxy(QAbstractDataProxy):
   - Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray
     rows, QStringList labels)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -493,6 +492,38 @@ class QBarDataProxy(QAbstractDataProxy):
     self._noteCreation(QBarDataProxy, lambda: Rituals.call(
         'ritual_ZN13QBarDataProxyC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QBarDataProxyPrivate)
+  @overload(QBarDataProxyPrivate, QObject)
+  @overload(QBarDataProxyPrivate, NoneType)
+  def __init__(
+      self,
+      d: QBarDataProxyPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#QBarDataProxy
+
+    Parameters
+    ----------
+
+    d : QBarDataProxyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QBarDataProxy::QBarDataProxy(QBarDataProxyPrivate &d, QObject *parent)
+    self._noteCreation(QBarDataProxy, lambda: Rituals.call(
+        'ritual_ZN13QBarDataProxyC1ER20QBarDataProxyPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -36,6 +36,7 @@ else:
   QPoint = WAIT['QPoint']
   QRect = WAIT['QRect']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
+  QTableViewPrivate = WAIT['QTableViewPrivate']
   QTimerEvent = WAIT['QTimerEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -75,8 +76,8 @@ class QTableView(QAbstractItemView):
   'selectedIndexes', 'updateGeometries', 'viewportSizeHint',
   'sizeHintForRow', 'sizeHintForColumn', 'verticalScrollbarAction',
   'horizontalScrollbarAction', 'isIndexHidden', 'selectionChanged',
-  'currentChanged', 'visualIndex', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'currentChanged', 'visualIndex', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,8 +88,6 @@ class QTableView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTableView::~QTableView()': the destructor: Python never removes a
     C++ QTableView.
-  - Qt's 'QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QModelIndex QTableView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -1094,6 +1093,36 @@ class QTableView(QAbstractItemView):
     #  QTableView::QTableView(QWidget *parent)
     self._noteCreation(QTableView, lambda: Rituals.call(
         'ritual_ZN10QTableViewC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QTableViewPrivate, QWidget)
+  @overload(QTableViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QTableViewPrivate,
+      parent: Optional[QWidget],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QTableView::QTableView(QTableViewPrivate
+    &a0, QWidget *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtableview.html#QTableView
+
+    Parameters
+    ----------
+
+    dd : QTableViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)
+    self._noteCreation(QTableView, lambda: Rituals.call(
+        'ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

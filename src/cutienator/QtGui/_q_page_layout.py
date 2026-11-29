@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMargins, QMarginsF, QRect, QRectF
   from . import QPageSize
@@ -42,14 +42,14 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPageLayout that has a ritual and that Python can
-  call so far, 30 names in all: 'isEquivalentTo', 'isValid', 'setMode',
-  'mode', 'setPageSize', 'pageSize', 'setOrientation', 'orientation',
-  'setUnits', 'units', 'setMargins', 'setLeftMargin', 'setRightMargin',
-  'setTopMargin', 'setBottomMargin', 'margins', 'marginsPoints',
-  'marginsPixels', 'setMinimumMargins', 'minimumMargins', 'maximumMargins',
-  'fullRect', 'fullRectPoints', 'fullRectPixels', 'paintRect',
-  'paintRectPoints', 'paintRectPixels', 'equals', '__eq__', '__ne__'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  call so far, 31 names in all: 'swap', 'isEquivalentTo', 'isValid',
+  'setMode', 'mode', 'setPageSize', 'pageSize', 'setOrientation',
+  'orientation', 'setUnits', 'units', 'setMargins', 'setLeftMargin',
+  'setRightMargin', 'setTopMargin', 'setBottomMargin', 'margins',
+  'marginsPoints', 'marginsPixels', 'setMinimumMargins', 'minimumMargins',
+  'maximumMargins', 'fullRect', 'fullRectPoints', 'fullRectPixels',
+  'paintRect', 'paintRectPoints', 'paintRectPixels', 'equals', '__eq__',
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QPageLayout::~QPageLayout()': the destructor: Python removes its
     C++ QPageLayout by it, and has no other use for it.
-  - Qt's 'void QPageLayout::swap(QPageLayout &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,9 +73,6 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPageLayout back gives a copy the ritual made for
     Python, in a new cute QPageLayout.
-  - Each name of Qt's QPageLayout that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QPageLayout, each a class in here as in C++,
@@ -1013,13 +1008,21 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QPageLayout) -> None:
     """
-    Qt's 'void QPageLayout::swap(QPageLayout &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QPageLayout::swap(QPageLayout &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpagelayout.html#swap
+
+    Parameters
+    ----------
+
+    other : QPageLayout
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QPageLayout.swap' has no cute function yet. Qt's 'void "
-        "QPageLayout::swap(QPageLayout &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QPageLayout::swap(QPageLayout &other)
+    self.uglySide.call(
+        'ritual_ZN11QPageLayout4swapERS_', self._addressOf(other),
+    )

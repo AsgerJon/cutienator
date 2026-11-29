@@ -132,6 +132,12 @@ class QQuickShapeTrim(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeTrim'
 
+  #  What C++ makes a QQuickShapeTrim of, unasked, where a QQuickShapeTrim is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickShapeTrim is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

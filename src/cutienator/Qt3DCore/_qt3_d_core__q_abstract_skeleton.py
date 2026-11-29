@@ -16,7 +16,7 @@ from ..occult import Rituals
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,8 +39,8 @@ class QAbstractSkeleton(Qt3DCore.QNode):
 
   Every function of Qt's Qt3DCore::QAbstractSkeleton that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'jointCount', 'jointCountChanged', 'd_func'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'jointCount', 'jointCountChanged', 'd_func'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +51,6 @@ class QAbstractSkeleton(Qt3DCore.QNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QAbstractSkeleton::~QAbstractSkeleton()': the destructor:
     Python never removes a C++ Qt3DCore::QAbstractSkeleton.
-  - Qt's
-    'Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(QAbstractSkeletonPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QAbstractSkeletonPrivate
     *Qt3DCore::QAbstractSkeleton::d_func() const': takes in Python what
     'QAbstractSkeletonPrivate *Qt3DCore::QAbstractSkeleton::d_func()' takes.
@@ -78,9 +74,6 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DCore::QAbstractSkeleton. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QAbstractSkeleton that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +131,13 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractSkeleton'
+
+  #  What C++ makes a Qt3DCore::QAbstractSkeleton of, unasked, where a
+  #  Qt3DCore::QAbstractSkeleton is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DCore::QAbstractSkeleton is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QAbstractSkeletonPrivate',)
 
   #  A C++ Qt3DCore::QAbstractSkeleton Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -206,20 +206,40 @@ class QAbstractSkeleton(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'])
+  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QAbstractSkeletonPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QAbstractSkeletonPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(QAbstractSkeletonPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
+    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractskeleton.html#QAbstractSkeleton
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAbstractSkeletonPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractSkeleton.__init__' has no cute function yet. "
-        "Qt's "
-        "'Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(QAbstractSkeletonPr"
-        "ivate &dd, Qt3DCore::QNode *parent)': takes a type Python has no "
-        "way to hand over yet.")
+    #  Qt3DCore::QAbstractSkeleton::QAbstractSkeleton(
+    #      QAbstractSkeletonPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractSkeleton, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore17QAbstractSkeletonC1ERNS_24QAbstractSkeletonPri'
+        'vateEPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

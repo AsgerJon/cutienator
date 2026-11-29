@@ -156,6 +156,12 @@ class QQuickFontLoader(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickFontLoader'
 
+  #  What C++ makes a QQuickFontLoader of, unasked, where a QQuickFontLoader
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickFontLoader is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickFontLoader Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -340,7 +346,7 @@ class QQuickFontLoader(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def updateFontInfo(self, a0: int) -> None:
+  def updateFontInfo(self, id: int) -> None:
     """
     Calls Qt's 'void QQuickFontLoader::updateFontInfo(int a0)'.
 
@@ -350,11 +356,11 @@ class QQuickFontLoader(QObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QQuickFontLoader::updateFontInfo(int a0)
-    self.uglySide.call('ritual_ZN16QQuickFontLoader14updateFontInfoEi', a0)
+    self.uglySide.call('ritual_ZN16QQuickFontLoader14updateFontInfoEi', id)
 
   def sourceChanged(self) -> None:
     """

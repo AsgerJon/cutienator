@@ -61,7 +61,7 @@ class QWindowsXPStyle(CuteMixin, metaclass=MetaCute):
   - Qt's 'int QQC2::QWindowsXPStyle::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQC2::QWindowsXPStyle::QWindowsXPStyle(QWindowsXPStylePrivate
-    &dd)': takes a type Python has no way to hand over yet.
+    &dd)': names 'QWindowsXPStylePrivate', which has no cute class yet.
   - Qt's 'QQC2::QWindowsXPStyle::~QWindowsXPStyle()': the destructor: Python
     never removes a C++ QQC2::QWindowsXPStyle.
   - Qt's 'QWindowsXPStylePrivate *QQC2::QWindowsXPStyle::d_func()': gives

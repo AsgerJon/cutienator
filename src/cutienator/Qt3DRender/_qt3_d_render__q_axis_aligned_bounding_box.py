@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtGui import QMatrix4x4, QVector3D
 else:
@@ -47,23 +47,20 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QAxisAlignedBoundingBox that has a
-  ritual and that Python can call so far, 14 names in all: 'clear', 'isNull',
+  ritual and that Python can call so far, 15 names in all: 'clear', 'isNull',
   'center', 'radii', 'minPoint', 'maxPoint', 'xExtent', 'yExtent', 'zExtent',
-  'maxExtent', 'minExtent', 'contains', 'expandToContain', 'transformBy'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'maxExtent', 'minExtent', 'contains', 'expandToContain', 'transformBy',
+  'transform'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox(const
-    std::vector<QVector3D> &points)': takes a type Python has no way to hand
-    over yet.
+    std::vector<QVector3D> &points)': names 'std::vector<QVector3D>', which
+    has no cute class yet.
   - Qt's 'void Qt3DRender::QAxisAlignedBoundingBox::update(const
-    std::vector<QVector3D> &points)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QAxisAlignedBoundingBox
-    &Qt3DRender::QAxisAlignedBoundingBox::transform(const QMatrix4x4 &mat)':
-    gives a type Python has no way to take yet.
+    std::vector<QVector3D> &points)': names 'std::vector<QVector3D>', which
+    has no cute class yet.
   - Qt's 'Qt3DRender::QAxisAlignedBoundingBox::~QAxisAlignedBoundingBox()':
     the destructor: Python removes its C++
     Qt3DRender::QAxisAlignedBoundingBox by it, and has no other use for it.
@@ -82,7 +79,7 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     Qt3DRender::QAxisAlignedBoundingBox.
   - Each name of Qt's Qt3DRender::QAxisAlignedBoundingBox that has no cute
-    function yet, 'transform', 'update', holds a function that raises
+    function yet, 'update', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -444,28 +441,48 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     )
 
-  @staticmethod
-  def transform(*__, **_) -> Never:
+  @overload(QMatrix4x4)
+  def transform(self, mat: QMatrix4x4) -> Optional[QAxisAlignedBoundingBox]:
     """
-    Qt's 'QAxisAlignedBoundingBox
-    &Qt3DRender::QAxisAlignedBoundingBox::transform(const QMatrix4x4 &mat)':
-    gives a type Python has no way to take yet.
+    Calls Qt's 'QAxisAlignedBoundingBox
+    &Qt3DRender::QAxisAlignedBoundingBox::transform(const QMatrix4x4 &mat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qaxisalignedboundingbox.html#transform
+
+    Parameters
+    ----------
+
+    mat : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QAxisAlignedBoundingBox]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QAxisAlignedBoundingBox.transform' has no cute "
-        "function yet. Qt's 'QAxisAlignedBoundingBox "
-        "&Qt3DRender::QAxisAlignedBoundingBox::transform(const QMatrix4x4 "
-        "&mat)': gives a type Python has no way to take yet.")
+    #  QAxisAlignedBoundingBox
+    #      &Qt3DRender::QAxisAlignedBoundingBox::transform(const QMatrix4x4
+    #      &mat)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBox9transformERK10QMatr'
+        'ix4x4',
+        self._valueOf(mat),
+    )
+    return QAxisAlignedBoundingBox._cuteAt(address)
 
   @staticmethod
   def update(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QAxisAlignedBoundingBox::update(const
-    std::vector<QVector3D> &points)': takes a type Python has no way to hand
-    over yet.
+    std::vector<QVector3D> &points)': names 'std::vector<QVector3D>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAxisAlignedBoundingBox.update' has no cute function "
         "yet. Qt's 'void Qt3DRender::QAxisAlignedBoundingBox::update(const "
-        "std::vector<QVector3D> &points)': takes a type Python has no way "
-        "to hand over yet.")
+        "std::vector<QVector3D> &points)': names 'std::vector<QVector3D>', "
+        "which has no cute class yet.")

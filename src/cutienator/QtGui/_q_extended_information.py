@@ -102,6 +102,12 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QExtendedInformation'
 
+  #  What C++ makes a QExtendedInformation of, unasked, where a
+  #  QExtendedInformation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QExtendedInformation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFileInfo',)
+
   #  Qt's '~QExtendedInformation()'. Naming it makes this a value class:
   #  Python owns every C++ QExtendedInformation behind a cute one, and
   #  removes it by this ritual.

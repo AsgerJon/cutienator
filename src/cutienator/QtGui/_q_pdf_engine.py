@@ -39,6 +39,7 @@ else:
   QPageSize = WAIT['QPageSize']
   QPaintEngineState = WAIT['QPaintEngineState']
   QPainterPath = WAIT['QPainterPath']
+  QPdfEnginePrivate = WAIT['QPdfEnginePrivate']
   QPixmap = WAIT['QPixmap']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
@@ -69,16 +70,14 @@ class QPdfEngine(QPaintEngine):
   'drawPixmap', 'drawImage', 'drawTiledPixmap', 'drawHyperlink',
   'updateState', 'metric', 'type', 'newPage', 'setPageLayout', 'setPageSize',
   'setPageOrientation', 'setPageMargins', 'pageLayout', 'setPen', 'setBrush',
-  'setupGraphicsState', 'updateClipPath'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setupGraphicsState', 'updateClipPath'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QPdfEnginePrivate *QPdfEngine::d_func() const': takes in
     Python what 'QPdfEnginePrivate *QPdfEngine::d_func()' takes.
-  - Qt's 'QPdfEngine::QPdfEngine(QPdfEnginePrivate &d)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QPdfEngine::~QPdfEngine()': the destructor: Python never removes a
     C++ QPdfEngine.
 
@@ -458,6 +457,26 @@ class QPdfEngine(QPaintEngine):
     #  QPdfEngine::QPdfEngine()
     self._noteCreation(QPdfEngine, lambda: Rituals.call(
         'ritual_ZN10QPdfEngineC1Ev',
+    ))
+
+  @overload(QPdfEnginePrivate)
+  def __init__(self, d: QPdfEnginePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QPdfEngine::QPdfEngine(QPdfEnginePrivate
+    &d)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfengine.html#QPdfEngine
+
+    Parameters
+    ----------
+
+    d : QPdfEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QPdfEngine::QPdfEngine(QPdfEnginePrivate &d)
+    self._noteCreation(QPdfEngine, lambda: Rituals.call(
+        'ritual_ZN10QPdfEngineC1ER17QPdfEnginePrivate', self._addressOf(d),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

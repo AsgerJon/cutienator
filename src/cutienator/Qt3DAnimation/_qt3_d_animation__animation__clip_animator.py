@@ -59,8 +59,9 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
   ------------------------------------------
 
   - Qt's 'void Qt3DAnimation::Animation::ClipAnimator::setMappingData(const
-    QVector<MappingData> &mappingData)': takes a type Python has no way to
-    hand over yet.
+    QVector<MappingData> &mappingData)': names
+    'QVector<Qt3DAnimation::Animation::MappingData>', which has no cute class
+    yet.
   - Qt's 'QVector<MappingData>
     Qt3DAnimation::Animation::ClipAnimator::mappingData() const': gives a
     type Python has no way to take yet.
@@ -774,12 +775,14 @@ class ClipAnimator(Qt3DAnimation.Animation.BackendNode):
   def setMappingData(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::Animation::ClipAnimator::setMappingData(const
-    QVector<MappingData> &mappingData)': takes a type Python has no way to
-    hand over yet.
+    QVector<MappingData> &mappingData)': names
+    'QVector<Qt3DAnimation::Animation::MappingData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipAnimator.setMappingData' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipAnimator::setMappingData(const "
-        "QVector<MappingData> &mappingData)': takes a type Python has no "
-        "way to hand over yet.")
+        "QVector<MappingData> &mappingData)': names "
+        "'QVector<Qt3DAnimation::Animation::MappingData>', which has no "
+        "cute class yet.")

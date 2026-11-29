@@ -20,15 +20,20 @@ from . import QtOrderingPrivate, QIODeviceBase, Qt
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QChar, QIODevice, QString
+  from . import QByteArray, QByteArrayView, QChar, QIODevice, QLatin1String
+  from . import QString, QTextStreamManipulator, qfloat16
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QByteArrayView = WAIT['QByteArrayView']
   QChar = WAIT['QChar']
   QIODevice = WAIT['QIODevice']
+  QLatin1String = WAIT['QLatin1String']
   QString = WAIT['QString']
+  QTextStreamManipulator = WAIT['QTextStreamManipulator']
+  qfloat16 = WAIT['qfloat16']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,10 +56,11 @@ class QDebug(QIODeviceBase):
   -----------
 
   Every function of Qt's QDebug that has a ritual and that Python can call so
-  far, 10 names in all: 'putUcs4', 'putString', 'putTimeUnit',
-  'putQtOrdering', 'verbosity', 'setVerbosity', 'autoInsertSpaces',
-  'setAutoInsertSpaces', 'quoteStrings', 'setQuoteStrings'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  far, 18 names in all: 'putUcs4', 'putString', 'putTimeUnit',
+  'putQtOrdering', 'swap', 'resetFormat', 'space', 'nospace', 'maybeSpace',
+  'verbosity', 'setVerbosity', 'autoInsertSpaces', 'setAutoInsertSpaces',
+  'quoteStrings', 'setQuoteStrings', 'quote', 'noquote', '__lshift__'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,72 +82,38 @@ class QDebug(QIODeviceBase):
     binds a name and has no operator for it.
   - Qt's 'QDebug::~QDebug()': the destructor: Python removes its C++ QDebug
     by it, and has no other use for it.
-  - Qt's 'void QDebug::swap(QDebug &other)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QDebug &QDebug::resetFormat()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QDebug &QDebug::space()': gives a type Python has no way to take
-    yet.
-  - Qt's 'QDebug &QDebug::nospace()': gives a type Python has no way to take
-    yet.
-  - Qt's 'QDebug &QDebug::maybeSpace()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QDebug &QDebug::verbosity(int verbosityLevel)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QDebug &QDebug::quote()': gives a type Python has no way to take
-    yet.
-  - Qt's 'QDebug &QDebug::noquote()': gives a type Python has no way to take
-    yet.
   - Qt's 'QDebug &QDebug::maybeQuote(char c)': takes a single letter as C has
     it.
-  - Qt's 'QDebug &QDebug::operator<<(QChar t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(bool t)': gives a type Python has no way
-    to take yet.
   - Qt's 'QDebug &QDebug::operator<<(char t)': takes a single letter as C has
     it.
-  - Qt's 'QDebug &QDebug::operator<<(short t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(unsigned short t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(char16_t t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(char32_t t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(int t)': gives a type Python has no way
-    to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(unsigned int t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(long t)': gives a type Python has no way
-    to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(unsigned long t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(qint64 t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(quint64 t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(qfloat16 t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(float t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(double t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(const char *t)': gives a type Python has
-    no way to take yet.
+  - Qt's 'QDebug &QDebug::operator<<(unsigned short t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(char16_t t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(char32_t t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(int t)': takes in Python what 'QDebug
+    &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(unsigned int t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(long t)': takes in Python what 'QDebug
+    &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(unsigned long t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(qint64 t)': takes in Python what 'QDebug
+    &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(quint64 t)': takes in Python what
+    'QDebug &QDebug::operator<<(short t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(double t)': takes in Python what 'QDebug
+    &QDebug::operator<<(float t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(const char16_t *t)': names 'char16_t',
     which has no cute class yet.
-  - Qt's 'QDebug &QDebug::operator<<(const QString &t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(QStringView s)': gives a type Python has
-    no way to take yet.
+  - Qt's 'QDebug &QDebug::operator<<(const QString &t)': takes in Python what
+    'QDebug &QDebug::operator<<(const char *t)' takes.
+  - Qt's 'QDebug &QDebug::operator<<(QStringView s)': takes in Python what
+    'QDebug &QDebug::operator<<(const char *t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(QUtf8StringView s)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QDebug &QDebug::operator<<(QLatin1StringView t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(const QByteArray &t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QDebug &QDebug::operator<<(QByteArrayView t)': gives a type Python
-    has no way to take yet.
   - Qt's 'QDebug &QDebug::operator<<(const void *t)': names 'void', which has
     no cute class yet.
   - Qt's 'QDebug &QDebug::operator<<(std::nullptr_t a0)': an operator Python
@@ -150,8 +122,6 @@ class QDebug(QIODeviceBase):
     has no way to hand over yet.
   - Qt's 'QDebug &QDebug::operator<<(QTextStreamFunction f)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QDebug &QDebug::operator<<(QTextStreamManipulator m)': gives a type
-    Python has no way to take yet.
   - Qt's 'QString QDebug::toStringImpl(StreamTypeErased s, const void *obj)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QByteArray QDebug::toBytesImpl(StreamTypeErased s, const void
@@ -177,9 +147,8 @@ class QDebug(QIODeviceBase):
   - A function giving a QDebug back gives a copy the ritual made for Python,
     in a new cute QDebug.
   - Each name of Qt's QDebug that has no cute function yet, 'maybeQuote',
-    'maybeSpace', 'noquote', 'nospace', 'putByteArray', 'putInt128',
-    'putTupleLike', 'putTupleLikeImpl', 'putTupleLikeImplImpl', 'putUInt128',
-    'quote', 'resetFormat', 'space', 'streamTypeErased', 'swap', 'toBytes',
+    'putByteArray', 'putInt128', 'putTupleLike', 'putTupleLikeImpl',
+    'putTupleLikeImplImpl', 'putUInt128', 'streamTypeErased', 'toBytes',
     'toBytesImpl', 'toString', 'toStringImpl', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -223,15 +192,6 @@ class QDebug(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def verbosity(self) -> int:
-    """
-    Calls Qt's 'int QDebug::verbosity() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#verbosity
-    """
-    #  int QDebug::verbosity() const
-    return self.uglySide.call('ritual_ZNK6QDebug9verbosityEv')
 
   def autoInsertSpaces(self) -> bool:
     """
@@ -310,6 +270,273 @@ class QDebug(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QChar)
+  def __lshift__(self, t: QChar) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(QChar t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(QChar t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsE5QChar', self._valueOf(t),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(bool)
+  def __lshift__(self, t: bool) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(bool t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(bool t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEb', t)
+    return QDebug._cuteAt(address)
+
+  @overload(int)
+  def __lshift__(self, t: int) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(short t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(short t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEs', t)
+    return QDebug._cuteAt(address)
+
+  @overload(qfloat16)
+  def __lshift__(self, t: qfloat16) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(qfloat16 t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : qfloat16
+      Passed on as a value: Qt reads the C++ qfloat16, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(qfloat16 t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsE8qfloat16', self._valueOf(t),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(float)
+  def __lshift__(self, t: float) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(float t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(float t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEf', t)
+    return QDebug._cuteAt(address)
+
+  @overload(str)
+  @overload(NoneType)
+  def __lshift__(self, t: Optional[str]) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(const char *t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(const char *t)
+    address = self.uglySide.call('ritual_ZN6QDebuglsEPKc', self._bytesOf(t))
+    return QDebug._cuteAt(address)
+
+  @overload(QLatin1String)
+  def __lshift__(self, t: QLatin1String) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(QLatin1StringView t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(QLatin1StringView t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsE13QLatin1String', self._valueOf(t),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(QByteArray)
+  def __lshift__(self, t: QByteArray) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(const QByteArray &t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(const QByteArray &t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsERK10QByteArray', self._valueOf(t),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(QByteArrayView)
+  def __lshift__(self, t: QByteArrayView) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(QByteArrayView t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(QByteArrayView t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsE14QByteArrayView', self._valueOf(t),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload(QTextStreamManipulator)
+  def __lshift__(self, m: QTextStreamManipulator) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(QTextStreamManipulator m)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    m : QTextStreamManipulator
+      Passed on as a value: Qt reads the C++ QTextStreamManipulator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(QTextStreamManipulator m)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsE22QTextStreamManipulator', self._valueOf(m),
+    )
+    return QDebug._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,6 +735,161 @@ class QDebug(QIODeviceBase):
         flags.value, self._valueOf(order),
     )
 
+  @overload(THIS)
+  def swap(self, other: QDebug) -> None:
+    """
+    Calls Qt's 'void QDebug::swap(QDebug &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#swap
+
+    Parameters
+    ----------
+
+    other : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDebug::swap(QDebug &other)
+    self.uglySide.call('ritual_ZN6QDebug4swapERS_', self._addressOf(other))
+
+  def resetFormat(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::resetFormat()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#resetFormat
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::resetFormat()
+    address = self.uglySide.call('ritual_ZN6QDebug11resetFormatEv')
+    return QDebug._cuteAt(address)
+
+  def space(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::space()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#space
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::space()
+    address = self.uglySide.call('ritual_ZN6QDebug5spaceEv')
+    return QDebug._cuteAt(address)
+
+  def nospace(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::nospace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#nospace
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::nospace()
+    address = self.uglySide.call('ritual_ZN6QDebug7nospaceEv')
+    return QDebug._cuteAt(address)
+
+  def maybeSpace(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::maybeSpace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#maybeSpace
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::maybeSpace()
+    address = self.uglySide.call('ritual_ZN6QDebug10maybeSpaceEv')
+    return QDebug._cuteAt(address)
+
+  @overload(int)
+  def verbosity(self, verbosityLevel: int) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::verbosity(int verbosityLevel)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#verbosity
+
+    Parameters
+    ----------
+
+    verbosityLevel : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::verbosity(int verbosityLevel)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebug9verbosityEi', verbosityLevel,
+    )
+    return QDebug._cuteAt(address)
+
+  @overload()
+  def verbosity(self) -> int:
+    """
+    Calls Qt's 'int QDebug::verbosity() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#verbosity
+    """
+    #  int QDebug::verbosity() const
+    return self.uglySide.call('ritual_ZNK6QDebug9verbosityEv')
+
+  def quote(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::quote()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#quote
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::quote()
+    address = self.uglySide.call('ritual_ZN6QDebug5quoteEv')
+    return QDebug._cuteAt(address)
+
+  def noquote(self) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::noquote()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#noquote
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::noquote()
+    address = self.uglySide.call('ritual_ZN6QDebug7noquoteEv')
+    return QDebug._cuteAt(address)
+
   @staticmethod
   def maybeQuote(*__, **_) -> Never:
     """
@@ -517,37 +899,6 @@ class QDebug(QIODeviceBase):
     raise NotImplementedError(
         "'QDebug.maybeQuote' has no cute function yet. Qt's 'QDebug "
         "&QDebug::maybeQuote(char c)': takes a single letter as C has it.")
-
-  @staticmethod
-  def maybeSpace(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::maybeSpace()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.maybeSpace' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::maybeSpace()': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def noquote(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::noquote()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.noquote' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::noquote()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def nospace(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::nospace()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.nospace' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::nospace()': gives a type Python has no way to take yet.")
 
   @staticmethod
   def putByteArray(*__, **_) -> Never:
@@ -620,37 +971,6 @@ class QDebug(QIODeviceBase):
         "cute class yet.")
 
   @staticmethod
-  def quote(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::quote()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.quote' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::quote()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def resetFormat(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::resetFormat()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.resetFormat' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::resetFormat()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def space(*__, **_) -> Never:
-    """
-    Qt's 'QDebug &QDebug::space()': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.space' has no cute function yet. Qt's 'QDebug "
-        "&QDebug::space()': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def streamTypeErased(*__, **_) -> Never:
     """
     Qt's 'QDebug::streamTypeErased': a template: a pattern and no single
@@ -660,17 +980,6 @@ class QDebug(QIODeviceBase):
         "'QDebug.streamTypeErased' has no cute function yet. Qt's "
         "'QDebug::streamTypeErased': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDebug::swap(QDebug &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDebug.swap' has no cute function yet. Qt's 'void "
-        "QDebug::swap(QDebug &other)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def toBytes(*__, **_) -> Never:

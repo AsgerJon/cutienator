@@ -118,7 +118,7 @@ class QAccessibleApplication(QAccessibleObject):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, child: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int QAccessibleApplication::indexOfChild(const
     QAccessibleInterface *a0) const'.
@@ -129,7 +129,7 @@ class QAccessibleApplication(QAccessibleObject):
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    child : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -143,7 +143,7 @@ class QAccessibleApplication(QAccessibleObject):
           'ritual_own_ZNK22QAccessibleApplication12indexOfChildEPK20QAccess'
           'ibleInterface')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QAccessibleInterface'),
+        ritual, self._addressOf(child, 'QAccessibleInterface'),
     )
 
   def focusChild(self) -> Optional[QAccessibleInterface]:

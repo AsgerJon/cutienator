@@ -241,7 +241,7 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuickParticleData)
   @overload(NoneType)
-  def contains(self, a0: Optional[QQuickParticleData]) -> bool:
+  def contains(self, d: Optional[QQuickParticleData]) -> bool:
     """
     Calls Qt's 'bool QQuickParticleDataHeap::contains(QQuickParticleData
     *a0)'.
@@ -252,14 +252,14 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuickParticleData]
+    d : Optional[QQuickParticleData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QQuickParticleDataHeap::contains(QQuickParticleData *a0)
     return self.uglySide.call(
         'ritual_ZN22QQuickParticleDataHeap8containsEP18QQuickParticleData',
-        self._addressOf(a0),
+        self._addressOf(d),
     )
 
   def grow(self) -> None:
@@ -272,7 +272,7 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN22QQuickParticleDataHeap4growEv')
 
   @overload(int, int)
-  def swap(self, a0: int, a1: int) -> None:
+  def swap(self, a: int, b: int) -> None:
     """
     Calls Qt's 'void QQuickParticleDataHeap::swap(int a0, int a1)'.
 
@@ -281,17 +281,17 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    a : int
       Passed on as it is.
 
-    a1 : int
+    b : int
       Passed on as it is.
     """
     #  void QQuickParticleDataHeap::swap(int a0, int a1)
-    self.uglySide.call('ritual_ZN22QQuickParticleDataHeap4swapEii', a0, a1)
+    self.uglySide.call('ritual_ZN22QQuickParticleDataHeap4swapEii', a, b)
 
   @overload(int)
-  def bubbleUp(self, a0: int) -> None:
+  def bubbleUp(self, idx: int) -> None:
     """
     Calls Qt's 'void QQuickParticleDataHeap::bubbleUp(int a0)'.
 
@@ -301,14 +301,14 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
     """
     #  void QQuickParticleDataHeap::bubbleUp(int a0)
-    self.uglySide.call('ritual_ZN22QQuickParticleDataHeap8bubbleUpEi', a0)
+    self.uglySide.call('ritual_ZN22QQuickParticleDataHeap8bubbleUpEi', idx)
 
   @overload(int)
-  def bubbleDown(self, a0: int) -> None:
+  def bubbleDown(self, idx: int) -> None:
     """
     Calls Qt's 'void QQuickParticleDataHeap::bubbleDown(int a0)'.
 
@@ -318,11 +318,13 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
     """
     #  void QQuickParticleDataHeap::bubbleDown(int a0)
-    self.uglySide.call('ritual_ZN22QQuickParticleDataHeap10bubbleDownEi', a0)
+    self.uglySide.call(
+        'ritual_ZN22QQuickParticleDataHeap10bubbleDownEi', idx,
+    )
 
   @staticmethod
   def pop(*__, **_) -> Never:

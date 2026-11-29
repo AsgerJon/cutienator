@@ -64,36 +64,36 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     'QList<QQmlJSExportedScope>', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readSignalOrMethod(QQmlJS::AST::
     UiObjectDefinition *ast, bool isMethod, const QQmlJSScope::Ptr &scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::readProperty(QQmlJS::AST::UiObjectDefinition
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::readEnum(QQmlJS::AST::UiObjectDefinition
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
   - Qt's 'QList<QQmlJSScope::Export>
     QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::UiScriptBinding
     *ast)': gives a type Python has no way to take yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::readAliases(QQmlJS::AST::UiScriptBinding
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::readInterfaces(QQmlJS::AST::UiScriptBinding
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::checkMetaObjectRevisions(QQmlJS::AST::
     UiScriptBinding *ast, QList<QQmlJSScope::Export> *exports)': names
     'QList<QQmlJSScope::Export>', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readDeferredNames(QQmlJS::AST::
-    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type
-    Python has no way to hand over yet.
+    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSTypeDescriptionReader::readImmediateNames(QQmlJS::AST::
-    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type
-    Python has no way to hand over yet.
+    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -774,44 +774,44 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void
     QQmlJSTypeDescriptionReader::readAliases(QQmlJS::AST::UiScriptBinding
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readAliases' has no cute function "
         "yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readAliases(QQmlJS::AST::UiScriptBindi"
-        "ng *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has "
-        "no way to hand over yet.")
+        "ng *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readDeferredNames(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSTypeDescriptionReader::readDeferredNames(QQmlJS::AST::
-    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type
-    Python has no way to hand over yet.
+    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readDeferredNames' has no cute "
         "function yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readDeferredNames(QQmlJS::AST::UiScrip"
-        "tBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type "
-        "Python has no way to hand over yet.")
+        "tBinding *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readEnum(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlJSTypeDescriptionReader::readEnum(QQmlJS::AST::UiObjectDefinition
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readEnum' has no cute function yet. "
         "Qt's 'void "
         "QQmlJSTypeDescriptionReader::readEnum(QQmlJS::AST::UiObjectDefiniti"
-        "on *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has "
-        "no way to hand over yet.")
+        "on *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readExports(*__, **_) -> Never:
@@ -830,56 +830,56 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   def readImmediateNames(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSTypeDescriptionReader::readImmediateNames(QQmlJS::AST::
-    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type
-    Python has no way to hand over yet.
+    UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
+    'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readImmediateNames' has no cute "
         "function yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readImmediateNames(QQmlJS::AST::UiScri"
-        "ptBinding *ast, const QQmlJSScope::Ptr &scope)': takes a type "
-        "Python has no way to hand over yet.")
+        "ptBinding *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readInterfaces(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlJSTypeDescriptionReader::readInterfaces(QQmlJS::AST::UiScriptBinding
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readInterfaces' has no cute function "
         "yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readInterfaces(QQmlJS::AST::UiScriptBi"
-        "nding *ast, const QQmlJSScope::Ptr &scope)': takes a type Python "
-        "has no way to hand over yet.")
+        "nding *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readProperty(*__, **_) -> Never:
     """
     Qt's 'void
     QQmlJSTypeDescriptionReader::readProperty(QQmlJS::AST::UiObjectDefinition
-    *ast, const QQmlJSScope::Ptr &scope)': takes a type Python has no way to
-    hand over yet.
+    *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readProperty' has no cute function "
         "yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readProperty(QQmlJS::AST::UiObjectDefi"
-        "nition *ast, const QQmlJSScope::Ptr &scope)': takes a type Python "
-        "has no way to hand over yet.")
+        "nition *ast, const QQmlJSScope::Ptr &scope)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def readSignalOrMethod(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSTypeDescriptionReader::readSignalOrMethod(QQmlJS::AST::
     UiObjectDefinition *ast, bool isMethod, const QQmlJSScope::Ptr &scope)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSTypeDescriptionReader.readSignalOrMethod' has no cute "
         "function yet. Qt's 'void "
         "QQmlJSTypeDescriptionReader::readSignalOrMethod(QQmlJS::AST::UiObje"
         "ctDefinition *ast, bool isMethod, const QQmlJSScope::Ptr &scope)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::Ptr', which has no cute class yet.")

@@ -12,6 +12,7 @@ QQuickPath binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QSizeF
   from ..QtGui import QPainterPath
@@ -32,6 +33,8 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPainterPath = WAIT['QPainterPath']
+  QPointF = WAIT['QPointF']
+  QQuickPathPrivate = WAIT['QQuickPathPrivate']
   QSizeF = WAIT['QSizeF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,16 +56,17 @@ class QQuickPath(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickPath that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'startX', 'setStartX',
+  call so far, 40 names in all: 'metaObject', 'tr', 'startX', 'setStartX',
   'hasStartX', 'startY', 'setStartY', 'hasStartY', 'isClosed', 'path',
   'setPath', 'attributes', 'attributeAt', 'pointAtPercent',
-  'invalidateSequentialHistory', 'scale', 'setScale', 'simplify',
-  'setSimplify', 'isAsynchronous', 'setAsynchronous', 'processPath',
-  'changed', 'startXChanged', 'startYChanged', 'simplifyChanged',
-  'scaleChanged', 'asynchronousChanged', 'componentComplete', 'classBegin',
-  'disconnectPathElements', 'connectPathElements', 'gatherAttributes',
-  'doProcessPath', 'interpolate', 'endpoint', 'createPointCache', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'sequentialPointAt', 'invalidateSequentialHistory', 'scale', 'setScale',
+  'simplify', 'setSimplify', 'isAsynchronous', 'setAsynchronous',
+  'processPath', 'changed', 'startXChanged', 'startYChanged',
+  'simplifyChanged', 'scaleChanged', 'asynchronousChanged',
+  'componentComplete', 'classBegin', 'disconnectPathElements',
+  'connectPathElements', 'gatherAttributes', 'doProcessPath', 'interpolate',
+  'endpoint', 'createPointCache', 'd_func', 'createShapePath'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +79,6 @@ class QQuickPath(QObject, QQmlParserStatus):
     C++ QQuickPath.
   - Qt's 'QQmlListProperty<QQuickPathElement> QQuickPath::pathElements()':
     gives a type Python has no way to take yet.
-  - Qt's 'QPointF QQuickPath::sequentialPointAt(qreal p, qreal *angle)
-    const': takes a number to change where it is.
-  - Qt's 'QQuickPath::QQuickPath(QQuickPathPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QQuickPathElement
     *QQuickPath::pathElements_at(QQmlListProperty<QQuickPathElement> *a0,
     qsizetype a1)': names 'QQmlListProperty<QQuickPathElement>', which has no
@@ -102,31 +102,29 @@ class QQuickPath(QObject, QQmlParserStatus):
     *a0)': names 'QQmlListProperty<QQuickPathElement>', which has no cute
     class yet.
   - Qt's 'void QQuickPath::interpolate(QList<AttributePoint> &points, int
-    idx, const QString &name, qreal value)': takes a type Python has no way
-    to hand over yet.
+    idx, const QString &name, qreal value)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
   - Qt's 'void QQuickPath::endpoint(QList<AttributePoint> &attributePoints,
-    const QString &name)': takes a type Python has no way to hand over yet.
+    const QString &name)': names 'QList<QQuickPath::AttributePoint>', which
+    has no cute class yet.
   - Qt's 'QPointF QQuickPath::forwardsPointAt(const QPainterPath &path, const
     qreal &pathLength, const QList<AttributePoint> &attributePoints,
-    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type Python
-    has no way to hand over yet.
+    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
   - Qt's 'QPointF QQuickPath::backwardsPointAt(const QPainterPath &path,
     const qreal &pathLength, const QList<AttributePoint> &attributePoints,
-    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type Python
-    has no way to hand over yet.
+    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
   - Qt's 'const QQuickPathPrivate *QQuickPath::d_func() const': takes in
     Python what 'QQuickPathPrivate *QQuickPath::d_func()' takes.
   - Qt's 'QPainterPath QQuickPath::createPath(const QPointF &startPoint,
     const QPointF &endPoint, const QStringList &attributes, qreal
     &pathLength, QList<AttributePoint> &attributePoints, bool *closed)':
-    takes a number to change where it is.
-  - Qt's 'QPainterPath QQuickPath::createShapePath(const QPointF &startPoint,
-    const QPointF &endPoint, qreal &pathLength, bool *closed)': takes a
-    number to change where it is.
+    names 'QList<QQuickPath::AttributePoint>', which has no cute class yet.
   - Qt's 'QPointF QQuickPath::sequentialPointAt(const QPainterPath &path,
     const qreal &pathLength, const QList<AttributePoint> &attributePoints,
-    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type Python
-    has no way to hand over yet.
+    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -147,11 +145,11 @@ class QQuickPath(QObject, QQmlParserStatus):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QQuickPath that has no cute function yet,
-    'backwardsPointAt', 'createPath', 'createShapePath', 'forwardsPointAt',
-    'pathElements', 'pathElements_append', 'pathElements_at',
-    'pathElements_clear', 'pathElements_count', 'pathElements_removeLast',
-    'pathElements_replace', 'sequentialPointAt', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'backwardsPointAt', 'createPath', 'forwardsPointAt', 'pathElements',
+    'pathElements_append', 'pathElements_at', 'pathElements_clear',
+    'pathElements_count', 'pathElements_removeLast', 'pathElements_replace',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +213,12 @@ class QQuickPath(QObject, QQmlParserStatus):
   __cast_rituals__ = {
       'QQmlParserStatus': 'ritual_cast_QQuickPath_QQmlParserStatus',
   }
+
+  #  What C++ makes a QQuickPath of, unasked, where a QQuickPath is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickPath is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QQuickPathPrivate',)
 
   #  A C++ QQuickPath Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -330,7 +334,7 @@ class QQuickPath(QObject, QQmlParserStatus):
     return QStringList._cuteOwning(address)
 
   @overload(str, float)
-  def attributeAt(self, a0: str, a1: float) -> float:
+  def attributeAt(self, name: str, percent: float) -> float:
     """
     Calls Qt's 'qreal QQuickPath::attributeAt(const QString &a0, qreal a1)
     const'.
@@ -340,15 +344,15 @@ class QQuickPath(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : float
+    percent : float
       Passed on as it is.
     """
     #  qreal QQuickPath::attributeAt(const QString &a0, qreal a1) const
     return self.uglySide.call(
-        'ritual_ZNK10QQuickPath11attributeAtERK7QStringd', a0, a1,
+        'ritual_ZNK10QQuickPath11attributeAtERK7QStringd', name, percent,
     )
 
   @overload(float)
@@ -376,6 +380,37 @@ class QQuickPath(QObject, QQmlParserStatus):
     )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
+
+  @overload(float)
+  def sequentialPointAt(self, p: float) -> Tuple[QPointF, float]:
+    """
+    Calls Qt's 'QPointF QQuickPath::sequentialPointAt(qreal p, qreal *angle)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#sequentialPointAt
+
+    Parameters
+    ----------
+
+    p : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[QPointF, float]
+      A new cute QPointF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'angle'.
+    """
+    #  QPointF QQuickPath::sequentialPointAt(qreal p, qreal *angle) const
+    angle = ctypes.c_double()
+    address = self.uglySide.call(
+        'ritual_ZNK10QQuickPath17sequentialPointAtEdPd',
+        p, ctypes.addressof(angle),
+    )
+    from ..QtCore import QPointF
+    given = QPointF._cuteOwning(address)
+    return given, angle.value
 
   def scale(self) -> QSizeF:
     """
@@ -552,6 +587,37 @@ class QQuickPath(QObject, QQmlParserStatus):
     self._noteCreation(QQuickPath, lambda: Rituals.call(
         'ritual_ZN10QQuickPathC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickPathPrivate)
+  @overload(QQuickPathPrivate, QObject)
+  @overload(QQuickPathPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPathPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickPath::QQuickPath(QQuickPathPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#QQuickPath
+
+    Parameters
+    ----------
+
+    dd : QQuickPathPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickPath::QQuickPath(QQuickPathPrivate &dd, QObject *parent)
+    self._noteCreation(QQuickPath, lambda: Rituals.call(
+        'ritual_ZN10QQuickPathC1ER17QQuickPathPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,20 +847,69 @@ class QQuickPath(QObject, QQmlParserStatus):
     from . import QQuickPathPrivate
     return QQuickPathPrivate._cuteAt(address)
 
+  @overload(QPointF, QPointF, float)
+  def createShapePath(
+      self,
+      startPoint: QPointF,
+      endPoint: QPointF,
+      pathLength: float,
+  ) -> Tuple[QPainterPath, float, bool]:
+    """
+    Calls Qt's 'QPainterPath QQuickPath::createShapePath(const QPointF
+    &startPoint, const QPointF &endPoint, qreal &pathLength, bool *closed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#createShapePath
+
+    Parameters
+    ----------
+
+    startPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    endPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    pathLength : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QPainterPath, float, bool]
+      A new cute QPainterPath around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'pathLength' and 'closed'.
+    """
+    #  QPainterPath QQuickPath::createShapePath(const QPointF &startPoint,
+    #      const QPointF &endPoint, qreal &pathLength, bool *closed)
+    pathLength = ctypes.c_double(pathLength)
+    closed = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN10QQuickPath15createShapePathERK7QPointFS2_RdPb',
+        self._valueOf(startPoint, 'QPointF'), self._valueOf(endPoint,
+        'QPointF'), ctypes.addressof(pathLength), ctypes.addressof(closed),
+    )
+    from ..QtGui import QPainterPath
+    given = QPainterPath._cuteOwning(address)
+    return given, pathLength.value, closed.value
+
   @staticmethod
   def backwardsPointAt(*__, **_) -> Never:
     """
     Qt's 'QPointF QQuickPath::backwardsPointAt(const QPainterPath &path,
     const qreal &pathLength, const QList<AttributePoint> &attributePoints,
-    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type Python
-    has no way to hand over yet.
+    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickPath.backwardsPointAt' has no cute function yet. Qt's "
         "'QPointF QQuickPath::backwardsPointAt(const QPainterPath &path, "
         "const qreal &pathLength, const QList<AttributePoint> "
         "&attributePoints, QQuickCachedBezier &prevBez, qreal p, qreal "
-        "*angle)': takes a type Python has no way to hand over yet.")
+        "*angle)': names 'QList<QQuickPath::AttributePoint>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createPath(*__, **_) -> Never:
@@ -802,42 +917,31 @@ class QQuickPath(QObject, QQmlParserStatus):
     Qt's 'QPainterPath QQuickPath::createPath(const QPointF &startPoint,
     const QPointF &endPoint, const QStringList &attributes, qreal
     &pathLength, QList<AttributePoint> &attributePoints, bool *closed)':
-    takes a number to change where it is.
+    names 'QList<QQuickPath::AttributePoint>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickPath.createPath' has no cute function yet. Qt's "
         "'QPainterPath QQuickPath::createPath(const QPointF &startPoint, "
         "const QPointF &endPoint, const QStringList &attributes, qreal "
         "&pathLength, QList<AttributePoint> &attributePoints, bool "
-        "*closed)': takes a number to change where it is.")
-
-  @staticmethod
-  def createShapePath(*__, **_) -> Never:
-    """
-    Qt's 'QPainterPath QQuickPath::createShapePath(const QPointF &startPoint,
-    const QPointF &endPoint, qreal &pathLength, bool *closed)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickPath.createShapePath' has no cute function yet. Qt's "
-        "'QPainterPath QQuickPath::createShapePath(const QPointF "
-        "&startPoint, const QPointF &endPoint, qreal &pathLength, bool "
-        "*closed)': takes a number to change where it is.")
+        "*closed)': names 'QList<QQuickPath::AttributePoint>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def forwardsPointAt(*__, **_) -> Never:
     """
     Qt's 'QPointF QQuickPath::forwardsPointAt(const QPainterPath &path, const
     qreal &pathLength, const QList<AttributePoint> &attributePoints,
-    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type Python
-    has no way to hand over yet.
+    QQuickCachedBezier &prevBez, qreal p, qreal *angle)': names
+    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickPath.forwardsPointAt' has no cute function yet. Qt's "
         "'QPointF QQuickPath::forwardsPointAt(const QPainterPath &path, "
         "const qreal &pathLength, const QList<AttributePoint> "
         "&attributePoints, QQuickCachedBezier &prevBez, qreal p, qreal "
-        "*angle)': takes a type Python has no way to hand over yet.")
+        "*angle)': names 'QList<QQuickPath::AttributePoint>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def pathElements(*__, **_) -> Never:
@@ -939,22 +1043,3 @@ class QQuickPath(QObject, QQmlParserStatus):
         "> *a0, qsizetype a1, QQuickPathElement *a2)': names "
         "'QQmlListProperty<QQuickPathElement>', which has no cute class yet."
     )
-
-  @staticmethod
-  def sequentialPointAt(*__, **_) -> Never:
-    """
-    - Qt's 'QPointF QQuickPath::sequentialPointAt(qreal p, qreal *angle)
-      const': takes a number to change where it is.
-    - Qt's 'QPointF QQuickPath::sequentialPointAt(const QPainterPath &path,
-      const qreal &pathLength, const QList<AttributePoint> &attributePoints,
-      QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type
-      Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPath.sequentialPointAt' has no cute function yet. Qt's "
-        "'QPointF QQuickPath::sequentialPointAt(qreal p, qreal *angle) "
-        "const': takes a number to change where it is. Qt's 'QPointF "
-        "QQuickPath::sequentialPointAt(const QPainterPath &path, const "
-        "qreal &pathLength, const QList<AttributePoint> &attributePoints, "
-        "QQuickCachedBezier &prevBez, qreal p, qreal *angle)': takes a type "
-        "Python has no way to hand over yet.")

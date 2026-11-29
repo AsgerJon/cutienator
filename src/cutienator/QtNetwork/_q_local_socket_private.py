@@ -49,7 +49,7 @@ class QLocalSocketPrivate(QIODevicePrivate):
     Python what 'QLocalSocket *QLocalSocketPrivate::q_func()' takes.
   - Qt's 'bool QLocalSocketPrivate::parseSockaddr(const sockaddr_un &addr,
     uint len, QString &fullServerName, QString &serverName, bool
-    &abstractNamespace)': takes a type Python has no way to hand over yet.
+    &abstractNamespace)': names 'sockaddr_un', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -349,13 +349,13 @@ class QLocalSocketPrivate(QIODevicePrivate):
     """
     Qt's 'bool QLocalSocketPrivate::parseSockaddr(const sockaddr_un &addr,
     uint len, QString &fullServerName, QString &serverName, bool
-    &abstractNamespace)': takes a type Python has no way to hand over yet.
+    &abstractNamespace)': names 'sockaddr_un', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLocalSocketPrivate.parseSockaddr' has no cute function yet. Qt's "
         "'bool QLocalSocketPrivate::parseSockaddr(const sockaddr_un &addr, "
         "uint len, QString &fullServerName, QString &serverName, bool "
-        "&abstractNamespace)': takes a type Python has no way to hand over "
+        "&abstractNamespace)': names 'sockaddr_un', which has no cute class "
         "yet.")
 
   @staticmethod

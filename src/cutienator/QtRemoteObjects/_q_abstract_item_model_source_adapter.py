@@ -73,7 +73,7 @@ class QAbstractItemModelSourceAdapter(QObject):
     a type Python has no way to hand over yet.
   - Qt's 'QtPrivate::MetaAndDataEntries
     QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void
     QAbstractItemModelSourceAdapter::currentChanged(QtPrivate::IndexList
     current, QtPrivate::IndexList previous)': takes a type Python has no way
@@ -592,14 +592,14 @@ class QAbstractItemModelSourceAdapter(QObject):
     """
     Qt's 'QtPrivate::MetaAndDataEntries
     QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModelSourceAdapter.replicaCacheRequest' has no cute "
         "function yet. Qt's 'QtPrivate::MetaAndDataEntries "
         "QAbstractItemModelSourceAdapter::replicaCacheRequest(size_t size, "
-        "const QList<int> &roles)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QList<int> &roles)': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def replicaHeaderRequest(*__, **_) -> Never:

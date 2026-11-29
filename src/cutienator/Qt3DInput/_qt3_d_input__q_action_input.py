@@ -55,9 +55,9 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
   - Qt's 'QList<int> Qt3DInput::QActionInput::buttons() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DInput::QActionInput::setButtons(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QActionInputPrivate *Qt3DInput::QActionInput::d_func()
     const': takes in Python what 'QActionInputPrivate
     *Qt3DInput::QActionInput::d_func()' takes.
@@ -355,21 +355,21 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
   def buttonsChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QActionInput.buttonsChanged' has no cute function yet. "
         "Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const "
-        "QList<int> &buttons)': takes a type Python has no way to hand over "
+        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
   def setButtons(*__, **_) -> Never:
     """
     Qt's 'void Qt3DInput::QActionInput::setButtons(const QList<int>
-    &buttons)': takes a type Python has no way to hand over yet.
+    &buttons)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DInput.QActionInput.setButtons' has no cute function yet. Qt's "
         "'void Qt3DInput::QActionInput::setButtons(const QList<int> "
-        "&buttons)': takes a type Python has no way to hand over yet.")
+        "&buttons)': names 'QList<int>', which has no cute class yet.")

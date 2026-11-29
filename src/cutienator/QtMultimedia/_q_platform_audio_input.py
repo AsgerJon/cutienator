@@ -139,7 +139,7 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAudioDevice)
-  def setAudioDevice(self, a0: QAudioDevice) -> None:
+  def setAudioDevice(self, device: QAudioDevice) -> None:
     """
     Calls Qt's 'void QPlatformAudioInput::setAudioDevice(const QAudioDevice
     &a0)'.
@@ -150,7 +150,7 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QAudioDevice
+    device : QAudioDevice
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
     """
@@ -161,10 +161,10 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN19QPlatformAudioInput14setAudioDeviceERK12QAudioDev'
           'ice')
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(device))
 
   @overload(bool)
-  def setMuted(self, a0: bool) -> None:
+  def setMuted(self, muted: bool) -> None:
     """
     Calls Qt's 'void QPlatformAudioInput::setMuted(bool a0)'.
 
@@ -173,14 +173,14 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : bool
+    muted : bool
       Passed on as it is.
     """
     #  void QPlatformAudioInput::setMuted(bool a0)
     ritual = 'ritual_ZN19QPlatformAudioInput8setMutedEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QPlatformAudioInput8setMutedEb'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, muted)
 
   @overload(float)
   def setVolume(self, a0: float) -> None:

@@ -318,7 +318,7 @@ class SelectSignalDialog(QDialog):
     return QMetaObject._cuteAt(address)
 
   @overload(QModelIndex)
-  def methodFromIndex(self, a0: QModelIndex) -> Method:
+  def methodFromIndex(self, index: QModelIndex) -> Method:
     """
     Calls Qt's 'Method
     qdesigner_internal::SelectSignalDialog::methodFromIndex(const QModelIndex
@@ -330,7 +330,7 @@ class SelectSignalDialog(QDialog):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -346,7 +346,7 @@ class SelectSignalDialog(QDialog):
     address = self.uglySide.call(
         'ritual_ZNK18qdesigner_internal18SelectSignalDialog15methodFromInde'
         'xERK11QModelIndex',
-        self._valueOf(a0),
+        self._valueOf(index),
     )
     return qdesigner_internal.SelectSignalDialog.Method._cuteOwning(address)
 
@@ -403,7 +403,7 @@ class SelectSignalDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QModelIndex, QModelIndex)
-  def currentChanged(self, a0: QModelIndex, a1: QModelIndex) -> None:
+  def currentChanged(self, current: QModelIndex, a1: QModelIndex) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::SelectSignalDialog::currentChanged(const QModelIndex
@@ -415,7 +415,7 @@ class SelectSignalDialog(QDialog):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    current : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -428,11 +428,11 @@ class SelectSignalDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal18SelectSignalDialog14currentChangedE'
         'RK11QModelIndexS3_',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(current), self._valueOf(a1),
     )
 
   @overload(QModelIndex)
-  def activated(self, a0: QModelIndex) -> None:
+  def activated(self, index: QModelIndex) -> None:
     """
     Calls Qt's 'void qdesigner_internal::SelectSignalDialog::activated(const
     QModelIndex &a0)'.
@@ -443,7 +443,7 @@ class SelectSignalDialog(QDialog):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -452,7 +452,7 @@ class SelectSignalDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal18SelectSignalDialog9activatedERK11QM'
         'odelIndex',
-        self._valueOf(a0),
+        self._valueOf(index),
     )
 
   @staticmethod

@@ -89,7 +89,7 @@ class QMenuPrivate(QWidgetPrivate):
     gives a type Python has no way to take yet.
   - Qt's 'void QMenuPrivate::activateCausedStack(const
     QList<QPointer<QWidget>> &a0, QAction *a1, QAction::ActionEvent a2, bool
-    a3)': takes a type Python has no way to hand over yet.
+    a3)': names 'QList<QPointer<QWidget>>', which has no cute class yet.
   - Qt's 'void QMenuPrivate::drawScroller(QPainter *painter,
     ScrollerTearOffItem::Type type, const QRect &rect)': names the enum
     'QMenuPrivate::ScrollerTearOffItem::Type', whose class cannot be named
@@ -853,7 +853,7 @@ class QMenuPrivate(QWidgetPrivate):
 
   @overload(QAction)
   @overload(NoneType)
-  def actionRect(self, a0: Optional[QAction]) -> QRect:
+  def actionRect(self, act: Optional[QAction]) -> QRect:
     """
     Calls Qt's 'QRect QMenuPrivate::actionRect(QAction *a0) const'.
 
@@ -862,7 +862,7 @@ class QMenuPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -875,7 +875,7 @@ class QMenuPrivate(QWidgetPrivate):
     #  QRect QMenuPrivate::actionRect(QAction *a0) const
     address = self.uglySide.call(
         'ritual_ZNK12QMenuPrivate10actionRectEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(act),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
@@ -1144,7 +1144,7 @@ class QMenuPrivate(QWidgetPrivate):
 
   @overload(QAction)
   @overload(NoneType)
-  def setOverrideMenuAction(self, a0: Optional[QAction]) -> None:
+  def setOverrideMenuAction(self, a: Optional[QAction]) -> None:
     """
     Calls Qt's 'void QMenuPrivate::setOverrideMenuAction(QAction *a0)'.
 
@@ -1154,14 +1154,14 @@ class QMenuPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    a : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QMenuPrivate::setOverrideMenuAction(QAction *a0)
     self.uglySide.call(
         'ritual_ZN12QMenuPrivate21setOverrideMenuActionEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(a),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1500,13 +1500,14 @@ class QMenuPrivate(QWidgetPrivate):
     """
     Qt's 'void QMenuPrivate::activateCausedStack(const
     QList<QPointer<QWidget>> &a0, QAction *a1, QAction::ActionEvent a2, bool
-    a3)': takes a type Python has no way to hand over yet.
+    a3)': names 'QList<QPointer<QWidget>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMenuPrivate.activateCausedStack' has no cute function yet. Qt's "
         "'void QMenuPrivate::activateCausedStack(const "
         "QList<QPointer<QWidget>> &a0, QAction *a1, QAction::ActionEvent "
-        "a2, bool a3)': takes a type Python has no way to hand over yet.")
+        "a2, bool a3)': names 'QList<QPointer<QWidget>>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def calcCausedStack(*__, **_) -> Never:

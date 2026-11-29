@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtQuick import QQuickItem
 from . import QQuickHeaderViewBase
@@ -27,6 +27,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQuickHorizontalHeaderViewPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickHorizontalHeaderViewPrivate = WAIT['QQuickHorizontalHeaderViewPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,7 +53,7 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
   Every function of Qt's QQuickHorizontalHeaderView that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
   'movableColumns', 'setMovableColumns', 'movableColumnsChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +68,6 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
     takes.
   - Qt's 'QQuickHorizontalHeaderView::~QQuickHorizontalHeaderView()': the
     destructor: Python never removes a C++ QQuickHorizontalHeaderView.
-  - Qt's 'QQuickHorizontalHeaderView::QQuickHorizontalHeaderView(
-    QQuickHorizontalHeaderViewPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -143,6 +145,13 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickHorizontalHeaderView'
+
+  #  What C++ makes a QQuickHorizontalHeaderView of, unasked, where a
+  #  QQuickHorizontalHeaderView is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickHorizontalHeaderView is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickHorizontalHeaderView Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -257,6 +266,41 @@ class QQuickHorizontalHeaderView(QQuickHeaderViewBase):
     self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.call(
         'ritual_ZN26QQuickHorizontalHeaderViewC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickHorizontalHeaderViewPrivate, QQuickItem)
+  @overload(QQuickHorizontalHeaderViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickHorizontalHeaderViewPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickHorizontalHeaderView::QQuickHorizontalHeaderView(
+    QQuickHorizontalHeaderViewPrivate &dd, QQuickItem *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickhorizontalheaderview.html
+
+    Parameters
+    ----------
+
+    dd : QQuickHorizontalHeaderViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickHorizontalHeaderView::QQuickHorizontalHeaderView(
+    #      QQuickHorizontalHeaderViewPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickHorizontalHeaderView, lambda: Rituals.call(
+        'ritual_ZN26QQuickHorizontalHeaderViewC1ER33QQuickHorizontalHeaderV'
+        'iewPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

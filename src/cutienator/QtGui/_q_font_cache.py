@@ -22,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QTimerEvent
   from . import QFontDef, QFontEngine, QFontEngineData
@@ -52,18 +52,17 @@ class QFontCache(QObject):
   -----------
 
   Every function of Qt's QFontCache that has a ritual and that Python can
-  call so far, 12 names in all: 'instance', 'cleanup', 'id', 'clear',
-  'findEngineData', 'insertEngineData', 'findEngine', 'insertEngine',
-  'increaseCost', 'decreaseCost', 'timerEvent', 'decreaseCache'. It can be
-  made from Python, in 1 way; see '__init__'.
+  call so far, 13 names in all: 'instance', 'cleanup', 'id', 'clear',
+  'findEngineData', 'insertEngineData', 'findEngine',
+  'updateHitCountAndTimeStamp', 'insertEngine', 'increaseCost',
+  'decreaseCost', 'timerEvent', 'decreaseCache'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontCache::~QFontCache()': the destructor: Python never removes a
     C++ QFontCache.
-  - Qt's 'void QFontCache::updateHitCountAndTimeStamp(Engine &value)': takes
-    a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -78,9 +77,6 @@ class QFontCache(QObject):
   - Qt tells when it has removed the C++ QFontCache. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QFontCache that has no cute function yet,
-    'updateHitCountAndTimeStamp', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QFontCache, each a class in here as in C++.
@@ -137,6 +133,12 @@ class QFontCache(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QFontCache::Engine'
+
+    #  What C++ makes a QFontCache::Engine of, unasked, where a
+    #  QFontCache::Engine is taken: the one argument of each constructor Qt
+    #  does not declare 'explicit'. A call given one of these where a
+    #  QFontCache::Engine is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QFontEngine',)
 
     #  Qt's '~QFontCache::Engine()'. Naming it makes this a value class:
     #  Python owns every C++ QFontCache::Engine behind a cute one, and
@@ -644,6 +646,27 @@ class QFontCache(QObject):
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
+  @overload(Engine)
+  def updateHitCountAndTimeStamp(self, value: Engine) -> None:
+    """
+    Calls Qt's 'void QFontCache::updateHitCountAndTimeStamp(Engine &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontcache.html#updateHitCountAndTimeStamp
+
+    Parameters
+    ----------
+
+    value : Engine
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFontCache::updateHitCountAndTimeStamp(Engine &value)
+    self.uglySide.call(
+        'ritual_ZN10QFontCache26updateHitCountAndTimeStampERNS_6EngineE',
+        self._addressOf(value),
+    )
+
   @overload(Key, QFontEngine)
   @overload(Key, NoneType)
   @overload(Key, QFontEngine, bool)
@@ -742,14 +765,3 @@ class QFontCache(QObject):
     """
     #  void QFontCache::decreaseCache()
     self.uglySide.call('ritual_ZN10QFontCache13decreaseCacheEv')
-
-  @staticmethod
-  def updateHitCountAndTimeStamp(*__, **_) -> Never:
-    """
-    Qt's 'void QFontCache::updateHitCountAndTimeStamp(Engine &value)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFontCache.updateHitCountAndTimeStamp' has no cute function yet. "
-        "Qt's 'void QFontCache::updateHitCountAndTimeStamp(Engine &value)': "
-        "takes a type Python has no way to hand over yet.")

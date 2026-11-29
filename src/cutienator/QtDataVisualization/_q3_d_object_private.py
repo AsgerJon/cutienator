@@ -81,6 +81,12 @@ class Q3DObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DObjectPrivate'
 
+  #  What C++ makes a Q3DObjectPrivate of, unasked, where a Q3DObjectPrivate
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a Q3DObjectPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Q3DObject',)
+
   #  Qt's '~Q3DObjectPrivate()'. Naming it makes this a value class: Python
   #  owns every C++ Q3DObjectPrivate behind a cute one, and removes it by
   #  this ritual.

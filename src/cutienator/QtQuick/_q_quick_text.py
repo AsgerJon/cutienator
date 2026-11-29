@@ -37,6 +37,7 @@ else:
   QHoverEvent = WAIT['QHoverEvent']
   QMouseEvent = WAIT['QMouseEvent']
   QQuickTextLine = WAIT['QQuickTextLine']
+  QQuickTextPrivate = WAIT['QQuickTextPrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
   QUrl = WAIT['QUrl']
@@ -94,7 +95,7 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
   'updatePolish', 'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent',
   'invalidateFontCaches', 'q_updateLayout', 'triggerPreprocess',
   'loadResource', 'resourceRequestFinished', 'imageDownloadFinished',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,8 +106,6 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickText::~QQuickText()': the destructor: Python never removes a
     C++ QQuickText.
-  - Qt's 'QQuickText::QQuickText(QQuickTextPrivate &dd, QQuickItem *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickTextPrivate *QQuickText::d_func() const': takes in
     Python what 'QQuickTextPrivate *QQuickText::d_func()' takes.
 
@@ -297,6 +296,12 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
   __cast_rituals__ = {
       'QQuickTextInterface': 'ritual_cast_QQuickText_QQuickTextInterface',
   }
+
+  #  What C++ makes a QQuickText of, unasked, where a QQuickText is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickText is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickItem', 'QQuickTextPrivate',)
 
   #  A C++ QQuickText Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -875,7 +880,7 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setText(self, a0: str) -> None:
+  def setText(self, n: str) -> None:
     """
     Calls Qt's 'void QQuickText::setText(const QString &a0)'.
 
@@ -884,11 +889,11 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : str
+    n : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickText::setText(const QString &a0)
-    self.uglySide.call('ritual_ZN10QQuickText7setTextERK7QString', a0)
+    self.uglySide.call('ritual_ZN10QQuickText7setTextERK7QString', n)
 
   @overload(QFont)
   def setFont(self, font: QFont) -> None:
@@ -1075,7 +1080,7 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     )
 
   @overload(TextElideMode)
-  def setElideMode(self, a0: TextElideMode) -> None:
+  def setElideMode(self, mode: TextElideMode) -> None:
     """
     Calls Qt's 'void QQuickText::setElideMode(TextElideMode a0)'.
 
@@ -1084,12 +1089,13 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : TextElideMode
+    mode : TextElideMode
       Passed on as its number.
     """
     #  void QQuickText::setElideMode(TextElideMode a0)
     self.uglySide.call(
-        'ritual_ZN10QQuickText12setElideModeENS_13TextElideModeE', a0.value,
+        'ritual_ZN10QQuickText12setElideModeENS_13TextElideModeE',
+        mode.value,
     )
 
   @overload(float)
@@ -1109,7 +1115,7 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     self.uglySide.call('ritual_ZN10QQuickText13setLineHeightEd', lineHeight)
 
   @overload(LineHeightMode)
-  def setLineHeightMode(self, a0: LineHeightMode) -> None:
+  def setLineHeightMode(self, mode: LineHeightMode) -> None:
     """
     Calls Qt's 'void QQuickText::setLineHeightMode(LineHeightMode a0)'.
 
@@ -1118,13 +1124,13 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : LineHeightMode
+    mode : LineHeightMode
       Passed on as its number.
     """
     #  void QQuickText::setLineHeightMode(LineHeightMode a0)
     self.uglySide.call(
         'ritual_ZN10QQuickText17setLineHeightModeENS_14LineHeightModeE',
-        a0.value,
+        mode.value,
     )
 
   @overload(QUrl)
@@ -1349,6 +1355,37 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     #  QQuickText::QQuickText(QQuickItem *parent)
     self._noteCreation(QQuickText, lambda: Rituals.call(
         'ritual_ZN10QQuickTextC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickTextPrivate)
+  @overload(QQuickTextPrivate, QQuickItem)
+  @overload(QQuickTextPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTextPrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickText::QQuickText(QQuickTextPrivate
+    &dd, QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktext.html#QQuickText
+
+    Parameters
+    ----------
+
+    dd : QQuickTextPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickText::QQuickText(QQuickTextPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickText, lambda: Rituals.call(
+        'ritual_ZN10QQuickTextC1ER17QQuickTextPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2055,8 +2092,8 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickText::updatePaintNode(QSGNode *a0,
@@ -2067,11 +2104,11 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2092,7 +2129,7 @@ class QQuickText(QQuickImplicitSizeItem, QQuickTextInterface):
           'ritual_own_ZN10QQuickText15updatePaintNodeEP7QSGNodePN10QQuickIt'
           'em19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

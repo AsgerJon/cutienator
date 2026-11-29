@@ -192,7 +192,7 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, c: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int QQuickWebEngineViewAccessible::indexOfChild(const
     QAccessibleInterface *a0) const'.
@@ -203,7 +203,7 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    c : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -217,11 +217,11 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
           'ritual_own_ZNK29QQuickWebEngineViewAccessible12indexOfChildEPK20'
           'QAccessibleInterface')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QAccessibleInterface'),
+        ritual, self._addressOf(c, 'QAccessibleInterface'),
     )
 
   @overload(QAccessible.Text)
-  def text(self, a0: QAccessible.Text) -> str:
+  def text(self, Text: QAccessible.Text) -> str:
     """
     Calls Qt's 'QString QQuickWebEngineViewAccessible::text(QAccessible::Text
     a0) const'.
@@ -232,7 +232,7 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
     Parameters
     ----------
 
-    a0 : QAccessible.Text
+    Text : QAccessible.Text
       Passed on as its number.
 
     Returns
@@ -250,7 +250,7 @@ class QQuickWebEngineViewAccessible(QAccessibleObject):
       ritual = (
           'ritual_own_ZNK29QQuickWebEngineViewAccessible4textEN11QAccessibl'
           'e4TextE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, Text.value)
 
   def role(self) -> QAccessible.Role:
     """

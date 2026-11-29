@@ -12,6 +12,7 @@ QToolBarAreaLayout binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,14 +22,15 @@ from ..occult import Rituals
 from ..QtCore import QInternal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QDataStream, QRect, QSize
   from . import QLayoutItem, QMainWindow, QStyleOptionToolBar, QToolBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QLayoutItem = WAIT['QLayoutItem']
   QMainWindow = WAIT['QMainWindow']
   QRect = WAIT['QRect']
@@ -54,19 +56,16 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QToolBarAreaLayout that has a ritual and that Python
-  can call so far, 16 names in all: 'minimumSize', 'rectHint', 'sizeHint',
-  'deleteAllLayoutItems', 'insertToolBar', 'removeToolBar', 'addToolBar',
-  'insertToolBarBreak', 'removeToolBarBreak', 'addToolBarBreak',
-  'insertItem', 'toolBarBreak', 'getStyleOptionInfo', 'remove', 'clear',
-  'isEmpty'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 19 names in all: 'minimumSize', 'rectHint', 'sizeHint',
+  'itemAt', 'takeAt', 'deleteAllLayoutItems', 'insertToolBar',
+  'removeToolBar', 'addToolBar', 'insertToolBarBreak', 'removeToolBarBreak',
+  'addToolBarBreak', 'insertItem', 'toolBarBreak', 'getStyleOptionInfo',
+  'remove', 'clear', 'saveState', 'isEmpty'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QLayoutItem *QToolBarAreaLayout::itemAt(int *x, int index) const':
-    takes a number to change where it is.
-  - Qt's 'QLayoutItem *QToolBarAreaLayout::takeAt(int *x, int index)': takes
-    a number to change where it is.
   - Qt's 'std::optional<QInternal::DockPosition>
     QToolBarAreaLayout::findToolBar(const QToolBar *toolBar) const': gives a
     type Python has no way to take yet.
@@ -77,20 +76,18 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<int> QToolBarAreaLayout::currentGapIndex() const': gives a
     type Python has no way to take yet.
   - Qt's 'bool QToolBarAreaLayout::insertGap(const QList<int> &path,
-    QLayoutItem *item)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QToolBarAreaLayout::remove(const QList<int> &path)': takes a
-    type Python has no way to hand over yet.
+    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
+  - Qt's 'void QToolBarAreaLayout::remove(const QList<int> &path)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int>
-    &path)': takes a type Python has no way to hand over yet.
+    &path)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) const':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
   - Qt's 'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path,
-    QToolBarAreaLayout *other)': takes a type Python has no way to hand over
+    QToolBarAreaLayout *other)': names 'QList<int>', which has no cute class
     yet.
-  - Qt's 'void QToolBarAreaLayout::saveState(QDataStream &stream) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QToolBarAreaLayout::~QToolBarAreaLayout()': the destructor: Python
     removes its C++ QToolBarAreaLayout by it, and has no other use for it.
 
@@ -115,9 +112,9 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     for Python, in a new cute QToolBarAreaLayout.
   - Each name of Qt's QToolBarAreaLayout that has no cute function yet,
     'apply', 'currentGapIndex', 'findToolBar', 'fitLayout', 'gapIndex',
-    'indexOf', 'insertGap', 'item', 'itemAt', 'itemRect', 'moveToolBar',
-    'plug', 'restoreState', 'saveState', 'takeAt', 'unplug', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'indexOf', 'insertGap', 'item', 'itemRect', 'moveToolBar', 'plug',
+    'restoreState', 'unplug', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +128,12 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QToolBarAreaLayout'
+
+  #  What C++ makes a QToolBarAreaLayout of, unasked, where a
+  #  QToolBarAreaLayout is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QToolBarAreaLayout is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMainWindow',)
 
   #  Qt's '~QToolBarAreaLayout()'. Naming it makes this a value class: Python
   #  owns every C++ QToolBarAreaLayout behind a cute one, and removes it by
@@ -232,6 +235,37 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
+  @overload(int)
+  def itemAt(self, index: int) -> Tuple[Optional[QLayoutItem], int]:
+    """
+    Calls Qt's 'QLayoutItem *QToolBarAreaLayout::itemAt(int *x, int index)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#itemAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QLayoutItem], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'x'.
+    """
+    #  QLayoutItem *QToolBarAreaLayout::itemAt(int *x, int index) const
+    x = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout6itemAtEPii',
+        ctypes.addressof(x), index,
+    )
+    from . import QLayoutItem
+    given = QLayoutItem._cuteAt(address)
+    return given, x.value
+
   @overload(QToolBar)
   @overload(NoneType)
   def toolBarBreak(self, toolBar: Optional[QToolBar]) -> bool:
@@ -323,6 +357,36 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def takeAt(self, index: int) -> Tuple[Optional[QLayoutItem], int]:
+    """
+    Calls Qt's 'QLayoutItem *QToolBarAreaLayout::takeAt(int *x, int index)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#takeAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QLayoutItem], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'x'.
+    """
+    #  QLayoutItem *QToolBarAreaLayout::takeAt(int *x, int index)
+    x = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN18QToolBarAreaLayout6takeAtEPii',
+        ctypes.addressof(x), index,
+    )
+    from . import QLayoutItem
+    given = QLayoutItem._cuteAt(address)
+    return given, x.value
 
   def deleteAllLayoutItems(self) -> None:
     """
@@ -640,6 +704,27 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     #  void QToolBarAreaLayout::clear()
     self.uglySide.call('ritual_ZN18QToolBarAreaLayout5clearEv')
 
+  @overload(QDataStream)
+  def saveState(self, stream: QDataStream) -> None:
+    """
+    Calls Qt's 'void QToolBarAreaLayout::saveState(QDataStream &stream)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtoolbararealayout.html#saveState
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QToolBarAreaLayout::saveState(QDataStream &stream) const
+    self.uglySide.call(
+        'ritual_ZNK18QToolBarAreaLayout9saveStateER11QDataStream',
+        self._addressOf(stream),
+    )
+
   @staticmethod
   def apply(*__, **_) -> Never:
     """
@@ -719,46 +804,35 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   def insertGap(*__, **_) -> Never:
     """
     Qt's 'bool QToolBarAreaLayout::insertGap(const QList<int> &path,
-    QLayoutItem *item)': takes a type Python has no way to hand over yet.
+    QLayoutItem *item)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayout.insertGap' has no cute function yet. Qt's "
         "'bool QToolBarAreaLayout::insertGap(const QList<int> &path, "
-        "QLayoutItem *item)': takes a type Python has no way to hand over "
+        "QLayoutItem *item)': names 'QList<int>', which has no cute class "
         "yet.")
 
   @staticmethod
   def item(*__, **_) -> Never:
     """
     Qt's 'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int>
-    &path)': takes a type Python has no way to hand over yet.
+    &path)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayout.item' has no cute function yet. Qt's "
         "'QToolBarAreaLayoutItem *QToolBarAreaLayout::item(const QList<int> "
-        "&path)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def itemAt(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QToolBarAreaLayout::itemAt(int *x, int index) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.itemAt' has no cute function yet. Qt's "
-        "'QLayoutItem *QToolBarAreaLayout::itemAt(int *x, int index) "
-        "const': takes a number to change where it is.")
+        "&path)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:
     """
     Qt's 'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) const':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayout.itemRect' has no cute function yet. Qt's "
         "'QRect QToolBarAreaLayout::itemRect(const QList<int> &path) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def moveToolBar(*__, **_) -> Never:
@@ -778,12 +852,12 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
   def plug(*__, **_) -> Never:
     """
     Qt's 'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayout.plug' has no cute function yet. Qt's "
         "'QLayoutItem *QToolBarAreaLayout::plug(const QList<int> &path)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def restoreState(*__, **_) -> Never:
@@ -804,36 +878,14 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
         "'QMainWindowLayoutState::StateMarkers'?.")
 
   @staticmethod
-  def saveState(*__, **_) -> Never:
-    """
-    Qt's 'void QToolBarAreaLayout::saveState(QDataStream &stream) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.saveState' has no cute function yet. Qt's "
-        "'void QToolBarAreaLayout::saveState(QDataStream &stream) const': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def takeAt(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QToolBarAreaLayout::takeAt(int *x, int index)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QToolBarAreaLayout.takeAt' has no cute function yet. Qt's "
-        "'QLayoutItem *QToolBarAreaLayout::takeAt(int *x, int index)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
   def unplug(*__, **_) -> Never:
     """
     Qt's 'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path,
-    QToolBarAreaLayout *other)': takes a type Python has no way to hand over
+    QToolBarAreaLayout *other)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QToolBarAreaLayout.unplug' has no cute function yet. Qt's "
         "'QLayoutItem *QToolBarAreaLayout::unplug(const QList<int> &path, "
-        "QToolBarAreaLayout *other)': takes a type Python has no way to "
-        "hand over yet.")
+        "QToolBarAreaLayout *other)': names 'QList<int>', which has no cute "
+        "class yet.")

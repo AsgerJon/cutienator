@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -20,12 +21,13 @@ from . import QIcon
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QRect, QSize
+  from ..QtCore import QDataStream, QRect, QSize
   from . import QPainter, QPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QPainter = WAIT['QPainter']
   QPixmap = WAIT['QPixmap']
   QRect = WAIT['QRect']
@@ -45,23 +47,18 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QIconEngine that has a ritual and that Python can
-  call so far, 11 names in all: 'paint', 'actualSize', 'pixmap', 'addPixmap',
-  'addFile', 'key', 'clone', 'availableSizes', 'iconName', 'isNull',
-  'scaledPixmap'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 13 names in all: 'paint', 'actualSize', 'pixmap', 'addPixmap',
+  'addFile', 'key', 'clone', 'read', 'write', 'availableSizes', 'iconName',
+  'isNull', 'scaledPixmap'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QIconEngine::~QIconEngine()': the destructor: Python never removes
     a C++ QIconEngine.
-  - Qt's 'bool QIconEngine::read(QDataStream &in)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'bool QIconEngine::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QIconEngine::virtual_hook(int id, void *data)': names 'void',
     which has no cute class yet.
-  - Qt's 'QIconEngine::QIconEngine(const QIconEngine &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -79,9 +76,9 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QIconEngine.
-  - Each name of Qt's QIconEngine that has no cute function yet, 'read',
-    'virtual_hook', 'write', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QIconEngine that has no cute function yet,
+    'virtual_hook', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QIconEngine, each a class in here as in C++,
@@ -374,6 +371,25 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QIconEngine5cloneEv')
     return QIconEngine._cuteAt(address)
 
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QIconEngine::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QIconEngine::write(QDataStream &out) const
+    return self.uglySide.call(
+        'ritual_ZNK11QIconEngine5writeER11QDataStream', self._addressOf(out),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +417,26 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     #  QIconEngine::QIconEngine()
     self._noteCreation(QIconEngine, lambda: Rituals.call(
         'ritual_ZN11QIconEngineC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIconEngine) -> None:
+    """
+    Notes what was given, for Qt's 'QIconEngine::QIconEngine(const
+    QIconEngine &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#QIconEngine
+
+    Parameters
+    ----------
+
+    other : QIconEngine
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QIconEngine::QIconEngine(const QIconEngine &other)
+    self._noteCreation(QIconEngine, lambda: Rituals.call(
+        'ritual_ZN11QIconEngineC1ERKS_', self._addressOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,6 +670,25 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
         ritual, fileName, self._valueOf(size), mode.value, state.value,
     )
 
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> bool:
+    """
+    Calls Qt's 'bool QIconEngine::read(QDataStream &in)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconengine.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QIconEngine::read(QDataStream &in)
+    return self.uglySide.call(
+        'ritual_ZN11QIconEngine4readER11QDataStream', self._addressOf(in_),
+    )
+
   @overload()
   @overload(QIcon.Mode)
   @overload(QIcon.Mode, QIcon.State)
@@ -755,17 +810,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     return QPixmap._cuteOwning(address)
 
   @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'bool QIconEngine::read(QDataStream &in)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QIconEngine.read' has no cute function yet. Qt's 'bool "
-        "QIconEngine::read(QDataStream &in)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
   def virtual_hook(*__, **_) -> Never:
     """
     Qt's 'void QIconEngine::virtual_hook(int id, void *data)': names 'void',
@@ -775,14 +819,3 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
         "'QIconEngine.virtual_hook' has no cute function yet. Qt's 'void "
         "QIconEngine::virtual_hook(int id, void *data)': names 'void', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'bool QIconEngine::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QIconEngine.write' has no cute function yet. Qt's 'bool "
-        "QIconEngine::write(QDataStream &out) const': takes a type Python "
-        "has no way to hand over yet.")

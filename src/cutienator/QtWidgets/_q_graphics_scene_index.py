@@ -580,7 +580,7 @@ class QGraphicsSceneIndex(QObject):
   @overload(QRectF, Qt.SortOrder)
   def estimateTopLevelItems(
       self,
-      a0: QRectF,
+      rect: QRectF,
       order: Qt.SortOrder,
   ) -> QList[QGraphicsItem]:
     """
@@ -594,7 +594,7 @@ class QGraphicsSceneIndex(QObject):
     Parameters
     ----------
 
-    a0 : QRectF
+    rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
 
@@ -613,7 +613,7 @@ class QGraphicsSceneIndex(QObject):
     address = self.uglySide.call(
         'ritual_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QRectFN2'
         'Qt9SortOrderE',
-        self._valueOf(a0), order.value,
+        self._valueOf(rect), order.value,
     )
     return QList[QGraphicsItem]._cuteOwning(address)
 

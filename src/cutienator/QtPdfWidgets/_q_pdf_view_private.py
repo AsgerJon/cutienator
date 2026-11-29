@@ -206,6 +206,12 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfViewPrivate'
 
+  #  What C++ makes a QPdfViewPrivate of, unasked, where a QPdfViewPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPdfViewPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPdfView',)
+
   #  Fallback Variables
 
   #  Private Variables

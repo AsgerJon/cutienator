@@ -58,8 +58,8 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     Python removes its C++ QOpcUaAttributeOperand by it, and has no other use
     for it.
   - Qt's 'QList<QOpcUaRelativePathElement>
-    &QOpcUaAttributeOperand::browsePathRef()': gives a type Python has no way
-    to take yet.
+    &QOpcUaAttributeOperand::browsePathRef()': gives
+    'QList<QOpcUaRelativePathElement>', which has no cute class yet.
 
   What to expect
   --------------
@@ -406,7 +406,7 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaAttributeOperand) -> None:
+  def __init__(self, rhs: QOpcUaAttributeOperand) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaAttributeOperand::QOpcUaAttributeOperand(const
@@ -418,14 +418,14 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaAttributeOperand
+    rhs : QOpcUaAttributeOperand
       Passed on as a value: Qt reads the C++ QOpcUaAttributeOperand, which
       stays Python's own.
     """
     #  QOpcUaAttributeOperand::QOpcUaAttributeOperand(const
     #      QOpcUaAttributeOperand &a0)
     self._noteCreation(QOpcUaAttributeOperand, lambda: Rituals.call(
-        'ritual_ZN22QOpcUaAttributeOperandC1ERKS_', self._valueOf(a0),
+        'ritual_ZN22QOpcUaAttributeOperandC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,11 +452,11 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
   def browsePathRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUaRelativePathElement>
-    &QOpcUaAttributeOperand::browsePathRef()': gives a type Python has no way
-    to take yet.
+    &QOpcUaAttributeOperand::browsePathRef()': gives
+    'QList<QOpcUaRelativePathElement>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaAttributeOperand.browsePathRef' has no cute function yet. "
         "Qt's 'QList<QOpcUaRelativePathElement> "
-        "&QOpcUaAttributeOperand::browsePathRef()': gives a type Python has "
-        "no way to take yet.")
+        "&QOpcUaAttributeOperand::browsePathRef()': gives "
+        "'QList<QOpcUaRelativePathElement>', which has no cute class yet.")

@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAction = WAIT['QAction']
+  QActionGroupPrivate = WAIT['QActionGroupPrivate']
   QIcon = WAIT['QIcon']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +51,7 @@ class QActionGroup(QObject):
   'isVisible', 'exclusionPolicy', 'setEnabled', 'setDisabled', 'setVisible',
   'setExclusive', 'setExclusionPolicy', 'triggered', 'hovered',
   '_q_actionTriggered', '_q_actionHovered', '_q_actionChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +64,6 @@ class QActionGroup(QObject):
     Python what 'QActionGroupPrivate *QActionGroup::d_func()' takes.
   - Qt's 'QActionGroup::~QActionGroup()': the destructor: Python never
     removes a C++ QActionGroup.
-  - Qt's 'QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -277,7 +276,7 @@ class QActionGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, b: bool) -> None:
     """
     Calls Qt's 'void QActionGroup::setEnabled(bool a0)'.
 
@@ -286,11 +285,11 @@ class QActionGroup(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QActionGroup::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN12QActionGroup10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN12QActionGroup10setEnabledEb', b)
 
   @overload(bool)
   def setDisabled(self, b: bool) -> None:
@@ -309,7 +308,7 @@ class QActionGroup(QObject):
     self.uglySide.call('ritual_ZN12QActionGroup11setDisabledEb', b)
 
   @overload(bool)
-  def setVisible(self, a0: bool) -> None:
+  def setVisible(self, b: bool) -> None:
     """
     Calls Qt's 'void QActionGroup::setVisible(bool a0)'.
 
@@ -318,14 +317,14 @@ class QActionGroup(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QActionGroup::setVisible(bool a0)
-    self.uglySide.call('ritual_ZN12QActionGroup10setVisibleEb', a0)
+    self.uglySide.call('ritual_ZN12QActionGroup10setVisibleEb', b)
 
   @overload(bool)
-  def setExclusive(self, a0: bool) -> None:
+  def setExclusive(self, b: bool) -> None:
     """
     Calls Qt's 'void QActionGroup::setExclusive(bool a0)'.
 
@@ -334,11 +333,11 @@ class QActionGroup(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QActionGroup::setExclusive(bool a0)
-    self.uglySide.call('ritual_ZN12QActionGroup12setExclusiveEb', a0)
+    self.uglySide.call('ritual_ZN12QActionGroup12setExclusiveEb', b)
 
   @overload(ExclusionPolicy)
   def setExclusionPolicy(self, policy: ExclusionPolicy) -> None:
@@ -393,6 +392,37 @@ class QActionGroup(QObject):
     self._noteCreation(QActionGroup, lambda: Rituals.call(
         'ritual_ZN12QActionGroupC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QActionGroupPrivate, QObject)
+  @overload(QActionGroupPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QActionGroupPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qactiongroup.html#QActionGroup
+
+    Parameters
+    ----------
+
+    dd : QActionGroupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)
+    self._noteCreation(QActionGroup, lambda: Rituals.call(
+        'ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

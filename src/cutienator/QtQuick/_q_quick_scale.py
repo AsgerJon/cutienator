@@ -144,6 +144,12 @@ class QQuickScale(QQuickTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScale'
 
+  #  What C++ makes a QQuickScale of, unasked, where a QQuickScale is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickScale is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -243,7 +249,7 @@ class QQuickScale(QQuickTransform):
     )
 
   @overload(float)
-  def setXScale(self, a0: float) -> None:
+  def setXScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QQuickScale::setXScale(qreal a0)'.
 
@@ -252,14 +258,14 @@ class QQuickScale(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QQuickScale::setXScale(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickScale9setXScaleEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickScale9setXScaleEd', scale)
 
   @overload(float)
-  def setYScale(self, a0: float) -> None:
+  def setYScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QQuickScale::setYScale(qreal a0)'.
 
@@ -268,14 +274,14 @@ class QQuickScale(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QQuickScale::setYScale(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickScale9setYScaleEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickScale9setYScaleEd', scale)
 
   @overload(float)
-  def setZScale(self, a0: float) -> None:
+  def setZScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QQuickScale::setZScale(qreal a0)'.
 
@@ -284,11 +290,11 @@ class QQuickScale(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QQuickScale::setZScale(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickScale9setZScaleEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickScale9setZScaleEd', scale)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

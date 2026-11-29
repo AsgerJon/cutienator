@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtQuick import QQuickItem
 from . import QQuickAbstractButton
@@ -27,6 +27,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QFont
   from . import QQuickButtonPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickButtonPrivate = WAIT['QQuickButtonPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +52,7 @@ class QQuickButton(QQuickAbstractButton):
   Every function of Qt's QQuickButton that has a ritual and that Python can
   call so far, 10 names in all: 'metaObject', 'tr', 'isHighlighted',
   'setHighlighted', 'isFlat', 'setFlat', 'highlightedChanged', 'flatChanged',
-  'defaultFont', 'd_func'. It can be made from Python, in 1 way; see
+  'defaultFont', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,8 +62,6 @@ class QQuickButton(QQuickAbstractButton):
     inner workings.
   - Qt's 'int QQuickButton::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickButton::QQuickButton(QQuickButtonPrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickButtonPrivate *QQuickButton::d_func() const': takes in
     Python what 'QQuickButtonPrivate *QQuickButton::d_func()' takes.
 
@@ -276,6 +279,38 @@ class QQuickButton(QQuickAbstractButton):
     #  QQuickButton::QQuickButton(QQuickItem *parent)
     self._noteCreation(QQuickButton, lambda: Rituals.call(
         'ritual_ZN12QQuickButtonC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickButtonPrivate, QQuickItem)
+  @overload(QQuickButtonPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickButtonPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickButton::QQuickButton(QQuickButtonPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickbutton.html#QQuickButton
+
+    Parameters
+    ----------
+
+    dd : QQuickButtonPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickButton::QQuickButton(QQuickButtonPrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickButton, lambda: Rituals.call(
+        'ritual_ZN12QQuickButtonC1ER19QQuickButtonPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

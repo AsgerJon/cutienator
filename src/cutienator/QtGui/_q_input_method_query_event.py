@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -39,14 +40,11 @@ class QInputMethodQueryEvent(QEvent):
 
   Every function of Qt's QInputMethodQueryEvent that has a ritual and that
   Python can call so far, 4 names in all: 'clone', 'queries', 'setValue',
-  'value'. It can be made from Python, in 1 way; see '__init__'.
+  'value'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QInputMethodQueryEvent::QInputMethodQueryEvent(const
-    QInputMethodQueryEvent &a0)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QInputMethodQueryEvent &QInputMethodQueryEvent::operator=(const
     QInputMethodQueryEvent &other)': assignment: Python binds a name and has
     no operator for it.
@@ -211,6 +209,29 @@ class QInputMethodQueryEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, queries: QInputMethodQueryEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputMethodQueryEvent::QInputMethodQueryEvent(const
+    QInputMethodQueryEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputmethodqueryevent.html#QInputMethodQueryEvent
+
+    Parameters
+    ----------
+
+    queries : QInputMethodQueryEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QInputMethodQueryEvent::QInputMethodQueryEvent(const
+    #      QInputMethodQueryEvent &a0)
+    self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.call(
+        'ritual_ZN22QInputMethodQueryEventC1ERKS_', self._addressOf(queries),
+    ))
 
   @overload(Qt.InputMethodQueries)
   def __init__(self, queries: Qt.InputMethodQueries) -> None:

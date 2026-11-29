@@ -286,7 +286,7 @@ class QGestureEvent(QEvent):
 
   @overload(QGesture, bool)
   @overload(NoneType, bool)
-  def setAccepted(self, a0: Optional[QGesture], a1: bool) -> None:
+  def setAccepted(self, a0: Optional[QGesture], value: bool) -> None:
     """
     Calls Qt's 'void QGestureEvent::setAccepted(QGesture *a0, bool a1)'.
 
@@ -299,17 +299,17 @@ class QGestureEvent(QEvent):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : bool
+    value : bool
       Passed on as it is.
     """
     #  void QGestureEvent::setAccepted(QGesture *a0, bool a1)
     self.uglySide.call(
         'ritual_ZN13QGestureEvent11setAcceptedEP8QGestureb',
-        self._addressOf(a0), a1,
+        self._addressOf(a0), value,
     )
 
   @overload(Qt.GestureType, bool)
-  def setAccepted(self, a0: Qt.GestureType, a1: bool) -> None:
+  def setAccepted(self, a0: Qt.GestureType, value: bool) -> None:
     """
     Calls Qt's 'void QGestureEvent::setAccepted(Qt::GestureType a0, bool
     a1)'.
@@ -322,13 +322,13 @@ class QGestureEvent(QEvent):
     a0 : Qt.GestureType
       Passed on as its number.
 
-    a1 : bool
+    value : bool
       Passed on as it is.
     """
     #  void QGestureEvent::setAccepted(Qt::GestureType a0, bool a1)
     self.uglySide.call(
         'ritual_ZN13QGestureEvent11setAcceptedEN2Qt11GestureTypeEb',
-        a0.value, a1,
+        a0.value, value,
     )
 
   @overload(QWidget)

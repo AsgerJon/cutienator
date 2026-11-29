@@ -134,6 +134,12 @@ class QQuickScaleGrid(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScaleGrid'
 
+  #  What C++ makes a QQuickScaleGrid of, unasked, where a QQuickScaleGrid is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickScaleGrid is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -214,7 +220,7 @@ class QQuickScaleGrid(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setLeft(self, a0: int) -> None:
+  def setLeft(self, pos: int) -> None:
     """
     Calls Qt's 'void QQuickScaleGrid::setLeft(int a0)'.
 
@@ -223,14 +229,14 @@ class QQuickScaleGrid(QObject):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  void QQuickScaleGrid::setLeft(int a0)
-    self.uglySide.call('ritual_ZN15QQuickScaleGrid7setLeftEi', a0)
+    self.uglySide.call('ritual_ZN15QQuickScaleGrid7setLeftEi', pos)
 
   @overload(int)
-  def setTop(self, a0: int) -> None:
+  def setTop(self, pos: int) -> None:
     """
     Calls Qt's 'void QQuickScaleGrid::setTop(int a0)'.
 
@@ -239,14 +245,14 @@ class QQuickScaleGrid(QObject):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  void QQuickScaleGrid::setTop(int a0)
-    self.uglySide.call('ritual_ZN15QQuickScaleGrid6setTopEi', a0)
+    self.uglySide.call('ritual_ZN15QQuickScaleGrid6setTopEi', pos)
 
   @overload(int)
-  def setRight(self, a0: int) -> None:
+  def setRight(self, pos: int) -> None:
     """
     Calls Qt's 'void QQuickScaleGrid::setRight(int a0)'.
 
@@ -255,14 +261,14 @@ class QQuickScaleGrid(QObject):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  void QQuickScaleGrid::setRight(int a0)
-    self.uglySide.call('ritual_ZN15QQuickScaleGrid8setRightEi', a0)
+    self.uglySide.call('ritual_ZN15QQuickScaleGrid8setRightEi', pos)
 
   @overload(int)
-  def setBottom(self, a0: int) -> None:
+  def setBottom(self, pos: int) -> None:
     """
     Calls Qt's 'void QQuickScaleGrid::setBottom(int a0)'.
 
@@ -271,11 +277,11 @@ class QQuickScaleGrid(QObject):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
     """
     #  void QQuickScaleGrid::setBottom(int a0)
-    self.uglySide.call('ritual_ZN15QQuickScaleGrid9setBottomEi', a0)
+    self.uglySide.call('ritual_ZN15QQuickScaleGrid9setBottomEi', pos)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,6 +13,7 @@ qdesigner_internal::SignalSlotDialog binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,6 +23,7 @@ from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 from ..QtWidgets import QDialog, QWidget
+from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,9 +57,10 @@ class SignalSlotDialog(QDialog):
   -----------
 
   Every function of Qt's qdesigner_internal::SignalSlotDialog that has a
-  ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'editMetaDataBase', 'editPromotedClass', 'fakeMethodsToMetaDataBase'. It
-  can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'showDialog', 'editMetaDataBase', 'editPromotedClass',
+  'fakeMethodsToMetaDataBase', 'slotCheckSignature'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,22 +73,16 @@ class SignalSlotDialog(QDialog):
   - Qt's 'qdesigner_internal::SignalSlotDialog::~SignalSlotDialog()': the
     destructor: Python never removes a C++
     qdesigner_internal::SignalSlotDialog.
-  - Qt's 'DialogCode
-    qdesigner_internal::SignalSlotDialog::showDialog(SignalSlotDialogData
-    &slotData, SignalSlotDialogData &signalData)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void
     qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': takes a type Python has no way to hand over
+    QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
   - Qt's 'void
     qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberSheet(
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': takes a type Python has no way to hand over
+    QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
-  - Qt's 'void qdesigner_internal::SignalSlotDialog::slotCheckSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -109,8 +106,8 @@ class SignalSlotDialog(QDialog):
     reaches C++.
   - Each name of Qt's qdesigner_internal::SignalSlotDialog that has no cute
     function yet, 'existingMethodsFromMemberSheet',
-    'fakeMethodsFromMetaDataBase', 'showDialog', 'slotCheckSignature', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'fakeMethodsFromMetaDataBase', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::SignalSlotDialog, each a
@@ -599,13 +596,89 @@ class SignalSlotDialog(QDialog):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(
+      WAIT['qdesigner_internal.SignalSlotDialogData'],
+      WAIT['qdesigner_internal.SignalSlotDialogData'],
+  )
+  def showDialog(
+      self,
+      slotData: qdesigner_internal.SignalSlotDialogData,
+      signalData: qdesigner_internal.SignalSlotDialogData,
+  ) -> QDialog.DialogCode:
+    """
+    Calls Qt's 'DialogCode
+    qdesigner_internal::SignalSlotDialog::showDialog(SignalSlotDialogData
+    &slotData, SignalSlotDialogData &signalData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signalslotdialog.html
+
+    Parameters
+    ----------
+
+    slotData : qdesigner_internal.SignalSlotDialogData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    signalData : qdesigner_internal.SignalSlotDialogData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QDialog.DialogCode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QDialog.DialogCode(number)' gives.
+    """
+    #  DialogCode qdesigner_internal::SignalSlotDialog::showDialog(
+    #      SignalSlotDialogData &slotData, SignalSlotDialogData &signalData)
+    return QDialog.DialogCode(self.uglySide.call(
+        'ritual_ZN18qdesigner_internal16SignalSlotDialog10showDialogERNS_20'
+        'SignalSlotDialogDataES2_',
+        self._addressOf(slotData), self._addressOf(signalData),
+    ))
+
+  @overload(str)
+  def slotCheckSignature(self, signature: str) -> bool:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::SignalSlotDialog::slotCheckSignature(const QString
+    &signature, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signalslotdialog.html
+
+    Parameters
+    ----------
+
+    signature : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void qdesigner_internal::SignalSlotDialog::slotCheckSignature(const
+    #      QString &signature, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal16SignalSlotDialog18slotCheckSignatur'
+        'eERK7QStringPb',
+        signature, ctypes.addressof(ok),
+    )
+    return ok.value
+
   @staticmethod
   def existingMethodsFromMemberSheet(*__, **_) -> Never:
     """
     Qt's 'void
     qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberSheet(
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': takes a type Python has no way to hand over
+    QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -613,8 +686,8 @@ class SignalSlotDialog(QDialog):
         "' has no cute function yet. Qt's 'void "
         "qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberShee"
         "t(QDesignerFormEditorInterface *core, QObject *o, QStringList "
-        "&slotList, QStringList &signalList)': takes a type Python has no "
-        "way to hand over yet.")
+        "&slotList, QStringList &signalList)': names 'QStringList', which "
+        "has no cute class yet.")
 
   @staticmethod
   def fakeMethodsFromMetaDataBase(*__, **_) -> Never:
@@ -622,7 +695,7 @@ class SignalSlotDialog(QDialog):
     Qt's 'void
     qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': takes a type Python has no way to hand over
+    QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
     """
     raise NotImplementedError(
@@ -630,33 +703,5 @@ class SignalSlotDialog(QDialog):
         "has no cute function yet. Qt's 'void "
         "qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(Q"
         "DesignerFormEditorInterface *core, QObject *o, QStringList "
-        "&slotList, QStringList &signalList)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def showDialog(*__, **_) -> Never:
-    """
-    Qt's 'DialogCode
-    qdesigner_internal::SignalSlotDialog::showDialog(SignalSlotDialogData
-    &slotData, SignalSlotDialogData &signalData)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignalSlotDialog.showDialog' has no cute "
-        "function yet. Qt's 'DialogCode "
-        "qdesigner_internal::SignalSlotDialog::showDialog(SignalSlotDialogDa"
-        "ta &slotData, SignalSlotDialogData &signalData)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def slotCheckSignature(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::SignalSlotDialog::slotCheckSignature(const
-    QString &signature, bool *ok)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignalSlotDialog.slotCheckSignature' has no "
-        "cute function yet. Qt's 'void "
-        "qdesigner_internal::SignalSlotDialog::slotCheckSignature(const "
-        "QString &signature, bool *ok)': takes a number to change where it "
-        "is.")
+        "&slotList, QStringList &signalList)': names 'QStringList', which "
+        "has no cute class yet.")

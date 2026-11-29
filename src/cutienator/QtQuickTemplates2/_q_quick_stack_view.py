@@ -1470,8 +1470,8 @@ class QQuickStackView(QQuickControl):
   @overload(NoneType, NoneType)
   def childMouseEventFilter(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QEvent],
+      item: Optional[QQuickItem],
+      event: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickStackView::childMouseEventFilter(QQuickItem *a0,
@@ -1483,11 +1483,11 @@ class QQuickStackView(QQuickControl):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1501,7 +1501,7 @@ class QQuickStackView(QQuickControl):
           'ritual_own_ZN15QQuickStackView21childMouseEventFilterEP10QQuickI'
           'temP6QEvent')
     return self.uglySide.call(
-        ritual, self._addressOf(a0), self._addressOf(a1),
+        ritual, self._addressOf(item), self._addressOf(event),
     )
 
   @overload(QTouchEvent)

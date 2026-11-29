@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QSensorFilter = WAIT['QSensorFilter']
+  QSensorPrivate = WAIT['QSensorPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -63,7 +64,7 @@ class QSensor(QObject):
   'currentOrientationChanged', 'userOrientationChanged',
   'maxBufferSizeChanged', 'efficientBufferSizeChanged', 'bufferSizeChanged',
   'identifierChanged', 'backend', 'registerInstance', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +77,6 @@ class QSensor(QObject):
     QSensor.
   - Qt's 'qrangelist QSensor::availableDataRates() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QSensor::QSensor(const QByteArray &type, QSensorPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QSensorPrivate *QSensor::d_func() const': takes in Python
     what 'QSensorPrivate *QSensor::d_func()' takes.
 
@@ -833,6 +832,44 @@ class QSensor(QObject):
     self._noteCreation(QSensor, lambda: Rituals.call(
         'ritual_ZN7QSensorC1ERK10QByteArrayP7QObject',
         self._valueOf(type), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QByteArray, QSensorPrivate)
+  @overload(QByteArray, QSensorPrivate, QObject)
+  @overload(QByteArray, QSensorPrivate, NoneType)
+  def __init__(
+      self,
+      type: QByteArray,
+      dd: QSensorPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QSensor::QSensor(const QByteArray &type,
+    QSensorPrivate &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensor.html#QSensor
+
+    Parameters
+    ----------
+
+    type : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    dd : QSensorPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QSensor::QSensor(const QByteArray &type, QSensorPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QSensor, lambda: Rituals.call(
+        'ritual_ZN7QSensorC1ERK10QByteArrayR14QSensorPrivateP7QObject',
+        self._valueOf(type), self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

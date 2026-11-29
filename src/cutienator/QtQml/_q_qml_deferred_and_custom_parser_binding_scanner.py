@@ -153,6 +153,13 @@ class QQmlDeferredAndCustomParserBindingScanner(QQmlCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDeferredAndCustomParserBindingScanner'
 
+  #  What C++ makes a QQmlDeferredAndCustomParserBindingScanner of, unasked,
+  #  where a QQmlDeferredAndCustomParserBindingScanner is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QQmlDeferredAndCustomParserBindingScanner is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlTypeCompiler',)
+
   #  Qt's '~QQmlDeferredAndCustomParserBindingScanner()'. Naming it makes
   #  this a value class: Python owns every C++
   #  QQmlDeferredAndCustomParserBindingScanner behind a cute one, and removes

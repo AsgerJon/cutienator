@@ -12,6 +12,7 @@ QQmlExpressionPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,8 +24,9 @@ from ..QtCore import QObjectPrivate
 from . import QQmlJavaScriptExpression
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
+  from ..QtCore import QVariant
   from . import QQmlExpression
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -52,7 +54,7 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
   -----------
 
   Every function of Qt's QQmlExpressionPrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'q_func',
+  Python can call so far, 7 names in all: 'q_func', 'value', 'v4value',
   'mustCaptureBindableProperty', 'get', 'expressionIdentifier',
   'expressionChanged'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -65,14 +67,11 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     Python never removes a C++ QQmlExpressionPrivate.
   - Qt's 'void QQmlExpressionPrivate::init(const
     QQmlRefPointer<QQmlContextData> &a0, const QString &a1, QObject *a2)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlExpressionPrivate::init(const
     QQmlRefPointer<QQmlContextData> &a0, QV4::Function *runtimeFunction,
-    QObject *a2)': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant QQmlExpressionPrivate::value(bool *isUndefined)': takes a
-    number to change where it is.
-  - Qt's 'QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool
-    *isUndefined)': takes a number to change where it is.
+    QObject *a2)': names 'QQmlRefPointer<QQmlContextData>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -92,8 +91,8 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     is as in C++.
   - Python never removes the C++ QQmlExpressionPrivate.
   - Each name of Qt's QQmlExpressionPrivate that has no cute function yet,
-    '_q_notify', 'init', 'v4value', 'value', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '_q_notify', 'init', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +299,50 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     from . import QQmlExpression
     return QQmlExpression._cuteAt(address)
 
+  def value(self) -> Tuple[QVariant, bool]:
+    """
+    Calls Qt's 'QVariant QQmlExpressionPrivate::value(bool *isUndefined)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlexpressionprivate.html#value
+
+    Returns
+    -------
+
+    Tuple[QVariant, bool]
+      A new cute QVariant around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'isUndefined'.
+    """
+    #  QVariant QQmlExpressionPrivate::value(bool *isUndefined)
+    isUndefined = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN21QQmlExpressionPrivate5valueEPb',
+        ctypes.addressof(isUndefined),
+    )
+    from ..QtCore import QVariant
+    given = QVariant._cuteOwning(address)
+    return given, isUndefined.value
+
+  def v4value(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool
+    *isUndefined)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlexpressionprivate.html#v4value
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'isUndefined'.
+    """
+    #  QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool *isUndefined)
+    isUndefined = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN21QQmlExpressionPrivate7v4valueEPb',
+        ctypes.addressof(isUndefined),
+    )
+    return given, isUndefined.value
+
   def expressionChanged(self) -> None:
     """
     Calls Qt's 'void QQmlExpressionPrivate::expressionChanged()'.
@@ -338,38 +381,18 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     """
     - Qt's 'void QQmlExpressionPrivate::init(const
       QQmlRefPointer<QQmlContextData> &a0, const QString &a1, QObject *a2)':
-      takes a type Python has no way to hand over yet.
+      names 'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     - Qt's 'void QQmlExpressionPrivate::init(const
       QQmlRefPointer<QQmlContextData> &a0, QV4::Function *runtimeFunction,
-      QObject *a2)': takes a type Python has no way to hand over yet.
+      QObject *a2)': names 'QQmlRefPointer<QQmlContextData>', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'QQmlExpressionPrivate.init' has no cute function yet. Qt's 'void "
         "QQmlExpressionPrivate::init(const QQmlRefPointer<QQmlContextData> "
-        "&a0, const QString &a1, QObject *a2)': takes a type Python has no "
-        "way to hand over yet. Qt's 'void QQmlExpressionPrivate::init(const "
+        "&a0, const QString &a1, QObject *a2)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet. "
+        "Qt's 'void QQmlExpressionPrivate::init(const "
         "QQmlRefPointer<QQmlContextData> &a0, QV4::Function "
-        "*runtimeFunction, QObject *a2)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def v4value(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool
-    *isUndefined)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlExpressionPrivate.v4value' has no cute function yet. Qt's "
-        "'QV4::ReturnedValue QQmlExpressionPrivate::v4value(bool "
-        "*isUndefined)': takes a number to change where it is.")
-
-  @staticmethod
-  def value(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQmlExpressionPrivate::value(bool *isUndefined)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlExpressionPrivate.value' has no cute function yet. Qt's "
-        "'QVariant QQmlExpressionPrivate::value(bool *isUndefined)': takes "
-        "a number to change where it is.")
+        "*runtimeFunction, QObject *a2)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")

@@ -58,7 +58,9 @@ class DemoteFromCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowComman
   ------------------------------------------
 
   - Qt's 'void qdesigner_internal::DemoteFromCustomWidgetCommand::init(const
-    WidgetList &promoted)': takes a type Python has no way to hand over yet.
+    WidgetList &promoted)': names
+    'qdesigner_internal::DemoteFromCustomWidgetCommand::WidgetList', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -209,11 +211,14 @@ class DemoteFromCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowComman
   def init(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::DemoteFromCustomWidgetCommand::init(const
-    WidgetList &promoted)': takes a type Python has no way to hand over yet.
+    WidgetList &promoted)': names
+    'qdesigner_internal::DemoteFromCustomWidgetCommand::WidgetList', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.DemoteFromCustomWidgetCommand.init' has no "
         "cute function yet. Qt's 'void "
         "qdesigner_internal::DemoteFromCustomWidgetCommand::init(const "
-        "WidgetList &promoted)': takes a type Python has no way to hand "
-        "over yet.")
+        "WidgetList &promoted)': names "
+        "'qdesigner_internal::DemoteFromCustomWidgetCommand::WidgetList', "
+        "which has no cute class yet.")

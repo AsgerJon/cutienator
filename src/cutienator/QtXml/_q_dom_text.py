@@ -83,6 +83,12 @@ class QDomText(QDomCharacterData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomText'
 
+  #  What C++ makes a QDomText of, unasked, where a QDomText is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QDomText is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QDomTextPrivate',)
+
   #  Qt's '~QDomText()'. Naming it makes this a value class: Python owns
   #  every C++ QDomText behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QDomTextD1Ev'

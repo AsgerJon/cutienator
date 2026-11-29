@@ -40,8 +40,8 @@ class QPhysicsCommandReset(QPhysicsCommand):
   - Qt's 'QPhysicsCommandReset::~QPhysicsCommandReset()': the destructor:
     Python never removes a C++ QPhysicsCommandReset.
   - Qt's 'void QPhysicsCommandReset::execute(const QDynamicRigidBody
-    &rigidBody, physx::PxRigidBody &body)': takes a type Python has no way to
-    hand over yet.
+    &rigidBody, physx::PxRigidBody &body)': names 'physx::PxRigidBody', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

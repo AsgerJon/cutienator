@@ -12,6 +12,7 @@ QQuickShaderEffectMesh binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,14 +22,15 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject, QRectF
+  from ..QtCore import QByteArray, QMetaObject, QRectF
   from . import QSGGeometry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QRectF = WAIT['QRectF']
   QSGGeometry = WAIT['QSGGeometry']
 
@@ -49,9 +51,10 @@ class QQuickShaderEffectMesh(QObject):
   -----------
 
   Every function of Qt's QQuickShaderEffectMesh that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'updateGeometry', 'log', 'geometryChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'validateAttributes', 'updateGeometry', 'log', 'geometryChanged'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +65,6 @@ class QQuickShaderEffectMesh(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickShaderEffectMesh::qt_qmlMarker_uncreatable()': one of
     Qt's own inner workings.
-  - Qt's 'bool QQuickShaderEffectMesh::validateAttributes(const
-    QList<QByteArray> &attributes, int *posIndex)': takes a number to change
-    where it is.
 
   What has no ritual
   ------------------
@@ -88,8 +88,8 @@ class QQuickShaderEffectMesh(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickShaderEffectMesh that has no cute function yet,
-    '__init__', 'validateAttributes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +297,42 @@ class QQuickShaderEffectMesh(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[QByteArray])
+  def validateAttributes(
+      self,
+      attributes: QList[QByteArray],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQuickShaderEffectMesh::validateAttributes(const
+    QList<QByteArray> &attributes, int *posIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectmesh.html#validateAttributes
+
+    Parameters
+    ----------
+
+    attributes : QList[QByteArray]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'posIndex'.
+    """
+    #  bool QQuickShaderEffectMesh::validateAttributes(const
+    #      QList<QByteArray> &attributes, int *posIndex)
+    posIndex = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN22QQuickShaderEffectMesh18validateAttributesERK5QListI10Q'
+        'ByteArrayEPi',
+        self._valueOf(attributes), ctypes.addressof(posIndex),
+    )
+    return given, posIndex.value
+
   @overload(QSGGeometry, int, int, QRectF, QRectF)
   @overload(NoneType, int, int, QRectF, QRectF)
   def updateGeometry(
@@ -366,16 +402,3 @@ class QQuickShaderEffectMesh(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickShaderEffectMesh15geometryChangedEv',
     )
-
-  @staticmethod
-  def validateAttributes(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickShaderEffectMesh::validateAttributes(const
-    QList<QByteArray> &attributes, int *posIndex)': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickShaderEffectMesh.validateAttributes' has no cute function "
-        "yet. Qt's 'bool QQuickShaderEffectMesh::validateAttributes(const "
-        "QList<QByteArray> &attributes, int *posIndex)': takes a number to "
-        "change where it is.")

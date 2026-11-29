@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -16,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QPainter
 else:
@@ -39,8 +40,8 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterStateGuard that has a ritual and that Python
-  can call so far, 3 names in all: 'save', 'restore', 'verifyPainter'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 4 names in all: 'swap', 'save', 'restore',
+  'verifyPainter'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +51,6 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPainterStateGuard
     &QPainterStateGuard::operator=(QPainterStateGuard &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPainterStateGuard::swap(QPainterStateGuard &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QPainterStateGuard::~QPainterStateGuard()': the destructor: Python
     never removes a C++ QPainterStateGuard.
 
@@ -71,9 +70,6 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPainterStateGuard.
-  - Each name of Qt's QPainterStateGuard that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPainterStateGuard, each a class in here as
@@ -184,6 +180,25 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPainterStateGuard) -> None:
+    """
+    Calls Qt's 'void QPainterStateGuard::swap(QPainterStateGuard &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpainterstateguard.html#swap
+
+    Parameters
+    ----------
+
+    other : QPainterStateGuard
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPainterStateGuard::swap(QPainterStateGuard &other)
+    self.uglySide.call(
+        'ritual_ZN18QPainterStateGuard4swapERS_', self._addressOf(other),
+    )
+
   def save(self) -> None:
     """
     Calls Qt's 'void QPainterStateGuard::save()'.
@@ -211,14 +226,3 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterStateGuard::verifyPainter()
     self.uglySide.call('ritual_ZN18QPainterStateGuard13verifyPainterEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPainterStateGuard::swap(QPainterStateGuard &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPainterStateGuard.swap' has no cute function yet. Qt's 'void "
-        "QPainterStateGuard::swap(QPainterStateGuard &other)': takes a type "
-        "Python has no way to hand over yet.")

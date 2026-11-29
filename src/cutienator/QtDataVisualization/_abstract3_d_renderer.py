@@ -17,17 +17,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from ..QtGui import QOpenGLFunctions
-from . import QAbstract3DAxis, QAbstract3DGraph
+from . import QAbstract3DAxis, QAbstract3DGraph, QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QVector3D, QVector4D
-  from . import CustomRenderItem, Q3DScene, Q3DTheme, QAbstract3DSeries
-  from . import QCustom3DItem, QValue3DAxisFormatter, SeriesRenderCache
+  from . import AxisRenderCache, CustomRenderItem, LabelItem, Q3DScene
+  from . import Q3DTheme, QCustom3DItem, QValue3DAxisFormatter
+  from . import SeriesRenderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +37,6 @@ else:
   CustomRenderItem = WAIT['CustomRenderItem']
   Q3DScene = WAIT['QtDataVisualization:Q3DScene']
   Q3DTheme = WAIT['Q3DTheme']
-  QAbstract3DSeries = WAIT['QtDataVisualization:QAbstract3DSeries']
   QCustom3DItem = WAIT['QtDataVisualization:QCustom3DItem']
   QValue3DAxisFormatter = WAIT['QtDataVisualization:QValue3DAxisFormatter']
   QVector3D = WAIT['QVector3D']
@@ -60,7 +61,7 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   -----------
 
   Every function of Qt's Abstract3DRenderer that has a ritual and that Python
-  can call so far, 69 names in all: 'metaObject', 'updateData',
+  can call so far, 75 names in all: 'metaObject', 'updateData',
   'updateSeries', 'updateCustomData', 'updateCustomItems',
   'updateCustomItemPositions', 'createNewCache', 'cleanCache', 'render',
   'updateTheme', 'updateSelectionMode', 'updateOptimizationHint',
@@ -74,20 +75,22 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'updateAxisSegmentCount', 'updateAxisSubSegmentCount',
   'updateAxisLabelFormat', 'updateAxisReversed', 'updateAxisFormatter',
   'updateAxisLabelAutoRotation', 'updateAxisTitleVisibility',
-  'updateAxisTitleFixed', 'modifiedSeriesList', 'addCustomItem',
-  'updateCustomItem', 'updateAspectRatio', 'updateHorizontalAspectRatio',
-  'updatePolar', 'updateRadialLabelOffset', 'updateMargin',
-  'convertPositionToTranslation', 'isClickQueryResolved',
+  'updateAxisTitleFixed', 'modifiedSeriesList', 'fixMeshFileName',
+  'addCustomItem', 'updateCustomItem', 'updateAspectRatio',
+  'updateHorizontalAspectRatio', 'updatePolar', 'updateRadialLabelOffset',
+  'updateMargin', 'convertPositionToTranslation', 'isClickQueryResolved',
   'clearClickQueryResolved', 'cachedClickQuery', 'clickedSeries',
   'clickedType', 'isGraphPositionQueryResolved',
   'clearGraphPositionQueryResolved', 'queriedGraphPosition',
-  'cachedGraphPositionQuery', 'setSelectionLabel', 'indexToSelectionColor',
-  'needRender', 'requestShadowQuality', 'contextCleanup', 'initializeOpenGL',
+  'cachedGraphPositionQuery', 'selectionLabelItem', 'setSelectionLabel',
+  'selectionLabel', 'indexToSelectionColor', 'needRender',
+  'requestShadowQuality', 'contextCleanup', 'initializeOpenGL',
   'reInitShaders', 'handleShadowQualityChange', 'handleResize',
-  'lowerShadowQuality', 'calculateZoomLevel',
-  'calculatePolarBackgroundMargin', 'recalculateCustomItemScalingAndPos'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'axisCacheForOrientation', 'lowerShadowQuality', 'calculateZoomLevel',
+  'calculatePolarBackgroundMargin', 'fixCameraTarget',
+  'recalculateCustomItemScalingAndPos', 'getVisibleItemBounds'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,21 +104,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   - Qt's 'void Abstract3DRenderer::updateSelectionState(SelectionState
     state)': names the enum 'Abstract3DRenderer::SelectionState', whose class
     cannot be named here.
-  - Qt's 'void Abstract3DRenderer::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh mesh)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'LabelItem &Abstract3DRenderer::selectionLabelItem()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QString &Abstract3DRenderer::selectionLabel()': gives a type Python
-    has no way to take yet.
-  - Qt's 'AxisRenderCache
-    &Abstract3DRenderer::axisCacheForOrientation(QAbstract3DAxis::
-    AxisOrientation orientation)': gives a type Python has no way to take
-    yet.
-  - Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D &target)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    QVector3D &maxBounds)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -143,15 +131,13 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Abstract3DRenderer that has no cute function yet,
-    '__init__', 'axisCacheForOrientation', 'calculatePolarXZ',
-    'drawAngularGrid', 'drawAxisTitleX', 'drawAxisTitleY', 'drawAxisTitleZ',
-    'drawCustomItems', 'drawRadialGrid', 'drawVolumeSliceFrame',
-    'fixCameraTarget', 'fixGradient', 'fixGradientAndGenerateTexture',
-    'fixMeshFileName', 'generateBaseColorTexture', 'getVisibleItemBounds',
-    'loadGridLineMesh', 'loadLabelMesh', 'loadPositionMapperMesh',
-    'selectionLabel', 'selectionLabelItem', 'updateCameraViewport',
-    'updateSelectionState', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'calculatePolarXZ', 'drawAngularGrid', 'drawAxisTitleX',
+    'drawAxisTitleY', 'drawAxisTitleZ', 'drawCustomItems', 'drawRadialGrid',
+    'drawVolumeSliceFrame', 'fixGradient', 'fixGradientAndGenerateTexture',
+    'generateBaseColorTexture', 'loadGridLineMesh', 'loadLabelMesh',
+    'loadPositionMapperMesh', 'updateCameraViewport', 'updateSelectionState',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,7 +662,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     address = self.uglySide.call(
         'ritual_ZNK18Abstract3DRenderer13clickedSeriesEv',
     )
-    from . import QAbstract3DSeries
     return QAbstract3DSeries._cuteAt(address)
 
   def isGraphPositionQueryResolved(self) -> bool:
@@ -1861,6 +1846,45 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         self._valueOf(seriesList),
     )
 
+  @overload(str, QAbstract3DSeries.Mesh)
+  def fixMeshFileName(
+      self,
+      fileName: str,
+      mesh: QAbstract3DSeries.Mesh,
+  ) -> str:
+    """
+    Calls Qt's 'void Abstract3DRenderer::fixMeshFileName(QString &fileName,
+    QAbstract3DSeries::Mesh mesh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#fixMeshFileName
+
+    Parameters
+    ----------
+
+    fileName : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    mesh : QAbstract3DSeries.Mesh
+      Passed on as its number.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'fileName', in that order.
+    """
+    #  void Abstract3DRenderer::fixMeshFileName(QString &fileName,
+    #      QAbstract3DSeries::Mesh mesh)
+    fileName = Rituals.holdText(fileName)
+    self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstra'
+        'ct3DSeries4MeshE',
+        fileName, mesh.value,
+    )
+    return Rituals.releaseText(fileName)
+
   @overload(QCustom3DItem)
   @overload(NoneType)
   def addCustomItem(
@@ -2110,6 +2134,46 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         'ritual_ZN18Abstract3DRenderer31clearGraphPositionQueryResolvedEv',
     )
 
+  def selectionLabelItem(self) -> Optional[LabelItem]:
+    """
+    Calls Qt's 'LabelItem &Abstract3DRenderer::selectionLabelItem()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#selectionLabelItem
+
+    Returns
+    -------
+
+    Optional[LabelItem]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  LabelItem &Abstract3DRenderer::selectionLabelItem()
+    address = self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer18selectionLabelItemEv',
+    )
+    from . import LabelItem
+    return LabelItem._cuteAt(address)
+
+  def selectionLabel(self) -> str:
+    """
+    Calls Qt's 'QString &Abstract3DRenderer::selectionLabel()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#selectionLabel
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &Abstract3DRenderer::selectionLabel()
+    address = self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer14selectionLabelEv',
+    )
+    return Rituals.takeText(address)
+
   @overload(int)
   def indexToSelectionColor(self, index: int) -> QVector4D:
     """
@@ -2232,6 +2296,43 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       ritual = 'ritual_own_ZN18Abstract3DRenderer12handleResizeEv'
     self.uglySide.call(ritual)
 
+  @overload(QAbstract3DAxis.AxisOrientation)
+  def axisCacheForOrientation(
+      self,
+      orientation: QAbstract3DAxis.AxisOrientation,
+  ) -> Optional[AxisRenderCache]:
+    """
+    Calls Qt's 'AxisRenderCache
+    &Abstract3DRenderer::axisCacheForOrientation(QAbstract3DAxis::
+    AxisOrientation orientation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#axisCacheForOrientation
+
+    Parameters
+    ----------
+
+    orientation : QAbstract3DAxis.AxisOrientation
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[AxisRenderCache]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  AxisRenderCache
+    #      &Abstract3DRenderer::axisCacheForOrientation(QAbstract3DAxis::
+    #      AxisOrientation orientation)
+    address = self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer23axisCacheForOrientationEN15QAbstrac'
+        't3DAxis15AxisOrientationE',
+        orientation.value,
+    )
+    from . import AxisRenderCache
+    return AxisRenderCache._cuteAt(address)
+
   def lowerShadowQuality(self) -> None:
     """
     Calls Qt's 'void Abstract3DRenderer::lowerShadowQuality()'.
@@ -2264,6 +2365,27 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         'ritual_ZN18Abstract3DRenderer30calculatePolarBackgroundMarginEv',
     )
 
+  @overload(QVector3D)
+  def fixCameraTarget(self, target: QVector3D) -> None:
+    """
+    Calls Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D &target)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#fixCameraTarget
+
+    Parameters
+    ----------
+
+    target : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Abstract3DRenderer::fixCameraTarget(QVector3D &target)
+    self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer15fixCameraTargetER9QVector3D',
+        self._addressOf(target),
+    )
+
   @overload(CustomRenderItem)
   @overload(NoneType)
   def recalculateCustomItemScalingAndPos(
@@ -2293,20 +2415,36 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         self._addressOf(item),
     )
 
-  @staticmethod
-  def axisCacheForOrientation(*__, **_) -> Never:
+  @overload(QVector3D, QVector3D)
+  def getVisibleItemBounds(
+      self,
+      minBounds: QVector3D,
+      maxBounds: QVector3D,
+  ) -> None:
     """
-    Qt's 'AxisRenderCache
-    &Abstract3DRenderer::axisCacheForOrientation(QAbstract3DAxis::
-    AxisOrientation orientation)': gives a type Python has no way to take
-    yet.
+    Calls Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D
+    &minBounds, QVector3D &maxBounds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstract3drenderer.html#getVisibleItemBounds
+
+    Parameters
+    ----------
+
+    minBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    maxBounds : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.axisCacheForOrientation' has no cute function "
-        "yet. Qt's 'AxisRenderCache "
-        "&Abstract3DRenderer::axisCacheForOrientation(QAbstract3DAxis::AxisO"
-        "rientation orientation)': gives a type Python has no way to take "
-        "yet.")
+    #  void Abstract3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
+    #      QVector3D &maxBounds)
+    self.uglySide.call(
+        'ritual_ZN18Abstract3DRenderer20getVisibleItemBoundsER9QVector3DS1_',
+        self._addressOf(minBounds), self._addressOf(maxBounds),
+    )
 
   @staticmethod
   def calculatePolarXZ(*__, **_) -> Never:
@@ -2472,17 +2610,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         "for that could be taken.")
 
   @staticmethod
-  def fixCameraTarget(*__, **_) -> Never:
-    """
-    Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D &target)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.fixCameraTarget' has no cute function yet. "
-        "Qt's 'void Abstract3DRenderer::fixCameraTarget(QVector3D "
-        "&target)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def fixGradient(*__, **_) -> Never:
     """
     Qt's 'void Abstract3DRenderer::fixGradient(QLinearGradient *gradient,
@@ -2522,19 +2649,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         "from outside Qt and has no code for that could be taken.")
 
   @staticmethod
-  def fixMeshFileName(*__, **_) -> Never:
-    """
-    Qt's 'void Abstract3DRenderer::fixMeshFileName(QString &fileName,
-    QAbstract3DSeries::Mesh mesh)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.fixMeshFileName' has no cute function yet. "
-        "Qt's 'void Abstract3DRenderer::fixMeshFileName(QString &fileName, "
-        "QAbstract3DSeries::Mesh mesh)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def generateBaseColorTexture(*__, **_) -> Never:
     """
     Qt's 'void Abstract3DRenderer::generateBaseColorTexture(const QColor
@@ -2548,18 +2662,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         "QColor &color, GLuint *texture)': leans on 'Utils::isOpenGLES()', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def getVisibleItemBounds(*__, **_) -> Never:
-    """
-    Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D &minBounds,
-    QVector3D &maxBounds)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.getVisibleItemBounds' has no cute function "
-        "yet. Qt's 'void Abstract3DRenderer::getVisibleItemBounds(QVector3D "
-        "&minBounds, QVector3D &maxBounds)': takes a type Python has no way "
-        "to hand over yet.")
 
   @staticmethod
   def loadGridLineMesh(*__, **_) -> Never:
@@ -2605,28 +2707,6 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
         "leans on 'ObjectHelper::getObjectHelper(Abstract3DRenderer const*, "
         "QString const&)', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken.")
-
-  @staticmethod
-  def selectionLabel(*__, **_) -> Never:
-    """
-    Qt's 'QString &Abstract3DRenderer::selectionLabel()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.selectionLabel' has no cute function yet. Qt's "
-        "'QString &Abstract3DRenderer::selectionLabel()': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def selectionLabelItem(*__, **_) -> Never:
-    """
-    Qt's 'LabelItem &Abstract3DRenderer::selectionLabelItem()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Abstract3DRenderer.selectionLabelItem' has no cute function yet. "
-        "Qt's 'LabelItem &Abstract3DRenderer::selectionLabelItem()': gives "
-        "a type Python has no way to take yet.")
 
   @staticmethod
   def updateCameraViewport(*__, **_) -> Never:

@@ -63,11 +63,14 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   - Qt's 'Qt3DRender::Render::ShaderData::~ShaderData()': the destructor:
     Python never removes a C++ Qt3DRender::Render::ShaderData.
   - Qt's 'const QHash<QString, PropertyValue>
-    &Qt3DRender::Render::ShaderData::properties() const': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::ShaderData::properties() const': gives
+    'QHash<QString, Qt3DRender::Render::ShaderData::PropertyValue>', which
+    has no cute class yet.
   - Qt's 'const PropertyValuesForBlock
     &Qt3DRender::Render::ShaderData::propertyValuesForBlock(int blockNameId)
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<std::tuple<int, int, const
+    Qt3DRender::Render::ShaderData::PropertyValue *>>', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -558,24 +561,30 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   def properties(*__, **_) -> Never:
     """
     Qt's 'const QHash<QString, PropertyValue>
-    &Qt3DRender::Render::ShaderData::properties() const': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::ShaderData::properties() const': gives
+    'QHash<QString, Qt3DRender::Render::ShaderData::PropertyValue>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.ShaderData.properties' has no cute function "
         "yet. Qt's 'const QHash<QString, PropertyValue> "
-        "&Qt3DRender::Render::ShaderData::properties() const': gives a type "
-        "Python has no way to take yet.")
+        "&Qt3DRender::Render::ShaderData::properties() const': gives "
+        "'QHash<QString, Qt3DRender::Render::ShaderData::PropertyValue>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def propertyValuesForBlock(*__, **_) -> Never:
     """
     Qt's 'const PropertyValuesForBlock
     &Qt3DRender::Render::ShaderData::propertyValuesForBlock(int blockNameId)
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<std::tuple<int, int, const
+    Qt3DRender::Render::ShaderData::PropertyValue *>>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.ShaderData.propertyValuesForBlock' has no cute "
         "function yet. Qt's 'const PropertyValuesForBlock "
         "&Qt3DRender::Render::ShaderData::propertyValuesForBlock(int "
-        "blockNameId) const': gives a type Python has no way to take yet.")
+        "blockNameId) const': gives 'std::vector<std::tuple<int, int, const "
+        "Qt3DRender::Render::ShaderData::PropertyValue *>>', which has no "
+        "cute class yet.")

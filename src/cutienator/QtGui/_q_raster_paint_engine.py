@@ -30,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QPainterPath, QPainterState, QPen, QPixmap, QRasterBuffer
   from . import QRasterPaintEnginePrivate, QRasterPaintEngineState, QRegion
   from . import QSpanData, QStaticTextItem, QTextItem, QTransform
+  from . import QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,6 +48,7 @@ else:
   QPixmap = WAIT['QPixmap']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
+  QRasterPaintEnginePrivate = WAIT['QRasterPaintEnginePrivate']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
   QRegion = WAIT['QRegion']
@@ -54,6 +56,7 @@ else:
   QStaticTextItem = WAIT['QStaticTextItem']
   QTextItem = WAIT['QTextItem']
   QTransform = WAIT['QTransform']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -72,20 +75,20 @@ class QRasterPaintEngine(QPaintEngineEx):
   -----------
 
   Every function of Qt's QRasterPaintEngine that has a ritual and that Python
-  can call so far, 49 names in all: 'd_func', 'begin', 'end', 'penChanged',
+  can call so far, 51 names in all: 'd_func', 'begin', 'end', 'penChanged',
   'brushChanged', 'brushOriginChanged', 'opacityChanged',
   'compositionModeChanged', 'renderHintsChanged', 'transformChanged',
   'clipEnabledChanged', 'setState', 'createState', 'state', 'updateBrush',
   'updatePen', 'updateMatrix', 'fillPath', 'fillPolygon', 'drawPolygon',
   'drawEllipse', 'fillRect', 'drawRects', 'drawPixmap', 'drawImage',
-  'drawTiledPixmap', 'drawTextItem', 'drawLines', 'drawPoints', 'clip',
-  'clipData', 'drawStaticTextItem', 'clipType', 'clipBoundingRect',
-  'rasterBuffer', 'type', 'coordinateOffset',
+  'drawTiledPixmap', 'drawTextItem', 'drawLines', 'drawPoints', 'stroke',
+  'fill', 'clip', 'clipData', 'drawStaticTextItem', 'clipType',
+  'clipBoundingRect', 'rasterBuffer', 'type', 'coordinateOffset',
   'requiresPretransformedGlyphPositions', 'shouldDrawCachedGlyphs', 'init',
   'drawBitmap', 'setClipRectInDeviceCoords', 'toNormalizedFillRect',
   'ensureBrush', 'ensurePen', 'updateOutlineMapper', 'ensureOutlineMapper',
-  'updateRasterState', 'ensureRasterState'. It can be made from Python, in 1
-  way; see '__init__'.
+  'updateRasterState', 'ensureRasterState'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,20 +101,12 @@ class QRasterPaintEngine(QPaintEngineEx):
   - Qt's 'const QRasterPaintEngineState *QRasterPaintEngine::state() const':
     takes in Python what 'QRasterPaintEngineState
     *QRasterPaintEngine::state()' takes.
-  - Qt's 'void QRasterPaintEngine::stroke(const QVectorPath &path, const QPen
-    &pen)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QRasterPaintEngine::fill(const QVectorPath &path, const QBrush
-    &brush)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QRasterPaintEngine::clip(const QVectorPath &path,
-    Qt::ClipOperation op)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QRasterPaintEngine::drawCachedGlyphs(int numGlyphs, const
     glyph_t *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)':
     names 'glyph_t', which has no cute class yet.
   - Qt's 'void QRasterPaintEngine::alphaPenBlt(const void *src, int bpl, int
     depth, int rx, int ry, int w, int h, bool useGammaCorrection)': names
     'void', which has no cute class yet.
-  - Qt's 'QRasterPaintEngine::QRasterPaintEngine(QRasterPaintEnginePrivate
-    &d, QPaintDevice *a1)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -152,6 +147,12 @@ class QRasterPaintEngine(QPaintEngineEx):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRasterPaintEngine'
+
+  #  What C++ makes a QRasterPaintEngine of, unasked, where a
+  #  QRasterPaintEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QRasterPaintEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPaintDevice',)
 
   #  A C++ QRasterPaintEngine Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -506,6 +507,40 @@ class QRasterPaintEngine(QPaintEngineEx):
     self._noteCreation(QRasterPaintEngine, lambda: Rituals.call(
         'ritual_ZN18QRasterPaintEngineC1EP12QPaintDevice',
         self._addressOf(device, 'QPaintDevice'),
+    ))
+
+  @overload(QRasterPaintEnginePrivate, QPaintDevice)
+  @overload(QRasterPaintEnginePrivate, NoneType)
+  def __init__(
+      self,
+      d: QRasterPaintEnginePrivate,
+      device: Optional[QPaintDevice],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRasterPaintEngine::QRasterPaintEngine(QRasterPaintEnginePrivate &d,
+    QPaintDevice *a1)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterpaintengine.html#QRasterPaintEngine
+
+    Parameters
+    ----------
+
+    d : QRasterPaintEnginePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    device : Optional[QPaintDevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QRasterPaintEngine::QRasterPaintEngine(QRasterPaintEnginePrivate &d,
+    #      QPaintDevice *a1)
+    self._noteCreation(QRasterPaintEngine, lambda: Rituals.call(
+        'ritual_ZN18QRasterPaintEngineC1ER25QRasterPaintEnginePrivateP12QPa'
+        'intDevice',
+        self._addressOf(d), self._addressOf(device, 'QPaintDevice'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1385,6 +1420,83 @@ class QRasterPaintEngine(QPaintEngineEx):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QRasterPaintEngine10drawPointsEPK6QPointi'
     self.uglySide.call(ritual, self._addressOf(points), pointCount)
+
+  @overload(QVectorPath, QPen)
+  def stroke(self, path: QVectorPath, pen: QPen) -> None:
+    """
+    Calls Qt's 'void QRasterPaintEngine::stroke(const QVectorPath &path,
+    const QPen &pen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrasterpaintengine.html#stroke
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+    """
+    #  void QRasterPaintEngine::stroke(const QVectorPath &path, const QPen
+    #      &pen)
+    self.uglySide.call(
+        'ritual_ZN18QRasterPaintEngine6strokeERK11QVectorPathRK4QPen',
+        self._addressOf(path), self._valueOf(pen),
+    )
+
+  @overload(QVectorPath, QBrush)
+  def fill(self, path: QVectorPath, brush: QBrush) -> None:
+    """
+    Calls Qt's 'void QRasterPaintEngine::fill(const QVectorPath &path, const
+    QBrush &brush)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrasterpaintengine.html#fill
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    brush : QBrush
+      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
+      own.
+    """
+    #  void QRasterPaintEngine::fill(const QVectorPath &path, const QBrush
+    #      &brush)
+    self.uglySide.call(
+        'ritual_ZN18QRasterPaintEngine4fillERK11QVectorPathRK6QBrush',
+        self._addressOf(path), self._valueOf(brush),
+    )
+
+  @overload(QVectorPath, Qt.ClipOperation)
+  def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
+    """
+    Calls Qt's 'void QRasterPaintEngine::clip(const QVectorPath &path,
+    Qt::ClipOperation op)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrasterpaintengine.html#clip
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    op : Qt.ClipOperation
+      Passed on as its number.
+    """
+    #  void QRasterPaintEngine::clip(const QVectorPath &path,
+    #      Qt::ClipOperation op)
+    self.uglySide.call(
+        'ritual_ZN18QRasterPaintEngine4clipERK11QVectorPathN2Qt13ClipOperat'
+        'ionE',
+        self._addressOf(path), op.value,
+    )
 
   @overload(QRect, Qt.ClipOperation)
   def clip(self, rect: QRect, op: Qt.ClipOperation) -> None:

@@ -210,7 +210,7 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def incubatingObjectCountChanged(self, a0: int) -> None:
+  def incubatingObjectCountChanged(self, incubatingObjectCount: int) -> None:
     """
     Calls Qt's 'void
     QQmlIncubationController::incubatingObjectCountChanged(int a0)'.
@@ -221,7 +221,7 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    incubatingObjectCount : int
       Passed on as it is.
     """
     #  void QQmlIncubationController::incubatingObjectCountChanged(int a0)
@@ -232,7 +232,7 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN24QQmlIncubationController28incubatingObjectCountCh'
           'angedEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, incubatingObjectCount)
 
   @staticmethod
   def incubateWhile(*__, **_) -> Never:

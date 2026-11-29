@@ -12,6 +12,7 @@ QFontEngine binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..QtCore import QChar, QList
 from . import QTextItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QLatin1String
   from . import QColor, QFixed, QFixedPoint, QFontVariableAxis, QGlyphLayout
@@ -57,22 +58,24 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontEngine that has a ritual and that Python can
-  call so far, 68 names in all: 'type', 'properties', 'getUnscaledGlyph',
-  'getSfntTable', 'faceId', 'synthesized', 'supportsSubPixelPositions',
-  'supportsHorizontalSubPixelPositions', 'supportsVerticalSubPixelPositions',
-  'subPixelPositionFor', 'subPixelPositionForX', 'preferTypoLineMetrics',
-  'isColorFont', 'isIgnorableChar', 'maxCachedGlyphSize', 'emSquareSize',
-  'glyphIndex', 'recalcAdvances', 'doKerning', 'addOutlineToPath',
-  'addBitmapFontToPath', 'alphaMapForGlyph', 'alphaRGBMapForGlyph',
-  'bitmapForGlyph', 'renderedPathForGlyph', 'effectivePixelSizeSquared',
-  'glyphBoundingBoxExceedsLimit', 'glyphTransformExceedsLimit', 'glyphData',
-  'hasInternalCaching', 'alphaMapBoundingBox', 'removeGlyphFromCache',
-  'boundingBox', 'tightBoundingBox', 'ascent', 'capHeight', 'descent',
-  'leading', 'xHeight', 'averageCharWidth', 'lineThickness',
-  'underlinePosition', 'maxCharWidth', 'minLeftBearing', 'minRightBearing',
-  'canRender', 'supportsTransformation', 'glyphCount', 'glyphMargin',
-  'hasHinting', 'cloneWithSize', 'variableAxes', 'glyphName', 'findGlyph',
-  'supportsScript', 'scriptRequiresOpenType',
+  call so far, 73 names in all: 'type', 'properties', 'getUnscaledGlyph',
+  'getSfntTable', 'getSfntTableData', 'faceId', 'synthesized',
+  'supportsSubPixelPositions', 'supportsHorizontalSubPixelPositions',
+  'supportsVerticalSubPixelPositions', 'subPixelPositionFor',
+  'subPixelPositionForX', 'preferTypoLineMetrics', 'isColorFont',
+  'isIgnorableChar', 'maxCachedGlyphSize', 'emSquareSize', 'glyphIndex',
+  'stringToCMap', 'recalcAdvances', 'doKerning', 'addGlyphsToPath',
+  'addOutlineToPath', 'addBitmapFontToPath', 'alphaMapForGlyph',
+  'alphaRGBMapForGlyph', 'bitmapForGlyph', 'renderedPathForGlyph',
+  'effectivePixelSizeSquared', 'glyphBoundingBoxExceedsLimit',
+  'glyphTransformExceedsLimit', 'glyphData', 'hasInternalCaching',
+  'alphaMapBoundingBox', 'removeGlyphFromCache', 'boundingBox',
+  'tightBoundingBox', 'ascent', 'capHeight', 'descent', 'leading', 'xHeight',
+  'averageCharWidth', 'lineThickness', 'underlinePosition', 'maxCharWidth',
+  'minLeftBearing', 'minRightBearing', 'getGlyphBearings', 'canRender',
+  'supportsTransformation', 'glyphCount', 'glyphMargin', 'hasHinting',
+  'cloneWithSize', 'variableAxes', 'glyphName', 'findGlyph',
+  'supportsScript', 'scriptRequiresOpenType', 'getPointInOutline',
   'convertToPostscriptFontFamilyName', 'hasUnreliableGlyphOutline',
   'expectsGammaCorrectedBlending', 'disableEmojiSegmenter',
   'setDefaultHintStyle', 'loadKerningPairs', 'firstLeftBearing',
@@ -85,30 +88,17 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QFontEngine::~QFontEngine()': the destructor: Python never removes
     a C++ QFontEngine.
-  - Qt's 'bool QFontEngine::getSfntTableData(uint tag, uchar *buffer, uint
-    *length) const': takes a number to change where it is.
-  - Qt's 'int QFontEngine::stringToCMap(const QChar *str, int len,
-    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const': takes a
-    number to change where it is.
-  - Qt's 'void QFontEngine::addGlyphsToPath(glyph_t *glyphs, QFixedPoint
-    *positions, int nglyphs, QPainterPath *path, QTextItem::RenderFlags
-    flags)': takes a number to change where it is.
   - Qt's 'void QFontEngine::getGlyphPositions(const QGlyphLayout &glyphs,
     const QTransform &matrix, QTextItem::RenderFlags flags,
     QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint>
-    &positions)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QFontEngine::getGlyphBearings(glyph_t glyph, qreal
-    *leftBearing, qreal *rightBearing)': takes a number to change where it
-    is.
+    &positions)': names 'QVarLengthArray<glyph_t>', which has no cute class
+    yet.
   - Qt's 'Qt::HANDLE QFontEngine::handle() const': gives 'void', which has no
     cute class yet.
   - Qt's 'void *QFontEngine::harfbuzzFont() const': gives 'void', which has
     no cute class yet.
   - Qt's 'void *QFontEngine::harfbuzzFace() const': gives 'void', which has
     no cute class yet.
-  - Qt's 'int QFontEngine::getPointInOutline(glyph_t glyph, int flags,
-    quint32 point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)': takes a
-    number to change where it is.
   - Qt's 'void QFontEngine::clearGlyphCache(const void *key)': names 'void',
     which has no cute class yet.
   - Qt's 'void QFontEngine::setGlyphCache(const void *key,
@@ -141,11 +131,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFontEngine.
   - Each name of Qt's QFontEngine that has no cute function yet, '__init__',
-    'addGlyphsToPath', 'clearGlyphCache', 'getCMap', 'getGlyphBearings',
-    'getGlyphPositions', 'getPointInOutline', 'getSfntTableData',
+    'clearGlyphCache', 'getCMap', 'getGlyphPositions',
     'getTrueTypeGlyphIndex', 'glyphCache', 'handle', 'harfbuzzFace',
-    'harfbuzzFont', 'setGlyphCache', 'stringToCMap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'harfbuzzFont', 'setGlyphCache', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontEngine, each a class in here as in C++,
@@ -560,8 +549,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QFontEngine::Holder that has a ritual and that
-    Python can call so far, 1 name in all: 'reset'. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python can call so far, 2 names in all: 'swap', 'reset'. It can be made
+    from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -574,8 +563,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       has no way to hand over yet.
     - Qt's 'Holder &QFontEngine::Holder::operator=(Holder &&other)':
       assignment: Python binds a name and has no operator for it.
-    - Qt's 'void QFontEngine::Holder::swap(Holder &other)': takes a type
-      Python has no way to hand over yet.
     - Qt's 'void *QFontEngine::Holder::get() const': gives 'void', which has
       no cute class yet.
     - Qt's 'void *QFontEngine::Holder::release()': gives 'void', which has no
@@ -597,7 +584,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QFontEngine::Holder.
     - Each name of Qt's QFontEngine::Holder that has no cute function yet,
-      'get', 'get_deleter', 'release', 'swap', holds a function that raises
+      'get', 'get_deleter', 'release', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -674,6 +661,25 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload(THIS)
+    def swap(self, other: QFontEngine.Holder) -> None:
+      """
+      Calls Qt's 'void QFontEngine::Holder::swap(Holder &other)'.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontengine-holder.html#swap
+
+      Parameters
+      ----------
+
+      other : QFontEngine.Holder
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QFontEngine::Holder::swap(Holder &other)
+      self.uglySide.call(
+          'ritual_ZN11QFontEngine6Holder4swapERS0_', self._addressOf(other),
+      )
+
     def reset(self) -> None:
       """
       Calls Qt's 'void QFontEngine::Holder::reset()'.
@@ -715,17 +721,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           "'QFontEngine.Holder.release' has no cute function yet. Qt's "
           "'void *QFontEngine::Holder::release()': gives 'void', which has "
           "no cute class yet.")
-
-    @staticmethod
-    def swap(*__, **_) -> Never:
-      """
-      Qt's 'void QFontEngine::Holder::swap(Holder &other)': takes a type
-      Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QFontEngine.Holder.swap' has no cute function yet. Qt's 'void "
-          "QFontEngine::Holder::swap(Holder &other)': takes a type Python "
-          "has no way to hand over yet.")
 
   class KernPair(CuteMixin, metaclass=MetaCute):
     """
@@ -1533,6 +1528,36 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload(int)
+  def getSfntTableData(self, tag: int) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QFontEngine::getSfntTableData(uint tag, uchar *buffer,
+    uint *length) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#getSfntTableData
+
+    Parameters
+    ----------
+
+    tag : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'buffer' and 'length'.
+    """
+    #  bool QFontEngine::getSfntTableData(uint tag, uchar *buffer, uint
+    #      *length) const
+    buffer = ctypes.c_ubyte()
+    length = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZNK11QFontEngine16getSfntTableDataEjPhPj',
+        tag, ctypes.addressof(buffer), ctypes.addressof(length),
+    )
+    return given, buffer.value, length.value
+
   def faceId(self) -> FaceId:
     """
     Calls Qt's 'FaceId QFontEngine::faceId() const'.
@@ -1724,6 +1749,57 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     """
     #  glyph_t QFontEngine::glyphIndex(uint ucs4) const
     return self.uglySide.call('ritual_ZNK11QFontEngine10glyphIndexEj', ucs4)
+
+  @overload(QChar, int, QGlyphLayout, ShaperFlags)
+  @overload(QChar, int, NoneType, ShaperFlags)
+  @overload(NoneType, int, QGlyphLayout, ShaperFlags)
+  @overload(NoneType, int, NoneType, ShaperFlags)
+  def stringToCMap(
+      self,
+      str: Optional[QChar],
+      len: int,
+      glyphs: Optional[QGlyphLayout],
+      flags: ShaperFlags,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QFontEngine::stringToCMap(const QChar *str, int len,
+    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#stringToCMap
+
+    Parameters
+    ----------
+
+    str : Optional[QChar]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    len : int
+      Passed on as it is.
+
+    glyphs : Optional[QGlyphLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : ShaperFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'nglyphs'.
+    """
+    #  int QFontEngine::stringToCMap(const QChar *str, int len, QGlyphLayout
+    #      *glyphs, int *nglyphs, ShaperFlags flags) const
+    nglyphs = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK11QFontEngine12stringToCMapEPK5QChariP12QGlyphLayoutPi6Q'
+        'FlagsINS_10ShaperFlagEE',
+        self._addressOf(str), len, self._addressOf(glyphs, 'QGlyphLayout'),
+        ctypes.addressof(nglyphs), flags.value,
+    )
+    return given, nglyphs.value
 
   @overload(QTransform)
   def effectivePixelSizeSquared(self, transform: QTransform) -> float:
@@ -2039,7 +2115,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK11QFontEngine10hasHintingEv')
 
   @overload(float)
-  def cloneWithSize(self, a0: float) -> Optional[QFontEngine]:
+  def cloneWithSize(self, pixelSize: float) -> Optional[QFontEngine]:
     """
     Calls Qt's 'QFontEngine *QFontEngine::cloneWithSize(qreal a0) const'.
 
@@ -2048,7 +2124,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    pixelSize : float
       Passed on as it is.
 
     Returns
@@ -2062,7 +2138,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZNK11QFontEngine13cloneWithSizeEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QFontEngine13cloneWithSizeEd'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, pixelSize)
     return QFontEngine._cuteAt(address)
 
   def variableAxes(self) -> QList[QFontVariableAxis]:
@@ -2231,7 +2307,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(HintStyle)
-  def setDefaultHintStyle(self, a0: HintStyle) -> None:
+  def setDefaultHintStyle(self, style: HintStyle) -> None:
     """
     Calls Qt's 'void QFontEngine::setDefaultHintStyle(HintStyle a0)'.
 
@@ -2241,7 +2317,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : HintStyle
+    style : HintStyle
       Passed on as its number.
     """
     #  void QFontEngine::setDefaultHintStyle(HintStyle a0)
@@ -2249,7 +2325,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN11QFontEngine19setDefaultHintStyleENS_9HintStyleE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, style.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2343,7 +2419,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, ShaperFlags)
   def recalcAdvances(
       self,
-      a0: Optional[QGlyphLayout],
+      glyphs: Optional[QGlyphLayout],
       a1: ShaperFlags,
   ) -> None:
     """
@@ -2355,7 +2431,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGlyphLayout]
+    glyphs : Optional[QGlyphLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2371,11 +2447,17 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK11QFontEngine14recalcAdvancesEP12QGlyphLayout6QFla'
           'gsINS_10ShaperFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QGlyphLayout'), a1.value)
+    self.uglySide.call(
+        ritual, self._addressOf(glyphs, 'QGlyphLayout'), a1.value,
+    )
 
   @overload(QGlyphLayout, ShaperFlags)
   @overload(NoneType, ShaperFlags)
-  def doKerning(self, a0: Optional[QGlyphLayout], a1: ShaperFlags) -> None:
+  def doKerning(
+      self,
+      glyphs: Optional[QGlyphLayout],
+      flags: ShaperFlags,
+  ) -> None:
     """
     Calls Qt's 'void QFontEngine::doKerning(QGlyphLayout *a0, ShaperFlags a1)
     const'.
@@ -2385,11 +2467,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QGlyphLayout]
+    glyphs : Optional[QGlyphLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : ShaperFlags
+    flags : ShaperFlags
       Passed on as its number.
     """
     #  void QFontEngine::doKerning(QGlyphLayout *a0, ShaperFlags a1) const
@@ -2400,16 +2482,71 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK11QFontEngine9doKerningEP12QGlyphLayout6QFlagsINS_'
           '10ShaperFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0, 'QGlyphLayout'), a1.value)
+    self.uglySide.call(
+        ritual, self._addressOf(glyphs, 'QGlyphLayout'), flags.value,
+    )
+
+  @overload(QFixedPoint, int, QPainterPath, QTextItem.RenderFlags)
+  @overload(QFixedPoint, int, NoneType, QTextItem.RenderFlags)
+  @overload(NoneType, int, QPainterPath, QTextItem.RenderFlags)
+  @overload(NoneType, int, NoneType, QTextItem.RenderFlags)
+  def addGlyphsToPath(
+      self,
+      positions: Optional[QFixedPoint],
+      nglyphs: int,
+      path: Optional[QPainterPath],
+      flags: QTextItem.RenderFlags,
+  ) -> int:
+    """
+    Calls Qt's 'void QFontEngine::addGlyphsToPath(glyph_t *glyphs,
+    QFixedPoint *positions, int nglyphs, QPainterPath *path,
+    QTextItem::RenderFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#addGlyphsToPath
+
+    Parameters
+    ----------
+
+    positions : Optional[QFixedPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    nglyphs : int
+      Passed on as it is.
+
+    path : Optional[QPainterPath]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : QTextItem.RenderFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'glyphs', in that order.
+    """
+    #  void QFontEngine::addGlyphsToPath(glyph_t *glyphs, QFixedPoint
+    #      *positions, int nglyphs, QPainterPath *path,
+    #      QTextItem::RenderFlags flags)
+    glyphs = ctypes.c_uint()
+    self.uglySide.call(
+        'ritual_ZN11QFontEngine15addGlyphsToPathEPjP11QFixedPointiP12QPaint'
+        'erPath6QFlagsIN9QTextItem10RenderFlagEE',
+        ctypes.addressof(glyphs), self._addressOf(positions), nglyphs,
+        self._addressOf(path), flags.value,
+    )
+    return glyphs.value
 
   @overload(float, float, QGlyphLayout, QPainterPath, QTextItem.RenderFlags)
   @overload(float, float, QGlyphLayout, NoneType, QTextItem.RenderFlags)
   def addOutlineToPath(
       self,
-      a0: float,
-      a1: float,
-      a2: QGlyphLayout,
-      a3: Optional[QPainterPath],
+      x: float,
+      y: float,
+      glyphs: QGlyphLayout,
+      path: Optional[QPainterPath],
       flags: QTextItem.RenderFlags,
   ) -> None:
     """
@@ -2421,17 +2558,17 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
 
-    a1 : float
+    y : float
       Passed on as it is.
 
-    a2 : QGlyphLayout
+    glyphs : QGlyphLayout
       Passed on as a value: Qt reads the C++ QGlyphLayout, which stays
       Python's own.
 
-    a3 : Optional[QPainterPath]
+    path : Optional[QPainterPath]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2449,7 +2586,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           '12QPainterPath6QFlagsIN9QTextItem10RenderFlagEE')
     self.uglySide.call(
         ritual,
-        a0, a1, self._valueOf(a2, 'QGlyphLayout'), self._addressOf(a3),
+        x, y, self._valueOf(glyphs, 'QGlyphLayout'), self._addressOf(path),
         flags.value,
     )
 
@@ -2459,9 +2596,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       self,
       x: float,
       y: float,
-      a2: QGlyphLayout,
-      a3: Optional[QPainterPath],
-      a4: QTextItem.RenderFlags,
+      glyphs: QGlyphLayout,
+      path: Optional[QPainterPath],
+      flags: QTextItem.RenderFlags,
   ) -> None:
     """
     Calls Qt's 'void QFontEngine::addBitmapFontToPath(qreal x, qreal y, const
@@ -2479,15 +2616,15 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     y : float
       Passed on as it is.
 
-    a2 : QGlyphLayout
+    glyphs : QGlyphLayout
       Passed on as a value: Qt reads the C++ QGlyphLayout, which stays
       Python's own.
 
-    a3 : Optional[QPainterPath]
+    path : Optional[QPainterPath]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a4 : QTextItem.RenderFlags
+    flags : QTextItem.RenderFlags
       Passed on as its number.
     """
     #  void QFontEngine::addBitmapFontToPath(qreal x, qreal y, const
@@ -2495,12 +2632,12 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QFontEngine19addBitmapFontToPathEddRK12QGlyphLayoutP12Q'
         'PainterPath6QFlagsIN9QTextItem10RenderFlagEE',
-        x, y, self._valueOf(a2, 'QGlyphLayout'), self._addressOf(a3),
-        a4.value,
+        x, y, self._valueOf(glyphs, 'QGlyphLayout'), self._addressOf(path),
+        flags.value,
     )
 
   @overload(int)
-  def alphaMapForGlyph(self, a0: int) -> QImage:
+  def alphaMapForGlyph(self, glyph: int) -> QImage:
     """
     Calls Qt's 'QImage QFontEngine::alphaMapForGlyph(glyph_t a0)'.
 
@@ -2509,7 +2646,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     Returns
@@ -2522,7 +2659,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN11QFontEngine16alphaMapForGlyphEj'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFontEngine16alphaMapForGlyphEj'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, glyph)
     from . import QImage
     return QImage._cuteOwning(address)
 
@@ -2567,7 +2704,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     return QImage._cuteOwning(address)
 
   @overload(int, QTransform)
-  def alphaMapForGlyph(self, a0: int, t: QTransform) -> QImage:
+  def alphaMapForGlyph(self, glyph: int, t: QTransform) -> QImage:
     """
     Calls Qt's 'QImage QFontEngine::alphaMapForGlyph(glyph_t a0, const
     QTransform &t)'.
@@ -2577,7 +2714,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     t : QTransform
@@ -2594,14 +2731,14 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN11QFontEngine16alphaMapForGlyphEjRK10QTransform'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFontEngine16alphaMapForGlyphEjRK10QTransform'
-    address = self.uglySide.call(ritual, a0, self._valueOf(t))
+    address = self.uglySide.call(ritual, glyph, self._valueOf(t))
     from . import QImage
     return QImage._cuteOwning(address)
 
   @overload(int, QFixedPoint, QTransform)
   def alphaMapForGlyph(
       self,
-      a0: int,
+      glyph: int,
       subPixelPosition: QFixedPoint,
       t: QTransform,
   ) -> QImage:
@@ -2614,7 +2751,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     subPixelPosition : QFixedPoint
@@ -2641,7 +2778,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN11QFontEngine16alphaMapForGlyphEjRK11QFixedPointRK1'
           '0QTransform')
     address = self.uglySide.call(
-        ritual, a0, self._valueOf(subPixelPosition), self._valueOf(t),
+        ritual, glyph, self._valueOf(subPixelPosition), self._valueOf(t),
     )
     from . import QImage
     return QImage._cuteOwning(address)
@@ -2649,7 +2786,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   @overload(int, QFixedPoint, QTransform)
   def alphaRGBMapForGlyph(
       self,
-      a0: int,
+      glyph: int,
       subPixelPosition: QFixedPoint,
       t: QTransform,
   ) -> QImage:
@@ -2663,7 +2800,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
 
     subPixelPosition : QFixedPoint
@@ -2690,7 +2827,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN11QFontEngine19alphaRGBMapForGlyphEjRK11QFixedPoint'
           'RK10QTransform')
     address = self.uglySide.call(
-        ritual, a0, self._valueOf(subPixelPosition), self._valueOf(t),
+        ritual, glyph, self._valueOf(subPixelPosition), self._valueOf(t),
     )
     from . import QImage
     return QImage._cuteOwning(address)
@@ -2878,9 +3015,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   def alphaMapBoundingBox(
       self,
       glyph: int,
-      a1: QFixedPoint,
+      subPixelPosition: QFixedPoint,
       matrix: QTransform,
-      a3: GlyphFormat,
+      format: GlyphFormat,
   ) -> glyph_metrics_t:
     """
     Calls Qt's 'glyph_metrics_t QFontEngine::alphaMapBoundingBox(glyph_t
@@ -2895,7 +3032,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     glyph : int
       Passed on as it is.
 
-    a1 : QFixedPoint
+    subPixelPosition : QFixedPoint
       Passed on as a value: Qt reads the C++ QFixedPoint, which stays
       Python's own.
 
@@ -2903,7 +3040,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTransform, which stays Python's
       own.
 
-    a3 : GlyphFormat
+    format : GlyphFormat
       Passed on as its number.
 
     Returns
@@ -2923,7 +3060,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZN11QFontEngine19alphaMapBoundingBoxEjRK11QFixedPoint'
           'RK10QTransformNS_11GlyphFormatE')
     address = self.uglySide.call(
-        ritual, glyph, self._valueOf(a1), self._valueOf(matrix), a3.value,
+        ritual,
+        glyph, self._valueOf(subPixelPosition), self._valueOf(matrix),
+        format.value,
     )
     from . import glyph_metrics_t
     return glyph_metrics_t._cuteOwning(address)
@@ -3080,6 +3219,36 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     from . import glyph_metrics_t
     return glyph_metrics_t._cuteOwning(address)
 
+  @overload(int)
+  def getGlyphBearings(self, glyph: int) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QFontEngine::getGlyphBearings(glyph_t glyph, qreal
+    *leftBearing, qreal *rightBearing)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#getGlyphBearings
+
+    Parameters
+    ----------
+
+    glyph : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'leftBearing' and 'rightBearing', in that order.
+    """
+    #  void QFontEngine::getGlyphBearings(glyph_t glyph, qreal *leftBearing,
+    #      qreal *rightBearing)
+    leftBearing = ctypes.c_double()
+    rightBearing = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN11QFontEngine16getGlyphBearingsEjPdS0_',
+        glyph, ctypes.addressof(leftBearing), ctypes.addressof(rightBearing),
+    )
+    return leftBearing.value, rightBearing.value
+
   @overload(GlyphFormat)
   def glyphMargin(self, format: GlyphFormat) -> int:
     """
@@ -3098,6 +3267,60 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFontEngine11glyphMarginENS_11GlyphFormatE'
     return self.uglySide.call(ritual, format.value)
+
+  @overload(int, int, int, QFixed, QFixed)
+  @overload(int, int, int, QFixed, NoneType)
+  @overload(int, int, int, NoneType, QFixed)
+  @overload(int, int, int, NoneType, NoneType)
+  def getPointInOutline(
+      self,
+      glyph: int,
+      flags: int,
+      point: int,
+      xpos: Optional[QFixed],
+      ypos: Optional[QFixed],
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QFontEngine::getPointInOutline(glyph_t glyph, int flags,
+    quint32 point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#getPointInOutline
+
+    Parameters
+    ----------
+
+    glyph : int
+      Passed on as it is.
+
+    flags : int
+      Passed on as it is.
+
+    point : int
+      Passed on as it is.
+
+    xpos : Optional[QFixed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ypos : Optional[QFixed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'nPoints'.
+    """
+    #  int QFontEngine::getPointInOutline(glyph_t glyph, int flags, quint32
+    #      point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)
+    nPoints = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj',
+        glyph, flags, point, self._addressOf(xpos), self._addressOf(ypos),
+        ctypes.addressof(nPoints),
+    )
+    return given, nPoints.value
 
   @overload(QFixed)
   def loadKerningPairs(self, scalingFactor: QFixed) -> None:
@@ -3191,20 +3414,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual)
 
   @staticmethod
-  def addGlyphsToPath(*__, **_) -> Never:
-    """
-    Qt's 'void QFontEngine::addGlyphsToPath(glyph_t *glyphs, QFixedPoint
-    *positions, int nglyphs, QPainterPath *path, QTextItem::RenderFlags
-    flags)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.addGlyphsToPath' has no cute function yet. Qt's 'void "
-        "QFontEngine::addGlyphsToPath(glyph_t *glyphs, QFixedPoint "
-        "*positions, int nglyphs, QPainterPath *path, "
-        "QTextItem::RenderFlags flags)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
   def clearGlyphCache(*__, **_) -> Never:
     """
     Qt's 'void QFontEngine::clearGlyphCache(const void *key)': names 'void',
@@ -3229,56 +3438,21 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         "class yet.")
 
   @staticmethod
-  def getGlyphBearings(*__, **_) -> Never:
-    """
-    Qt's 'void QFontEngine::getGlyphBearings(glyph_t glyph, qreal
-    *leftBearing, qreal *rightBearing)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.getGlyphBearings' has no cute function yet. Qt's "
-        "'void QFontEngine::getGlyphBearings(glyph_t glyph, qreal "
-        "*leftBearing, qreal *rightBearing)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def getGlyphPositions(*__, **_) -> Never:
     """
     Qt's 'void QFontEngine::getGlyphPositions(const QGlyphLayout &glyphs,
     const QTransform &matrix, QTextItem::RenderFlags flags,
     QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint>
-    &positions)': takes a type Python has no way to hand over yet.
+    &positions)': names 'QVarLengthArray<glyph_t>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QFontEngine.getGlyphPositions' has no cute function yet. Qt's "
         "'void QFontEngine::getGlyphPositions(const QGlyphLayout &glyphs, "
         "const QTransform &matrix, QTextItem::RenderFlags flags, "
         "QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint> "
-        "&positions)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getPointInOutline(*__, **_) -> Never:
-    """
-    Qt's 'int QFontEngine::getPointInOutline(glyph_t glyph, int flags,
-    quint32 point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.getPointInOutline' has no cute function yet. Qt's "
-        "'int QFontEngine::getPointInOutline(glyph_t glyph, int flags, "
-        "quint32 point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def getSfntTableData(*__, **_) -> Never:
-    """
-    Qt's 'bool QFontEngine::getSfntTableData(uint tag, uchar *buffer, uint
-    *length) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.getSfntTableData' has no cute function yet. Qt's "
-        "'bool QFontEngine::getSfntTableData(uint tag, uchar *buffer, uint "
-        "*length) const': takes a number to change where it is.")
+        "&positions)': names 'QVarLengthArray<glyph_t>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getTrueTypeGlyphIndex(*__, **_) -> Never:
@@ -3348,16 +3522,3 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         "'QFontEngine.setGlyphCache' has no cute function yet. Qt's 'void "
         "QFontEngine::setGlyphCache(const void *key, QFontEngineGlyphCache "
         "*data)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def stringToCMap(*__, **_) -> Never:
-    """
-    Qt's 'int QFontEngine::stringToCMap(const QChar *str, int len,
-    QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.stringToCMap' has no cute function yet. Qt's 'int "
-        "QFontEngine::stringToCMap(const QChar *str, int len, QGlyphLayout "
-        "*glyphs, int *nglyphs, ShaperFlags flags) const': takes a number "
-        "to change where it is.")

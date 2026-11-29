@@ -217,7 +217,7 @@ class QCommandLinkButton(QPushButton):
     return QSize._cuteOwning(address)
 
   @overload(int)
-  def heightForWidth(self, a0: int) -> int:
+  def heightForWidth(self, width: int) -> int:
     """
     Calls Qt's 'int QCommandLinkButton::heightForWidth(int a0) const'.
 
@@ -227,14 +227,14 @@ class QCommandLinkButton(QPushButton):
     Parameters
     ----------
 
-    a0 : int
+    width : int
       Passed on as it is.
     """
     #  int QCommandLinkButton::heightForWidth(int a0) const
     ritual = 'ritual_ZNK18QCommandLinkButton14heightForWidthEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QCommandLinkButton14heightForWidthEi'
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, width)
 
   def minimumSizeHint(self) -> QSize:
     """

@@ -12,6 +12,7 @@ QNonContiguousByteDevice binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QMetaObject
 
@@ -42,7 +43,7 @@ class QNonContiguousByteDevice(QObject):
   -----------
 
   Every function of Qt's QNonContiguousByteDevice that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'readPointer',
   'advanceReadPointer', 'atEnd', 'pos', 'reset', 'size', 'readyRead',
   'readProgress'. None can be made from Python: one comes out of a function
   of another class that gives one back.
@@ -54,8 +55,6 @@ class QNonContiguousByteDevice(QObject):
     of Qt's own inner workings.
   - Qt's 'int QNonContiguousByteDevice::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const char *QNonContiguousByteDevice::readPointer(qint64
-    maximumLength, qint64 &len)': takes a number to change where it is.
   - Qt's 'QNonContiguousByteDevice::~QNonContiguousByteDevice()': the
     destructor: Python never removes a C++ QNonContiguousByteDevice.
 
@@ -81,8 +80,8 @@ class QNonContiguousByteDevice(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNonContiguousByteDevice that has no cute function yet,
-    '__init__', 'readPointer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,6 +304,46 @@ class QNonContiguousByteDevice(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, int)
+  def readPointer(
+      self,
+      maximumLength: int,
+      len: int,
+  ) -> Tuple[Optional[str], int]:
+    """
+    Calls Qt's 'const char *QNonContiguousByteDevice::readPointer(qint64
+    maximumLength, qint64 &len)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevice.html#readPointer
+
+    Parameters
+    ----------
+
+    maximumLength : int
+      Passed on as it is.
+
+    len : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[Optional[str], int]
+      The text Qt gave back. None when Qt gave back no text. Then what Qt
+      left in 'len'.
+    """
+    #  const char *QNonContiguousByteDevice::readPointer(qint64
+    #      maximumLength, qint64 &len)
+    len = ctypes.c_longlong(len)
+    chars = self.uglySide.call(
+        'ritual_ZN24QNonContiguousByteDevice11readPointerExRx',
+        maximumLength, ctypes.addressof(len),
+    )
+    given = None if not chars else ctypes.string_at(chars).decode()
+    return given, len.value
+
   @overload(int)
   def advanceReadPointer(self, amount: int) -> bool:
     """
@@ -368,16 +407,4 @@ class QNonContiguousByteDevice(QObject):
     self.uglySide.call(
         'ritual_ZN24QNonContiguousByteDevice12readProgressExx',
         current, total,
-    )
-
-  @staticmethod
-  def readPointer(*__, **_) -> Never:
-    """
-    Qt's 'const char *QNonContiguousByteDevice::readPointer(qint64
-    maximumLength, qint64 &len)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QNonContiguousByteDevice.readPointer' has no cute function yet. "
-        "Qt's 'const char *QNonContiguousByteDevice::readPointer(qint64 "
-        "maximumLength, qint64 &len)': takes a number to change where it is."
     )

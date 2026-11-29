@@ -113,6 +113,12 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QtFontStyle::Key'
 
+    #  What C++ makes a QtFontStyle::Key of, unasked, where a
+    #  QtFontStyle::Key is taken: the one argument of each constructor Qt
+    #  does not declare 'explicit'. A call given one of these where a
+    #  QtFontStyle::Key is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('str',)
+
     #  Qt's '~QtFontStyle::Key()'. Naming it makes this a value class: Python
     #  owns every C++ QtFontStyle::Key behind a cute one, and removes it by
     #  this ritual.
@@ -286,6 +292,12 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtFontStyle'
 
+  #  What C++ makes a QtFontStyle of, unasked, where a QtFontStyle is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QtFontStyle is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QtFontStyle.Key',)
+
   #  Qt's '~QtFontStyle()'. Naming it makes this a value class: Python owns
   #  every C++ QtFontStyle behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QtFontStyleD1Ev'
@@ -360,7 +372,7 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
 
   @overload(int)
   @overload(int, bool)
-  def pixelSize(self, size: int, a1: bool = False) -> Optional[QtFontSize]:
+  def pixelSize(self, size: int, add: bool = False) -> Optional[QtFontSize]:
     """
     Calls Qt's 'QtFontSize *QtFontStyle::pixelSize(unsigned short size, bool
     a1)'.
@@ -373,7 +385,7 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
     size : int
       Passed on as it is.
 
-    a1 : bool
+    add : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
 
     Returns
@@ -385,7 +397,7 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontSize *QtFontStyle::pixelSize(unsigned short size, bool a1)
     address = self.uglySide.call(
-        'ritual_ZN11QtFontStyle9pixelSizeEtb', size, a1,
+        'ritual_ZN11QtFontStyle9pixelSizeEtb', size, add,
     )
     from . import QtFontSize
     return QtFontSize._cuteAt(address)

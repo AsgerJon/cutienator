@@ -75,7 +75,8 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickPropertyAction::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -155,6 +156,12 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPropertyAction'
+
+  #  What C++ makes a QQuickPropertyAction of, unasked, where a
+  #  QQuickPropertyAction is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPropertyAction is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickPropertyAction Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -267,7 +274,7 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
 
   @overload(QObject)
   @overload(NoneType)
-  def setTargetObject(self, a0: Optional[QObject]) -> None:
+  def setTargetObject(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuickPropertyAction::setTargetObject(QObject *a0)'.
 
@@ -277,18 +284,18 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPropertyAction::setTargetObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickPropertyAction15setTargetObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )
 
   @overload(str)
-  def setProperty(self, a0: str) -> None:
+  def setProperty(self, n: str) -> None:
     """
     Calls Qt's 'void QQuickPropertyAction::setProperty(const QString &a0)'.
 
@@ -298,16 +305,16 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : str
+    n : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickPropertyAction::setProperty(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickPropertyAction11setPropertyERK7QString', a0,
+        'ritual_ZN20QQuickPropertyAction11setPropertyERK7QString', n,
     )
 
   @overload(str)
-  def setProperties(self, a0: str) -> None:
+  def setProperties(self, p: str) -> None:
     """
     Calls Qt's 'void QQuickPropertyAction::setProperties(const QString &a0)'.
 
@@ -317,16 +324,16 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : str
+    p : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickPropertyAction::setProperties(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickPropertyAction13setPropertiesERK7QString', a0,
+        'ritual_ZN20QQuickPropertyAction13setPropertiesERK7QString', p,
     )
 
   @overload(QVariant)
-  def setValue(self, a0: QVariant) -> None:
+  def setValue(self, v: QVariant) -> None:
     """
     Calls Qt's 'void QQuickPropertyAction::setValue(const QVariant &a0)'.
 
@@ -335,14 +342,14 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : QVariant
+    v : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQuickPropertyAction::setValue(const QVariant &a0)
     self.uglySide.call(
         'ritual_ZN20QQuickPropertyAction8setValueERK8QVariant',
-        self._valueOf(a0),
+        self._valueOf(v),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

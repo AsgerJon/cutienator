@@ -14,10 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class JSCallArguments(CuteMixin, metaclass=MetaCute):
@@ -32,17 +40,13 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::JSCallArguments yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Every function of Qt's QV4::JSCallArguments that has a ritual and that
+  Python can call so far, 1 name in all: 'callData'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QV4::JSCallArguments::JSCallArguments(const Scope &scope, int
-    argc)': takes a type Python has no way to hand over yet.
-  - Qt's 'CallData *QV4::JSCallArguments::callData(const Scope &scope, const
-    FunctionObject *f) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QV4::JSCallArguments::~JSCallArguments()': the destructor: Python
     removes its C++ QV4::JSCallArguments by it, and has no other use for it.
 
@@ -58,9 +62,6 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::JSCallArguments back gives a copy the ritual
     made for Python, in a new cute QV4::JSCallArguments.
-  - Each name of Qt's QV4::JSCallArguments that has no cute function yet,
-    '__init__', 'callData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -74,6 +75,12 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::JSCallArguments'
+
+  #  What C++ makes a QV4::JSCallArguments of, unasked, where a
+  #  QV4::JSCallArguments is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QV4::JSCallArguments is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.Scope',)
 
   #  Qt's '~QV4::JSCallArguments()'. Naming it makes this a value class:
   #  Python owns every C++ QV4::JSCallArguments behind a cute one, and
@@ -92,6 +99,47 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['QV4.Scope'])
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.FunctionObject'])
+  @overload(WAIT['QV4.Scope'], NoneType)
+  def callData(
+      self,
+      scope: QV4.Scope,
+      f: Optional[QV4.FunctionObject] = None,
+  ) -> Optional[QV4.CallData]:
+    """
+    Calls Qt's 'CallData *QV4::JSCallArguments::callData(const Scope &scope,
+    const FunctionObject *f) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-jscallarguments.html#callData
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    f : Optional[QV4.FunctionObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QV4.CallData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  CallData *QV4::JSCallArguments::callData(const Scope &scope, const
+    #      FunctionObject *f) const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV415JSCallArguments8callDataERKNS_5ScopeEPKNS_14Functi'
+        'onObjectE',
+        self._addressOf(scope), self._addressOf(f),
+    )
+    return QV4.CallData._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,16 +156,32 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['QV4.Scope'])
+  @overload(WAIT['QV4.Scope'], int)
+  def __init__(self, scope: QV4.Scope, argc: int = 0) -> None:
     """
-    Qt's 'QV4::JSCallArguments::JSCallArguments(const Scope &scope, int
-    argc)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QV4::JSCallArguments::JSCallArguments(const Scope &scope, int argc)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-jscallarguments.html#JSCallArguments
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    argc : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
     """
-    raise NotImplementedError(
-        "'QV4.JSCallArguments.__init__' has no cute function yet. Qt's "
-        "'QV4::JSCallArguments::JSCallArguments(const Scope &scope, int "
-        "argc)': takes a type Python has no way to hand over yet.")
+    #  QV4::JSCallArguments::JSCallArguments(const Scope &scope, int argc)
+    self._noteCreation(JSCallArguments, lambda: Rituals.call(
+        'ritual_ZN3QV415JSCallArgumentsC1ERKNS_5ScopeEi',
+        self._addressOf(scope), argc,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,16 +202,3 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def callData(*__, **_) -> Never:
-    """
-    Qt's 'CallData *QV4::JSCallArguments::callData(const Scope &scope, const
-    FunctionObject *f) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QV4.JSCallArguments.callData' has no cute function yet. Qt's "
-        "'CallData *QV4::JSCallArguments::callData(const Scope &scope, "
-        "const FunctionObject *f) const': takes a type Python has no way to "
-        "hand over yet.")

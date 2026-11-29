@@ -9,13 +9,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import Qt, QEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from . import QBasicTimer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QBasicTimer = WAIT['QBasicTimer']
 
 
 class QTimerEvent(QEvent):
@@ -30,20 +39,16 @@ class QTimerEvent(QEvent):
   -----------
 
   Every function of Qt's QTimerEvent that has a ritual and that Python can
-  call so far, 3 names in all: 'clone', 'timerId', 'id'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 4 names in all: 'clone', 'timerId', 'id', 'matches'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTimerEvent::QTimerEvent(const QTimerEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QTimerEvent &QTimerEvent::operator=(const QTimerEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTimerEvent::~QTimerEvent()': the destructor: Python never removes
     a C++ QTimerEvent.
-  - Qt's 'bool QTimerEvent::matches(const QBasicTimer &timer) const': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -61,9 +66,6 @@ class QTimerEvent(QEvent):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTimerEvent.
-  - Each name of Qt's QTimerEvent that has no cute function yet, 'matches',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +143,26 @@ class QTimerEvent(QEvent):
     #  Qt::TimerId QTimerEvent::id() const
     return Qt.TimerId(self.uglySide.call('ritual_ZNK11QTimerEvent2idEv'))
 
+  @overload(QBasicTimer)
+  def matches(self, timer: QBasicTimer) -> bool:
+    """
+    Calls Qt's 'bool QTimerEvent::matches(const QBasicTimer &timer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerevent.html#matches
+
+    Parameters
+    ----------
+
+    timer : QBasicTimer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QTimerEvent::matches(const QBasicTimer &timer) const
+    return self.uglySide.call(
+        'ritual_ZNK11QTimerEvent7matchesERK11QBasicTimer',
+        self._addressOf(timer),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +178,26 @@ class QTimerEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, timerId: QTimerEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QTimerEvent::QTimerEvent(const
+    QTimerEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimerevent.html#QTimerEvent
+
+    Parameters
+    ----------
+
+    timerId : QTimerEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QTimerEvent::QTimerEvent(const QTimerEvent &a0)
+    self._noteCreation(QTimerEvent, lambda: Rituals.call(
+        'ritual_ZN11QTimerEventC1ERKS_', self._addressOf(timerId),
+    ))
 
   @overload(int)
   def __init__(self, timerId: int) -> None:
@@ -214,14 +256,3 @@ class QTimerEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def matches(*__, **_) -> Never:
-    """
-    Qt's 'bool QTimerEvent::matches(const QBasicTimer &timer) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTimerEvent.matches' has no cute function yet. Qt's 'bool "
-        "QTimerEvent::matches(const QBasicTimer &timer) const': takes a "
-        "type Python has no way to hand over yet.")

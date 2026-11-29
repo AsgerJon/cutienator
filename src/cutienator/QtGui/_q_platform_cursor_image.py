@@ -236,7 +236,7 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(Qt.CursorShape)
-  def set(self, a0: Qt.CursorShape) -> None:
+  def set(self, id: Qt.CursorShape) -> None:
     """
     Calls Qt's 'void QPlatformCursorImage::set(Qt::CursorShape a0)'.
 
@@ -245,10 +245,10 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.CursorShape
+    id : Qt.CursorShape
       Passed on as its number.
     """
     #  void QPlatformCursorImage::set(Qt::CursorShape a0)
     self.uglySide.call(
-        'ritual_ZN20QPlatformCursorImage3setEN2Qt11CursorShapeE', a0.value,
+        'ritual_ZN20QPlatformCursorImage3setEN2Qt11CursorShapeE', id.value,
     )

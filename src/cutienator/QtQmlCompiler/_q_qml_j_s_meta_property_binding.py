@@ -66,20 +66,20 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     ScriptBindingValueType valueType)': names the enum
     'ScriptBindingValueType', whose class cannot be named here.
   - Qt's 'void QQmlJSMetaPropertyBinding::setGroupBinding(const
-    QSharedPointer<const QQmlJSScope> &groupScope)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &groupScope)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
   - Qt's 'void QQmlJSMetaPropertyBinding::setAttachedBinding(const
-    QSharedPointer<const QQmlJSScope> &attachingScope)': takes a type Python
-    has no way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &attachingScope)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
   - Qt's 'void QQmlJSMetaPropertyBinding::setObject(const QString &typeName,
-    const QSharedPointer<const QQmlJSScope> &type)': takes a type Python has
-    no way to hand over yet.
+    const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
   - Qt's 'void QQmlJSMetaPropertyBinding::setInterceptor(const QString
-    &typeName, const QSharedPointer<const QQmlJSScope> &type)': takes a type
-    Python has no way to hand over yet.
+    &typeName, const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
   - Qt's 'void QQmlJSMetaPropertyBinding::setValueSource(const QString
-    &typeName, const QSharedPointer<const QQmlJSScope> &type)': takes a type
-    Python has no way to hand over yet.
+    &typeName, const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
   - Qt's 'QSharedPointer<const QQmlJSScope>
     QQmlJSMetaPropertyBinding::literalType(const QQmlJSTypeResolver
     *resolver) const': gives a type Python has no way to take yet.
@@ -136,6 +136,12 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSMetaPropertyBinding'
+
+  #  What C++ makes a QQmlJSMetaPropertyBinding of, unasked, where a
+  #  QQmlJSMetaPropertyBinding is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQmlJSMetaPropertyBinding is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlJS.SourceLocation',)
 
   #  Qt's '~QQmlJSMetaPropertyBinding()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlJSMetaPropertyBinding behind a cute one, and
@@ -985,54 +991,55 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   def setAttachedBinding(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setAttachedBinding(const
-    QSharedPointer<const QQmlJSScope> &attachingScope)': takes a type Python
-    has no way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &attachingScope)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaPropertyBinding.setAttachedBinding' has no cute "
         "function yet. Qt's 'void "
         "QQmlJSMetaPropertyBinding::setAttachedBinding(const "
-        "QSharedPointer<const QQmlJSScope> &attachingScope)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<const QQmlJSScope> &attachingScope)': names "
+        "'QSharedPointer<const QQmlJSScope>', which has no cute class yet.")
 
   @staticmethod
   def setGroupBinding(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setGroupBinding(const
-    QSharedPointer<const QQmlJSScope> &groupScope)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &groupScope)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaPropertyBinding.setGroupBinding' has no cute function "
         "yet. Qt's 'void QQmlJSMetaPropertyBinding::setGroupBinding(const "
-        "QSharedPointer<const QQmlJSScope> &groupScope)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<const QQmlJSScope> &groupScope)': names "
+        "'QSharedPointer<const QQmlJSScope>', which has no cute class yet.")
 
   @staticmethod
   def setInterceptor(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setInterceptor(const QString
-    &typeName, const QSharedPointer<const QQmlJSScope> &type)': takes a type
-    Python has no way to hand over yet.
+    &typeName, const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaPropertyBinding.setInterceptor' has no cute function "
         "yet. Qt's 'void QQmlJSMetaPropertyBinding::setInterceptor(const "
         "QString &typeName, const QSharedPointer<const QQmlJSScope> "
-        "&type)': takes a type Python has no way to hand over yet.")
+        "&type)': names 'QSharedPointer<const QQmlJSScope>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setObject(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setObject(const QString &typeName,
-    const QSharedPointer<const QQmlJSScope> &type)': takes a type Python has
-    no way to hand over yet.
+    const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaPropertyBinding.setObject' has no cute function yet. "
         "Qt's 'void QQmlJSMetaPropertyBinding::setObject(const QString "
-        "&typeName, const QSharedPointer<const QQmlJSScope> &type)': takes "
-        "a type Python has no way to hand over yet.")
+        "&typeName, const QSharedPointer<const QQmlJSScope> &type)': names "
+        "'QSharedPointer<const QQmlJSScope>', which has no cute class yet.")
 
   @staticmethod
   def setScriptBinding(*__, **_) -> Never:
@@ -1054,14 +1061,15 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   def setValueSource(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setValueSource(const QString
-    &typeName, const QSharedPointer<const QQmlJSScope> &type)': takes a type
-    Python has no way to hand over yet.
+    &typeName, const QSharedPointer<const QQmlJSScope> &type)': names
+    'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaPropertyBinding.setValueSource' has no cute function "
         "yet. Qt's 'void QQmlJSMetaPropertyBinding::setValueSource(const "
         "QString &typeName, const QSharedPointer<const QQmlJSScope> "
-        "&type)': takes a type Python has no way to hand over yet.")
+        "&type)': names 'QSharedPointer<const QQmlJSScope>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def valueSourceType(*__, **_) -> Never:

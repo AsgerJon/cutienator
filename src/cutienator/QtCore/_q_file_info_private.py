@@ -147,7 +147,7 @@ class QFileInfoPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractFileEngine.FileFlags)
-  def getFileFlags(self, a0: QAbstractFileEngine.FileFlags) -> int:
+  def getFileFlags(self, request: QAbstractFileEngine.FileFlags) -> int:
     """
     Calls Qt's 'uint
     QFileInfoPrivate::getFileFlags(QAbstractFileEngine::FileFlags a0) const'.
@@ -157,7 +157,7 @@ class QFileInfoPrivate(QSharedData):
     Parameters
     ----------
 
-    a0 : QAbstractFileEngine.FileFlags
+    request : QAbstractFileEngine.FileFlags
       Passed on as its number.
     """
     #  uint QFileInfoPrivate::getFileFlags(QAbstractFileEngine::FileFlags a0)
@@ -165,7 +165,7 @@ class QFileInfoPrivate(QSharedData):
     return self.uglySide.call(
         'ritual_ZNK16QFileInfoPrivate12getFileFlagsE6QFlagsIN19QAbstractFil'
         'eEngine8FileFlagEE',
-        a0.value,
+        request.value,
     )
 
   @overload(int)

@@ -272,7 +272,7 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QAnimationClipData) -> None:
+  def __init__(self, rhs: QAnimationClipData) -> None:
     """
     Notes what was given, for Qt's
     'Qt3DAnimation::QAnimationClipData::QAnimationClipData(const
@@ -284,7 +284,7 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QAnimationClipData
+    rhs : QAnimationClipData
       Passed on as a value: Qt reads the C++
       Qt3DAnimation::QAnimationClipData, which stays Python's own.
     """
@@ -292,7 +292,7 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     #      QAnimationClipData &a0)
     self._noteCreation(QAnimationClipData, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1ERKS0_',
-        self._valueOf(a0),
+        self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

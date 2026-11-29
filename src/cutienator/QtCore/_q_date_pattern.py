@@ -53,10 +53,11 @@ class QDatePattern(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs)': names
+    'QList<QDatePattern::Field>', which has no cute class yet.
   - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs, int
-    centuryStart)': takes a type Python has no way to hand over yet.
+    centuryStart)': names 'QList<QDatePattern::Field>', which has no cute
+    class yet.
   - Qt's 'std::optional<int> QDatePattern::baseYear() const': gives a type
     Python has no way to take yet.
   - Qt's 'QtTemporalPattern::ParseResult<QDate>
@@ -336,17 +337,19 @@ class QDatePattern(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs)': takes a type
-      Python has no way to hand over yet.
+    - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs)': names
+      'QList<QDatePattern::Field>', which has no cute class yet.
     - Qt's 'QDatePattern::QDatePattern(const QList<Field> &fs, int
-      centuryStart)': takes a type Python has no way to hand over yet.
+      centuryStart)': names 'QList<QDatePattern::Field>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QDatePattern.__init__' has no cute function yet. Qt's "
-        "'QDatePattern::QDatePattern(const QList<Field> &fs)': takes a type "
-        "Python has no way to hand over yet. Qt's "
+        "'QDatePattern::QDatePattern(const QList<Field> &fs)': names "
+        "'QList<QDatePattern::Field>', which has no cute class yet. Qt's "
         "'QDatePattern::QDatePattern(const QList<Field> &fs, int "
-        "centuryStart)': takes a type Python has no way to hand over yet.")
+        "centuryStart)': names 'QList<QDatePattern::Field>', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,7 +108,7 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def resolve(self, a0: QUrl) -> QUrl:
+  def resolve(self, source: QUrl) -> QUrl:
     """
     Calls Qt's 'QUrl QMultimediaPrivate::AbstractSourceResolver::resolve(QUrl
     a0) const'.
@@ -119,7 +119,7 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QUrl
+    source : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
     Returns
@@ -133,7 +133,7 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK18QMultimediaPrivate22AbstractSourceResolver7resolveE4QU'
         'rl',
-        self._valueOf(a0),
+        self._valueOf(source),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)

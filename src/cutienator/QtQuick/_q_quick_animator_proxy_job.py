@@ -69,8 +69,8 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   - Qt's 'QQuickAnimatorProxyJob::~QQuickAnimatorProxyJob()': the destructor:
     Python never removes a C++ QQuickAnimatorProxyJob.
   - Qt's 'const QSharedPointer<QAbstractAnimationJob>
-    &QQuickAnimatorProxyJob::job() const': gives a type Python has no way to
-    take yet.
+    &QQuickAnimatorProxyJob::job() const': gives
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -148,7 +148,7 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   @overload(QQuickAbstractAnimation)
   @overload(NoneType)
   def findAnimationContext(
-      a0: Optional[QQuickAbstractAnimation],
+      a: Optional[QQuickAbstractAnimation],
   ) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
@@ -161,7 +161,7 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : Optional[QQuickAbstractAnimation]
+    a : Optional[QQuickAbstractAnimation]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -177,7 +177,7 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     address = Rituals.call(
         'ritual_ZN22QQuickAnimatorProxyJob20findAnimationContextEP23QQuickA'
         'bstractAnimation',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(a),
     )
     return QObject._cuteAt(address)
 
@@ -368,7 +368,7 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     self.uglySide.call(ritual, a0)
 
   @overload(int)
-  def updateLoopCount(self, a0: int) -> None:
+  def updateLoopCount(self, loopCount: int) -> None:
     """
     Calls Qt's 'void QQuickAnimatorProxyJob::updateLoopCount(int a0)'.
 
@@ -378,14 +378,14 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
     Parameters
     ----------
 
-    a0 : int
+    loopCount : int
       Passed on as it is.
     """
     #  void QQuickAnimatorProxyJob::updateLoopCount(int a0)
     ritual = 'ritual_ZN22QQuickAnimatorProxyJob15updateLoopCountEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN22QQuickAnimatorProxyJob15updateLoopCountEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, loopCount)
 
   @overload(QAbstractAnimationJob.State, QAbstractAnimationJob.State)
   def updateState(
@@ -504,11 +504,12 @@ class QQuickAnimatorProxyJob(QObject, QAbstractAnimationJob):
   def job(*__, **_) -> Never:
     """
     Qt's 'const QSharedPointer<QAbstractAnimationJob>
-    &QQuickAnimatorProxyJob::job() const': gives a type Python has no way to
-    take yet.
+    &QQuickAnimatorProxyJob::job() const': gives
+    'QSharedPointer<QAbstractAnimationJob>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickAnimatorProxyJob.job' has no cute function yet. Qt's 'const "
         "QSharedPointer<QAbstractAnimationJob> "
-        "&QQuickAnimatorProxyJob::job() const': gives a type Python has no "
-        "way to take yet.")
+        "&QQuickAnimatorProxyJob::job() const': gives "
+        "'QSharedPointer<QAbstractAnimationJob>', which has no cute class "
+        "yet.")

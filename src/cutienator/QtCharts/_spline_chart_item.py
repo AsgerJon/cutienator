@@ -76,7 +76,7 @@ class SplineChartItem(XYChart):
   - Qt's 'int SplineChartItem::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
   - Qt's 'QList<qreal> SplineChartItem::firstControlPoints(const QList<qreal>
-    &list)': takes a type Python has no way to hand over yet.
+    &list)': names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -156,6 +156,12 @@ class SplineChartItem(XYChart):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'SplineChartItem'
+
+  #  What C++ makes a SplineChartItem of, unasked, where a SplineChartItem is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a SplineChartItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSplineSeries',)
 
   #  Fallback Variables
 
@@ -720,10 +726,10 @@ class SplineChartItem(XYChart):
   def firstControlPoints(*__, **_) -> Never:
     """
     Qt's 'QList<qreal> SplineChartItem::firstControlPoints(const QList<qreal>
-    &list)': takes a type Python has no way to hand over yet.
+    &list)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SplineChartItem.firstControlPoints' has no cute function yet. "
         "Qt's 'QList<qreal> SplineChartItem::firstControlPoints(const "
-        "QList<qreal> &list)': takes a type Python has no way to hand over "
-        "yet.")
+        "QList<qreal> &list)': names 'QList<qreal>', which has no cute "
+        "class yet.")

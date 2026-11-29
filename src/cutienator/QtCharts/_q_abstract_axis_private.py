@@ -22,9 +22,9 @@ from ..QtCore import Qt, QObject
 from . import QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QEasingCurve, QMetaObject, QVariant
   from ..QtWidgets import QGraphicsItem
   from . import AbstractDomain, ChartAxisElement, ChartTheme, QAbstractAxis
 else:
@@ -34,6 +34,7 @@ else:
   AbstractDomain = WAIT['AbstractDomain']
   ChartTheme = WAIT['ChartTheme']
   QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QVariant = WAIT['QVariant']
 
@@ -54,11 +55,12 @@ class QAbstractAxisPrivate(QObject):
   -----------
 
   Every function of Qt's QAbstractAxisPrivate that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'alignment',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'alignment',
   'orientation', 'setAlignment', 'setLabelsTruncated', 'initializeDomain',
-  'initializeGraphics', 'initializeTheme', 'setMin', 'setMax', 'setRange',
-  'min', 'max', 'axisItem', 'handleRangeChanged', 'rangeChanged', 'q_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'initializeGraphics', 'initializeTheme', 'initializeAnimations', 'setMin',
+  'setMax', 'setRange', 'min', 'max', 'axisItem', 'handleRangeChanged',
+  'rangeChanged', 'q_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +71,6 @@ class QAbstractAxisPrivate(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractAxisPrivate::~QAbstractAxisPrivate()': the destructor:
     Python never removes a C++ QAbstractAxisPrivate.
-  - Qt's 'void
-    QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractAxis *QAbstractAxisPrivate::q_func() const': takes
     in Python what 'QAbstractAxis *QAbstractAxisPrivate::q_func()' takes.
 
@@ -95,9 +93,6 @@ class QAbstractAxisPrivate(QObject):
   - Qt tells when it has removed the C++ QAbstractAxisPrivate. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractAxisPrivate that has no cute function yet,
-    'initializeAnimations', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +151,12 @@ class QAbstractAxisPrivate(QObject):
   __qt_class__ = 'QAbstractAxisPrivate'
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
+
+  #  What C++ makes a QAbstractAxisPrivate of, unasked, where a
+  #  QAbstractAxisPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractAxisPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractAxis',)
 
   #  A C++ QAbstractAxisPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -586,6 +587,42 @@ class QAbstractAxisPrivate(QObject):
           'meb')
     self.uglySide.call(ritual, self._addressOf(theme), forced)
 
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractaxisprivate.html#initializeAnimations
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAbstractAxisPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN20QAbstractAxisPrivate20initializeAnimationsE6QFlagsIN6QC'
+        'hart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
+
   def min(self) -> float:
     """
     Calls Qt's 'qreal QAbstractAxisPrivate::min()'.
@@ -687,18 +724,3 @@ class QAbstractAxisPrivate(QObject):
     address = self.uglySide.call('ritual_ZN20QAbstractAxisPrivate6q_funcEv')
     from . import QAbstractAxis
     return QAbstractAxis._cuteAt(address)
-
-  @staticmethod
-  def initializeAnimations(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractAxisPrivate.initializeAnimations' has no cute function "
-        "yet. Qt's 'void "
-        "QAbstractAxisPrivate::initializeAnimations(QChart::AnimationOptions"
-        " options, int duration, QEasingCurve &curve)': takes a type Python "
-        "has no way to hand over yet.")

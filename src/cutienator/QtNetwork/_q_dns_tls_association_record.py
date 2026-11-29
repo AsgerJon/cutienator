@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 
 
@@ -36,9 +34,9 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDnsTlsAssociationRecord that has a ritual and that
-  Python can call so far, 6 names in all: 'name', 'timeToLive', 'usage',
-  'selector', 'matchType', 'value'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 7 names in all: 'swap', 'name', 'timeToLive',
+  'usage', 'selector', 'matchType', 'value'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +53,6 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDnsTlsAssociationRecord::~QDnsTlsAssociationRecord()': the
     destructor: Python removes its C++ QDnsTlsAssociationRecord by it, and
     has no other use for it.
-  - Qt's 'void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord
-    &other)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -75,9 +71,6 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDnsTlsAssociationRecord back gives a copy the ritual
     made for Python, in a new cute QDnsTlsAssociationRecord.
-  - Each name of Qt's QDnsTlsAssociationRecord that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QDnsTlsAssociationRecord, each a class in
@@ -338,16 +331,26 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDnsTlsAssociationRecord) -> None:
     """
-    Qt's 'void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdnstlsassociationrecord.html#swap
+
+    Parameters
+    ----------
+
+    other : QDnsTlsAssociationRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDnsTlsAssociationRecord.swap' has no cute function yet. Qt's "
-        "'void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord &other)
+    self.uglySide.call(
+        'ritual_ZN24QDnsTlsAssociationRecord4swapERS_',
+        self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QDnsTlsAssociationRecord>': the list of

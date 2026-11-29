@@ -1410,7 +1410,7 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     self.uglySide.call('ritual_ZN17QDeclarativePlace8finishedEv')
 
   @overload(str, QVariant)
-  def contactsModified(self, a0: str, a1: QVariant) -> None:
+  def contactsModified(self, key: str, a1: QVariant) -> None:
     """
     Calls Qt's 'void QDeclarativePlace::contactsModified(const QString &a0,
     const QVariant &a1)'.
@@ -1421,7 +1421,7 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : str
+    key : str
       Passed on as it is: a QString is made of it for the call.
 
     a1 : QVariant
@@ -1433,7 +1433,7 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN17QDeclarativePlace16contactsModifiedERK7QStringRK8QVaria'
         'nt',
-        a0, self._valueOf(a1),
+        key, self._valueOf(a1),
     )
 
   def pluginReady(self) -> None:

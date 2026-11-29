@@ -50,8 +50,9 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
   - Qt's 'QQmlTranslationPropertyTranslationDataFunctor::
     QQmlTranslationPropertyTranslationDataFunctor(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QQmlTranslation &translationData)': takes a type Python has no way to
-    hand over yet.
+    QQmlTranslation &translationData)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'bool
     QQmlTranslationPropertyTranslationDataFunctor::operator()(QMetaType
     metaType, void *dataPtr)': names 'void', which has no cute class yet.
@@ -131,8 +132,9 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
     Qt's 'QQmlTranslationPropertyTranslationDataFunctor::
     QQmlTranslationPropertyTranslationDataFunctor(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QQmlTranslation &translationData)': takes a type Python has no way to
-    hand over yet.
+    QQmlTranslation &translationData)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlTranslationPropertyTranslationDataFunctor.__init__' has no "
@@ -140,8 +142,9 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
         "'QQmlTranslationPropertyTranslationDataFunctor::QQmlTranslationProp"
         "ertyTranslationDataFunctor(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
-        "const QQmlTranslation &translationData)': takes a type Python has "
-        "no way to hand over yet.")
+        "const QQmlTranslation &translationData)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

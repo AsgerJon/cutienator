@@ -7,6 +7,7 @@ QRectF binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
   from . import QMarginsF, QPointF, QRect, QSizeF
 else:
@@ -43,26 +44,23 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRectF that has a ritual and that Python can call so
-  far, 64 names in all: 'isNull', 'isEmpty', 'isValid', 'normalized', 'left',
+  far, 66 names in all: 'isNull', 'isEmpty', 'isValid', 'normalized', 'left',
   'top', 'right', 'bottom', 'x', 'y', 'setLeft', 'setTop', 'setRight',
   'setBottom', 'setX', 'setY', 'topLeft', 'bottomRight', 'topRight',
   'bottomLeft', 'center', 'setTopLeft', 'setBottomRight', 'setTopRight',
   'setBottomLeft', 'moveLeft', 'moveTop', 'moveRight', 'moveBottom',
   'moveTopLeft', 'moveBottomRight', 'moveTopRight', 'moveBottomLeft',
   'moveCenter', 'translate', 'translated', 'transposed', 'moveTo', 'setRect',
-  'setCoords', 'adjust', 'adjusted', 'size', 'width', 'height', 'setWidth',
-  'setHeight', 'setSize', '__or__', '__and__', '__ior__', '__iand__',
-  'contains', 'united', 'intersected', 'intersects', 'marginsAdded',
-  'marginsRemoved', '__iadd__', '__isub__', '__eq__', '__ne__', 'toRect',
-  'toAlignedRect'. It can be made from Python, in 5 ways; see '__init__'.
+  'getRect', 'setCoords', 'getCoords', 'adjust', 'adjusted', 'size', 'width',
+  'height', 'setWidth', 'setHeight', 'setSize', '__or__', '__and__',
+  '__ior__', '__iand__', 'contains', 'united', 'intersected', 'intersects',
+  'marginsAdded', 'marginsRemoved', '__iadd__', '__isub__', '__eq__',
+  '__ne__', 'toRect', 'toAlignedRect'. It can be made from Python, in 5 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QRectF::getRect(qreal *x, qreal *y, qreal *w, qreal *h)
-    const': takes a number to change where it is.
-  - Qt's 'void QRectF::getCoords(qreal *x1, qreal *y1, qreal *x2, qreal *y2)
-    const': takes a number to change where it is.
   - Qt's 'bool operator==(const QRect &lhs, const QRectF &rhs)': takes in
     Python what 'bool operator==(const QRectF &lhs, const QRect &rhs)' takes.
   - Qt's 'bool operator!=(const QRect &lhs, const QRectF &rhs)': takes in
@@ -81,9 +79,6 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRectF back gives a copy the ritual made for Python,
     in a new cute QRectF.
-  - Each name of Qt's QRectF that has no cute function yet, 'getCoords',
-    'getRect', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +92,12 @@ class QRectF(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRectF'
+
+  #  What C++ makes a QRectF of, unasked, where a QRectF is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QRectF is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRect',)
 
   #  Qt's '~QRectF()'. Naming it makes this a value class: Python owns every
   #  C++ QRectF behind a cute one, and removes it by this ritual.
@@ -1599,6 +1600,57 @@ class QRectF(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QRectF6moveToERK7QPointF', self._valueOf(p, 'QPointF'),
     )
 
+  def getRect(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QRectF::getRect(qreal *x, qreal *y, qreal *w, qreal *h)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrectf.html#getRect
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'x', 'y', 'w' and 'h', in that order.
+    """
+    #  void QRectF::getRect(qreal *x, qreal *y, qreal *w, qreal *h) const
+    x = ctypes.c_double()
+    y = ctypes.c_double()
+    w = ctypes.c_double()
+    h = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK6QRectF7getRectEPdS0_S0_S0_',
+        ctypes.addressof(x), ctypes.addressof(y), ctypes.addressof(w),
+        ctypes.addressof(h),
+    )
+    return x.value, y.value, w.value, h.value
+
+  def getCoords(self) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QRectF::getCoords(qreal *x1, qreal *y1, qreal *x2, qreal
+    *y2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrectf.html#getCoords
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'x1', 'y1', 'x2' and 'y2', in that order.
+    """
+    #  void QRectF::getCoords(qreal *x1, qreal *y1, qreal *x2, qreal *y2)
+    #      const
+    x1 = ctypes.c_double()
+    y1 = ctypes.c_double()
+    x2 = ctypes.c_double()
+    y2 = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK6QRectF9getCoordsEPdS0_S0_S0_',
+        ctypes.addressof(x1), ctypes.addressof(y1), ctypes.addressof(x2),
+        ctypes.addressof(y2),
+    )
+    return x1.value, y1.value, x2.value, y2.value
+
   @overload(float, float, float, float)
   def adjust(self, x1: float, y1: float, x2: float, y2: float) -> None:
     """
@@ -1623,28 +1675,6 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  void QRectF::adjust(qreal x1, qreal y1, qreal x2, qreal y2)
     self.uglySide.call('ritual_ZN6QRectF6adjustEdddd', x1, y1, x2, y2)
-
-  @staticmethod
-  def getCoords(*__, **_) -> Never:
-    """
-    Qt's 'void QRectF::getCoords(qreal *x1, qreal *y1, qreal *x2, qreal *y2)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRectF.getCoords' has no cute function yet. Qt's 'void "
-        "QRectF::getCoords(qreal *x1, qreal *y1, qreal *x2, qreal *y2) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
-  def getRect(*__, **_) -> Never:
-    """
-    Qt's 'void QRectF::getRect(qreal *x, qreal *y, qreal *w, qreal *h)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRectF.getRect' has no cute function yet. Qt's 'void "
-        "QRectF::getRect(qreal *x, qreal *y, qreal *w, qreal *h) const': "
-        "takes a number to change where it is.")
 
 
 #  Qt's 'QList<QRectF>': the list of QRectF, which 'QList[QRectF]' gives. It

@@ -24,12 +24,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from . import QByteArray, QFileSystemEntry, QFileSystemMetaData
+  from . import QSystemError
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QFileSystemEntry = WAIT['QFileSystemEntry']
   QFileSystemMetaData = WAIT['QFileSystemMetaData']
+  QSystemError = WAIT['QSystemError']
 
 
 class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
@@ -45,22 +47,17 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileSystemEngine that has a ritual and that Python
-  can call so far, 6 names in all: 'resolveUserName', 'resolveGroupName',
-  'bundleName', 'cloneFile', 'id', 'slowCanonicalized'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 8 names in all: 'getJunctionTarget', 'resolveUserName',
+  'resolveGroupName', 'bundleName', 'cloneFile', 'id', 'setPermissions',
+  'slowCanonicalized'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFileSystemEntry QFileSystemEngine::getJunctionTarget(const
-    QFileSystemEntry &link, QFileSystemMetaData &data)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'bool QFileSystemEngine::setFileTime(int fd, const QDateTime
     &newDate, QFile::FileTime whatTime, QSystemError &error)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'bool QFileSystemEngine::setPermissions(int fd, QFile::Permissions
-    permissions, QSystemError &error)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QFileSystemEngine::~QFileSystemEngine()': the destructor: Python
     removes its C++ QFileSystemEngine by it, and has no other use for it.
 
@@ -88,17 +85,58 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QFileSystemEngine that has no cute function yet,
     'absoluteName', 'canonicalName', 'copyFile', 'createDirectory',
     'createLegacyEngine', 'createLink', 'currentPath', 'fillMetaData',
-    'getJunctionTarget', 'getLinkTarget', 'getRawLinkPath', 'homePath',
-    'isCaseSensitive', 'mkdir', 'mkpath', 'moveFileToTrash',
-    'removeDirectory', 'removeFile', 'renameFile', 'renameOverwriteFile',
-    'rmdir', 'rmpath', 'rootPath', 'setCurrentPath', 'setFileTime',
-    'setPermissions', 'supportsMoveFileToTrash', 'tempPath', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'getLinkTarget', 'getRawLinkPath', 'homePath', 'isCaseSensitive',
+    'mkdir', 'mkpath', 'moveFileToTrash', 'removeDirectory', 'removeFile',
+    'renameFile', 'renameOverwriteFile', 'rmdir', 'rmpath', 'rootPath',
+    'setCurrentPath', 'setFileTime', 'supportsMoveFileToTrash', 'tempPath',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QFileSystemEntry, QFileSystemMetaData)
+  def getJunctionTarget(
+      link: QFileSystemEntry,
+      data: QFileSystemMetaData,
+  ) -> QFileSystemEntry:
+    """
+    Calls Qt's 'QFileSystemEntry QFileSystemEngine::getJunctionTarget(const
+    QFileSystemEntry &link, QFileSystemMetaData &data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemengine.html#getJunctionTarget
+
+    Parameters
+    ----------
+
+    link : QFileSystemEntry
+      Passed on as a value: Qt reads the C++ QFileSystemEntry, which stays
+      Python's own.
+
+    data : QFileSystemMetaData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QFileSystemEntry
+      A new cute QFileSystemEntry around the copy Qt gave back. Python owns
+      it.
+    """
+    #  QFileSystemEntry QFileSystemEngine::getJunctionTarget(const
+    #      QFileSystemEntry &link, QFileSystemMetaData &data)
+    address = Rituals.call(
+        'ritual_ZN17QFileSystemEngine17getJunctionTargetERK16QFileSystemEnt'
+        'ryR19QFileSystemMetaData',
+        CuteMixin._valueOf(link), CuteMixin._addressOf(data),
+    )
+    from . import QFileSystemEntry
+    return QFileSystemEntry._cuteOwning(address)
 
   @staticmethod
   @overload(int)
@@ -154,7 +192,7 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QFileSystemEntry)
-  def bundleName(a0: QFileSystemEntry) -> str:
+  def bundleName(entry: QFileSystemEntry) -> str:
     """
     Calls Qt's 'QString QFileSystemEngine::bundleName(const QFileSystemEntry
     &a0)'.
@@ -164,7 +202,7 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFileSystemEntry
+    entry : QFileSystemEntry
       Passed on as a value: Qt reads the C++ QFileSystemEntry, which stays
       Python's own.
 
@@ -177,7 +215,7 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     #  QString QFileSystemEngine::bundleName(const QFileSystemEntry &a0)
     return Rituals.call(
         'ritual_ZN17QFileSystemEngine10bundleNameERK16QFileSystemEntry',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(entry),
     )
 
   @staticmethod
@@ -245,6 +283,41 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     address = Rituals.call('ritual_ZN17QFileSystemEngine2idEi', fd)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, QFileDevice.Permissions, QSystemError)
+  def setPermissions(
+      fd: int,
+      permissions: QFileDevice.Permissions,
+      error: QSystemError,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFileSystemEngine::setPermissions(int fd,
+    QFile::Permissions permissions, QSystemError &error)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemengine.html#setPermissions
+
+    Parameters
+    ----------
+
+    fd : int
+      Passed on as it is.
+
+    permissions : QFileDevice.Permissions
+      Passed on as its number.
+
+    error : QSystemError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QFileSystemEngine::setPermissions(int fd, QFile::Permissions
+    #      permissions, QSystemError &error)
+    return Rituals.call(
+        'ritual_ZN17QFileSystemEngine14setPermissionsEi6QFlagsIN11QFileDevi'
+        'ce10PermissionEER12QSystemError',
+        fd, permissions.value, CuteMixin._addressOf(error),
+    )
 
   @staticmethod
   @overload(str)
@@ -523,19 +596,6 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
         "&data)': leans on 'QFileSystemMetaData::fillFromStatxBuf(statx "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def getJunctionTarget(*__, **_) -> Never:
-    """
-    Qt's 'QFileSystemEntry QFileSystemEngine::getJunctionTarget(const
-    QFileSystemEntry &link, QFileSystemMetaData &data)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemEngine.getJunctionTarget' has no cute function yet. "
-        "Qt's 'QFileSystemEntry QFileSystemEngine::getJunctionTarget(const "
-        "QFileSystemEntry &link, QFileSystemMetaData &data)': takes a type "
-        "Python has no way to hand over yet.")
 
   @staticmethod
   def getLinkTarget(*__, **_) -> Never:
@@ -889,35 +949,6 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def setPermissions(*__, **_) -> Never:
-    """
-    - Qt's 'bool QFileSystemEngine::setPermissions(int fd, QFile::Permissions
-      permissions, QSystemError &error)': takes a type Python has no way to
-      hand over yet.
-    - Qt's 'bool QFileSystemEngine::setPermissions(const QFileSystemEntry
-      &entry, QFile::Permissions permissions, QSystemError &error)': cannot
-      be called and cannot be called through the meta-object and cannot be
-      copied: no header file has its code, Qt's source does not mark it or
-      its class for use from outside Qt or writes it 'inline' or nowhere, and
-      it is no signal, slot or invokable function giving back nothing, of a
-      class built on QObject, and Qt's source has no code for it that could
-      be told from the rest.
-    """
-    raise NotImplementedError(
-        "'QFileSystemEngine.setPermissions' has no cute function yet. Qt's "
-        "'bool QFileSystemEngine::setPermissions(int fd, QFile::Permissions "
-        "permissions, QSystemError &error)': takes a type Python has no way "
-        "to hand over yet. Qt's 'bool "
-        "QFileSystemEngine::setPermissions(const QFileSystemEntry &entry, "
-        "QFile::Permissions permissions, QSystemError &error)': cannot be "
-        "called and cannot be called through the meta-object and cannot be "
-        "copied: no header file has its code, Qt's source does not mark it "
-        "or its class for use from outside Qt or writes it 'inline' or "
-        "nowhere, and it is no signal, slot or invokable function giving "
-        "back nothing, of a class built on QObject, and Qt's source has no "
-        "code for it that could be told from the rest.")
 
   @staticmethod
   def supportsMoveFileToTrash(*__, **_) -> Never:

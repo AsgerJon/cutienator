@@ -84,7 +84,7 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def stringToRule(a0: str) -> QQuickBorderImage.TileMode:
+  def stringToRule(s: str) -> QQuickBorderImage.TileMode:
     """
     Calls Qt's 'QQuickBorderImage::TileMode
     QQuickGridScaledImage::stringToRule(QStringView a0)'.
@@ -95,7 +95,7 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    s : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -109,7 +109,7 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
     #  QQuickBorderImage::TileMode
     #      QQuickGridScaledImage::stringToRule(QStringView a0)
     return QQuickBorderImage.TileMode(Rituals.call(
-        'ritual_ZN21QQuickGridScaledImage12stringToRuleE11QStringView', a0,
+        'ritual_ZN21QQuickGridScaledImage12stringToRuleE11QStringView', s,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +119,12 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickGridScaledImage'
+
+  #  What C++ makes a QQuickGridScaledImage of, unasked, where a
+  #  QQuickGridScaledImage is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickGridScaledImage is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QIODevice',)
 
   #  Qt's '~QQuickGridScaledImage()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickGridScaledImage behind a cute one, and

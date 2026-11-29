@@ -18,13 +18,14 @@ from ..occult import Rituals
 from ..QtCore import QList, QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QDebug, QVariant
+  from ..QtCore import QDataStream, QDebug, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QVariant = WAIT['QVariant']
 
@@ -42,9 +43,10 @@ class QVoice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVoice that has a ritual and that Python can call so
-  far, 12 names in all: '__eq__', '__ne__', 'name', 'locale', 'gender',
-  'age', 'language', 'genderName', 'ageName', 'isEqual', 'data',
-  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
+  far, 15 names in all: 'swap', '__eq__', '__ne__', '__rlshift__', 'name',
+  'locale', 'gender', 'age', 'language', 'genderName', 'ageName', 'isEqual',
+  'writeTo', 'readFrom', 'data'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,16 +59,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     hand over yet.
   - Qt's 'QVoice &QVoice::operator=(QVoice &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QVoice::swap(QVoice &other)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &str, const QVoice &voice)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &str, QVoice &voice)': an
     operator between other classes, written inside this one.
-  - Qt's 'QDataStream &QVoice::writeTo(QDataStream &a0) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QDataStream &QVoice::readFrom(QDataStream &a0)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +78,6 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QVoice back gives a copy the ritual made for Python,
     in a new cute QVoice.
-  - Each name of Qt's QVoice that has no cute function yet, 'readFrom',
-    'swap', 'writeTo', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QVoice, each a class in here as in C++, and
@@ -285,6 +276,34 @@ class QVoice(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK6QVoice7isEqualERKS_', self._valueOf(other),
     )
 
+  @overload(QDataStream)
+  def writeTo(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QVoice::writeTo(QDataStream &a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#writeTo
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QVoice::writeTo(QDataStream &a0) const
+    address = self.uglySide.call(
+        'ritual_ZNK6QVoice7writeToER11QDataStream', self._addressOf(stream),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   def data(self) -> QVariant:
     """
     Calls Qt's 'QVariant QVoice::data() const'.
@@ -371,6 +390,36 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  @overload(QDataStream)
+  def __rlshift__(self, str: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &str, const QVoice
+    &voice)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#operator<<
+
+    Parameters
+    ----------
+
+    str : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &str, const QVoice &voice)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK6QVoice',
+        CuteMixin._addressOf(str), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
@@ -509,38 +558,50 @@ class QVoice(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def readFrom(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QVoice) -> None:
     """
-    Qt's 'QDataStream &QVoice::readFrom(QDataStream &a0)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVoice.readFrom' has no cute function yet. Qt's 'QDataStream "
-        "&QVoice::readFrom(QDataStream &a0)': takes a type Python has no "
-        "way to hand over yet.")
+    Calls Qt's 'void QVoice::swap(QVoice &other)'.
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QVoice::swap(QVoice &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVoice.swap' has no cute function yet. Qt's 'void "
-        "QVoice::swap(QVoice &other)': takes a type Python has no way to "
-        "hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#swap
 
-  @staticmethod
-  def writeTo(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    other : QVoice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'QDataStream &QVoice::writeTo(QDataStream &a0) const': takes a type
-    Python has no way to hand over yet.
+    #  void QVoice::swap(QVoice &other)
+    self.uglySide.call('ritual_ZN6QVoice4swapERS_', self._addressOf(other))
+
+  @overload(QDataStream)
+  def readFrom(self, stream: QDataStream) -> Optional[QDataStream]:
     """
-    raise NotImplementedError(
-        "'QVoice.writeTo' has no cute function yet. Qt's 'QDataStream "
-        "&QVoice::writeTo(QDataStream &a0) const': takes a type Python has "
-        "no way to hand over yet.")
+    Calls Qt's 'QDataStream &QVoice::readFrom(QDataStream &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvoice.html#readFrom
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QVoice::readFrom(QDataStream &a0)
+    address = self.uglySide.call(
+        'ritual_ZN6QVoice8readFromER11QDataStream', self._addressOf(stream),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
 
 
 #  Qt's 'QList<QVoice>': the list of QVoice, which 'QList[QVoice]' gives. It

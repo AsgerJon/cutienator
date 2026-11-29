@@ -257,6 +257,13 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QOpenGLProgramBinaryCache::ShaderDesc'
 
+    #  What C++ makes a QOpenGLProgramBinaryCache::ShaderDesc of, unasked,
+    #  where a QOpenGLProgramBinaryCache::ShaderDesc is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QOpenGLProgramBinaryCache::ShaderDesc is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QShader.Stage',)
+
     #  Qt's '~QOpenGLProgramBinaryCache::ShaderDesc()'. Naming it makes this
     #  a value class: Python owns every C++
     #  QOpenGLProgramBinaryCache::ShaderDesc behind a cute one, and removes

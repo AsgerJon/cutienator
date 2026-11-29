@@ -16,11 +16,26 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QAbstractAnimation
 from . import XYAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QEasingCurve
+  from . import ScatterChartItem
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QEasingCurve = WAIT['QEasingCurve']
+  ScatterChartItem = WAIT['ScatterChartItem']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScatterAnimation(XYAnimation):
@@ -35,15 +50,12 @@ class ScatterAnimation(XYAnimation):
   -----------
 
   Every function of Qt's ScatterAnimation that has a ritual and that Python
-  can call so far, 1 name in all: 'updateState'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'updateState'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ScatterAnimation::ScatterAnimation(ScatterChartItem *item, int
-    duration, QEasingCurve &curve)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'ScatterAnimation::~ScatterAnimation()': the destructor: Python
     never removes a C++ ScatterAnimation.
 
@@ -61,9 +73,6 @@ class ScatterAnimation(XYAnimation):
   - Qt tells when it has removed the C++ ScatterAnimation. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ScatterAnimation that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,18 +120,42 @@ class ScatterAnimation(XYAnimation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(ScatterChartItem, int, QEasingCurve)
+  @overload(NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      item: Optional[ScatterChartItem],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'ScatterAnimation::ScatterAnimation(ScatterChartItem *item, int
-    duration, QEasingCurve &curve)': takes a type Python has no way to hand
-    over yet.
+    Notes what was given, for Qt's
+    'ScatterAnimation::ScatterAnimation(ScatterChartItem *item, int duration,
+    QEasingCurve &curve)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatteranimation.html#ScatterAnimation
+
+    Parameters
+    ----------
+
+    item : Optional[ScatterChartItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'ScatterAnimation.__init__' has no cute function yet. Qt's "
-        "'ScatterAnimation::ScatterAnimation(ScatterChartItem *item, int "
-        "duration, QEasingCurve &curve)': takes a type Python has no way to "
-        "hand over yet.")
+    #  ScatterAnimation::ScatterAnimation(ScatterChartItem *item, int
+    #      duration, QEasingCurve &curve)
+    self._noteCreation(ScatterAnimation, lambda: Rituals.call(
+        'ritual_ZN16ScatterAnimationC1EP16ScatterChartItemiR12QEasingCurve',
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

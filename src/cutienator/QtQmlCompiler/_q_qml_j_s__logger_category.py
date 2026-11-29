@@ -220,7 +220,7 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlSA.WarningSeverity)
-  def setSeverity(self, a0: QQmlSA.WarningSeverity) -> None:
+  def setSeverity(self, severity: QQmlSA.WarningSeverity) -> None:
     """
     Calls Qt's 'void QQmlJS::LoggerCategory::setSeverity(WarningSeverity
     a0)'.
@@ -231,14 +231,14 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.WarningSeverity
+    severity : QQmlSA.WarningSeverity
       Passed on as its number.
     """
     #  void QQmlJS::LoggerCategory::setSeverity(WarningSeverity a0)
     self.uglySide.call(
         'ritual_ZN6QQmlJS14LoggerCategory11setSeverityEN6QQmlSA15WarningSev'
         'erityE',
-        a0.value,
+        severity.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +316,7 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: LoggerCategory) -> None:
+  def __init__(self, other: LoggerCategory) -> None:
     """
     Notes what was given, for Qt's
     'QQmlJS::LoggerCategory::LoggerCategory(const LoggerCategory &a0)', which
@@ -328,13 +328,13 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : LoggerCategory
+    other : LoggerCategory
       Passed on as a value: Qt reads the C++ QQmlJS::LoggerCategory, which
       stays Python's own.
     """
     #  QQmlJS::LoggerCategory::LoggerCategory(const LoggerCategory &a0)
     self._noteCreation(LoggerCategory, lambda: Rituals.call(
-        'ritual_ZN6QQmlJS14LoggerCategoryC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlJS14LoggerCategoryC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

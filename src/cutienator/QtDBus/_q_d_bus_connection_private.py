@@ -76,8 +76,8 @@ class QDBusConnectionPrivate(QObject):
   - Qt's 'int QDBusConnectionPrivate::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QDBusConnectionPrivate::collectAllObjects(ObjectTreeNode
-    &node, QSet<QObject *> &set)': takes a type Python has no way to hand
-    over yet.
+    &node, QSet<QObject *> &set)': names 'QSet<QObject *>', which has no cute
+    class yet.
   - Qt's 'void
     QDBusConnectionPrivate::messageNeedsSending(QDBusPendingCallPrivate
     *pcall, void *msg, int timeout)': names 'void', which has no cute class
@@ -355,6 +355,13 @@ class QDBusConnectionPrivate(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDBusConnectionPrivate::ObjectTreeNode'
+
+    #  What C++ makes a QDBusConnectionPrivate::ObjectTreeNode of, unasked,
+    #  where a QDBusConnectionPrivate::ObjectTreeNode is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QDBusConnectionPrivate::ObjectTreeNode is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('str',)
 
     #  Qt's '~QDBusConnectionPrivate::ObjectTreeNode()'. Naming it makes this
     #  a value class: Python owns every C++
@@ -668,6 +675,14 @@ class QDBusConnectionPrivate(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QDBusConnectionPrivate::WatchedServiceData'
+
+    #  What C++ makes a QDBusConnectionPrivate::WatchedServiceData of,
+    #  unasked, where a QDBusConnectionPrivate::WatchedServiceData is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QDBusConnectionPrivate::WatchedServiceData is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('str',)
 
     #  Qt's '~QDBusConnectionPrivate::WatchedServiceData()'. Naming it makes
     #  this a value class: Python owns every C++
@@ -1284,7 +1299,7 @@ class QDBusConnectionPrivate(QObject):
     self.uglySide.call('ritual_ZN22QDBusConnectionPrivate10doDispatchEv')
 
   @overload(int)
-  def socketRead(self, a0: int) -> None:
+  def socketRead(self, fd: int) -> None:
     """
     Calls Qt's 'void QDBusConnectionPrivate::socketRead(qintptr a0)'.
 
@@ -1294,14 +1309,14 @@ class QDBusConnectionPrivate(QObject):
     Parameters
     ----------
 
-    a0 : int
+    fd : int
       Passed on as it is.
     """
     #  void QDBusConnectionPrivate::socketRead(qintptr a0)
-    self.uglySide.call('ritual_ZN22QDBusConnectionPrivate10socketReadEx', a0)
+    self.uglySide.call('ritual_ZN22QDBusConnectionPrivate10socketReadEx', fd)
 
   @overload(int)
-  def socketWrite(self, a0: int) -> None:
+  def socketWrite(self, fd: int) -> None:
     """
     Calls Qt's 'void QDBusConnectionPrivate::socketWrite(qintptr a0)'.
 
@@ -1311,12 +1326,12 @@ class QDBusConnectionPrivate(QObject):
     Parameters
     ----------
 
-    a0 : int
+    fd : int
       Passed on as it is.
     """
     #  void QDBusConnectionPrivate::socketWrite(qintptr a0)
     self.uglySide.call(
-        'ritual_ZN22QDBusConnectionPrivate11socketWriteEx', a0,
+        'ritual_ZN22QDBusConnectionPrivate11socketWriteEx', fd,
     )
 
   @overload(QObject)
@@ -1348,7 +1363,7 @@ class QDBusConnectionPrivate(QObject):
   def relaySignal(
       self,
       obj: Optional[QObject],
-      a1: Optional[QMetaObject],
+      mo: Optional[QMetaObject],
       signalId: int,
       args: QList[QVariant],
   ) -> None:
@@ -1366,7 +1381,7 @@ class QDBusConnectionPrivate(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QMetaObject]
+    mo : Optional[QMetaObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1383,7 +1398,7 @@ class QDBusConnectionPrivate(QObject):
     self.uglySide.call(
         'ritual_ZN22QDBusConnectionPrivate11relaySignalEP7QObjectPK11QMetaO'
         'bjectiRK5QListI8QVariantE',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject'),
+        self._addressOf(obj, 'QObject'), self._addressOf(mo, 'QMetaObject'),
         signalId, self._valueOf(args),
     )
 
@@ -1712,15 +1727,15 @@ class QDBusConnectionPrivate(QObject):
   def collectAllObjects(*__, **_) -> Never:
     """
     Qt's 'void QDBusConnectionPrivate::collectAllObjects(ObjectTreeNode
-    &node, QSet<QObject *> &set)': takes a type Python has no way to hand
-    over yet.
+    &node, QSet<QObject *> &set)': names 'QSet<QObject *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDBusConnectionPrivate.collectAllObjects' has no cute function "
         "yet. Qt's 'void "
         "QDBusConnectionPrivate::collectAllObjects(ObjectTreeNode &node, "
-        "QSet<QObject *> &set)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QObject *> &set)': names 'QSet<QObject *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def connectRelay(*__, **_) -> Never:

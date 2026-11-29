@@ -79,6 +79,12 @@ class QPathVertex(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPathVertex'
 
+  #  What C++ makes a QPathVertex of, unasked, where a QPathVertex is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QPathVertex is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QPointF',)
+
   #  Qt's '~QPathVertex()'. Naming it makes this a value class: Python owns
   #  every C++ QPathVertex behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QPathVertexD1Ev'

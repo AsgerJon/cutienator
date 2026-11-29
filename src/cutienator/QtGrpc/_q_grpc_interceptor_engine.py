@@ -16,11 +16,27 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
-from . import QtGrpc
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QtGrpc, QGrpcStartInterceptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QByteArray
+  from ..QtProtobuf import QProtobufMessage
+  from . import QAbstractGrpcChannel, QGrpcCallOptions, QGrpcInterceptorChain
+  from . import QGrpcOperationContext, QGrpcStatus
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QAbstractGrpcChannel = WAIT['QAbstractGrpcChannel']
+  QByteArray = WAIT['QByteArray']
+  QGrpcCallOptions = WAIT['QGrpcCallOptions']
+  QGrpcOperationContext = WAIT['QGrpcOperationContext']
+  QGrpcStatus = WAIT['QGrpcStatus']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 
 class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
@@ -32,45 +48,22 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorEngine that has a ritual and that
-  Python can call so far, 1 name in all: 'hasHandlerFor'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 8 names in all: 'interceptorChain',
+  'hasHandlerFor', 'onStart', 'onMessageReceived', 'onWriteMessage',
+  'onWritesDone', 'onFinished', 'onCancel'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGrpcInterceptorEngine::QGrpcInterceptorEngine(const
-    QAbstractGrpcChannel &parentChannel)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'const QGrpcInterceptorChain
-    &QGrpcInterceptorEngine::interceptorChain() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QGrpcStartInterceptor::Continuation
-    QGrpcInterceptorEngine::onStart(QGrpcOperationContext &context,
-    QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void
     QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext &context,
-    QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void
-    QGrpcInterceptorEngine::onMessageReceived(QGrpcOperationContext &context,
-    QByteArray &messageData)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QGrpcInterceptorEngine::onWriteMessage(QGrpcOperationContext
-    &context, QProtobufMessage &message)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QGrpcInterceptorEngine::onWritesDone(QGrpcOperationContext
-    &context)': takes a type Python has no way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'void
     QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
-    &context, QMultiHash<QByteArray, QByteArray> &metadata)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QGrpcInterceptorEngine::onFinished(QGrpcOperationContext
-    &context, QGrpcStatus &status)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QGrpcInterceptorEngine::onCancel(QGrpcOperationContext
-    &context)': takes a type Python has no way to hand over yet.
+    &context, QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'void QGrpcInterceptorEngine::addInterceptor(QSpan<const
     QtGrpcPrivate::InterceptorCapabilityBinding> bindings)': takes a type
     Python has no way to hand over yet.
@@ -93,9 +86,7 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcInterceptorEngine.
   - Each name of Qt's QGrpcInterceptorEngine that has no cute function yet,
-    '__init__', 'addInterceptor', 'interceptorChain', 'invoke', 'onCancel',
-    'onFinished', 'onInitialMetadata', 'onMessageReceived', 'onStart',
-    'onTrailingMetadata', 'onWriteMessage', 'onWritesDone',
+    'addInterceptor', 'invoke', 'onInitialMetadata', 'onTrailingMetadata',
     'setInterceptorChain', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -123,6 +114,29 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def interceptorChain(self) -> Optional[QGrpcInterceptorChain]:
+    """
+    Calls Qt's 'const QGrpcInterceptorChain
+    &QGrpcInterceptorEngine::interceptorChain() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#interceptorChain
+
+    Returns
+    -------
+
+    Optional[QGrpcInterceptorChain]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QGrpcInterceptorChain
+    #      &QGrpcInterceptorEngine::interceptorChain() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QGrpcInterceptorEngine16interceptorChainEv',
+    )
+    from . import QGrpcInterceptorChain
+    return QGrpcInterceptorChain._cuteAt(address)
 
   @overload(QtGrpc.InterceptorCapability)
   def hasHandlerFor(self, capability: QtGrpc.InterceptorCapability) -> bool:
@@ -164,18 +178,29 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractGrpcChannel)
+  def __init__(self, parentChannel: QAbstractGrpcChannel) -> None:
     """
-    Qt's 'QGrpcInterceptorEngine::QGrpcInterceptorEngine(const
-    QAbstractGrpcChannel &parentChannel)': takes a type Python has no way to
-    hand over yet.
+    Notes what was given, for Qt's
+    'QGrpcInterceptorEngine::QGrpcInterceptorEngine(const
+    QAbstractGrpcChannel &parentChannel)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#QGrpcInterceptorEngine
+
+    Parameters
+    ----------
+
+    parentChannel : QAbstractGrpcChannel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.__init__' has no cute function yet. Qt's "
-        "'QGrpcInterceptorEngine::QGrpcInterceptorEngine(const "
-        "QAbstractGrpcChannel &parentChannel)': takes a type Python has no "
-        "way to hand over yet.")
+    #  QGrpcInterceptorEngine::QGrpcInterceptorEngine(const
+    #      QAbstractGrpcChannel &parentChannel)
+    self._noteCreation(QGrpcInterceptorEngine, lambda: Rituals.call(
+        'ritual_ZN22QGrpcInterceptorEngineC1ERK20QAbstractGrpcChannel',
+        self._addressOf(parentChannel),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +222,199 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QGrpcOperationContext, QProtobufMessage, QGrpcCallOptions)
+  def onStart(
+      self,
+      context: QGrpcOperationContext,
+      message: QProtobufMessage,
+      callOptions: QGrpcCallOptions,
+  ) -> QGrpcStartInterceptor.Continuation:
+    """
+    Calls Qt's 'QGrpcStartInterceptor::Continuation
+    QGrpcInterceptorEngine::onStart(QGrpcOperationContext &context,
+    QProtobufMessage &message, QGrpcCallOptions &callOptions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onStart
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    callOptions : QGrpcCallOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QGrpcStartInterceptor.Continuation
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QGrpcStartInterceptor.Continuation(number)' gives.
+    """
+    #  QGrpcStartInterceptor::Continuation
+    #      QGrpcInterceptorEngine::onStart(QGrpcOperationContext &context,
+    #      QProtobufMessage &message, QGrpcCallOptions &callOptions)
+    return QGrpcStartInterceptor.Continuation(self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine7onStartER21QGrpcOperationContext'
+        'R16QProtobufMessageR16QGrpcCallOptions',
+        self._addressOf(context), self._addressOf(message),
+        self._addressOf(callOptions),
+    ))
+
+  @overload(QGrpcOperationContext, QByteArray)
+  def onMessageReceived(
+      self,
+      context: QGrpcOperationContext,
+      messageData: QByteArray,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGrpcInterceptorEngine::onMessageReceived(QGrpcOperationContext &context,
+    QByteArray &messageData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onMessageReceived
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    messageData : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorEngine::onMessageReceived(QGrpcOperationContext
+    #      &context, QByteArray &messageData)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine17onMessageReceivedER21QGrpcOpera'
+        'tionContextR10QByteArray',
+        self._addressOf(context), self._addressOf(messageData),
+    )
+
+  @overload(QGrpcOperationContext, QProtobufMessage)
+  def onWriteMessage(
+      self,
+      context: QGrpcOperationContext,
+      message: QProtobufMessage,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGrpcInterceptorEngine::onWriteMessage(QGrpcOperationContext &context,
+    QProtobufMessage &message)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onWriteMessage
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorEngine::onWriteMessage(QGrpcOperationContext
+    #      &context, QProtobufMessage &message)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine14onWriteMessageER21QGrpcOperatio'
+        'nContextR16QProtobufMessage',
+        self._addressOf(context), self._addressOf(message),
+    )
+
+  @overload(QGrpcOperationContext)
+  def onWritesDone(self, context: QGrpcOperationContext) -> None:
+    """
+    Calls Qt's 'void
+    QGrpcInterceptorEngine::onWritesDone(QGrpcOperationContext &context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onWritesDone
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorEngine::onWritesDone(QGrpcOperationContext
+    #      &context)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine12onWritesDoneER21QGrpcOperationC'
+        'ontext',
+        self._addressOf(context),
+    )
+
+  @overload(QGrpcOperationContext, QGrpcStatus)
+  def onFinished(
+      self,
+      context: QGrpcOperationContext,
+      status: QGrpcStatus,
+  ) -> None:
+    """
+    Calls Qt's 'void QGrpcInterceptorEngine::onFinished(QGrpcOperationContext
+    &context, QGrpcStatus &status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onFinished
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    status : QGrpcStatus
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorEngine::onFinished(QGrpcOperationContext
+    #      &context, QGrpcStatus &status)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine10onFinishedER21QGrpcOperationCon'
+        'textR11QGrpcStatus',
+        self._addressOf(context), self._addressOf(status),
+    )
+
+  @overload(QGrpcOperationContext)
+  def onCancel(self, context: QGrpcOperationContext) -> None:
+    """
+    Calls Qt's 'void QGrpcInterceptorEngine::onCancel(QGrpcOperationContext
+    &context)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onCancel
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGrpcInterceptorEngine::onCancel(QGrpcOperationContext &context)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine8onCancelER21QGrpcOperationContex'
+        't',
+        self._addressOf(context),
+    )
+
   @staticmethod
   def addInterceptor(*__, **_) -> Never:
     """
@@ -211,19 +429,6 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
         "type Python has no way to hand over yet.")
 
   @staticmethod
-  def interceptorChain(*__, **_) -> Never:
-    """
-    Qt's 'const QGrpcInterceptorChain
-    &QGrpcInterceptorEngine::interceptorChain() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.interceptorChain' has no cute function "
-        "yet. Qt's 'const QGrpcInterceptorChain "
-        "&QGrpcInterceptorEngine::interceptorChain() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def invoke(*__, **_) -> Never:
     """
     Qt's 'QGrpcInterceptorEngine::invoke': a template: a pattern and no
@@ -235,114 +440,34 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
         "single function.")
 
   @staticmethod
-  def onCancel(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcInterceptorEngine::onCancel(QGrpcOperationContext
-    &context)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onCancel' has no cute function yet. Qt's "
-        "'void QGrpcInterceptorEngine::onCancel(QGrpcOperationContext "
-        "&context)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def onFinished(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcInterceptorEngine::onFinished(QGrpcOperationContext
-    &context, QGrpcStatus &status)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onFinished' has no cute function yet. Qt's "
-        "'void QGrpcInterceptorEngine::onFinished(QGrpcOperationContext "
-        "&context, QGrpcStatus &status)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def onInitialMetadata(*__, **_) -> Never:
     """
     Qt's 'void
     QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext &context,
-    QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-    no way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcInterceptorEngine.onInitialMetadata' has no cute function "
         "yet. Qt's 'void "
         "QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext "
-        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def onMessageReceived(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGrpcInterceptorEngine::onMessageReceived(QGrpcOperationContext &context,
-    QByteArray &messageData)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onMessageReceived' has no cute function "
-        "yet. Qt's 'void "
-        "QGrpcInterceptorEngine::onMessageReceived(QGrpcOperationContext "
-        "&context, QByteArray &messageData)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def onStart(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcStartInterceptor::Continuation
-    QGrpcInterceptorEngine::onStart(QGrpcOperationContext &context,
-    QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onStart' has no cute function yet. Qt's "
-        "'QGrpcStartInterceptor::Continuation "
-        "QGrpcInterceptorEngine::onStart(QGrpcOperationContext &context, "
-        "QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes "
-        "a type Python has no way to hand over yet.")
+        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': names "
+        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def onTrailingMetadata(*__, **_) -> Never:
     """
     Qt's 'void
     QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
-    &context, QMultiHash<QByteArray, QByteArray> &metadata)': takes a type
-    Python has no way to hand over yet.
+    &context, QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcInterceptorEngine.onTrailingMetadata' has no cute function "
         "yet. Qt's 'void "
         "QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext "
-        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def onWriteMessage(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcInterceptorEngine::onWriteMessage(QGrpcOperationContext
-    &context, QProtobufMessage &message)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onWriteMessage' has no cute function yet. "
-        "Qt's 'void "
-        "QGrpcInterceptorEngine::onWriteMessage(QGrpcOperationContext "
-        "&context, QProtobufMessage &message)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def onWritesDone(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcInterceptorEngine::onWritesDone(QGrpcOperationContext
-    &context)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onWritesDone' has no cute function yet. "
-        "Qt's 'void "
-        "QGrpcInterceptorEngine::onWritesDone(QGrpcOperationContext "
-        "&context)': takes a type Python has no way to hand over yet.")
+        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': names "
+        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def setInterceptorChain(*__, **_) -> Never:

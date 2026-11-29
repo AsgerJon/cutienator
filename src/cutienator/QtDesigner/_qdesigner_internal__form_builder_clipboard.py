@@ -88,6 +88,13 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::FormBuilderClipboard'
 
+  #  What C++ makes a qdesigner_internal::FormBuilderClipboard of, unasked,
+  #  where a qdesigner_internal::FormBuilderClipboard is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a qdesigner_internal::FormBuilderClipboard is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  Qt's '~qdesigner_internal::FormBuilderClipboard()'. Naming it makes this
   #  a value class: Python owns every C++
   #  qdesigner_internal::FormBuilderClipboard behind a cute one, and removes

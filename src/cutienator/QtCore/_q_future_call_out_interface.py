@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QFutureCallOutEvent
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QFutureCallOutEvent = WAIT['QFutureCallOutEvent']
 
 
 class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
@@ -29,18 +36,15 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureCallOutInterface that has a ritual and that
-  Python can call so far, 1 name in all: 'callOutInterfaceDisconnected'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'postCallOutEvent',
+  'callOutInterfaceDisconnected'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFutureCallOutInterface::~QFutureCallOutInterface()': the
     destructor: Python never removes a C++ QFutureCallOutInterface.
-  - Qt's 'void QFutureCallOutInterface::postCallOutEvent(const
-    QFutureCallOutEvent &a0)': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -53,9 +57,6 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFutureCallOutInterface.
-  - Each name of Qt's QFutureCallOutInterface that has no cute function yet,
-    'postCallOutEvent', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +147,31 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QFutureCallOutEvent)
+  def postCallOutEvent(self, callOutEvent: QFutureCallOutEvent) -> None:
+    """
+    Calls Qt's 'void QFutureCallOutInterface::postCallOutEvent(const
+    QFutureCallOutEvent &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfuturecalloutinterface.html#postCallOutEvent
+
+    Parameters
+    ----------
+
+    callOutEvent : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFutureCallOutInterface::postCallOutEvent(const
+    #      QFutureCallOutEvent &a0)
+    self._callAs(
+        'QFutureCallOutInterface',
+        'ritual_ZN23QFutureCallOutInterface16postCallOutEventERK19QFutureCa'
+        'llOutEvent',
+        self._addressOf(callOutEvent),
+    )
+
   def callOutInterfaceDisconnected(self) -> None:
     """
     Calls Qt's 'void
@@ -159,16 +185,3 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
         'QFutureCallOutInterface',
         'ritual_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv',
     )
-
-  @staticmethod
-  def postCallOutEvent(*__, **_) -> Never:
-    """
-    Qt's 'void QFutureCallOutInterface::postCallOutEvent(const
-    QFutureCallOutEvent &a0)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QFutureCallOutInterface.postCallOutEvent' has no cute function "
-        "yet. Qt's 'void QFutureCallOutInterface::postCallOutEvent(const "
-        "QFutureCallOutEvent &a0)': takes a type Python has no way to hand "
-        "over yet.")

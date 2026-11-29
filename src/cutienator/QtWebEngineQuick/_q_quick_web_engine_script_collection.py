@@ -147,6 +147,13 @@ class QQuickWebEngineScriptCollection(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineScriptCollection'
 
+  #  What C++ makes a QQuickWebEngineScriptCollection of, unasked, where a
+  #  QQuickWebEngineScriptCollection is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickWebEngineScriptCollection is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWebEngineScriptCollection',)
+
   #  A C++ QQuickWebEngineScriptCollection Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -398,7 +405,7 @@ class QQuickWebEngineScriptCollection(QObject):
     )
 
   @overload(QWebEngineScript)
-  def remove(self, a0: QWebEngineScript) -> bool:
+  def remove(self, script: QWebEngineScript) -> bool:
     """
     Calls Qt's 'bool QQuickWebEngineScriptCollection::remove(const
     QWebEngineScript &a0)'.
@@ -409,7 +416,7 @@ class QQuickWebEngineScriptCollection(QObject):
     Parameters
     ----------
 
-    a0 : QWebEngineScript
+    script : QWebEngineScript
       Passed on as a value: Qt reads the C++ QWebEngineScript, which stays
       Python's own.
     """
@@ -418,7 +425,7 @@ class QQuickWebEngineScriptCollection(QObject):
     return self.uglySide.call(
         'ritual_ZN31QQuickWebEngineScriptCollection6removeERK16QWebEngineSc'
         'ript',
-        self._valueOf(a0),
+        self._valueOf(script),
     )
 
   def clear(self) -> None:

@@ -64,7 +64,7 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
   - Qt's 'iterator QQuickDragGrabber::release(iterator at)': takes a type
     Python has no way to hand over yet.
   - Qt's 'QVarLengthArray<QQuickItem *, 4> &QQuickDragGrabber::ignoreList()':
-    gives a type Python has no way to take yet.
+    gives 'QVarLengthArray<QQuickItem *, 4>', which has no cute class yet.
 
   What to expect
   --------------
@@ -266,13 +266,13 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
   def ignoreList(*__, **_) -> Never:
     """
     Qt's 'QVarLengthArray<QQuickItem *, 4> &QQuickDragGrabber::ignoreList()':
-    gives a type Python has no way to take yet.
+    gives 'QVarLengthArray<QQuickItem *, 4>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickDragGrabber.ignoreList' has no cute function yet. Qt's "
         "'QVarLengthArray<QQuickItem *, 4> "
-        "&QQuickDragGrabber::ignoreList()': gives a type Python has no way "
-        "to take yet.")
+        "&QQuickDragGrabber::ignoreList()': gives "
+        "'QVarLengthArray<QQuickItem *, 4>', which has no cute class yet.")
 
   @staticmethod
   def release(*__, **_) -> Never:

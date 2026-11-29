@@ -118,7 +118,7 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QQmlJSMetaProperty)
-  def createProperty(a0: QQmlJSMetaProperty) -> QQmlSA.Property:
+  def createProperty(property: QQmlJSMetaProperty) -> QQmlSA.Property:
     """
     Calls Qt's 'QQmlSA::Property
     QQmlSA::PropertyPrivate::createProperty(const QQmlJSMetaProperty &a0)'.
@@ -129,7 +129,7 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSMetaProperty
+    property : QQmlJSMetaProperty
       Passed on as a value: Qt reads the C++ QQmlJSMetaProperty, which stays
       Python's own.
 
@@ -145,7 +145,7 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN6QQmlSA15PropertyPrivate14createPropertyERK18QQmlJSMetaPr'
         'operty',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(property),
     )
     return QQmlSA.Property._cuteOwning(address)
 
@@ -249,7 +249,7 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlSA.Property'])
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.Property]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.Property]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::PropertyPrivate::PropertyPrivate(Property *a0)', which is called
@@ -261,22 +261,22 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Property]
+    iface : Optional[QQmlSA.Property]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QQmlSA::PropertyPrivate::PropertyPrivate(Property *a0)
     self._noteCreation(PropertyPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(WAIT['QQmlSA.Property'], THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.Property],
-      a1: PropertyPrivate,
+      iface: Optional[QQmlSA.Property],
+      other: PropertyPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -289,11 +289,11 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Property]
+    iface : Optional[QQmlSA.Property]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : PropertyPrivate
+    other : PropertyPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::PropertyPrivate, which
       stays Python's own.
     """
@@ -301,7 +301,7 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     #      PropertyPrivate &a1)
     self._noteCreation(PropertyPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

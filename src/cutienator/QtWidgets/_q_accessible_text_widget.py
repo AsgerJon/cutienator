@@ -12,6 +12,7 @@ QAccessibleTextWidget binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtGui import QAccessibleTextInterface
 from . import QAccessibleWidgetV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QRect
   from ..QtGui import QTextCursor, QTextDocument
@@ -53,32 +54,14 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
   -----------
 
   Every function of Qt's QAccessibleTextWidget that has a ritual and that
-  Python can call so far, 20 names in all: 'state', 'selectionCount',
-  'addSelection', 'removeSelection', 'setSelection', 'cursorPosition',
-  'setCursorPosition', 'text', 'characterCount', 'characterRect',
-  'offsetAtPoint', 'deleteText', 'insertText', 'replaceText',
+  Python can call so far, 25 names in all: 'state', 'selection',
+  'selectionCount', 'addSelection', 'removeSelection', 'setSelection',
+  'cursorPosition', 'setCursorPosition', 'text', 'textBeforeOffset',
+  'textAfterOffset', 'textAtOffset', 'characterCount', 'characterRect',
+  'offsetAtPoint', 'attributes', 'deleteText', 'insertText', 'replaceText',
   'textCursorForRange', 'scrollBarPosition', 'textCursor', 'setTextCursor',
   'textDocument', 'viewport'. None can be made from Python: one comes out of
   a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QAccessibleTextWidget::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'QString QAccessibleTextWidget::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextWidget::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextWidget::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextWidget::attributes(int offset, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -252,6 +235,135 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
       ritual = 'ritual_own_ZNK21QAccessibleTextWidget4textEii'
     return self.uglySide.call(ritual, startOffset, endOffset)
 
+  @overload(int, QAccessible.TextBoundaryType)
+  def textBeforeOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextWidget::textBeforeOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextwidget.html#textBeforeOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextWidget::textBeforeOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK21QAccessibleTextWidget16textBeforeOffsetEiN11QAccessibl'
+        'e16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAfterOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextWidget::textAfterOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextwidget.html#textAfterOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextWidget::textAfterOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK21QAccessibleTextWidget15textAfterOffsetEiN11QAccessible'
+        '16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAtOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextWidget::textAtOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextwidget.html#textAtOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextWidget::textAtOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK21QAccessibleTextWidget12textAtOffsetEiN11QAccessible16T'
+        'extBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
   def characterCount(self) -> int:
     """
     Calls Qt's 'int QAccessibleTextWidget::characterCount() const'.
@@ -316,6 +428,38 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
       ritual = (
           'ritual_own_ZNK21QAccessibleTextWidget13offsetAtPointERK6QPoint')
     return self.uglySide.call(ritual, self._valueOf(point))
+
+  @overload(int)
+  def attributes(self, offset: int) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextWidget::attributes(int offset, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextwidget.html#attributes
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextWidget::attributes(int offset, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK21QAccessibleTextWidget10attributesEiPiS0_',
+        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   @overload(int, int)
   def textCursorForRange(
@@ -564,6 +708,38 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def selection(self, selectionIndex: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAccessibleTextWidget::selection(int selectionIndex, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextwidget.html#selection
+
+    Parameters
+    ----------
+
+    selectionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'startOffset' and 'endOffset', in that order.
+    """
+    #  void QAccessibleTextWidget::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK21QAccessibleTextWidget9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
 
   @overload(int, int)
   def addSelection(self, startOffset: int, endOffset: int) -> None:

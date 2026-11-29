@@ -30,6 +30,7 @@ else:
   #  see 'WAIT'.
   QCloseEvent = WAIT['QCloseEvent']
   QContextMenuEvent = WAIT['QContextMenuEvent']
+  QDialogPrivate = WAIT['QDialogPrivate']
   QEvent = WAIT['QEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QResizeEvent = WAIT['QResizeEvent']
@@ -57,7 +58,7 @@ class QDialog(QWidget):
   'setModal', 'setResult', 'finished', 'accepted', 'rejected', 'open',
   'exec', 'done', 'accept', 'reject', 'keyPressEvent', 'closeEvent',
   'showEvent', 'resizeEvent', 'contextMenuEvent', 'eventFilter',
-  'adjustPosition', 'd_func'. It can be made from Python, in 1 way; see
+  'adjustPosition', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -69,8 +70,6 @@ class QDialog(QWidget):
     one of Qt's own inner workings.
   - Qt's 'QDialog::~QDialog()': the destructor: Python never removes a C++
     QDialog.
-  - Qt's 'QDialog::QDialog(QDialogPrivate &a0, QWidget *parent,
-    Qt::WindowFlags f)': takes a type Python has no way to hand over yet.
   - Qt's 'const QDialogPrivate *QDialog::d_func() const': takes in Python
     what 'QDialogPrivate *QDialog::d_func()' takes.
 
@@ -310,7 +309,7 @@ class QDialog(QWidget):
     self.uglySide.call(ritual, visible)
 
   @overload(bool)
-  def setSizeGripEnabled(self, a0: bool) -> None:
+  def setSizeGripEnabled(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QDialog::setSizeGripEnabled(bool a0)'.
 
@@ -319,11 +318,11 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QDialog::setSizeGripEnabled(bool a0)
-    self.uglySide.call('ritual_ZN7QDialog18setSizeGripEnabledEb', a0)
+    self.uglySide.call('ritual_ZN7QDialog18setSizeGripEnabledEb', enabled)
 
   @overload(bool)
   def setModal(self, modal: bool) -> None:
@@ -400,6 +399,45 @@ class QDialog(QWidget):
     self._noteCreation(QDialog, lambda: Rituals.call(
         'ritual_ZN7QDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
         self._addressOf(parent), f.value,
+    ))
+
+  @overload(QDialogPrivate, QWidget)
+  @overload(QDialogPrivate, NoneType)
+  @overload(QDialogPrivate, QWidget, Qt.WindowFlags)
+  @overload(QDialogPrivate, NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      dd: QDialogPrivate,
+      parent: Optional[QWidget],
+      f: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QDialog::QDialog(QDialogPrivate &a0,
+    QWidget *parent, Qt::WindowFlags f)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdialog.html#QDialog
+
+    Parameters
+    ----------
+
+    dd : QDialogPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    f : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
+    """
+    #  QDialog::QDialog(QDialogPrivate &a0, QWidget *parent, Qt::WindowFlags
+    #      f)
+    self._noteCreation(QDialog, lambda: Rituals.call(
+        'ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10Window'
+        'TypeEE',
+        self._addressOf(dd), self._addressOf(parent), f.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,7 +519,7 @@ class QDialog(QWidget):
     return self.uglySide.call(ritual)
 
   @overload(int)
-  def done(self, a0: int) -> None:
+  def done(self, r: int) -> None:
     """
     Calls Qt's 'void QDialog::done(int a0)'.
 
@@ -490,14 +528,14 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    r : int
       Passed on as it is.
     """
     #  void QDialog::done(int a0)
     ritual = 'ritual_ZN7QDialog4doneEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog4doneEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, r)
 
   def accept(self) -> None:
     """
@@ -525,7 +563,7 @@ class QDialog(QWidget):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QDialog::keyPressEvent(QKeyEvent *a0)'.
 
@@ -534,7 +572,7 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -542,11 +580,11 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QCloseEvent)
   @overload(NoneType)
-  def closeEvent(self, a0: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, e: Optional[QCloseEvent]) -> None:
     """
     Calls Qt's 'void QDialog::closeEvent(QCloseEvent *a0)'.
 
@@ -555,7 +593,7 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QCloseEvent]
+    e : Optional[QCloseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -563,11 +601,11 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog10closeEventEP11QCloseEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog10closeEventEP11QCloseEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QShowEvent)
   @overload(NoneType)
-  def showEvent(self, a0: Optional[QShowEvent]) -> None:
+  def showEvent(self, event: Optional[QShowEvent]) -> None:
     """
     Calls Qt's 'void QDialog::showEvent(QShowEvent *a0)'.
 
@@ -576,7 +614,7 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QShowEvent]
+    event : Optional[QShowEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -584,7 +622,7 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog9showEventEP10QShowEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QResizeEvent)
   @overload(NoneType)
@@ -609,7 +647,7 @@ class QDialog(QWidget):
 
   @overload(QContextMenuEvent)
   @overload(NoneType)
-  def contextMenuEvent(self, a0: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, e: Optional[QContextMenuEvent]) -> None:
     """
     Calls Qt's 'void QDialog::contextMenuEvent(QContextMenuEvent *a0)'.
 
@@ -618,7 +656,7 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QContextMenuEvent]
+    e : Optional[QContextMenuEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -626,13 +664,13 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog16contextMenuEventEP17QContextMenuEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog16contextMenuEventEP17QContextMenuEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QDialog::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -641,11 +679,11 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -654,12 +692,12 @@ class QDialog(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(QWidget)
   @overload(NoneType)
-  def adjustPosition(self, a0: Optional[QWidget]) -> None:
+  def adjustPosition(self, w: Optional[QWidget]) -> None:
     """
     Calls Qt's 'void QDialog::adjustPosition(QWidget *a0)'.
 
@@ -668,13 +706,13 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QDialog::adjustPosition(QWidget *a0)
     self.uglySide.call(
-        'ritual_ZN7QDialog14adjustPositionEP7QWidget', self._addressOf(a0),
+        'ritual_ZN7QDialog14adjustPositionEP7QWidget', self._addressOf(w),
     )
 
   def d_func(self) -> Optional[QDialogPrivate]:

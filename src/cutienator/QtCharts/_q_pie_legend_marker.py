@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QLegend = WAIT['QLegend']
+  QPieLegendMarkerPrivate = WAIT['QPieLegendMarkerPrivate']
   QPieSeries = WAIT['QtCharts:QPieSeries']
   QPieSlice = WAIT['QtCharts:QPieSlice']
 
@@ -47,7 +48,7 @@ class QPieLegendMarker(QLegendMarker):
 
   Every function of Qt's QPieLegendMarker that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'type', 'series',
-  'slice', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'slice', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class QPieLegendMarker(QLegendMarker):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPieLegendMarker::~QPieLegendMarker()': the destructor: Python
     never removes a C++ QPieLegendMarker.
-  - Qt's 'QPieLegendMarker::QPieLegendMarker(QPieLegendMarkerPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QPieLegendMarkerPrivate *QPieLegendMarker::d_func() const':
     takes in Python what 'QPieLegendMarkerPrivate
     *QPieLegendMarker::d_func()' takes.
@@ -139,6 +138,12 @@ class QPieLegendMarker(QLegendMarker):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPieLegendMarker'
+
+  #  What C++ makes a QPieLegendMarker of, unasked, where a QPieLegendMarker
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPieLegendMarker is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPieLegendMarkerPrivate',)
 
   #  A C++ QPieLegendMarker Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -258,6 +263,40 @@ class QPieLegendMarker(QLegendMarker):
         'Object',
         self._addressOf(series), self._addressOf(slice),
         self._addressOf(legend), self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QPieLegendMarkerPrivate)
+  @overload(QPieLegendMarkerPrivate, QObject)
+  @overload(QPieLegendMarkerPrivate, NoneType)
+  def __init__(
+      self,
+      d: QPieLegendMarkerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPieLegendMarker::QPieLegendMarker(QPieLegendMarkerPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpielegendmarker.html#QPieLegendMarker
+
+    Parameters
+    ----------
+
+    d : QPieLegendMarkerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QPieLegendMarker::QPieLegendMarker(QPieLegendMarkerPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QPieLegendMarker, lambda: Rituals.call(
+        'ritual_ZN16QPieLegendMarkerC1ER23QPieLegendMarkerPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

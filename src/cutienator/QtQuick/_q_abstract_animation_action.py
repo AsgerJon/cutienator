@@ -155,7 +155,7 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN24QAbstractAnimationAction8doActionEv')
 
   @overload(QDebug, int)
-  def debugAction(self, a0: QDebug, a1: int) -> None:
+  def debugAction(self, d: QDebug, indentLevel: int) -> None:
     """
     Calls Qt's 'void QAbstractAnimationAction::debugAction(QDebug a0, int a1)
     const'.
@@ -166,11 +166,11 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDebug
+    d : QDebug
       Passed on as a value: Qt reads the C++ QDebug, which stays Python's
       own.
 
-    a1 : int
+    indentLevel : int
       Passed on as it is.
     """
     #  void QAbstractAnimationAction::debugAction(QDebug a0, int a1) const
@@ -178,4 +178,4 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZNK24QAbstractAnimationAction11debugActionE6QDebugi')
-    self.uglySide.call(ritual, self._valueOf(a0), a1)
+    self.uglySide.call(ritual, self._valueOf(d), indentLevel)

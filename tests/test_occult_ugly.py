@@ -7,6 +7,8 @@ of its cute side.
 from __future__ import annotations
 
 import gc
+import sys
+import weakref
 from typing import TYPE_CHECKING
 from unittest import mock
 
@@ -315,6 +317,78 @@ class TestOccultUgly(BaseTest):
     with self.assertRaises(LookupError) as caught:
       Ugly.at(address)
     self.assertIn('another object', str(caught.exception))
+
+  def test_a_watched_object_qt_holds_is_kept(self) -> None:
+    """Handed to Qt, a watched object keeps its cute side alive until Qt
+    removes it, and a second keeping does nothing; one not watched is
+    not kept."""
+    call, _ = self._calls()
+    answers = {Ugly.__watch_make_ritual__: self._address(),
+               Ugly.__watch_ask_ritual__: False}
+    call.side_effect = lambda name, *args: answers.get(name)
+    with mock.patch.object(Ugly, '__kept_uglies__', dict()) as kept:
+      plain, side = self._ugly(), _CuteSide()
+      plain.setCuteSide(side)
+      plain.disown()
+      self.assertIs(plain.isKept(), False)
+      ugly, cute = self._ugly(), _CuteSide()
+      ugly.watch()
+      ugly.setCuteSide(cute)
+      held = weakref.ref(cute)
+      ugly.disown()
+      self.assertIs(ugly.isKept(), True)
+      self.assertIs(kept[ugly.getAddress()], ugly)
+      ugly.keepCuteSide()
+      self.assertEqual(len(kept), 1)
+      del cute
+      gc.collect()
+      self.assertIsNotNone(held())
+      answers[Ugly.__watch_ask_ritual__] = True
+      Ugly.releaseGone()
+      self.assertIs(ugly.isKept(), False)
+      self.assertEqual(kept, {})
+      gc.collect()
+      self.assertIsNone(held())
+
+  def test_whether_an_object_has_a_parent(self) -> None:
+    """Qt is asked for the parent of the object at its address."""
+    call, _ = self._calls()
+    ugly = self._ugly()
+    call.return_value = 0
+    self.assertIs(ugly.hasParent(), False)
+    call.assert_called_with(Ugly.__parent_ritual__, ugly.getAddress())
+    call.return_value = self._address()
+    self.assertIs(ugly.hasParent(), True)
+
+  def test_letting_go_of_an_object_python_alone_held(self) -> None:
+    """Python's letting go removes the object by 'deleteLater', unless
+    Python ends, Qt removed it already, or it has a parent."""
+    call, _ = self._calls()
+    answers = {Ugly.__watch_make_ritual__: self._address(),
+               Ugly.__watch_ask_ritual__: False,
+               Ugly.__parent_ritual__: 0}
+    call.side_effect = lambda name, *args: answers.get(name)
+    ugly = self._ugly()
+    ugly.watch()
+    address = ugly.getAddress()
+
+    def removed() -> bool:
+      return any(one.args[0] == Ugly.__remove_ritual__
+                 for one in call.call_args_list)
+
+    with mock.patch.object(sys, 'is_finalizing', return_value=True):
+      ugly.letGo()
+    self.assertIs(removed(), False)
+    answers[Ugly.__parent_ritual__] = self._address()
+    ugly.letGo()
+    self.assertIs(removed(), False)
+    answers[Ugly.__parent_ritual__] = 0
+    ugly.letGo()
+    call.assert_called_with(Ugly.__remove_ritual__, address)
+    call.reset_mock()
+    answers[Ugly.__watch_ask_ritual__] = True
+    ugly.letGo()
+    self.assertIs(removed(), False)
 
   def test_watching_needs_an_address(self) -> None:
     """Watching an object of no address raises."""

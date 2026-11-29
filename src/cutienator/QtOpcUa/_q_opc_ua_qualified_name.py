@@ -265,7 +265,7 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaQualifiedName) -> None:
+  def __init__(self, rhs: QOpcUaQualifiedName) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaQualifiedName::QOpcUaQualifiedName(const QOpcUaQualifiedName
@@ -277,14 +277,14 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaQualifiedName
+    rhs : QOpcUaQualifiedName
       Passed on as a value: Qt reads the C++ QOpcUaQualifiedName, which stays
       Python's own.
     """
     #  QOpcUaQualifiedName::QOpcUaQualifiedName(const QOpcUaQualifiedName
     #      &a0)
     self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaQualifiedNameC1ERKS_', self._valueOf(a0),
+        'ritual_ZN19QOpcUaQualifiedNameC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(int, str)

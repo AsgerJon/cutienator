@@ -204,7 +204,7 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaComplexNumber) -> None:
+  def __init__(self, rhs: QOpcUaComplexNumber) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaComplexNumber::QOpcUaComplexNumber(const QOpcUaComplexNumber
@@ -216,14 +216,14 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaComplexNumber
+    rhs : QOpcUaComplexNumber
       Passed on as a value: Qt reads the C++ QOpcUaComplexNumber, which stays
       Python's own.
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber(const QOpcUaComplexNumber
     #      &a0)
     self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.call(
-        'ritual_ZN19QOpcUaComplexNumberC1ERKS_', self._valueOf(a0),
+        'ritual_ZN19QOpcUaComplexNumberC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(float, float)

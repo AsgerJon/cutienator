@@ -22,12 +22,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject, QVariant
   from ..QtNetwork import QNetworkReply
+  from . import QOAuthOobReplyHandlerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QNetworkReply = WAIT['QNetworkReply']
+  QOAuthOobReplyHandlerPrivate = WAIT['QOAuthOobReplyHandlerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,8 +50,8 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
 
   Every function of Qt's QOAuthOobReplyHandler that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'callback',
-  'networkReplyFinished', 'parseResponse'. It can be made from Python, in 1
-  way; see '__init__'.
+  'networkReplyFinished', 'parseResponse'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +62,6 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOAuthOobReplyHandler::~QOAuthOobReplyHandler()': the destructor:
     Python never removes a C++ QOAuthOobReplyHandler.
-  - Qt's 'QOAuthOobReplyHandler::QOAuthOobReplyHandler(
-    QOAuthOobReplyHandlerPrivate &a0, QObject *parent)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -237,6 +236,42 @@ class QOAuthOobReplyHandler(QAbstractOAuthReplyHandler):
     self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.call(
         'ritual_ZN21QOAuthOobReplyHandlerC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QOAuthOobReplyHandlerPrivate)
+  @overload(QOAuthOobReplyHandlerPrivate, QObject)
+  @overload(QOAuthOobReplyHandlerPrivate, NoneType)
+  def __init__(
+      self,
+      d: QOAuthOobReplyHandlerPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOAuthOobReplyHandler::QOAuthOobReplyHandler(
+    QOAuthOobReplyHandlerPrivate &a0, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauthoobreplyhandler.html#QOAuthOobReplyHandler
+
+    Parameters
+    ----------
+
+    d : QOAuthOobReplyHandlerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QOAuthOobReplyHandler::QOAuthOobReplyHandler(
+    #      QOAuthOobReplyHandlerPrivate &a0, QObject *parent)
+    self._noteCreation(QOAuthOobReplyHandler, lambda: Rituals.call(
+        'ritual_ZN21QOAuthOobReplyHandlerC1ER28QOAuthOobReplyHandlerPrivate'
+        'P7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

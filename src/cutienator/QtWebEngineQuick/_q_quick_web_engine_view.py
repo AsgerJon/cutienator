@@ -159,8 +159,8 @@ class QQuickWebEngineView(QQuickItem):
   - Qt's 'QQuickWebEngineView::~QQuickWebEngineView()': the destructor:
     Python never removes a C++ QQuickWebEngineView.
   - Qt's 'void QQuickWebEngineView::runJavaScript(const QString &script,
-    const std::function<void (const QVariant &)> &resultCallback)': takes a
-    type Python has no way to hand over yet.
+    const std::function<void (const QVariant &)> &resultCallback)': names
+    'std::function<void (const QVariant &)>', which has no cute class yet.
   - Qt's 'QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()': gives
     'QQuickWebEngineViewPrivate', which has no cute class yet.
   - Qt's 'const QQuickWebEngineViewPrivate *QQuickWebEngineView::d_func()
@@ -560,6 +560,12 @@ class QQuickWebEngineView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineView'
+
+  #  What C++ makes a QQuickWebEngineView of, unasked, where a
+  #  QQuickWebEngineView is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWebEngineView is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickWebEngineView Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -962,7 +968,7 @@ class QQuickWebEngineView(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QUrl)
-  def setUrl(self, a0: QUrl) -> None:
+  def setUrl(self, url: QUrl) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::setUrl(const QUrl &a0)'.
 
@@ -971,12 +977,12 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : QUrl
+    url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQuickWebEngineView::setUrl(const QUrl &a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickWebEngineView6setUrlERK4QUrl', self._valueOf(a0),
+        'ritual_ZN19QQuickWebEngineView6setUrlERK4QUrl', self._valueOf(url),
     )
 
   @overload(float)
@@ -1022,7 +1028,7 @@ class QQuickWebEngineView(QQuickItem):
 
   @overload(QQuickWebEngineProfile)
   @overload(NoneType)
-  def setProfile(self, a0: Optional[QQuickWebEngineProfile]) -> None:
+  def setProfile(self, profile: Optional[QQuickWebEngineProfile]) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::setProfile(QQuickWebEngineProfile
     *a0)'.
@@ -1033,7 +1039,7 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWebEngineProfile]
+    profile : Optional[QQuickWebEngineProfile]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1041,12 +1047,12 @@ class QQuickWebEngineView(QQuickItem):
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView10setProfileEP22QQuickWebEngineProfi'
         'le',
-        self._addressOf(a0),
+        self._addressOf(profile),
     )
 
   @overload(QQmlWebChannel)
   @overload(NoneType)
-  def setWebChannel(self, a0: Optional[QQmlWebChannel]) -> None:
+  def setWebChannel(self, webChannel: Optional[QQmlWebChannel]) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::setWebChannel(QQmlWebChannel *a0)'.
 
@@ -1056,18 +1062,18 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQmlWebChannel]
+    webChannel : Optional[QQmlWebChannel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWebEngineView::setWebChannel(QQmlWebChannel *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView13setWebChannelEP14QQmlWebChannel',
-        self._addressOf(a0),
+        self._addressOf(webChannel),
     )
 
   @overload(int)
-  def setWebChannelWorld(self, a0: int) -> None:
+  def setWebChannelWorld(self, webChannelWorld: int) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::setWebChannelWorld(uint a0)'.
 
@@ -1077,12 +1083,13 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : int
+    webChannelWorld : int
       Passed on as it is.
     """
     #  void QQuickWebEngineView::setWebChannelWorld(uint a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickWebEngineView18setWebChannelWorldEj', a0,
+        'ritual_ZN19QQuickWebEngineView18setWebChannelWorldEj',
+        webChannelWorld,
     )
 
   @overload(bool)
@@ -1106,7 +1113,7 @@ class QQuickWebEngineView(QQuickItem):
 
   @overload(THIS)
   @overload(NoneType)
-  def setInspectedView(self, a0: Optional[QQuickWebEngineView]) -> None:
+  def setInspectedView(self, view: Optional[QQuickWebEngineView]) -> None:
     """
     Calls Qt's 'void
     QQuickWebEngineView::setInspectedView(QQuickWebEngineView *a0)'.
@@ -1117,19 +1124,22 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWebEngineView]
+    view : Optional[QQuickWebEngineView]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWebEngineView::setInspectedView(QQuickWebEngineView *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView16setInspectedViewEPS_',
-        self._addressOf(a0),
+        self._addressOf(view),
     )
 
   @overload(THIS)
   @overload(NoneType)
-  def setDevToolsView(self, a0: Optional[QQuickWebEngineView]) -> None:
+  def setDevToolsView(
+      self,
+      devToolsView: Optional[QQuickWebEngineView],
+  ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::setDevToolsView(QQuickWebEngineView
     *a0)'.
@@ -1140,14 +1150,14 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWebEngineView]
+    devToolsView : Optional[QQuickWebEngineView]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWebEngineView::setDevToolsView(QQuickWebEngineView *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView15setDevToolsViewEPS_',
-        self._addressOf(a0),
+        self._addressOf(devToolsView),
     )
 
   @overload(LifecycleState)
@@ -1492,7 +1502,7 @@ class QQuickWebEngineView(QQuickItem):
     return QQuickWebEngineFrame._cuteOwning(address)
 
   @overload(str, QJSValue)
-  def runJavaScript(self, a0: str, a1: QJSValue) -> None:
+  def runJavaScript(self, script: str, a1: QJSValue) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::runJavaScript(const QString &a0,
     const QJSValue &a1)'.
@@ -1503,7 +1513,7 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : str
+    script : str
       Passed on as it is: a QString is made of it for the call.
 
     a1 : QJSValue
@@ -1515,11 +1525,16 @@ class QQuickWebEngineView(QQuickItem):
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringRK8QJSValu'
         'e',
-        a0, self._valueOf(a1),
+        script, self._valueOf(a1),
     )
 
   @overload(str, int, QJSValue)
-  def runJavaScript(self, a0: str, worldId: int, a2: QJSValue) -> None:
+  def runJavaScript(
+      self,
+      script: str,
+      worldId: int,
+      resultCallback: QJSValue,
+  ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::runJavaScript(const QString &a0,
     quint32 worldId, const QJSValue &a2)'.
@@ -1530,13 +1545,13 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : str
+    script : str
       Passed on as it is: a QString is made of it for the call.
 
     worldId : int
       Passed on as it is.
 
-    a2 : QJSValue
+    resultCallback : QJSValue
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
     """
@@ -1545,7 +1560,7 @@ class QQuickWebEngineView(QQuickItem):
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringjRK8QJSVal'
         'ue',
-        a0, worldId, self._valueOf(a2),
+        script, worldId, self._valueOf(resultCallback),
     )
 
   @overload(str)
@@ -1694,7 +1709,7 @@ class QQuickWebEngineView(QQuickItem):
   def grantFeaturePermission(
       self,
       securityOrigin: QUrl,
-      a1: Feature,
+      feature: Feature,
       granted: bool,
   ) -> None:
     """
@@ -1710,7 +1725,7 @@ class QQuickWebEngineView(QQuickItem):
     securityOrigin : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    a1 : Feature
+    feature : Feature
       Passed on as its number.
 
     granted : bool
@@ -1721,7 +1736,7 @@ class QQuickWebEngineView(QQuickItem):
     self.uglySide.call(
         'ritual_ZN19QQuickWebEngineView22grantFeaturePermissionERK4QUrlNS_7'
         'FeatureEb',
-        self._valueOf(securityOrigin), a1.value, granted,
+        self._valueOf(securityOrigin), feature.value, granted,
     )
 
   @overload(WebAction)
@@ -3048,8 +3063,8 @@ class QQuickWebEngineView(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineView::itemChange(ItemChange a0, const
@@ -3061,10 +3076,10 @@ class QQuickWebEngineView(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -3077,7 +3092,7 @@ class QQuickWebEngineView(QQuickItem):
       ritual = (
           'ritual_own_ZN19QQuickWebEngineView10itemChangeEN10QQuickItem10It'
           'emChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QDragEnterEvent)
   @overload(NoneType)

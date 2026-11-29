@@ -67,8 +67,8 @@ class ChartBarCategoryAxisY(VerticalAxis):
   - Qt's 'QList<qreal> ChartBarCategoryAxisY::calculateLayout() const': gives
     a type Python has no way to take yet.
   - Qt's 'QStringList ChartBarCategoryAxisY::createCategoryLabels(const
-    QList<qreal> &layout) const': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &layout) const': names 'QList<qreal>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -148,6 +148,12 @@ class ChartBarCategoryAxisY(VerticalAxis):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartBarCategoryAxisY'
+
+  #  What C++ makes a ChartBarCategoryAxisY of, unasked, where a
+  #  ChartBarCategoryAxisY is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  ChartBarCategoryAxisY is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBarCategoryAxis',)
 
   #  A C++ ChartBarCategoryAxisY Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -330,11 +336,12 @@ class ChartBarCategoryAxisY(VerticalAxis):
   def createCategoryLabels(*__, **_) -> Never:
     """
     Qt's 'QStringList ChartBarCategoryAxisY::createCategoryLabels(const
-    QList<qreal> &layout) const': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &layout) const': names 'QList<qreal>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'ChartBarCategoryAxisY.createCategoryLabels' has no cute function "
         "yet. Qt's 'QStringList "
         "ChartBarCategoryAxisY::createCategoryLabels(const QList<qreal> "
-        "&layout) const': takes a type Python has no way to hand over yet.")
+        "&layout) const': names 'QList<qreal>', which has no cute class yet."
+    )

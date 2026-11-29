@@ -12,6 +12,7 @@ QV4::ProxyObject binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,19 +41,13 @@ class ProxyObject(QV4.FunctionObject):
   -----------
 
   Every function of Qt's QV4::ProxyObject that has a ritual and that Python
-  can call so far, 13 names in all: '__dataTest', 'd_unchecked', 'd',
-  'defaultInternalClass', 'virtualPut', 'virtualDeleteProperty',
-  'virtualHasProperty', 'virtualGetOwnProperty', 'virtualDefineOwnProperty',
-  'virtualIsExtensible', 'virtualPreventExtensions', 'virtualGetPrototypeOf',
+  can call so far, 14 names in all: '__dataTest', 'd_unchecked', 'd',
+  'defaultInternalClass', 'virtualGet', 'virtualPut',
+  'virtualDeleteProperty', 'virtualHasProperty', 'virtualGetOwnProperty',
+  'virtualDefineOwnProperty', 'virtualIsExtensible',
+  'virtualPreventExtensions', 'virtualGetPrototypeOf',
   'virtualSetPrototypeOf'. None can be made from Python: one comes out of a
   function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'ReturnedValue QV4::ProxyObject::virtualGet(const Managed *m,
-    PropertyKey id, const Value *receiver, bool *hasProperty)': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -112,6 +107,54 @@ class ProxyObject(QV4.FunctionObject):
         CuteMixin._addressOf(e),
     )
     return QV4.Heap.InternalClass._cuteAt(address)
+
+  @staticmethod
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(QV4.Managed, WAIT['QV4.PropertyKey'], NoneType)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], QV4.Value)
+  @overload(NoneType, WAIT['QV4.PropertyKey'], NoneType)
+  def virtualGet(
+      m: Optional[QV4.Managed],
+      id: QV4.PropertyKey,
+      receiver: Optional[QV4.Value],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ReturnedValue QV4::ProxyObject::virtualGet(const Managed *m,
+    PropertyKey id, const Value *receiver, bool *hasProperty)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-proxyobject.html#virtualGet
+
+    Parameters
+    ----------
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    id : QV4.PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+
+    receiver : Optional[QV4.Value]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'hasProperty'.
+    """
+    #  ReturnedValue QV4::ProxyObject::virtualGet(const Managed *m,
+    #      PropertyKey id, const Value *receiver, bool *hasProperty)
+    hasProperty = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN3QV411ProxyObject10virtualGetEPKNS_7ManagedENS_11Property'
+        'KeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
+    return given, hasProperty.value
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -359,7 +402,7 @@ class ProxyObject(QV4.FunctionObject):
   @staticmethod
   @overload(QV4.Managed)
   @overload(NoneType)
-  def virtualPreventExtensions(a0: Optional[QV4.Managed]) -> bool:
+  def virtualPreventExtensions(m: Optional[QV4.Managed]) -> bool:
     """
     Calls Qt's 'bool QV4::ProxyObject::virtualPreventExtensions(Managed
     *a0)'.
@@ -370,21 +413,21 @@ class ProxyObject(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QV4::ProxyObject::virtualPreventExtensions(Managed *a0)
     return Rituals.call(
         'ritual_ZN3QV411ProxyObject24virtualPreventExtensionsEPNS_7ManagedE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(m),
     )
 
   @staticmethod
   @overload(QV4.Managed)
   @overload(NoneType)
   def virtualGetPrototypeOf(
-      a0: Optional[QV4.Managed],
+      m: Optional[QV4.Managed],
   ) -> Optional[QV4.Heap.Object]:
     """
     Calls Qt's 'Heap::Object *QV4::ProxyObject::virtualGetPrototypeOf(const
@@ -396,7 +439,7 @@ class ProxyObject(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -411,7 +454,7 @@ class ProxyObject(QV4.FunctionObject):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN3QV411ProxyObject21virtualGetPrototypeOfEPKNS_7ManagedE',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(m),
     )
     return QV4.Heap.Object._cuteAt(address)
 
@@ -421,8 +464,8 @@ class ProxyObject(QV4.FunctionObject):
   @overload(NoneType, QV4.Object)
   @overload(NoneType, NoneType)
   def virtualSetPrototypeOf(
-      a0: Optional[QV4.Managed],
-      a1: Optional[QV4.Object],
+      m: Optional[QV4.Managed],
+      p: Optional[QV4.Object],
   ) -> bool:
     """
     Calls Qt's 'bool QV4::ProxyObject::virtualSetPrototypeOf(Managed *a0,
@@ -434,11 +477,11 @@ class ProxyObject(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.Managed]
+    m : Optional[QV4.Managed]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QV4.Object]
+    p : Optional[QV4.Object]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -447,7 +490,7 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV411ProxyObject21virtualSetPrototypeOfEPNS_7ManagedEPKN'
         'S_6ObjectE',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(m), CuteMixin._addressOf(p),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

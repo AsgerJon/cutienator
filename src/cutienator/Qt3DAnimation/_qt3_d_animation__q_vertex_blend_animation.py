@@ -59,18 +59,18 @@ class QVertexBlendAnimation(QAbstractAnimation):
     Qt3DAnimation::QVertexBlendAnimation::targetPositions() const': gives a
     type Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
-    QList<Qt3DAnimation::QMorphTarget *> &targets)': takes a type Python has
-    no way to hand over yet.
+    QList<Qt3DAnimation::QMorphTarget *> &targets)': names
+    'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
   - Qt's 'QList<Qt3DAnimation::QMorphTarget *>
     Qt3DAnimation::QVertexBlendAnimation::morphTargetList()': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
-    QList<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QList<float> &targetPositions)': names 'QList<float>', which has no cute
+    class yet.
   - Qt's 'void
     Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
-    QList<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QList<float> &targetPositions)': names 'QList<float>', which has no cute
+    class yet.
   - Qt's 'const QVertexBlendAnimationPrivate
     *Qt3DAnimation::QVertexBlendAnimation::d_func() const': takes in Python
     what 'QVertexBlendAnimationPrivate
@@ -558,29 +558,30 @@ class QVertexBlendAnimation(QAbstractAnimation):
   def setMorphTargets(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
-    QList<Qt3DAnimation::QMorphTarget *> &targets)': takes a type Python has
-    no way to hand over yet.
+    QList<Qt3DAnimation::QMorphTarget *> &targets)': names
+    'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QVertexBlendAnimation.setMorphTargets' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const "
-        "QList<Qt3DAnimation::QMorphTarget *> &targets)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<Qt3DAnimation::QMorphTarget *> &targets)': names "
+        "'QList<Qt3DAnimation::QMorphTarget *>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setTargetPositions(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
-    QList<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QList<float> &targetPositions)': names 'QList<float>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QVertexBlendAnimation.setTargetPositions' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const "
-        "QList<float> &targetPositions)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<float> &targetPositions)': names 'QList<float>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def targetPositions(*__, **_) -> Never:
@@ -600,12 +601,12 @@ class QVertexBlendAnimation(QAbstractAnimation):
     """
     Qt's 'void
     Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
-    QList<float> &targetPositions)': takes a type Python has no way to hand
-    over yet.
+    QList<float> &targetPositions)': names 'QList<float>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QVertexBlendAnimation.targetPositionsChanged' has "
         "no cute function yet. Qt's 'void "
         "Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const "
-        "QList<float> &targetPositions)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<float> &targetPositions)': names 'QList<float>', which has "
+        "no cute class yet.")

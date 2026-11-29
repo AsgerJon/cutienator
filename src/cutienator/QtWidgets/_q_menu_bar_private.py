@@ -152,7 +152,7 @@ class QMenuBarPrivate(QWidgetPrivate):
 
   @overload(QAction)
   @overload(NoneType)
-  def actionRect(self, a0: Optional[QAction]) -> QRect:
+  def actionRect(self, act: Optional[QAction]) -> QRect:
     """
     Calls Qt's 'QRect QMenuBarPrivate::actionRect(QAction *a0) const'.
 
@@ -161,7 +161,7 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -174,7 +174,7 @@ class QMenuBarPrivate(QWidgetPrivate):
     #  QRect QMenuBarPrivate::actionRect(QAction *a0) const
     address = self.uglySide.call(
         'ritual_ZNK15QMenuBarPrivate10actionRectEP7QAction',
-        self._addressOf(a0),
+        self._addressOf(act),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
@@ -239,9 +239,9 @@ class QMenuBarPrivate(QWidgetPrivate):
   @overload(NoneType, bool, bool)
   def setCurrentAction(
       self,
-      a0: Optional[QAction],
-      a1: bool = False,
-      a2: bool = False,
+      action: Optional[QAction],
+      popup: bool = False,
+      activateFirst: bool = False,
   ) -> None:
     """
     Calls Qt's 'void QMenuBarPrivate::setCurrentAction(QAction *a0, bool a1,
@@ -253,24 +253,24 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : bool
+    popup : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
 
-    a2 : bool
+    activateFirst : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  void QMenuBarPrivate::setCurrentAction(QAction *a0, bool a1, bool a2)
     self.uglySide.call(
         'ritual_ZN15QMenuBarPrivate16setCurrentActionEP7QActionbb',
-        self._addressOf(a0), a1, a2,
+        self._addressOf(action), popup, activateFirst,
     )
 
   @overload(bool)
-  def setKeyboardMode(self, a0: bool) -> None:
+  def setKeyboardMode(self, b: bool) -> None:
     """
     Calls Qt's 'void QMenuBarPrivate::setKeyboardMode(bool a0)'.
 
@@ -280,11 +280,11 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QMenuBarPrivate::setKeyboardMode(bool a0)
-    self.uglySide.call('ritual_ZN15QMenuBarPrivate15setKeyboardModeEb', a0)
+    self.uglySide.call('ritual_ZN15QMenuBarPrivate15setKeyboardModeEb', b)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +387,11 @@ class QMenuBarPrivate(QWidgetPrivate):
 
   @overload(QAction, bool)
   @overload(NoneType, bool)
-  def popupAction(self, a0: Optional[QAction], a1: bool) -> None:
+  def popupAction(
+      self,
+      action: Optional[QAction],
+      activateFirst: bool,
+  ) -> None:
     """
     Calls Qt's 'void QMenuBarPrivate::popupAction(QAction *a0, bool a1)'.
 
@@ -396,17 +400,17 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : bool
+    activateFirst : bool
       Passed on as it is.
     """
     #  void QMenuBarPrivate::popupAction(QAction *a0, bool a1)
     self.uglySide.call(
         'ritual_ZN15QMenuBarPrivate11popupActionEP7QActionb',
-        self._addressOf(a0), a1,
+        self._addressOf(action), activateFirst,
     )
 
   def focusFirstAction(self) -> None:
@@ -423,8 +427,8 @@ class QMenuBarPrivate(QWidgetPrivate):
   @overload(NoneType, QAction.ActionEvent)
   def activateAction(
       self,
-      a0: Optional[QAction],
-      a1: QAction.ActionEvent,
+      action: Optional[QAction],
+      action_e: QAction.ActionEvent,
   ) -> None:
     """
     Calls Qt's 'void QMenuBarPrivate::activateAction(QAction *a0,
@@ -436,11 +440,11 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QAction]
+    action : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QAction.ActionEvent
+    action_e : QAction.ActionEvent
       Passed on as its number.
     """
     #  void QMenuBarPrivate::activateAction(QAction *a0, QAction::ActionEvent
@@ -448,7 +452,7 @@ class QMenuBarPrivate(QWidgetPrivate):
     self.uglySide.call(
         'ritual_ZN15QMenuBarPrivate14activateActionEP7QActionNS0_11ActionEv'
         'entE',
-        self._addressOf(a0), a1.value,
+        self._addressOf(action), action_e.value,
     )
 
   def _q_actionTriggered(self) -> None:
@@ -472,7 +476,7 @@ class QMenuBarPrivate(QWidgetPrivate):
     self.uglySide.call('ritual_ZN15QMenuBarPrivate16_q_actionHoveredEv')
 
   @overload(int)
-  def _q_internalShortcutActivated(self, a0: int) -> None:
+  def _q_internalShortcutActivated(self, id: int) -> None:
     """
     Calls Qt's 'void QMenuBarPrivate::_q_internalShortcutActivated(int a0)'.
 
@@ -482,12 +486,12 @@ class QMenuBarPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  void QMenuBarPrivate::_q_internalShortcutActivated(int a0)
     self.uglySide.call(
-        'ritual_ZN15QMenuBarPrivate28_q_internalShortcutActivatedEi', a0,
+        'ritual_ZN15QMenuBarPrivate28_q_internalShortcutActivatedEi', id,
     )
 
   def _q_updateLayout(self) -> None:

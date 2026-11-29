@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QVariant
+  from . import QQmlAdaptorModel
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
 
 
 class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
@@ -32,21 +42,14 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's VDMObjectDelegateDataType yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Every function of Qt's VDMObjectDelegateDataType that has a ritual and that
+  Python can call so far, 4 names in all: 'rowCount', 'columnCount', 'value',
+  'cleanup'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int VDMObjectDelegateDataType::rowCount(const QQmlAdaptorModel
-    &model) const': takes a type Python has no way to hand over yet.
-  - Qt's 'int VDMObjectDelegateDataType::columnCount(const QQmlAdaptorModel
-    &a0) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant VDMObjectDelegateDataType::value(const QQmlAdaptorModel
-    &model, int index, const QString &role) const': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void VDMObjectDelegateDataType::cleanup(QQmlAdaptorModel &a0)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'VDMObjectDelegateDataType::~VDMObjectDelegateDataType()': the
     destructor: Python removes its C++ VDMObjectDelegateDataType by it, and
     has no other use for it.
@@ -101,6 +104,97 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQmlAdaptorModel)
+  def rowCount(self, model: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMObjectDelegateDataType::rowCount(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmobjectdelegatedatatype.html#rowCount
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMObjectDelegateDataType::rowCount(const QQmlAdaptorModel &model)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK25VDMObjectDelegateDataType8rowCountERK16QQmlAdaptorMode'
+        'l',
+        self._addressOf(model),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def columnCount(self, parent: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMObjectDelegateDataType::columnCount(const
+    QQmlAdaptorModel &a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmobjectdelegatedatatype.html#columnCount
+
+    Parameters
+    ----------
+
+    parent : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMObjectDelegateDataType::columnCount(const QQmlAdaptorModel &a0)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK25VDMObjectDelegateDataType11columnCountERK16QQmlAdaptor'
+        'Model',
+        self._addressOf(parent),
+    )
+
+  @overload(QQmlAdaptorModel, int, str)
+  def value(
+      self,
+      model: QQmlAdaptorModel,
+      index: int,
+      role: str,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant VDMObjectDelegateDataType::value(const
+    QQmlAdaptorModel &model, int index, const QString &role) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmobjectdelegatedatatype.html#value
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    index : int
+      Passed on as it is.
+
+    role : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant VDMObjectDelegateDataType::value(const QQmlAdaptorModel
+    #      &model, int index, const QString &role) const
+    address = self.uglySide.call(
+        'ritual_ZNK25VDMObjectDelegateDataType5valueERK16QQmlAdaptorModeliR'
+        'K7QString',
+        self._addressOf(model), index, role,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +257,28 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQmlAdaptorModel)
+  def cleanup(self, a0: QQmlAdaptorModel) -> None:
+    """
+    Calls Qt's 'void VDMObjectDelegateDataType::cleanup(QQmlAdaptorModel &a0)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmobjectdelegatedatatype.html#cleanup
+
+    Parameters
+    ----------
+
+    a0 : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void VDMObjectDelegateDataType::cleanup(QQmlAdaptorModel &a0) const
+    self.uglySide.call(
+        'ritual_ZNK25VDMObjectDelegateDataType7cleanupER16QQmlAdaptorModel',
+        self._addressOf(a0),
+    )
 
   @staticmethod
   def initializeMetaObject(*__, **_) -> Never:

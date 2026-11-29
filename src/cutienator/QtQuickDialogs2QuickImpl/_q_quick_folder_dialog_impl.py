@@ -66,8 +66,8 @@ class QQuickFolderDialogImpl(CuteMixin, metaclass=MetaCute):
     QQuickFolderDialogImpl::options() const': gives a type Python has no way
     to take yet.
   - Qt's 'void QQuickFolderDialogImpl::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
   - Qt's 'const QQuickFolderDialogImplPrivate
     *QQuickFolderDialogImpl::d_func() const': takes in Python what
     'QQuickFolderDialogImplPrivate *QQuickFolderDialogImpl::d_func()' takes.
@@ -550,11 +550,11 @@ class QQuickFolderDialogImpl(CuteMixin, metaclass=MetaCute):
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QQuickFolderDialogImpl::setOptions(const
-    QSharedPointer<QFileDialogOptions> &options)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<QFileDialogOptions> &options)': names
+    'QSharedPointer<QFileDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickFolderDialogImpl.setOptions' has no cute function yet. Qt's "
         "'void QQuickFolderDialogImpl::setOptions(const "
-        "QSharedPointer<QFileDialogOptions> &options)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<QFileDialogOptions> &options)': names "
+        "'QSharedPointer<QFileDialogOptions>', which has no cute class yet.")

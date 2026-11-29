@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -81,7 +82,8 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QGrpcInterceptorChainPrivate::Entry yet. It can be
+    Every function of Qt's QGrpcInterceptorChainPrivate::Entry that has a
+    ritual and that Python can call so far, 1 name in all: 'swap'. It can be
     made from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
@@ -96,8 +98,6 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
       a type Python has no way to hand over yet.
     - Qt's 'Entry &QGrpcInterceptorChainPrivate::Entry::operator=(Entry
       &&other)': assignment: Python binds a name and has no operator for it.
-    - Qt's 'void QGrpcInterceptorChainPrivate::Entry::swap(Entry &other)':
-      takes a type Python has no way to hand over yet.
 
     What has no ritual
     ------------------
@@ -115,9 +115,6 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QGrpcInterceptorChainPrivate::Entry.
-    - Each name of Qt's QGrpcInterceptorChainPrivate::Entry that has no cute
-      function yet, 'swap', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,16 +193,27 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def swap(*__, **_) -> Never:
+    @overload(THIS)
+    def swap(self, other: QGrpcInterceptorChainPrivate.Entry) -> None:
       """
-      Qt's 'void QGrpcInterceptorChainPrivate::Entry::swap(Entry &other)':
-      takes a type Python has no way to hand over yet.
+      Calls Qt's 'void QGrpcInterceptorChainPrivate::Entry::swap(Entry
+      &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgrpcinterceptorchainprivate-entry.html#swap
+
+      Parameters
+      ----------
+
+      other : QGrpcInterceptorChainPrivate.Entry
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      raise NotImplementedError(
-          "'QGrpcInterceptorChainPrivate.Entry.swap' has no cute function "
-          "yet. Qt's 'void QGrpcInterceptorChainPrivate::Entry::swap(Entry "
-          "&other)': takes a type Python has no way to hand over yet.")
+      #  void QGrpcInterceptorChainPrivate::Entry::swap(Entry &other)
+      self.uglySide.call(
+          'ritual_ZN28QGrpcInterceptorChainPrivate5Entry4swapERS0_',
+          self._addressOf(other),
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

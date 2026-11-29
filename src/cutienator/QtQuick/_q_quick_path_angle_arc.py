@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickCurve
@@ -25,6 +25,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QPainterPath
+  from . import QQuickPathData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
+  QQuickPathData = WAIT['QQuickPathData']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,11 +51,11 @@ class QQuickPathAngleArc(QQuickCurve):
   -----------
 
   Every function of Qt's QQuickPathAngleArc that has a ritual and that Python
-  can call so far, 23 names in all: 'metaObject', 'tr', 'centerX',
+  can call so far, 24 names in all: 'metaObject', 'tr', 'centerX',
   'setCenterX', 'centerY', 'setCenterY', 'radiusX', 'setRadiusX', 'radiusY',
   'setRadiusY', 'startAngle', 'setStartAngle', 'sweepAngle', 'setSweepAngle',
-  'moveToStart', 'setMoveToStart', 'centerXChanged', 'centerYChanged',
-  'radiusXChanged', 'radiusYChanged', 'startAngleChanged',
+  'moveToStart', 'setMoveToStart', 'addToPath', 'centerXChanged',
+  'centerYChanged', 'radiusXChanged', 'radiusYChanged', 'startAngleChanged',
   'sweepAngleChanged', 'moveToStartChanged'. It can be made from Python, in 1
   way; see '__init__'.
 
@@ -58,8 +66,6 @@ class QQuickPathAngleArc(QQuickCurve):
     own inner workings.
   - Qt's 'int QQuickPathAngleArc::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPathAngleArc::addToPath(QPainterPath &path, const
-    QQuickPathData &a1)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -136,6 +142,12 @@ class QQuickPathAngleArc(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathAngleArc'
+
+  #  What C++ makes a QQuickPathAngleArc of, unasked, where a
+  #  QQuickPathAngleArc is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPathAngleArc is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -240,7 +252,7 @@ class QQuickPathAngleArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setCenterX(self, a0: float) -> None:
+  def setCenterX(self, centerX: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setCenterX(qreal a0)'.
 
@@ -249,14 +261,16 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    centerX : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setCenterX(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setCenterXEd', a0)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc10setCenterXEd', centerX,
+    )
 
   @overload(float)
-  def setCenterY(self, a0: float) -> None:
+  def setCenterY(self, centerY: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setCenterY(qreal a0)'.
 
@@ -265,14 +279,16 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    centerY : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setCenterY(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setCenterYEd', a0)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc10setCenterYEd', centerY,
+    )
 
   @overload(float)
-  def setRadiusX(self, a0: float) -> None:
+  def setRadiusX(self, radius: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setRadiusX(qreal a0)'.
 
@@ -281,14 +297,14 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    radius : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setRadiusX(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setRadiusXEd', a0)
+    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setRadiusXEd', radius)
 
   @overload(float)
-  def setRadiusY(self, a0: float) -> None:
+  def setRadiusY(self, radius: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setRadiusY(qreal a0)'.
 
@@ -297,14 +313,14 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    radius : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setRadiusY(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setRadiusYEd', a0)
+    self.uglySide.call('ritual_ZN18QQuickPathAngleArc10setRadiusYEd', radius)
 
   @overload(float)
-  def setStartAngle(self, a0: float) -> None:
+  def setStartAngle(self, angle: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setStartAngle(qreal a0)'.
 
@@ -314,14 +330,16 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    angle : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setStartAngle(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc13setStartAngleEd', a0)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc13setStartAngleEd', angle,
+    )
 
   @overload(float)
-  def setSweepAngle(self, a0: float) -> None:
+  def setSweepAngle(self, angle: float) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setSweepAngle(qreal a0)'.
 
@@ -331,14 +349,16 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : float
+    angle : float
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setSweepAngle(qreal a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc13setSweepAngleEd', a0)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc13setSweepAngleEd', angle,
+    )
 
   @overload(bool)
-  def setMoveToStart(self, a0: bool) -> None:
+  def setMoveToStart(self, move: bool) -> None:
     """
     Calls Qt's 'void QQuickPathAngleArc::setMoveToStart(bool a0)'.
 
@@ -348,11 +368,13 @@ class QQuickPathAngleArc(QQuickCurve):
     Parameters
     ----------
 
-    a0 : bool
+    move : bool
       Passed on as it is.
     """
     #  void QQuickPathAngleArc::setMoveToStart(bool a0)
-    self.uglySide.call('ritual_ZN18QQuickPathAngleArc14setMoveToStartEb', a0)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc14setMoveToStartEb', move,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,6 +432,33 @@ class QQuickPathAngleArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, a1: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QQuickPathAngleArc::addToPath(QPainterPath &path, const
+    QQuickPathData &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpathanglearc.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QQuickPathAngleArc::addToPath(QPainterPath &path, const
+    #      QQuickPathData &a1)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathAngleArc9addToPathER12QPainterPathRK14QQuickP'
+        'athData',
+        self._addressOf(path), self._valueOf(a1),
+    )
 
   def centerXChanged(self) -> None:
     """

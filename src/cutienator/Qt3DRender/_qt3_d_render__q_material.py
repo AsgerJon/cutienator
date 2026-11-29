@@ -41,7 +41,7 @@ class QMaterial(Qt3DCore.QComponent):
   Every function of Qt's Qt3DRender::QMaterial that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'effect',
   'addParameter', 'removeParameter', 'setEffect', 'effectChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +54,6 @@ class QMaterial(Qt3DCore.QComponent):
     removes a C++ Qt3DRender::QMaterial.
   - Qt's 'QList<QParameter *> Qt3DRender::QMaterial::parameters() const':
     gives a type Python has no way to take yet.
-  - Qt's 'Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QMaterialPrivate *Qt3DRender::QMaterial::d_func() const':
     takes in Python what 'QMaterialPrivate *Qt3DRender::QMaterial::d_func()'
     takes.
@@ -257,6 +254,41 @@ class QMaterial(Qt3DCore.QComponent):
     self._noteCreation(QMaterial, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender9QMaterialC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QMaterialPrivate'])
+  @overload(WAIT['Qt3DRender.QMaterialPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QMaterialPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QMaterialPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd, Qt3DCore::QNode
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qmaterial.html#QMaterial
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QMaterialPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QMaterial::QMaterial(QMaterialPrivate &dd, Qt3DCore::QNode
+    #      *parent)
+    self._noteCreation(QMaterial, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender9QMaterialC1ERNS_16QMaterialPrivateEPN8Qt3DCo'
+        're5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

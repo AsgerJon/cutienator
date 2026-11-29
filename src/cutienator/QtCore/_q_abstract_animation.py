@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAnimationPrivate = WAIT['QAbstractAnimationPrivate']
   QEvent = WAIT['QEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +51,7 @@ class QAbstractAnimation(QObject):
   'stateChanged', 'currentLoopChanged', 'directionChanged', 'start', 'pause',
   'resume', 'setPaused', 'stop', 'setCurrentTime', 'event',
   'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +73,6 @@ class QAbstractAnimation(QObject):
     type Python has no way to take yet.
   - Qt's 'QBindable<int> QAbstractAnimation::bindableCurrentLoop() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractAnimationPrivate *QAbstractAnimation::d_func()
     const': takes in Python what 'QAbstractAnimationPrivate
     *QAbstractAnimation::d_func()' takes.
@@ -188,6 +187,12 @@ class QAbstractAnimation(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractAnimation'
+
+  #  What C++ makes a QAbstractAnimation of, unasked, where a
+  #  QAbstractAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QAbstractAnimationPrivate',)
 
   #  A C++ QAbstractAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -424,7 +429,7 @@ class QAbstractAnimation(QObject):
     )
 
   @overload(bool)
-  def setPaused(self, a0: bool) -> None:
+  def setPaused(self, paused: bool) -> None:
     """
     Calls Qt's 'void QAbstractAnimation::setPaused(bool a0)'.
 
@@ -433,11 +438,11 @@ class QAbstractAnimation(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    paused : bool
       Passed on as it is.
     """
     #  void QAbstractAnimation::setPaused(bool a0)
-    self.uglySide.call('ritual_ZN18QAbstractAnimation9setPausedEb', a0)
+    self.uglySide.call('ritual_ZN18QAbstractAnimation9setPausedEb', paused)
 
   @overload(int)
   def setCurrentTime(self, msecs: int) -> None:
@@ -493,6 +498,41 @@ class QAbstractAnimation(QObject):
     self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
         'ritual_ZN18QAbstractAnimationC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractAnimationPrivate)
+  @overload(QAbstractAnimationPrivate, QObject)
+  @overload(QAbstractAnimationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractAnimationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractanimation.html#QAbstractAnimation
+
+    Parameters
+    ----------
+
+    dd : QAbstractAnimationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractAnimation::QAbstractAnimation(QAbstractAnimationPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
+        'ritual_ZN18QAbstractAnimationC1ER25QAbstractAnimationPrivateP7QObj'
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

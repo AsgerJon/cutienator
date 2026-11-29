@@ -566,7 +566,7 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     return QImage._cuteOwning(address)
 
   @overload(int)
-  def calculateSubPixelPositionCount(self, a0: int) -> int:
+  def calculateSubPixelPositionCount(self, glyph: int) -> int:
     """
     Calls Qt's 'int
     QTextureGlyphCache::calculateSubPixelPositionCount(glyph_t a0) const'.
@@ -577,14 +577,14 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     Parameters
     ----------
 
-    a0 : int
+    glyph : int
       Passed on as it is.
     """
     #  int QTextureGlyphCache::calculateSubPixelPositionCount(glyph_t a0)
     #      const
     return self.uglySide.call(
         'ritual_ZNK18QTextureGlyphCache30calculateSubPixelPositionCountEj',
-        a0,
+        glyph,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

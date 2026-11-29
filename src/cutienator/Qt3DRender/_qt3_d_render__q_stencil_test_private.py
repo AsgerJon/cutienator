@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
@@ -38,8 +38,8 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
   -----------
 
   Every function of Qt's Qt3DRender::QStencilTestPrivate that has a ritual
-  and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 2 names in all: 'q_func', 'fillData'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +47,6 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
   - Qt's 'const QStencilTest *Qt3DRender::QStencilTestPrivate::q_func()
     const': takes in Python what 'QStencilTest
     *Qt3DRender::QStencilTestPrivate::q_func()' takes.
-  - Qt's 'void Qt3DRender::QStencilTestPrivate::fillData(QStencilTestData
-    &data) const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -61,9 +59,6 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QStencilTestPrivate.
-  - Each name of Qt's Qt3DRender::QStencilTestPrivate that has no cute
-    function yet, 'fillData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,14 +161,26 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
     )
     return Qt3DRender.QStencilTest._cuteAt(address)
 
-  @staticmethod
-  def fillData(*__, **_) -> Never:
+  @overload(WAIT['Qt3DRender.QStencilTestData'])
+  def fillData(self, data: Qt3DRender.QStencilTestData) -> None:
     """
-    Qt's 'void Qt3DRender::QStencilTestPrivate::fillData(QStencilTestData
-    &data) const': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    Qt3DRender::QStencilTestPrivate::fillData(QStencilTestData &data) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciltestprivate.html#fillData
+
+    Parameters
+    ----------
+
+    data : Qt3DRender.QStencilTestData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QStencilTestPrivate.fillData' has no cute function "
-        "yet. Qt's 'void "
-        "Qt3DRender::QStencilTestPrivate::fillData(QStencilTestData &data) "
-        "const': takes a type Python has no way to hand over yet.")
+    #  void Qt3DRender::QStencilTestPrivate::fillData(QStencilTestData &data)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK10Qt3DRender19QStencilTestPrivate8fillDataERNS_16QStenci'
+        'lTestDataE',
+        self._addressOf(data),
+    )

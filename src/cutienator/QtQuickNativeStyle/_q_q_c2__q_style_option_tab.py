@@ -152,6 +152,12 @@ class QStyleOptionTab(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQC2::QStyleOptionTab'
 
+  #  What C++ makes a QQC2::QStyleOptionTab of, unasked, where a
+  #  QQC2::QStyleOptionTab is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQC2::QStyleOptionTab is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QQC2::QStyleOptionTab()'. Naming it makes this a value class:
   #  Python owns every C++ QQC2::QStyleOptionTab behind a cute one, and
   #  removes it by this ritual.

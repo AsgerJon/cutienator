@@ -88,6 +88,12 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCAreaAllocator'
 
+  #  What C++ makes a QCAreaAllocator of, unasked, where a QCAreaAllocator is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCAreaAllocator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSize',)
+
   #  Qt's '~QCAreaAllocator()'. Naming it makes this a value class: Python
   #  owns every C++ QCAreaAllocator behind a cute one, and removes it by this
   #  ritual.

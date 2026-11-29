@@ -48,7 +48,7 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
   'status', 'isCreateJointsEnabled', 'rootJoint', 'setSource',
   'setCreateJointsEnabled', 'sourceChanged', 'statusChanged',
   'createJointsEnabledChanged', 'rootJointChanged', 'd_func', 'setRootJoint'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QSkeletonLoader::~QSkeletonLoader()': the destructor:
     Python never removes a C++ Qt3DCore::QSkeletonLoader.
-  - Qt's 'Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QSkeletonLoaderPrivate *Qt3DCore::QSkeletonLoader::d_func()
     const': takes in Python what 'QSkeletonLoaderPrivate
     *Qt3DCore::QSkeletonLoader::d_func()' takes.
@@ -406,6 +403,41 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     self._noteCreation(QSkeletonLoader, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERK4QUrlPNS_5QNodeE',
         self._valueOf(source), self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'])
+  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QSkeletonLoaderPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qskeletonloader.html#QSkeletonLoader
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QSkeletonLoaderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(QSkeletonLoaderPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QSkeletonLoader, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivate'
+        'EPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

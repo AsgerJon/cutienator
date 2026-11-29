@@ -78,6 +78,12 @@ class QJSValueIterator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSValueIterator'
 
+  #  What C++ makes a QJSValueIterator of, unasked, where a QJSValueIterator
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QJSValueIterator is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QJSValue',)
+
   #  Fallback Variables
 
   #  Private Variables

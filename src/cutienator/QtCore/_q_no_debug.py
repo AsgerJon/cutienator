@@ -9,10 +9,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QTextStreamManipulator
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTextStreamManipulator = WAIT['QTextStreamManipulator']
 
 
 class QNoDebug(CuteMixin, metaclass=MetaCute):
@@ -27,7 +36,9 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QNoDebug yet. None can be made from Python: one comes
+  Every function of Qt's QNoDebug that has a ritual and that Python can call
+  so far, 7 names in all: '__lshift__', 'space', 'nospace', 'maybeSpace',
+  'quote', 'noquote', 'verbosity'. None can be made from Python: one comes
   out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -35,22 +46,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QNoDebug &QNoDebug::operator<<(QTextStreamManipulator a0)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QNoDebug &QNoDebug::space()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QNoDebug &QNoDebug::nospace()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QNoDebug &QNoDebug::maybeSpace()': gives a type Python has no way
-    to take yet.
-  - Qt's 'QNoDebug &QNoDebug::quote()': gives a type Python has no way to
-    take yet.
-  - Qt's 'QNoDebug &QNoDebug::noquote()': gives a type Python has no way to
-    take yet.
   - Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)': takes a single
     letter as C has it.
-  - Qt's 'QNoDebug &QNoDebug::verbosity(int a0)': gives a type Python has no
-    way to take yet.
   - Qt's 'QNoDebug::~QNoDebug()': the destructor: Python removes its C++
     QNoDebug by it, and has no other use for it.
 
@@ -71,8 +68,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   - A function giving a QNoDebug back gives a copy the ritual made for
     Python, in a new cute QNoDebug.
   - Each name of Qt's QNoDebug that has no cute function yet, 'maybeQuote',
-    'maybeSpace', 'noquote', 'nospace', 'quote', 'space', 'verbosity', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +112,42 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QTextStreamManipulator)
+  def __lshift__(self, a0: QTextStreamManipulator) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::operator<<(QTextStreamManipulator a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QTextStreamManipulator
+      Passed on as a value: Qt reads the C++ QTextStreamManipulator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::operator<<(QTextStreamManipulator a0)
+    address = self.uglySide.call(
+        'ritual_ZN8QNoDebuglsE22QTextStreamManipulator', self._valueOf(a0),
+    )
+    return QNoDebug._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +172,115 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def space(self) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::space()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#space
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::space()
+    address = self.uglySide.call('ritual_ZN8QNoDebug5spaceEv')
+    return QNoDebug._cuteAt(address)
+
+  def nospace(self) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::nospace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#nospace
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::nospace()
+    address = self.uglySide.call('ritual_ZN8QNoDebug7nospaceEv')
+    return QNoDebug._cuteAt(address)
+
+  def maybeSpace(self) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::maybeSpace()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#maybeSpace
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::maybeSpace()
+    address = self.uglySide.call('ritual_ZN8QNoDebug10maybeSpaceEv')
+    return QNoDebug._cuteAt(address)
+
+  def quote(self) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::quote()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#quote
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::quote()
+    address = self.uglySide.call('ritual_ZN8QNoDebug5quoteEv')
+    return QNoDebug._cuteAt(address)
+
+  def noquote(self) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::noquote()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#noquote
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::noquote()
+    address = self.uglySide.call('ritual_ZN8QNoDebug7noquoteEv')
+    return QNoDebug._cuteAt(address)
+
+  @overload(int)
+  def verbosity(self, a0: int) -> Optional[QNoDebug]:
+    """
+    Calls Qt's 'QNoDebug &QNoDebug::verbosity(int a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#verbosity
+
+    Parameters
+    ----------
+
+    a0 : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QNoDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QNoDebug &QNoDebug::verbosity(int a0)
+    address = self.uglySide.call('ritual_ZN8QNoDebug9verbosityEi', a0)
+    return QNoDebug._cuteAt(address)
+
   @staticmethod
   def maybeQuote(*__, **_) -> Never:
     """
@@ -149,65 +291,3 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
         "'QNoDebug.maybeQuote' has no cute function yet. Qt's 'QNoDebug "
         "&QNoDebug::maybeQuote(const char a0)': takes a single letter as C "
         "has it.")
-
-  @staticmethod
-  def maybeSpace(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::maybeSpace()': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.maybeSpace' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::maybeSpace()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def noquote(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::noquote()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.noquote' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::noquote()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def nospace(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::nospace()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.nospace' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::nospace()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def quote(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::quote()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.quote' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::quote()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def space(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::space()': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.space' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::space()': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def verbosity(*__, **_) -> Never:
-    """
-    Qt's 'QNoDebug &QNoDebug::verbosity(int a0)': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNoDebug.verbosity' has no cute function yet. Qt's 'QNoDebug "
-        "&QNoDebug::verbosity(int a0)': gives a type Python has no way to "
-        "take yet.")

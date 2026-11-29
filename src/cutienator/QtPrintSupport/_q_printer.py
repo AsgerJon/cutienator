@@ -486,7 +486,7 @@ class QPrinter(QPagedPaintDevice):
     return self.uglySide.call('ritual_ZNK8QPrinter20fontEmbeddingEnabledEv')
 
   @overload(Unit)
-  def paperRect(self, a0: Unit) -> QRectF:
+  def paperRect(self, unit: Unit) -> QRectF:
     """
     Calls Qt's 'QRectF QPrinter::paperRect(Unit a0) const'.
 
@@ -495,7 +495,7 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : Unit
+    unit : Unit
       Passed on as its number.
 
     Returns
@@ -506,13 +506,13 @@ class QPrinter(QPagedPaintDevice):
     """
     #  QRectF QPrinter::paperRect(Unit a0) const
     address = self.uglySide.call(
-        'ritual_ZNK8QPrinter9paperRectENS_4UnitE', a0.value,
+        'ritual_ZNK8QPrinter9paperRectENS_4UnitE', unit.value,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
   @overload(Unit)
-  def pageRect(self, a0: Unit) -> QRectF:
+  def pageRect(self, unit: Unit) -> QRectF:
     """
     Calls Qt's 'QRectF QPrinter::pageRect(Unit a0) const'.
 
@@ -521,7 +521,7 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : Unit
+    unit : Unit
       Passed on as its number.
 
     Returns
@@ -532,7 +532,7 @@ class QPrinter(QPagedPaintDevice):
     """
     #  QRectF QPrinter::pageRect(Unit a0) const
     address = self.uglySide.call(
-        'ritual_ZNK8QPrinter8pageRectENS_4UnitE', a0.value,
+        'ritual_ZNK8QPrinter8pageRectENS_4UnitE', unit.value,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -651,7 +651,7 @@ class QPrinter(QPagedPaintDevice):
     ))
 
   @overload(QPaintDevice.PaintDeviceMetric)
-  def metric(self, a0: QPaintDevice.PaintDeviceMetric) -> int:
+  def metric(self, id: QPaintDevice.PaintDeviceMetric) -> int:
     """
     Calls Qt's 'int QPrinter::metric(PaintDeviceMetric a0) const'.
 
@@ -660,7 +660,7 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : QPaintDevice.PaintDeviceMetric
+    id : QPaintDevice.PaintDeviceMetric
       Passed on as its number.
     """
     #  int QPrinter::metric(PaintDeviceMetric a0) const
@@ -669,7 +669,7 @@ class QPrinter(QPagedPaintDevice):
       ritual = (
           'ritual_own_ZNK8QPrinter6metricEN12QPaintDevice17PaintDeviceMetri'
           'cE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, id.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -715,7 +715,7 @@ class QPrinter(QPagedPaintDevice):
     )
 
   @overload(str)
-  def setPrinterName(self, a0: str) -> None:
+  def setPrinterName(self, name: str) -> None:
     """
     Calls Qt's 'void QPrinter::setPrinterName(const QString &a0)'.
 
@@ -724,14 +724,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setPrinterName(const QString &a0)
-    self.uglySide.call('ritual_ZN8QPrinter14setPrinterNameERK7QString', a0)
+    self.uglySide.call('ritual_ZN8QPrinter14setPrinterNameERK7QString', name)
 
   @overload(str)
-  def setOutputFileName(self, a0: str) -> None:
+  def setOutputFileName(self, fileName: str) -> None:
     """
     Calls Qt's 'void QPrinter::setOutputFileName(const QString &a0)'.
 
@@ -740,16 +740,16 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    fileName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setOutputFileName(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN8QPrinter17setOutputFileNameERK7QString', a0,
+        'ritual_ZN8QPrinter17setOutputFileNameERK7QString', fileName,
     )
 
   @overload(str)
-  def setPrintProgram(self, a0: str) -> None:
+  def setPrintProgram(self, printProg: str) -> None:
     """
     Calls Qt's 'void QPrinter::setPrintProgram(const QString &a0)'.
 
@@ -758,14 +758,16 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    printProg : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setPrintProgram(const QString &a0)
-    self.uglySide.call('ritual_ZN8QPrinter15setPrintProgramERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN8QPrinter15setPrintProgramERK7QString', printProg,
+    )
 
   @overload(str)
-  def setDocName(self, a0: str) -> None:
+  def setDocName(self, name: str) -> None:
     """
     Calls Qt's 'void QPrinter::setDocName(const QString &a0)'.
 
@@ -774,14 +776,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setDocName(const QString &a0)
-    self.uglySide.call('ritual_ZN8QPrinter10setDocNameERK7QString', a0)
+    self.uglySide.call('ritual_ZN8QPrinter10setDocNameERK7QString', name)
 
   @overload(str)
-  def setCreator(self, a0: str) -> None:
+  def setCreator(self, creator: str) -> None:
     """
     Calls Qt's 'void QPrinter::setCreator(const QString &a0)'.
 
@@ -790,14 +792,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    creator : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setCreator(const QString &a0)
-    self.uglySide.call('ritual_ZN8QPrinter10setCreatorERK7QString', a0)
+    self.uglySide.call('ritual_ZN8QPrinter10setCreatorERK7QString', creator)
 
   @overload(PageOrder)
-  def setPageOrder(self, a0: PageOrder) -> None:
+  def setPageOrder(self, pageOrder: PageOrder) -> None:
     """
     Calls Qt's 'void QPrinter::setPageOrder(PageOrder a0)'.
 
@@ -806,16 +808,16 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : PageOrder
+    pageOrder : PageOrder
       Passed on as its number.
     """
     #  void QPrinter::setPageOrder(PageOrder a0)
     self.uglySide.call(
-        'ritual_ZN8QPrinter12setPageOrderENS_9PageOrderE', a0.value,
+        'ritual_ZN8QPrinter12setPageOrderENS_9PageOrderE', pageOrder.value,
     )
 
   @overload(int)
-  def setResolution(self, a0: int) -> None:
+  def setResolution(self, dpi: int) -> None:
     """
     Calls Qt's 'void QPrinter::setResolution(int a0)'.
 
@@ -824,14 +826,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    dpi : int
       Passed on as it is.
     """
     #  void QPrinter::setResolution(int a0)
-    self.uglySide.call('ritual_ZN8QPrinter13setResolutionEi', a0)
+    self.uglySide.call('ritual_ZN8QPrinter13setResolutionEi', dpi)
 
   @overload(ColorMode)
-  def setColorMode(self, a0: ColorMode) -> None:
+  def setColorMode(self, newColorMode: ColorMode) -> None:
     """
     Calls Qt's 'void QPrinter::setColorMode(ColorMode a0)'.
 
@@ -840,12 +842,13 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : ColorMode
+    newColorMode : ColorMode
       Passed on as its number.
     """
     #  void QPrinter::setColorMode(ColorMode a0)
     self.uglySide.call(
-        'ritual_ZN8QPrinter12setColorModeENS_9ColorModeE', a0.value,
+        'ritual_ZN8QPrinter12setColorModeENS_9ColorModeE',
+        newColorMode.value,
     )
 
   @overload(bool)
@@ -865,7 +868,7 @@ class QPrinter(QPagedPaintDevice):
     self.uglySide.call('ritual_ZN8QPrinter16setCollateCopiesEb', collate)
 
   @overload(bool)
-  def setFullPage(self, a0: bool) -> None:
+  def setFullPage(self, fp: bool) -> None:
     """
     Calls Qt's 'void QPrinter::setFullPage(bool a0)'.
 
@@ -874,14 +877,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : bool
+    fp : bool
       Passed on as it is.
     """
     #  void QPrinter::setFullPage(bool a0)
-    self.uglySide.call('ritual_ZN8QPrinter11setFullPageEb', a0)
+    self.uglySide.call('ritual_ZN8QPrinter11setFullPageEb', fp)
 
   @overload(int)
-  def setCopyCount(self, a0: int) -> None:
+  def setCopyCount(self, count: int) -> None:
     """
     Calls Qt's 'void QPrinter::setCopyCount(int a0)'.
 
@@ -890,14 +893,14 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : int
+    count : int
       Passed on as it is.
     """
     #  void QPrinter::setCopyCount(int a0)
-    self.uglySide.call('ritual_ZN8QPrinter12setCopyCountEi', a0)
+    self.uglySide.call('ritual_ZN8QPrinter12setCopyCountEi', count)
 
   @overload(PaperSource)
-  def setPaperSource(self, a0: PaperSource) -> None:
+  def setPaperSource(self, source: PaperSource) -> None:
     """
     Calls Qt's 'void QPrinter::setPaperSource(PaperSource a0)'.
 
@@ -906,12 +909,12 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : PaperSource
+    source : PaperSource
       Passed on as its number.
     """
     #  void QPrinter::setPaperSource(PaperSource a0)
     self.uglySide.call(
-        'ritual_ZN8QPrinter14setPaperSourceENS_11PaperSourceE', a0.value,
+        'ritual_ZN8QPrinter14setPaperSourceENS_11PaperSourceE', source.value,
     )
 
   @overload(DuplexMode)
@@ -952,7 +955,7 @@ class QPrinter(QPagedPaintDevice):
     )
 
   @overload(str)
-  def setPrinterSelectionOption(self, a0: str) -> None:
+  def setPrinterSelectionOption(self, option: str) -> None:
     """
     Calls Qt's 'void QPrinter::setPrinterSelectionOption(const QString &a0)'.
 
@@ -962,12 +965,12 @@ class QPrinter(QPagedPaintDevice):
     Parameters
     ----------
 
-    a0 : str
+    option : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QPrinter::setPrinterSelectionOption(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN8QPrinter25setPrinterSelectionOptionERK7QString', a0,
+        'ritual_ZN8QPrinter25setPrinterSelectionOptionERK7QString', option,
     )
 
   @overload(int, int)

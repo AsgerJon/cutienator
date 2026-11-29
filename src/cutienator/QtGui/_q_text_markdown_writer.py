@@ -17,20 +17,22 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QTextDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QAbstractItemModel
-  from . import QTextBlock, QTextDocument, QTextFrame
+  from ..QtCore import QAbstractItemModel, QTextStream
+  from . import QTextBlock, QTextFrame
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QTextBlock = WAIT['QTextBlock']
-  QTextDocument = WAIT['QTextDocument']
   QTextFrame = WAIT['QTextFrame']
+  QTextStream = WAIT['QTextStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,15 +54,12 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextMarkdownWriter that has a ritual and that
   Python can call so far, 6 names in all: 'writeAll', 'writeTable',
   'writeBlock', 'writeFrame', 'writeFrontMatter',
-  'setLinePrefixForBlockQuote'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'setLinePrefixForBlockQuote'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTextMarkdownWriter::QTextMarkdownWriter(QTextStream &stream,
-    QTextDocument::MarkdownFeatures features)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'ListInfo QTextMarkdownWriter::listInfo(QTextList *list)': gives a
     type Python has no way to take yet.
   - Qt's 'QTextMarkdownWriter::~QTextMarkdownWriter()': the destructor:
@@ -80,8 +79,8 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextMarkdownWriter back gives a copy the ritual made
     for Python, in a new cute QTextMarkdownWriter.
   - Each name of Qt's QTextMarkdownWriter that has no cute function yet,
-    '__init__', 'listInfo', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'listInfo', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,18 +149,38 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QTextStream, QTextDocument.MarkdownFeatures)
+  def __init__(
+      self,
+      stream: QTextStream,
+      features: QTextDocument.MarkdownFeatures,
+  ) -> None:
     """
-    Qt's 'QTextMarkdownWriter::QTextMarkdownWriter(QTextStream &stream,
-    QTextDocument::MarkdownFeatures features)': takes a type Python has no
-    way to hand over yet.
+    Notes what was given, for Qt's
+    'QTextMarkdownWriter::QTextMarkdownWriter(QTextStream &stream,
+    QTextDocument::MarkdownFeatures features)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownwriter.html#QTextMarkdownWriter
+
+    Parameters
+    ----------
+
+    stream : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    features : QTextDocument.MarkdownFeatures
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QTextMarkdownWriter.__init__' has no cute function yet. Qt's "
-        "'QTextMarkdownWriter::QTextMarkdownWriter(QTextStream &stream, "
-        "QTextDocument::MarkdownFeatures features)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QTextMarkdownWriter::QTextMarkdownWriter(QTextStream &stream,
+    #      QTextDocument::MarkdownFeatures features)
+    self._noteCreation(QTextMarkdownWriter, lambda: Rituals.call(
+        'ritual_ZN19QTextMarkdownWriterC1ER11QTextStream6QFlagsIN13QTextDoc'
+        'ument15MarkdownFeatureEE',
+        self._addressOf(stream), features.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

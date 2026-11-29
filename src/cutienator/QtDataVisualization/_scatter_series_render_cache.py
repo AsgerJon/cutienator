@@ -69,11 +69,11 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
     destructor: Python removes its C++ ScatterSeriesRenderCache by it, and
     has no other use for it.
   - Qt's 'ScatterRenderItemArray &ScatterSeriesRenderCache::renderArray()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<int> &ScatterSeriesRenderCache::updateIndices()': gives a
-    type Python has no way to take yet.
-  - Qt's 'QList<int> &ScatterSeriesRenderCache::bufferIndices()': gives a
-    type Python has no way to take yet.
+    gives 'QList<ScatterRenderItem>', which has no cute class yet.
+  - Qt's 'QList<int> &ScatterSeriesRenderCache::updateIndices()': gives
+    'QList<int>', which has no cute class yet.
+  - Qt's 'QList<int> &ScatterSeriesRenderCache::bufferIndices()': gives
+    'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -537,33 +537,33 @@ class ScatterSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def bufferIndices(*__, **_) -> Never:
     """
-    Qt's 'QList<int> &ScatterSeriesRenderCache::bufferIndices()': gives a
-    type Python has no way to take yet.
+    Qt's 'QList<int> &ScatterSeriesRenderCache::bufferIndices()': gives
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterSeriesRenderCache.bufferIndices' has no cute function yet. "
         "Qt's 'QList<int> &ScatterSeriesRenderCache::bufferIndices()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def renderArray(*__, **_) -> Never:
     """
     Qt's 'ScatterRenderItemArray &ScatterSeriesRenderCache::renderArray()':
-    gives a type Python has no way to take yet.
+    gives 'QList<ScatterRenderItem>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterSeriesRenderCache.renderArray' has no cute function yet. "
         "Qt's 'ScatterRenderItemArray "
-        "&ScatterSeriesRenderCache::renderArray()': gives a type Python has "
-        "no way to take yet.")
+        "&ScatterSeriesRenderCache::renderArray()': gives "
+        "'QList<ScatterRenderItem>', which has no cute class yet.")
 
   @staticmethod
   def updateIndices(*__, **_) -> Never:
     """
-    Qt's 'QList<int> &ScatterSeriesRenderCache::updateIndices()': gives a
-    type Python has no way to take yet.
+    Qt's 'QList<int> &ScatterSeriesRenderCache::updateIndices()': gives
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterSeriesRenderCache.updateIndices' has no cute function yet. "
         "Qt's 'QList<int> &ScatterSeriesRenderCache::updateIndices()': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QList<int>', which has no cute class yet.")

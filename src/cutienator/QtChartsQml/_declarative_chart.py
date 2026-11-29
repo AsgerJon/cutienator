@@ -12,6 +12,7 @@ DeclarativeChart binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtCharts import QChart
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEasingCurve, QLocale, QMetaObject, QPointF, QRectF
   from ..QtGui import QColor, QFont, QHoverEvent, QMouseEvent
@@ -65,7 +66,7 @@ class DeclarativeChart(QQuickItem):
   -----------
 
   Every function of Qt's DeclarativeChart that has a ritual and that Python
-  can call so far, 91 names in all: 'metaObject', 'tr', 'componentComplete',
+  can call so far, 92 names in all: 'metaObject', 'tr', 'componentComplete',
   'geometryChange', 'updatePaintNode', 'mousePressEvent',
   'mouseReleaseEvent', 'hoverMoveEvent', 'mouseDoubleClickEvent',
   'handleAntialiasingChanged', 'sceneChanged', 'renderScene', 'setTheme',
@@ -89,8 +90,9 @@ class DeclarativeChart(QQuickItem):
   'pendingRenderNodeMouseEventResponses', 'changeMargins', 'handleAxisXSet',
   'handleAxisYSet', 'handleAxisXTopSet', 'handleAxisYRightSet',
   'handleSeriesAdded', 'handlePendingRenderNodeMouseEventResponses',
-  'initChart', 'seriesAxisAttachHelper', 'queueRendererMouseEvent'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'initChart', 'seriesAxisAttachHelper', 'findMinMaxForSeries',
+  'queueRendererMouseEvent'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,9 +119,6 @@ class DeclarativeChart(QQuickItem):
   - Qt's 'void
     DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> *list)':
     names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
-  - Qt's 'void DeclarativeChart::findMinMaxForSeries(QAbstractSeries *series,
-    Qt::Orientations orientation, qreal &min, qreal &max)': takes a number to
-    change where it is.
 
   What has no ritual
   ------------------
@@ -141,9 +140,8 @@ class DeclarativeChart(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's DeclarativeChart that has no cute function yet, 'axes',
-    'axesAppendFunc', 'axesAtFunc', 'axesClearFunc', 'axesCountFunc',
-    'findMinMaxForSeries', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'axesAppendFunc', 'axesAtFunc', 'axesClearFunc', 'axesCountFunc', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside DeclarativeChart, each a class in here as in
@@ -249,6 +247,12 @@ class DeclarativeChart(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeChart'
+
+  #  What C++ makes a DeclarativeChart of, unasked, where a DeclarativeChart
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a DeclarativeChart is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ DeclarativeChart Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2265,6 +2269,58 @@ class DeclarativeChart(QQuickItem):
         alignment.value,
     )
 
+  @overload(QAbstractSeries, Qt.Orientations, float, float)
+  @overload(NoneType, Qt.Orientations, float, float)
+  def findMinMaxForSeries(
+      self,
+      series: Optional[QAbstractSeries],
+      orientation: Qt.Orientations,
+      min: float,
+      max: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void DeclarativeChart::findMinMaxForSeries(QAbstractSeries
+    *series, Qt::Orientations orientation, qreal &min, qreal &max)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativechart.html#findMinMaxForSeries
+
+    Parameters
+    ----------
+
+    series : Optional[QAbstractSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    orientation : Qt.Orientations
+      Passed on as its number.
+
+    min : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    max : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'min' and 'max', in that order.
+    """
+    #  void DeclarativeChart::findMinMaxForSeries(QAbstractSeries *series,
+    #      Qt::Orientations orientation, qreal &min, qreal &max)
+    min = ctypes.c_double(min)
+    max = ctypes.c_double(max)
+    self.uglySide.call(
+        'ritual_ZN16DeclarativeChart19findMinMaxForSeriesEP15QAbstractSerie'
+        's6QFlagsIN2Qt11OrientationEERdS6_',
+        self._addressOf(series), orientation.value, ctypes.addressof(min),
+        ctypes.addressof(max),
+    )
+    return min.value, max.value
+
   @overload(QMouseEvent)
   @overload(NoneType)
   def queueRendererMouseEvent(self, event: Optional[QMouseEvent]) -> None:
@@ -2357,16 +2413,3 @@ class DeclarativeChart(QQuickItem):
         "DeclarativeChart::axesCountFunc(QQmlListProperty<QAbstractAxis> "
         "*list)': names 'QQmlListProperty<QAbstractAxis>', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def findMinMaxForSeries(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeChart::findMinMaxForSeries(QAbstractSeries *series,
-    Qt::Orientations orientation, qreal &min, qreal &max)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'DeclarativeChart.findMinMaxForSeries' has no cute function yet. "
-        "Qt's 'void DeclarativeChart::findMinMaxForSeries(QAbstractSeries "
-        "*series, Qt::Orientations orientation, qreal &min, qreal &max)': "
-        "takes a number to change where it is.")

@@ -23,11 +23,13 @@ from . import QSSGCommand
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
+  from ..QtCore import QDebug
   from ..QtQuick3DUtils import QSSGRenderTextureFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
   QSSGRenderTextureFormat = WAIT['QSSGRenderTextureFormat']
 
 
@@ -43,18 +45,17 @@ class QSSGAllocateTexture(QSSGCommand):
   -----------
 
   Every function of Qt's QSSGAllocateTexture that has a ritual and that
-  Python can call so far, 2 names in all: 'format', 'setFormat'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'format', 'setFormat', 'addDebug'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QSSGManagedRhiTexturePtr &QSSGAllocateTexture::texture()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute
+    class yet.
   - Qt's 'void QSSGAllocateTexture::setTexture(const QSSGManagedRhiTexturePtr
-    &tex)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGAllocateTexture::addDebug(QDebug &stream) const': takes a
-    type Python has no way to hand over yet.
+    &tex)': names 'QSSGManagedRhiTexturePtr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -88,6 +89,12 @@ class QSSGAllocateTexture(QSSGCommand):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGAllocateTexture'
+
+  #  What C++ makes a QSSGAllocateTexture of, unasked, where a
+  #  QSSGAllocateTexture is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSSGAllocateTexture is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderTextureFormat',)
 
   #  Fallback Variables
 
@@ -215,25 +222,47 @@ class QSSGAllocateTexture(QSSGCommand):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGAllocateTexture::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgallocatetexture.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGAllocateTexture::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK19QSSGAllocateTexture8addDebugER6QDebug',
+        self._addressOf(stream),
+    )
+
   @staticmethod
   def setTexture(*__, **_) -> Never:
     """
     Qt's 'void QSSGAllocateTexture::setTexture(const QSSGManagedRhiTexturePtr
-    &tex)': takes a type Python has no way to hand over yet.
+    &tex)': names 'QSSGManagedRhiTexturePtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGAllocateTexture.setTexture' has no cute function yet. Qt's "
         "'void QSSGAllocateTexture::setTexture(const "
-        "QSSGManagedRhiTexturePtr &tex)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGManagedRhiTexturePtr &tex)': names 'QSSGManagedRhiTexturePtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def texture(*__, **_) -> Never:
     """
     Qt's 'const QSSGManagedRhiTexturePtr &QSSGAllocateTexture::texture()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSSGAllocateTexture.texture' has no cute function yet. Qt's "
         "'const QSSGManagedRhiTexturePtr &QSSGAllocateTexture::texture() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'std::unique_ptr<QSSGManagedRhiTexture>', which has "
+        "no cute class yet.")

@@ -46,8 +46,8 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
     QScxmlStaticScxmlServiceFactoryPrivate(const QMetaObject *metaObject,
     const QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
 
   What to expect
   --------------
@@ -112,8 +112,8 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
     QScxmlStaticScxmlServiceFactoryPrivate(const QMetaObject *metaObject,
     const QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStaticScxmlServiceFactoryPrivate.__init__' has no cute "
@@ -122,8 +122,9 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
         "ctoryPrivate(const QMetaObject *metaObject, const "
         "QScxmlExecutableContent::InvokeInfo &invokeInfo, const "
         "QList<QScxmlExecutableContent::StringId> &names, const "
-        "QList<QScxmlExecutableContent::ParameterInfo> &parameters)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names "
+        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

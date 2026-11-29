@@ -67,7 +67,7 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   - Qt's 'QSpiAccessibleBridge::~QSpiAccessibleBridge()': the destructor:
     Python never removes a C++ QSpiAccessibleBridge.
   - Qt's 'const SpiRoleMapping &QSpiAccessibleBridge::spiRoleNames() const':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QAccessible::Role, RoleNames>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -378,9 +378,10 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   def spiRoleNames(*__, **_) -> Never:
     """
     Qt's 'const SpiRoleMapping &QSpiAccessibleBridge::spiRoleNames() const':
-    gives a type Python has no way to take yet.
+    gives 'QHash<QAccessible::Role, RoleNames>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSpiAccessibleBridge.spiRoleNames' has no cute function yet. Qt's "
         "'const SpiRoleMapping &QSpiAccessibleBridge::spiRoleNames() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QHash<QAccessible::Role, RoleNames>', which has no "
+        "cute class yet.")

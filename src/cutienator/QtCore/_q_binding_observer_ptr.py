@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QPropertyBindingPrivate, QPropertyObserver
 else:
@@ -43,14 +44,12 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBindingObserverPtr that has a ritual and that
-  Python can call so far, 1 name in all: 'binding'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'swap', 'binding'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QBindingObserverPtr::swap(QBindingObserverPtr &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QBindingObserverPtr::QBindingObserverPtr(QBindingObserverPtr
     &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'QBindingObserverPtr
@@ -77,9 +76,6 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBindingObserverPtr.
-  - Each name of Qt's QBindingObserverPtr that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +89,12 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBindingObserverPtr'
+
+  #  What C++ makes a QBindingObserverPtr of, unasked, where a
+  #  QBindingObserverPtr is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QBindingObserverPtr is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPropertyObserver',)
 
   #  Fallback Variables
 
@@ -200,13 +202,21 @@ class QBindingObserverPtr(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QBindingObserverPtr) -> None:
     """
-    Qt's 'void QBindingObserverPtr::swap(QBindingObserverPtr &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QBindingObserverPtr::swap(QBindingObserverPtr &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbindingobserverptr.html#swap
+
+    Parameters
+    ----------
+
+    other : QBindingObserverPtr
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QBindingObserverPtr.swap' has no cute function yet. Qt's 'void "
-        "QBindingObserverPtr::swap(QBindingObserverPtr &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QBindingObserverPtr::swap(QBindingObserverPtr &other)
+    self.uglySide.call(
+        'ritual_ZN19QBindingObserverPtr4swapERS_', self._addressOf(other),
+    )

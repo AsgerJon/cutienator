@@ -12,6 +12,7 @@ QRhiImplementation binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -25,7 +26,7 @@ from . import QRhiTextureRenderTarget, QRhiVertexInputAttribute
 from . import QShaderDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QPoint, QSize
   from . import QColor, QMatrix4x4, QRhiAdapter, QRhiComputePipeline
@@ -71,7 +72,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiImplementation that has a ritual and that Python
-  can call so far, 78 names in all: 'create', 'destroy',
+  can call so far, 80 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
@@ -89,12 +90,12 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
   'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
   'setPipelineCacheData', 'prepareForCreate', 'isCompressedFormat',
-  'isStencilSupportingFormat', 'registerResource', 'unregisterResource',
-  'addDeleteLater', 'sanityCheckGraphicsPipeline',
-  'sanityCheckShaderResourceBindings', 'sanityCheckResourceOwnership',
-  'updateLayoutDesc', 'pipelineCacheRhiId', 'pipelineCreationStart',
-  'pipelineCreationEnd', 'totalPipelineCreationTime',
-  'shaderDescVariableFormatToVertexInputFormat',
+  'compressedFormatInfo', 'textureFormatInfo', 'isStencilSupportingFormat',
+  'registerResource', 'unregisterResource', 'addDeleteLater',
+  'sanityCheckGraphicsPipeline', 'sanityCheckShaderResourceBindings',
+  'sanityCheckResourceOwnership', 'updateLayoutDesc', 'pipelineCacheRhiId',
+  'pipelineCreationStart', 'pipelineCreationEnd',
+  'totalPipelineCreationTime', 'shaderDescVariableFormatToVertexInputFormat',
   'byteSizePerVertexForVertexInputFormat', 'shaderResourceBindingData',
   'sortedBindingLessThan', 'clampedSubResourceUploadSize',
   'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. None can be made
@@ -124,15 +125,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
   - Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() const':
     gives a type Python has no way to take yet.
-  - Qt's 'bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format
-    format, const QSize &size, quint32 *bpl, quint32 *byteSize, QSize
-    *blockDim) const': takes a number to change where it is.
-  - Qt's 'bool QRhiImplementation::textureFormatInfo(QRhiTexture::Format
-    format, const QSize &size, quint32 *bpl, quint32 *byteSize, quint32
-    *bytesPerPixel) const': takes a number to change where it is.
   - Qt's 'void QRhiImplementation::addCleanupCallback(const
-    QRhi::CleanupCallback &callback)': takes a type Python has no way to hand
-    over yet.
+    QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
+    has no cute class yet.
   - Qt's 'void QRhiImplementation::addCleanupCallback(const void *key, const
     QRhi::CleanupCallback &callback)': names 'void', which has no cute class
     yet.
@@ -140,7 +135,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     names 'void', which has no cute class yet.
   - Qt's 'QRhiShaderResourceBinding::Data
     *QRhiImplementation::shaderResourceBindingData(QRhiShaderResourceBinding
-    &binding)': takes a type Python has no way to hand over yet.
+    &binding)': takes in Python what 'const QRhiShaderResourceBinding::Data
+    *QRhiImplementation::shaderResourceBindingData(const
+    QRhiShaderResourceBinding &binding)' takes.
 
   What has no ritual
   ------------------
@@ -162,10 +159,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QRhiImplementation.
   - Each name of Qt's QRhiImplementation that has no cute function yet,
     'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
-    'compressedFormatInfo', 'effectiveSampleCount', 'newInstance',
-    'removeCleanupCallback', 'setShaderResources', 'setVertexInput',
-    'supportedSampleCounts', 'textureFormatInfo', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'effectiveSampleCount', 'newInstance', 'removeCleanupCallback',
+    'setShaderResources', 'setVertexInput', 'supportedSampleCounts', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1015,6 +1011,100 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         'FormatE',
         format.value,
     )
+
+  @overload(QRhiTexture.Format, QSize, QSize)
+  @overload(QRhiTexture.Format, QSize, NoneType)
+  def compressedFormatInfo(
+      self,
+      format: QRhiTexture.Format,
+      size: QSize,
+      blockDim: Optional[QSize],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool
+    QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format,
+    const QSize &size, quint32 *bpl, quint32 *byteSize, QSize *blockDim)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#compressedFormatInfo
+
+    Parameters
+    ----------
+
+    format : QRhiTexture.Format
+      Passed on as its number.
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    blockDim : Optional[QSize]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'bpl' and 'byteSize'.
+    """
+    #  bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format
+    #      format, const QSize &size, quint32 *bpl, quint32 *byteSize, QSize
+    #      *blockDim) const
+    bpl = ctypes.c_uint()
+    byteSize = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZNK18QRhiImplementation20compressedFormatInfoEN11QRhiTextur'
+        'e6FormatERK5QSizePjS5_PS2_',
+        format.value, self._valueOf(size), ctypes.addressof(bpl),
+        ctypes.addressof(byteSize), self._addressOf(blockDim),
+    )
+    return given, bpl.value, byteSize.value
+
+  @overload(QRhiTexture.Format, QSize)
+  def textureFormatInfo(
+      self,
+      format: QRhiTexture.Format,
+      size: QSize,
+  ) -> Tuple[bool, int, int, int]:
+    """
+    Calls Qt's 'bool
+    QRhiImplementation::textureFormatInfo(QRhiTexture::Format format, const
+    QSize &size, quint32 *bpl, quint32 *byteSize, quint32 *bytesPerPixel)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#textureFormatInfo
+
+    Parameters
+    ----------
+
+    format : QRhiTexture.Format
+      Passed on as its number.
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int, int]
+      What Qt gave back. Then what Qt left in 'bpl', 'byteSize' and
+      'bytesPerPixel'.
+    """
+    #  bool QRhiImplementation::textureFormatInfo(QRhiTexture::Format format,
+    #      const QSize &size, quint32 *bpl, quint32 *byteSize, quint32
+    #      *bytesPerPixel) const
+    bpl = ctypes.c_uint()
+    byteSize = ctypes.c_uint()
+    bytesPerPixel = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZNK18QRhiImplementation17textureFormatInfoEN11QRhiTexture6F'
+        'ormatERK5QSizePjS5_S5_',
+        format.value, self._valueOf(size), ctypes.addressof(bpl),
+        ctypes.addressof(byteSize), ctypes.addressof(bytesPerPixel),
+    )
+    return given, bpl.value, byteSize.value, bytesPerPixel.value
 
   @overload(QRhiTexture.Format)
   def isStencilSupportingFormat(self, format: QRhiTexture.Format) -> bool:
@@ -3087,8 +3177,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   def addCleanupCallback(*__, **_) -> Never:
     """
     - Qt's 'void QRhiImplementation::addCleanupCallback(const
-      QRhi::CleanupCallback &callback)': takes a type Python has no way to
-      hand over yet.
+      QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
+      has no cute class yet.
     - Qt's 'void QRhiImplementation::addCleanupCallback(const void *key,
       const QRhi::CleanupCallback &callback)': names 'void', which has no
       cute class yet.
@@ -3096,8 +3186,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QRhiImplementation.addCleanupCallback' has no cute function yet. "
         "Qt's 'void QRhiImplementation::addCleanupCallback(const "
-        "QRhi::CleanupCallback &callback)': takes a type Python has no way "
-        "to hand over yet. Qt's 'void "
+        "QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', "
+        "which has no cute class yet. Qt's 'void "
         "QRhiImplementation::addCleanupCallback(const void *key, const "
         "QRhi::CleanupCallback &callback)': names 'void', which has no cute "
         "class yet.")
@@ -3129,20 +3219,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         "QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **cb, "
         "QRhi::BeginFrameFlags flags)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def compressedFormatInfo(*__, **_) -> Never:
-    """
-    Qt's 'bool QRhiImplementation::compressedFormatInfo(QRhiTexture::Format
-    format, const QSize &size, quint32 *bpl, quint32 *byteSize, QSize
-    *blockDim) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.compressedFormatInfo' has no cute function "
-        "yet. Qt's 'bool "
-        "QRhiImplementation::compressedFormatInfo(QRhiTexture::Format "
-        "format, const QSize &size, quint32 *bpl, quint32 *byteSize, QSize "
-        "*blockDim) const': takes a number to change where it is.")
 
   @staticmethod
   def effectiveSampleCount(*__, **_) -> Never:
@@ -3232,17 +3308,3 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         "'QRhiImplementation.supportedSampleCounts' has no cute function "
         "yet. Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() "
         "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def textureFormatInfo(*__, **_) -> Never:
-    """
-    Qt's 'bool QRhiImplementation::textureFormatInfo(QRhiTexture::Format
-    format, const QSize &size, quint32 *bpl, quint32 *byteSize, quint32
-    *bytesPerPixel) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.textureFormatInfo' has no cute function yet. "
-        "Qt's 'bool "
-        "QRhiImplementation::textureFormatInfo(QRhiTexture::Format format, "
-        "const QSize &size, quint32 *bpl, quint32 *byteSize, quint32 "
-        "*bytesPerPixel) const': takes a number to change where it is.")

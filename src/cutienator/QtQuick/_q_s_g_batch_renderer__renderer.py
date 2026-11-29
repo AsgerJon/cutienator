@@ -13,6 +13,7 @@ QSGBatchRenderer::Renderer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -54,7 +55,7 @@ class Renderer(QSGRenderer):
   -----------
 
   Every function of Qt's QSGBatchRenderer::Renderer that has a ritual and
-  that Python can call so far, 43 names in all: 'nodeChanged', 'render',
+  that Python can call so far, 44 names in all: 'nodeChanged', 'render',
   'prepareInline', 'renderInline', 'releaseCachedResources',
   'destroyGraphicsResources', 'map', 'unmap', 'buildRenderListsFromScratch',
   'buildRenderListsForTaggedRoots', 'tagSubRoots', 'buildRenderLists',
@@ -65,11 +66,12 @@ class Renderer(QSGRenderer):
   'buildStencilPipeline', 'updateClipState', 'enqueueStencilDraw',
   'renderRhiRenderNode', 'changeBatchRoot', 'registerBatchRoot',
   'removeBatchRootFromParent', 'nodeChangedBatchRoot',
-  'turnNodeIntoBatchRoot', 'nodeWasRemoved', 'nodeWasAdded', 'batchRootInfo',
-  'newBatch', 'invalidateAndRecycleBatch', 'releaseElement',
-  'setVisualizationMode', 'hasVisualizationModeWithContinuousUpdate',
-  'mergedIndexElemSize', 'useDepthBuffer', 'setStateForDepthPostPass'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'turnNodeIntoBatchRoot', 'nodeWasTransformed', 'nodeWasRemoved',
+  'nodeWasAdded', 'batchRootInfo', 'newBatch', 'invalidateAndRecycleBatch',
+  'releaseElement', 'setVisualizationMode',
+  'hasVisualizationModeWithContinuousUpdate', 'mergedIndexElemSize',
+  'useDepthBuffer', 'setStateForDepthPostPass'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,8 +138,6 @@ class Renderer(QSGRenderer):
     QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
     *program, ShaderManager::Shader *shader)': names
     'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
-  - Qt's 'void QSGBatchRenderer::Renderer::nodeWasTransformed(Node *node, int
-    *vertexCount)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -160,12 +160,12 @@ class Renderer(QSGRenderer):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QSGBatchRenderer::Renderer that has no cute function
     yet, 'beginRenderPass', 'cleanupBatches', 'endRenderPass',
-    'ensurePipelineState', 'nodeWasTransformed', 'prepareRenderMergedBatch',
-    'prepareRenderPass', 'prepareRenderUnmergedBatch',
-    'prepareRhiRenderNode', 'recordRenderPass', 'renderMergedBatch',
-    'renderUnmergedBatch', 'setActiveRhiShader', 'updateMaterialDynamicData',
-    'updateMaterialStaticData', 'uploadMergedElement', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'ensurePipelineState', 'prepareRenderMergedBatch', 'prepareRenderPass',
+    'prepareRenderUnmergedBatch', 'prepareRhiRenderNode', 'recordRenderPass',
+    'renderMergedBatch', 'renderUnmergedBatch', 'setActiveRhiShader',
+    'updateMaterialDynamicData', 'updateMaterialStaticData',
+    'uploadMergedElement', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +179,13 @@ class Renderer(QSGRenderer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGBatchRenderer::Renderer'
+
+  #  What C++ makes a QSGBatchRenderer::Renderer of, unasked, where a
+  #  QSGBatchRenderer::Renderer is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGBatchRenderer::Renderer is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGDefaultRenderContext',)
 
   #  A C++ QSGBatchRenderer::Renderer Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -1183,6 +1190,39 @@ class Renderer(QSGRenderer):
 
   @overload(WAIT['QSGBatchRenderer.Node'])
   @overload(NoneType)
+  def nodeWasTransformed(self, node: Optional[QSGBatchRenderer.Node]) -> int:
+    """
+    Calls Qt's 'void QSGBatchRenderer::Renderer::nodeWasTransformed(Node
+    *node, int *vertexCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-renderer.html#nodeWasTransformed
+
+    Parameters
+    ----------
+
+    node : Optional[QSGBatchRenderer.Node]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'vertexCount', in that order.
+    """
+    #  void QSGBatchRenderer::Renderer::nodeWasTransformed(Node *node, int
+    #      *vertexCount)
+    vertexCount = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN16QSGBatchRenderer8Renderer18nodeWasTransformedEPNS_4Node'
+        'EPi',
+        self._addressOf(node), ctypes.addressof(vertexCount),
+    )
+    return vertexCount.value
+
+  @overload(WAIT['QSGBatchRenderer.Node'])
+  @overload(NoneType)
   def nodeWasRemoved(self, node: Optional[QSGBatchRenderer.Node]) -> None:
     """
     Calls Qt's 'void QSGBatchRenderer::Renderer::nodeWasRemoved(Node *node)'.
@@ -1409,18 +1449,6 @@ class Renderer(QSGRenderer):
         "ShaderManager::Shader *sms, bool depthPostPass)': names "
         "'QSGBatchRenderer::ShaderManager::Shader', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def nodeWasTransformed(*__, **_) -> Never:
-    """
-    Qt's 'void QSGBatchRenderer::Renderer::nodeWasTransformed(Node *node, int
-    *vertexCount)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSGBatchRenderer.Renderer.nodeWasTransformed' has no cute "
-        "function yet. Qt's 'void "
-        "QSGBatchRenderer::Renderer::nodeWasTransformed(Node *node, int "
-        "*vertexCount)': takes a number to change where it is.")
 
   @staticmethod
   def prepareRenderMergedBatch(*__, **_) -> Never:

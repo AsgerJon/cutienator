@@ -12,6 +12,7 @@ QMimeTypeParserBase binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QMimeGlobPattern, QMimeMagicRuleMatcher, QMimeTypeXMLData
   from . import QString
@@ -47,17 +48,15 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeTypeParserBase that has a ritual and that
-  Python can call so far, 4 names in all: 'process', 'processParent',
-  'processAlias', 'processMagicMatcher'. It can be made from Python, in 1
-  way; see '__init__'.
+  Python can call so far, 5 names in all: 'parseNumber', 'process',
+  'processParent', 'processAlias', 'processMagicMatcher'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMimeTypeParserBase::~QMimeTypeParserBase()': the destructor:
     Python never removes a C++ QMimeTypeParserBase.
-  - Qt's 'bool QMimeTypeParserBase::parseNumber(QStringView n, int *target,
-    QString *errorMessage)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -77,13 +76,53 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMimeTypeParserBase.
   - Each name of Qt's QMimeTypeParserBase that has no cute function yet,
-    'nextState', 'parse', 'parseNumber', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'nextState', 'parse', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str, QString)
+  @overload(str, NoneType)
+  def parseNumber(
+      n: str,
+      errorMessage: Optional[QString],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QMimeTypeParserBase::parseNumber(QStringView n, int
+    *target, QString *errorMessage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimetypeparserbase.html#parseNumber
+
+    Parameters
+    ----------
+
+    n : str
+      Passed on as it is: a QString is made of it for the call.
+
+    errorMessage : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'target'.
+    """
+    #  bool QMimeTypeParserBase::parseNumber(QStringView n, int *target,
+    #      QString *errorMessage)
+    target = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN19QMimeTypeParserBase11parseNumberE11QStringViewPiP7QStri'
+        'ng',
+        n, ctypes.addressof(target), CuteMixin._addressOf(errorMessage),
+    )
+    return given, target.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,14 +412,3 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
         "&fileName, QString *errorMessage)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
         "file: use of undeclared identifier 'nameAttributeC'.")
-
-  @staticmethod
-  def parseNumber(*__, **_) -> Never:
-    """
-    Qt's 'bool QMimeTypeParserBase::parseNumber(QStringView n, int *target,
-    QString *errorMessage)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMimeTypeParserBase.parseNumber' has no cute function yet. Qt's "
-        "'bool QMimeTypeParserBase::parseNumber(QStringView n, int *target, "
-        "QString *errorMessage)': takes a number to change where it is.")

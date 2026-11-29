@@ -17,20 +17,27 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QAbstractAnimation, QList
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QPointF, QVariant
+  from ..QtCore import QEasingCurve, QPointF, QVariant
   from . import XYChart
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEasingCurve = WAIT['QEasingCurve']
   QPointF = WAIT['QPointF']
   QVariant = WAIT['QVariant']
+  XYChart = WAIT['XYChart']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class XYAnimation(ChartAnimation):
@@ -46,14 +53,12 @@ class XYAnimation(ChartAnimation):
 
   Every function of Qt's XYAnimation that has a ritual and that Python can
   call so far, 5 names in all: 'setup', 'interpolated', 'updateCurrentValue',
-  'updateState', 'chartItem'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'updateState', 'chartItem'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'XYAnimation::XYAnimation(XYChart *item, int duration, QEasingCurve
-    &curve)': takes a type Python has no way to hand over yet.
   - Qt's 'XYAnimation::~XYAnimation()': the destructor: Python never removes
     a C++ XYAnimation.
   - Qt's 'Animation XYAnimation::animationType() const': gives the enum
@@ -73,7 +78,7 @@ class XYAnimation(ChartAnimation):
   - Qt tells when it has removed the C++ XYAnimation. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's XYAnimation that has no cute function yet, '__init__',
+  - Each name of Qt's XYAnimation that has no cute function yet,
     'animationType', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -167,17 +172,40 @@ class XYAnimation(ChartAnimation):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(XYChart, int, QEasingCurve)
+  @overload(NoneType, int, QEasingCurve)
+  def __init__(
+      self,
+      item: Optional[XYChart],
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
     """
-    Qt's 'XYAnimation::XYAnimation(XYChart *item, int duration, QEasingCurve
-    &curve)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'XYAnimation::XYAnimation(XYChart *item,
+    int duration, QEasingCurve &curve)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/xyanimation.html#XYAnimation
+
+    Parameters
+    ----------
+
+    item : Optional[XYChart]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'XYAnimation.__init__' has no cute function yet. Qt's "
-        "'XYAnimation::XYAnimation(XYChart *item, int duration, "
-        "QEasingCurve &curve)': takes a type Python has no way to hand over "
-        "yet.")
+    #  XYAnimation::XYAnimation(XYChart *item, int duration, QEasingCurve
+    #      &curve)
+    self._noteCreation(XYAnimation, lambda: Rituals.call(
+        'ritual_ZN11XYAnimationC1EP7XYChartiR12QEasingCurve',
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

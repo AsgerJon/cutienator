@@ -56,11 +56,13 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ Qt3DRender::Render::RenderStateSet by
     it, and has no other use for it.
   - Qt's 'const std::vector<StateVariant>
-    &Qt3DRender::Render::RenderStateSet::states() const': gives a type Python
-    has no way to take yet.
+    &Qt3DRender::Render::RenderStateSet::states() const': gives
+    'std::vector<Qt3DRender::Render::StateVariant>', which has no cute class
+    yet.
   - Qt's 'std::vector<StateVariant>
-    &Qt3DRender::Render::RenderStateSet::states()': gives a type Python has
-    no way to take yet.
+    &Qt3DRender::Render::RenderStateSet::states()': gives
+    'std::vector<Qt3DRender::Render::StateVariant>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -341,16 +343,20 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   def states(*__, **_) -> Never:
     """
     - Qt's 'const std::vector<StateVariant>
-      &Qt3DRender::Render::RenderStateSet::states() const': gives a type
-      Python has no way to take yet.
+      &Qt3DRender::Render::RenderStateSet::states() const': gives
+      'std::vector<Qt3DRender::Render::StateVariant>', which has no cute
+      class yet.
     - Qt's 'std::vector<StateVariant>
-      &Qt3DRender::Render::RenderStateSet::states()': gives a type Python has
-      no way to take yet.
+      &Qt3DRender::Render::RenderStateSet::states()': gives
+      'std::vector<Qt3DRender::Render::StateVariant>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.RenderStateSet.states' has no cute function "
         "yet. Qt's 'const std::vector<StateVariant> "
-        "&Qt3DRender::Render::RenderStateSet::states() const': gives a type "
-        "Python has no way to take yet. Qt's 'std::vector<StateVariant> "
-        "&Qt3DRender::Render::RenderStateSet::states()': gives a type "
-        "Python has no way to take yet.")
+        "&Qt3DRender::Render::RenderStateSet::states() const': gives "
+        "'std::vector<Qt3DRender::Render::StateVariant>', which has no cute "
+        "class yet. Qt's 'std::vector<StateVariant> "
+        "&Qt3DRender::Render::RenderStateSet::states()': gives "
+        "'std::vector<Qt3DRender::Render::StateVariant>', which has no cute "
+        "class yet.")

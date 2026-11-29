@@ -43,8 +43,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanMessageDescription that has a ritual and that
-  Python can call so far, 16 names in all: 'isValid', 'name', 'setName',
-  'size', 'setSize', 'transmitter', 'setTransmitter', 'comment',
+  Python can call so far, 17 names in all: 'swap', 'isValid', 'name',
+  'setName', 'size', 'setSize', 'transmitter', 'setTransmitter', 'comment',
   'setComment', 'signalDescriptions', 'signalDescriptionForName',
   'clearSignalDescriptions', 'addSignalDescription', 'setSignalDescriptions',
   '__rlshift__', 'debugStreaming'. It can be made from Python, in 2 ways; see
@@ -65,8 +65,6 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanMessageDescription
     &QCanMessageDescription::operator=(QCanMessageDescription &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCanMessageDescription::swap(QCanMessageDescription &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QtCanBus::UniqueId QCanMessageDescription::uniqueId() const': gives
     the enum 'QtCanBus::UniqueId', whose class cannot be named here.
   - Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId id)':
@@ -90,7 +88,7 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanMessageDescription back gives a copy the ritual
     made for Python, in a new cute QCanMessageDescription.
   - Each name of Qt's QCanMessageDescription that has no cute function yet,
-    'setUniqueId', 'swap', 'uniqueId', holds a function that raises
+    'setUniqueId', 'uniqueId', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -502,6 +500,26 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanMessageDescription) -> None:
+    """
+    Calls Qt's 'void QCanMessageDescription::swap(QCanMessageDescription
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanmessagedescription.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanMessageDescription
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanMessageDescription::swap(QCanMessageDescription &other)
+    self.uglySide.call(
+        'ritual_ZN22QCanMessageDescription4swapERS_', self._addressOf(other),
+    )
+
   def clearSignalDescriptions(self) -> None:
     """
     Calls Qt's 'void QCanMessageDescription::clearSignalDescriptions()'.
@@ -549,17 +567,6 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QCanMessageDescription::setUniqueId(QtCanBus::UniqueId "
         "id)': names the enum 'QtCanBus::UniqueId', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanMessageDescription::swap(QCanMessageDescription &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanMessageDescription.swap' has no cute function yet. Qt's 'void "
-        "QCanMessageDescription::swap(QCanMessageDescription &other)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def uniqueId(*__, **_) -> Never:

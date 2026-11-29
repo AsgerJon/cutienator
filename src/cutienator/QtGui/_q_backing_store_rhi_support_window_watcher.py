@@ -83,6 +83,13 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBackingStoreRhiSupportWindowWatcher'
 
+  #  What C++ makes a QBackingStoreRhiSupportWindowWatcher of, unasked, where
+  #  a QBackingStoreRhiSupportWindowWatcher is taken: the one argument of
+  #  each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a QBackingStoreRhiSupportWindowWatcher is taken makes one of
+  #  it; see 'CuteSpace'.
+  __implicit_from__ = ('QBackingStoreRhiSupport',)
+
   #  Fallback Variables
 
   #  Private Variables

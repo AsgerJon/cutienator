@@ -24,6 +24,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractItemModelPrivate = WAIT['QAbstractItemModelPrivate']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
 
@@ -46,7 +47,7 @@ class QAbstractTableModel(QAbstractItemModel):
   Every function of Qt's QAbstractTableModel that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'index',
   'sibling', 'dropMimeData', 'flags', 'd_func', 'parent', 'hasChildren'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +58,6 @@ class QAbstractTableModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractTableModel::~QAbstractTableModel()': the destructor:
     Python never removes a C++ QAbstractTableModel.
-  - Qt's 'QAbstractTableModel::QAbstractTableModel(QAbstractItemModelPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractItemModelPrivate *QAbstractTableModel::d_func()
     const': takes in Python what 'QAbstractItemModelPrivate
     *QAbstractTableModel::d_func()' takes.
@@ -380,6 +379,40 @@ class QAbstractTableModel(QAbstractItemModel):
     self._noteCreation(QAbstractTableModel, lambda: Rituals.call(
         'ritual_ZN19QAbstractTableModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractItemModelPrivate, QObject)
+  @overload(QAbstractItemModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractItemModelPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractTableModel::QAbstractTableModel(QAbstractItemModelPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracttablemodel.html#QAbstractTableModel
+
+    Parameters
+    ----------
+
+    dd : QAbstractItemModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAbstractTableModel::QAbstractTableModel(QAbstractItemModelPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QAbstractTableModel, lambda: Rituals.call(
+        'ritual_ZN19QAbstractTableModelC1ER25QAbstractItemModelPrivateP7QOb'
+        'ject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

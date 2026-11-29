@@ -25,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF
-  from ..QtGui import QFont, QImage, QRhiTexture, QTransform
+  from ..QtGui import QFont, QImage, QRhiTexture, QTransform, QVectorPath
   from . import QCPainterEngine, QCanvasBoxShadow, QCanvasImage
   from . import QCanvasOffscreenCanvas
 else:
@@ -39,6 +39,7 @@ else:
   QRectF = WAIT['QRectF']
   QRhiTexture = WAIT['QRhiTexture']
   QTransform = WAIT['QTransform']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -69,8 +70,6 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QCanvasPainterPrivate *QCanvasPainterPrivate::get(const
     QCanvasPainter *painter)': takes in Python what 'QCanvasPainterPrivate
     *QCanvasPainterPrivate::get(QCanvasPainter *painter)' takes.
-  - Qt's 'void QCanvasPainterPrivate::setStencilClip(const QVectorPath
-    &clipPath)': takes a type Python has no way to hand over yet.
   - Qt's 'void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine,
     const quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int
     glyphCount)': names 'quint32', which has no cute class yet.
@@ -306,6 +305,29 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN21QCanvasPainterPrivate14setStencilClipERK5QListI6QRectFE',
         self._valueOf(rects),
+    )
+
+  @overload(QVectorPath)
+  def setStencilClip(self, clipPath: QVectorPath) -> None:
+    """
+    Calls Qt's 'void QCanvasPainterPrivate::setStencilClip(const QVectorPath
+    &clipPath)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterprivate.html#setStencilClip
+
+    Parameters
+    ----------
+
+    clipPath : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasPainterPrivate::setStencilClip(const QVectorPath
+    #      &clipPath)
+    self.uglySide.call(
+        'ritual_ZN21QCanvasPainterPrivate14setStencilClipERK11QVectorPath',
+        self._addressOf(clipPath),
     )
 
   @overload(QTransform)

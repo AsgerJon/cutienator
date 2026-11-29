@@ -589,8 +589,8 @@ class QQuickWindowPrivate(QWindowPrivate):
   @overload(QWindowPrivate.FocusTarget, Qt.FocusReason)
   def setFocusToTarget(
       self,
-      a0: QWindowPrivate.FocusTarget,
-      a1: Qt.FocusReason,
+      target: QWindowPrivate.FocusTarget,
+      reason: Qt.FocusReason,
   ) -> None:
     """
     Calls Qt's 'void QQuickWindowPrivate::setFocusToTarget(FocusTarget a0,
@@ -602,10 +602,10 @@ class QQuickWindowPrivate(QWindowPrivate):
     Parameters
     ----------
 
-    a0 : QWindowPrivate.FocusTarget
+    target : QWindowPrivate.FocusTarget
       Passed on as its number.
 
-    a1 : Qt.FocusReason
+    reason : Qt.FocusReason
       Passed on as its number.
     """
     #  void QQuickWindowPrivate::setFocusToTarget(FocusTarget a0,
@@ -617,7 +617,7 @@ class QQuickWindowPrivate(QWindowPrivate):
       ritual = (
           'ritual_own_ZN19QQuickWindowPrivate16setFocusToTargetEN14QWindowP'
           'rivate11FocusTargetEN2Qt11FocusReasonE')
-    self.uglySide.call(ritual, a0.value, a1.value)
+    self.uglySide.call(ritual, target.value, reason.value)
 
   @overload(QRhiCommandBuffer)
   @overload(NoneType)
@@ -754,7 +754,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   @overload(NoneType, NoneType)
   def init(
       self,
-      a0: Optional[QQuickWindow],
+      c: Optional[QQuickWindow],
       control: Optional[QQuickRenderControl] = None,
   ) -> None:
     """
@@ -766,7 +766,7 @@ class QQuickWindowPrivate(QWindowPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    c : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -779,7 +779,7 @@ class QQuickWindowPrivate(QWindowPrivate):
     self.uglySide.call(
         'ritual_ZN19QQuickWindowPrivate4initEP12QQuickWindowP19QQuickRender'
         'Control',
-        self._addressOf(a0), self._addressOf(control),
+        self._addressOf(c), self._addressOf(control),
     )
 
   @overload(QPointF)
@@ -895,7 +895,7 @@ class QQuickWindowPrivate(QWindowPrivate):
 
   @overload(QSGNode)
   @overload(NoneType)
-  def cleanup(self, a0: Optional[QSGNode]) -> None:
+  def cleanup(self, n: Optional[QSGNode]) -> None:
     """
     Calls Qt's 'void QQuickWindowPrivate::cleanup(QSGNode *a0)'.
 
@@ -904,14 +904,14 @@ class QQuickWindowPrivate(QWindowPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    n : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWindowPrivate::cleanup(QSGNode *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickWindowPrivate7cleanupEP7QSGNode',
-        self._addressOf(a0, 'QSGNode'),
+        self._addressOf(n, 'QSGNode'),
     )
 
   def ensureCustomRenderTarget(self) -> None:
@@ -1051,7 +1051,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   @staticmethod
   @overload(QQuickItem)
   @overload(NoneType)
-  def cleanupNodesOnShutdown(a0: Optional[QQuickItem]) -> None:
+  def cleanupNodesOnShutdown(item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickWindowPrivate::cleanupNodesOnShutdown(QQuickItem
     *a0)'.
@@ -1062,7 +1062,7 @@ class QQuickWindowPrivate(QWindowPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1070,12 +1070,12 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.call(
         'ritual_ZN19QQuickWindowPrivate22cleanupNodesOnShutdownEP10QQuickIt'
         'em',
-        CuteMixin._addressOf(a0),
+        CuteMixin._addressOf(item),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def updateDirtyNode(self, a0: Optional[QQuickItem]) -> None:
+  def updateDirtyNode(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickWindowPrivate::updateDirtyNode(QQuickItem *a0)'.
 
@@ -1085,14 +1085,14 @@ class QQuickWindowPrivate(QWindowPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickWindowPrivate::updateDirtyNode(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickWindowPrivate15updateDirtyNodeEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   def fireFrameSwapped(self) -> None:

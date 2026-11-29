@@ -88,7 +88,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlJSImporter::setImportVisitor(ImportVisitor visitor)':
     takes a type Python has no way to hand over yet.
   - Qt's 'void QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSImporterFlags', which has no cute class yet.
   - Qt's 'QQmlJSImporterFlags QQmlJSImporter::flags() const': gives the enum
     'QQmlJSImporterFlag', whose class cannot be named here.
   - Qt's 'AvailableTypes QQmlJSImporter::builtinImportHelper()': gives a type
@@ -99,7 +99,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     'QQmlJSImporter::AvailableTypes', which has no cute class yet.
   - Qt's 'void QQmlJSImporter::processImport(const QQmlJS::Import
     &importDescription, const Import &import, quint8 precedence,
-    AvailableTypes *types)': takes a type Python has no way to hand over yet.
+    AvailableTypes *types)': names 'QQmlJSImporter::Import', which has no
+    cute class yet.
   - Qt's 'void QQmlJSImporter::insertAliases(const QQmlJS::ContextualType
     &type, QQmlJSImporter::AvailableTypes *types)': names
     'QQmlJSImporter::AvailableTypes', which has no cute class yet.
@@ -111,27 +112,27 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSScope::Export QQmlJSImporter::resolveConflictingExports(const
     QQmlJS::Import &importDescription, const QQmlJSExportedScope &val, quint8
     precedence, QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
-    QQmlJSImporter::AvailableTypes *types)': takes a type Python has no way
-    to hand over yet.
+    QQmlJSImporter::AvailableTypes *types)': names 'QQmlJSExportedScope',
+    which has no cute class yet.
   - Qt's 'void QQmlJSImporter::insertExportWithConflictingVersion(const
     QQmlJSExportedScope &val, quint8 precedence, const QString &qmlName,
     const QQmlJSScope::Export &valExport, const QQmlJSScope::ConstPtr &scope,
     QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
     QQmlJSImporter::AvailableTypes *types, SeenVersion seenVersion) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSExportedScope', which has no cute class yet.
   - Qt's 'SeenVersion QQmlJSImporter::computeSeenVersion(const QQmlJS::Import
     &importDescription, const QList<QQmlJS::Export> &existingExports,
-    QTypeRevision valExportVersion) const': takes a type Python has no way to
-    hand over yet.
+    QTypeRevision valExportVersion) const': names 'QList<QQmlJS::Export>',
+    which has no cute class yet.
   - Qt's 'void QQmlJSImporter::insertExports(const QQmlJS::Import
     &importDescription, const QQmlJSExportedScope &val, const QString
     &cppName, quint8 precedence, QHash<QString, QList<QQmlJSScope::Export>>
-    *seenExports, QQmlJSImporter::AvailableTypes *types)': takes a type
-    Python has no way to hand over yet.
+    *seenExports, QQmlJSImporter::AvailableTypes *types)': names
+    'QQmlJSExportedScope', which has no cute class yet.
   - Qt's 'void QQmlJSImporter::importDependencies(const Import &import,
     quint8 precedence, AvailableTypes *types, const QString &prefix,
-    QTypeRevision version, bool isDependency)': takes a type Python has no
-    way to hand over yet.
+    QTypeRevision version, bool isDependency)': names
+    'QQmlJSImporter::Import', which has no cute class yet.
   - Qt's 'QQmlDirParser QQmlJSImporter::createQmldirParserForFile(const
     QString &filename, Import *import)': names 'QQmlJSImporter::Import',
     which has no cute class yet.
@@ -144,7 +145,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSScope::Ptr QQmlJSImporter::localFile2QQmlJSScope(const
     QString &filePath)': gives a type Python has no way to take yet.
   - Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import &import)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSImporter::Import', which has no cute class yet.
   - Qt's 'QQmlJSImporter::~QQmlJSImporter()': the destructor: Python removes
     its C++ QQmlJSImporter by it, and has no other use for it.
 
@@ -344,20 +345,21 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
       Python removes its C++ QQmlJSImporter::ImportedTypes by it, and has no
       other use for it.
     - Qt's 'const QList<QQmlJS::DiagnosticMessage>
-      &QQmlJSImporter::ImportedTypes::warnings() const': gives a type Python
-      has no way to take yet.
+      &QQmlJSImporter::ImportedTypes::warnings() const': gives
+      'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
     - Qt's 'QQmlJS::ImportedScope<QQmlJSScope::ConstPtr>
       QQmlJSImporter::ImportedTypes::type(const QString &name) const': gives
       a type Python has no way to take yet.
     - Qt's 'QString QQmlJSImporter::ImportedTypes::name(const
-      QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-      hand over yet.
+      QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr',
+      which has no cute class yet.
     - Qt's 'const QHash<QString, QQmlJS::ContextualType>
-      &QQmlJSImporter::ImportedTypes::types() const': gives a type Python has
-      no way to take yet.
+      &QQmlJSImporter::ImportedTypes::types() const': gives 'QHash<QString,
+      QQmlJS::ContextualType>', which has no cute class yet.
     - Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-      &QQmlJSImporter::ImportedTypes::names() const': gives a type Python has
-      no way to take yet.
+      &QQmlJSImporter::ImportedTypes::names() const': gives
+      'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+      yet.
     - Qt's 'void QQmlJSImporter::ImportedTypes::add(ImportedTypes &&other)':
       takes a type Python has no way to hand over yet.
     - Qt's 'void QQmlJSImporter::ImportedTypes::addWarnings(QList<QQmlJS::
@@ -639,27 +641,29 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     def name(*__, **_) -> Never:
       """
       Qt's 'QString QQmlJSImporter::ImportedTypes::name(const
-      QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-      hand over yet.
+      QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr',
+      which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlJSImporter.ImportedTypes.name' has no cute function yet. "
           "Qt's 'QString QQmlJSImporter::ImportedTypes::name(const "
-          "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-          "way to hand over yet.")
+          "QQmlJSScope::ConstPtr &type) const': names "
+          "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
     @staticmethod
     def names(*__, **_) -> Never:
       """
       Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-      &QQmlJSImporter::ImportedTypes::names() const': gives a type Python has
-      no way to take yet.
+      &QQmlJSImporter::ImportedTypes::names() const': gives
+      'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+      yet.
       """
       raise NotImplementedError(
           "'QQmlJSImporter.ImportedTypes.names' has no cute function yet. "
           "Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString> "
-          "&QQmlJSImporter::ImportedTypes::names() const': gives a type "
-          "Python has no way to take yet.")
+          "&QQmlJSImporter::ImportedTypes::names() const': gives "
+          "'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute "
+          "class yet.")
 
     @staticmethod
     def type(*__, **_) -> Never:
@@ -678,27 +682,28 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     def types(*__, **_) -> Never:
       """
       Qt's 'const QHash<QString, QQmlJS::ContextualType>
-      &QQmlJSImporter::ImportedTypes::types() const': gives a type Python has
-      no way to take yet.
+      &QQmlJSImporter::ImportedTypes::types() const': gives 'QHash<QString,
+      QQmlJS::ContextualType>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlJSImporter.ImportedTypes.types' has no cute function yet. "
           "Qt's 'const QHash<QString, QQmlJS::ContextualType> "
-          "&QQmlJSImporter::ImportedTypes::types() const': gives a type "
-          "Python has no way to take yet.")
+          "&QQmlJSImporter::ImportedTypes::types() const': gives "
+          "'QHash<QString, QQmlJS::ContextualType>', which has no cute "
+          "class yet.")
 
     @staticmethod
     def warnings(*__, **_) -> Never:
       """
       Qt's 'const QList<QQmlJS::DiagnosticMessage>
-      &QQmlJSImporter::ImportedTypes::warnings() const': gives a type Python
-      has no way to take yet.
+      &QQmlJSImporter::ImportedTypes::warnings() const': gives
+      'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlJSImporter.ImportedTypes.warnings' has no cute function "
           "yet. Qt's 'const QList<QQmlJS::DiagnosticMessage> "
-          "&QQmlJSImporter::ImportedTypes::warnings() const': gives a type "
-          "Python has no way to take yet.")
+          "&QQmlJSImporter::ImportedTypes::warnings() const': gives "
+          "'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1080,15 +1085,15 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'SeenVersion QQmlJSImporter::computeSeenVersion(const QQmlJS::Import
     &importDescription, const QList<QQmlJS::Export> &existingExports,
-    QTypeRevision valExportVersion) const': takes a type Python has no way to
-    hand over yet.
+    QTypeRevision valExportVersion) const': names 'QList<QQmlJS::Export>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.computeSeenVersion' has no cute function yet. Qt's "
         "'SeenVersion QQmlJSImporter::computeSeenVersion(const "
         "QQmlJS::Import &importDescription, const QList<QQmlJS::Export> "
-        "&existingExports, QTypeRevision valExportVersion) const': takes a "
-        "type Python has no way to hand over yet.")
+        "&existingExports, QTypeRevision valExportVersion) const': names "
+        "'QList<QQmlJS::Export>', which has no cute class yet.")
 
   @staticmethod
   def createQmldirParserForFile(*__, **_) -> Never:
@@ -1120,15 +1125,15 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlJSImporter::importDependencies(const Import &import,
     quint8 precedence, AvailableTypes *types, const QString &prefix,
-    QTypeRevision version, bool isDependency)': takes a type Python has no
-    way to hand over yet.
+    QTypeRevision version, bool isDependency)': names
+    'QQmlJSImporter::Import', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.importDependencies' has no cute function yet. Qt's "
         "'void QQmlJSImporter::importDependencies(const Import &import, "
         "quint8 precedence, AvailableTypes *types, const QString &prefix, "
-        "QTypeRevision version, bool isDependency)': takes a type Python "
-        "has no way to hand over yet.")
+        "QTypeRevision version, bool isDependency)': names "
+        "'QQmlJSImporter::Import', which has no cute class yet.")
 
   @staticmethod
   def importFile(*__, **_) -> Never:
@@ -1234,7 +1239,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     const QQmlJSScope::Export &valExport, const QQmlJSScope::ConstPtr &scope,
     QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
     QQmlJSImporter::AvailableTypes *types, SeenVersion seenVersion) const':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSExportedScope', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.insertExportWithConflictingVersion' has no cute "
@@ -1245,7 +1250,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "QQmlJSScope::ConstPtr &scope, QHash<QString, "
         "QList<QQmlJSScope::Export>> *seenExports, "
         "QQmlJSImporter::AvailableTypes *types, SeenVersion seenVersion) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSExportedScope', which has no cute class yet.")
 
   @staticmethod
   def insertExports(*__, **_) -> Never:
@@ -1253,8 +1258,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     Qt's 'void QQmlJSImporter::insertExports(const QQmlJS::Import
     &importDescription, const QQmlJSExportedScope &val, const QString
     &cppName, quint8 precedence, QHash<QString, QList<QQmlJSScope::Export>>
-    *seenExports, QQmlJSImporter::AvailableTypes *types)': takes a type
-    Python has no way to hand over yet.
+    *seenExports, QQmlJSImporter::AvailableTypes *types)': names
+    'QQmlJSExportedScope', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.insertExports' has no cute function yet. Qt's "
@@ -1262,8 +1267,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "&importDescription, const QQmlJSExportedScope &val, const QString "
         "&cppName, quint8 precedence, QHash<QString, "
         "QList<QQmlJSScope::Export>> *seenExports, "
-        "QQmlJSImporter::AvailableTypes *types)': takes a type Python has "
-        "no way to hand over yet.")
+        "QQmlJSImporter::AvailableTypes *types)': names "
+        "'QQmlJSExportedScope', which has no cute class yet.")
 
   @staticmethod
   def jsGlobalObject(*__, **_) -> Never:
@@ -1292,14 +1297,15 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlJSImporter::processImport(const QQmlJS::Import
     &importDescription, const Import &import, quint8 precedence,
-    AvailableTypes *types)': takes a type Python has no way to hand over yet.
+    AvailableTypes *types)': names 'QQmlJSImporter::Import', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.processImport' has no cute function yet. Qt's "
         "'void QQmlJSImporter::processImport(const QQmlJS::Import "
         "&importDescription, const Import &import, quint8 precedence, "
-        "AvailableTypes *types)': takes a type Python has no way to hand "
-        "over yet.")
+        "AvailableTypes *types)': names 'QQmlJSImporter::Import', which has "
+        "no cute class yet.")
 
   @staticmethod
   def readDirectory(*__, **_) -> Never:
@@ -1341,8 +1347,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlJSScope::Export QQmlJSImporter::resolveConflictingExports(const
     QQmlJS::Import &importDescription, const QQmlJSExportedScope &val, quint8
     precedence, QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
-    QQmlJSImporter::AvailableTypes *types)': takes a type Python has no way
-    to hand over yet.
+    QQmlJSImporter::AvailableTypes *types)': names 'QQmlJSExportedScope',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.resolveConflictingExports' has no cute function "
@@ -1350,8 +1356,8 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         "QQmlJSImporter::resolveConflictingExports(const QQmlJS::Import "
         "&importDescription, const QQmlJSExportedScope &val, quint8 "
         "precedence, QHash<QString, QList<QQmlJSScope::Export>> "
-        "*seenExports, QQmlJSImporter::AvailableTypes *types)': takes a "
-        "type Python has no way to hand over yet.")
+        "*seenExports, QQmlJSImporter::AvailableTypes *types)': names "
+        "'QQmlJSExportedScope', which has no cute class yet.")
 
   @staticmethod
   def runImportVisitor(*__, **_) -> Never:
@@ -1370,12 +1376,12 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   def setFlags(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSImporterFlags', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.setFlags' has no cute function yet. Qt's 'void "
-        "QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)': takes "
-        "a type Python has no way to hand over yet.")
+        "QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)': names "
+        "'QQmlJSImporterFlags', which has no cute class yet.")
 
   @staticmethod
   def setImportVisitor(*__, **_) -> Never:
@@ -1392,12 +1398,13 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   def setQualifiedNamesOn(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import &import)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSImporter::Import', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSImporter.setQualifiedNamesOn' has no cute function yet. "
         "Qt's 'void QQmlJSImporter::setQualifiedNamesOn(const Import "
-        "&import)': takes a type Python has no way to hand over yet.")
+        "&import)': names 'QQmlJSImporter::Import', which has no cute class "
+        "yet.")
 
   @staticmethod
   def takeGlobalWarnings(*__, **_) -> Never:

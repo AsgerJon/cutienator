@@ -65,7 +65,7 @@ class QWebEngineUrlRequestJob(QObject):
     no way to take yet.
   - Qt's 'void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
     QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const':
-    takes a type Python has no way to hand over yet.
+    names 'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QWebEngineUrlRequestJob::QWebEngineUrlRequestJob(QtWebEngineCore::
     URLRequestCustomJobDelegate *a0)': names
     'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
@@ -425,11 +425,12 @@ class QWebEngineUrlRequestJob(QObject):
     """
     Qt's 'void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
     QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const':
-    takes a type Python has no way to hand over yet.
+    names 'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEngineUrlRequestJob.setAdditionalResponseHeaders' has no cute "
         "function yet. Qt's 'void "
         "QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const "
         "QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QMultiMap<QByteArray, QByteArray>', which has no "
+        "cute class yet.")

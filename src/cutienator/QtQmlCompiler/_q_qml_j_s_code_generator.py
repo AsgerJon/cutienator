@@ -134,69 +134,72 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
     QV4::Compiler::Context *compilerContext, const
     QV4::Compiler::JSUnitGenerator *unitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations, bool noAotValidation)': takes
-    a type Python has no way to hand over yet.
+    const InstructionAnnotations &annotations, bool noAotValidation)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
   - Qt's 'QQmlJSCodeGenerator::~QQmlJSCodeGenerator()': the destructor:
     Python never removes a C++ QQmlJSCodeGenerator.
   - Qt's 'LookupSignatures QQmlJSCodeGenerator::lookupSignatures() const':
     gives a type Python has no way to take yet.
   - Qt's 'QString QQmlJSCodeGenerator::metaObject(const QQmlJSScope::ConstPtr
-    &objectType)': takes a type Python has no way to hand over yet.
+    &objectType)': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'QString QQmlJSCodeGenerator::metaType(const QQmlJSScope::ConstPtr
-    &type)': takes a type Python has no way to hand over yet.
+    &type)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'Verdict
     QQmlJSCodeGenerator::startInstruction(QV4::Moth::Instr::Type a0)': gives
     the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot be
     named here.
   - Qt's 'QString QQmlJSCodeGenerator::conversion(const QQmlJSScope::ConstPtr
-    &from, QQmlJSRegisterContent to, const QString &variable)': takes a type
-    Python has no way to hand over yet.
+    &from, QQmlJSRegisterContent to, const QString &variable)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::conversion(QQmlJSRegisterContent from,
-    const QQmlJSScope::ConstPtr &to, const QString &variable)': takes a type
-    Python has no way to hand over yet.
+    const QQmlJSScope::ConstPtr &to, const QString &variable)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::conversion(const QQmlJSScope::ConstPtr
-    &from, const QQmlJSScope::ConstPtr &to, const QString &variable)': takes
-    a type Python has no way to hand over yet.
+    &from, const QQmlJSScope::ConstPtr &to, const QString &variable)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::convertStored(const
     QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to, const
-    QString &variable)': takes a type Python has no way to hand over yet.
+    QString &variable)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
   - Qt's 'QString QQmlJSCodeGenerator::metaTypeFromType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::metaTypeFromName(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'void QQmlJSCodeGenerator::recordPropertyLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSCodeGenerator::recordMethodLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'void QQmlJSCodeGenerator::recordEnumKeyLookup(const
     QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const
-    QString &keyName)': takes a type Python has no way to hand over yet.
+    QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
   - Qt's 'QString QQmlJSCodeGenerator::castTargetName(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::resolveValueTypeContentPointer(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::resolveQObjectPointer(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSCodeGenerator::generateContentPointerCheck(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QString QQmlJSCodeGenerator::generateVariantMapSetLookup(const
     QString &map, const int nameIndex, const QQmlJSScope::ConstPtr &property,
-    const QString &variableIn)': takes a type Python has no way to hand over
-    yet.
+    const QString &variableIn)': names 'QQmlJSScope::ConstPtr', which has no
+    cute class yet.
   - Qt's 'QQmlJSRegisterContent QQmlJSCodeGenerator::literalType(const
-    QQmlJSScope::ConstPtr &contained)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &contained)': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -609,8 +612,8 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
     QV4::Compiler::Context *compilerContext, const
     QV4::Compiler::JSUnitGenerator *unitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
-    const InstructionAnnotations &annotations, bool noAotValidation)': takes
-    a type Python has no way to hand over yet.
+    const InstructionAnnotations &annotations, bool noAotValidation)': names
+    'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.__init__' has no cute function yet. Qt's "
@@ -619,8 +622,8 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
         "QV4::Compiler::JSUnitGenerator *unitGenerator, const "
         "QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger, const "
         "BasicBlocks &basicBlocks, const InstructionAnnotations "
-        "&annotations, bool noAotValidation)': takes a type Python has no "
-        "way to hand over yet.")
+        "&annotations, bool noAotValidation)': names "
+        "'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3481,7 +3484,7 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
     self.uglySide.call(ritual, index)
 
   @overload(QV4.Moth.Instr.Type)
-  def endInstruction(self, a0: QV4.Moth.Instr.Type) -> None:
+  def endInstruction(self, Type: QV4.Moth.Instr.Type) -> None:
     """
     Calls Qt's 'void
     QQmlJSCodeGenerator::endInstruction(QV4::Moth::Instr::Type a0)'.
@@ -3492,7 +3495,7 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
     Parameters
     ----------
 
-    a0 : QV4.Moth.Instr.Type
+    Type : QV4.Moth.Instr.Type
       Passed on as its number.
     """
     #  void QQmlJSCodeGenerator::endInstruction(QV4::Moth::Instr::Type a0)
@@ -3503,7 +3506,7 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
       ritual = (
           'ritual_own_ZN19QQmlJSCodeGenerator14endInstructionEN3QV44Moth5In'
           'str4TypeE')
-    self.uglySide.call(ritual, a0.value)
+    self.uglySide.call(ritual, Type.value)
 
   @overload(str)
   def addInclude(self, include: str) -> None:
@@ -4747,73 +4750,74 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
   def castTargetName(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::castTargetName(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.castTargetName' has no cute function yet. "
         "Qt's 'QString QQmlJSCodeGenerator::castTargetName(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def convertStored(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::convertStored(const
     QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to, const
-    QString &variable)': takes a type Python has no way to hand over yet.
+    QString &variable)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.convertStored' has no cute function yet. Qt's "
         "'QString QQmlJSCodeGenerator::convertStored(const "
         "QQmlJSScope::ConstPtr &from, const QQmlJSScope::ConstPtr &to, "
-        "const QString &variable)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QString &variable)': names 'QQmlJSScope::ConstPtr', which "
+        "has no cute class yet.")
 
   @staticmethod
   def generateContentPointerCheck(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSCodeGenerator::generateContentPointerCheck(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.generateContentPointerCheck' has no cute "
         "function yet. Qt's 'bool "
         "QQmlJSCodeGenerator::generateContentPointerCheck(const "
         "QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, "
-        "const QString &variable, const QString &errorMessage)': takes a "
-        "type Python has no way to hand over yet.")
+        "const QString &variable, const QString &errorMessage)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def generateVariantMapSetLookup(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::generateVariantMapSetLookup(const
     QString &map, const int nameIndex, const QQmlJSScope::ConstPtr &property,
-    const QString &variableIn)': takes a type Python has no way to hand over
-    yet.
+    const QString &variableIn)': names 'QQmlJSScope::ConstPtr', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.generateVariantMapSetLookup' has no cute "
         "function yet. Qt's 'QString "
         "QQmlJSCodeGenerator::generateVariantMapSetLookup(const QString "
         "&map, const int nameIndex, const QQmlJSScope::ConstPtr &property, "
-        "const QString &variableIn)': takes a type Python has no way to "
-        "hand over yet.")
+        "const QString &variableIn)': names 'QQmlJSScope::ConstPtr', which "
+        "has no cute class yet.")
 
   @staticmethod
   def literalType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSRegisterContent QQmlJSCodeGenerator::literalType(const
-    QQmlJSScope::ConstPtr &contained)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &contained)': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.literalType' has no cute function yet. Qt's "
         "'QQmlJSRegisterContent QQmlJSCodeGenerator::literalType(const "
-        "QQmlJSScope::ConstPtr &contained)': takes a type Python has no way "
-        "to hand over yet.")
+        "QQmlJSScope::ConstPtr &contained)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def lookupSignatures(*__, **_) -> Never:
@@ -4830,119 +4834,122 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
   def metaObject(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::metaObject(const QQmlJSScope::ConstPtr
-    &objectType)': takes a type Python has no way to hand over yet.
+    &objectType)': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.metaObject' has no cute function yet. Qt's "
         "'QString QQmlJSCodeGenerator::metaObject(const "
-        "QQmlJSScope::ConstPtr &objectType)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &objectType)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def metaType(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::metaType(const QQmlJSScope::ConstPtr
-    &type)': takes a type Python has no way to hand over yet.
+    &type)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.metaType' has no cute function yet. Qt's "
         "'QString QQmlJSCodeGenerator::metaType(const QQmlJSScope::ConstPtr "
-        "&type)': takes a type Python has no way to hand over yet.")
+        "&type)': names 'QQmlJSScope::ConstPtr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def metaTypeFromName(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::metaTypeFromName(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.metaTypeFromName' has no cute function yet. "
         "Qt's 'QString QQmlJSCodeGenerator::metaTypeFromName(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def metaTypeFromType(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::metaTypeFromType(const
-    QQmlJSScope::ConstPtr &type) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.metaTypeFromType' has no cute function yet. "
         "Qt's 'QString QQmlJSCodeGenerator::metaTypeFromType(const "
-        "QQmlJSScope::ConstPtr &type) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &type) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def recordEnumKeyLookup(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSCodeGenerator::recordEnumKeyLookup(const
     QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const
-    QString &keyName)': takes a type Python has no way to hand over yet.
+    QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.recordEnumKeyLookup' has no cute function "
         "yet. Qt's 'void QQmlJSCodeGenerator::recordEnumKeyLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaEnum &metaEnum, const "
-        "QString &keyName)': takes a type Python has no way to hand over "
-        "yet.")
+        "QString &keyName)': names 'QQmlJSScope::ConstPtr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def recordMethodLookup(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSCodeGenerator::recordMethodLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.recordMethodLookup' has no cute function yet. "
         "Qt's 'void QQmlJSCodeGenerator::recordMethodLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaMethod &method)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def recordPropertyLookup(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSCodeGenerator::recordPropertyLookup(const
-    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': takes a
-    type Python has no way to hand over yet.
+    QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.recordPropertyLookup' has no cute function "
         "yet. Qt's 'void QQmlJSCodeGenerator::recordPropertyLookup(const "
         "QQmlJSScope::ConstPtr &base, const QQmlJSMetaProperty &prop)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def resolveQObjectPointer(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::resolveQObjectPointer(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.resolveQObjectPointer' has no cute function "
         "yet. Qt's 'QString "
         "QQmlJSCodeGenerator::resolveQObjectPointer(const "
         "QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, "
-        "const QString &variable, const QString &errorMessage)': takes a "
-        "type Python has no way to hand over yet.")
+        "const QString &variable, const QString &errorMessage)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def resolveValueTypeContentPointer(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJSCodeGenerator::resolveValueTypeContentPointer(const
     QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, const
-    QString &variable, const QString &errorMessage)': takes a type Python has
-    no way to hand over yet.
+    QString &variable, const QString &errorMessage)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSCodeGenerator.resolveValueTypeContentPointer' has no cute "
         "function yet. Qt's 'QString "
         "QQmlJSCodeGenerator::resolveValueTypeContentPointer(const "
         "QQmlJSScope::ConstPtr &required, QQmlJSRegisterContent actual, "
-        "const QString &variable, const QString &errorMessage)': takes a "
-        "type Python has no way to hand over yet.")
+        "const QString &variable, const QString &errorMessage)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")

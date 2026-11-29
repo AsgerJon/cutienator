@@ -67,8 +67,9 @@ class QFutureWatcherBase(QObject):
   - Qt's 'const QFutureWatcherBasePrivate *QFutureWatcherBase::d_func()
     const': takes in Python what 'QFutureWatcherBasePrivate
     *QFutureWatcherBase::d_func()' takes.
-  - Qt's 'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()': gives
-    a type Python has no way to take yet.
+  - Qt's 'QFutureInterfaceBase &QFutureWatcherBase::futureInterface()': takes
+    in Python what 'const QFutureInterfaceBase
+    &QFutureWatcherBase::futureInterface() const' takes.
 
   What has no ritual
   ------------------

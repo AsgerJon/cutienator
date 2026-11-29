@@ -319,7 +319,11 @@ class QFontIconEngine(QIconEngine):
     return self.uglySide.call(ritual)
 
   @overload(QIcon.Mode, QIcon.State)
-  def availableSizes(self, a0: QIcon.Mode, a1: QIcon.State) -> QList[QSize]:
+  def availableSizes(
+      self,
+      Mode: QIcon.Mode,
+      State: QIcon.State,
+  ) -> QList[QSize]:
     """
     Calls Qt's 'QList<QSize> QFontIconEngine::availableSizes(QIcon::Mode a0,
     QIcon::State a1)'.
@@ -330,10 +334,10 @@ class QFontIconEngine(QIconEngine):
     Parameters
     ----------
 
-    a0 : QIcon.Mode
+    Mode : QIcon.Mode
       Passed on as its number.
 
-    a1 : QIcon.State
+    State : QIcon.State
       Passed on as its number.
 
     Returns
@@ -347,7 +351,7 @@ class QFontIconEngine(QIconEngine):
     address = self.uglySide.call(
         'ritual_ZN15QFontIconEngine14availableSizesEN5QIcon4ModeENS0_5State'
         'E',
-        a0.value, a1.value,
+        Mode.value, State.value,
     )
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)

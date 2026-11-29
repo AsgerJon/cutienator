@@ -73,11 +73,14 @@ class QFormLayout(QLayout):
   - Qt's 'QFormLayout::~QFormLayout()': the destructor: Python never removes
     a C++ QFormLayout.
   - Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
-    *rolePtr) const': takes a number to change where it is.
+    *rolePtr) const': names 'QFormLayout::ItemRole', which has no cute class
+    yet.
   - Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
-    ItemRole *rolePtr) const': takes a number to change where it is.
+    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
+    cute class yet.
   - Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
-    ItemRole *rolePtr) const': takes a number to change where it is.
+    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -841,7 +844,7 @@ class QFormLayout(QLayout):
     )
 
   @overload(int)
-  def setSpacing(self, a0: int) -> None:
+  def setSpacing(self, spacing: int) -> None:
     """
     Calls Qt's 'void QFormLayout::setSpacing(int a0)'.
 
@@ -850,14 +853,14 @@ class QFormLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    spacing : int
       Passed on as it is.
     """
     #  void QFormLayout::setSpacing(int a0)
     ritual = 'ritual_ZN11QFormLayout10setSpacingEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFormLayout10setSpacingEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, spacing)
 
   @overload(int, ItemRole, QLayoutItem)
   @overload(int, ItemRole, NoneType)
@@ -1669,31 +1672,37 @@ class QFormLayout(QLayout):
   def getItemPosition(*__, **_) -> Never:
     """
     Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
-    *rolePtr) const': takes a number to change where it is.
+    *rolePtr) const': names 'QFormLayout::ItemRole', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QFormLayout.getItemPosition' has no cute function yet. Qt's 'void "
         "QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole "
-        "*rolePtr) const': takes a number to change where it is.")
+        "*rolePtr) const': names 'QFormLayout::ItemRole', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getLayoutPosition(*__, **_) -> Never:
     """
     Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
-    ItemRole *rolePtr) const': takes a number to change where it is.
+    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QFormLayout.getLayoutPosition' has no cute function yet. Qt's "
         "'void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr, "
-        "ItemRole *rolePtr) const': takes a number to change where it is.")
+        "ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which "
+        "has no cute class yet.")
 
   @staticmethod
   def getWidgetPosition(*__, **_) -> Never:
     """
     Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
-    ItemRole *rolePtr) const': takes a number to change where it is.
+    ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QFormLayout.getWidgetPosition' has no cute function yet. Qt's "
         "'void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr, "
-        "ItemRole *rolePtr) const': takes a number to change where it is.")
+        "ItemRole *rolePtr) const': names 'QFormLayout::ItemRole', which "
+        "has no cute class yet.")

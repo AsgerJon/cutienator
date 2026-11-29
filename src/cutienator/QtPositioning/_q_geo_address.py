@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QGeoAddress(CuteMixin, metaclass=MetaCute):
   """
@@ -32,9 +29,9 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoAddress that has a ritual and that Python can
-  call so far, 26 names in all: '__eq__', '__ne__', 'text', 'setText',
-  'country', 'setCountry', 'countryCode', 'setCountryCode', 'state',
-  'setState', 'county', 'setCounty', 'city', 'setCity', 'district',
+  call so far, 27 names in all: 'swap', '__eq__', '__ne__', 'text',
+  'setText', 'country', 'setCountry', 'countryCode', 'setCountryCode',
+  'state', 'setState', 'county', 'setCounty', 'city', 'setCity', 'district',
   'setDistrict', 'postalCode', 'setPostalCode', 'street', 'setStreet',
   'streetNumber', 'setStreetNumber', 'isEmpty', 'clear', 'isTextGenerated',
   'equals'. It can be made from Python, in 2 ways; see '__init__'.
@@ -50,8 +47,6 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoAddress &QGeoAddress::operator=(QGeoAddress &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoAddress::swap(QGeoAddress &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -65,9 +60,6 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoAddress back gives a copy the ritual made for
     Python, in a new cute QGeoAddress.
-  - Each name of Qt's QGeoAddress that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,6 +586,25 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QGeoAddress) -> None:
+    """
+    Calls Qt's 'void QGeoAddress::swap(QGeoAddress &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoaddress.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoAddress
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGeoAddress::swap(QGeoAddress &other)
+    self.uglySide.call(
+        'ritual_ZN11QGeoAddress4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QGeoAddress::clear()'.
@@ -602,14 +613,3 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoAddress::clear()
     self.uglySide.call('ritual_ZN11QGeoAddress5clearEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoAddress::swap(QGeoAddress &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoAddress.swap' has no cute function yet. Qt's 'void "
-        "QGeoAddress::swap(QGeoAddress &other)': takes a type Python has no "
-        "way to hand over yet.")

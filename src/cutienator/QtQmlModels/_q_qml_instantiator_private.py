@@ -230,7 +230,7 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
 
   @overload(int, QObject)
   @overload(int, NoneType)
-  def _q_createdItem(self, a0: int, a1: Optional[QObject]) -> None:
+  def _q_createdItem(self, idx: int, item: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlInstantiatorPrivate::_q_createdItem(int a0, QObject
     *a1)'.
@@ -241,21 +241,21 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
 
-    a1 : Optional[QObject]
+    item : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlInstantiatorPrivate::_q_createdItem(int a0, QObject *a1)
     self.uglySide.call(
         'ritual_ZN23QQmlInstantiatorPrivate14_q_createdItemEiP7QObject',
-        a0, self._addressOf(a1, 'QObject'),
+        idx, self._addressOf(item, 'QObject'),
     )
 
   @overload(QQmlChangeSet, bool)
-  def _q_modelUpdated(self, a0: QQmlChangeSet, a1: bool) -> None:
+  def _q_modelUpdated(self, changeSet: QQmlChangeSet, reset: bool) -> None:
     """
     Calls Qt's 'void QQmlInstantiatorPrivate::_q_modelUpdated(const
     QQmlChangeSet &a0, bool a1)'.
@@ -266,11 +266,11 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QQmlChangeSet
+    changeSet : QQmlChangeSet
       Passed on as a value: Qt reads the C++ QQmlChangeSet, which stays
       Python's own.
 
-    a1 : bool
+    reset : bool
       Passed on as it is.
     """
     #  void QQmlInstantiatorPrivate::_q_modelUpdated(const QQmlChangeSet &a0,
@@ -278,7 +278,7 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN23QQmlInstantiatorPrivate15_q_modelUpdatedERK13QQmlChange'
         'Setb',
-        self._valueOf(a0), a1,
+        self._valueOf(changeSet), reset,
     )
 
   @overload(int, bool)

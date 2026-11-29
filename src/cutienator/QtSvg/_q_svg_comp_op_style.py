@@ -16,12 +16,25 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtGui import QPainter
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QSvgExtraStates, QSvgNode
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgCompOpStyle(QSvgStyleProperty):
@@ -40,21 +53,16 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgCompOpStyle that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 3 names in all: 'apply', 'revert', 'type'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgCompOpStyle::~QSvgCompOpStyle()': the destructor: Python
     removes its C++ QSvgCompOpStyle by it, and has no other use for it.
-  - Qt's 'void QSvgCompOpStyle::apply(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSvgCompOpStyle::revert(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
   - Qt's 'const QPainter::CompositionMode &QSvgCompOpStyle::compOp() const':
-    gives a type Python has no way to take yet.
+    gives 'QPainter::CompositionMode', which has no cute class yet.
 
   What to expect
   --------------
@@ -84,6 +92,12 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgCompOpStyle'
+
+  #  What C++ makes a QSvgCompOpStyle of, unasked, where a QSvgCompOpStyle is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSvgCompOpStyle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPainter.CompositionMode',)
 
   #  A C++ QSvgCompOpStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -185,13 +199,78 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def apply(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgCompOpStyle::apply(QPainter *p, const QSvgNode
+    *node, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgcompopstyle.html#apply
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgCompOpStyle::apply(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN15QSvgCompOpStyle5applyEP8QPainterPK8QSvgNodeR15QSvgExtra'
+        'States',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgCompOpStyle::revert(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgcompopstyle.html#revert
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgCompOpStyle::revert(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN15QSvgCompOpStyle6revertEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
   @staticmethod
   def compOp(*__, **_) -> Never:
     """
     Qt's 'const QPainter::CompositionMode &QSvgCompOpStyle::compOp() const':
-    gives a type Python has no way to take yet.
+    gives 'QPainter::CompositionMode', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgCompOpStyle.compOp' has no cute function yet. Qt's 'const "
         "QPainter::CompositionMode &QSvgCompOpStyle::compOp() const': gives "
-        "a type Python has no way to take yet.")
+        "'QPainter::CompositionMode', which has no cute class yet.")

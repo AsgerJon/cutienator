@@ -21,8 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomAction, DomActionGroup, DomActionRef, DomColumn, DomItem
   from . import DomLayout, DomProperty, DomRow
 else:
@@ -37,6 +36,8 @@ else:
   DomLayout = WAIT['DomLayout']
   DomProperty = WAIT['DomProperty']
   DomRow = WAIT['DomRow']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 
 class DomWidget(CuteMixin, metaclass=MetaCute):
@@ -48,28 +49,25 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomWidget that has a ritual and that Python can call
-  so far, 36 names in all: 'hasAttributeClass', 'attributeClass',
-  'setAttributeClass', 'clearAttributeClass', 'hasAttributeName',
-  'attributeName', 'setAttributeName', 'clearAttributeName',
-  'hasAttributeNative', 'attributeNative', 'setAttributeNative',
-  'clearAttributeNative', 'elementClass', 'setElementClass',
-  'elementProperty', 'setElementProperty', 'elementAttribute',
-  'setElementAttribute', 'elementRow', 'setElementRow', 'elementColumn',
-  'setElementColumn', 'elementItem', 'setElementItem', 'elementLayout',
-  'setElementLayout', 'elementWidget', 'setElementWidget', 'elementAction',
-  'setElementAction', 'elementActionGroup', 'setElementActionGroup',
-  'elementAddAction', 'setElementAddAction', 'elementZOrder',
-  'setElementZOrder'. It can be made from Python, in 1 way; see '__init__'.
+  so far, 38 names in all: 'read', 'write', 'hasAttributeClass',
+  'attributeClass', 'setAttributeClass', 'clearAttributeClass',
+  'hasAttributeName', 'attributeName', 'setAttributeName',
+  'clearAttributeName', 'hasAttributeNative', 'attributeNative',
+  'setAttributeNative', 'clearAttributeNative', 'elementClass',
+  'setElementClass', 'elementProperty', 'setElementProperty',
+  'elementAttribute', 'setElementAttribute', 'elementRow', 'setElementRow',
+  'elementColumn', 'setElementColumn', 'elementItem', 'setElementItem',
+  'elementLayout', 'setElementLayout', 'elementWidget', 'setElementWidget',
+  'elementAction', 'setElementAction', 'elementActionGroup',
+  'setElementActionGroup', 'elementAddAction', 'setElementAddAction',
+  'elementZOrder', 'setElementZOrder'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DomWidget::~DomWidget()': the destructor: Python never removes a
     C++ DomWidget.
-  - Qt's 'void DomWidget::read(QXmlStreamReader &reader)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void DomWidget::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -86,9 +84,6 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomWidget.
-  - Each name of Qt's DomWidget that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -747,6 +742,53 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void DomWidget::read(QXmlStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domwidget.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DomWidget::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN9DomWidget4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
+    """
+    Calls Qt's 'void DomWidget::write(QXmlStreamWriter &writer, const QString
+    &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domwidget.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomWidget::write(QXmlStreamWriter &writer, const QString
+    #      &tagName) const
+    self.uglySide.call(
+        'ritual_ZNK9DomWidget5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )
+
   def clearAttributeClass(self) -> None:
     """
     Calls Qt's 'void DomWidget::clearAttributeClass()'.
@@ -774,28 +816,6 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     #  void DomWidget::clearAttributeNative()
     self.uglySide.call('ritual_ZN9DomWidget20clearAttributeNativeEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void DomWidget::read(QXmlStreamReader &reader)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomWidget.read' has no cute function yet. Qt's 'void "
-        "DomWidget::read(QXmlStreamReader &reader)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void DomWidget::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomWidget.write' has no cute function yet. Qt's 'void "
-        "DomWidget::write(QXmlStreamWriter &writer, const QString &tagName) "
-        "const': takes a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<DomWidget *>': the list of DomWidget, which 'QList[DomWidget]'

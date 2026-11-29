@@ -76,6 +76,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJS::AST::Visitor'
 
+  #  What C++ makes a QQmlJS::AST::Visitor of, unasked, where a
+  #  QQmlJS::AST::Visitor is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlJS::AST::Visitor is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  A C++ QQmlJS::AST::Visitor Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -2585,7 +2591,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlJS.AST.UiProgram'])
   @overload(NoneType)
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiProgram]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiProgram]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiProgram *a0)'.
 
@@ -2594,7 +2600,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiProgram]
+    ast : Optional[QQmlJS.AST.UiProgram]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2602,10 +2608,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_9UiProgramE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_9UiProgramE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiHeaderItemList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiHeaderItemList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiHeaderItemList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiHeaderItemList *a0)'.
 
@@ -2614,7 +2620,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiHeaderItemList]
+    ast : Optional[QQmlJS.AST.UiHeaderItemList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2624,10 +2630,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16UiHeaderItemLis'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiPragmaValueList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiPragmaValueList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiPragmaValueList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiPragmaValueList *a0)'.
 
@@ -2636,7 +2642,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiPragmaValueList]
+    ast : Optional[QQmlJS.AST.UiPragmaValueList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2647,10 +2653,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17UiPragmaValueLi'
           'stE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiPragma'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiPragma]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiPragma]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiPragma *a0)'.
 
@@ -2659,7 +2665,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiPragma]
+    ast : Optional[QQmlJS.AST.UiPragma]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2667,10 +2673,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8UiPragmaE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8UiPragmaE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiImport'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiImport]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiImport]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiImport *a0)'.
 
@@ -2679,7 +2685,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiImport]
+    ast : Optional[QQmlJS.AST.UiImport]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2687,10 +2693,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8UiImportE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8UiImportE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiPublicMember'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiPublicMember]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiPublicMember]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiPublicMember *a0)'.
 
@@ -2699,7 +2705,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiPublicMember]
+    ast : Optional[QQmlJS.AST.UiPublicMember]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2708,10 +2714,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14UiPublicMemberE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiSourceElement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiSourceElement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiSourceElement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiSourceElement *a0)'.
 
@@ -2720,7 +2726,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiSourceElement]
+    ast : Optional[QQmlJS.AST.UiSourceElement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2730,10 +2736,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15UiSourceElement'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiObjectDefinition'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiObjectDefinition]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectDefinition]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiObjectDefinition *a0)'.
 
@@ -2742,7 +2748,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiObjectDefinition]
+    ast : Optional[QQmlJS.AST.UiObjectDefinition]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2753,10 +2759,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_18UiObjectDefinit'
           'ionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiObjectInitializer'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiObjectInitializer]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectInitializer]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiObjectInitializer
     *a0)'.
@@ -2766,7 +2772,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiObjectInitializer]
+    ast : Optional[QQmlJS.AST.UiObjectInitializer]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2777,10 +2783,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19UiObjectInitial'
           'izerE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiObjectBinding'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiObjectBinding]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectBinding]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiObjectBinding *a0)'.
 
@@ -2789,7 +2795,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiObjectBinding]
+    ast : Optional[QQmlJS.AST.UiObjectBinding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2799,10 +2805,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15UiObjectBinding'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiScriptBinding]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiScriptBinding]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiScriptBinding *a0)'.
 
@@ -2811,7 +2817,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiScriptBinding]
+    ast : Optional[QQmlJS.AST.UiScriptBinding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2821,10 +2827,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15UiScriptBinding'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiArrayBinding'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiArrayBinding]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiArrayBinding]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiArrayBinding *a0)'.
 
@@ -2833,7 +2839,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiArrayBinding]
+    ast : Optional[QQmlJS.AST.UiArrayBinding]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2842,10 +2848,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14UiArrayBindingE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiParameterList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiParameterList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiParameterList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiParameterList *a0)'.
 
@@ -2854,7 +2860,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiParameterList]
+    ast : Optional[QQmlJS.AST.UiParameterList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2864,10 +2870,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15UiParameterList'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiObjectMemberList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiObjectMemberList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiObjectMemberList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiObjectMemberList *a0)'.
 
@@ -2876,7 +2882,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiObjectMemberList]
+    ast : Optional[QQmlJS.AST.UiObjectMemberList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2887,10 +2893,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_18UiObjectMemberL'
           'istE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiArrayMemberList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiArrayMemberList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiArrayMemberList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiArrayMemberList *a0)'.
 
@@ -2899,7 +2905,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiArrayMemberList]
+    ast : Optional[QQmlJS.AST.UiArrayMemberList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2910,10 +2916,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17UiArrayMemberLi'
           'stE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiQualifiedId]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiQualifiedId]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiQualifiedId *a0)'.
 
@@ -2922,7 +2928,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiQualifiedId]
+    ast : Optional[QQmlJS.AST.UiQualifiedId]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2931,10 +2937,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13UiQualifiedIdE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiEnumDeclaration'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiEnumDeclaration]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiEnumDeclaration]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiEnumDeclaration *a0)'.
 
@@ -2943,7 +2949,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiEnumDeclaration]
+    ast : Optional[QQmlJS.AST.UiEnumDeclaration]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2954,10 +2960,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17UiEnumDeclarati'
           'onE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiEnumMemberList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiEnumMemberList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiEnumMemberList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiEnumMemberList *a0)'.
 
@@ -2966,7 +2972,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiEnumMemberList]
+    ast : Optional[QQmlJS.AST.UiEnumMemberList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2976,10 +2982,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16UiEnumMemberLis'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiVersionSpecifier'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiVersionSpecifier]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiVersionSpecifier]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiVersionSpecifier *a0)'.
 
@@ -2988,7 +2994,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiVersionSpecifier]
+    ast : Optional[QQmlJS.AST.UiVersionSpecifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2999,10 +3005,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_18UiVersionSpecif'
           'ierE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiInlineComponent'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiInlineComponent]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiInlineComponent]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiInlineComponent *a0)'.
 
@@ -3011,7 +3017,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiInlineComponent]
+    ast : Optional[QQmlJS.AST.UiInlineComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3022,10 +3028,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17UiInlineCompone'
           'ntE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiAnnotation'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiAnnotation]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiAnnotation]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiAnnotation *a0)'.
 
@@ -3034,7 +3040,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiAnnotation]
+    ast : Optional[QQmlJS.AST.UiAnnotation]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3043,10 +3049,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12UiAnnotationE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiAnnotationList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiAnnotationList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiAnnotationList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiAnnotationList *a0)'.
 
@@ -3055,7 +3061,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiAnnotationList]
+    ast : Optional[QQmlJS.AST.UiAnnotationList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3065,10 +3071,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16UiAnnotationLis'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UiRequired'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UiRequired]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UiRequired]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UiRequired *a0)'.
 
@@ -3077,7 +3083,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UiRequired]
+    ast : Optional[QQmlJS.AST.UiRequired]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3085,10 +3091,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10UiRequiredE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10UiRequiredE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TypeExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TypeExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TypeExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TypeExpression *a0)'.
 
@@ -3097,7 +3103,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TypeExpression]
+    ast : Optional[QQmlJS.AST.TypeExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3106,10 +3112,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14TypeExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ThisExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ThisExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ThisExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ThisExpression *a0)'.
 
@@ -3118,7 +3124,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ThisExpression]
+    ast : Optional[QQmlJS.AST.ThisExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3127,10 +3133,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14ThisExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.IdentifierExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.IdentifierExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.IdentifierExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(IdentifierExpression
     *a0)'.
@@ -3140,7 +3146,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.IdentifierExpression]
+    ast : Optional[QQmlJS.AST.IdentifierExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3151,10 +3157,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_20IdentifierExpre'
           'ssionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NullExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NullExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NullExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NullExpression *a0)'.
 
@@ -3163,7 +3169,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NullExpression]
+    ast : Optional[QQmlJS.AST.NullExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3172,10 +3178,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14NullExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TrueLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TrueLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TrueLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TrueLiteral *a0)'.
 
@@ -3184,7 +3190,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TrueLiteral]
+    ast : Optional[QQmlJS.AST.TrueLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3193,10 +3199,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_11TrueLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FalseLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FalseLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.FalseLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FalseLiteral *a0)'.
 
@@ -3205,7 +3211,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FalseLiteral]
+    ast : Optional[QQmlJS.AST.FalseLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3214,10 +3220,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12FalseLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.SuperLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.SuperLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.SuperLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(SuperLiteral *a0)'.
 
@@ -3226,7 +3232,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.SuperLiteral]
+    ast : Optional[QQmlJS.AST.SuperLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3235,10 +3241,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12SuperLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.StringLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.StringLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.StringLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(StringLiteral *a0)'.
 
@@ -3247,7 +3253,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.StringLiteral]
+    ast : Optional[QQmlJS.AST.StringLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3256,10 +3262,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13StringLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TemplateLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TemplateLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TemplateLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TemplateLiteral *a0)'.
 
@@ -3268,7 +3274,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TemplateLiteral]
+    ast : Optional[QQmlJS.AST.TemplateLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3278,10 +3284,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15TemplateLiteral'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NumericLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NumericLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NumericLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NumericLiteral *a0)'.
 
@@ -3290,7 +3296,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NumericLiteral]
+    ast : Optional[QQmlJS.AST.NumericLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3299,10 +3305,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14NumericLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.RegExpLiteral'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.RegExpLiteral]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.RegExpLiteral]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(RegExpLiteral *a0)'.
 
@@ -3311,7 +3317,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.RegExpLiteral]
+    ast : Optional[QQmlJS.AST.RegExpLiteral]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3320,10 +3326,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13RegExpLiteralE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ArrayPattern'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ArrayPattern]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ArrayPattern]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ArrayPattern *a0)'.
 
@@ -3332,7 +3338,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ArrayPattern]
+    ast : Optional[QQmlJS.AST.ArrayPattern]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3341,10 +3347,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12ArrayPatternE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ObjectPattern'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ObjectPattern]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ObjectPattern]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ObjectPattern *a0)'.
 
@@ -3353,7 +3359,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ObjectPattern]
+    ast : Optional[QQmlJS.AST.ObjectPattern]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3362,10 +3368,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13ObjectPatternE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PatternElementList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.PatternElementList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.PatternElementList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PatternElementList *a0)'.
 
@@ -3374,7 +3380,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PatternElementList]
+    ast : Optional[QQmlJS.AST.PatternElementList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3385,10 +3391,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_18PatternElementL'
           'istE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PatternPropertyList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.PatternPropertyList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.PatternPropertyList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PatternPropertyList
     *a0)'.
@@ -3398,7 +3404,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PatternPropertyList]
+    ast : Optional[QQmlJS.AST.PatternPropertyList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3409,10 +3415,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19PatternProperty'
           'ListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PatternElement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.PatternElement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.PatternElement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PatternElement *a0)'.
 
@@ -3421,7 +3427,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PatternElement]
+    ast : Optional[QQmlJS.AST.PatternElement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3430,10 +3436,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14PatternElementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PatternProperty'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.PatternProperty]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.PatternProperty]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PatternProperty *a0)'.
 
@@ -3442,7 +3448,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PatternProperty]
+    ast : Optional[QQmlJS.AST.PatternProperty]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3452,10 +3458,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15PatternProperty'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Elision'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Elision]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Elision]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Elision *a0)'.
 
@@ -3464,7 +3470,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Elision]
+    ast : Optional[QQmlJS.AST.Elision]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3472,10 +3478,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7ElisionE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7ElisionE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NestedExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NestedExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NestedExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NestedExpression *a0)'.
 
@@ -3484,7 +3490,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NestedExpression]
+    ast : Optional[QQmlJS.AST.NestedExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3494,12 +3500,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16NestedExpressio'
           'nE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.IdentifierPropertyName'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.IdentifierPropertyName],
+      ast: Optional[QQmlJS.AST.IdentifierPropertyName],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(IdentifierPropertyName
@@ -3510,7 +3516,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.IdentifierPropertyName]
+    ast : Optional[QQmlJS.AST.IdentifierPropertyName]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3522,12 +3528,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_22IdentifierPrope'
           'rtyNameE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.StringLiteralPropertyName'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.StringLiteralPropertyName],
+      ast: Optional[QQmlJS.AST.StringLiteralPropertyName],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(StringLiteralPropertyName
@@ -3538,7 +3544,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.StringLiteralPropertyName]
+    ast : Optional[QQmlJS.AST.StringLiteralPropertyName]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3550,12 +3556,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_25StringLiteralPr'
           'opertyNameE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NumericLiteralPropertyName'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.NumericLiteralPropertyName],
+      ast: Optional[QQmlJS.AST.NumericLiteralPropertyName],
   ) -> None:
     """
     Calls Qt's 'void
@@ -3566,7 +3572,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NumericLiteralPropertyName]
+    ast : Optional[QQmlJS.AST.NumericLiteralPropertyName]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3578,10 +3584,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_26NumericLiteralP'
           'ropertyNameE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ComputedPropertyName'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ComputedPropertyName]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ComputedPropertyName]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ComputedPropertyName
     *a0)'.
@@ -3591,7 +3597,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ComputedPropertyName]
+    ast : Optional[QQmlJS.AST.ComputedPropertyName]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3602,10 +3608,13 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_20ComputedPropert'
           'yNameE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ArrayMemberExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ArrayMemberExpression]) -> None:
+  def endVisit(
+      self,
+      ast: Optional[QQmlJS.AST.ArrayMemberExpression],
+  ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ArrayMemberExpression
     *a0)'.
@@ -3615,7 +3624,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ArrayMemberExpression]
+    ast : Optional[QQmlJS.AST.ArrayMemberExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3627,10 +3636,13 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_21ArrayMemberExpr'
           'essionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FieldMemberExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FieldMemberExpression]) -> None:
+  def endVisit(
+      self,
+      ast: Optional[QQmlJS.AST.FieldMemberExpression],
+  ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FieldMemberExpression
     *a0)'.
@@ -3640,7 +3652,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FieldMemberExpression]
+    ast : Optional[QQmlJS.AST.FieldMemberExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3652,10 +3664,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_21FieldMemberExpr'
           'essionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TaggedTemplate'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TaggedTemplate]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TaggedTemplate]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TaggedTemplate *a0)'.
 
@@ -3664,7 +3676,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TaggedTemplate]
+    ast : Optional[QQmlJS.AST.TaggedTemplate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3673,10 +3685,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14TaggedTemplateE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NewMemberExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NewMemberExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NewMemberExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NewMemberExpression
     *a0)'.
@@ -3686,7 +3698,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NewMemberExpression]
+    ast : Optional[QQmlJS.AST.NewMemberExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3697,10 +3709,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19NewMemberExpres'
           'sionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NewExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NewExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NewExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NewExpression *a0)'.
 
@@ -3709,7 +3721,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NewExpression]
+    ast : Optional[QQmlJS.AST.NewExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3718,10 +3730,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13NewExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.CallExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.CallExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.CallExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(CallExpression *a0)'.
 
@@ -3730,7 +3742,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.CallExpression]
+    ast : Optional[QQmlJS.AST.CallExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3739,10 +3751,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14CallExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ArgumentList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ArgumentList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ArgumentList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ArgumentList *a0)'.
 
@@ -3751,7 +3763,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ArgumentList]
+    ast : Optional[QQmlJS.AST.ArgumentList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3760,12 +3772,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12ArgumentListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PostIncrementExpression'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.PostIncrementExpression],
+      ast: Optional[QQmlJS.AST.PostIncrementExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PostIncrementExpression
@@ -3776,7 +3788,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PostIncrementExpression]
+    ast : Optional[QQmlJS.AST.PostIncrementExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3788,12 +3800,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_23PostIncrementEx'
           'pressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PostDecrementExpression'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.PostDecrementExpression],
+      ast: Optional[QQmlJS.AST.PostDecrementExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PostDecrementExpression
@@ -3804,7 +3816,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PostDecrementExpression]
+    ast : Optional[QQmlJS.AST.PostDecrementExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3816,10 +3828,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_23PostDecrementEx'
           'pressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.DeleteExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.DeleteExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.DeleteExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(DeleteExpression *a0)'.
 
@@ -3828,7 +3840,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.DeleteExpression]
+    ast : Optional[QQmlJS.AST.DeleteExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3838,10 +3850,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16DeleteExpressio'
           'nE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.VoidExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.VoidExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.VoidExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(VoidExpression *a0)'.
 
@@ -3850,7 +3862,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.VoidExpression]
+    ast : Optional[QQmlJS.AST.VoidExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3859,10 +3871,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14VoidExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TypeOfExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TypeOfExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TypeOfExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TypeOfExpression *a0)'.
 
@@ -3871,7 +3883,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TypeOfExpression]
+    ast : Optional[QQmlJS.AST.TypeOfExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3881,12 +3893,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16TypeOfExpressio'
           'nE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PreIncrementExpression'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.PreIncrementExpression],
+      ast: Optional[QQmlJS.AST.PreIncrementExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PreIncrementExpression
@@ -3897,7 +3909,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PreIncrementExpression]
+    ast : Optional[QQmlJS.AST.PreIncrementExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3909,12 +3921,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_22PreIncrementExp'
           'ressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.PreDecrementExpression'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.PreDecrementExpression],
+      ast: Optional[QQmlJS.AST.PreDecrementExpression],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(PreDecrementExpression
@@ -3925,7 +3937,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.PreDecrementExpression]
+    ast : Optional[QQmlJS.AST.PreDecrementExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3937,10 +3949,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_22PreDecrementExp'
           'ressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UnaryPlusExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UnaryPlusExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UnaryPlusExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UnaryPlusExpression
     *a0)'.
@@ -3950,7 +3962,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UnaryPlusExpression]
+    ast : Optional[QQmlJS.AST.UnaryPlusExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3961,10 +3973,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19UnaryPlusExpres'
           'sionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.UnaryMinusExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.UnaryMinusExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.UnaryMinusExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(UnaryMinusExpression
     *a0)'.
@@ -3974,7 +3986,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.UnaryMinusExpression]
+    ast : Optional[QQmlJS.AST.UnaryMinusExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -3985,10 +3997,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_20UnaryMinusExpre'
           'ssionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TildeExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TildeExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TildeExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TildeExpression *a0)'.
 
@@ -3997,7 +4009,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TildeExpression]
+    ast : Optional[QQmlJS.AST.TildeExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4007,10 +4019,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15TildeExpression'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NotExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NotExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NotExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NotExpression *a0)'.
 
@@ -4019,7 +4031,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NotExpression]
+    ast : Optional[QQmlJS.AST.NotExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4028,10 +4040,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13NotExpressionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.BinaryExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.BinaryExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.BinaryExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(BinaryExpression *a0)'.
 
@@ -4040,7 +4052,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.BinaryExpression]
+    ast : Optional[QQmlJS.AST.BinaryExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4050,10 +4062,13 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16BinaryExpressio'
           'nE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ConditionalExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ConditionalExpression]) -> None:
+  def endVisit(
+      self,
+      ast: Optional[QQmlJS.AST.ConditionalExpression],
+  ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ConditionalExpression
     *a0)'.
@@ -4063,7 +4078,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ConditionalExpression]
+    ast : Optional[QQmlJS.AST.ConditionalExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4075,10 +4090,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_21ConditionalExpr'
           'essionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.CommaExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.CommaExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.CommaExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(CommaExpression *a0)'.
 
@@ -4087,7 +4102,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.CommaExpression]
+    ast : Optional[QQmlJS.AST.CommaExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4097,10 +4112,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15CommaExpression'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Block'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Block]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Block]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Block *a0)'.
 
@@ -4109,7 +4124,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Block]
+    ast : Optional[QQmlJS.AST.Block]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4117,10 +4132,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_5BlockE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_5BlockE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.StatementList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.StatementList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.StatementList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(StatementList *a0)'.
 
@@ -4129,7 +4144,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.StatementList]
+    ast : Optional[QQmlJS.AST.StatementList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4138,10 +4153,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13StatementListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.VariableStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.VariableStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.VariableStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(VariableStatement *a0)'.
 
@@ -4150,7 +4165,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.VariableStatement]
+    ast : Optional[QQmlJS.AST.VariableStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4161,12 +4176,12 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17VariableStateme'
           'ntE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.VariableDeclarationList'])
   def endVisit(
       self,
-      a0: Optional[QQmlJS.AST.VariableDeclarationList],
+      ast: Optional[QQmlJS.AST.VariableDeclarationList],
   ) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(VariableDeclarationList
@@ -4177,7 +4192,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.VariableDeclarationList]
+    ast : Optional[QQmlJS.AST.VariableDeclarationList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4189,10 +4204,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_23VariableDeclara'
           'tionListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.EmptyStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.EmptyStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.EmptyStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(EmptyStatement *a0)'.
 
@@ -4201,7 +4216,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.EmptyStatement]
+    ast : Optional[QQmlJS.AST.EmptyStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4210,10 +4225,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14EmptyStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ExpressionStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ExpressionStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ExpressionStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ExpressionStatement
     *a0)'.
@@ -4223,7 +4238,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ExpressionStatement]
+    ast : Optional[QQmlJS.AST.ExpressionStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4234,10 +4249,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19ExpressionState'
           'mentE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.IfStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.IfStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.IfStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(IfStatement *a0)'.
 
@@ -4246,7 +4261,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.IfStatement]
+    ast : Optional[QQmlJS.AST.IfStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4255,10 +4270,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_11IfStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.DoWhileStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.DoWhileStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.DoWhileStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(DoWhileStatement *a0)'.
 
@@ -4267,7 +4282,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.DoWhileStatement]
+    ast : Optional[QQmlJS.AST.DoWhileStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4277,10 +4292,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16DoWhileStatemen'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.WhileStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.WhileStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.WhileStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(WhileStatement *a0)'.
 
@@ -4289,7 +4304,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.WhileStatement]
+    ast : Optional[QQmlJS.AST.WhileStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4298,10 +4313,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14WhileStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ForStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ForStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ForStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ForStatement *a0)'.
 
@@ -4310,7 +4325,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ForStatement]
+    ast : Optional[QQmlJS.AST.ForStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4319,10 +4334,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12ForStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ForEachStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ForEachStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ForEachStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ForEachStatement *a0)'.
 
@@ -4331,7 +4346,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ForEachStatement]
+    ast : Optional[QQmlJS.AST.ForEachStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4341,10 +4356,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16ForEachStatemen'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ContinueStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ContinueStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ContinueStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ContinueStatement *a0)'.
 
@@ -4353,7 +4368,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ContinueStatement]
+    ast : Optional[QQmlJS.AST.ContinueStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4364,10 +4379,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17ContinueStateme'
           'ntE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.BreakStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.BreakStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.BreakStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(BreakStatement *a0)'.
 
@@ -4376,7 +4391,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.BreakStatement]
+    ast : Optional[QQmlJS.AST.BreakStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4385,10 +4400,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14BreakStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ReturnStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ReturnStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ReturnStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ReturnStatement *a0)'.
 
@@ -4397,7 +4412,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ReturnStatement]
+    ast : Optional[QQmlJS.AST.ReturnStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4407,10 +4422,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15ReturnStatement'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.YieldExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.YieldExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.YieldExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(YieldExpression *a0)'.
 
@@ -4419,7 +4434,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.YieldExpression]
+    ast : Optional[QQmlJS.AST.YieldExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4429,10 +4444,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15YieldExpression'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.WithStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.WithStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.WithStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(WithStatement *a0)'.
 
@@ -4441,7 +4456,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.WithStatement]
+    ast : Optional[QQmlJS.AST.WithStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4450,10 +4465,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13WithStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.SwitchStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.SwitchStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.SwitchStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(SwitchStatement *a0)'.
 
@@ -4462,7 +4477,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.SwitchStatement]
+    ast : Optional[QQmlJS.AST.SwitchStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4472,10 +4487,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15SwitchStatement'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.CaseBlock'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.CaseBlock]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.CaseBlock]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(CaseBlock *a0)'.
 
@@ -4484,7 +4499,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.CaseBlock]
+    ast : Optional[QQmlJS.AST.CaseBlock]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4492,10 +4507,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_9CaseBlockE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_9CaseBlockE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.CaseClauses'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.CaseClauses]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.CaseClauses]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(CaseClauses *a0)'.
 
@@ -4504,7 +4519,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.CaseClauses]
+    ast : Optional[QQmlJS.AST.CaseClauses]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4513,10 +4528,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_11CaseClausesE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.CaseClause'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.CaseClause]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.CaseClause]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(CaseClause *a0)'.
 
@@ -4525,7 +4540,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.CaseClause]
+    ast : Optional[QQmlJS.AST.CaseClause]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4533,10 +4548,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10CaseClauseE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10CaseClauseE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.DefaultClause'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.DefaultClause]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.DefaultClause]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(DefaultClause *a0)'.
 
@@ -4545,7 +4560,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.DefaultClause]
+    ast : Optional[QQmlJS.AST.DefaultClause]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4554,10 +4569,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_13DefaultClauseE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.LabelledStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.LabelledStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.LabelledStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(LabelledStatement *a0)'.
 
@@ -4566,7 +4581,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.LabelledStatement]
+    ast : Optional[QQmlJS.AST.LabelledStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4577,10 +4592,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17LabelledStateme'
           'ntE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ThrowStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ThrowStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ThrowStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ThrowStatement *a0)'.
 
@@ -4589,7 +4604,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ThrowStatement]
+    ast : Optional[QQmlJS.AST.ThrowStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4598,10 +4613,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14ThrowStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TryStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TryStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TryStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TryStatement *a0)'.
 
@@ -4610,7 +4625,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TryStatement]
+    ast : Optional[QQmlJS.AST.TryStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4619,10 +4634,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12TryStatementE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Catch'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Catch]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Catch]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Catch *a0)'.
 
@@ -4631,7 +4646,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Catch]
+    ast : Optional[QQmlJS.AST.Catch]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4639,10 +4654,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_5CatchE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_5CatchE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Finally'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Finally]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Finally]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Finally *a0)'.
 
@@ -4651,7 +4666,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Finally]
+    ast : Optional[QQmlJS.AST.Finally]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4659,10 +4674,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7FinallyE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7FinallyE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FunctionDeclaration'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FunctionDeclaration]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.FunctionDeclaration]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FunctionDeclaration
     *a0)'.
@@ -4672,7 +4687,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FunctionDeclaration]
+    ast : Optional[QQmlJS.AST.FunctionDeclaration]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4683,10 +4698,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19FunctionDeclara'
           'tionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FunctionExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FunctionExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.FunctionExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FunctionExpression *a0)'.
 
@@ -4695,7 +4710,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FunctionExpression]
+    ast : Optional[QQmlJS.AST.FunctionExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4706,10 +4721,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_18FunctionExpress'
           'ionE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FormalParameterList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FormalParameterList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.FormalParameterList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FormalParameterList
     *a0)'.
@@ -4719,7 +4734,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FormalParameterList]
+    ast : Optional[QQmlJS.AST.FormalParameterList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4730,10 +4745,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_19FormalParameter'
           'ListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ClassExpression'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ClassExpression]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ClassExpression]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ClassExpression *a0)'.
 
@@ -4742,7 +4757,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ClassExpression]
+    ast : Optional[QQmlJS.AST.ClassExpression]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4752,10 +4767,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15ClassExpression'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ClassDeclaration'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ClassDeclaration]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ClassDeclaration]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ClassDeclaration *a0)'.
 
@@ -4764,7 +4779,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ClassDeclaration]
+    ast : Optional[QQmlJS.AST.ClassDeclaration]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4774,10 +4789,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16ClassDeclaratio'
           'nE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ClassElementList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ClassElementList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ClassElementList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ClassElementList *a0)'.
 
@@ -4786,7 +4801,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ClassElementList]
+    ast : Optional[QQmlJS.AST.ClassElementList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4796,10 +4811,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_16ClassElementLis'
           'tE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Program'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Program]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Program]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Program *a0)'.
 
@@ -4808,7 +4823,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Program]
+    ast : Optional[QQmlJS.AST.Program]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4816,10 +4831,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7ProgramE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_7ProgramE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NameSpaceImport'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NameSpaceImport]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NameSpaceImport]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NameSpaceImport *a0)'.
 
@@ -4828,7 +4843,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NameSpaceImport]
+    ast : Optional[QQmlJS.AST.NameSpaceImport]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4838,10 +4853,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15NameSpaceImport'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ImportSpecifier'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ImportSpecifier]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ImportSpecifier]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ImportSpecifier *a0)'.
 
@@ -4850,7 +4865,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ImportSpecifier]
+    ast : Optional[QQmlJS.AST.ImportSpecifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4860,10 +4875,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15ImportSpecifier'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ImportsList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ImportsList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ImportsList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ImportsList *a0)'.
 
@@ -4872,7 +4887,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ImportsList]
+    ast : Optional[QQmlJS.AST.ImportsList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4881,10 +4896,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_11ImportsListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.NamedImports'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.NamedImports]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.NamedImports]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(NamedImports *a0)'.
 
@@ -4893,7 +4908,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.NamedImports]
+    ast : Optional[QQmlJS.AST.NamedImports]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4902,10 +4917,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12NamedImportsE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.FromClause'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.FromClause]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.FromClause]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(FromClause *a0)'.
 
@@ -4914,7 +4929,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.FromClause]
+    ast : Optional[QQmlJS.AST.FromClause]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4922,10 +4937,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10FromClauseE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_10FromClauseE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ImportClause'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ImportClause]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ImportClause]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ImportClause *a0)'.
 
@@ -4934,7 +4949,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ImportClause]
+    ast : Optional[QQmlJS.AST.ImportClause]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4943,10 +4958,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12ImportClauseE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ImportDeclaration'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ImportDeclaration]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ImportDeclaration]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ImportDeclaration *a0)'.
 
@@ -4955,7 +4970,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ImportDeclaration]
+    ast : Optional[QQmlJS.AST.ImportDeclaration]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4966,10 +4981,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17ImportDeclarati'
           'onE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ExportSpecifier'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ExportSpecifier]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ExportSpecifier]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ExportSpecifier *a0)'.
 
@@ -4978,7 +4993,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ExportSpecifier]
+    ast : Optional[QQmlJS.AST.ExportSpecifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -4988,10 +5003,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_15ExportSpecifier'
           'E')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ExportsList'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ExportsList]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ExportsList]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ExportsList *a0)'.
 
@@ -5000,7 +5015,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ExportsList]
+    ast : Optional[QQmlJS.AST.ExportsList]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5009,10 +5024,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_11ExportsListE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ExportClause'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ExportClause]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ExportClause]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ExportClause *a0)'.
 
@@ -5021,7 +5036,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ExportClause]
+    ast : Optional[QQmlJS.AST.ExportClause]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5030,10 +5045,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_12ExportClauseE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ExportDeclaration'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ExportDeclaration]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ExportDeclaration]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ExportDeclaration *a0)'.
 
@@ -5042,7 +5057,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ExportDeclaration]
+    ast : Optional[QQmlJS.AST.ExportDeclaration]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5053,10 +5068,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17ExportDeclarati'
           'onE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.ESModule'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.ESModule]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.ESModule]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(ESModule *a0)'.
 
@@ -5065,7 +5080,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.ESModule]
+    ast : Optional[QQmlJS.AST.ESModule]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5073,10 +5088,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8ESModuleE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_8ESModuleE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.DebuggerStatement'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.DebuggerStatement]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.DebuggerStatement]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(DebuggerStatement *a0)'.
 
@@ -5085,7 +5100,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.DebuggerStatement]
+    ast : Optional[QQmlJS.AST.DebuggerStatement]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5096,10 +5111,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_17DebuggerStateme'
           'ntE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.Type'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.Type]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.Type]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(Type *a0)'.
 
@@ -5108,7 +5123,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.Type]
+    ast : Optional[QQmlJS.AST.Type]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5116,10 +5131,10 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_4TypeE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_4TypeE'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @overload(WAIT['QQmlJS.AST.TypeAnnotation'])
-  def endVisit(self, a0: Optional[QQmlJS.AST.TypeAnnotation]) -> None:
+  def endVisit(self, ast: Optional[QQmlJS.AST.TypeAnnotation]) -> None:
     """
     Calls Qt's 'void QQmlJS::AST::Visitor::endVisit(TypeAnnotation *a0)'.
 
@@ -5128,7 +5143,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlJS.AST.TypeAnnotation]
+    ast : Optional[QQmlJS.AST.TypeAnnotation]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -5137,7 +5152,7 @@ class Visitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN6QQmlJS3AST7Visitor8endVisitEPNS0_14TypeAnnotationE')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ast))
 
   @staticmethod
   def postVisit(*__, **_) -> Never:

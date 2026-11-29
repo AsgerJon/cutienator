@@ -67,9 +67,9 @@ class PolarChartAxis(ChartAxisElement):
   - Qt's 'PolarChartAxis::~PolarChartAxis()': the destructor: Python never
     removes a C++ PolarChartAxis.
   - Qt's 'void PolarChartAxis::updateLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'void PolarChartAxis::createAxisLabels(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -455,9 +455,9 @@ class PolarChartAxis(ChartAxisElement):
   def createAxisLabels(*__, **_) -> Never:
     """
     Qt's 'void PolarChartAxis::createAxisLabels(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'PolarChartAxis.createAxisLabels' has no cute function yet. Qt's "
         "'void PolarChartAxis::createAxisLabels(const QList<qreal> "
-        "&layout)': takes a type Python has no way to hand over yet.")
+        "&layout)': names 'QList<qreal>', which has no cute class yet.")

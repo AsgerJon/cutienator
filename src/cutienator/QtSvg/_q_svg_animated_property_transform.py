@@ -49,8 +49,9 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   - Qt's 'QSvgAnimatedPropertyTransform::~QSvgAnimatedPropertyTransform()':
     the destructor: Python never removes a C++ QSvgAnimatedPropertyTransform.
   - Qt's 'void QSvgAnimatedPropertyTransform::appendComponents(const
-    QList<TransformComponent> &components)': takes a type Python has no way
-    to hand over yet.
+    QList<TransformComponent> &components)': names
+    'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which has no
+    cute class yet.
   - Qt's 'QList<TransformComponent>
     QSvgAnimatedPropertyTransform::components() const': gives a type Python
     has no way to take yet.
@@ -212,6 +213,13 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgAnimatedPropertyTransform'
 
+  #  What C++ makes a QSvgAnimatedPropertyTransform of, unasked, where a
+  #  QSvgAnimatedPropertyTransform is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSvgAnimatedPropertyTransform is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  A C++ QSvgAnimatedPropertyTransform Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
@@ -351,15 +359,17 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   def appendComponents(*__, **_) -> Never:
     """
     Qt's 'void QSvgAnimatedPropertyTransform::appendComponents(const
-    QList<TransformComponent> &components)': takes a type Python has no way
-    to hand over yet.
+    QList<TransformComponent> &components)': names
+    'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QSvgAnimatedPropertyTransform.appendComponents' has no cute "
         "function yet. Qt's 'void "
         "QSvgAnimatedPropertyTransform::appendComponents(const "
-        "QList<TransformComponent> &components)': takes a type Python has "
-        "no way to hand over yet.")
+        "QList<TransformComponent> &components)': names "
+        "'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def components(*__, **_) -> Never:

@@ -68,13 +68,15 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     removes its C++ QQmlMetaTypeData by it, and has no other use for it.
   - Qt's 'QQmlPropertyCache::ConstPtr
     QQmlMetaTypeData::propertyCacheForPotentialInlineComponentType(QMetaType
-    t, const QQmlMetaTypeData::CompositeTypes::const_iterator &iter)': takes
-    a type Python has no way to hand over yet.
+    t, const QQmlMetaTypeData::CompositeTypes::const_iterator &iter)': names
+    'QQmlMetaTypeData::CompositeTypes::const_iterator', which has no cute
+    class yet.
   - Qt's 'void QQmlMetaTypeData::setTypeRegistrationFailures(QStringList
     *failures)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QQmlMetaTypeData::clearCompositeType(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -331,8 +333,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     ------------------------------------------
 
     - Qt's 'QQmlMetaTypeData::VersionedUri::VersionedUri(const
-      std::unique_ptr<QQmlTypeModule> &module)': takes a type Python has no
-      way to hand over yet.
+      std::unique_ptr<QQmlTypeModule> &module)': names
+      'std::unique_ptr<QQmlTypeModule>', which has no cute class yet.
     - Qt's 'QQmlMetaTypeData::VersionedUri::~VersionedUri()': the destructor:
       Python removes its C++ QQmlMetaTypeData::VersionedUri by it, and has no
       other use for it.
@@ -948,29 +950,33 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   def clearCompositeType(*__, **_) -> Never:
     """
     Qt's 'void QQmlMetaTypeData::clearCompositeType(const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlMetaTypeData.clearCompositeType' has no cute function yet. "
         "Qt's 'void QQmlMetaTypeData::clearCompositeType(const "
-        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names "
+        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def propertyCacheForPotentialInlineComponentType(*__, **_) -> Never:
     """
     Qt's 'QQmlPropertyCache::ConstPtr
     QQmlMetaTypeData::propertyCacheForPotentialInlineComponentType(QMetaType
-    t, const QQmlMetaTypeData::CompositeTypes::const_iterator &iter)': takes
-    a type Python has no way to hand over yet.
+    t, const QQmlMetaTypeData::CompositeTypes::const_iterator &iter)': names
+    'QQmlMetaTypeData::CompositeTypes::const_iterator', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlMetaTypeData.propertyCacheForPotentialInlineComponentType' "
         "has no cute function yet. Qt's 'QQmlPropertyCache::ConstPtr "
         "QQmlMetaTypeData::propertyCacheForPotentialInlineComponentType(QMet"
         "aType t, const QQmlMetaTypeData::CompositeTypes::const_iterator "
-        "&iter)': takes a type Python has no way to hand over yet.")
+        "&iter)': names 'QQmlMetaTypeData::CompositeTypes::const_iterator', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setTypeRegistrationFailures(*__, **_) -> Never:

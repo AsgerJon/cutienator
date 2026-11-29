@@ -47,7 +47,7 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfo that has a ritual and that Python can call
-  so far, 17 names in all: 'hostName', 'setHostName', 'addresses',
+  so far, 18 names in all: 'swap', 'hostName', 'setHostName', 'addresses',
   'setAddresses', 'error', 'setError', 'errorString', 'setErrorString',
   'setLookupId', 'lookupId', 'lookupHost', 'abortHostLookup', 'fromName',
   'localHostName', 'localDomainName', 'clearCache', 'd_func'. It can be made
@@ -64,8 +64,6 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QHostInfo::~QHostInfo()': the destructor: Python removes its C++
     QHostInfo by it, and has no other use for it.
-  - Qt's 'void QHostInfo::swap(QHostInfo &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QHostInfoPrivate *QHostInfo::d_func() const': takes in Python
     what 'QHostInfoPrivate *QHostInfo::d_func()' takes.
   - Qt's 'int QHostInfo::lookupHostImpl(const QString &name, const QObject
@@ -89,8 +87,8 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   - A function giving a QHostInfo back gives a copy the ritual made for
     Python, in a new cute QHostInfo.
   - Each name of Qt's QHostInfo that has no cute function yet,
-    'lookupHostImpl', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'lookupHostImpl', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QHostInfo, each a class in here as in C++,
@@ -495,6 +493,25 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QHostInfo) -> None:
+    """
+    Calls Qt's 'void QHostInfo::swap(QHostInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QHostInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHostInfo::swap(QHostInfo &other)
+    self.uglySide.call(
+        'ritual_ZN9QHostInfo4swapERS_', self._addressOf(other),
+    )
+
   def d_func(self) -> Optional[QHostInfoPrivate]:
     """
     Calls Qt's 'QHostInfoPrivate *QHostInfo::d_func()'.
@@ -526,14 +543,3 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
         "*receiver, QtPrivate::QSlotObjectBase *slotObj, const char "
         "*member)': names 'QtPrivate::QSlotObjectBase', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHostInfo::swap(QHostInfo &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHostInfo.swap' has no cute function yet. Qt's 'void "
-        "QHostInfo::swap(QHostInfo &other)': takes a type Python has no way "
-        "to hand over yet.")

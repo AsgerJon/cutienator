@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -31,14 +32,11 @@ class QWhatsThisClickedEvent(QEvent):
 
   Every function of Qt's QWhatsThisClickedEvent that has a ritual and that
   Python can call so far, 2 names in all: 'clone', 'href'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
-    QWhatsThisClickedEvent &a0)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QWhatsThisClickedEvent &QWhatsThisClickedEvent::operator=(const
     QWhatsThisClickedEvent &other)': assignment: Python binds a name and has
     no operator for it.
@@ -143,6 +141,29 @@ class QWhatsThisClickedEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, href: QWhatsThisClickedEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
+    QWhatsThisClickedEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwhatsthisclickedevent.html#QWhatsThisClickedEvent
+
+    Parameters
+    ----------
+
+    href : QWhatsThisClickedEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
+    #      QWhatsThisClickedEvent &a0)
+    self._noteCreation(QWhatsThisClickedEvent, lambda: Rituals.call(
+        'ritual_ZN22QWhatsThisClickedEventC1ERKS_', self._addressOf(href),
+    ))
 
   @overload(str)
   def __init__(self, href: str) -> None:

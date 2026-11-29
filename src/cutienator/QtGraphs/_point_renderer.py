@@ -12,6 +12,7 @@ PointRenderer binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,15 +22,16 @@ from ..QtCore import Qt
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtGui import QEventPoint, QHoverEvent
-  from . import QAbstractSeries, QXYSeries
+  from . import AxisRenderer, QAbstractSeries, QXYSeries
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  AxisRenderer = WAIT['AxisRenderer']
   QAbstractSeries = WAIT['QtGraphs:QAbstractSeries']
   QEventPoint = WAIT['QEventPoint']
   QHoverEvent = WAIT['QHoverEvent']
@@ -52,11 +54,11 @@ class PointRenderer(QQuickItem):
   -----------
 
   Every function of Qt's PointRenderer that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'resetShapePathCount',
+  call so far, 16 names in all: 'metaObject', 'resetShapePathCount',
   'synchronizeData', 'updateSeries', 'seriesAboutToBeRemoved',
   'handleHoverMove', 'reverseRenderCoordinates', 'defaultSize',
-  'hidePointDelegates', 'onSingleTapped', 'onDoubleTapped',
-  'onPressedChanged', 'adjustPressedPointIndexForRemoval',
+  'calculateRenderCoordinates', 'hidePointDelegates', 'onSingleTapped',
+  'onDoubleTapped', 'onPressedChanged', 'adjustPressedPointIndexForRemoval',
   'adjustPressedPointIndexForInsertion', 'forgetPressedPoint'. None can be
   made from Python: one comes out of a function of another class that gives
   one back.
@@ -71,19 +73,15 @@ class PointRenderer(QQuickItem):
   - Qt's 'PointRenderer::~PointRenderer()': the destructor: Python never
     removes a C++ PointRenderer.
   - Qt's 'void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-    QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+    QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which has no
+    cute class yet.
   - Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() const': gives
     a type Python has no way to take yet.
   - Qt's 'void PointRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
   - Qt's 'SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)':
     names 'PointRenderer::PointGroup', which has no cute class yet.
-  - Qt's 'void PointRenderer::calculateRenderCoordinates(AxisRenderer
-    *axisRenderer, QAbstractSeries *series, qreal origX, qreal origY, qreal
-    *renderX, qreal *renderY)': takes a number to change where it is.
-  - Qt's 'void PointRenderer::reverseRenderCoordinates(AxisRenderer
-    *axisRenderer, QAbstractSeries *series, qreal renderX, qreal renderY,
-    qreal *origX, qreal *origY)': takes a number to change where it is.
   - Qt's 'void PointRenderer::destroyGroupMarkers(PointGroup *group,
     qsizetype keepCount)': names 'PointRenderer::PointGroup', which has no
     cute class yet.
@@ -110,11 +108,11 @@ class PointRenderer(QQuickItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's PointRenderer that has no cute function yet,
-    '__init__', 'afterPolish', 'afterUpdate', 'calculateRenderCoordinates',
-    'destroyGroupMarkers', 'getSeriesStyle', 'handlePolish', 'paintSnapshot',
-    'updateLegendData', 'updateLineSeries', 'updatePointDelegate',
-    'updateScatterSeries', 'updateSplineSeries', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'afterPolish', 'afterUpdate', 'destroyGroupMarkers',
+    'getSeriesStyle', 'handlePolish', 'paintSnapshot', 'updateLegendData',
+    'updateLineSeries', 'updatePointDelegate', 'updateScatterSeries',
+    'updateSplineSeries', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside PointRenderer, each a class in here as in
@@ -455,6 +453,61 @@ class PointRenderer(QQuickItem):
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
+  @overload(AxisRenderer, QAbstractSeries, float, float)
+  @overload(AxisRenderer, NoneType, float, float)
+  @overload(NoneType, QAbstractSeries, float, float)
+  @overload(NoneType, NoneType, float, float)
+  def reverseRenderCoordinates(
+      self,
+      axisRenderer: Optional[AxisRenderer],
+      series: Optional[QAbstractSeries],
+      renderX: float,
+      renderY: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void PointRenderer::reverseRenderCoordinates(AxisRenderer
+    *axisRenderer, QAbstractSeries *series, qreal renderX, qreal renderY,
+    qreal *origX, qreal *origY)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/pointrenderer.html#reverseRenderCoordinates
+
+    Parameters
+    ----------
+
+    axisRenderer : Optional[AxisRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    series : Optional[QAbstractSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderX : float
+      Passed on as it is.
+
+    renderY : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'origX' and 'origY', in that order.
+    """
+    #  void PointRenderer::reverseRenderCoordinates(AxisRenderer
+    #      *axisRenderer, QAbstractSeries *series, qreal renderX, qreal
+    #      renderY, qreal *origX, qreal *origY)
+    origX = ctypes.c_double()
+    origY = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN13PointRenderer24reverseRenderCoordinatesEP12AxisRenderer'
+        'P15QAbstractSeriesddPdS4_',
+        self._addressOf(axisRenderer), self._addressOf(series), renderX,
+        renderY, ctypes.addressof(origX), ctypes.addressof(origY),
+    )
+    return origX.value, origY.value
+
   @overload()
   @overload(QXYSeries)
   @overload(NoneType)
@@ -476,6 +529,61 @@ class PointRenderer(QQuickItem):
         'ritual_ZN13PointRenderer11defaultSizeEP9QXYSeries',
         self._addressOf(series),
     )
+
+  @overload(AxisRenderer, QAbstractSeries, float, float)
+  @overload(AxisRenderer, NoneType, float, float)
+  @overload(NoneType, QAbstractSeries, float, float)
+  @overload(NoneType, NoneType, float, float)
+  def calculateRenderCoordinates(
+      self,
+      axisRenderer: Optional[AxisRenderer],
+      series: Optional[QAbstractSeries],
+      origX: float,
+      origY: float,
+  ) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void PointRenderer::calculateRenderCoordinates(AxisRenderer
+    *axisRenderer, QAbstractSeries *series, qreal origX, qreal origY, qreal
+    *renderX, qreal *renderY)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/pointrenderer.html#calculateRenderCoordinates
+
+    Parameters
+    ----------
+
+    axisRenderer : Optional[AxisRenderer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    series : Optional[QAbstractSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    origX : float
+      Passed on as it is.
+
+    origY : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'renderX' and 'renderY', in that order.
+    """
+    #  void PointRenderer::calculateRenderCoordinates(AxisRenderer
+    #      *axisRenderer, QAbstractSeries *series, qreal origX, qreal origY,
+    #      qreal *renderX, qreal *renderY)
+    renderX = ctypes.c_double()
+    renderY = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZN13PointRenderer26calculateRenderCoordinatesEP12AxisRender'
+        'erP15QAbstractSeriesddPdS4_',
+        self._addressOf(axisRenderer), self._addressOf(series), origX, origY,
+        ctypes.addressof(renderX), ctypes.addressof(renderY),
+    )
+    return renderX.value, renderY.value
 
   @overload(QXYSeries)
   @overload(NoneType)
@@ -684,27 +792,14 @@ class PointRenderer(QQuickItem):
   def afterUpdate(*__, **_) -> Never:
     """
     Qt's 'void PointRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'PointRenderer.afterUpdate' has no cute function yet. Qt's 'void "
         "PointRenderer::afterUpdate(QList<QAbstractSeries *> "
-        "&cleanupSeries)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def calculateRenderCoordinates(*__, **_) -> Never:
-    """
-    Qt's 'void PointRenderer::calculateRenderCoordinates(AxisRenderer
-    *axisRenderer, QAbstractSeries *series, qreal origX, qreal origY, qreal
-    *renderX, qreal *renderY)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'PointRenderer.calculateRenderCoordinates' has no cute function "
-        "yet. Qt's 'void "
-        "PointRenderer::calculateRenderCoordinates(AxisRenderer "
-        "*axisRenderer, QAbstractSeries *series, qreal origX, qreal origY, "
-        "qreal *renderX, qreal *renderY)': takes a number to change where "
-        "it is.")
+        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def destroyGroupMarkers(*__, **_) -> Never:
@@ -749,16 +844,18 @@ class PointRenderer(QQuickItem):
   def paintSnapshot(*__, **_) -> Never:
     """
     - Qt's 'void PointRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-      QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+      QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which has no
+      cute class yet.
     - Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() const':
       gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'PointRenderer.paintSnapshot' has no cute function yet. Qt's 'void "
         "PointRenderer::paintSnapshot(const PaintSnapshot &snapshot, "
-        "QCanvasPainter *p)': takes a type Python has no way to hand over "
-        "yet. Qt's 'QList<PointPaintData> PointRenderer::paintSnapshot() "
-        "const': gives a type Python has no way to take yet.")
+        "QCanvasPainter *p)': names 'PointRenderer::PaintSnapshot', which "
+        "has no cute class yet. Qt's 'QList<PointPaintData> "
+        "PointRenderer::paintSnapshot() const': gives a type Python has no "
+        "way to take yet.")
 
   @staticmethod
   def updateLegendData(*__, **_) -> Never:

@@ -95,10 +95,10 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QQmlDelegateModelGroup>
     QQmlDelegateModel::groups()': gives a type Python has no way to take yet.
   - Qt's 'void QQmlDelegateModel::_q_itemsChanged(int index, int count, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, const
-    QModelIndex &a1, const QList<int> &a2)': takes a type Python has no way
-    to hand over yet.
+    QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -236,6 +236,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   __cast_rituals__ = {
       'QQmlParserStatus': 'ritual_cast_QQmlDelegateModel_QQmlParserStatus',
   }
+
+  #  What C++ makes a QQmlDelegateModel of, unasked, where a
+  #  QQmlDelegateModel is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQmlDelegateModel is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlContext',)
 
   #  A C++ QQmlDelegateModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -530,7 +536,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setModel(self, a0: QVariant) -> None:
+  def setModel(self, model: QVariant) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::setModel(const QVariant &a0)'.
 
@@ -539,19 +545,19 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QVariant
+    model : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQmlDelegateModel::setModel(const QVariant &a0)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel8setModelERK8QVariant',
-        self._valueOf(a0),
+        self._valueOf(model),
     )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::setDelegate(QQmlComponent *a0)'.
 
@@ -560,14 +566,14 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlDelegateModel::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(QVariant)
@@ -697,7 +703,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   @overload(NoneType, NoneType)
   def __init__(
       self,
-      a0: Optional[QQmlContext],
+      ctxt: Optional[QQmlContext],
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -711,7 +717,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QQmlContext]
+    ctxt : Optional[QQmlContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -722,7 +728,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     #  QQmlDelegateModel::QQmlDelegateModel(QQmlContext *a0, QObject *parent)
     self._noteCreation(QQmlDelegateModel, lambda: Rituals.call(
         'ritual_ZN17QQmlDelegateModelC1EP11QQmlContextP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+        self._addressOf(ctxt), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1059,7 +1065,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQmlDelegateModel::event(QEvent *a0)'.
 
@@ -1068,7 +1074,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1076,7 +1082,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     ritual = 'ritual_ZN17QQmlDelegateModel5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQmlDelegateModel5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   def filterGroupChanged(self) -> None:
     """
@@ -1227,7 +1233,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     )
 
   @overload(QModelIndex, int, int)
-  def _q_rowsInserted(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def _q_rowsInserted(
+      self,
+      parent: QModelIndex,
+      begin: int,
+      end: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_rowsInserted(const QModelIndex
     &a0, int a1, int a2)'.
@@ -1238,25 +1249,30 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    begin : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_rowsInserted(const QModelIndex &a0, int a1,
     #      int a2)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel15_q_rowsInsertedERK11QModelIndexii',
-        self._valueOf(a0), a1, a2,
+        self._valueOf(parent), begin, end,
     )
 
   @overload(QModelIndex, int, int)
-  def _q_columnsInserted(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def _q_columnsInserted(
+      self,
+      parent: QModelIndex,
+      begin: int,
+      end: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_columnsInserted(const QModelIndex
     &a0, int a1, int a2)'.
@@ -1267,25 +1283,30 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    begin : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_columnsInserted(const QModelIndex &a0, int
     #      a1, int a2)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel18_q_columnsInsertedERK11QModelIndexii',
-        self._valueOf(a0), a1, a2,
+        self._valueOf(parent), begin, end,
     )
 
   @overload(QModelIndex, int, int)
-  def _q_columnsRemoved(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def _q_columnsRemoved(
+      self,
+      parent: QModelIndex,
+      begin: int,
+      end: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_columnsRemoved(const QModelIndex
     &a0, int a1, int a2)'.
@@ -1296,31 +1317,31 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    begin : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_columnsRemoved(const QModelIndex &a0, int
     #      a1, int a2)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel17_q_columnsRemovedERK11QModelIndexii',
-        self._valueOf(a0), a1, a2,
+        self._valueOf(parent), begin, end,
     )
 
   @overload(QModelIndex, int, int, QModelIndex, int)
   def _q_columnsMoved(
       self,
-      a0: QModelIndex,
-      a1: int,
-      a2: int,
-      a3: QModelIndex,
-      a4: int,
+      parent: QModelIndex,
+      start: int,
+      end: int,
+      destination: QModelIndex,
+      column: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_columnsMoved(const QModelIndex
@@ -1332,21 +1353,21 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    start : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
 
-    a3 : QModelIndex
+    destination : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a4 : int
+    column : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_columnsMoved(const QModelIndex &a0, int a1,
@@ -1354,7 +1375,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel15_q_columnsMovedERK11QModelIndexiiS2_'
         'i',
-        self._valueOf(a0), a1, a2, self._valueOf(a3), a4,
+        self._valueOf(parent), start, end, self._valueOf(destination),
+        column,
     )
 
   @overload(QModelIndex, int, int)
@@ -1393,7 +1415,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     )
 
   @overload(QModelIndex, int, int)
-  def _q_rowsRemoved(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def _q_rowsRemoved(
+      self,
+      parent: QModelIndex,
+      begin: int,
+      end: int,
+  ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_rowsRemoved(const QModelIndex &a0,
     int a1, int a2)'.
@@ -1404,31 +1431,31 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    begin : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_rowsRemoved(const QModelIndex &a0, int a1,
     #      int a2)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel14_q_rowsRemovedERK11QModelIndexii',
-        self._valueOf(a0), a1, a2,
+        self._valueOf(parent), begin, end,
     )
 
   @overload(QModelIndex, int, int, QModelIndex, int)
   def _q_rowsMoved(
       self,
-      a0: QModelIndex,
-      a1: int,
-      a2: int,
-      a3: QModelIndex,
-      a4: int,
+      sourceParent: QModelIndex,
+      sourceStart: int,
+      sourceEnd: int,
+      destinationParent: QModelIndex,
+      destinationRow: int,
   ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_rowsMoved(const QModelIndex &a0,
@@ -1440,28 +1467,29 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    sourceParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    sourceStart : int
       Passed on as it is.
 
-    a2 : int
+    sourceEnd : int
       Passed on as it is.
 
-    a3 : QModelIndex
+    destinationParent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a4 : int
+    destinationRow : int
       Passed on as it is.
     """
     #  void QQmlDelegateModel::_q_rowsMoved(const QModelIndex &a0, int a1,
     #      int a2, const QModelIndex &a3, int a4)
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel12_q_rowsMovedERK11QModelIndexiiS2_i',
-        self._valueOf(a0), a1, a2, self._valueOf(a3), a4,
+        self._valueOf(sourceParent), sourceStart, sourceEnd,
+        self._valueOf(destinationParent), destinationRow,
     )
 
   @overload(
@@ -1469,8 +1497,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   )
   def _q_layoutChanged(
       self,
-      a0: QList[QPersistentModelIndex],
-      a1: QAbstractItemModel.LayoutChangeHint,
+      parents: QList[QPersistentModelIndex],
+      hint: QAbstractItemModel.LayoutChangeHint,
   ) -> None:
     """
     Calls Qt's 'void QQmlDelegateModel::_q_layoutChanged(const
@@ -1483,12 +1511,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QList[QPersistentModelIndex]
+    parents : QList[QPersistentModelIndex]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
 
-    a1 : QAbstractItemModel.LayoutChangeHint
+    hint : QAbstractItemModel.LayoutChangeHint
       Passed on as its number.
     """
     #  void QQmlDelegateModel::_q_layoutChanged(const
@@ -1497,7 +1525,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN17QQmlDelegateModel16_q_layoutChangedERK5QListI21QPersist'
         'entModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
-        self._valueOf(a0), a1.value,
+        self._valueOf(parents), hint.value,
     )
 
   def handleModelReset(self) -> None:
@@ -1514,26 +1542,26 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   def _q_dataChanged(*__, **_) -> Never:
     """
     Qt's 'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, const
-    QModelIndex &a1, const QList<int> &a2)': takes a type Python has no way
-    to hand over yet.
+    QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModel._q_dataChanged' has no cute function yet. Qt's "
         "'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, "
-        "const QModelIndex &a1, const QList<int> &a2)': takes a type Python "
-        "has no way to hand over yet.")
+        "const QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def _q_itemsChanged(*__, **_) -> Never:
     """
     Qt's 'void QQmlDelegateModel::_q_itemsChanged(int index, int count, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModel._q_itemsChanged' has no cute function yet. Qt's "
         "'void QQmlDelegateModel::_q_itemsChanged(int index, int count, "
-        "const QList<int> &roles)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QList<int> &roles)': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def applyDelegateChangeOnView(*__, **_) -> Never:

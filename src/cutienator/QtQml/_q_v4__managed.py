@@ -132,7 +132,7 @@ class Managed(QV4.Value):
 
   @staticmethod
   @overload(Type)
-  def typeToString(a0: Type) -> str:
+  def typeToString(t: Type) -> str:
     """
     Calls Qt's 'QString QV4::Managed::typeToString(Type a0)'.
 
@@ -141,7 +141,7 @@ class Managed(QV4.Value):
     Parameters
     ----------
 
-    a0 : Type
+    t : Type
       Passed on as its number.
 
     Returns
@@ -152,7 +152,7 @@ class Managed(QV4.Value):
     """
     #  QString QV4::Managed::typeToString(Type a0)
     return Rituals.call(
-        'ritual_ZN3QV47Managed12typeToStringENS0_4TypeE', a0.value,
+        'ritual_ZN3QV47Managed12typeToStringENS0_4TypeE', t.value,
     )
 
   @staticmethod

@@ -546,7 +546,7 @@ class StyleSheetEditorDialog(QDialog):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::StyleSheetEditorDialog::keyPressEvent(QKeyEvent
@@ -558,7 +558,7 @@ class StyleSheetEditorDialog(QDialog):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -571,7 +571,7 @@ class StyleSheetEditorDialog(QDialog):
       ritual = (
           'ritual_own_ZN18qdesigner_internal22StyleSheetEditorDialog13keyPr'
           'essEventEP9QKeyEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(str, str)
   def insertCssProperty(self, name: str, value: str) -> None:

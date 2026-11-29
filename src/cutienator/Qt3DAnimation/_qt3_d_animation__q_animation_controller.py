@@ -63,8 +63,8 @@ class QAnimationController(QObject):
     Qt3DAnimation::QAnimationController::animationGroupList()': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QAnimationController::setAnimationGroups(const
-    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': takes a type
-    Python has no way to hand over yet.
+    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names
+    'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class yet.
   - Qt's 'const QAnimationControllerPrivate
     *Qt3DAnimation::QAnimationController::d_func() const': takes in Python
     what 'QAnimationControllerPrivate
@@ -150,6 +150,13 @@ class QAnimationController(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QAnimationController'
+
+  #  What C++ makes a Qt3DAnimation::QAnimationController of, unasked, where
+  #  a Qt3DAnimation::QAnimationController is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DAnimation::QAnimationController is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -760,12 +767,13 @@ class QAnimationController(QObject):
   def setAnimationGroups(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QAnimationController::setAnimationGroups(const
-    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': takes a type
-    Python has no way to hand over yet.
+    QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names
+    'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QAnimationController.setAnimationGroups' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::QAnimationController::setAnimationGroups(const "
-        "QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)': names "
+        "'QList<Qt3DAnimation::QAnimationGroup *>', which has no cute class "
+        "yet.")

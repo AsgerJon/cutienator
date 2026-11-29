@@ -436,7 +436,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setR(self, a0: float) -> None:
+  def setR(self, r: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setR(qreal
     a0)'.
@@ -447,16 +447,16 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    r : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setR(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setREd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setREd', r,
     )
 
   @overload(float)
-  def setG(self, a0: float) -> None:
+  def setG(self, g: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setG(qreal
     a0)'.
@@ -467,16 +467,16 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    g : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setG(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setGEd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setGEd', g,
     )
 
   @overload(float)
-  def setB(self, a0: float) -> None:
+  def setB(self, b: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setB(qreal
     a0)'.
@@ -487,16 +487,16 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    b : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setB(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setBEd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setBEd', b,
     )
 
   @overload(float)
-  def setA(self, a0: float) -> None:
+  def setA(self, a: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setA(qreal
     a0)'.
@@ -507,16 +507,16 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    a : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setA(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setAEd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType4setAEd', a,
     )
 
   @overload(float)
-  def setHsvHue(self, a0: float) -> None:
+  def setHsvHue(self, hsvHue: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setHsvHue(qreal
     a0)'.
@@ -527,16 +527,17 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hsvHue : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHsvHue(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType9setHsvHueEd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType9setHsvHueEd',
+        hsvHue,
     )
 
   @overload(float)
-  def setHsvSaturation(self, a0: float) -> None:
+  def setHsvSaturation(self, hsvSaturation: float) -> None:
     """
     Calls Qt's 'void
     Qt3DCore::Quick::QQuick3DColorValueType::setHsvSaturation(qreal a0)'.
@@ -547,7 +548,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hsvSaturation : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHsvSaturation(qreal
@@ -555,11 +556,11 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType16setHsvSaturation'
         'Ed',
-        a0,
+        hsvSaturation,
     )
 
   @overload(float)
-  def setHsvValue(self, a0: float) -> None:
+  def setHsvValue(self, hsvValue: float) -> None:
     """
     Calls Qt's 'void
     Qt3DCore::Quick::QQuick3DColorValueType::setHsvValue(qreal a0)'.
@@ -570,17 +571,17 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hsvValue : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHsvValue(qreal a0)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType11setHsvValueEd',
-        a0,
+        hsvValue,
     )
 
   @overload(float)
-  def setHslHue(self, a0: float) -> None:
+  def setHslHue(self, hslHue: float) -> None:
     """
     Calls Qt's 'void Qt3DCore::Quick::QQuick3DColorValueType::setHslHue(qreal
     a0)'.
@@ -591,16 +592,17 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hslHue : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHslHue(qreal a0)
     self.uglySide.call(
-        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType9setHslHueEd', a0,
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType9setHslHueEd',
+        hslHue,
     )
 
   @overload(float)
-  def setHslSaturation(self, a0: float) -> None:
+  def setHslSaturation(self, hslSaturation: float) -> None:
     """
     Calls Qt's 'void
     Qt3DCore::Quick::QQuick3DColorValueType::setHslSaturation(qreal a0)'.
@@ -611,7 +613,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hslSaturation : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHslSaturation(qreal
@@ -619,11 +621,11 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType16setHslSaturation'
         'Ed',
-        a0,
+        hslSaturation,
     )
 
   @overload(float)
-  def setHslLightness(self, a0: float) -> None:
+  def setHslLightness(self, hslLightness: float) -> None:
     """
     Calls Qt's 'void
     Qt3DCore::Quick::QQuick3DColorValueType::setHslLightness(qreal a0)'.
@@ -634,7 +636,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    hslLightness : float
       Passed on as it is.
     """
     #  void Qt3DCore::Quick::QQuick3DColorValueType::setHslLightness(qreal
@@ -642,7 +644,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType15setHslLightnessE'
         'd',
-        a0,
+        hslLightness,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

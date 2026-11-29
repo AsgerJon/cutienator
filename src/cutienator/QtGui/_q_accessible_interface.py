@@ -404,7 +404,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(THIS)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, child: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int QAccessibleInterface::indexOfChild(const
     QAccessibleInterface *a0) const'.
@@ -415,7 +415,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    child : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -424,7 +424,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     return self._callAs(
         'QAccessibleInterface',
         'ritual_ZNK20QAccessibleInterface12indexOfChildEPKS_',
-        self._addressOf(a0, 'QAccessibleInterface'),
+        self._addressOf(child, 'QAccessibleInterface'),
     )
 
   @overload(QAccessible.Text)

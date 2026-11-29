@@ -75,7 +75,8 @@ class QQuickStackLayout(QQuickLayout):
     takes in Python what 'QQuickStackLayoutPrivate
     *QQuickStackLayout::d_func()' takes.
   - Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index)
-    const': gives a type Python has no way to take yet.
+    const': gives 'QQuickStackLayout::SizeHints', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -629,7 +630,7 @@ class QQuickStackLayout(QQuickLayout):
     self.uglySide.call(ritual)
 
   @overload(QSizeF)
-  def rearrange(self, a0: QSizeF) -> None:
+  def rearrange(self, newSize: QSizeF) -> None:
     """
     Calls Qt's 'void QQuickStackLayout::rearrange(const QSizeF &a0)'.
 
@@ -638,7 +639,7 @@ class QQuickStackLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : QSizeF
+    newSize : QSizeF
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
       own.
     """
@@ -646,7 +647,7 @@ class QQuickStackLayout(QQuickLayout):
     ritual = 'ritual_ZN17QQuickStackLayout9rearrangeERK6QSizeF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQuickStackLayout9rearrangeERK6QSizeF'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(newSize))
 
   @overload(QQuickItem)
   @overload(NoneType)
@@ -717,12 +718,14 @@ class QQuickStackLayout(QQuickLayout):
   def cachedItemSizeHints(*__, **_) -> Never:
     """
     Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index)
-    const': gives a type Python has no way to take yet.
+    const': gives 'QQuickStackLayout::SizeHints', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuickStackLayout.cachedItemSizeHints' has no cute function yet. "
         "Qt's 'SizeHints &QQuickStackLayout::cachedItemSizeHints(int index) "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QQuickStackLayout::SizeHints', which has no cute "
+        "class yet.")
 
   @staticmethod
   def childItemsChanged(*__, **_) -> Never:

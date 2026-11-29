@@ -45,7 +45,7 @@ class QShaderData(Qt3DCore.QComponent):
 
   Every function of Qt's Qt3DRender::QShaderData that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'tr', 'event',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QShaderData(Qt3DCore.QComponent):
   - Qt's 'PropertyReaderInterfacePtr
     Qt3DRender::QShaderData::propertyReader() const': gives a type Python has
     no way to take yet.
-  - Qt's 'Qt3DRender::QShaderData::QShaderData(QShaderDataPrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QShaderDataPrivate *Qt3DRender::QShaderData::d_func() const':
     takes in Python what 'QShaderDataPrivate
     *Qt3DRender::QShaderData::d_func()' takes.
@@ -224,6 +221,41 @@ class QShaderData(Qt3DCore.QComponent):
     self._noteCreation(QShaderData, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender11QShaderDataC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QShaderDataPrivate'])
+  @overload(WAIT['Qt3DRender.QShaderDataPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QShaderDataPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QShaderDataPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderData::QShaderData(QShaderDataPrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderdata.html#QShaderData
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QShaderDataPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QShaderData::QShaderData(QShaderDataPrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QShaderData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QShaderDataC1ERNS_18QShaderDataPrivateEPN8Q'
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

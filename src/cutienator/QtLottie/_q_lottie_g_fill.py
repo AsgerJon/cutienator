@@ -24,7 +24,7 @@ from ..QtCore import Qt
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QLottieBase
+  from . import QLottieBase, QLottieRenderer
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -32,6 +32,7 @@ else:
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
   QLottieBase = WAIT['QLottieBase']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,16 +52,14 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLottieGFill that has a ritual and that Python can
-  call so far, 4 names in all: 'clone', 'updateProperties', 'parse',
-  'fillRule'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'clone', 'updateProperties', 'render',
+  'parse', 'fillRule'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieGFill::~QLottieGFill()': the destructor: Python removes its
     C++ QLottieGFill by it, and has no other use for it.
-  - Qt's 'void QLottieGFill::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,8 +80,8 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
   - A function giving a QLottieGFill back gives a copy the ritual made for
     Python, in a new cute QLottieGFill.
   - Each name of Qt's QLottieGFill that has no cute function yet, 'opacity',
-    'render', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +95,12 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieGFill'
+
+  #  What C++ makes a QLottieGFill of, unasked, where a QLottieGFill is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieGFill is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieGFill Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -291,6 +296,26 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN12QLottieGFill16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieGFill::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiegfill.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieGFill::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK12QLottieGFill6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:
     """
@@ -330,14 +355,3 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def render(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieGFill::render(QLottieRenderer &renderer) const': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieGFill.render' has no cute function yet. Qt's 'void "
-        "QLottieGFill::render(QLottieRenderer &renderer) const': takes a "
-        "type Python has no way to hand over yet.")

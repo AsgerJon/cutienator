@@ -75,8 +75,8 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<quint32> QOpcUaNodeCreationAttributes::arrayDimensions()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QOpcUaNodeCreationAttributes::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': takes a type Python has no way to hand
-    over yet.
+    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -1189,12 +1189,12 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   def setArrayDimensions(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaNodeCreationAttributes::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': takes a type Python has no way to hand
-    over yet.
+    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaNodeCreationAttributes.setArrayDimensions' has no cute "
         "function yet. Qt's 'void "
         "QOpcUaNodeCreationAttributes::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': takes a type Python has no way "
-        "to hand over yet.")
+        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
+        "has no cute class yet.")

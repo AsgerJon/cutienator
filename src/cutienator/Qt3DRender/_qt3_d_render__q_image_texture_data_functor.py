@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,16 +38,9 @@ class QImageTextureDataFunctor(Qt3DRender.QTextureImageDataGenerator):
   -----------
 
   Every function of Qt's Qt3DRender::QImageTextureDataFunctor that has a
-  ritual and that Python can call so far, 4 names in all: 'status', 'id',
-  'url', 'isMirrored'. None can be made from Python: one comes out of a
+  ritual and that Python can call so far, 5 names in all: '__eq__', 'status',
+  'id', 'url', 'isMirrored'. None can be made from Python: one comes out of a
   function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool Qt3DRender::QImageTextureDataFunctor::operator==(const
-    QTextureImageDataGenerator &other) const': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
@@ -171,6 +166,39 @@ class QImageTextureDataFunctor(Qt3DRender.QTextureImageDataGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(Qt3DRender.QTextureImageDataGenerator)
+  def __eq__(self, other: Qt3DRender.QTextureImageDataGenerator) -> bool:
+    """
+    Calls Qt's 'bool Qt3DRender::QImageTextureDataFunctor::operator==(const
+    QTextureImageDataGenerator &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qimagetexturedatafunctor.html
+
+    Parameters
+    ----------
+
+    other : Qt3DRender.QTextureImageDataGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DRender::QImageTextureDataFunctor::operator==(const
+    #      QTextureImageDataGenerator &other) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DRender24QImageTextureDataFunctoreqERKNS_26QTexture'
+        'ImageDataGeneratorE',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

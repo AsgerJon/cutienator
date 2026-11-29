@@ -7,6 +7,7 @@ QQuick3DInstancing binding of the Qt C++
 #  QtQuick3D/qquick3dinstancing.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,9 +17,9 @@ from ..occult import Rituals
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QColor, QQuaternion, QVector3D, QVector4D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DInstancingPrivate
@@ -49,15 +50,16 @@ class QQuick3DInstancing(QQuick3DObject):
   -----------
 
   Every function of Qt's QQuick3DInstancing that has a ritual and that Python
-  can call so far, 30 names in all: 'metaObject', 'tr', 'd_func',
-  'instanceCountOverride', 'hasTransparency', 'depthSortingEnabled',
-  'shadowBoundsMinimum', 'shadowBoundsMaximum', 'instancePosition',
-  'instanceScale', 'instanceRotation', 'instanceColor', 'instanceCustomData',
-  'setInstanceCountOverride', 'setHasTransparency', 'setDepthSortingEnabled',
-  'setShadowBoundsMinimum', 'setShadowBoundsMaximum', 'instanceTableChanged',
-  'instanceNodeDirty', 'instanceCountOverrideChanged',
-  'hasTransparencyChanged', 'depthSortingEnabledChanged',
-  'shadowBoundsMinimumChanged', 'shadowBoundsMaximumChanged', 'markDirty',
+  can call so far, 32 names in all: 'metaObject', 'tr', 'd_func',
+  'instanceBuffer', 'instanceCountOverride', 'hasTransparency',
+  'depthSortingEnabled', 'shadowBoundsMinimum', 'shadowBoundsMaximum',
+  'instancePosition', 'instanceScale', 'instanceRotation', 'instanceColor',
+  'instanceCustomData', 'setInstanceCountOverride', 'setHasTransparency',
+  'setDepthSortingEnabled', 'setShadowBoundsMinimum',
+  'setShadowBoundsMaximum', 'instanceTableChanged', 'instanceNodeDirty',
+  'instanceCountOverrideChanged', 'hasTransparencyChanged',
+  'depthSortingEnabledChanged', 'shadowBoundsMinimumChanged',
+  'shadowBoundsMaximumChanged', 'getInstanceBuffer', 'markDirty',
   'calculateTableEntry', 'calculateTableEntryFromQuaternion',
   'updateSpatialNode', 'getInstanceEntry'. None can be made from Python: one
   comes out of a function of another class that gives one back.
@@ -76,10 +78,6 @@ class QQuick3DInstancing(QQuick3DObject):
     own inner workings.
   - Qt's 'QQuick3DInstancing::~QQuick3DInstancing()': the destructor: Python
     never removes a C++ QQuick3DInstancing.
-  - Qt's 'QByteArray QQuick3DInstancing::instanceBuffer(int *instanceCount)':
-    takes a number to change where it is.
-  - Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -103,8 +101,8 @@ class QQuick3DInstancing(QQuick3DObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DInstancing that has no cute function yet,
-    '__init__', 'getInstanceBuffer', 'instanceBuffer', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QQuick3DInstancing, each a class in here as
@@ -796,6 +794,31 @@ class QQuick3DInstancing(QQuick3DObject):
     from . import QQuick3DInstancingPrivate
     return QQuick3DInstancingPrivate._cuteAt(address)
 
+  def instanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray QQuick3DInstancing::instanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancing.html#instanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray QQuick3DInstancing::instanceBuffer(int *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN18QQuick3DInstancing14instanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
+
   @overload(int)
   def instancePosition(self, index: int) -> QVector3D:
     """
@@ -1013,6 +1036,31 @@ class QQuick3DInstancing(QQuick3DObject):
         'ritual_ZN18QQuick3DInstancing26shadowBoundsMaximumChangedEv',
     )
 
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancing.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray QQuick3DInstancing::getInstanceBuffer(int *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN18QQuick3DInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
+
   def markDirty(self) -> None:
     """
     Calls Qt's 'void QQuick3DInstancing::markDirty()'.
@@ -1091,25 +1139,3 @@ class QQuick3DInstancing(QQuick3DObject):
         'ritual_ZN18QQuick3DInstancing16getInstanceEntryEi', index,
     )
     return QQuick3DInstancing.InstanceTableEntry._cuteAt(address)
-
-  @staticmethod
-  def getInstanceBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstancing.getInstanceBuffer' has no cute function yet. "
-        "Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int "
-        "*instanceCount)': takes a number to change where it is.")
-
-  @staticmethod
-  def instanceBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QQuick3DInstancing::instanceBuffer(int *instanceCount)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuick3DInstancing.instanceBuffer' has no cute function yet. Qt's "
-        "'QByteArray QQuick3DInstancing::instanceBuffer(int "
-        "*instanceCount)': takes a number to change where it is.")

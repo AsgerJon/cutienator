@@ -382,7 +382,7 @@ class QQuickPropertyChanges(QQuickStateOperation):
 
   @overload(QObject)
   @overload(NoneType)
-  def setObject(self, a0: Optional[QObject]) -> None:
+  def setObject(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuickPropertyChanges::setObject(QObject *a0)'.
 
@@ -392,18 +392,18 @@ class QQuickPropertyChanges(QQuickStateOperation):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPropertyChanges::setObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN21QQuickPropertyChanges9setObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )
 
   @overload(bool)
-  def setRestoreEntryValues(self, a0: bool) -> None:
+  def setRestoreEntryValues(self, v: bool) -> None:
     """
     Calls Qt's 'void QQuickPropertyChanges::setRestoreEntryValues(bool a0)'.
 
@@ -413,16 +413,16 @@ class QQuickPropertyChanges(QQuickStateOperation):
     Parameters
     ----------
 
-    a0 : bool
+    v : bool
       Passed on as it is.
     """
     #  void QQuickPropertyChanges::setRestoreEntryValues(bool a0)
     self.uglySide.call(
-        'ritual_ZN21QQuickPropertyChanges21setRestoreEntryValuesEb', a0,
+        'ritual_ZN21QQuickPropertyChanges21setRestoreEntryValuesEb', v,
     )
 
   @overload(bool)
-  def setIsExplicit(self, a0: bool) -> None:
+  def setIsExplicit(self, e: bool) -> None:
     """
     Calls Qt's 'void QQuickPropertyChanges::setIsExplicit(bool a0)'.
 
@@ -432,12 +432,12 @@ class QQuickPropertyChanges(QQuickStateOperation):
     Parameters
     ----------
 
-    a0 : bool
+    e : bool
       Passed on as it is.
     """
     #  void QQuickPropertyChanges::setIsExplicit(bool a0)
     self.uglySide.call(
-        'ritual_ZN21QQuickPropertyChanges13setIsExplicitEb', a0,
+        'ritual_ZN21QQuickPropertyChanges13setIsExplicitEb', e,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

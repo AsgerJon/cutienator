@@ -25,11 +25,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QVariant
+  from ..QtGui import QPainterPath
+  from . import QQuickPathData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
+  QQuickPathData = WAIT['QQuickPathData']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,9 +53,9 @@ class QQuickPathPolyline(QQuickCurve):
   -----------
 
   Every function of Qt's QQuickPathPolyline that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'path', 'setPath',
-  'start', 'pathChanged', 'startChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'path', 'setPath',
+  'start', 'addToPath', 'pathChanged', 'startChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +64,6 @@ class QQuickPathPolyline(QQuickCurve):
     own inner workings.
   - Qt's 'int QQuickPathPolyline::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickPathPolyline::addToPath(QPainterPath &path, const
-    QQuickPathData &data)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -138,6 +140,12 @@ class QQuickPathPolyline(QQuickCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathPolyline'
+
+  #  What C++ makes a QQuickPathPolyline of, unasked, where a
+  #  QQuickPathPolyline is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPathPolyline is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -307,6 +315,33 @@ class QQuickPathPolyline(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainterPath, QQuickPathData)
+  def addToPath(self, path: QPainterPath, data: QQuickPathData) -> None:
+    """
+    Calls Qt's 'void QQuickPathPolyline::addToPath(QPainterPath &path, const
+    QQuickPathData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpathpolyline.html#addToPath
+
+    Parameters
+    ----------
+
+    path : QPainterPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QQuickPathData
+      Passed on as a value: Qt reads the C++ QQuickPathData, which stays
+      Python's own.
+    """
+    #  void QQuickPathPolyline::addToPath(QPainterPath &path, const
+    #      QQuickPathData &data)
+    self.uglySide.call(
+        'ritual_ZN18QQuickPathPolyline9addToPathER12QPainterPathRK14QQuickP'
+        'athData',
+        self._addressOf(path), self._valueOf(data),
+    )
 
   def pathChanged(self) -> None:
     """

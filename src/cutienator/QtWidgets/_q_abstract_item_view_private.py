@@ -12,6 +12,7 @@ QAbstractItemViewPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..QtCore import QItemSelectionModel, QList
 from . import QAbstractItemView, QAbstractScrollAreaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QModelIndex, QPersistentModelIndex, QPoint
   from ..QtCore import QRect
@@ -62,17 +63,17 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QAbstractItemViewPrivate that has a ritual and that
-  Python can call so far, 71 names in all: 'q_func', 'init', 'rowsRemoved',
+  Python can call so far, 72 names in all: 'q_func', 'init', 'rowsRemoved',
   'rowsInserted', 'columnsAboutToBeRemoved', 'columnsRemoved',
   'columnsInserted', 'modelDestroyed', 'layoutChanged', 'rowsMoved',
   'columnsMoved', 'intersectedRect', 'headerDataChanged',
   'scrollerStateChanged', 'fetchMore', 'shouldEdit', 'shouldForwardEvent',
   'shouldAutoScroll', 'doDelayedItemsLayout', 'interruptDelayedItemsLayout',
-  'updateGeometry', 'startAutoScroll', 'stopAutoScroll', 'droppingOnItself',
-  'editor', 'sendDelegateEvent', 'openEditor', 'updateEditorData',
-  'selectAllInEditor', 'multiSelectionCommand', 'extendedSelectionCommand',
-  'contiguousSelectionCommand', 'selectAll', 'setHoverIndex',
-  'checkMouseMove', 'selectionBehaviorFlags', 'canDrop',
+  'updateGeometry', 'startAutoScroll', 'stopAutoScroll', 'dropOn',
+  'droppingOnItself', 'editor', 'sendDelegateEvent', 'openEditor',
+  'updateEditorData', 'selectAllInEditor', 'multiSelectionCommand',
+  'extendedSelectionCommand', 'contiguousSelectionCommand', 'selectAll',
+  'setHoverIndex', 'checkMouseMove', 'selectionBehaviorFlags', 'canDrop',
   'paintDropIndicator', 'draggablePaintPairs', 'adjustViewOptionsForIndex',
   'releaseEditor', 'executePostedLayout', 'setDirtyRegion',
   'scrollDirtyRegion', 'scrollContentsBy', 'updateDirtyRegion',
@@ -94,16 +95,14 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     *QAbstractItemViewPrivate::q_func()' takes.
   - Qt's 'QAbstractItemViewPrivate::~QAbstractItemViewPrivate()': the
     destructor: Python never removes a C++ QAbstractItemViewPrivate.
-  - Qt's 'bool QAbstractItemViewPrivate::dropOn(QDropEvent *event, int *row,
-    int *col, QModelIndex *index)': takes a number to change where it is.
   - Qt's 'QAbstractItemView::DropIndicatorPosition
     QAbstractItemViewPrivate::position(const QPoint &pos, const QRect &rect,
     const QModelIndex &idx) const': gives the enum
     'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
     here.
   - Qt's 'void QAbstractItemViewPrivate::updateItemAccessibility(const
-    QModelIndex &index, const QList<int> &roles)': takes a type Python has no
-    way to hand over yet.
+    QModelIndex &index, const QList<int> &roles)': names 'QList<int>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -125,7 +124,7 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   - Python never removes the C++ QAbstractItemViewPrivate.
   - Each name of Qt's QAbstractItemViewPrivate that has no cute function yet,
     '__init__', 'connectDelegate', 'delegateSizeHintChanged',
-    'disconnectAll', 'disconnectDelegate', 'dropOn', 'position',
+    'disconnectAll', 'disconnectDelegate', 'position',
     'updateItemAccessibility', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -1718,6 +1717,51 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     )
 
   @overload(QDropEvent, QModelIndex)
+  @overload(QDropEvent, NoneType)
+  @overload(NoneType, QModelIndex)
+  @overload(NoneType, NoneType)
+  def dropOn(
+      self,
+      event: Optional[QDropEvent],
+      index: Optional[QModelIndex],
+  ) -> Tuple[bool, int, int]:
+    """
+    Calls Qt's 'bool QAbstractItemViewPrivate::dropOn(QDropEvent *event, int
+    *row, int *col, QModelIndex *index)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemviewprivate.html#dropOn
+
+    Parameters
+    ----------
+
+    event : Optional[QDropEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    index : Optional[QModelIndex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int, int]
+      What Qt gave back. Then what Qt left in 'row' and 'col'.
+    """
+    #  bool QAbstractItemViewPrivate::dropOn(QDropEvent *event, int *row, int
+    #      *col, QModelIndex *index)
+    row = ctypes.c_int()
+    col = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN24QAbstractItemViewPrivate6dropOnEP10QDropEventPiS2_P11QM'
+        'odelIndex',
+        self._addressOf(event), ctypes.addressof(row), ctypes.addressof(col),
+        self._addressOf(index),
+    )
+    return given, row.value, col.value
+
+  @overload(QDropEvent, QModelIndex)
   @overload(NoneType, QModelIndex)
   def droppingOnItself(
       self,
@@ -1997,8 +2041,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   @overload(NoneType, QModelIndex)
   def adjustViewOptionsForIndex(
       self,
-      a0: Optional[QStyleOptionViewItem],
-      a1: QModelIndex,
+      option: Optional[QStyleOptionViewItem],
+      current: QModelIndex,
   ) -> None:
     """
     Calls Qt's 'void
@@ -2011,11 +2055,11 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QStyleOptionViewItem]
+    option : Optional[QStyleOptionViewItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QModelIndex
+    current : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -2028,7 +2072,9 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
       ritual = (
           'ritual_own_ZNK24QAbstractItemViewPrivate25adjustViewOptionsForIn'
           'dexEP20QStyleOptionViewItemRK11QModelIndex')
-    self.uglySide.call(ritual, self._addressOf(a0), self._valueOf(a1))
+    self.uglySide.call(
+        ritual, self._addressOf(option), self._valueOf(current),
+    )
 
   @overload(QWidget)
   @overload(NoneType)
@@ -2327,18 +2373,6 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         "and has no code for that could be taken.")
 
   @staticmethod
-  def dropOn(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractItemViewPrivate::dropOn(QDropEvent *event, int *row,
-    int *col, QModelIndex *index)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemViewPrivate.dropOn' has no cute function yet. Qt's "
-        "'bool QAbstractItemViewPrivate::dropOn(QDropEvent *event, int "
-        "*row, int *col, QModelIndex *index)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def position(*__, **_) -> Never:
     """
     Qt's 'QAbstractItemView::DropIndicatorPosition
@@ -2359,12 +2393,12 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   def updateItemAccessibility(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemViewPrivate::updateItemAccessibility(const
-    QModelIndex &index, const QList<int> &roles)': takes a type Python has no
-    way to hand over yet.
+    QModelIndex &index, const QList<int> &roles)': names 'QList<int>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemViewPrivate.updateItemAccessibility' has no cute "
         "function yet. Qt's 'void "
         "QAbstractItemViewPrivate::updateItemAccessibility(const "
-        "QModelIndex &index, const QList<int> &roles)': takes a type Python "
-        "has no way to hand over yet.")
+        "QModelIndex &index, const QList<int> &roles)': names 'QList<int>', "
+        "which has no cute class yet.")

@@ -41,8 +41,8 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QQmlDirScripts QQmlImportInstance::getVersionedScripts(const
-    QQmlDirScripts &qmldirscripts, QTypeRevision version)': takes a type
-    Python has no way to hand over yet.
+    QQmlDirScripts &qmldirscripts, QTypeRevision version)': names
+    'QQmlDirScripts', which has no cute class yet.
   - Qt's 'QQmlImportInstance::~QQmlImportInstance()': the destructor: Python
     removes its C++ QQmlImportInstance by it, and has no other use for it.
 
@@ -151,14 +151,14 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
   def getVersionedScripts(*__, **_) -> Never:
     """
     Qt's 'QQmlDirScripts QQmlImportInstance::getVersionedScripts(const
-    QQmlDirScripts &qmldirscripts, QTypeRevision version)': takes a type
-    Python has no way to hand over yet.
+    QQmlDirScripts &qmldirscripts, QTypeRevision version)': names
+    'QQmlDirScripts', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlImportInstance.getVersionedScripts' has no cute function yet. "
         "Qt's 'QQmlDirScripts QQmlImportInstance::getVersionedScripts(const "
-        "QQmlDirScripts &qmldirscripts, QTypeRevision version)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlDirScripts &qmldirscripts, QTypeRevision version)': names "
+        "'QQmlDirScripts', which has no cute class yet.")
 
   @staticmethod
   def resolveType(*__, **_) -> Never:

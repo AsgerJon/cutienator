@@ -55,10 +55,11 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QShaderBaker::~QShaderBaker()': the destructor: Python never
     removes a C++ QShaderBaker.
   - Qt's 'void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
-    &v)': takes a type Python has no way to hand over yet.
+    &v)': names 'QList<QShaderBaker::GeneratedShader>', which has no cute
+    class yet.
   - Qt's 'void QShaderBaker::setGeneratedShaderVariants(const
-    QList<QShader::Variant> &v)': takes a type Python has no way to hand over
-    yet.
+    QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -526,23 +527,25 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
   def setGeneratedShaderVariants(*__, **_) -> Never:
     """
     Qt's 'void QShaderBaker::setGeneratedShaderVariants(const
-    QList<QShader::Variant> &v)': takes a type Python has no way to hand over
-    yet.
+    QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QShaderBaker.setGeneratedShaderVariants' has no cute function "
         "yet. Qt's 'void QShaderBaker::setGeneratedShaderVariants(const "
-        "QList<QShader::Variant> &v)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setGeneratedShaders(*__, **_) -> Never:
     """
     Qt's 'void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
-    &v)': takes a type Python has no way to hand over yet.
+    &v)': names 'QList<QShaderBaker::GeneratedShader>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QShaderBaker.setGeneratedShaders' has no cute function yet. Qt's "
         "'void QShaderBaker::setGeneratedShaders(const "
-        "QList<GeneratedShader> &v)': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<GeneratedShader> &v)': names "
+        "'QList<QShaderBaker::GeneratedShader>', which has no cute class "
+        "yet.")

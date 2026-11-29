@@ -64,10 +64,10 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   - Qt's 'QMatrix3x3 Qt3DExtras::QTextureMaterial::textureTransform() const':
     gives a type Python has no way to take yet.
   - Qt's 'void Qt3DExtras::QTextureMaterial::setTextureTransform(const
-    QMatrix3x3 &matrix)': takes a type Python has no way to hand over yet.
+    QMatrix3x3 &matrix)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'void Qt3DExtras::QTextureMaterial::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': takes a type Python has no way to hand
-    over yet.
+    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
+    class yet.
   - Qt's 'const QTextureMaterialPrivate
     *Qt3DExtras::QTextureMaterial::d_func() const': takes in Python what
     'QTextureMaterialPrivate *Qt3DExtras::QTextureMaterial::d_func()' takes.
@@ -488,13 +488,13 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   def setTextureTransform(*__, **_) -> Never:
     """
     Qt's 'void Qt3DExtras::QTextureMaterial::setTextureTransform(const
-    QMatrix3x3 &matrix)': takes a type Python has no way to hand over yet.
+    QMatrix3x3 &matrix)': names 'QMatrix3x3', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QTextureMaterial.setTextureTransform' has no cute "
         "function yet. Qt's 'void "
         "Qt3DExtras::QTextureMaterial::setTextureTransform(const QMatrix3x3 "
-        "&matrix)': takes a type Python has no way to hand over yet.")
+        "&matrix)': names 'QMatrix3x3', which has no cute class yet.")
 
   @staticmethod
   def textureTransform(*__, **_) -> Never:
@@ -512,12 +512,12 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   def textureTransformChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DExtras::QTextureMaterial::textureTransformChanged(const
-    QMatrix3x3 &textureTransform)': takes a type Python has no way to hand
-    over yet.
+    QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DExtras.QTextureMaterial.textureTransformChanged' has no cute "
         "function yet. Qt's 'void "
         "Qt3DExtras::QTextureMaterial::textureTransformChanged(const "
-        "QMatrix3x3 &textureTransform)': takes a type Python has no way to "
-        "hand over yet.")
+        "QMatrix3x3 &textureTransform)': names 'QMatrix3x3', which has no "
+        "cute class yet.")

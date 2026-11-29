@@ -12,6 +12,7 @@ QQuickPathViewPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..cute import CuteNum, WAIT
 from . import QQuickItemPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QRectF
+  from ..QtCore import QPointF, QRectF
   from ..QtGui import QInputEvent, QMouseEvent
   from . import QQuickGeometryChange, QQuickItem, QQuickPathView
   from . import QQuickPathViewAttached
@@ -33,6 +34,7 @@ else:
   #  see 'WAIT'.
   QInputEvent = WAIT['QInputEvent']
   QMouseEvent = WAIT['QMouseEvent']
+  QPointF = WAIT['QPointF']
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
   QQuickItem = WAIT['QQuickItem']
   QRectF = WAIT['QRectF']
@@ -57,11 +59,11 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   -----------
 
   Every function of Qt's QQuickPathViewPrivate that has a ritual and that
-  Python can call so far, 20 names in all: 'q_func', 'init',
+  Python can call so far, 21 names in all: 'q_func', 'init',
   'itemGeometryChanged', 'itemDestroyed', 'scheduleLayout', 'getItem',
   'attached', 'updateMappedRange', 'positionOfIndex', 'isInBound',
   'createHighlight', 'isValid', 'handleMousePressEvent', 'calcCurrentIndex',
-  'fixOffset', 'setOffset', 'setAdjustedOffset', 'snapToIndex',
+  'fixOffset', 'setOffset', 'setAdjustedOffset', 'snapToIndex', 'pointNear',
   'computeCurrentTime', 'setDragging'. None can be made from Python: one
   comes out of a function of another class that gives one back.
 
@@ -72,8 +74,6 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     in Python what 'QQuickPathView *QQuickPathViewPrivate::q_func()' takes.
   - Qt's 'void QQuickPathViewPrivate::fixOffsetCallback(void *a0)': names
     'void', which has no cute class yet.
-  - Qt's 'QPointF QQuickPathViewPrivate::pointNear(const QPointF &point,
-    qreal *nearPercent) const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -96,10 +96,10 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   - Each name of Qt's QQuickPathViewPrivate that has no cute function yet,
     '__init__', 'addVelocitySample', 'attachedType', 'calcVelocity', 'clear',
     'createCurrentItem', 'fixOffsetCallback', 'handleMouseMoveEvent',
-    'handleMouseReleaseEvent', 'pointNear', 'regenerate',
-    'releaseCurrentItem', 'releaseItem', 'setHighlightPosition',
-    'updateCurrent', 'updateHighlight', 'updateItem', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'handleMouseReleaseEvent', 'regenerate', 'releaseCurrentItem',
+    'releaseItem', 'setHighlightPosition', 'updateCurrent',
+    'updateHighlight', 'updateItem', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickPathViewPrivate, each a class in here
@@ -234,6 +234,40 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     """
     #  bool QQuickPathViewPrivate::isValid() const
     return self.uglySide.call('ritual_ZNK21QQuickPathViewPrivate7isValidEv')
+
+  @overload(QPointF)
+  def pointNear(self, point: QPointF) -> Tuple[QPointF, float]:
+    """
+    Calls Qt's 'QPointF QQuickPathViewPrivate::pointNear(const QPointF
+    &point, qreal *nearPercent) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpathviewprivate.html#pointNear
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[QPointF, float]
+      A new cute QPointF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'nearPercent'.
+    """
+    #  QPointF QQuickPathViewPrivate::pointNear(const QPointF &point, qreal
+    #      *nearPercent) const
+    nearPercent = ctypes.c_double()
+    address = self.uglySide.call(
+        'ritual_ZNK21QQuickPathViewPrivate9pointNearERK7QPointFPd',
+        self._valueOf(point, 'QPointF'), ctypes.addressof(nearPercent),
+    )
+    from ..QtCore import QPointF
+    given = QPointF._cuteOwning(address)
+    return given, nearPercent.value
 
   @overload(QInputEvent)
   @overload(NoneType)
@@ -757,17 +791,6 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
         "'lcPathView'.")
-
-  @staticmethod
-  def pointNear(*__, **_) -> Never:
-    """
-    Qt's 'QPointF QQuickPathViewPrivate::pointNear(const QPointF &point,
-    qreal *nearPercent) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickPathViewPrivate.pointNear' has no cute function yet. Qt's "
-        "'QPointF QQuickPathViewPrivate::pointNear(const QPointF &point, "
-        "qreal *nearPercent) const': takes a number to change where it is.")
 
   @staticmethod
   def regenerate(*__, **_) -> Never:

@@ -12,6 +12,7 @@ QtCbor::ByteData binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
@@ -112,7 +113,7 @@ class ByteData(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QtCbor::ByteData::byte() const
     chars = self.uglySide.call('ritual_ZNK6QtCbor8ByteData4byteEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def utf16(self) -> Optional[QChar]:
     """

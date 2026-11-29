@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -50,11 +51,11 @@ class Shader(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Shader that has a ritual and
-  that Python can call so far, 14 names in all: 'cleanup', 'setShaderCode',
+  that Python can call so far, 15 names in all: 'cleanup', 'setShaderCode',
   'syncFromFrontEnd', 'log', 'status', 'setFormat', 'format', 'isDirty',
   'unsetDirty', 'requiresFrontendSync', 'unsetRequiresFrontendSync',
-  'setLog', 'setStatus', 'requestCacheRebuild'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'setLog', 'setStatus', 'initializeFromReference', 'requestCacheRebuild'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +63,8 @@ class Shader(Qt3DRender.Render.BackendNode):
   - Qt's 'Qt3DRender::Render::Shader::~Shader()': the destructor: Python
     never removes a C++ Qt3DRender::Render::Shader.
   - Qt's 'const std::vector<QByteArray>
-    &Qt3DRender::Render::Shader::shaderCode() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'void Qt3DRender::Render::Shader::initializeFromReference(const
-    Shader &other)': takes a type Python has no way to hand over yet.
+    &Qt3DRender::Render::Shader::shaderCode() const': gives
+    'std::vector<QByteArray>', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,8 +78,8 @@ class Shader(Qt3DRender.Render.BackendNode):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::Shader.
   - Each name of Qt's Qt3DRender::Render::Shader that has no cute function
-    yet, 'initializeFromReference', 'shaderCode', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'shaderCode', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,6 +408,30 @@ class Shader(Qt3DRender.Render.BackendNode):
         'ritual_ZN10Qt3DRender6Render6Shader25unsetRequiresFrontendSyncEv',
     )
 
+  @overload(THIS)
+  def initializeFromReference(self, other: Shader) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::Shader::initializeFromReference(const Shader
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-shader.html
+
+    Parameters
+    ----------
+
+    other : Shader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Qt3DRender::Render::Shader::initializeFromReference(const Shader
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render6Shader23initializeFromReferenceERKS1_',
+        self._addressOf(other),
+    )
+
   def requestCacheRebuild(self) -> None:
     """
     Calls Qt's 'void Qt3DRender::Render::Shader::requestCacheRebuild()'.
@@ -422,26 +445,14 @@ class Shader(Qt3DRender.Render.BackendNode):
     )
 
   @staticmethod
-  def initializeFromReference(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Render::Shader::initializeFromReference(const
-    Shader &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Shader.initializeFromReference' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::Shader::initializeFromReference(const Shader "
-        "&other)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def shaderCode(*__, **_) -> Never:
     """
     Qt's 'const std::vector<QByteArray>
-    &Qt3DRender::Render::Shader::shaderCode() const': gives a type Python has
-    no way to take yet.
+    &Qt3DRender::Render::Shader::shaderCode() const': gives
+    'std::vector<QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Shader.shaderCode' has no cute function yet. "
         "Qt's 'const std::vector<QByteArray> "
-        "&Qt3DRender::Render::Shader::shaderCode() const': gives a type "
-        "Python has no way to take yet.")
+        "&Qt3DRender::Render::Shader::shaderCode() const': gives "
+        "'std::vector<QByteArray>', which has no cute class yet.")

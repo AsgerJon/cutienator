@@ -35,7 +35,7 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaFormat that has a ritual and that Python can
-  call so far, 17 names in all: 'fileFormat', 'setFileFormat',
+  call so far, 18 names in all: 'swap', 'fileFormat', 'setFileFormat',
   'setVideoCodec', 'videoCodec', 'setAudioCodec', 'audioCodec',
   'isSupported', 'mimeType', 'fileFormatName', 'audioCodecName',
   'videoCodecName', 'fileFormatDescription', 'audioCodecDescription',
@@ -53,8 +53,6 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QMediaFormat &QMediaFormat::operator=(QMediaFormat &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMediaFormat::swap(QMediaFormat &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QList<FileFormat> QMediaFormat::supportedFileFormats(ConversionMode
     m)': gives a type Python has no way to take yet.
   - Qt's 'QList<VideoCodec> QMediaFormat::supportedVideoCodecs(ConversionMode
@@ -81,8 +79,8 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QMediaFormat.
   - Each name of Qt's QMediaFormat that has no cute function yet,
     'supportedAudioCodecs', 'supportedFileFormats', 'supportedVideoCodecs',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QMediaFormat, each a class in here as in C++,
@@ -347,6 +345,12 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMediaFormat'
+
+  #  What C++ makes a QMediaFormat of, unasked, where a QMediaFormat is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMediaFormat is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMediaFormat.FileFormat',)
 
   #  Qt's '~QMediaFormat()'. Naming it makes this a value class: Python owns
   #  every C++ QMediaFormat behind a cute one, and removes it by this ritual.
@@ -651,6 +655,25 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QMediaFormat) -> None:
+    """
+    Calls Qt's 'void QMediaFormat::swap(QMediaFormat &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediaformat.html#swap
+
+    Parameters
+    ----------
+
+    other : QMediaFormat
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMediaFormat::swap(QMediaFormat &other)
+    self.uglySide.call(
+        'ritual_ZN12QMediaFormat4swapERS_', self._addressOf(other),
+    )
+
   @overload(ResolveFlags)
   def resolveForEncoding(self, flags: ResolveFlags) -> None:
     """
@@ -706,14 +729,3 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
         "'QList<VideoCodec> "
         "QMediaFormat::supportedVideoCodecs(ConversionMode m)': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QMediaFormat::swap(QMediaFormat &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMediaFormat.swap' has no cute function yet. Qt's 'void "
-        "QMediaFormat::swap(QMediaFormat &other)': takes a type Python has "
-        "no way to hand over yet.")

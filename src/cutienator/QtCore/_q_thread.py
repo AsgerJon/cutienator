@@ -28,6 +28,7 @@ else:
   QAbstractEventDispatcher = WAIT['QAbstractEventDispatcher']
   QDeadlineTimer = WAIT['QDeadlineTimer']
   QEvent = WAIT['QEvent']
+  QThreadPrivate = WAIT['QThreadPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,7 +54,7 @@ class QThread(QObject):
   'setEventDispatcher', 'event', 'loopLevel', 'isCurrentThread',
   'setServiceLevel', 'serviceLevel', 'start', 'terminate', 'exit', 'quit',
   'wait', 'sleep', 'msleep', 'usleep', 'started', 'finished', 'run', 'exec',
-  'setTerminationEnabled', 'd_func'. It can be made from Python, in 1 way;
+  'setTerminationEnabled', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -69,8 +70,6 @@ class QThread(QObject):
     QThread.
   - Qt's 'void QThread::sleep(std::chrono::nanoseconds nsec)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QThread::QThread(QThreadPrivate &dd, QObject *parent)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QThreadPrivate *QThread::d_func() const': takes in Python
     what 'QThreadPrivate *QThread::d_func()' takes.
   - Qt's 'QThread *QThread::createThreadImpl(std::future<void> &&future)':
@@ -242,7 +241,7 @@ class QThread(QObject):
 
   @staticmethod
   @overload(int)
-  def msleep(a0: int) -> None:
+  def msleep(msecs: int) -> None:
     """
     Calls Qt's 'void QThread::msleep(unsigned long a0)'.
 
@@ -251,15 +250,15 @@ class QThread(QObject):
     Parameters
     ----------
 
-    a0 : int
+    msecs : int
       Passed on as it is.
     """
     #  void QThread::msleep(unsigned long a0)
-    Rituals.call('ritual_ZN7QThread6msleepEm', a0)
+    Rituals.call('ritual_ZN7QThread6msleepEm', msecs)
 
   @staticmethod
   @overload(int)
-  def usleep(a0: int) -> None:
+  def usleep(usecs: int) -> None:
     """
     Calls Qt's 'void QThread::usleep(unsigned long a0)'.
 
@@ -268,11 +267,11 @@ class QThread(QObject):
     Parameters
     ----------
 
-    a0 : int
+    usecs : int
       Passed on as it is.
     """
     #  void QThread::usleep(unsigned long a0)
-    Rituals.call('ritual_ZN7QThread6usleepEm', a0)
+    Rituals.call('ritual_ZN7QThread6usleepEm', usecs)
 
   @staticmethod
   @overload()
@@ -299,6 +298,12 @@ class QThread(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QThread'
+
+  #  What C++ makes a QThread of, unasked, where a QThread is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QThread is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QThreadPrivate',)
 
   #  A C++ QThread Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -577,6 +582,37 @@ class QThread(QObject):
         'ritual_ZN7QThreadC1EP7QObject', self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QThreadPrivate)
+  @overload(QThreadPrivate, QObject)
+  @overload(QThreadPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QThreadPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QThread::QThread(QThreadPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthread.html#QThread
+
+    Parameters
+    ----------
+
+    dd : QThreadPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QThread::QThread(QThreadPrivate &dd, QObject *parent)
+    self._noteCreation(QThread, lambda: Rituals.call(
+        'ritual_ZN7QThreadC1ER14QThreadPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,7 +665,7 @@ class QThread(QObject):
 
   @overload()
   @overload(Priority)
-  def start(self, a0: Priority = Priority.InheritPriority) -> None:
+  def start(self, priority: Priority = Priority.InheritPriority) -> None:
     """
     Calls Qt's 'void QThread::start(Priority a0)'.
 
@@ -638,12 +674,14 @@ class QThread(QObject):
     Parameters
     ----------
 
-    a0 : Priority
+    priority : Priority
       Passed on as its number. May be left out, as in Qt: it is then
       Priority.InheritPriority.
     """
     #  void QThread::start(Priority a0)
-    self.uglySide.call('ritual_ZN7QThread5startENS_8PriorityE', a0.value)
+    self.uglySide.call(
+        'ritual_ZN7QThread5startENS_8PriorityE', priority.value,
+    )
 
   def terminate(self) -> None:
     """

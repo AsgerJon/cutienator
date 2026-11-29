@@ -154,6 +154,12 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_TimeoutTransition_QQmlParserStatus',
   }
 
+  #  What C++ makes a TimeoutTransition of, unasked, where a
+  #  TimeoutTransition is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  TimeoutTransition is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QState',)
+
   #  A C++ TimeoutTransition Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

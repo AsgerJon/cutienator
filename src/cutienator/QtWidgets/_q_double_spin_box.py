@@ -7,16 +7,18 @@ QDoubleSpinBox binding of the Qt C++
 #  QtWidgets/qspinbox.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtGui import QValidator
 from . import QAbstractSpinBox, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
 
@@ -37,12 +39,13 @@ class QDoubleSpinBox(QAbstractSpinBox):
   -----------
 
   Every function of Qt's QDoubleSpinBox that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'value', 'prefix',
+  call so far, 26 names in all: 'metaObject', 'tr', 'value', 'prefix',
   'setPrefix', 'suffix', 'setSuffix', 'cleanText', 'singleStep',
   'setSingleStep', 'minimum', 'setMinimum', 'maximum', 'setMaximum',
   'setRange', 'stepType', 'setStepType', 'decimals', 'setDecimals',
-  'valueFromText', 'textFromValue', 'setValue', 'valueChanged',
-  'textChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'validate', 'valueFromText', 'textFromValue', 'fixup', 'setValue',
+  'valueChanged', 'textChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +56,6 @@ class QDoubleSpinBox(QAbstractSpinBox):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDoubleSpinBox::~QDoubleSpinBox()': the destructor: Python never
     removes a C++ QDoubleSpinBox.
-  - Qt's 'QValidator::State QDoubleSpinBox::validate(QString &input, int
-    &pos) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QDoubleSpinBox::fixup(QString &str) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDoubleSpinBoxPrivate *QDoubleSpinBox::d_func()': gives
     'QDoubleSpinBoxPrivate', which has no cute class yet.
   - Qt's 'const QDoubleSpinBoxPrivate *QDoubleSpinBox::d_func() const': gives
@@ -302,6 +301,47 @@ class QDoubleSpinBox(QAbstractSpinBox):
     """
     #  int QDoubleSpinBox::decimals() const
     return self.uglySide.call('ritual_ZNK14QDoubleSpinBox8decimalsEv')
+
+  @overload(str, int)
+  def validate(
+      self,
+      input: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QDoubleSpinBox::validate(QString &input,
+    int &pos) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublespinbox.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'input' and 'pos'.
+    """
+    #  QValidator::State QDoubleSpinBox::validate(QString &input, int &pos)
+    #      const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK14QDoubleSpinBox8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
 
   @overload(str)
   def valueFromText(self, text: str) -> float:
@@ -561,6 +601,31 @@ class QDoubleSpinBox(QAbstractSpinBox):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def fixup(self, str: str) -> str:
+    """
+    Calls Qt's 'void QDoubleSpinBox::fixup(QString &str) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdoublespinbox.html#fixup
+
+    Parameters
+    ----------
+
+    str : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'str', in that order.
+    """
+    #  void QDoubleSpinBox::fixup(QString &str) const
+    str = Rituals.holdText(str)
+    self.uglySide.call('ritual_ZNK14QDoubleSpinBox5fixupER7QString', str)
+    return Rituals.releaseText(str)
+
   @overload(float)
   def valueChanged(self, a0: float) -> None:
     """
@@ -578,7 +643,7 @@ class QDoubleSpinBox(QAbstractSpinBox):
     self.uglySide.call('ritual_ZN14QDoubleSpinBox12valueChangedEd', a0)
 
   @overload(str)
-  def textChanged(self, a0: str) -> None:
+  def textChanged(self, text: str) -> None:
     """
     Calls Qt's 'void QDoubleSpinBox::textChanged(const QString &a0)'.
 
@@ -587,10 +652,10 @@ class QDoubleSpinBox(QAbstractSpinBox):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDoubleSpinBox::textChanged(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN14QDoubleSpinBox11textChangedERK7QString', a0,
+        'ritual_ZN14QDoubleSpinBox11textChangedERK7QString', text,
     )

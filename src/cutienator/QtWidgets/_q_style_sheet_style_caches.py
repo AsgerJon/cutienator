@@ -163,7 +163,7 @@ class QStyleSheetStyleCaches(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  def objectDestroyed(self, a0: Optional[QObject]) -> None:
+  def objectDestroyed(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QStyleSheetStyleCaches::objectDestroyed(QObject *a0)'.
 
@@ -173,19 +173,19 @@ class QStyleSheetStyleCaches(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QStyleSheetStyleCaches::objectDestroyed(QObject *a0)
     self.uglySide.call(
         'ritual_ZN22QStyleSheetStyleCaches15objectDestroyedEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )
 
   @overload(QObject)
   @overload(NoneType)
-  def styleDestroyed(self, a0: Optional[QObject]) -> None:
+  def styleDestroyed(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QStyleSheetStyleCaches::styleDestroyed(QObject *a0)'.
 
@@ -195,12 +195,12 @@ class QStyleSheetStyleCaches(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QStyleSheetStyleCaches::styleDestroyed(QObject *a0)
     self.uglySide.call(
         'ritual_ZN22QStyleSheetStyleCaches14styleDestroyedEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )

@@ -167,7 +167,7 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickKeyNavigationAttached]:
     """
     Calls Qt's 'QQuickKeyNavigationAttached
@@ -179,7 +179,7 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -195,7 +195,7 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     address = Rituals.call(
         'ritual_ZN27QQuickKeyNavigationAttached21qmlAttachedPropertiesEP7QO'
         'bject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     return QQuickKeyNavigationAttached._cuteAt(address)
 
@@ -215,6 +215,13 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
       'QQuickItemKeyFilter':
           'ritual_cast_QQuickKeyNavigationAttached_QQuickItemKeyFilter',
   }
+
+  #  What C++ makes a QQuickKeyNavigationAttached of, unasked, where a
+  #  QQuickKeyNavigationAttached is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickKeyNavigationAttached is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  Fallback Variables
 
@@ -401,7 +408,7 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setLeft(self, a0: Optional[QQuickItem]) -> None:
+  def setLeft(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setLeft(QQuickItem *a0)'.
 
@@ -411,19 +418,19 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setLeft(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached7setLeftEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setRight(self, a0: Optional[QQuickItem]) -> None:
+  def setRight(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setRight(QQuickItem *a0)'.
 
@@ -433,19 +440,19 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setRight(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached8setRightEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setUp(self, a0: Optional[QQuickItem]) -> None:
+  def setUp(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setUp(QQuickItem *a0)'.
 
@@ -455,19 +462,19 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setUp(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached5setUpEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setDown(self, a0: Optional[QQuickItem]) -> None:
+  def setDown(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setDown(QQuickItem *a0)'.
 
@@ -477,19 +484,19 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setDown(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached7setDownEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setTab(self, a0: Optional[QQuickItem]) -> None:
+  def setTab(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setTab(QQuickItem *a0)'.
 
@@ -499,19 +506,19 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setTab(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached6setTabEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def setBacktab(self, a0: Optional[QQuickItem]) -> None:
+  def setBacktab(self, i: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setBacktab(QQuickItem
     *a0)'.
@@ -522,18 +529,18 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyNavigationAttached::setBacktab(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached10setBacktabEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(i),
     )
 
   @overload(Priority)
-  def setPriority(self, a0: Priority) -> None:
+  def setPriority(self, order: Priority) -> None:
     """
     Calls Qt's 'void QQuickKeyNavigationAttached::setPriority(Priority a0)'.
 
@@ -543,13 +550,13 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Priority
+    order : Priority
       Passed on as its number.
     """
     #  void QQuickKeyNavigationAttached::setPriority(Priority a0)
     self.uglySide.call(
         'ritual_ZN27QQuickKeyNavigationAttached11setPriorityENS_8PriorityE',
-        a0.value,
+        order.value,
     )
 
   @overload(QQuickItem, str)
@@ -611,7 +618,7 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
   @overload()
   @overload(QObject)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QObject] = None) -> None:
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
     Notes what was given, for Qt's
     'QQuickKeyNavigationAttached::QQuickKeyNavigationAttached(QObject *a0)',
@@ -623,14 +630,14 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
     #  QQuickKeyNavigationAttached::QQuickKeyNavigationAttached(QObject *a0)
     self._noteCreation(QQuickKeyNavigationAttached, lambda: Rituals.call(
         'ritual_ZN27QQuickKeyNavigationAttachedC1EP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

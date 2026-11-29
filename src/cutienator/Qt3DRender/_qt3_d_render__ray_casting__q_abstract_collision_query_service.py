@@ -27,6 +27,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QVector3D
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +55,10 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
 
   Every function of Qt's
   Qt3DRender::RayCasting::QAbstractCollisionQueryService that has a ritual
-  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'query', 'fetchResult', 'd_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'query', 'fetchResult', 'setResultHandle', 'addEntityHit', 'd_func'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +73,6 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
   - Qt's 'QList<QCollisionQueryResult>
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResults()
     const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::setResultHandle(
-    QCollisionQueryResult &result, const QQueryHandle &handle)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::addEntityHit(
-    QCollisionQueryResult &result, Qt3DCore::QNodeId entity, const Vector3D
-    &intersection, float distance, const Vector3D &uvw)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QAbstractCollisionQueryServicePrivate
     *Qt3DRender::RayCasting::QAbstractCollisionQueryService::d_func() const':
     takes in Python what 'QAbstractCollisionQueryServicePrivate
@@ -105,9 +103,8 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DRender::RayCasting::QAbstractCollisionQueryService
-    that has no cute function yet, '__init__', 'addEntityHit',
-    'fetchAllResults', 'setResultHandle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    that has no cute function yet, '__init__', 'fetchAllResults', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside
@@ -279,6 +276,39 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['Qt3DRender.RayCasting.QCollisionQueryResult'], int)
+  def setResultHandle(
+      self,
+      result: Qt3DRender.RayCasting.QCollisionQueryResult,
+      handle: int,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService::setResultHandle(
+    QCollisionQueryResult &result, const QQueryHandle &handle)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
+
+    Parameters
+    ----------
+
+    result : Qt3DRender.RayCasting.QCollisionQueryResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    handle : int
+      Passed on as it is.
+    """
+    #  void Qt3DRender::RayCasting::QAbstractCollisionQueryService::
+    #      setResultHandle(QCollisionQueryResult &result, const QQueryHandle
+    #      &handle)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService1'
+        '5setResultHandleERNS0_21QCollisionQueryResultERKi',
+        self._addressOf(result), handle,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,6 +491,61 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     )
     return Qt3DRender.RayCasting.QCollisionQueryResult._cuteOwning(address)
 
+  @overload(
+      WAIT['Qt3DRender.RayCasting.QCollisionQueryResult'],
+      WAIT['Qt3DCore.QNodeId'], QVector3D, float, QVector3D,
+  )
+  def addEntityHit(
+      self,
+      result: Qt3DRender.RayCasting.QCollisionQueryResult,
+      entity: Qt3DCore.QNodeId,
+      intersection: QVector3D,
+      distance: float,
+      uvw: QVector3D,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService::addEntityHit(
+    QCollisionQueryResult &result, Qt3DCore::QNodeId entity, const Vector3D
+    &intersection, float distance, const Vector3D &uvw)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
+
+    Parameters
+    ----------
+
+    result : Qt3DRender.RayCasting.QCollisionQueryResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    entity : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    intersection : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    distance : float
+      Passed on as it is.
+
+    uvw : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+    """
+    #  void Qt3DRender::RayCasting::QAbstractCollisionQueryService::
+    #      addEntityHit(QCollisionQueryResult &result, Qt3DCore::QNodeId
+    #      entity, const Vector3D &intersection, float distance, const
+    #      Vector3D &uvw)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService1'
+        '2addEntityHitERNS0_21QCollisionQueryResultEN8Qt3DCore7QNodeIdERK9Q'
+        'Vector3DfS8_',
+        self._addressOf(result), self._valueOf(entity),
+        self._valueOf(intersection), distance, self._valueOf(uvw),
+    )
+
   def d_func(
       self,
   ) -> Optional[Qt3DRender.RayCasting.QAbstractCollisionQueryServicePrivate]:
@@ -487,23 +572,6 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     return Qt3DRender.RayCasting.QAbstractCollisionQueryServicePrivate._cuteAt(address)
 
   @staticmethod
-  def addEntityHit(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::addEntityHit(
-    QCollisionQueryResult &result, Qt3DCore::QNodeId entity, const Vector3D
-    &intersection, float distance, const Vector3D &uvw)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QAbstractCollisionQueryService.addEntityHit'"
-        " has no cute function yet. Qt's 'void "
-        "Qt3DRender::RayCasting::QAbstractCollisionQueryService::addEntityHi"
-        "t(QCollisionQueryResult &result, Qt3DCore::QNodeId entity, const "
-        "Vector3D &intersection, float distance, const Vector3D &uvw)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def fetchAllResults(*__, **_) -> Never:
     """
     Qt's 'QList<QCollisionQueryResult>
@@ -515,18 +583,3 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
         "ts' has no cute function yet. Qt's 'QList<QCollisionQueryResult> "
         "Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllRes"
         "ults() const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setResultHandle(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DRender::RayCasting::QAbstractCollisionQueryService::setResultHandle(
-    QCollisionQueryResult &result, const QQueryHandle &handle)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QAbstractCollisionQueryService.setResultHand"
-        "le' has no cute function yet. Qt's 'void "
-        "Qt3DRender::RayCasting::QAbstractCollisionQueryService::setResultHa"
-        "ndle(QCollisionQueryResult &result, const QQueryHandle &handle)': "
-        "takes a type Python has no way to hand over yet.")

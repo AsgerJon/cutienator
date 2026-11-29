@@ -12,8 +12,28 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QDebug
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtCore import QByteArray, QChar, QLatin1String
+  from ..QtCore import QTextStreamManipulator, QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QChar = WAIT['QChar']
+  QLatin1String = WAIT['QLatin1String']
+  QTextStreamManipulator = WAIT['QTextStreamManipulator']
+  QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlInfo(QDebug):
@@ -31,58 +51,41 @@ class QQmlInfo(QDebug):
   What exists
   -----------
 
-  No function of Qt's QQmlInfo yet. It can be made from Python, in 1 way; see
-  '__init__'.
+  Every function of Qt's QQmlInfo that has a ritual and that Python can call
+  so far, 1 name in all: '__lshift__'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlInfo::~QQmlInfo()': the destructor: Python removes its C++
     QQmlInfo by it, and has no other use for it.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QChar t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(bool t)': gives a type Python has no
-    way to take yet.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(char t)': takes a single letter as C
     has it.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(short t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned short t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(int t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned int t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(long t)': gives a type Python has no
-    way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned long t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(qint64 t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(quint64 t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(float t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)': gives a type Python has
-    no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const char *t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QString &t)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QStringView t)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QLatin1String &t)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QByteArray &t)': gives a type
-    Python has no way to take yet.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned short t)': takes in Python
+    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(int t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned int t)': takes in Python
+    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(long t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(unsigned long t)': takes in Python
+    what 'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(qint64 t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(quint64 t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(short t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(double t)': takes in Python what
+    'QQmlInfo &QQmlInfo::operator<<(float t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QString &t)': takes in Python
+    what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
+  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QStringView t)': takes in Python
+    what 'QQmlInfo &QQmlInfo::operator<<(const char *t)' takes.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(const void *t)': names 'void', which
     has no cute class yet.
   - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamFunction f)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamManipulator m)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QQmlInfo &QQmlInfo::operator<<(const QUrl &t)': gives a type Python
-    has no way to take yet.
   - Qt's 'QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)': names 'QQmlInfoPrivate',
     which has no cute class yet.
 
@@ -138,6 +141,247 @@ class QQmlInfo(QDebug):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QChar)
+  def __lshift__(self, t: QChar) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(QChar t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(QChar t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsE5QChar', self._valueOf(t),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload(bool)
+  def __lshift__(self, t: bool) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(bool t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(bool t)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsEb', t)
+    return QQmlInfo._cuteAt(address)
+
+  @overload(int)
+  def __lshift__(self, t: int) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(short t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(short t)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsEs', t)
+    return QQmlInfo._cuteAt(address)
+
+  @overload(float)
+  def __lshift__(self, t: float) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(float t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(float t)
+    address = self.uglySide.call('ritual_ZN8QQmlInfolsEf', t)
+    return QQmlInfo._cuteAt(address)
+
+  @overload(str)
+  @overload(NoneType)
+  def __lshift__(self, t: Optional[str]) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const char *t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(const char *t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsEPKc', self._bytesOf(t),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload(QLatin1String)
+  def __lshift__(self, t: QLatin1String) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const QLatin1String &t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(const QLatin1String &t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsERK13QLatin1String', self._valueOf(t),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload(QByteArray)
+  def __lshift__(self, t: QByteArray) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const QByteArray &t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(const QByteArray &t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsERK10QByteArray', self._valueOf(t),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload(QTextStreamManipulator)
+  def __lshift__(self, m: QTextStreamManipulator) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(QTextStreamManipulator m)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    m : QTextStreamManipulator
+      Passed on as a value: Qt reads the C++ QTextStreamManipulator, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(QTextStreamManipulator m)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsE22QTextStreamManipulator', self._valueOf(m),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload(QUrl)
+  def __lshift__(self, t: QUrl) -> Optional[QQmlInfo]:
+    """
+    Calls Qt's 'QQmlInfo &QQmlInfo::operator<<(const QUrl &t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    t : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    Returns
+    -------
+
+    Optional[QQmlInfo]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QQmlInfo &QQmlInfo::operator<<(const QUrl &t)
+    address = self.uglySide.call(
+        'ritual_ZN8QQmlInfolsERK4QUrl', self._valueOf(t),
+    )
+    return QQmlInfo._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

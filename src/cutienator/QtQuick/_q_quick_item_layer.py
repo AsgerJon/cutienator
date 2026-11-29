@@ -160,6 +160,12 @@ class QQuickItemLayer(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemLayer'
 
+  #  What C++ makes a QQuickItemLayer of, unasked, where a QQuickItemLayer is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickItemLayer is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickItemLayer Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -790,7 +796,7 @@ class QQuickItemLayer(QObject):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def itemOpacityChanged(self, a0: Optional[QQuickItem]) -> None:
+  def itemOpacityChanged(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickItemLayer::itemOpacityChanged(QQuickItem *a0)'.
 
@@ -800,7 +806,7 @@ class QQuickItemLayer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -809,7 +815,7 @@ class QQuickItemLayer(QObject):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN15QQuickItemLayer18itemOpacityChangedEP10QQuickItem')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(item))
 
   @overload(QQuickItem, QQuickItem)
   @overload(QQuickItem, NoneType)
@@ -817,8 +823,8 @@ class QQuickItemLayer(QObject):
   @overload(NoneType, NoneType)
   def itemParentChanged(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItem],
+      item: Optional[QQuickItem],
+      parent: Optional[QQuickItem],
   ) -> None:
     """
     Calls Qt's 'void QQuickItemLayer::itemParentChanged(QQuickItem *a0,
@@ -830,11 +836,11 @@ class QQuickItemLayer(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem]
+    parent : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -845,7 +851,9 @@ class QQuickItemLayer(QObject):
       ritual = (
           'ritual_own_ZN15QQuickItemLayer17itemParentChangedEP10QQuickItemS'
           '1_')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual, self._addressOf(item), self._addressOf(parent),
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)

@@ -77,7 +77,7 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QQuickCanvasPixmap> pixmap, const QRectF &sr, const QRectF
     &dr)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const QList<qreal>
-    &pattern)': takes a type Python has no way to hand over yet.
+    &pattern)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
     QQuickContext2DCommandBuffer::takePixmap()': gives a type Python has no
     way to take yet.
@@ -1210,13 +1210,13 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   def setLineDash(*__, **_) -> Never:
     """
     Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const QList<qreal>
-    &pattern)': takes a type Python has no way to hand over yet.
+    &pattern)': names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickContext2DCommandBuffer.setLineDash' has no cute function "
         "yet. Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const "
-        "QList<qreal> &pattern)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<qreal> &pattern)': names 'QList<qreal>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def takePixmap(*__, **_) -> Never:

@@ -29,6 +29,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractScrollAreaPrivate = WAIT['QAbstractScrollAreaPrivate']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QDragEnterEvent = WAIT['QDragEnterEvent']
   QDragLeaveEvent = WAIT['QDragLeaveEvent']
@@ -73,7 +74,7 @@ class QAbstractScrollArea(QFrame):
   'mouseDoubleClickEvent', 'mouseMoveEvent', 'wheelEvent',
   'contextMenuEvent', 'dragEnterEvent', 'dragMoveEvent', 'dragLeaveEvent',
   'dropEvent', 'keyPressEvent', 'scrollContentsBy', 'viewportSizeHint',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +85,6 @@ class QAbstractScrollArea(QFrame):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractScrollArea::~QAbstractScrollArea()': the destructor:
     Python never removes a C++ QAbstractScrollArea.
-  - Qt's 'QAbstractScrollArea::QAbstractScrollArea(QAbstractScrollAreaPrivate
-    &dd, QWidget *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractScrollAreaPrivate *QAbstractScrollArea::d_func()
     const': takes in Python what 'QAbstractScrollAreaPrivate
     *QAbstractScrollArea::d_func()' takes.
@@ -178,6 +177,12 @@ class QAbstractScrollArea(QFrame):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractScrollArea'
+
+  #  What C++ makes a QAbstractScrollArea of, unasked, where a
+  #  QAbstractScrollArea is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractScrollArea is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractScrollAreaPrivate',)
 
   #  A C++ QAbstractScrollArea Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -505,7 +510,7 @@ class QAbstractScrollArea(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.ScrollBarPolicy)
-  def setVerticalScrollBarPolicy(self, a0: Qt.ScrollBarPolicy) -> None:
+  def setVerticalScrollBarPolicy(self, policy: Qt.ScrollBarPolicy) -> None:
     """
     Calls Qt's 'void
     QAbstractScrollArea::setVerticalScrollBarPolicy(Qt::ScrollBarPolicy a0)'.
@@ -516,7 +521,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.ScrollBarPolicy
+    policy : Qt.ScrollBarPolicy
       Passed on as its number.
     """
     #  void QAbstractScrollArea::setVerticalScrollBarPolicy(Qt::
@@ -524,7 +529,7 @@ class QAbstractScrollArea(QFrame):
     self.uglySide.call(
         'ritual_ZN19QAbstractScrollArea26setVerticalScrollBarPolicyEN2Qt15S'
         'crollBarPolicyE',
-        a0.value,
+        policy.value,
     )
 
   @overload(QScrollBar)
@@ -551,7 +556,7 @@ class QAbstractScrollArea(QFrame):
     )
 
   @overload(Qt.ScrollBarPolicy)
-  def setHorizontalScrollBarPolicy(self, a0: Qt.ScrollBarPolicy) -> None:
+  def setHorizontalScrollBarPolicy(self, policy: Qt.ScrollBarPolicy) -> None:
     """
     Calls Qt's 'void
     QAbstractScrollArea::setHorizontalScrollBarPolicy(Qt::ScrollBarPolicy
@@ -563,7 +568,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.ScrollBarPolicy
+    policy : Qt.ScrollBarPolicy
       Passed on as its number.
     """
     #  void QAbstractScrollArea::setHorizontalScrollBarPolicy(Qt::
@@ -571,7 +576,7 @@ class QAbstractScrollArea(QFrame):
     self.uglySide.call(
         'ritual_ZN19QAbstractScrollArea28setHorizontalScrollBarPolicyEN2Qt1'
         '5ScrollBarPolicyE',
-        a0.value,
+        policy.value,
     )
 
   @overload(QScrollBar)
@@ -761,6 +766,41 @@ class QAbstractScrollArea(QFrame):
         self._addressOf(parent),
     ))
 
+  @overload(QAbstractScrollAreaPrivate)
+  @overload(QAbstractScrollAreaPrivate, QWidget)
+  @overload(QAbstractScrollAreaPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractScrollAreaPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractScrollArea::QAbstractScrollArea(QAbstractScrollAreaPrivate &dd,
+    QWidget *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractscrollarea.html#QAbstractScrollArea
+
+    Parameters
+    ----------
+
+    dd : QAbstractScrollAreaPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractScrollArea::QAbstractScrollArea(QAbstractScrollAreaPrivate
+    #      &dd, QWidget *parent)
+    self._noteCreation(QAbstractScrollArea, lambda: Rituals.call(
+        'ritual_ZN19QAbstractScrollAreaC1ER26QAbstractScrollAreaPrivateP7QW'
+        'idget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -869,7 +909,7 @@ class QAbstractScrollArea(QFrame):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QAbstractScrollArea::eventFilter(QObject *a0, QEvent
     *a1)'.
@@ -880,11 +920,11 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -895,12 +935,12 @@ class QAbstractScrollArea(QFrame):
           'ritual_own_ZN19QAbstractScrollArea11eventFilterEP7QObjectP6QEven'
           't')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QAbstractScrollArea::event(QEvent *a0)'.
 
@@ -909,7 +949,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -917,11 +957,11 @@ class QAbstractScrollArea(QFrame):
     ritual = 'ritual_ZN19QAbstractScrollArea5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QAbstractScrollArea5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
   @overload(NoneType)
-  def viewportEvent(self, a0: Optional[QEvent]) -> bool:
+  def viewportEvent(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QAbstractScrollArea::viewportEvent(QEvent *a0)'.
 
@@ -931,7 +971,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -939,7 +979,7 @@ class QAbstractScrollArea(QFrame):
     ritual = 'ritual_ZN19QAbstractScrollArea13viewportEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QAbstractScrollArea13viewportEventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QResizeEvent)
   @overload(NoneType)
@@ -989,7 +1029,7 @@ class QAbstractScrollArea(QFrame):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mousePressEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::mousePressEvent(QMouseEvent *a0)'.
 
@@ -999,7 +1039,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1009,11 +1049,11 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea15mousePressEventEP11QMouseEve'
           'nt')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::mouseReleaseEvent(QMouseEvent
     *a0)'.
@@ -1024,7 +1064,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1035,11 +1075,11 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea17mouseReleaseEventEP11QMouseE'
           'vent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseDoubleClickEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::mouseDoubleClickEvent(QMouseEvent
     *a0)'.
@@ -1050,7 +1090,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1062,11 +1102,11 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea21mouseDoubleClickEventEP11QMo'
           'useEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseMoveEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -1076,7 +1116,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    e : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1086,11 +1126,11 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea14mouseMoveEventEP11QMouseEven'
           't')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
   @overload(NoneType)
-  def wheelEvent(self, a0: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::wheelEvent(QWheelEvent *a0)'.
 
@@ -1100,7 +1140,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QWheelEvent]
+    e : Optional[QWheelEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1109,11 +1149,11 @@ class QAbstractScrollArea(QFrame):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea10wheelEventEP11QWheelEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QContextMenuEvent)
   @overload(NoneType)
-  def contextMenuEvent(self, a0: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, e: Optional[QContextMenuEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::contextMenuEvent(QContextMenuEvent
     *a0)'.
@@ -1124,7 +1164,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QContextMenuEvent]
+    e : Optional[QContextMenuEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1136,7 +1176,7 @@ class QAbstractScrollArea(QFrame):
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea16contextMenuEventEP17QContext'
           'MenuEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragEnterEvent)
   @overload(NoneType)
@@ -1238,7 +1278,7 @@ class QAbstractScrollArea(QFrame):
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QAbstractScrollArea::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1248,7 +1288,7 @@ class QAbstractScrollArea(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1257,7 +1297,7 @@ class QAbstractScrollArea(QFrame):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN19QAbstractScrollArea13keyPressEventEP9QKeyEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(int, int)
   def scrollContentsBy(self, dx: int, dy: int) -> None:

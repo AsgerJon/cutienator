@@ -82,6 +82,14 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::NewFormWidgetFormBuilder'
 
+  #  What C++ makes a qdesigner_internal::NewFormWidgetFormBuilder of,
+  #  unasked, where a qdesigner_internal::NewFormWidgetFormBuilder is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  qdesigner_internal::NewFormWidgetFormBuilder is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QDesignerFormEditorInterface',)
+
   #  A C++ qdesigner_internal::NewFormWidgetFormBuilder Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual
   #  hands one over; see 'CuteMixin._takeOver'.
@@ -181,7 +189,7 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
 
   @overload(DomCustomWidgets)
   @overload(NoneType)
-  def createCustomWidgets(self, a0: Optional[DomCustomWidgets]) -> None:
+  def createCustomWidgets(self, dc: Optional[DomCustomWidgets]) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::NewFormWidgetFormBuilder::createCustomWidgets(
@@ -193,7 +201,7 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
     Parameters
     ----------
 
-    a0 : Optional[DomCustomWidgets]
+    dc : Optional[DomCustomWidgets]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -207,4 +215,4 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
       ritual = (
           'ritual_own_ZN18qdesigner_internal24NewFormWidgetFormBuilder19cre'
           'ateCustomWidgetsEP16DomCustomWidgets')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(dc))

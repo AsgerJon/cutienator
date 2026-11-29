@@ -28,20 +28,19 @@ class Iterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::Iterator that has a ritual and that
-  Python can call so far, 1 name in all: 'iteration'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'swap', 'iteration'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::Iterator::Iterator(Iterator &&other)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'void QtTaskTree::Iterator::swap(Iterator &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Iterator::Iterator(qsizetype count, const ValueGetter
-    &valueGetter)': takes a type Python has no way to hand over yet.
-  - Qt's 'QtTaskTree::Iterator::Iterator(const Condition &condition)': takes
-    a type Python has no way to hand over yet.
+    &valueGetter)': names 'QtTaskTree::Iterator::ValueGetter', which has no
+    cute class yet.
+  - Qt's 'QtTaskTree::Iterator::Iterator(const Condition &condition)': names
+    'QtTaskTree::Iterator::Condition', which has no cute class yet.
   - Qt's 'QtTaskTree::Iterator::Iterator(LazyList &&lazyList)': takes a type
     Python has no way to hand over yet.
   - Qt's 'const void *QtTaskTree::Iterator::valuePtr() const': gives 'void',
@@ -66,8 +65,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::Iterator.
   - Each name of Qt's QtTaskTree::Iterator that has no cute function yet,
-    'swap', 'valuePtr', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'valuePtr', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,16 +171,24 @@ class Iterator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: Iterator) -> None:
     """
-    Qt's 'void QtTaskTree::Iterator::swap(Iterator &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QtTaskTree::Iterator::swap(Iterator &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-iterator.html#swap
+
+    Parameters
+    ----------
+
+    other : Iterator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Iterator.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::Iterator::swap(Iterator &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QtTaskTree::Iterator::swap(Iterator &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree8Iterator4swapERS0_', self._addressOf(other),
+    )
 
   @staticmethod
   def valuePtr(*__, **_) -> Never:

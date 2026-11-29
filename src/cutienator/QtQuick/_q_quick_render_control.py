@@ -26,6 +26,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
+  QQuickRenderControlPrivate = WAIT['QQuickRenderControlPrivate']
   QQuickWindow = WAIT['QQuickWindow']
   QThread = WAIT['QThread']
 
@@ -51,7 +52,7 @@ class QQuickRenderControl(QObject):
   'beginFrame', 'endFrame', 'polishItems', 'sync', 'render',
   'renderWindowFor', 'renderWindow', 'window', 'rhi', 'commandBuffer',
   'renderRequested', 'sceneChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QQuickRenderControl(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickRenderControl::~QQuickRenderControl()': the destructor:
     Python never removes a C++ QQuickRenderControl.
-  - Qt's 'QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickRenderControlPrivate *QQuickRenderControl::d_func()
     const': takes in Python what 'QQuickRenderControlPrivate
     *QQuickRenderControl::d_func()' takes.
@@ -367,6 +366,41 @@ class QQuickRenderControl(QObject):
     self._noteCreation(QQuickRenderControl, lambda: Rituals.call(
         'ritual_ZN19QQuickRenderControlC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickRenderControlPrivate)
+  @overload(QQuickRenderControlPrivate, QObject)
+  @overload(QQuickRenderControlPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickRenderControlPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrendercontrol.html#QQuickRenderControl
+
+    Parameters
+    ----------
+
+    dd : QQuickRenderControlPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickRenderControl::QQuickRenderControl(QQuickRenderControlPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QQuickRenderControl, lambda: Rituals.call(
+        'ritual_ZN19QQuickRenderControlC1ER26QQuickRenderControlPrivateP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

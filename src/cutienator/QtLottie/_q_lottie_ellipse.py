@@ -24,7 +24,7 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QLottieSpatialProperty
+  from . import QLottieRenderer, QLottieSpatialProperty
   from ..QtCore import QJsonObject, QPointF, QSizeF
   from ..QtGui import QPainterPath
 else:
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,17 +55,15 @@ class QLottieEllipse(QLottieShape):
   -----------
 
   Every function of Qt's QLottieEllipse that has a ritual and that Python can
-  call so far, 9 names in all: 'clone', 'updateProperties', 'parse',
-  'acceptsTrim', 'position', 'size', 'isAnimated', 'fallbackPath',
+  call so far, 10 names in all: 'clone', 'updateProperties', 'render',
+  'parse', 'acceptsTrim', 'position', 'size', 'isAnimated', 'fallbackPath',
   'positionProperty'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieEllipse::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QLottieProperty2D<QSizeF> &QLottieEllipse::sizeProperty()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QLottieProperty2D<QSizeF>', which has no cute class yet.
   - Qt's 'QLottieEllipse::~QLottieEllipse()': the destructor: Python removes
     its C++ QLottieEllipse by it, and has no other use for it.
 
@@ -96,6 +95,12 @@ class QLottieEllipse(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieEllipse'
+
+  #  What C++ makes a QLottieEllipse of, unasked, where a QLottieEllipse is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QLottieEllipse is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieEllipse Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -339,6 +344,27 @@ class QLottieEllipse(QLottieShape):
       ritual = 'ritual_own_ZN14QLottieEllipse16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieEllipse::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottieellipse.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieEllipse::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK14QLottieEllipse6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:
     """
@@ -363,9 +389,10 @@ class QLottieEllipse(QLottieShape):
   def sizeProperty(*__, **_) -> Never:
     """
     Qt's 'const QLottieProperty2D<QSizeF> &QLottieEllipse::sizeProperty()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QLottieProperty2D<QSizeF>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLottieEllipse.sizeProperty' has no cute function yet. Qt's "
         "'const QLottieProperty2D<QSizeF> &QLottieEllipse::sizeProperty() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QLottieProperty2D<QSizeF>', which has no cute class "
+        "yet.")

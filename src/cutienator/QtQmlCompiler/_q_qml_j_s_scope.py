@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -91,7 +92,7 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   'setSourceLocation', 'sourceLocation', 'setIdSourceLocation',
   'idSourceLocation', 'isInCustomParserParent', 'sizeofQQmlSAElement',
   'addOwnPropertyBindingInQmlIROrder', 'hasEnforcesScopedEnumsFlag',
-  'hasCreatableFlag', 'hasStructuredFlag'. It can be made from Python, in 2
+  'hasCreatableFlag', 'hasStructuredFlag'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -100,18 +101,18 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSScope::Ptr QQmlJSScope::create()': gives a type Python has no
     way to take yet.
   - Qt's 'const QQmlJSScope::Ptr &QQmlJSScope::resetForReparse(const
-    QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand over
-    yet.
+    QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no cute
+    class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::findCurrentQMLScope(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'QQmlJSScope::Ptr QQmlJSScope::parentScope()': gives a type Python
     has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::parentScope() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QQmlJSScope::reparent(const QQmlJSScope::Ptr &parentScope,
-    const QQmlJSScope::Ptr &childScope)': takes a type Python has no way to
-    hand over yet.
+    const QQmlJSScope::Ptr &childScope)': names 'QQmlJSScope::Ptr', which has
+    no cute class yet.
   - Qt's 'QHash<QString, JavaScriptIdentifier>
     QQmlJSScope::ownJSIdentifiers() const': gives a type Python has no way to
     take yet.
@@ -128,14 +129,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     QQmlJSScope::ownPropertyBindings(const QString &name) const': gives a
     type Python has no way to take yet.
   - Qt's 'AnnotatedScope QQmlJSScope::ownerOfProperty(const
-    QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ConstPtr &self_, const QString &name)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'AnnotatedScope QQmlJSScope::ownerOfMethod(const
-    QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ConstPtr &self_, const QString &name)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'AnnotatedScope QQmlJSScope::ownerOfEnum(const QQmlJSScope::ConstPtr
-    &self_, const QString &name)': takes a type Python has no way to hand
-    over yet.
+    &self_, const QString &name)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::ownAttachedType() const': gives
     a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::attachedType() const': gives a
@@ -166,50 +167,50 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'QTypeRevision QQmlJSScope::resolveTypes(const Ptr &self_, const
     QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSScope::resolveNonEnumTypes(const QQmlJSScope::Ptr
     &self_, const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
-    *usedTypes)': takes a type Python has no way to hand over yet.
+    *usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSScope::resolveEnums(const QQmlJSScope::Ptr &self_, const
     QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSScope::resolveList(const QQmlJSScope::Ptr &self_, const
-    QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &arrayType)': names 'QQmlJSScope::Ptr', which has
+    no cute class yet.
   - Qt's 'void QQmlJSScope::resolveGroup(const QQmlJSScope::Ptr &self_, const
     QQmlJSScope::ConstPtr &baseType, const QQmlJS::ContextualTypes
-    &contextualTypes, QSet<QString> *usedTypes)': takes a type Python has no
-    way to hand over yet.
+    &contextualTypes, QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr',
+    which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::nonCompositeBaseType(const
-    QQmlJSScope::ConstPtr &type)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
   - Qt's 'bool QQmlJSScope::isSameType(const QQmlJSScope::ConstPtr
-    &otherScope) const': takes a type Python has no way to hand over yet.
+    &otherScope) const': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
   - Qt's 'bool QQmlJSScope::inherits(const QQmlJSScope::ConstPtr &base)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'bool QQmlJSScope::canAssign(const QQmlJSScope::ConstPtr &derived)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlSA::Element QQmlJSScope::createQQmlSAElement(const ConstPtr
-    &a0)': takes a type Python has no way to hand over yet.
+    &a0)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
   - Qt's 'QQmlSA::Element QQmlJSScope::createQQmlSAElement(ConstPtr &&a0)':
     takes a type Python has no way to hand over yet.
   - Qt's 'const QQmlJSScope::ConstPtr &QQmlJSScope::scope(const
-    QQmlSA::Element &a0)': gives a type Python has no way to take yet.
+    QQmlSA::Element &a0)': gives 'QDeferredSharedPointer<const QQmlJSScope>',
+    which has no cute class yet.
   - Qt's 'QQmlJSScope::QQmlJSScope(QQmlJSScope &&a0)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QQmlJSScope &QQmlJSScope::operator=(QQmlJSScope &&a0)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQmlJSScope &QQmlJSScope::operator=(const QQmlJSScope &a0)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTypeRevision QQmlJSScope::resolveType(const QQmlJSScope::Ptr
     &self_, const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
-    *usedTypes)': takes a type Python has no way to hand over yet.
+    *usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class yet.
   - Qt's 'void QQmlJSScope::updateChildScope(const QQmlJSScope::Ptr
     &childScope, const QQmlJSScope::Ptr &self_, const QQmlJS::ContextualTypes
-    &contextualTypes, QSet<QString> *usedTypes)': takes a type Python has no
-    way to hand over yet.
+    &contextualTypes, QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -2867,6 +2868,26 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QQmlJSScopeC1Ev',
     ))
 
+  @overload(THIS)
+  def __init__(self, internalName: QQmlJSScope) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSScope::QQmlJSScope(const
+    QQmlJSScope &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsscope.html#QQmlJSScope
+
+    Parameters
+    ----------
+
+    internalName : QQmlJSScope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)
+    self._noteCreation(QQmlJSScope, lambda: Rituals.call(
+        'ritual_ZN11QQmlJSScopeC1ERKS_', self._addressOf(internalName),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3110,12 +3131,13 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def canAssign(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSScope::canAssign(const QQmlJSScope::ConstPtr &derived)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.canAssign' has no cute function yet. Qt's 'bool "
         "QQmlJSScope::canAssign(const QQmlJSScope::ConstPtr &derived) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def childScopes(*__, **_) -> Never:
@@ -3169,16 +3191,16 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def createQQmlSAElement(*__, **_) -> Never:
     """
     - Qt's 'QQmlSA::Element QQmlJSScope::createQQmlSAElement(const ConstPtr
-      &a0)': takes a type Python has no way to hand over yet.
+      &a0)': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     - Qt's 'QQmlSA::Element QQmlJSScope::createQQmlSAElement(ConstPtr &&a0)':
       takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.createQQmlSAElement' has no cute function yet. Qt's "
         "'QQmlSA::Element QQmlJSScope::createQQmlSAElement(const ConstPtr "
-        "&a0)': takes a type Python has no way to hand over yet. Qt's "
-        "'QQmlSA::Element QQmlJSScope::createQQmlSAElement(ConstPtr &&a0)': "
-        "takes a type Python has no way to hand over yet.")
+        "&a0)': names 'QQmlJSScope::ConstPtr', which has no cute class yet. "
+        "Qt's 'QQmlSA::Element QQmlJSScope::createQQmlSAElement(ConstPtr "
+        "&&a0)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def elementType(*__, **_) -> Never:
@@ -3208,14 +3230,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def findCurrentQMLScope(*__, **_) -> Never:
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::findCurrentQMLScope(const
-    QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.findCurrentQMLScope' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSScope::findCurrentQMLScope(const "
-        "QQmlJSScope::ConstPtr &scope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &scope)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def findType(*__, **_) -> Never:
@@ -3238,12 +3260,12 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def inherits(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSScope::inherits(const QQmlJSScope::ConstPtr &base)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.inherits' has no cute function yet. Qt's 'bool "
         "QQmlJSScope::inherits(const QQmlJSScope::ConstPtr &base) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def inlineComponentName(*__, **_) -> Never:
@@ -3260,12 +3282,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def isSameType(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSScope::isSameType(const QQmlJSScope::ConstPtr
-    &otherScope) const': takes a type Python has no way to hand over yet.
+    &otherScope) const': names 'QQmlJSScope::ConstPtr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.isSameType' has no cute function yet. Qt's 'bool "
         "QQmlJSScope::isSameType(const QQmlJSScope::ConstPtr &otherScope) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QQmlJSScope::ConstPtr', which has no cute class yet."
+    )
 
   @staticmethod
   def jsIdentifier(*__, **_) -> Never:
@@ -3328,14 +3352,14 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def nonCompositeBaseType(*__, **_) -> Never:
     """
     Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::nonCompositeBaseType(const
-    QQmlJSScope::ConstPtr &type)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.nonCompositeBaseType' has no cute function yet. Qt's "
         "'QQmlJSScope::ConstPtr QQmlJSScope::nonCompositeBaseType(const "
-        "QQmlJSScope::ConstPtr &type)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::ConstPtr &type)': names 'QQmlJSScope::ConstPtr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def ownAttachedType(*__, **_) -> Never:
@@ -3400,40 +3424,40 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def ownerOfEnum(*__, **_) -> Never:
     """
     Qt's 'AnnotatedScope QQmlJSScope::ownerOfEnum(const QQmlJSScope::ConstPtr
-    &self_, const QString &name)': takes a type Python has no way to hand
-    over yet.
+    &self_, const QString &name)': names 'QQmlJSScope::ConstPtr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.ownerOfEnum' has no cute function yet. Qt's "
         "'AnnotatedScope QQmlJSScope::ownerOfEnum(const "
-        "QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::ConstPtr &self_, const QString &name)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def ownerOfMethod(*__, **_) -> Never:
     """
     Qt's 'AnnotatedScope QQmlJSScope::ownerOfMethod(const
-    QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ConstPtr &self_, const QString &name)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.ownerOfMethod' has no cute function yet. Qt's "
         "'AnnotatedScope QQmlJSScope::ownerOfMethod(const "
-        "QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::ConstPtr &self_, const QString &name)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def ownerOfProperty(*__, **_) -> Never:
     """
     Qt's 'AnnotatedScope QQmlJSScope::ownerOfProperty(const
-    QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type Python
-    has no way to hand over yet.
+    QQmlJSScope::ConstPtr &self_, const QString &name)': names
+    'QQmlJSScope::ConstPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.ownerOfProperty' has no cute function yet. Qt's "
         "'AnnotatedScope QQmlJSScope::ownerOfProperty(const "
-        "QQmlJSScope::ConstPtr &self_, const QString &name)': takes a type "
-        "Python has no way to hand over yet.")
+        "QQmlJSScope::ConstPtr &self_, const QString &name)': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def parentScope(*__, **_) -> Never:
@@ -3454,132 +3478,137 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   def reparent(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::reparent(const QQmlJSScope::Ptr &parentScope,
-    const QQmlJSScope::Ptr &childScope)': takes a type Python has no way to
-    hand over yet.
+    const QQmlJSScope::Ptr &childScope)': names 'QQmlJSScope::Ptr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.reparent' has no cute function yet. Qt's 'void "
         "QQmlJSScope::reparent(const QQmlJSScope::Ptr &parentScope, const "
-        "QQmlJSScope::Ptr &childScope)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlJSScope::Ptr &childScope)': names 'QQmlJSScope::Ptr', which "
+        "has no cute class yet.")
 
   @staticmethod
   def resetForReparse(*__, **_) -> Never:
     """
     Qt's 'const QQmlJSScope::Ptr &QQmlJSScope::resetForReparse(const
-    QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand over
-    yet.
+    QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resetForReparse' has no cute function yet. Qt's "
         "'const QQmlJSScope::Ptr &QQmlJSScope::resetForReparse(const "
-        "QQmlJSScope::Ptr &scope)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def resolveEnums(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::resolveEnums(const QQmlJSScope::Ptr &self_, const
     QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveEnums' has no cute function yet. Qt's 'void "
         "QQmlJSScope::resolveEnums(const QQmlJSScope::Ptr &self_, const "
         "QQmlJS::ContextualTypes &contextualTypes, QSet<QString> "
-        "*usedTypes)': takes a type Python has no way to hand over yet.")
+        "*usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def resolveGroup(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::resolveGroup(const QQmlJSScope::Ptr &self_, const
     QQmlJSScope::ConstPtr &baseType, const QQmlJS::ContextualTypes
-    &contextualTypes, QSet<QString> *usedTypes)': takes a type Python has no
-    way to hand over yet.
+    &contextualTypes, QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveGroup' has no cute function yet. Qt's 'void "
         "QQmlJSScope::resolveGroup(const QQmlJSScope::Ptr &self_, const "
         "QQmlJSScope::ConstPtr &baseType, const QQmlJS::ContextualTypes "
-        "&contextualTypes, QSet<QString> *usedTypes)': takes a type Python "
-        "has no way to hand over yet.")
+        "&contextualTypes, QSet<QString> *usedTypes)': names "
+        "'QQmlJSScope::Ptr', which has no cute class yet.")
 
   @staticmethod
   def resolveList(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::resolveList(const QQmlJSScope::Ptr &self_, const
-    QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &arrayType)': names 'QQmlJSScope::Ptr', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveList' has no cute function yet. Qt's 'void "
         "QQmlJSScope::resolveList(const QQmlJSScope::Ptr &self_, const "
-        "QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way "
-        "to hand over yet.")
+        "QQmlJSScope::ConstPtr &arrayType)': names 'QQmlJSScope::Ptr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def resolveNonEnumTypes(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::resolveNonEnumTypes(const QQmlJSScope::Ptr
     &self_, const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
-    *usedTypes)': takes a type Python has no way to hand over yet.
+    *usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveNonEnumTypes' has no cute function yet. Qt's "
         "'void QQmlJSScope::resolveNonEnumTypes(const QQmlJSScope::Ptr "
         "&self_, const QQmlJS::ContextualTypes &contextualTypes, "
-        "QSet<QString> *usedTypes)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def resolveType(*__, **_) -> Never:
     """
     Qt's 'QTypeRevision QQmlJSScope::resolveType(const QQmlJSScope::Ptr
     &self_, const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
-    *usedTypes)': takes a type Python has no way to hand over yet.
+    *usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveType' has no cute function yet. Qt's "
         "'QTypeRevision QQmlJSScope::resolveType(const QQmlJSScope::Ptr "
         "&self_, const QQmlJS::ContextualTypes &contextualTypes, "
-        "QSet<QString> *usedTypes)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def resolveTypes(*__, **_) -> Never:
     """
     Qt's 'QTypeRevision QQmlJSScope::resolveTypes(const Ptr &self_, const
     QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlJSScope::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.resolveTypes' has no cute function yet. Qt's "
         "'QTypeRevision QQmlJSScope::resolveTypes(const Ptr &self_, const "
         "QQmlJS::ContextualTypes &contextualTypes, QSet<QString> "
-        "*usedTypes)': takes a type Python has no way to hand over yet.")
+        "*usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class "
+        "yet.")
 
   @staticmethod
   def scope(*__, **_) -> Never:
     """
     Qt's 'const QQmlJSScope::ConstPtr &QQmlJSScope::scope(const
-    QQmlSA::Element &a0)': gives a type Python has no way to take yet.
+    QQmlSA::Element &a0)': gives 'QDeferredSharedPointer<const QQmlJSScope>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.scope' has no cute function yet. Qt's 'const "
         "QQmlJSScope::ConstPtr &QQmlJSScope::scope(const QQmlSA::Element "
-        "&a0)': gives a type Python has no way to take yet.")
+        "&a0)': gives 'QDeferredSharedPointer<const QQmlJSScope>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def updateChildScope(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSScope::updateChildScope(const QQmlJSScope::Ptr
     &childScope, const QQmlJSScope::Ptr &self_, const QQmlJS::ContextualTypes
-    &contextualTypes, QSet<QString> *usedTypes)': takes a type Python has no
-    way to hand over yet.
+    &contextualTypes, QSet<QString> *usedTypes)': names 'QQmlJSScope::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSScope.updateChildScope' has no cute function yet. Qt's "
         "'void QQmlJSScope::updateChildScope(const QQmlJSScope::Ptr "
         "&childScope, const QQmlJSScope::Ptr &self_, const "
         "QQmlJS::ContextualTypes &contextualTypes, QSet<QString> "
-        "*usedTypes)': takes a type Python has no way to hand over yet.")
+        "*usedTypes)': names 'QQmlJSScope::Ptr', which has no cute class "
+        "yet.")

@@ -106,8 +106,8 @@ class QWidgetLineControl(QInputControl):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QWidgetLineControl::~QWidgetLineControl()': the destructor: Python
     never removes a C++ QWidgetLineControl.
-  - Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': names
+    'QWidgetLineControl::Command', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -201,6 +201,12 @@ class QWidgetLineControl(QInputControl):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidgetLineControl'
+
+  #  What C++ makes a QWidgetLineControl of, unasked, where a
+  #  QWidgetLineControl is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QWidgetLineControl is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  A C++ QWidgetLineControl Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -526,7 +532,7 @@ class QWidgetLineControl(QInputControl):
   def xToPos(
       self,
       x: int,
-      a1: QTextLine.CursorPosition = (
+      betweenOrOn: QTextLine.CursorPosition = (
           QTextLine.CursorPosition.CursorBetweenCharacters),
   ) -> int:
     """
@@ -541,7 +547,7 @@ class QWidgetLineControl(QInputControl):
     x : int
       Passed on as it is.
 
-    a1 : QTextLine.CursorPosition
+    betweenOrOn : QTextLine.CursorPosition
       Passed on as its number. May be left out, as in Qt: it is then
       QTextLine.CursorPosition.CursorBetweenCharacters.
     """
@@ -550,7 +556,7 @@ class QWidgetLineControl(QInputControl):
     return self.uglySide.call(
         'ritual_ZNK18QWidgetLineControl6xToPosEiN9QTextLine14CursorPosition'
         'E',
-        x, a1.value,
+        x, betweenOrOn.value,
     )
 
   @overload(int)
@@ -1900,7 +1906,7 @@ class QWidgetLineControl(QInputControl):
     self.uglySide.call('ritual_ZN18QWidgetLineControl9selectAllEv')
 
   @overload(str)
-  def insert(self, a0: str) -> None:
+  def insert(self, newText: str) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::insert(const QString &a0)'.
 
@@ -1909,11 +1915,13 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : str
+    newText : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidgetLineControl::insert(const QString &a0)
-    self.uglySide.call('ritual_ZN18QWidgetLineControl6insertERK7QString', a0)
+    self.uglySide.call(
+        'ritual_ZN18QWidgetLineControl6insertERK7QString', newText,
+    )
 
   def clear(self) -> None:
     """
@@ -1943,7 +1951,7 @@ class QWidgetLineControl(QInputControl):
     self.uglySide.call('ritual_ZN18QWidgetLineControl4redoEv')
 
   @overload(int)
-  def selectWordAtPos(self, a0: int) -> None:
+  def selectWordAtPos(self, cursor: int) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::selectWordAtPos(int a0)'.
 
@@ -1953,12 +1961,12 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : int
+    cursor : int
       Passed on as it is.
     """
     #  void QWidgetLineControl::selectWordAtPos(int a0)
     self.uglySide.call(
-        'ritual_ZN18QWidgetLineControl15selectWordAtPosEi', a0,
+        'ritual_ZN18QWidgetLineControl15selectWordAtPosEi', cursor,
     )
 
   @overload(int)
@@ -2087,9 +2095,9 @@ class QWidgetLineControl(QInputControl):
   @overload(NoneType, QPoint, QRect, int)
   def draw(
       self,
-      a0: Optional[QPainter],
-      a1: QPoint,
-      a2: QRect,
+      painter: Optional[QPainter],
+      offset: QPoint,
+      clip: QRect,
       flags: int = 7,
   ) -> None:
     """
@@ -2101,15 +2109,15 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    painter : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QPoint
+    offset : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
 
-    a2 : QRect
+    clip : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     flags : int
@@ -2119,7 +2127,8 @@ class QWidgetLineControl(QInputControl):
     #      QRect &a2, int flags)
     self.uglySide.call(
         'ritual_ZN18QWidgetLineControl4drawEP8QPainterRK6QPointRK5QRecti',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(a2), flags,
+        self._addressOf(painter), self._valueOf(offset), self._valueOf(clip),
+        flags,
     )
 
   @overload(QKeyEvent)
@@ -2417,7 +2426,7 @@ class QWidgetLineControl(QInputControl):
     )
 
   @overload(int, int)
-  def cursorPositionChanged(self, a0: int, a1: int) -> None:
+  def cursorPositionChanged(self, from_: int, to: int) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::cursorPositionChanged(int a0, int
     a1)'.
@@ -2428,15 +2437,15 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : int
+    from_ : int
       Passed on as it is.
 
-    a1 : int
+    to : int
       Passed on as it is.
     """
     #  void QWidgetLineControl::cursorPositionChanged(int a0, int a1)
     self.uglySide.call(
-        'ritual_ZN18QWidgetLineControl21cursorPositionChangedEii', a0, a1,
+        'ritual_ZN18QWidgetLineControl21cursorPositionChangedEii', from_, to,
     )
 
   def selectionChanged(self) -> None:
@@ -2470,7 +2479,7 @@ class QWidgetLineControl(QInputControl):
     )
 
   @overload(str)
-  def textChanged(self, a0: str) -> None:
+  def textChanged(self, text: str) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::textChanged(const QString &a0)'.
 
@@ -2480,16 +2489,16 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidgetLineControl::textChanged(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QWidgetLineControl11textChangedERK7QString', a0,
+        'ritual_ZN18QWidgetLineControl11textChangedERK7QString', text,
     )
 
   @overload(str)
-  def textEdited(self, a0: str) -> None:
+  def textEdited(self, text: str) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::textEdited(const QString &a0)'.
 
@@ -2498,12 +2507,12 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidgetLineControl::textEdited(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QWidgetLineControl10textEditedERK7QString', a0,
+        'ritual_ZN18QWidgetLineControl10textEditedERK7QString', text,
     )
 
   def resetInputContext(self) -> None:
@@ -2546,7 +2555,7 @@ class QWidgetLineControl(QInputControl):
     self.uglySide.call('ritual_ZN18QWidgetLineControl15editingFinishedEv')
 
   @overload(QRect)
-  def updateNeeded(self, a0: QRect) -> None:
+  def updateNeeded(self, rect: QRect) -> None:
     """
     Calls Qt's 'void QWidgetLineControl::updateNeeded(const QRect &a0)'.
 
@@ -2556,13 +2565,13 @@ class QWidgetLineControl(QInputControl):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QWidgetLineControl::updateNeeded(const QRect &a0)
     self.uglySide.call(
         'ritual_ZN18QWidgetLineControl12updateNeededERK5QRect',
-        self._valueOf(a0),
+        self._valueOf(rect),
     )
 
   def inputRejected(self) -> None:
@@ -2609,10 +2618,10 @@ class QWidgetLineControl(QInputControl):
   @staticmethod
   def addCommand(*__, **_) -> Never:
     """
-    Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QWidgetLineControl::addCommand(const Command &cmd)': names
+    'QWidgetLineControl::Command', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWidgetLineControl.addCommand' has no cute function yet. Qt's "
-        "'void QWidgetLineControl::addCommand(const Command &cmd)': takes a "
-        "type Python has no way to hand over yet.")
+        "'void QWidgetLineControl::addCommand(const Command &cmd)': names "
+        "'QWidgetLineControl::Command', which has no cute class yet.")

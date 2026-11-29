@@ -51,7 +51,7 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QThemeIconInfo QIconLoader::findIconHelper(const QString
     &themeName, const QString &iconName, QStringList &visited, DashRule rule)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QStringList', which has no cute class yet.
   - Qt's 'QIconLoader::~QIconLoader()': the destructor: Python removes its
     C++ QIconLoader by it, and has no other use for it.
 
@@ -497,11 +497,11 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QThemeIconInfo QIconLoader::findIconHelper(const QString
     &themeName, const QString &iconName, QStringList &visited, DashRule rule)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QStringList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QIconLoader.findIconHelper' has no cute function yet. Qt's "
         "'QThemeIconInfo QIconLoader::findIconHelper(const QString "
         "&themeName, const QString &iconName, QStringList &visited, "
-        "DashRule rule) const': takes a type Python has no way to hand over "
-        "yet.")
+        "DashRule rule) const': names 'QStringList', which has no cute "
+        "class yet.")

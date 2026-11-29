@@ -78,6 +78,13 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPopupTransitionManager'
 
+  #  What C++ makes a QQuickPopupTransitionManager of, unasked, where a
+  #  QQuickPopupTransitionManager is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickPopupTransitionManager is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuickPopupPrivate',)
+
   #  Fallback Variables
 
   #  Private Variables

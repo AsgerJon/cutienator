@@ -7,6 +7,7 @@ QScxmlCppDataModel binding of the Qt C++
 #  QtScxml/qscxmlcppdatamodel.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -45,7 +46,8 @@ class QScxmlCppDataModel(QScxmlDataModel):
   -----------
 
   Every function of Qt's QScxmlCppDataModel that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'setup',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'setup',
+  'evaluateAssignment', 'evaluateInitialization', 'evaluateForeach',
   'setScxmlEvent', 'scxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
   'setScxmlProperty', 'inState'. None can be made from Python: one comes out
   of a function of another class that gives one back.
@@ -60,16 +62,6 @@ class QScxmlCppDataModel(QScxmlDataModel):
   - Qt's 'const QScxmlCppDataModelPrivate *QScxmlCppDataModel::d_func()
     const': takes in Python what 'QScxmlCppDataModelPrivate
     *QScxmlCppDataModel::d_func()' takes.
-  - Qt's 'void
-    QScxmlCppDataModel::evaluateAssignment(QScxmlExecutableContent::
-    EvaluatorId id, bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlCppDataModel::evaluateInitialization(QScxmlExecutableContent::
-    EvaluatorId id, bool *ok)': takes a number to change where it is.
-  - Qt's 'void
-    QScxmlCppDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok, ForeachLoopBody *body)': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -426,3 +418,106 @@ class QScxmlCppDataModel(QScxmlDataModel):
         'ritual_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE',
         self._valueOf(initialDataValues),
     )
+
+  @overload(int)
+  def evaluateAssignment(self, id: int) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlCppDataModel::evaluateAssignment(QScxmlExecutableContent::
+    EvaluatorId id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcppdatamodel.html#evaluateAssignment
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlCppDataModel::evaluateAssignment(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
+
+  @overload(int)
+  def evaluateInitialization(self, id: int) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlCppDataModel::evaluateInitialization(QScxmlExecutableContent::
+    EvaluatorId id, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcppdatamodel.html#evaluateInitialization
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlCppDataModel::evaluateInitialization(
+    #      QScxmlExecutableContent::EvaluatorId id, bool *ok)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18QScxmlCppDataModel22evaluateInitializationEiPb',
+        id, ctypes.addressof(ok),
+    )
+    return ok.value
+
+  @overload(int, QScxmlDataModel.ForeachLoopBody)
+  @overload(int, NoneType)
+  def evaluateForeach(
+      self,
+      id: int,
+      body: Optional[QScxmlDataModel.ForeachLoopBody],
+  ) -> bool:
+    """
+    Calls Qt's 'void
+    QScxmlCppDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId
+    id, bool *ok, ForeachLoopBody *body)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcppdatamodel.html#evaluateForeach
+
+    Parameters
+    ----------
+
+    id : int
+      Passed on as it is.
+
+    body : Optional[QScxmlDataModel.ForeachLoopBody]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'ok', in that order.
+    """
+    #  void QScxmlCppDataModel::evaluateForeach(QScxmlExecutableContent::
+    #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
+    ok = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxmlDataMo'
+        'del15ForeachLoopBodyE',
+        id, ctypes.addressof(ok), self._addressOf(body),
+    )
+    return ok.value

@@ -14,10 +14,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QIOReadWriteOperationBase
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
+from ..occult import Rituals
+from . import QIOReadWriteOperationBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QIOOperationPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QIOOperationPrivate = WAIT['QIOOperationPrivate']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QIOVectoredReadOperation(QIOReadWriteOperationBase):
@@ -32,8 +47,8 @@ class QIOVectoredReadOperation(QIOReadWriteOperationBase):
   What exists
   -----------
 
-  No function of Qt's QIOVectoredReadOperation yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QIOVectoredReadOperation yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,9 +57,6 @@ class QIOVectoredReadOperation(QIOReadWriteOperationBase):
     destructor: Python never removes a C++ QIOVectoredReadOperation.
   - Qt's 'QSpan<const QSpan<std::byte>> QIOVectoredReadOperation::data()
     const': gives a type Python has no way to take yet.
-  - Qt's
-    'QIOVectoredReadOperation::QIOVectoredReadOperation(QIOOperationPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -66,8 +78,8 @@ class QIOVectoredReadOperation(QIOReadWriteOperationBase):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QIOVectoredReadOperation that has no cute function yet,
-    '__init__', 'data', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,18 +127,40 @@ class QIOVectoredReadOperation(QIOReadWriteOperationBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QIOOperationPrivate)
+  @overload(QIOOperationPrivate, QObject)
+  @overload(QIOOperationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QIOOperationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QIOVectoredReadOperation::QIOVectoredReadOperation(QIOOperationPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiovectoredreadoperation.html
+
+    Parameters
+    ----------
+
+    dd : QIOOperationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QIOVectoredReadOperation.__init__' has no cute function yet. Qt's "
-        "'QIOVectoredReadOperation::QIOVectoredReadOperation(QIOOperationPri"
-        "vate &dd, QObject *parent)': takes a type Python has no way to "
-        "hand over yet.")
+    #  QIOVectoredReadOperation::QIOVectoredReadOperation(QIOOperationPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QIOVectoredReadOperation, lambda: Rituals.call(
+        'ritual_ZN24QIOVectoredReadOperationC1ER19QIOOperationPrivateP7QObj'
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

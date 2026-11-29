@@ -48,8 +48,8 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
   and that Python can call so far, 15 names in all: 'metaObject', 'tr',
   'positionAttribute', 'normalAttribute', 'indexAttribute', 'text', 'font',
   'extrusionLength', 'setText', 'setFont', 'setDepth', 'textChanged',
-  'fontChanged', 'depthChanged', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'fontChanged', 'depthChanged', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,6 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QExtrudedTextGeometry::~QExtrudedTextGeometry()': the
     destructor: Python never removes a C++ Qt3DExtras::QExtrudedTextGeometry.
-  - Qt's 'Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
-    QExtrudedTextGeometryPrivate &dd, QNode *parent)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QExtrudedTextGeometryPrivate
     *Qt3DExtras::QExtrudedTextGeometry::d_func() const': takes in Python what
     'QExtrudedTextGeometryPrivate
@@ -408,6 +405,42 @@ class QExtrudedTextGeometry(Qt3DCore.QGeometry):
     self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras21QExtrudedTextGeometryC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'])
+  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DExtras.QExtrudedTextGeometryPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DExtras.QExtrudedTextGeometryPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
+    QExtrudedTextGeometryPrivate &dd, QNode *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qextrudedtextgeometry.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DExtras.QExtrudedTextGeometryPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
+    #      QExtrudedTextGeometryPrivate &dd, QNode *parent)
+    self._noteCreation(QExtrudedTextGeometry, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras21QExtrudedTextGeometryC1ERNS_28QExtrudedText'
+        'GeometryPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

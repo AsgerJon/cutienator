@@ -38,7 +38,8 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': takes a type Python has no way to hand over yet.
+    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
+    yet.
   - Qt's 'QMdi::Rearranger::~Rearranger()': the destructor: Python never
     removes a C++ QMdi::Rearranger.
 
@@ -180,9 +181,11 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   def rearrange(*__, **_) -> Never:
     """
     Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': takes a type Python has no way to hand over yet.
+    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QMdi.Rearranger.rearrange' has no cute function yet. Qt's 'void "
         "QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const QRect "
-        "&domain) const': takes a type Python has no way to hand over yet.")
+        "&domain) const': names 'QList<QWidget *>', which has no cute class "
+        "yet.")

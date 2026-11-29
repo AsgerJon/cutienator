@@ -33,7 +33,7 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QAspectJob that has a ritual and that
   Python can call so far, 4 names in all: 'run', 'postFrame', 'isRequired',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,10 +46,9 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
     dependency)': takes a type Python has no way to hand over yet.
   - Qt's 'const std::vector<QWeakPointer<QAspectJob>>
-    &Qt3DCore::QAspectJob::dependencies() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)': takes a
-    type Python has no way to hand over yet.
+    &Qt3DCore::QAspectJob::dependencies() const': gives
+    'std::vector<QWeakPointer<Qt3DCore::QAspectJob>>', which has no cute
+    class yet.
   - Qt's 'const QAspectJobPrivate *Qt3DCore::QAspectJob::d_func() const':
     takes in Python what 'QAspectJobPrivate *Qt3DCore::QAspectJob::d_func()'
     takes.
@@ -158,6 +157,29 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8Qt3DCore10QAspectJobC1Ev',
     ))
 
+  @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
+  def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectjob.html#QAspectJob
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAspectJobPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DCore::QAspectJob::QAspectJob(QAspectJobPrivate &dd)
+    self._noteCreation(QAspectJob, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QAspectJobC1ERNS_17QAspectJobPrivateE',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,14 +281,16 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   def dependencies(*__, **_) -> Never:
     """
     Qt's 'const std::vector<QWeakPointer<QAspectJob>>
-    &Qt3DCore::QAspectJob::dependencies() const': gives a type Python has no
-    way to take yet.
+    &Qt3DCore::QAspectJob::dependencies() const': gives
+    'std::vector<QWeakPointer<Qt3DCore::QAspectJob>>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAspectJob.dependencies' has no cute function yet. Qt's "
         "'const std::vector<QWeakPointer<QAspectJob>> "
-        "&Qt3DCore::QAspectJob::dependencies() const': gives a type Python "
-        "has no way to take yet.")
+        "&Qt3DCore::QAspectJob::dependencies() const': gives "
+        "'std::vector<QWeakPointer<Qt3DCore::QAspectJob>>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def removeDependency(*__, **_) -> Never:

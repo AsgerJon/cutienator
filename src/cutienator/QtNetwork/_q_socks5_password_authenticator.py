@@ -13,12 +13,27 @@ QSocks5PasswordAuthenticator binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QSocks5Authenticator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional, Tuple
+
+  from . import QTcpSocket
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTcpSocket = WAIT['QTcpSocket']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSocks5PasswordAuthenticator(QSocks5Authenticator):
@@ -39,19 +54,15 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   -----------
 
   Every function of Qt's QSocks5PasswordAuthenticator that has a ritual and
-  that Python can call so far, 1 name in all: 'errorString'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 3 names in all: 'beginAuthenticate',
+  'continueAuthenticate', 'errorString'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'char QSocks5PasswordAuthenticator::methodId()': gives a single
     letter as C has it.
-  - Qt's 'bool QSocks5PasswordAuthenticator::beginAuthenticate(QTcpSocket
-    *socket, bool *completed)': takes a number to change where it is.
-  - Qt's 'bool QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket
-    *socket, bool *completed)': takes a number to change where it is.
   - Qt's 'QSocks5PasswordAuthenticator::~QSocks5PasswordAuthenticator()': the
     destructor: Python removes its C++ QSocks5PasswordAuthenticator by it,
     and has no other use for it.
@@ -160,6 +171,80 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def beginAuthenticate(
+      self,
+      socket: Optional[QTcpSocket],
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QSocks5PasswordAuthenticator::beginAuthenticate(QTcpSocket *socket, bool
+    *completed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5passwordauthenticator.html
+
+    Parameters
+    ----------
+
+    socket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'completed'.
+    """
+    #  bool QSocks5PasswordAuthenticator::beginAuthenticate(QTcpSocket
+    #      *socket, bool *completed)
+    completed = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN28QSocks5PasswordAuthenticator17beginAuthenticateEP10QTcp'
+        'SocketPb',
+        self._addressOf(socket), ctypes.addressof(completed),
+    )
+    return given, completed.value
+
+  @overload(QTcpSocket)
+  @overload(NoneType)
+  def continueAuthenticate(
+      self,
+      socket: Optional[QTcpSocket],
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket *socket,
+    bool *completed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5passwordauthenticator.html
+
+    Parameters
+    ----------
+
+    socket : Optional[QTcpSocket]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'completed'.
+    """
+    #  bool QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket
+    #      *socket, bool *completed)
+    completed = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN28QSocks5PasswordAuthenticator20continueAuthenticateEP10Q'
+        'TcpSocketPb',
+        self._addressOf(socket), ctypes.addressof(completed),
+    )
+    return given, completed.value
 
   def errorString(self) -> str:
     """

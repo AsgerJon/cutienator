@@ -12,9 +12,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import Qt
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QDataStream, QTextStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
+  QTextStream = WAIT['QTextStream']
 
 
 class qfloat16(CuteMixin, metaclass=MetaCute):
@@ -30,13 +41,13 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qfloat16 that has a ritual and that Python can call
-  so far, 30 names in all: 'isInf', 'isNaN', 'isFinite', 'fpClassify',
+  so far, 31 names in all: 'isInf', 'isNaN', 'isFinite', 'fpClassify',
   'copySign', '_limit_epsilon', '_limit_min', '_limit_denorm_min',
   '_limit_max', '_limit_lowest', '_limit_infinity', '_limit_quiet_NaN',
   '_limit_signaling_NaN', 'isNormal', '__pos__', '__neg__', '__add__',
   '__sub__', '__mul__', '__truediv__', '__radd__', '__rsub__', '__rmul__',
-  '__rtruediv__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  '__rtruediv__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,29 +121,29 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   - Qt's 'qfloat16 &operator/=(qfloat16 &lhs, float rhs)': an operator Python
     has no name for.
   - Qt's 'bool operator==(const qfloat16 &lhs, const long double &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator!=(const qfloat16 &lhs, const long double &rhs)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool operator<(const qfloat16 &lhs, const long double &rhs)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'bool operator>(const qfloat16 &lhs, const long double &rhs)': takes
-    a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
+  - Qt's 'bool operator<(const qfloat16 &lhs, const long double &rhs)': names
+    'long double', which has no cute class yet.
+  - Qt's 'bool operator>(const qfloat16 &lhs, const long double &rhs)': names
+    'long double', which has no cute class yet.
   - Qt's 'bool operator<=(const qfloat16 &lhs, const long double &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator>=(const qfloat16 &lhs, const long double &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator==(const long double &lhs, const qfloat16 &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator!=(const long double &lhs, const qfloat16 &rhs)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool operator<(const long double &lhs, const qfloat16 &rhs)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'bool operator>(const long double &lhs, const qfloat16 &rhs)': takes
-    a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
+  - Qt's 'bool operator<(const long double &lhs, const qfloat16 &rhs)': names
+    'long double', which has no cute class yet.
+  - Qt's 'bool operator>(const long double &lhs, const qfloat16 &rhs)': names
+    'long double', which has no cute class yet.
   - Qt's 'bool operator<=(const long double &lhs, const qfloat16 &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator>=(const long double &lhs, const qfloat16 &rhs)':
-    takes a type Python has no way to hand over yet.
+    names 'long double', which has no cute class yet.
   - Qt's 'bool operator==(const double &lhs, const qfloat16 &rhs)': takes in
     Python what 'bool operator==(const qfloat16 &lhs, const double &rhs)'
     takes.
@@ -529,12 +540,8 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const quint64 &lhs, const qfloat16 &rhs)': takes in
     Python what 'bool operator<=(const qfloat16 &lhs, const qint8 &rhs)'
     takes.
-  - Qt's 'QDataStream &operator<<(QDataStream &ds, qfloat16 f)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &ds, qfloat16 &f)': an operator
     between other classes, written inside this one.
-  - Qt's 'QTextStream &operator<<(QTextStream &ts, qfloat16 f)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QTextStream &operator>>(QTextStream &ts, qfloat16 &f)': an operator
     between other classes, written inside this one.
   - Qt's 'qfloat16::~qfloat16()': the destructor: Python removes its C++
@@ -705,6 +712,12 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qfloat16'
+
+  #  What C++ makes a qfloat16 of, unasked, where a qfloat16 is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a qfloat16 is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('float',)
 
   #  Qt's '~qfloat16()'. Naming it makes this a value class: Python owns
   #  every C++ qfloat16 behind a cute one, and removes it by this ritual.
@@ -1688,6 +1701,73 @@ class qfloat16(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDataStream)
+  def __rlshift__(self, ds: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &ds, qfloat16 f)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator<<
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &ds, qfloat16 f)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStream8qfloat16',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload(QTextStream)
+  def __rlshift__(self, ts: QTextStream) -> Optional[QTextStream]:
+    """
+    Calls Qt's 'QTextStream &operator<<(QTextStream &ts, qfloat16 f)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfloat16.html#operator<<
+
+    Parameters
+    ----------
+
+    ts : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTextStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTextStream &operator<<(QTextStream &ts, qfloat16 f)
+    address = Rituals.call(
+        'ritual_ZlsR11QTextStream8qfloat16',
+        CuteMixin._addressOf(ts), CuteMixin._valueOf(self),
+    )
+    from . import QTextStream
+    return QTextStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

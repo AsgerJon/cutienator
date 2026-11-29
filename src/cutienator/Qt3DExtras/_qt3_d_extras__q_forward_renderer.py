@@ -407,7 +407,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
   @overload(Qt3DRender.QClearBuffers.BufferType)
   def setBuffersToClear(
       self,
-      a0: Qt3DRender.QClearBuffers.BufferType,
+      buffers: Qt3DRender.QClearBuffers.BufferType,
   ) -> None:
     """
     Calls Qt's 'void
@@ -420,7 +420,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     Parameters
     ----------
 
-    a0 : Qt3DRender.QClearBuffers.BufferType
+    buffers : Qt3DRender.QClearBuffers.BufferType
       Passed on as its number.
     """
     #  void Qt3DExtras::QForwardRenderer::setBuffersToClear(Qt3DRender::
@@ -428,7 +428,7 @@ class QForwardRenderer(Qt3DRender.QTechniqueFilter):
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras16QForwardRenderer17setBuffersToClearEN10Qt3D'
         'Render13QClearBuffers10BufferTypeE',
-        a0.value,
+        buffers.value,
     )
 
   @overload(WAIT['Qt3DCore.QEntity'])

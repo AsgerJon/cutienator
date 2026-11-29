@@ -52,8 +52,9 @@ class Script(CuteMixin, metaclass=MetaCute):
     QV4::Compiler::ContextType contextType, InheritContext inheritContext)':
     names 'QList<QQmlError>', which has no cute class yet.
   - Qt's 'QV4::Script::Script(ExecutionEngine *engine, QmlContext *qml, const
-    QQmlRefPointer<ExecutableCompilationUnit> &compilationUnit)': takes a
-    type Python has no way to hand over yet.
+    QQmlRefPointer<ExecutableCompilationUnit> &compilationUnit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QV4::Script::~Script()': the destructor: Python never removes a C++
     QV4::Script.
   - Qt's 'QQmlRefPointer<ExecutableCompilationUnit>

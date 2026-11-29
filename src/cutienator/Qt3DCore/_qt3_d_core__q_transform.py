@@ -55,7 +55,7 @@ class QTransform(Qt3DCore.QComponent):
   'scaleChanged', 'scale3DChanged', 'rotationChanged', 'translationChanged',
   'matrixChanged', 'rotationXChanged', 'rotationYChanged',
   'rotationZChanged', 'worldMatrixChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QTransform(Qt3DCore.QComponent):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QTransform::~QTransform()': the destructor: Python never
     removes a C++ Qt3DCore::QTransform.
-  - Qt's 'Qt3DCore::QTransform::QTransform(QTransformPrivate &dd, QNode
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QTransformPrivate *Qt3DCore::QTransform::d_func() const':
     takes in Python what 'QTransformPrivate *Qt3DCore::QTransform::d_func()'
     takes.
@@ -903,6 +901,40 @@ class QTransform(Qt3DCore.QComponent):
     self._noteCreation(QTransform, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore10QTransformC1EPNS_5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QTransformPrivate'])
+  @overload(WAIT['Qt3DCore.QTransformPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QTransformPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QTransformPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QTransform::QTransform(QTransformPrivate &dd, QNode *parent)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qtransform.html#QTransform
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QTransformPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QTransform::QTransform(QTransformPrivate &dd, QNode *parent)
+    self._noteCreation(QTransform, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QTransformC1ERNS_17QTransformPrivateEPNS_5QNod'
+        'eE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

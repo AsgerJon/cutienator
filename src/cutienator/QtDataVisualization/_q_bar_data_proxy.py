@@ -79,27 +79,28 @@ class QBarDataProxy(QAbstractDataProxy):
   - Qt's 'void QBarDataProxy::setRow(int rowIndex, QBarDataRow *row, const
     QString &label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
-    &rows)': takes a type Python has no way to hand over yet.
+    &rows)': names 'QBarDataArray', which has no cute class yet.
   - Qt's 'void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
-    &rows, const QStringList &labels)': takes a type Python has no way to
-    hand over yet.
+    &rows, const QStringList &labels)': names 'QBarDataArray', which has no
+    cute class yet.
   - Qt's 'int QBarDataProxy::addRow(QBarDataRow *row)': names 'QBarDataRow',
     which has no cute class yet.
   - Qt's 'int QBarDataProxy::addRow(QBarDataRow *row, const QString &label)':
     names 'QBarDataRow', which has no cute class yet.
-  - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows)': names
+    'QBarDataArray', which has no cute class yet.
   - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows, const
-    QStringList &labels)': takes a type Python has no way to hand over yet.
+    QStringList &labels)': names 'QBarDataArray', which has no cute class
+    yet.
   - Qt's 'void QBarDataProxy::insertRow(int rowIndex, QBarDataRow *row)':
     names 'QBarDataRow', which has no cute class yet.
   - Qt's 'void QBarDataProxy::insertRow(int rowIndex, QBarDataRow *row, const
     QString &label)': names 'QBarDataRow', which has no cute class yet.
   - Qt's 'void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
-    &rows)': takes a type Python has no way to hand over yet.
+    &rows)': names 'QBarDataArray', which has no cute class yet.
   - Qt's 'void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
-    &rows, const QStringList &labels)': takes a type Python has no way to
-    hand over yet.
+    &rows, const QStringList &labels)': names 'QBarDataArray', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -807,18 +808,19 @@ class QBarDataProxy(QAbstractDataProxy):
   @staticmethod
   def addRows(*__, **_) -> Never:
     """
-    - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows)': takes a
-      type Python has no way to hand over yet.
+    - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows)': names
+      'QBarDataArray', which has no cute class yet.
     - Qt's 'int QBarDataProxy::addRows(const QBarDataArray &rows, const
-      QStringList &labels)': takes a type Python has no way to hand over yet.
+      QStringList &labels)': names 'QBarDataArray', which has no cute class
+      yet.
     """
     raise NotImplementedError(
         "'QBarDataProxy.addRows' has no cute function yet. Qt's 'int "
-        "QBarDataProxy::addRows(const QBarDataArray &rows)': takes a type "
-        "Python has no way to hand over yet. Qt's 'int "
+        "QBarDataProxy::addRows(const QBarDataArray &rows)': names "
+        "'QBarDataArray', which has no cute class yet. Qt's 'int "
         "QBarDataProxy::addRows(const QBarDataArray &rows, const "
-        "QStringList &labels)': takes a type Python has no way to hand over "
-        "yet.")
+        "QStringList &labels)': names 'QBarDataArray', which has no cute "
+        "class yet.")
 
   @staticmethod
   def array(*__, **_) -> Never:
@@ -852,18 +854,18 @@ class QBarDataProxy(QAbstractDataProxy):
   def insertRows(*__, **_) -> Never:
     """
     - Qt's 'void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
-      &rows)': takes a type Python has no way to hand over yet.
+      &rows)': names 'QBarDataArray', which has no cute class yet.
     - Qt's 'void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
-      &rows, const QStringList &labels)': takes a type Python has no way to
-      hand over yet.
+      &rows, const QStringList &labels)': names 'QBarDataArray', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'QBarDataProxy.insertRows' has no cute function yet. Qt's 'void "
         "QBarDataProxy::insertRows(int rowIndex, const QBarDataArray "
-        "&rows)': takes a type Python has no way to hand over yet. Qt's "
+        "&rows)': names 'QBarDataArray', which has no cute class yet. Qt's "
         "'void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray "
-        "&rows, const QStringList &labels)': takes a type Python has no way "
-        "to hand over yet.")
+        "&rows, const QStringList &labels)': names 'QBarDataArray', which "
+        "has no cute class yet.")
 
   @staticmethod
   def rowAt(*__, **_) -> Never:
@@ -896,15 +898,15 @@ class QBarDataProxy(QAbstractDataProxy):
   def setRows(*__, **_) -> Never:
     """
     - Qt's 'void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
-      &rows)': takes a type Python has no way to hand over yet.
+      &rows)': names 'QBarDataArray', which has no cute class yet.
     - Qt's 'void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
-      &rows, const QStringList &labels)': takes a type Python has no way to
-      hand over yet.
+      &rows, const QStringList &labels)': names 'QBarDataArray', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'QBarDataProxy.setRows' has no cute function yet. Qt's 'void "
         "QBarDataProxy::setRows(int rowIndex, const QBarDataArray &rows)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
+        "names 'QBarDataArray', which has no cute class yet. Qt's 'void "
         "QBarDataProxy::setRows(int rowIndex, const QBarDataArray &rows, "
-        "const QStringList &labels)': takes a type Python has no way to "
-        "hand over yet.")
+        "const QStringList &labels)': names 'QBarDataArray', which has no "
+        "cute class yet.")

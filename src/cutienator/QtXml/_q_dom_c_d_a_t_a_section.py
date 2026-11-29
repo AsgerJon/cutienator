@@ -85,6 +85,12 @@ class QDomCDATASection(QDomText):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomCDATASection'
 
+  #  What C++ makes a QDomCDATASection of, unasked, where a QDomCDATASection
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDomCDATASection is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomCDATASectionPrivate',)
+
   #  Qt's '~QDomCDATASection()'. Naming it makes this a value class: Python
   #  owns every C++ QDomCDATASection behind a cute one, and removes it by
   #  this ritual.

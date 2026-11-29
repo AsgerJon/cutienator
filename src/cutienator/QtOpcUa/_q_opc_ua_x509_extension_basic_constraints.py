@@ -224,7 +224,7 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
         ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaX509ExtensionBasicConstraints) -> None:
+  def __init__(self, rhs: QOpcUaX509ExtensionBasicConstraints) -> None:
     """
     Notes what was given, for Qt's 'QOpcUaX509ExtensionBasicConstraints::
     QOpcUaX509ExtensionBasicConstraints(const
@@ -237,7 +237,7 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : QOpcUaX509ExtensionBasicConstraints
+    rhs : QOpcUaX509ExtensionBasicConstraints
       Passed on as a value: Qt reads the C++
       QOpcUaX509ExtensionBasicConstraints, which stays Python's own.
     """
@@ -247,7 +247,7 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
     self._noteCreation(
         QOpcUaX509ExtensionBasicConstraints, lambda: Rituals.call(
             'ritual_ZN35QOpcUaX509ExtensionBasicConstraintsC1ERKS_',
-            self._valueOf(a0),
+            self._valueOf(rhs),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

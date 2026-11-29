@@ -20,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import Q3DLight
 else:
@@ -46,7 +46,8 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Q3DLightPrivate yet. It can be made from Python, in 1
+  Every function of Qt's Q3DLightPrivate that has a ritual and that Python
+  can call so far, 1 name in all: 'sync'. It can be made from Python, in 1
   way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -54,8 +55,6 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'Q3DLightPrivate::~Q3DLightPrivate()': the destructor: Python
     removes its C++ Q3DLightPrivate by it, and has no other use for it.
-  - Qt's 'void Q3DLightPrivate::sync(Q3DLight &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -69,9 +68,6 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Q3DLightPrivate back gives a copy the ritual made for
     Python, in a new cute Q3DLightPrivate.
-  - Each name of Qt's Q3DLightPrivate that has no cute function yet, 'sync',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +81,12 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DLightPrivate'
+
+  #  What C++ makes a Q3DLightPrivate of, unasked, where a Q3DLightPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a Q3DLightPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Q3DLight',)
 
   #  Qt's '~Q3DLightPrivate()'. Naming it makes this a value class: Python
   #  owns every C++ Q3DLightPrivate behind a cute one, and removes it by this
@@ -161,13 +163,21 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def sync(*__, **_) -> Never:
+  @overload(Q3DLight)
+  def sync(self, other: Q3DLight) -> None:
     """
-    Qt's 'void Q3DLightPrivate::sync(Q3DLight &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void Q3DLightPrivate::sync(Q3DLight &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/q3dlightprivate.html#sync
+
+    Parameters
+    ----------
+
+    other : Q3DLight
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'Q3DLightPrivate.sync' has no cute function yet. Qt's 'void "
-        "Q3DLightPrivate::sync(Q3DLight &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void Q3DLightPrivate::sync(Q3DLight &other)
+    self.uglySide.call(
+        'ritual_ZN15Q3DLightPrivate4syncER8Q3DLight', self._addressOf(other),
+    )

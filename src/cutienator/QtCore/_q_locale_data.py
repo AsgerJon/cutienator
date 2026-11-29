@@ -12,6 +12,7 @@ QLocaleData binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -23,7 +24,7 @@ from ..occult import Rituals
 from . import QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from . import QLocaleId
 
@@ -41,11 +42,11 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocaleData that has a ritual and that Python can
-  call so far, 40 names in all: 'validateChars', 'id', 'groupSizes',
-  'startListPattern', 'midListPattern', 'endListPattern', 'pairListPattern',
-  'listDelimit', 'decimalSeparator', 'groupDelim', 'percent', 'zero',
-  'minus', 'plus', 'exponential', 'quoteStart', 'quoteEnd',
-  'quoteStartAlternate', 'quoteEndAlternate', 'longDateFormat',
+  call so far, 41 names in all: 'convertDoubleToFloat', 'validateChars',
+  'id', 'groupSizes', 'startListPattern', 'midListPattern', 'endListPattern',
+  'pairListPattern', 'listDelimit', 'decimalSeparator', 'groupDelim',
+  'percent', 'zero', 'minus', 'plus', 'exponential', 'quoteStart',
+  'quoteEnd', 'quoteStartAlternate', 'quoteEndAlternate', 'longDateFormat',
   'shortDateFormat', 'longTimeFormat', 'shortTimeFormat',
   'longDayNamesStandalone', 'longDayNames', 'shortDayNamesStandalone',
   'shortDayNames', 'narrowDayNamesStandalone', 'narrowDayNames',
@@ -58,8 +59,6 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'float QLocaleData::convertDoubleToFloat(double d, bool *ok)': takes
-    a number to change where it is.
   - Qt's 'QSimpleParsedNumber<qint64>
     QLocaleData::bytearrayToLongLong(QByteArrayView num, int base)': gives a
     type Python has no way to take yet.
@@ -93,14 +92,14 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QLocaleData.
   - Each name of Qt's QLocaleData that has no cute function yet,
     'allLocaleDataRows', 'applyIntegerFormatting', 'bytearrayToLongLong',
-    'bytearrayToUnsLongLong', 'c', 'convertDoubleToFloat',
-    'dataForLocaleIndex', 'decimalForm', 'decimalPoint', 'digitSequence',
-    'doubleToString', 'exponentForm', 'exponentSeparator', 'findLocaleIndex',
-    'groupSeparator', 'listSeparator', 'longLongToString', 'negativeSign',
-    'numberToCLocale', 'percentSign', 'positiveSign', 'signPrefix',
-    'stringToDouble', 'stringToLongLong', 'stringToUnsLongLong',
-    'unsLongLongToString', 'zeroDigit', 'zeroUcs', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'bytearrayToUnsLongLong', 'c', 'dataForLocaleIndex', 'decimalForm',
+    'decimalPoint', 'digitSequence', 'doubleToString', 'exponentForm',
+    'exponentSeparator', 'findLocaleIndex', 'groupSeparator',
+    'listSeparator', 'longLongToString', 'negativeSign', 'numberToCLocale',
+    'percentSign', 'positiveSign', 'signPrefix', 'stringToDouble',
+    'stringToLongLong', 'stringToUnsLongLong', 'unsLongLongToString',
+    'zeroDigit', 'zeroUcs', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocaleData, each a class in here as in C++,
@@ -1227,6 +1226,35 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(float)
+  def convertDoubleToFloat(d: float) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QLocaleData::convertDoubleToFloat(double d, bool *ok)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocaledata.html#convertDoubleToFloat
+
+    Parameters
+    ----------
+
+    d : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QLocaleData::convertDoubleToFloat(double d, bool *ok)
+    ok = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN11QLocaleData20convertDoubleToFloatEdPb',
+        d, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2107,17 +2135,6 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
         "*QLocaleData::c()': Qt's library has no name for it, and its code "
         "in Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'locale_index'.")
-
-  @staticmethod
-  def convertDoubleToFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QLocaleData::convertDoubleToFloat(double d, bool *ok)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocaleData.convertDoubleToFloat' has no cute function yet. Qt's "
-        "'float QLocaleData::convertDoubleToFloat(double d, bool *ok)': "
-        "takes a number to change where it is.")
 
   @staticmethod
   def dataForLocaleIndex(*__, **_) -> Never:

@@ -189,7 +189,7 @@ class QNearFieldManagerPrivate(QObject):
     return self.uglySide.call(ritual)
 
   @overload(QNearFieldTarget.AccessMethod)
-  def isSupported(self, a0: QNearFieldTarget.AccessMethod) -> bool:
+  def isSupported(self, accessMethod: QNearFieldTarget.AccessMethod) -> bool:
     """
     Calls Qt's 'bool
     QNearFieldManagerPrivate::isSupported(QNearFieldTarget::AccessMethod a0)
@@ -201,7 +201,7 @@ class QNearFieldManagerPrivate(QObject):
     Parameters
     ----------
 
-    a0 : QNearFieldTarget.AccessMethod
+    accessMethod : QNearFieldTarget.AccessMethod
       Passed on as its number.
     """
     #  bool QNearFieldManagerPrivate::isSupported(QNearFieldTarget::
@@ -213,14 +213,14 @@ class QNearFieldManagerPrivate(QObject):
       ritual = (
           'ritual_own_ZNK24QNearFieldManagerPrivate11isSupportedEN16QNearFi'
           'eldTarget12AccessMethodE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, accessMethod.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setUserInformation(self, a0: str) -> None:
+  def setUserInformation(self, message: str) -> None:
     """
     Calls Qt's 'void QNearFieldManagerPrivate::setUserInformation(const
     QString &a0)'.
@@ -231,7 +231,7 @@ class QNearFieldManagerPrivate(QObject):
     Parameters
     ----------
 
-    a0 : str
+    message : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QNearFieldManagerPrivate::setUserInformation(const QString &a0)
@@ -241,7 +241,7 @@ class QNearFieldManagerPrivate(QObject):
       ritual = (
           'ritual_own_ZN24QNearFieldManagerPrivate18setUserInformationERK7Q'
           'String')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, message)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +293,10 @@ class QNearFieldManagerPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QNearFieldTarget.AccessMethod)
-  def startTargetDetection(self, a0: QNearFieldTarget.AccessMethod) -> bool:
+  def startTargetDetection(
+      self,
+      accessMethod: QNearFieldTarget.AccessMethod,
+  ) -> bool:
     """
     Calls Qt's 'bool
     QNearFieldManagerPrivate::startTargetDetection(QNearFieldTarget::
@@ -305,7 +308,7 @@ class QNearFieldManagerPrivate(QObject):
     Parameters
     ----------
 
-    a0 : QNearFieldTarget.AccessMethod
+    accessMethod : QNearFieldTarget.AccessMethod
       Passed on as its number.
     """
     #  bool QNearFieldManagerPrivate::startTargetDetection(QNearFieldTarget::
@@ -317,10 +320,10 @@ class QNearFieldManagerPrivate(QObject):
       ritual = (
           'ritual_own_ZN24QNearFieldManagerPrivate20startTargetDetectionEN1'
           '6QNearFieldTarget12AccessMethodE')
-    return self.uglySide.call(ritual, a0.value)
+    return self.uglySide.call(ritual, accessMethod.value)
 
   @overload(str)
-  def stopTargetDetection(self, a0: str) -> None:
+  def stopTargetDetection(self, errorMessage: str) -> None:
     """
     Calls Qt's 'void QNearFieldManagerPrivate::stopTargetDetection(const
     QString &a0)'.
@@ -331,7 +334,7 @@ class QNearFieldManagerPrivate(QObject):
     Parameters
     ----------
 
-    a0 : str
+    errorMessage : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QNearFieldManagerPrivate::stopTargetDetection(const QString &a0)
@@ -342,7 +345,7 @@ class QNearFieldManagerPrivate(QObject):
       ritual = (
           'ritual_own_ZN24QNearFieldManagerPrivate19stopTargetDetectionERK7'
           'QString')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, errorMessage)
 
   @overload(QNearFieldManager.AdapterState)
   def adapterStateChanged(

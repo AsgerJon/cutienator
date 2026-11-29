@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QVariant
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaType
 else:
@@ -41,7 +41,7 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlField that has a ritual and that Python can call
-  so far, 33 names in all: '__eq__', '__ne__', 'setValue', 'value',
+  so far, 34 names in all: 'swap', '__eq__', '__ne__', 'setValue', 'value',
   'setName', 'name', 'setTableName', 'tableName', 'isNull', 'setReadOnly',
   'isReadOnly', 'clear', 'isAutoValue', 'metaType', 'setMetaType', 'type',
   'setType', 'setRequiredStatus', 'setRequired', 'setLength', 'setPrecision',
@@ -61,8 +61,6 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlField::~QSqlField()': the destructor: Python removes its C++
     QSqlField by it, and has no other use for it.
-  - Qt's 'void QSqlField::swap(QSqlField &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,8 +78,6 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSqlField back gives a copy the ritual made for
     Python, in a new cute QSqlField.
-  - Each name of Qt's QSqlField that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSqlField, each a class in here as in C++,
@@ -742,6 +738,25 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSqlField) -> None:
+    """
+    Calls Qt's 'void QSqlField::swap(QSqlField &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlfield.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlField
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlField::swap(QSqlField &other)
+    self.uglySide.call(
+        'ritual_ZN9QSqlField4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QSqlField::clear()'.
@@ -759,14 +774,3 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlField::detach()
     self.uglySide.call('ritual_ZN9QSqlField6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlField::swap(QSqlField &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlField.swap' has no cute function yet. Qt's 'void "
-        "QSqlField::swap(QSqlField &other)': takes a type Python has no way "
-        "to hand over yet.")

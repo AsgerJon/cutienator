@@ -63,8 +63,9 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     const': gives a type Python has no way to take yet.
   - Qt's 'ClipResults
     Qt3DAnimation::Animation::AdditiveClipBlend::doBlend(const
-    QList<ClipResults> &blendData) const': takes a type Python has no way to
-    hand over yet.
+    QList<ClipResults> &blendData) const': names
+    'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute class
+    yet.
 
   What to expect
   --------------

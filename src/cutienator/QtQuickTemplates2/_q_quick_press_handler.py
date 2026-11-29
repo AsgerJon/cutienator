@@ -12,22 +12,26 @@ QQuickPressHandler binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QTimerEvent
   from ..QtGui import QMouseEvent
+  from ..QtQuick import QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMouseEvent = WAIT['QMouseEvent']
+  QQuickItem = WAIT['QQuickItem']
   QTimerEvent = WAIT['QTimerEvent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,17 +48,10 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickPressHandler that has a ritual and that Python
-  can call so far, 6 names in all: 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent', 'timerEvent', 'clearDelayedMouseEvent', 'isActive'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QQuickPressHandler::isSignalConnected(QQuickItem *item, const
-    char *signalName, int &signalIndex)': takes a number to change where it
-    is.
+  can call so far, 7 names in all: 'mousePressEvent', 'mouseMoveEvent',
+  'mouseReleaseEvent', 'timerEvent', 'clearDelayedMouseEvent', 'isActive',
+  'isSignalConnected'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What to expect
   --------------
@@ -67,14 +64,59 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickPressHandler.
-  - Each name of Qt's QQuickPressHandler that has no cute function yet,
-    'isSignalConnected', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QQuickItem, str, int)
+  @overload(QQuickItem, NoneType, int)
+  @overload(NoneType, str, int)
+  @overload(NoneType, NoneType, int)
+  def isSignalConnected(
+      item: Optional[QQuickItem],
+      signalName: Optional[str],
+      signalIndex: int,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QQuickPressHandler::isSignalConnected(QQuickItem *item,
+    const char *signalName, int &signalIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpresshandler.html#isSignalConnected
+
+    Parameters
+    ----------
+
+    item : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    signalName : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    signalIndex : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'signalIndex'.
+    """
+    #  bool QQuickPressHandler::isSignalConnected(QQuickItem *item, const
+    #      char *signalName, int &signalIndex)
+    signalIndex = ctypes.c_int(signalIndex)
+    given = Rituals.call(
+        'ritual_ZN18QQuickPressHandler17isSignalConnectedEP10QQuickItemPKcR'
+        'i',
+        CuteMixin._addressOf(item), CuteMixin._bytesOf(signalName),
+        ctypes.addressof(signalIndex),
+    )
+    return given, signalIndex.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,16 +283,3 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQuickPressHandler::isActive()
     return self.uglySide.call('ritual_ZN18QQuickPressHandler8isActiveEv')
-
-  @staticmethod
-  def isSignalConnected(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickPressHandler::isSignalConnected(QQuickItem *item, const
-    char *signalName, int &signalIndex)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QQuickPressHandler.isSignalConnected' has no cute function yet. "
-        "Qt's 'bool QQuickPressHandler::isSignalConnected(QQuickItem *item, "
-        "const char *signalName, int &signalIndex)': takes a number to "
-        "change where it is.")

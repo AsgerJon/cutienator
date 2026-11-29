@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -37,15 +38,13 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QModbusPdu that has a ritual and that Python can
   call so far, 9 names in all: 'isValid', 'exceptionCode', 'isException',
   'size', 'dataSize', 'functionCode', 'setFunctionCode', 'data', 'setData'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QModbusPdu::~QModbusPdu()': the destructor: Python never removes a
     C++ QModbusPdu.
-  - Qt's 'QModbusPdu::QModbusPdu(const QModbusPdu &a0)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QModbusPdu &QModbusPdu::operator=(const QModbusPdu &a0)':
     assignment: Python binds a name and has no operator for it.
 
@@ -343,6 +342,26 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModbusPdu, lambda: Rituals.call(
         'ritual_ZN10QModbusPduC1ENS_12FunctionCodeERK10QByteArray',
         code.value, self._valueOf(newData),
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QModbusPdu) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusPdu::QModbusPdu(const QModbusPdu
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#QModbusPdu
+
+    Parameters
+    ----------
+
+    a0 : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QModbusPdu::QModbusPdu(const QModbusPdu &a0)
+    self._noteCreation(QModbusPdu, lambda: Rituals.call(
+        'ritual_ZN10QModbusPduC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

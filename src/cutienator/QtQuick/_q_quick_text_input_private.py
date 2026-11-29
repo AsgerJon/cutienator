@@ -1263,7 +1263,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
   @overload(QQuickTextInput.HAlignment, bool)
   def setHAlign(
       self,
-      a0: QQuickTextInput.HAlignment,
+      align: QQuickTextInput.HAlignment,
       forceAlign: bool = False,
   ) -> bool:
     """
@@ -1277,7 +1277,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     Parameters
     ----------
 
-    a0 : QQuickTextInput.HAlignment
+    align : QQuickTextInput.HAlignment
       Passed on as its number.
 
     forceAlign : bool
@@ -1288,7 +1288,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     return self.uglySide.call(
         'ritual_ZN22QQuickTextInputPrivate9setHAlignEN15QQuickTextInput10HA'
         'lignmentEb',
-        a0.value, forceAlign,
+        align.value, forceAlign,
     )
 
   @overload(bool)
@@ -2145,7 +2145,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     self.uglySide.call('ritual_ZN22QQuickTextInputPrivate9selectAllEv')
 
   @overload(str)
-  def insert(self, a0: str) -> None:
+  def insert(self, newText: str) -> None:
     """
     Calls Qt's 'void QQuickTextInputPrivate::insert(const QString &a0)'.
 
@@ -2154,12 +2154,12 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     Parameters
     ----------
 
-    a0 : str
+    newText : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickTextInputPrivate::insert(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN22QQuickTextInputPrivate6insertERK7QString', a0,
+        'ritual_ZN22QQuickTextInputPrivate6insertERK7QString', newText,
     )
 
   def clear(self) -> None:
@@ -2172,7 +2172,7 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     self.uglySide.call('ritual_ZN22QQuickTextInputPrivate5clearEv')
 
   @overload(int)
-  def selectWordAtPos(self, a0: int) -> None:
+  def selectWordAtPos(self, cursor: int) -> None:
     """
     Calls Qt's 'void QQuickTextInputPrivate::selectWordAtPos(int a0)'.
 
@@ -2182,12 +2182,12 @@ class QQuickTextInputPrivate(QQuickImplicitSizeItemPrivate):
     Parameters
     ----------
 
-    a0 : int
+    cursor : int
       Passed on as it is.
     """
     #  void QQuickTextInputPrivate::selectWordAtPos(int a0)
     self.uglySide.call(
-        'ritual_ZN22QQuickTextInputPrivate15selectWordAtPosEi', a0,
+        'ritual_ZN22QQuickTextInputPrivate15selectWordAtPosEi', cursor,
     )
 
   def fixup(self) -> bool:

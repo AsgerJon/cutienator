@@ -9,13 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QSqlRelation(CuteMixin, metaclass=MetaCute):
@@ -31,14 +29,13 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlRelation that has a ritual and that Python can
-  call so far, 4 names in all: 'tableName', 'indexColumn', 'displayColumn',
-  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 5 names in all: 'swap', 'tableName', 'indexColumn',
+  'displayColumn', 'isValid'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSqlRelation::swap(QSqlRelation &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QSqlRelation::~QSqlRelation()': the destructor: Python removes its
     C++ QSqlRelation by it, and has no other use for it.
 
@@ -54,9 +51,6 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSqlRelation back gives a copy the ritual made for
     Python, in a new cute QSqlRelation.
-  - Each name of Qt's QSqlRelation that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,13 +217,21 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSqlRelation) -> None:
     """
-    Qt's 'void QSqlRelation::swap(QSqlRelation &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QSqlRelation::swap(QSqlRelation &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlrelation.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlRelation
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSqlRelation.swap' has no cute function yet. Qt's 'void "
-        "QSqlRelation::swap(QSqlRelation &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QSqlRelation::swap(QSqlRelation &other)
+    self.uglySide.call(
+        'ritual_ZN12QSqlRelation4swapERS_', self._addressOf(other),
+    )

@@ -53,10 +53,11 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs)': names
+    'QList<QDateTimePattern::Field>', which has no cute class yet.
   - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int
-    centuryStart)': takes a type Python has no way to hand over yet.
+    centuryStart)': names 'QList<QDateTimePattern::Field>', which has no cute
+    class yet.
   - Qt's 'std::optional<int> QDateTimePattern::baseYear() const': gives a
     type Python has no way to take yet.
   - Qt's 'QtTemporalPattern::ParseResult<QDateTime>
@@ -347,16 +348,18 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs)':
-      takes a type Python has no way to hand over yet.
+      names 'QList<QDateTimePattern::Field>', which has no cute class yet.
     - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int
-      centuryStart)': takes a type Python has no way to hand over yet.
+      centuryStart)': names 'QList<QDateTimePattern::Field>', which has no
+      cute class yet.
     """
     raise NotImplementedError(
         "'QDateTimePattern.__init__' has no cute function yet. Qt's "
         "'QDateTimePattern::QDateTimePattern(const QList<Field> &fs)': "
-        "takes a type Python has no way to hand over yet. Qt's "
-        "'QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int "
-        "centuryStart)': takes a type Python has no way to hand over yet.")
+        "names 'QList<QDateTimePattern::Field>', which has no cute class "
+        "yet. Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> "
+        "&fs, int centuryStart)': names 'QList<QDateTimePattern::Field>', "
+        "which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

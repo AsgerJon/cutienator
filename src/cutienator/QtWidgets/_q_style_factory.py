@@ -80,7 +80,7 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str)
-  def create(a0: str) -> Optional[QStyle]:
+  def create(key: str) -> Optional[QStyle]:
     """
     Calls Qt's 'QStyle *QStyleFactory::create(const QString &a0)'.
 
@@ -89,7 +89,7 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    key : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -100,7 +100,7 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QStyle *QStyleFactory::create(const QString &a0)
-    address = Rituals.call('ritual_ZN13QStyleFactory6createERK7QString', a0)
+    address = Rituals.call('ritual_ZN13QStyleFactory6createERK7QString', key)
     from . import QStyle
     return QStyle._cuteAt(address)
 

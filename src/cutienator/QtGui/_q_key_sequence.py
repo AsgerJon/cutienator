@@ -18,13 +18,14 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QKeyCombination
+  from ..QtCore import QDataStream, QKeyCombination
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QKeyCombination = WAIT['QKeyCombination']
 
 
@@ -41,11 +42,11 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QKeySequence that has a ritual and that Python can
-  call so far, 19 names in all: 'count', 'isEmpty', 'toString', 'fromString',
+  call so far, 21 names in all: 'count', 'isEmpty', 'toString', 'fromString',
   'listFromString', 'listToString', 'matches', 'mnemonic', 'keyBindings',
-  '__getitem__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  'isDetached', 'assign', 'setKey'. It can be made from Python, in 6 ways;
-  see '__init__'.
+  '__getitem__', 'swap', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
+  '__ge__', 'isDetached', 'assign', 'setKey', '__rlshift__'. It can be made
+  from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,14 +59,10 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QKeySequence &QKeySequence::operator=(QKeySequence &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QKeySequence::swap(QKeySequence &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &in, const QKeySequence &ks)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &in, QKeySequence &ks)': an
     operator between other classes, written inside this one.
-  - Qt's 'DataPtr &QKeySequence::data_ptr()': gives a type Python has no way
-    to take yet.
+  - Qt's 'DataPtr &QKeySequence::data_ptr()': gives 'QKeySequencePrivate *',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -85,8 +82,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   - A function giving a QKeySequence back gives a copy the ritual made for
     Python, in a new cute QKeySequence.
   - Each name of Qt's QKeySequence that has no cute function yet, 'data_ptr',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QKeySequence, each a class in here as in C++,
@@ -367,6 +364,12 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QKeySequence'
+
+  #  What C++ makes a QKeySequence of, unasked, where a QKeySequence is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QKeySequence is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str', 'int', 'QKeySequence.StandardKey',)
 
   #  Qt's '~QKeySequence()'. Naming it makes this a value class: Python owns
   #  every C++ QKeySequence behind a cute one, and removes it by this ritual.
@@ -702,6 +705,45 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, in_: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &in, const QKeySequence
+    &ks)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#operator<<
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &in, const QKeySequence &ks)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK12QKeySequence',
+        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,6 +925,25 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QKeySequence) -> None:
+    """
+    Calls Qt's 'void QKeySequence::swap(QKeySequence &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qkeysequence.html#swap
+
+    Parameters
+    ----------
+
+    other : QKeySequence
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QKeySequence::swap(QKeySequence &other)
+    self.uglySide.call(
+        'ritual_ZN12QKeySequence4swapERS_', self._addressOf(other),
+    )
+
   @overload(str)
   def assign(self, str: str) -> int:
     """
@@ -927,24 +988,13 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QKeySequence::data_ptr()': gives a type Python has no way
-    to take yet.
+    Qt's 'DataPtr &QKeySequence::data_ptr()': gives 'QKeySequencePrivate *',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QKeySequence.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QKeySequence::data_ptr()': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QKeySequence::swap(QKeySequence &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QKeySequence.swap' has no cute function yet. Qt's 'void "
-        "QKeySequence::swap(QKeySequence &other)': takes a type Python has "
-        "no way to hand over yet.")
+        "&QKeySequence::data_ptr()': gives 'QKeySequencePrivate *', which "
+        "has no cute class yet.")
 
 
 #  Qt's 'QList<QKeySequence>': the list of QKeySequence, which

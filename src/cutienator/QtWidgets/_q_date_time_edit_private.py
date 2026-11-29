@@ -78,8 +78,8 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   - Qt's 'const QDateTimeEdit *QDateTimeEditPrivate::q_func() const': takes
     in Python what 'QDateTimeEdit *QDateTimeEditPrivate::q_func()' takes.
   - Qt's 'QDateTime QDateTimeEditPrivate::validateAndInterpret(QString
-    &input, int &a1, QValidator::State &state, bool fixup) const': takes a
-    type Python has no way to hand over yet.
+    &input, int &a1, QValidator::State &state, bool fixup) const': names
+    'QValidator::State', which has no cute class yet.
   - Qt's 'void QDateTimeEditPrivate::emitSignals(EmitPolicy ep, const
     QVariant &old)': names the enum 'EmitPolicy', whose class cannot be named
     here.
@@ -1054,12 +1054,12 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   def validateAndInterpret(*__, **_) -> Never:
     """
     Qt's 'QDateTime QDateTimeEditPrivate::validateAndInterpret(QString
-    &input, int &a1, QValidator::State &state, bool fixup) const': takes a
-    type Python has no way to hand over yet.
+    &input, int &a1, QValidator::State &state, bool fixup) const': names
+    'QValidator::State', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDateTimeEditPrivate.validateAndInterpret' has no cute function "
         "yet. Qt's 'QDateTime "
         "QDateTimeEditPrivate::validateAndInterpret(QString &input, int "
-        "&a1, QValidator::State &state, bool fixup) const': takes a type "
-        "Python has no way to hand over yet.")
+        "&a1, QValidator::State &state, bool fixup) const': names "
+        "'QValidator::State', which has no cute class yet.")

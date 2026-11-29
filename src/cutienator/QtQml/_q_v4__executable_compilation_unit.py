@@ -81,8 +81,9 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     objectIndex) const': gives 'QList<const QQmlPropertyData *>', which has
     no cute class yet.
   - Qt's 'const QQmlRefPointer<QV4::CompiledData::CompilationUnit>
-    &QV4::ExecutableCompilationUnit::baseCompilationUnit() const': gives a
-    type Python has no way to take yet.
+    &QV4::ExecutableCompilationUnit::baseCompilationUnit() const': gives
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'QV4::ExecutableCompilationUnit::ExecutableCompilationUnit(
     QQmlRefPointer<CompiledData::CompilationUnit> &&compilationUnit)': takes
     a type Python has no way to hand over yet.
@@ -1307,15 +1308,17 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
   def baseCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'const QQmlRefPointer<QV4::CompiledData::CompilationUnit>
-    &QV4::ExecutableCompilationUnit::baseCompilationUnit() const': gives a
-    type Python has no way to take yet.
+    &QV4::ExecutableCompilationUnit::baseCompilationUnit() const': gives
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QV4.ExecutableCompilationUnit.baseCompilationUnit' has no cute "
         "function yet. Qt's 'const "
         "QQmlRefPointer<QV4::CompiledData::CompilationUnit> "
         "&QV4::ExecutableCompilationUnit::baseCompilationUnit() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def bindingPropertyDataPerObjectAt(*__, **_) -> Never:

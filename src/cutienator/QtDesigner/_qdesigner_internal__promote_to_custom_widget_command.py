@@ -59,8 +59,9 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
   ------------------------------------------
 
   - Qt's 'void qdesigner_internal::PromoteToCustomWidgetCommand::init(const
-    WidgetPointerList &widgets, const QString &customClassName)': takes a
-    type Python has no way to hand over yet.
+    WidgetPointerList &widgets, const QString &customClassName)': names
+    'qdesigner_internal::PromoteToCustomWidgetCommand::WidgetPointerList',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -225,12 +226,15 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
   def init(*__, **_) -> Never:
     """
     Qt's 'void qdesigner_internal::PromoteToCustomWidgetCommand::init(const
-    WidgetPointerList &widgets, const QString &customClassName)': takes a
-    type Python has no way to hand over yet.
+    WidgetPointerList &widgets, const QString &customClassName)': names
+    'qdesigner_internal::PromoteToCustomWidgetCommand::WidgetPointerList',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.PromoteToCustomWidgetCommand.init' has no cute "
         "function yet. Qt's 'void "
         "qdesigner_internal::PromoteToCustomWidgetCommand::init(const "
         "WidgetPointerList &widgets, const QString &customClassName)': "
-        "takes a type Python has no way to hand over yet.")
+        "names "
+        "'qdesigner_internal::PromoteToCustomWidgetCommand::WidgetPointerLis"
+        "t', which has no cute class yet.")

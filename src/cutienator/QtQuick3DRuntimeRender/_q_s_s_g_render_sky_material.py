@@ -47,12 +47,12 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     Python never removes a C++ QSSGRenderSkyMaterial.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRenderSkyMaterial::ensurePipeline(const QSSGRenderContextInterface
-    &sgContext)': takes a type Python has no way to hand over yet.
+    &sgContext)': gives a type Python has no way to take yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
     QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
-    &tonemapFeatures, quint32 tonemapKey, int viewCount)': takes a type
-    Python has no way to hand over yet.
+    &tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a type
+    Python has no way to take yet.
   - Qt's 'quint32 QSSGRenderSkyMaterial::updateUniforms(const
     QSSGRenderContextInterface &sgContext, const QMatrix4x4 &mvp, const
     QVarLengthArray<QMatrix4x4, 6> views)': takes a type Python has no way to
@@ -60,8 +60,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
   - Qt's 'void QSSGRenderSkyMaterial::updateBackgroundUniforms(const
     QSSGRenderContextInterface &sgContext, const QVarLengthArray<QMatrix4x4,
     2> &inverseProjections, const QVarLengthArray<QMatrix4x4, 2>
-    &viewRotations, float adjustY, float exposure)': takes a type Python has
-    no way to hand over yet.
+    &viewRotations, float adjustY, float exposure)': names
+    'QVarLengthArray<QMatrix4x4, 2>', which has no cute class yet.
   - Qt's 'QSSGRhiShaderPipelinePtr QSSGRenderSkyMaterial::buildPipeline(const
     QSSGRenderContextInterface &sgContext, QByteArray vertexShader, const
     QSSGShaderCustomMaterialAdapter::StringPairList
@@ -70,7 +70,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     QByteArray &fragmentMainSnippet, const
     QSSGShaderCustomMaterialAdapter::StringPairList &fragmentUniforms, const
     QSSGShaderFeatures &features, int viewCount, const QByteArray
-    &cacheKeyTag)': takes a type Python has no way to hand over yet.
+    &cacheKeyTag)': names 'QSSGShaderCustomMaterialAdapter::StringPairList',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -190,7 +191,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     QByteArray &fragmentMainSnippet, const
     QSSGShaderCustomMaterialAdapter::StringPairList &fragmentUniforms, const
     QSSGShaderFeatures &features, int viewCount, const QByteArray
-    &cacheKeyTag)': takes a type Python has no way to hand over yet.
+    &cacheKeyTag)': names 'QSSGShaderCustomMaterialAdapter::StringPairList',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderSkyMaterial.buildPipeline' has no cute function yet. "
@@ -203,8 +205,9 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
         "const QByteArray &fragmentMainSnippet, const "
         "QSSGShaderCustomMaterialAdapter::StringPairList &fragmentUniforms, "
         "const QSSGShaderFeatures &features, int viewCount, const "
-        "QByteArray &cacheKeyTag)': takes a type Python has no way to hand "
-        "over yet.")
+        "QByteArray &cacheKeyTag)': names "
+        "'QSSGShaderCustomMaterialAdapter::StringPairList', which has no "
+        "cute class yet.")
 
   @staticmethod
   def ensureBackgroundPipeline(*__, **_) -> Never:
@@ -212,30 +215,30 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRenderSkyMaterial::ensureBackgroundPipeline(const
     QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures
-    &tonemapFeatures, quint32 tonemapKey, int viewCount)': takes a type
-    Python has no way to hand over yet.
+    &tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a type
+    Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRenderSkyMaterial.ensureBackgroundPipeline' has no cute "
         "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
         "QSSGRenderSkyMaterial::ensureBackgroundPipeline(const "
         "QSSGRenderContextInterface &sgContext, const QSSGShaderFeatures "
-        "&tonemapFeatures, quint32 tonemapKey, int viewCount)': takes a "
-        "type Python has no way to hand over yet.")
+        "&tonemapFeatures, quint32 tonemapKey, int viewCount)': gives a "
+        "type Python has no way to take yet.")
 
   @staticmethod
   def ensurePipeline(*__, **_) -> Never:
     """
     Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRenderSkyMaterial::ensurePipeline(const QSSGRenderContextInterface
-    &sgContext)': takes a type Python has no way to hand over yet.
+    &sgContext)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRenderSkyMaterial.ensurePipeline' has no cute function yet. "
         "Qt's 'QSSGRhiShaderPipelinePtr "
         "QSSGRenderSkyMaterial::ensurePipeline(const "
-        "QSSGRenderContextInterface &sgContext)': takes a type Python has "
-        "no way to hand over yet.")
+        "QSSGRenderContextInterface &sgContext)': gives a type Python has "
+        "no way to take yet.")
 
   @staticmethod
   def updateBackgroundUniforms(*__, **_) -> Never:
@@ -243,8 +246,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
     Qt's 'void QSSGRenderSkyMaterial::updateBackgroundUniforms(const
     QSSGRenderContextInterface &sgContext, const QVarLengthArray<QMatrix4x4,
     2> &inverseProjections, const QVarLengthArray<QMatrix4x4, 2>
-    &viewRotations, float adjustY, float exposure)': takes a type Python has
-    no way to hand over yet.
+    &viewRotations, float adjustY, float exposure)': names
+    'QVarLengthArray<QMatrix4x4, 2>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderSkyMaterial.updateBackgroundUniforms' has no cute "
@@ -253,7 +256,8 @@ class QSSGRenderSkyMaterial(QSSGRenderGraphObject):
         "QSSGRenderContextInterface &sgContext, const "
         "QVarLengthArray<QMatrix4x4, 2> &inverseProjections, const "
         "QVarLengthArray<QMatrix4x4, 2> &viewRotations, float adjustY, "
-        "float exposure)': takes a type Python has no way to hand over yet.")
+        "float exposure)': names 'QVarLengthArray<QMatrix4x4, 2>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def updateUniforms(*__, **_) -> Never:

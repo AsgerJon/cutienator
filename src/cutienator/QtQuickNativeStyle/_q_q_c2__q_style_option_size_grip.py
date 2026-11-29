@@ -95,6 +95,13 @@ class QStyleOptionSizeGrip(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQC2::QStyleOptionSizeGrip'
 
+  #  What C++ makes a QQC2::QStyleOptionSizeGrip of, unasked, where a
+  #  QQC2::QStyleOptionSizeGrip is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQC2::QStyleOptionSizeGrip is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QQC2::QStyleOptionSizeGrip()'. Naming it makes this a value
   #  class: Python owns every C++ QQC2::QStyleOptionSizeGrip behind a cute
   #  one, and removes it by this ritual.

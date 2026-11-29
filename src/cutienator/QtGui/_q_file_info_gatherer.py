@@ -67,14 +67,14 @@ class QFileInfoGatherer(QThread):
   - Qt's 'int QFileInfoGatherer::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QFileInfoGatherer::updates(const QString &directory, const
-    QList<std::pair<QString, QFileInfo>> &updates)': takes a type Python has
-    no way to hand over yet.
+    QList<std::pair<QString, QFileInfo>> &updates)': names
+    'QList<std::pair<QString, QFileInfo>>', which has no cute class yet.
   - Qt's 'QFileInfoGatherer::~QFileInfoGatherer()': the destructor: Python
     never removes a C++ QFileInfoGatherer.
   - Qt's 'void QFileInfoGatherer::fetch(const QFileInfo &info, QElapsedTimer
     &base, bool &firstTime, QList<std::pair<QString, QFileInfo>>
-    &updatedFiles, const QString &path)': takes a type Python has no way to
-    hand over yet.
+    &updatedFiles, const QString &path)': names 'QList<std::pair<QString,
+    QFileInfo>>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -741,25 +741,27 @@ class QFileInfoGatherer(QThread):
     """
     Qt's 'void QFileInfoGatherer::fetch(const QFileInfo &info, QElapsedTimer
     &base, bool &firstTime, QList<std::pair<QString, QFileInfo>>
-    &updatedFiles, const QString &path)': takes a type Python has no way to
-    hand over yet.
+    &updatedFiles, const QString &path)': names 'QList<std::pair<QString,
+    QFileInfo>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileInfoGatherer.fetch' has no cute function yet. Qt's 'void "
         "QFileInfoGatherer::fetch(const QFileInfo &info, QElapsedTimer "
         "&base, bool &firstTime, QList<std::pair<QString, QFileInfo>> "
-        "&updatedFiles, const QString &path)': takes a type Python has no "
-        "way to hand over yet.")
+        "&updatedFiles, const QString &path)': names "
+        "'QList<std::pair<QString, QFileInfo>>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def updates(*__, **_) -> Never:
     """
     Qt's 'void QFileInfoGatherer::updates(const QString &directory, const
-    QList<std::pair<QString, QFileInfo>> &updates)': takes a type Python has
-    no way to hand over yet.
+    QList<std::pair<QString, QFileInfo>> &updates)': names
+    'QList<std::pair<QString, QFileInfo>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileInfoGatherer.updates' has no cute function yet. Qt's 'void "
         "QFileInfoGatherer::updates(const QString &directory, const "
-        "QList<std::pair<QString, QFileInfo>> &updates)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<std::pair<QString, QFileInfo>> &updates)': names "
+        "'QList<std::pair<QString, QFileInfo>>', which has no cute class "
+        "yet.")

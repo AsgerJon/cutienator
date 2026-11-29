@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QSize
   from . import QSSGApplyInstanceValue, QSSGApplyValue, QSSGBindShader
-  from . import QSSGRenderEffect, QSSGRhiSamplerDescription
+  from . import QSSGRenderEffect, QSSGRenderLayer, QSSGRhiSamplerDescription
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +36,7 @@ else:
   QSSGApplyValue = WAIT['QSSGApplyValue']
   QSSGBindShader = WAIT['QSSGBindShader']
   QSSGRenderEffect = WAIT['QSSGRenderEffect']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
   QSSGRhiSamplerDescription = WAIT['QSSGRhiSamplerDescription']
   QSize = WAIT['QSize']
 
@@ -57,30 +58,27 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiEffectSystem that has a ritual and that
-  Python can call so far, 9 names in all: 'setup', 'overriddenOutputFormat',
-  'releaseResources', 'applyInstanceValueCmd', 'applyValueCmd',
-  'bindShaderCmd', 'addCommonEffectUniforms', 'addTextureToShaderPipeline',
-  'releaseTextures'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 10 names in all: 'setup', 'process',
+  'overriddenOutputFormat', 'releaseResources', 'applyInstanceValueCmd',
+  'applyValueCmd', 'bindShaderCmd', 'addCommonEffectUniforms',
+  'addTextureToShaderPipeline', 'releaseTextures'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
-    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': takes a type
-    Python has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
   - Qt's 'QSSGRhiEffectSystem::~QSSGRhiEffectSystem()': the destructor:
     Python removes its C++ QSSGRhiEffectSystem by it, and has no other use
     for it.
-  - Qt's 'QRhiTexture *QSSGRhiEffectSystem::process(const QSSGRenderLayer
-    &layer, QRhiTexture *inTexture, QRhiTexture *inDepthTexture, QRhiTexture
-    *inNormalTexture, QRhiTexture *inMotionVectorTexture)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader &inCmd,
     QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
     QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
   - Qt's 'QSSGRhiEffectTexture *QSSGRhiEffectSystem::doRenderEffect(const
     QSSGRenderEffect *inEffect, QSSGRhiEffectTexture *inTexture, quint8
     viewCount)': names 'QSSGRhiEffectTexture', which has no cute class yet.
@@ -116,9 +114,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     for Python, in a new cute QSSGRhiEffectSystem.
   - Each name of Qt's QSSGRhiEffectSystem that has no cute function yet,
     '__init__', 'allocateBufferCmd', 'buildShaderForEffect',
-    'doRenderEffect', 'findTexture', 'getTexture', 'process',
-    'releaseTexture', 'renderCmd', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'doRenderEffect', 'findTexture', 'getTexture', 'releaseTexture',
+    'renderCmd', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,14 +206,16 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
-    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': takes a type
-    Python has no way to hand over yet.
+    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names
+    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRhiEffectSystem.__init__' has no cute function yet. Qt's "
         "'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const "
-        "std::shared_ptr<QSSGRenderContextInterface> &sgContext)': takes a "
-        "type Python has no way to hand over yet.")
+        "std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names "
+        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +255,82 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QSSGRhiEffectSystem5setupE5QSize',
         self._valueOf(outputSize),
     )
+
+  @overload(
+      QSSGRenderLayer, QRhiTexture, QRhiTexture, QRhiTexture, QRhiTexture,
+  )
+  @overload(QSSGRenderLayer, QRhiTexture, QRhiTexture, QRhiTexture, NoneType)
+  @overload(QSSGRenderLayer, QRhiTexture, QRhiTexture, NoneType, QRhiTexture)
+  @overload(QSSGRenderLayer, QRhiTexture, QRhiTexture, NoneType, NoneType)
+  @overload(QSSGRenderLayer, QRhiTexture, NoneType, QRhiTexture, QRhiTexture)
+  @overload(QSSGRenderLayer, QRhiTexture, NoneType, QRhiTexture, NoneType)
+  @overload(QSSGRenderLayer, QRhiTexture, NoneType, NoneType, QRhiTexture)
+  @overload(QSSGRenderLayer, QRhiTexture, NoneType, NoneType, NoneType)
+  @overload(QSSGRenderLayer, NoneType, QRhiTexture, QRhiTexture, QRhiTexture)
+  @overload(QSSGRenderLayer, NoneType, QRhiTexture, QRhiTexture, NoneType)
+  @overload(QSSGRenderLayer, NoneType, QRhiTexture, NoneType, QRhiTexture)
+  @overload(QSSGRenderLayer, NoneType, QRhiTexture, NoneType, NoneType)
+  @overload(QSSGRenderLayer, NoneType, NoneType, QRhiTexture, QRhiTexture)
+  @overload(QSSGRenderLayer, NoneType, NoneType, QRhiTexture, NoneType)
+  @overload(QSSGRenderLayer, NoneType, NoneType, NoneType, QRhiTexture)
+  @overload(QSSGRenderLayer, NoneType, NoneType, NoneType, NoneType)
+  def process(
+      self,
+      layer: QSSGRenderLayer,
+      inTexture: Optional[QRhiTexture],
+      inDepthTexture: Optional[QRhiTexture],
+      inNormalTexture: Optional[QRhiTexture],
+      inMotionVectorTexture: Optional[QRhiTexture],
+  ) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QSSGRhiEffectSystem::process(const
+    QSSGRenderLayer &layer, QRhiTexture *inTexture, QRhiTexture
+    *inDepthTexture, QRhiTexture *inNormalTexture, QRhiTexture
+    *inMotionVectorTexture)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhieffectsystem.html#process
+
+    Parameters
+    ----------
+
+    layer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inTexture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inDepthTexture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inNormalTexture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    inMotionVectorTexture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QRhiTexture *QSSGRhiEffectSystem::process(const QSSGRenderLayer
+    #      &layer, QRhiTexture *inTexture, QRhiTexture *inDepthTexture,
+    #      QRhiTexture *inNormalTexture, QRhiTexture *inMotionVectorTexture)
+    address = self.uglySide.call(
+        'ritual_ZN19QSSGRhiEffectSystem7processERK15QSSGRenderLayerP11QRhiT'
+        'extureS4_S4_S4_',
+        self._addressOf(layer), self._addressOf(inTexture),
+        self._addressOf(inDepthTexture), self._addressOf(inNormalTexture),
+        self._addressOf(inMotionVectorTexture),
+    )
+    return QRhiTexture._cuteAt(address)
 
   def releaseResources(self) -> None:
     """
@@ -491,7 +567,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader &inCmd,
     QSSGProgramGenerator &generator, QSSGShaderLibraryManager &shaderLib,
     QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, int viewCount)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRhiEffectSystem.buildShaderForEffect' has no cute function "
@@ -499,7 +575,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         "QSSGRhiEffectSystem::buildShaderForEffect(const QSSGBindShader "
         "&inCmd, QSSGProgramGenerator &generator, QSSGShaderLibraryManager "
         "&shaderLib, QSSGShaderCache &shaderCache, bool isYUpInFramebuffer, "
-        "int viewCount)': takes a type Python has no way to hand over yet.")
+        "int viewCount)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def doRenderEffect(*__, **_) -> Never:
@@ -543,22 +619,6 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         "format, bool isFinalOutput, const QSSGRenderEffect *inEffect, "
         "quint8 viewCount)': gives 'QSSGRhiEffectTexture', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def process(*__, **_) -> Never:
-    """
-    Qt's 'QRhiTexture *QSSGRhiEffectSystem::process(const QSSGRenderLayer
-    &layer, QRhiTexture *inTexture, QRhiTexture *inDepthTexture, QRhiTexture
-    *inNormalTexture, QRhiTexture *inMotionVectorTexture)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.process' has no cute function yet. Qt's "
-        "'QRhiTexture *QSSGRhiEffectSystem::process(const QSSGRenderLayer "
-        "&layer, QRhiTexture *inTexture, QRhiTexture *inDepthTexture, "
-        "QRhiTexture *inNormalTexture, QRhiTexture "
-        "*inMotionVectorTexture)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def releaseTexture(*__, **_) -> Never:

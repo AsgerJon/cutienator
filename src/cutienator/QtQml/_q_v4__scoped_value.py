@@ -17,8 +17,16 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScopedValue(CuteMixin, metaclass=MetaCute):
@@ -33,24 +41,14 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::ScopedValue yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QV4::ScopedValue yet. It can be made from Python, in 6
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ScopedValue::ScopedValue(ScopedValue &&a0)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedValue::ScopedValue(const Scope &scope)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedValue::ScopedValue(const Scope &scope, const Value &v)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedValue::ScopedValue(const Scope &scope, Heap::Base *o)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedValue::ScopedValue(const Scope &scope, Managed *m)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QV4::ScopedValue::ScopedValue(const Scope &scope, const
-    ReturnedValue &v)': takes a type Python has no way to hand over yet.
   - Qt's 'ScopedValue &QV4::ScopedValue::operator=(const Value &v)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'ScopedValue &QV4::ScopedValue::operator=(Heap::Base *o)':
@@ -97,6 +95,12 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QV4::ScopedValue'
+
+  #  What C++ makes a QV4::ScopedValue of, unasked, where a QV4::ScopedValue
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QV4::ScopedValue is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QV4.Scope',)
 
   #  Qt's '~QV4::ScopedValue()'. Naming it makes this a value class: Python
   #  owns every C++ QV4::ScopedValue behind a cute one, and removes it by
@@ -149,6 +153,127 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedValue::ScopedValue(const ScopedValue &a0)
     self._noteCreation(ScopedValue, lambda: Rituals.call(
         'ritual_ZN3QV411ScopedValueC1ERKS0_', self._valueOf(a0),
+    ))
+
+  @overload(WAIT['QV4.Scope'])
+  def __init__(self, scope: QV4.Scope) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ScopedValue::ScopedValue(const Scope
+    &scope)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-scopedvalue.html#ScopedValue
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QV4::ScopedValue::ScopedValue(const Scope &scope)
+    self._noteCreation(ScopedValue, lambda: Rituals.call(
+        'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeE', self._addressOf(scope),
+    ))
+
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.Value'])
+  def __init__(self, scope: QV4.Scope, v: QV4.Value) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ScopedValue::ScopedValue(const Scope
+    &scope, const Value &v)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-scopedvalue.html#ScopedValue
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    v : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  QV4::ScopedValue::ScopedValue(const Scope &scope, const Value &v)
+    self._noteCreation(ScopedValue, lambda: Rituals.call(
+        'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeERKNS_5ValueE',
+        self._addressOf(scope), self._valueOf(v),
+    ))
+
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.Heap.Base'])
+  @overload(WAIT['QV4.Scope'], NoneType)
+  def __init__(self, scope: QV4.Scope, o: Optional[QV4.Heap.Base]) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ScopedValue::ScopedValue(const Scope
+    &scope, Heap::Base *o)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-scopedvalue.html#ScopedValue
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    o : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QV4::ScopedValue::ScopedValue(const Scope &scope, Heap::Base *o)
+    self._noteCreation(ScopedValue, lambda: Rituals.call(
+        'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeEPNS_4Heap4BaseE',
+        self._addressOf(scope), self._addressOf(o),
+    ))
+
+  @overload(WAIT['QV4.Scope'], WAIT['QV4.Managed'])
+  def __init__(self, scope: QV4.Scope, m: Optional[QV4.Managed]) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ScopedValue::ScopedValue(const Scope
+    &scope, Managed *m)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-scopedvalue.html#ScopedValue
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    m : Optional[QV4.Managed]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QV4::ScopedValue::ScopedValue(const Scope &scope, Managed *m)
+    self._noteCreation(ScopedValue, lambda: Rituals.call(
+        'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeEPNS_7ManagedE',
+        self._addressOf(scope), self._addressOf(m),
+    ))
+
+  @overload(WAIT['QV4.Scope'], int)
+  def __init__(self, scope: QV4.Scope, v: int) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ScopedValue::ScopedValue(const Scope
+    &scope, const ReturnedValue &v)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-scopedvalue.html#ScopedValue
+
+    Parameters
+    ----------
+
+    scope : QV4.Scope
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    v : int
+      Passed on as it is.
+    """
+    #  QV4::ScopedValue::ScopedValue(const Scope &scope, const ReturnedValue
+    #      &v)
+    self._noteCreation(ScopedValue, lambda: Rituals.call(
+        'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeERKy',
+        self._addressOf(scope), v,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

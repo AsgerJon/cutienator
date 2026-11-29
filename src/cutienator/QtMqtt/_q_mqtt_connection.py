@@ -231,7 +231,7 @@ class QMqttConnection(QObject):
 
   @overload(QMqttSubscription)
   @overload(NoneType)
-  def isPendingUnsubscribe(self, a0: Optional[QMqttSubscription]) -> bool:
+  def isPendingUnsubscribe(self, sub: Optional[QMqttSubscription]) -> bool:
     """
     Calls Qt's 'bool QMqttConnection::isPendingUnsubscribe(QMqttSubscription
     *a0) const'.
@@ -242,7 +242,7 @@ class QMqttConnection(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QMqttSubscription]
+    sub : Optional[QMqttSubscription]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -251,7 +251,7 @@ class QMqttConnection(QObject):
     return self.uglySide.call(
         'ritual_ZNK15QMqttConnection20isPendingUnsubscribeEP17QMqttSubscrip'
         'tion',
-        self._addressOf(a0),
+        self._addressOf(sub),
     )
 
   @overload(QMqttTopicFilter)

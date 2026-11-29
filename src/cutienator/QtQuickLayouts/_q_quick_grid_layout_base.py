@@ -33,6 +33,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGridLayoutItem = WAIT['QGridLayoutItem']
+  QQuickGridLayoutBasePrivate = WAIT['QQuickGridLayoutBasePrivate']
   QSizeF = WAIT['QSizeF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -58,7 +59,7 @@ class QQuickGridLayoutBase(QQuickLayout):
   'effectiveLayoutDirection', 'setAlignment', 'setStretchFactor',
   'itemDestroyed', 'itemVisibilityChanged', 'updateLayoutItems', 'itemAt',
   'itemCount', 'rearrange', 'insertLayoutItems', 'layoutDirectionChanged',
-  'removeGridItem', 'd_func'. It can be made from Python, in 1 way; see
+  'removeGridItem', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -70,10 +71,6 @@ class QQuickGridLayoutBase(QQuickLayout):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickGridLayoutBase::qt_qmlMarker_anonymous()': one of Qt's
     own inner workings.
-  - Qt's
-    'QQuickGridLayoutBase::QQuickGridLayoutBase(QQuickGridLayoutBasePrivate
-    &dd, Qt::Orientation orientation, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QQuickGridLayoutBase::~QQuickGridLayoutBase()': the destructor:
     Python never removes a C++ QQuickGridLayoutBase.
   - Qt's 'const QQuickGridLayoutBasePrivate *QQuickGridLayoutBase::d_func()
@@ -486,6 +483,46 @@ class QQuickGridLayoutBase(QQuickLayout):
     #  QQuickGridLayoutBase::QQuickGridLayoutBase()
     self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.call(
         'ritual_ZN20QQuickGridLayoutBaseC1Ev',
+    ))
+
+  @overload(QQuickGridLayoutBasePrivate, Qt.Orientation)
+  @overload(QQuickGridLayoutBasePrivate, Qt.Orientation, QQuickItem)
+  @overload(QQuickGridLayoutBasePrivate, Qt.Orientation, NoneType)
+  def __init__(
+      self,
+      dd: QQuickGridLayoutBasePrivate,
+      orientation: Qt.Orientation,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickGridLayoutBase::QQuickGridLayoutBase(QQuickGridLayoutBasePrivate
+    &dd, Qt::Orientation orientation, QQuickItem *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgridlayoutbase.html#QQuickGridLayoutBase
+
+    Parameters
+    ----------
+
+    dd : QQuickGridLayoutBasePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickGridLayoutBase::QQuickGridLayoutBase(QQuickGridLayoutBasePrivate
+    #      &dd, Qt::Orientation orientation, QQuickItem *parent)
+    self._noteCreation(QQuickGridLayoutBase, lambda: Rituals.call(
+        'ritual_ZN20QQuickGridLayoutBaseC1ER27QQuickGridLayoutBasePrivateN2'
+        'Qt11OrientationEP10QQuickItem',
+        self._addressOf(dd), orientation.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

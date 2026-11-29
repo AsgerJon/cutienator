@@ -164,6 +164,13 @@ class Quick3DNodeInstantiator(Qt3DCore.QNode, QQmlParserStatus):
           'ritual_cast_Qt3DCore_Quick_Quick3DNodeInstantiator_QQmlParserStatus',
   }
 
+  #  What C++ makes a Qt3DCore::Quick::Quick3DNodeInstantiator of, unasked,
+  #  where a Qt3DCore::Quick::Quick3DNodeInstantiator is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DCore::Quick::Quick3DNodeInstantiator is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QNode',)
+
   #  Fallback Variables
 
   #  Private Variables

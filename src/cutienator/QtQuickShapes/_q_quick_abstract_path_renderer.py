@@ -13,6 +13,7 @@ QQuickAbstractPathRenderer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -53,27 +54,25 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickAbstractPathRenderer that has a ritual and
-  that Python can call so far, 17 names in all: 'endSync', 'flags',
-  'setPath', 'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke',
-  'setJoinStyle', 'setCapStyle', 'setFillColor', 'setFillRule',
-  'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
-  'setFillTransform', 'setTriangulationScale', 'handleSceneChange',
-  'updateNode'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  that Python can call so far, 18 names in all: 'beginSync', 'endSync',
+  'flags', 'setPath', 'setStrokeColor', 'setStrokeWidth',
+  'setCosmeticStroke', 'setJoinStyle', 'setCapStyle', 'setFillColor',
+  'setFillRule', 'setFillGradient', 'setStrokeGradient',
+  'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
+  'handleSceneChange', 'updateNode'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickAbstractPathRenderer::~QQuickAbstractPathRenderer()': the
     destructor: Python never removes a C++ QQuickAbstractPathRenderer.
-  - Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount, bool
-    *countChanged)': takes a number to change where it is.
   - Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *)
     a0, void *a1)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -87,8 +86,8 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuickAbstractPathRenderer.
   - Each name of Qt's QQuickAbstractPathRenderer that has no cute function
-    yet, 'beginSync', 'setAsyncCallback', 'setStrokeStyle', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'setAsyncCallback', 'setStrokeStyle', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAbstractPathRenderer, each a class in
@@ -723,7 +722,7 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int, float)
-  def setTriangulationScale(self, a0: int, a1: float) -> None:
+  def setTriangulationScale(self, index: int, scale: float) -> None:
     """
     Calls Qt's 'void QQuickAbstractPathRenderer::setTriangulationScale(int
     a0, qreal a1)'.
@@ -734,10 +733,10 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : float
+    scale : float
       Passed on as it is.
     """
     #  void QQuickAbstractPathRenderer::setTriangulationScale(int a0, qreal
@@ -748,7 +747,7 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN26QQuickAbstractPathRenderer21setTriangulationScale'
           'Eid')
-    self.uglySide.call(ritual, a0, a1)
+    self.uglySide.call(ritual, index, scale)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,6 +780,36 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def beginSync(self, totalCount: int) -> bool:
+    """
+    Calls Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount,
+    bool *countChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#beginSync
+
+    Parameters
+    ----------
+
+    totalCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'countChanged', in that order.
+    """
+    #  void QQuickAbstractPathRenderer::beginSync(int totalCount, bool
+    #      *countChanged)
+    countChanged = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN26QQuickAbstractPathRenderer9beginSyncEiPb',
+        totalCount, ctypes.addressof(countChanged),
+    )
+    return countChanged.value
 
   @overload(bool)
   def endSync(self, async_: bool) -> None:
@@ -837,17 +866,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN26QQuickAbstractPathRenderer10updateNodeEv')
 
   @staticmethod
-  def beginSync(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount, bool
-    *countChanged)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickAbstractPathRenderer.beginSync' has no cute function yet. "
-        "Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount, "
-        "bool *countChanged)': takes a number to change where it is.")
-
-  @staticmethod
   def setAsyncCallback(*__, **_) -> Never:
     """
     Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *)
@@ -864,12 +882,12 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQuickAbstractPathRenderer.setStrokeStyle' has no cute function "
         "yet. Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int "
         "index, QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, "
-        "const QList<qreal> &dashPattern)': takes a type Python has no way "
-        "to hand over yet.")
+        "const QList<qreal> &dashPattern)': names 'QList<qreal>', which has "
+        "no cute class yet.")

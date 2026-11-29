@@ -249,7 +249,7 @@ class CssHighlighter(QSyntaxHighlighter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def highlightBlock(self, a0: str) -> None:
+  def highlightBlock(self, text: str) -> None:
     """
     Calls Qt's 'void qdesigner_internal::CssHighlighter::highlightBlock(const
     QString &a0)'.
@@ -260,7 +260,7 @@ class CssHighlighter(QSyntaxHighlighter):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void qdesigner_internal::CssHighlighter::highlightBlock(const QString
@@ -272,10 +272,16 @@ class CssHighlighter(QSyntaxHighlighter):
       ritual = (
           'ritual_own_ZN18qdesigner_internal14CssHighlighter14highlightBloc'
           'kERK7QString')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, text)
 
   @overload(str, int, int, int)
-  def highlight(self, a0: str, a1: int, a2: int, a3: int) -> None:
+  def highlight(
+      self,
+      text: str,
+      start: int,
+      length: int,
+      state: int,
+  ) -> None:
     """
     Calls Qt's 'void qdesigner_internal::CssHighlighter::highlight(const
     QString &a0, int a1, int a2, int a3)'.
@@ -286,16 +292,16 @@ class CssHighlighter(QSyntaxHighlighter):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : int
+    start : int
       Passed on as it is.
 
-    a2 : int
+    length : int
       Passed on as it is.
 
-    a3 : int
+    state : int
       Passed on as it is.
     """
     #  void qdesigner_internal::CssHighlighter::highlight(const QString &a0,
@@ -303,5 +309,5 @@ class CssHighlighter(QSyntaxHighlighter):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14CssHighlighter9highlightERK7QString'
         'iii',
-        a0, a1, a2, a3,
+        text, start, length, state,
     )

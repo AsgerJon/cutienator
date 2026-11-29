@@ -7,6 +7,7 @@ QGenericArgument binding of the Qt C++
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
@@ -101,7 +102,7 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QGenericArgument::name() const
     chars = self.uglySide.call('ritual_ZNK16QGenericArgument4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -61,7 +61,7 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ QOpcUaApplicationDescription by it,
     and has no other use for it.
   - Qt's 'QList<QString> &QOpcUaApplicationDescription::discoveryUrlsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -446,7 +446,7 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QOpcUaApplicationDescription) -> bool:
+  def __eq__(self, rhs: QOpcUaApplicationDescription) -> bool:
     """
     Calls Qt's 'bool QOpcUaApplicationDescription::operator==(const
     QOpcUaApplicationDescription &a0) const'.
@@ -457,14 +457,15 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaApplicationDescription
+    rhs : QOpcUaApplicationDescription
       Passed on as a value: Qt reads the C++ QOpcUaApplicationDescription,
       which stays Python's own.
     """
     #  bool QOpcUaApplicationDescription::operator==(const
     #      QOpcUaApplicationDescription &a0) const
     return self.uglySide.call(
-        'ritual_ZNK28QOpcUaApplicationDescriptioneqERKS_', self._valueOf(a0),
+        'ritual_ZNK28QOpcUaApplicationDescriptioneqERKS_',
+        self._valueOf(rhs),
     )
 
   @overload.fallback
@@ -496,7 +497,7 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaApplicationDescription) -> None:
+  def __init__(self, other: QOpcUaApplicationDescription) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaApplicationDescription::QOpcUaApplicationDescription(const
@@ -508,14 +509,15 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaApplicationDescription
+    other : QOpcUaApplicationDescription
       Passed on as a value: Qt reads the C++ QOpcUaApplicationDescription,
       which stays Python's own.
     """
     #  QOpcUaApplicationDescription::QOpcUaApplicationDescription(const
     #      QOpcUaApplicationDescription &a0)
     self._noteCreation(QOpcUaApplicationDescription, lambda: Rituals.call(
-        'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_', self._valueOf(a0),
+        'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,13 +544,13 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
   def discoveryUrlsRef(*__, **_) -> Never:
     """
     Qt's 'QList<QString> &QOpcUaApplicationDescription::discoveryUrlsRef()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaApplicationDescription.discoveryUrlsRef' has no cute "
         "function yet. Qt's 'QList<QString> "
-        "&QOpcUaApplicationDescription::discoveryUrlsRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaApplicationDescription::discoveryUrlsRef()': gives "
+        "'QList<QString>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaApplicationDescription>': the list of

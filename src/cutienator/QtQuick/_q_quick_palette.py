@@ -73,8 +73,8 @@ class QQuickPalette(QQuickColorGroup):
     QQuickPalette::findColorGroup(QPalette::ColorGroup groupTag) const':
     gives a type Python has no way to take yet.
   - Qt's 'bool QQuickPalette::isValidColorGroup(QPalette::ColorGroup
-    groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': takes a
-    type Python has no way to hand over yet.
+    groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': names
+    'QQuickColorGroup::GroupPtr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -654,14 +654,14 @@ class QQuickPalette(QQuickColorGroup):
   def isValidColorGroup(*__, **_) -> Never:
     """
     Qt's 'bool QQuickPalette::isValidColorGroup(QPalette::ColorGroup
-    groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': takes a
-    type Python has no way to hand over yet.
+    groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': names
+    'QQuickColorGroup::GroupPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickPalette.isValidColorGroup' has no cute function yet. Qt's "
         "'bool QQuickPalette::isValidColorGroup(QPalette::ColorGroup "
         "groupTag, const QQuickColorGroup::GroupPtr &colorGroup) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQuickColorGroup::GroupPtr', which has no cute class yet.")
 
   @staticmethod
   def setColorGroup(*__, **_) -> Never:

@@ -23,12 +23,14 @@ from ..QtCore import QRunnable
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QXmlStreamReader
   from . import QQmlXmlListModelQueryResult
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlXmlListModelQueryResult = WAIT['QQmlXmlListModelQueryResult']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,9 +49,9 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   -----------
 
   Every function of Qt's QQmlXmlListModelQueryRunnable that has a ritual and
-  that Python can call so far, 2 names in all: 'run', 'doQueryJob'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 3 names in all: 'run', 'doQueryJob',
+  'processElement'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +62,6 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   - Qt's 'QFuture<QQmlXmlListModelQueryResult>
     QQmlXmlListModelQueryRunnable::future() const': gives a type Python has
     no way to take yet.
-  - Qt's 'void
-    QQmlXmlListModelQueryRunnable::processElement(QQmlXmlListModelQueryResult
-    *currentResult, const QString &element, QXmlStreamReader &reader)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,8 +81,8 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
     is as in C++.
   - Python never removes the C++ QQmlXmlListModelQueryRunnable.
   - Each name of Qt's QQmlXmlListModelQueryRunnable that has no cute function
-    yet, '__init__', 'future', 'processElement', 'readSubTree', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'future', 'readSubTree', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +201,45 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
         self._addressOf(currentResult),
     )
 
+  @overload(QQmlXmlListModelQueryResult, str, QXmlStreamReader)
+  @overload(NoneType, str, QXmlStreamReader)
+  def processElement(
+      self,
+      currentResult: Optional[QQmlXmlListModelQueryResult],
+      element: str,
+      reader: QXmlStreamReader,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlXmlListModelQueryRunnable::processElement(QQmlXmlListModelQueryResult
+    *currentResult, const QString &element, QXmlStreamReader &reader)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlxmllistmodelqueryrunnable.html#processElement
+
+    Parameters
+    ----------
+
+    currentResult : Optional[QQmlXmlListModelQueryResult]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    element : str
+      Passed on as it is: a QString is made of it for the call.
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlXmlListModelQueryRunnable::processElement(
+    #      QQmlXmlListModelQueryResult *currentResult, const QString
+    #      &element, QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN29QQmlXmlListModelQueryRunnable14processElementEP27QQmlXm'
+        'lListModelQueryResultRK7QStringR16QXmlStreamReader',
+        self._addressOf(currentResult), element, self._addressOf(reader),
+    )
+
   @staticmethod
   def future(*__, **_) -> Never:
     """
@@ -215,21 +252,6 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
         "Qt's 'QFuture<QQmlXmlListModelQueryResult> "
         "QQmlXmlListModelQueryRunnable::future() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def processElement(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlXmlListModelQueryRunnable::processElement(QQmlXmlListModelQueryResult
-    *currentResult, const QString &element, QXmlStreamReader &reader)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlXmlListModelQueryRunnable.processElement' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlXmlListModelQueryRunnable::processElement(QQmlXmlListModelQuery"
-        "Result *currentResult, const QString &element, QXmlStreamReader "
-        "&reader)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def readSubTree(*__, **_) -> Never:

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from . import QQuickPropertyAnimation
@@ -26,6 +26,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQuickPropertyAnimationPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickPropertyAnimationPrivate = WAIT['QQuickPropertyAnimationPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,8 +51,8 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
 
   Every function of Qt's QQuickNumberAnimation that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
-  'from_', 'setFrom', 'to', 'setTo', 'init'. It can be made from Python, in 1
-  way; see '__init__'.
+  'from_', 'setFrom', 'to', 'setTo', 'init'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +66,6 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     'QQuickPropertyAnimationPrivate *QQuickNumberAnimation::d_func()' takes.
   - Qt's 'QQuickNumberAnimation::~QQuickNumberAnimation()': the destructor:
     Python never removes a C++ QQuickNumberAnimation.
-  - Qt's 'QQuickNumberAnimation::QQuickNumberAnimation(
-    QQuickPropertyAnimationPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -141,6 +143,12 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickNumberAnimation'
 
+  #  What C++ makes a QQuickNumberAnimation of, unasked, where a
+  #  QQuickNumberAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickNumberAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickNumberAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -203,7 +211,7 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setFrom(self, a0: float) -> None:
+  def setFrom(self, f: float) -> None:
     """
     Calls Qt's 'void QQuickNumberAnimation::setFrom(qreal a0)'.
 
@@ -212,14 +220,14 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : float
+    f : float
       Passed on as it is.
     """
     #  void QQuickNumberAnimation::setFrom(qreal a0)
-    self.uglySide.call('ritual_ZN21QQuickNumberAnimation7setFromEd', a0)
+    self.uglySide.call('ritual_ZN21QQuickNumberAnimation7setFromEd', f)
 
   @overload(float)
-  def setTo(self, a0: float) -> None:
+  def setTo(self, t: float) -> None:
     """
     Calls Qt's 'void QQuickNumberAnimation::setTo(qreal a0)'.
 
@@ -228,11 +236,11 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : float
+    t : float
       Passed on as it is.
     """
     #  void QQuickNumberAnimation::setTo(qreal a0)
-    self.uglySide.call('ritual_ZN21QQuickNumberAnimation5setToEd', a0)
+    self.uglySide.call('ritual_ZN21QQuickNumberAnimation5setToEd', t)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +277,41 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     self._noteCreation(QQuickNumberAnimation, lambda: Rituals.call(
         'ritual_ZN21QQuickNumberAnimationC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickPropertyAnimationPrivate, QObject)
+  @overload(QQuickPropertyAnimationPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPropertyAnimationPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickNumberAnimation::QQuickNumberAnimation(
+    QQuickPropertyAnimationPrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicknumberanimation.html#QQuickNumberAnimation
+
+    Parameters
+    ----------
+
+    dd : QQuickPropertyAnimationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickNumberAnimation::QQuickNumberAnimation(
+    #      QQuickPropertyAnimationPrivate &dd, QObject *parent)
+    self._noteCreation(QQuickNumberAnimation, lambda: Rituals.call(
+        'ritual_ZN21QQuickNumberAnimationC1ER30QQuickPropertyAnimationPriva'
+        'teP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

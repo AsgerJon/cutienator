@@ -33,9 +33,10 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLBuffer that has a ritual and that Python can
-  call so far, 12 names in all: 'type', 'usagePattern', 'setUsagePattern',
-  'create', 'isCreated', 'destroy', 'bind', 'release', 'bufferId', 'size',
-  'allocate', 'unmap'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 13 names in all: 'swap', 'type', 'usagePattern',
+  'setUsagePattern', 'create', 'isCreated', 'destroy', 'bind', 'release',
+  'bufferId', 'size', 'allocate', 'unmap'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +49,6 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpenGLBuffer &QOpenGLBuffer::operator=(QOpenGLBuffer &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QOpenGLBuffer::swap(QOpenGLBuffer &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool QOpenGLBuffer::read(int offset, void *data, int count)': names
     'void', which has no cute class yet.
   - Qt's 'void QOpenGLBuffer::write(int offset, const void *data, int
@@ -79,7 +78,7 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpenGLBuffer back gives a copy the ritual made for
     Python, in a new cute QOpenGLBuffer.
   - Each name of Qt's QOpenGLBuffer that has no cute function yet, 'd_func',
-    'map', 'mapRange', 'read', 'swap', 'write', holds a function that raises
+    'map', 'mapRange', 'read', 'write', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -340,6 +339,25 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpenGLBuffer) -> None:
+    """
+    Calls Qt's 'void QOpenGLBuffer::swap(QOpenGLBuffer &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglbuffer.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpenGLBuffer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpenGLBuffer::swap(QOpenGLBuffer &other)
+    self.uglySide.call(
+        'ritual_ZN13QOpenGLBuffer4swapERS_', self._addressOf(other),
+    )
+
   def create(self) -> bool:
     """
     Calls Qt's 'bool QOpenGLBuffer::create()'.
@@ -468,17 +486,6 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
         "'QOpenGLBuffer.read' has no cute function yet. Qt's 'bool "
         "QOpenGLBuffer::read(int offset, void *data, int count)': names "
         "'void', which has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLBuffer::swap(QOpenGLBuffer &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLBuffer.swap' has no cute function yet. Qt's 'void "
-        "QOpenGLBuffer::swap(QOpenGLBuffer &other)': takes a type Python "
-        "has no way to hand over yet.")
 
   @staticmethod
   def write(*__, **_) -> Never:

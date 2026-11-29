@@ -21,12 +21,22 @@ from ..occult import Rituals
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtGui import QBrush
+  from typing import Optional
+
+  from ..QtGui import QBrush, QPainter
+  from . import QSvgExtraStates, QSvgNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgViewportFillStyle(QSvgStyleProperty):
@@ -45,8 +55,8 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgViewportFillStyle that has a ritual and that
-  Python can call so far, 2 names in all: 'type', 'qbrush'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'apply', 'revert', 'type',
+  'qbrush'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,11 +64,6 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   - Qt's 'QSvgViewportFillStyle::~QSvgViewportFillStyle()': the destructor:
     Python removes its C++ QSvgViewportFillStyle by it, and has no other use
     for it.
-  - Qt's 'void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode
-    *node, QSvgExtraStates &states)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QSvgViewportFillStyle::revert(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -85,6 +90,12 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgViewportFillStyle'
+
+  #  What C++ makes a QSvgViewportFillStyle of, unasked, where a
+  #  QSvgViewportFillStyle is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSvgViewportFillStyle is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QBrush',)
 
   #  A C++ QSvgViewportFillStyle Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -204,3 +215,70 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def apply(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode
+    *node, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgviewportfillstyle.html#apply
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgViewportFillStyle::apply(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN21QSvgViewportFillStyle5applyEP8QPainterPK8QSvgNodeR15QSv'
+        'gExtraStates',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgViewportFillStyle::revert(QPainter *p,
+    QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgviewportfillstyle.html#revert
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgViewportFillStyle::revert(QPainter *p, QSvgExtraStates
+    #      &states)
+    self.uglySide.call(
+        'ritual_ZN21QSvgViewportFillStyle6revertEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )

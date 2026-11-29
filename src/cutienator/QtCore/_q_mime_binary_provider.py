@@ -43,7 +43,7 @@ class QMimeBinaryProvider(QMimeProviderBase):
   ------------------------------------------
 
   - Qt's 'void QMimeBinaryProvider::addAllMimeTypes(QList<QMimeType>
-    &result)': takes a type Python has no way to hand over yet.
+    &result)': names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash
     QMimeBinaryProvider::localeComments(const QString &name)': gives a type
     Python has no way to take yet.

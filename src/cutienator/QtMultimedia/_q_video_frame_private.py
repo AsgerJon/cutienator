@@ -43,17 +43,15 @@ class QVideoFramePrivate(QSharedData):
   -----------
 
   Every function of Qt's QVideoFramePrivate that has a ritual and that Python
-  can call so far, 4 names in all: 'hwBuffer', 'hasDmaBuf', 'buffer',
-  'adoptThisByVideoFrame'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 5 names in all: 'handle', 'hwBuffer', 'hasDmaBuf',
+  'buffer', 'adoptThisByVideoFrame'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVideoFramePrivate::~QVideoFramePrivate()': the destructor: Python
     never removes a C++ QVideoFramePrivate.
-  - Qt's 'QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame
-    &frame)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -72,13 +70,43 @@ class QVideoFramePrivate(QSharedData):
     is as in C++.
   - Python never removes the C++ QVideoFramePrivate.
   - Each name of Qt's QVideoFramePrivate that has no cute function yet,
-    'createFrame', 'handle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createFrame', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QVideoFrame)
+  def handle(frame: QVideoFrame) -> Optional[QVideoFramePrivate]:
+    """
+    Calls Qt's 'QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame
+    &frame)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvideoframeprivate.html#handle
+
+    Parameters
+    ----------
+
+    frame : QVideoFrame
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QVideoFramePrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame &frame)
+    address = Rituals.call(
+        'ritual_ZN18QVideoFramePrivate6handleER11QVideoFrame',
+        CuteMixin._addressOf(frame),
+    )
+    return QVideoFramePrivate._cuteAt(address)
 
   @staticmethod
   @overload(QVideoFrame)
@@ -266,14 +294,3 @@ class QVideoFramePrivate(QSharedData):
         "'QVideoFramePrivate.createFrame' has no cute function yet. Qt's "
         "'QVideoFramePrivate::createFrame': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def handle(*__, **_) -> Never:
-    """
-    Qt's 'QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame
-    &frame)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVideoFramePrivate.handle' has no cute function yet. Qt's "
-        "'QVideoFramePrivate *QVideoFramePrivate::handle(QVideoFrame "
-        "&frame)': takes a type Python has no way to hand over yet.")

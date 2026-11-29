@@ -164,6 +164,13 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleScaleAffector'
 
+  #  What C++ makes a QQuick3DParticleScaleAffector of, unasked, where a
+  #  QQuick3DParticleScaleAffector is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuick3DParticleScaleAffector is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  Fallback Variables
 
   #  Private Variables

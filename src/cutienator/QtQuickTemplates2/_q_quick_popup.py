@@ -52,6 +52,7 @@ else:
   QMetaObject = WAIT['QMetaObject']
   QMouseEvent = WAIT['QMouseEvent']
   QPointF = WAIT['QPointF']
+  QQuickPopupPrivate = WAIT['QQuickPopupPrivate']
   QQuickTransition = WAIT['QQuickTransition']
   QQuickWindow = WAIT['QQuickWindow']
   QRectF = WAIT['QRectF']
@@ -144,7 +145,7 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
   'accessibilityActiveChanged', 'accessibleName', 'maybeSetAccessibleName',
   'accessibleProperty', 'setAccessibleProperty', 'findParentItem',
   'safeAreaAttachmentItem', 'attacheeItem', 'attachedParent', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,8 +158,6 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     a C++ QQuickPopup.
   - Qt's 'void QQuickPopup::setWindowModality(const Qt::WindowModality
     modality)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQuickPopup::QQuickPopup(QQuickPopupPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickPopupPrivate *QQuickPopup::d_func() const': takes in
     Python what 'QQuickPopupPrivate *QQuickPopup::d_func()' takes.
 
@@ -1951,7 +1950,7 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     )
 
   @overload(TransformOrigin)
-  def setTransformOrigin(self, a0: TransformOrigin) -> None:
+  def setTransformOrigin(self, origin: TransformOrigin) -> None:
     """
     Calls Qt's 'void QQuickPopup::setTransformOrigin(TransformOrigin a0)'.
 
@@ -1961,13 +1960,13 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     Parameters
     ----------
 
-    a0 : TransformOrigin
+    origin : TransformOrigin
       Passed on as its number.
     """
     #  void QQuickPopup::setTransformOrigin(TransformOrigin a0)
     self.uglySide.call(
         'ritual_ZN11QQuickPopup18setTransformOriginENS_15TransformOriginE',
-        a0.value,
+        origin.value,
     )
 
   @overload(QQuickTransition)
@@ -2166,7 +2165,7 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     self.uglySide.call('ritual_ZN11QQuickPopup14setBottomInsetEd', inset)
 
   @overload(PopupType)
-  def setPopupType(self, a0: PopupType) -> None:
+  def setPopupType(self, popupType: PopupType) -> None:
     """
     Calls Qt's 'void QQuickPopup::setPopupType(PopupType a0)'.
 
@@ -2175,12 +2174,13 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     Parameters
     ----------
 
-    a0 : PopupType
+    popupType : PopupType
       Passed on as its number.
     """
     #  void QQuickPopup::setPopupType(PopupType a0)
     self.uglySide.call(
-        'ritual_ZN11QQuickPopup12setPopupTypeENS_9PopupTypeE', a0.value,
+        'ritual_ZN11QQuickPopup12setPopupTypeENS_9PopupTypeE',
+        popupType.value,
     )
 
   @overload(str, QVariant)
@@ -2247,6 +2247,37 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     self._noteCreation(QQuickPopup, lambda: Rituals.call(
         'ritual_ZN11QQuickPopupC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QQuickPopupPrivate, QObject)
+  @overload(QQuickPopupPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPopupPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPopup::QQuickPopup(QQuickPopupPrivate &dd, QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpopup.html#QQuickPopup
+
+    Parameters
+    ----------
+
+    dd : QQuickPopupPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickPopup::QQuickPopup(QQuickPopupPrivate &dd, QObject *parent)
+    self._noteCreation(QQuickPopup, lambda: Rituals.call(
+        'ritual_ZN11QQuickPopupC1ER18QQuickPopupPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

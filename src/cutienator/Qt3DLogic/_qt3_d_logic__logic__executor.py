@@ -55,8 +55,8 @@ class Executor(QObject):
   - Qt's 'int Qt3DLogic::Logic::Executor::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
-    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names
+    'QList<Qt3DCore::QNodeId>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -206,12 +206,12 @@ class Executor(QObject):
   def processLogicFrameUpdates(*__, **_) -> Never:
     """
     Qt's 'void Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
-    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names
+    'QList<Qt3DCore::QNodeId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DLogic.Logic.Executor.processLogicFrameUpdates' has no cute "
         "function yet. Qt's 'void "
         "Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const "
-        "QList<Qt3DCore::QNodeId> &nodeIds, float dt)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names "
+        "'QList<Qt3DCore::QNodeId>', which has no cute class yet.")

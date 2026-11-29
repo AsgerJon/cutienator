@@ -130,6 +130,12 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QSkeleton'
 
+  #  What C++ makes a Qt3DCore::QSkeleton of, unasked, where a
+  #  Qt3DCore::QSkeleton is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  Qt3DCore::QSkeleton is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QNode',)
+
   #  A C++ Qt3DCore::QSkeleton Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

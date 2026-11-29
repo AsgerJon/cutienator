@@ -71,15 +71,16 @@ class Entity(Qt3DRender.Render.BackendNode):
   - Qt's 'void Qt3DRender::Render::Entity::removeChildHandle(HEntity
     childHandle)': takes a type Python has no way to hand over yet.
   - Qt's 'const QList<HEntity> &Qt3DRender::Render::Entity::childrenHandles()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<Qt3DRender::Render::HEntity>', which has no cute
+    class yet.
   - Qt's 'QList<Entity *> Qt3DRender::Render::Entity::children() const':
     gives a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::Render::Entity::traverse(const std::function<void
-    (Entity *)> &operation)': takes a type Python has no way to hand over
-    yet.
+    (Entity *)> &operation)': names 'std::function<void
+    (Qt3DRender::Render::Entity *)>', which has no cute class yet.
   - Qt's 'void Qt3DRender::Render::Entity::traverse(const std::function<void
-    (const Entity *)> &operation) const': takes a type Python has no way to
-    hand over yet.
+    (const Entity *)> &operation) const': names 'std::function<void (const
+    Qt3DRender::Render::Entity *)>', which has no cute class yet.
   - Qt's 'const Matrix4x4 *Qt3DRender::Render::Entity::worldTransform()
     const': takes in Python what 'Matrix4x4
     *Qt3DRender::Render::Entity::worldTransform()' takes.
@@ -668,13 +669,14 @@ class Entity(Qt3DRender.Render.BackendNode):
   def childrenHandles(*__, **_) -> Never:
     """
     Qt's 'const QList<HEntity> &Qt3DRender::Render::Entity::childrenHandles()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QList<Qt3DRender::Render::HEntity>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Entity.childrenHandles' has no cute function "
         "yet. Qt's 'const QList<HEntity> "
-        "&Qt3DRender::Render::Entity::childrenHandles() const': gives a "
-        "type Python has no way to take yet.")
+        "&Qt3DRender::Render::Entity::childrenHandles() const': gives "
+        "'QList<Qt3DRender::Render::HEntity>', which has no cute class yet.")
 
   @staticmethod
   def componentHandle(*__, **_) -> Never:
@@ -826,17 +828,20 @@ class Entity(Qt3DRender.Render.BackendNode):
   def traverse(*__, **_) -> Never:
     """
     - Qt's 'void Qt3DRender::Render::Entity::traverse(const
-      std::function<void (Entity *)> &operation)': takes a type Python has no
-      way to hand over yet.
+      std::function<void (Entity *)> &operation)': names 'std::function<void
+      (Qt3DRender::Render::Entity *)>', which has no cute class yet.
     - Qt's 'void Qt3DRender::Render::Entity::traverse(const
-      std::function<void (const Entity *)> &operation) const': takes a type
-      Python has no way to hand over yet.
+      std::function<void (const Entity *)> &operation) const': names
+      'std::function<void (const Qt3DRender::Render::Entity *)>', which has
+      no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.Entity.traverse' has no cute function yet. Qt's "
         "'void Qt3DRender::Render::Entity::traverse(const "
-        "std::function<void (Entity *)> &operation)': takes a type Python "
-        "has no way to hand over yet. Qt's 'void "
+        "std::function<void (Entity *)> &operation)': names "
+        "'std::function<void (Qt3DRender::Render::Entity *)>', which has no "
+        "cute class yet. Qt's 'void "
         "Qt3DRender::Render::Entity::traverse(const std::function<void "
-        "(const Entity *)> &operation) const': takes a type Python has no "
-        "way to hand over yet.")
+        "(const Entity *)> &operation) const': names 'std::function<void "
+        "(const Qt3DRender::Render::Entity *)>', which has no cute class "
+        "yet.")

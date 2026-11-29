@@ -209,7 +209,7 @@ class QQuickImageCapture(QImageCapture):
     self.uglySide.call('ritual_ZN18QQuickImageCapture14previewChangedEv')
 
   @overload(int, QImage)
-  def _q_imageCaptured(self, a0: int, a1: QImage) -> None:
+  def _q_imageCaptured(self, id: int, preview: QImage) -> None:
     """
     Calls Qt's 'void QQuickImageCapture::_q_imageCaptured(int a0, const
     QImage &a1)'.
@@ -220,17 +220,17 @@ class QQuickImageCapture(QImageCapture):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
 
-    a1 : QImage
+    preview : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
     """
     #  void QQuickImageCapture::_q_imageCaptured(int a0, const QImage &a1)
     self.uglySide.call(
         'ritual_ZN18QQuickImageCapture16_q_imageCapturedEiRK6QImage',
-        a0, self._valueOf(a1),
+        id, self._valueOf(preview),
     )
 
   @staticmethod

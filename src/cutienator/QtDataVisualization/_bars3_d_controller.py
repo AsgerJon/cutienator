@@ -22,7 +22,7 @@ from ..QtCore import QList, QObject
 from . import Abstract3DController, QAbstract3DAxis, QAbstract3DGraph
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSizeF
   from . import Q3DScene, QAbstract3DSeries, QBar3DSeries
@@ -54,7 +54,7 @@ class Bars3DController(Abstract3DController):
   -----------
 
   Every function of Qt's Bars3DController that has a ritual and that Python
-  can call so far, 44 names in all: 'metaObject', 'tr', 'initializeOpenGL',
+  can call so far, 45 names in all: 'metaObject', 'tr', 'initializeOpenGL',
   'synchDataToRenderer', 'setMultiSeriesScaling', 'multiSeriesScaling',
   'setBarSpecs', 'setBarSeriesMargin', 'barSeriesMargin', 'barThickness',
   'barSpacing', 'isBarSpecRelative', 'setFloorLevel', 'floorLevel',
@@ -68,7 +68,8 @@ class Bars3DController(Abstract3DController):
   'handleRowsRemoved', 'handleRowsInserted', 'handleItemChanged',
   'handleDataRowLabelsChanged', 'handleDataColumnLabelsChanged',
   'handleRowColorsChanged', 'primarySeriesChanged', 'selectedSeriesChanged',
-  'createDefaultAxis'. It can be made from Python, in 1 way; see '__init__'.
+  'createDefaultAxis', 'adjustSelectionPosition'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +80,6 @@ class Bars3DController(Abstract3DController):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Bars3DController::~Bars3DController()': the destructor: Python
     never removes a C++ Bars3DController.
-  - Qt's 'void Bars3DController::adjustSelectionPosition(QPoint &pos, const
-    QBar3DSeries *series)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -101,9 +100,6 @@ class Bars3DController(Abstract3DController):
   - Qt tells when it has removed the C++ Bars3DController. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Bars3DController that has no cute function yet,
-    'adjustSelectionPosition', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside Bars3DController, each a class in here as
@@ -1381,14 +1377,35 @@ class Bars3DController(Abstract3DController):
     address = self.uglySide.call(ritual, orientation.value)
     return QAbstract3DAxis._cuteAt(address)
 
-  @staticmethod
-  def adjustSelectionPosition(*__, **_) -> Never:
+  @overload(QPoint, QBar3DSeries)
+  @overload(QPoint, NoneType)
+  def adjustSelectionPosition(
+      self,
+      pos: QPoint,
+      series: Optional[QBar3DSeries],
+  ) -> None:
     """
-    Qt's 'void Bars3DController::adjustSelectionPosition(QPoint &pos, const
-    QBar3DSeries *series)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void Bars3DController::adjustSelectionPosition(QPoint &pos,
+    const QBar3DSeries *series)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/bars3dcontroller.html#adjustSelectionPosition
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    series : Optional[QBar3DSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'Bars3DController.adjustSelectionPosition' has no cute function "
-        "yet. Qt's 'void Bars3DController::adjustSelectionPosition(QPoint "
-        "&pos, const QBar3DSeries *series)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void Bars3DController::adjustSelectionPosition(QPoint &pos, const
+    #      QBar3DSeries *series)
+    self.uglySide.call(
+        'ritual_ZN16Bars3DController23adjustSelectionPositionER6QPointPK12Q'
+        'Bar3DSeries',
+        self._addressOf(pos), self._addressOf(series),
+    )

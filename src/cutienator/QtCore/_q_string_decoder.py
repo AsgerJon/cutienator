@@ -55,7 +55,7 @@ class QStringDecoder(QStringConverter):
   - Qt's 'FinalizeResultQChar QStringDecoder::finalize(QChar *out, qsizetype
     maxlen)': gives a type Python has no way to take yet.
   - Qt's 'FinalizeResult QStringDecoder::finalize(char16_t *out, qsizetype
-    maxlen)': takes a number to change where it is.
+    maxlen)': gives a type Python has no way to take yet.
   - Qt's 'FinalizeResult QStringDecoder::finalize()': gives a type Python has
     no way to take yet.
   - Qt's 'QStringDecoder QStringDecoder::decoderForHtml(QByteArrayView
@@ -383,7 +383,7 @@ class QStringDecoder(QStringConverter):
     - Qt's 'FinalizeResultQChar QStringDecoder::finalize(QChar *out,
       qsizetype maxlen)': gives a type Python has no way to take yet.
     - Qt's 'FinalizeResult QStringDecoder::finalize(char16_t *out, qsizetype
-      maxlen)': takes a number to change where it is.
+      maxlen)': gives a type Python has no way to take yet.
     - Qt's 'FinalizeResult QStringDecoder::finalize()': gives a type Python
       has no way to take yet.
     """
@@ -392,6 +392,6 @@ class QStringDecoder(QStringConverter):
         "'FinalizeResultQChar QStringDecoder::finalize(QChar *out, "
         "qsizetype maxlen)': gives a type Python has no way to take yet. "
         "Qt's 'FinalizeResult QStringDecoder::finalize(char16_t *out, "
-        "qsizetype maxlen)': takes a number to change where it is. Qt's "
-        "'FinalizeResult QStringDecoder::finalize()': gives a type Python "
-        "has no way to take yet.")
+        "qsizetype maxlen)': gives a type Python has no way to take yet. "
+        "Qt's 'FinalizeResult QStringDecoder::finalize()': gives a type "
+        "Python has no way to take yet.")

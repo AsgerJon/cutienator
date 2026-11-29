@@ -55,8 +55,8 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QQmlListReference QQmlListReferencePrivate::init(const
-    QQmlListProperty<QObject> &a0, QMetaType a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlListProperty<QObject> &a0, QMetaType a1)': names
+    'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'QQmlListReferencePrivate::~QQmlListReferencePrivate()': the
     destructor: Python removes its C++ QQmlListReferencePrivate by it, and
     has no other use for it.
@@ -237,11 +237,11 @@ class QQmlListReferencePrivate(CuteMixin, metaclass=MetaCute):
   def init(*__, **_) -> Never:
     """
     Qt's 'QQmlListReference QQmlListReferencePrivate::init(const
-    QQmlListProperty<QObject> &a0, QMetaType a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlListProperty<QObject> &a0, QMetaType a1)': names
+    'QQmlListProperty<QObject>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlListReferencePrivate.init' has no cute function yet. Qt's "
         "'QQmlListReference QQmlListReferencePrivate::init(const "
-        "QQmlListProperty<QObject> &a0, QMetaType a1)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlListProperty<QObject> &a0, QMetaType a1)': names "
+        "'QQmlListProperty<QObject>', which has no cute class yet.")

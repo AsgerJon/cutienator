@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +30,8 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDnsDomainNameRecord that has a ritual and that
-  Python can call so far, 3 names in all: 'name', 'timeToLive', 'value'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', 'name', 'timeToLive',
+  'value'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +45,6 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDnsDomainNameRecord::~QDnsDomainNameRecord()': the destructor:
     Python removes its C++ QDnsDomainNameRecord by it, and has no other use
     for it.
-  - Qt's 'void QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -63,9 +58,6 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDnsDomainNameRecord back gives a copy the ritual
     made for Python, in a new cute QDnsDomainNameRecord.
-  - Each name of Qt's QDnsDomainNameRecord that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,16 +205,25 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDnsDomainNameRecord) -> None:
     """
-    Qt's 'void QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QDnsDomainNameRecord::swap(QDnsDomainNameRecord
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdnsdomainnamerecord.html#swap
+
+    Parameters
+    ----------
+
+    other : QDnsDomainNameRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDnsDomainNameRecord.swap' has no cute function yet. Qt's 'void "
-        "QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)
+    self.uglySide.call(
+        'ritual_ZN20QDnsDomainNameRecord4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QDnsDomainNameRecord>': the list of QDnsDomainNameRecord,

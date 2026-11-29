@@ -126,6 +126,12 @@ class QQuickVector3DValueType(QVector3D):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVector3DValueType'
 
+  #  What C++ makes a QQuickVector3DValueType of, unasked, where a
+  #  QQuickVector3DValueType is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickVector3DValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVector3D',)
+
   #  Qt's '~QQuickVector3DValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQuickVector3DValueType behind a cute one, and
   #  removes it by this ritual.
@@ -500,7 +506,7 @@ class QQuickVector3DValueType(QVector3D):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQuickVector3DValueType::setX(qreal a0)'.
 
@@ -509,14 +515,14 @@ class QQuickVector3DValueType(QVector3D):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQuickVector3DValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQuickVector3DValueType::setY(qreal a0)'.
 
@@ -525,14 +531,14 @@ class QQuickVector3DValueType(QVector3D):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQuickVector3DValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setYEd', y)
 
   @overload(float)
-  def setZ(self, a0: float) -> None:
+  def setZ(self, z: float) -> None:
     """
     Calls Qt's 'void QQuickVector3DValueType::setZ(qreal a0)'.
 
@@ -541,11 +547,11 @@ class QQuickVector3DValueType(QVector3D):
     Parameters
     ----------
 
-    a0 : float
+    z : float
       Passed on as it is.
     """
     #  void QQuickVector3DValueType::setZ(qreal a0)
-    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setZEd', a0)
+    self.uglySide.call('ritual_ZN23QQuickVector3DValueType4setZEd', z)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

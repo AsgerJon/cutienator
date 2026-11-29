@@ -118,8 +118,8 @@ class FxViewItem(QQuickItemViewFxItem):
   @overload(NoneType, NoneType, bool, NoneType)
   def __init__(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QQuickItemView],
+      i: Optional[QQuickItem],
+      v: Optional[QQuickItemView],
       own: bool,
       attached: Optional[QQuickItemViewAttached],
   ) -> None:
@@ -133,11 +133,11 @@ class FxViewItem(QQuickItemViewFxItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItemView]
+    v : Optional[QQuickItemView]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -153,7 +153,7 @@ class FxViewItem(QQuickItemViewFxItem):
     self._noteCreation(FxViewItem, lambda: Rituals.call(
         'ritual_ZN10FxViewItemC1EP10QQuickItemP14QQuickItemViewbP22QQuickIt'
         'emViewAttached',
-        self._addressOf(a0), self._addressOf(a1), own,
+        self._addressOf(i), self._addressOf(v), own,
         self._addressOf(attached),
     ))
 

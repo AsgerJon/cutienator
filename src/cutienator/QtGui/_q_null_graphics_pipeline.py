@@ -82,6 +82,12 @@ class QNullGraphicsPipeline(QRhiGraphicsPipeline):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNullGraphicsPipeline'
 
+  #  What C++ makes a QNullGraphicsPipeline of, unasked, where a
+  #  QNullGraphicsPipeline is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QNullGraphicsPipeline is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  A C++ QNullGraphicsPipeline Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

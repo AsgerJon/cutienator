@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QContactsPermission(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +30,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QContactsPermission that has a ritual and that
-  Python can call so far, 2 names in all: 'setAccessMode', 'accessMode'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 3 names in all: 'setAccessMode', 'accessMode',
+  'swap'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +47,6 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QContactsPermission
     &QContactsPermission::operator=(QContactsPermission &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QContactsPermission::swap(QContactsPermission &other)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -70,9 +65,6 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QContactsPermission back gives a copy the ritual made
     for Python, in a new cute QContactsPermission.
-  - Each name of Qt's QContactsPermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QContactsPermission, each a class in here as
@@ -230,13 +222,21 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QContactsPermission) -> None:
     """
-    Qt's 'void QContactsPermission::swap(QContactsPermission &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QContactsPermission::swap(QContactsPermission &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcontactspermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QContactsPermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QContactsPermission.swap' has no cute function yet. Qt's 'void "
-        "QContactsPermission::swap(QContactsPermission &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QContactsPermission::swap(QContactsPermission &other)
+    self.uglySide.call(
+        'ritual_ZN19QContactsPermission4swapERS_', self._addressOf(other),
+    )

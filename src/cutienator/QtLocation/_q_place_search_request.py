@@ -19,7 +19,7 @@ from ..QtCore import QList
 from . import QLocation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from ..QtPositioning import QGeoShape
@@ -46,13 +46,13 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceSearchRequest that has a ritual and that
-  Python can call so far, 22 names in all: '__eq__', '__ne__', 'searchTerm',
-  'setSearchTerm', 'categories', 'setCategory', 'setCategories',
-  'searchArea', 'setSearchArea', 'recommendationId', 'setRecommendationId',
-  'searchContext', 'setSearchContext', 'visibilityScope',
-  'setVisibilityScope', 'relevanceHint', 'setRelevanceHint', 'limit',
-  'setLimit', 'clear', 'isEqual', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  Python can call so far, 23 names in all: 'swap', '__eq__', '__ne__',
+  'searchTerm', 'setSearchTerm', 'categories', 'setCategory',
+  'setCategories', 'searchArea', 'setSearchArea', 'recommendationId',
+  'setRecommendationId', 'searchContext', 'setSearchContext',
+  'visibilityScope', 'setVisibilityScope', 'relevanceHint',
+  'setRelevanceHint', 'limit', 'setLimit', 'clear', 'isEqual', 'd_func'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlaceSearchRequest
     &QPlaceSearchRequest::operator=(QPlaceSearchRequest &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPlaceSearchRequest::swap(QPlaceSearchRequest &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'const QPlaceSearchRequestPrivate *QPlaceSearchRequest::d_func()
     const': takes in Python what 'QPlaceSearchRequestPrivate
     *QPlaceSearchRequest::d_func()' takes.
@@ -86,9 +84,6 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceSearchRequest back gives a copy the ritual made
     for Python, in a new cute QPlaceSearchRequest.
-  - Each name of Qt's QPlaceSearchRequest that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPlaceSearchRequest, each a class in here as
@@ -637,6 +632,25 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaceSearchRequest) -> None:
+    """
+    Calls Qt's 'void QPlaceSearchRequest::swap(QPlaceSearchRequest &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacesearchrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaceSearchRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaceSearchRequest::swap(QPlaceSearchRequest &other)
+    self.uglySide.call(
+        'ritual_ZN19QPlaceSearchRequest4swapERS_', self._addressOf(other),
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QPlaceSearchRequest::clear()'.
@@ -663,14 +677,3 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN19QPlaceSearchRequest6d_funcEv')
     from . import QPlaceSearchRequestPrivate
     return QPlaceSearchRequestPrivate._cuteAt(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaceSearchRequest::swap(QPlaceSearchRequest &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceSearchRequest.swap' has no cute function yet. Qt's 'void "
-        "QPlaceSearchRequest::swap(QPlaceSearchRequest &other)': takes a "
-        "type Python has no way to hand over yet.")

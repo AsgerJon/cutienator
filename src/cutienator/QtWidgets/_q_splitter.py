@@ -7,6 +7,7 @@ QSplitter binding of the Qt C++
 #  QtWidgets/qsplitter.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..QtCore import Qt
 from . import QFrame, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QChildEvent, QEvent, QMetaObject, QSize
   from ..QtGui import QResizeEvent
@@ -48,12 +49,12 @@ class QSplitter(QFrame):
   -----------
 
   Every function of Qt's QSplitter that has a ritual and that Python can call
-  so far, 35 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
+  so far, 36 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
   'replaceWidget', 'setOrientation', 'orientation', 'setChildrenCollapsible',
   'childrenCollapsible', 'setCollapsible', 'isCollapsible',
   'setOpaqueResize', 'opaqueResize', 'refresh', 'sizeHint',
   'minimumSizeHint', 'saveState', 'restoreState', 'handleWidth',
-  'setHandleWidth', 'indexOf', 'widget', 'count', 'handle',
+  'setHandleWidth', 'indexOf', 'widget', 'count', 'getRange', 'handle',
   'setStretchFactor', 'splitterMoved', 'createHandle', 'childEvent', 'event',
   'resizeEvent', 'changeEvent', 'moveSplitter', 'setRubberBand',
   'closestLegalPosition', 'd_func'. It can be made from Python, in 2 ways;
@@ -70,10 +71,8 @@ class QSplitter(QFrame):
     C++ QSplitter.
   - Qt's 'QList<int> QSplitter::sizes() const': gives a type Python has no
     way to take yet.
-  - Qt's 'void QSplitter::setSizes(const QList<int> &list)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QSplitter::getRange(int index, int *a1, int *a2) const': takes
-    a number to change where it is.
+  - Qt's 'void QSplitter::setSizes(const QList<int> &list)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'const QSplitterPrivate *QSplitter::d_func() const': takes in Python
     what 'QSplitterPrivate *QSplitter::d_func()' takes.
 
@@ -95,9 +94,9 @@ class QSplitter(QFrame):
   - Qt tells when it has removed the C++ QSplitter. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSplitter that has no cute function yet, 'getRange',
-    'setSizes', 'sizes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Each name of Qt's QSplitter that has no cute function yet, 'setSizes',
+    'sizes', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,7 +402,7 @@ class QSplitter(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.Orientation)
-  def setOrientation(self, a0: Qt.Orientation) -> None:
+  def setOrientation(self, orientation: Qt.Orientation) -> None:
     """
     Calls Qt's 'void QSplitter::setOrientation(Qt::Orientation a0)'.
 
@@ -412,16 +411,17 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
     """
     #  void QSplitter::setOrientation(Qt::Orientation a0)
     self.uglySide.call(
-        'ritual_ZN9QSplitter14setOrientationEN2Qt11OrientationE', a0.value,
+        'ritual_ZN9QSplitter14setOrientationEN2Qt11OrientationE',
+        orientation.value,
     )
 
   @overload(bool)
-  def setChildrenCollapsible(self, a0: bool) -> None:
+  def setChildrenCollapsible(self, collapse: bool) -> None:
     """
     Calls Qt's 'void QSplitter::setChildrenCollapsible(bool a0)'.
 
@@ -431,14 +431,16 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : bool
+    collapse : bool
       Passed on as it is.
     """
     #  void QSplitter::setChildrenCollapsible(bool a0)
-    self.uglySide.call('ritual_ZN9QSplitter22setChildrenCollapsibleEb', a0)
+    self.uglySide.call(
+        'ritual_ZN9QSplitter22setChildrenCollapsibleEb', collapse,
+    )
 
   @overload(int, bool)
-  def setCollapsible(self, index: int, a1: bool) -> None:
+  def setCollapsible(self, index: int, collapse: bool) -> None:
     """
     Calls Qt's 'void QSplitter::setCollapsible(int index, bool a1)'.
 
@@ -450,11 +452,13 @@ class QSplitter(QFrame):
     index : int
       Passed on as it is.
 
-    a1 : bool
+    collapse : bool
       Passed on as it is.
     """
     #  void QSplitter::setCollapsible(int index, bool a1)
-    self.uglySide.call('ritual_ZN9QSplitter14setCollapsibleEib', index, a1)
+    self.uglySide.call(
+        'ritual_ZN9QSplitter14setCollapsibleEib', index, collapse,
+    )
 
   @overload()
   @overload(bool)
@@ -474,7 +478,7 @@ class QSplitter(QFrame):
     self.uglySide.call('ritual_ZN9QSplitter15setOpaqueResizeEb', opaque)
 
   @overload(int)
-  def setHandleWidth(self, a0: int) -> None:
+  def setHandleWidth(self, width: int) -> None:
     """
     Calls Qt's 'void QSplitter::setHandleWidth(int a0)'.
 
@@ -483,11 +487,11 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    width : int
       Passed on as it is.
     """
     #  void QSplitter::setHandleWidth(int a0)
-    self.uglySide.call('ritual_ZN9QSplitter14setHandleWidthEi', a0)
+    self.uglySide.call('ritual_ZN9QSplitter14setHandleWidthEi', width)
 
   @overload(int, int)
   def setStretchFactor(self, index: int, stretch: int) -> None:
@@ -565,7 +569,7 @@ class QSplitter(QFrame):
   @overload(Qt.Orientation, NoneType)
   def __init__(
       self,
-      a0: Qt.Orientation,
+      orientation: Qt.Orientation,
       parent: Optional[QWidget] = None,
   ) -> None:
     """
@@ -577,7 +581,7 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
 
     parent : Optional[QWidget]
@@ -587,7 +591,7 @@ class QSplitter(QFrame):
     #  QSplitter::QSplitter(Qt::Orientation a0, QWidget *parent)
     self._noteCreation(QSplitter, lambda: Rituals.call(
         'ritual_ZN9QSplitterC1EN2Qt11OrientationEP7QWidget',
-        a0.value, self._addressOf(parent),
+        orientation.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -720,6 +724,34 @@ class QSplitter(QFrame):
         self._valueOf(state),
     )
 
+  @overload(int)
+  def getRange(self, index: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QSplitter::getRange(int index, int *a1, int *a2) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#getRange
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'min' and 'max', in that order.
+    """
+    #  void QSplitter::getRange(int index, int *a1, int *a2) const
+    min = ctypes.c_int()
+    max = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK9QSplitter8getRangeEiPiS0_',
+        index, ctypes.addressof(min), ctypes.addressof(max),
+    )
+    return min.value, max.value
+
   @overload(int, int)
   def splitterMoved(self, pos: int, index: int) -> None:
     """
@@ -762,7 +794,7 @@ class QSplitter(QFrame):
 
   @overload(QChildEvent)
   @overload(NoneType)
-  def childEvent(self, a0: Optional[QChildEvent]) -> None:
+  def childEvent(self, c: Optional[QChildEvent]) -> None:
     """
     Calls Qt's 'void QSplitter::childEvent(QChildEvent *a0)'.
 
@@ -771,7 +803,7 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QChildEvent]
+    c : Optional[QChildEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -779,11 +811,11 @@ class QSplitter(QFrame):
     ritual = 'ritual_ZN9QSplitter10childEventEP11QChildEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSplitter10childEventEP11QChildEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(c))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSplitter::event(QEvent *a0)'.
 
@@ -792,7 +824,7 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -800,7 +832,7 @@ class QSplitter(QFrame):
     ritual = 'ritual_ZN9QSplitter5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSplitter5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QResizeEvent)
   @overload(NoneType)
@@ -825,7 +857,7 @@ class QSplitter(QFrame):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QSplitter::changeEvent(QEvent *a0)'.
 
@@ -834,7 +866,7 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -842,7 +874,7 @@ class QSplitter(QFrame):
     ritual = 'ritual_ZN9QSplitter11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSplitter11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(int, int)
   def moveSplitter(self, pos: int, index: int) -> None:
@@ -864,7 +896,7 @@ class QSplitter(QFrame):
     self.uglySide.call('ritual_ZN9QSplitter12moveSplitterEii', pos, index)
 
   @overload(int, int)
-  def closestLegalPosition(self, a0: int, a1: int) -> int:
+  def closestLegalPosition(self, pos: int, index: int) -> int:
     """
     Calls Qt's 'int QSplitter::closestLegalPosition(int a0, int a1)'.
 
@@ -874,15 +906,15 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    pos : int
       Passed on as it is.
 
-    a1 : int
+    index : int
       Passed on as it is.
     """
     #  int QSplitter::closestLegalPosition(int a0, int a1)
     return self.uglySide.call(
-        'ritual_ZN9QSplitter20closestLegalPositionEii', a0, a1,
+        'ritual_ZN9QSplitter20closestLegalPositionEii', pos, index,
     )
 
   def d_func(self) -> Optional[QSplitterPrivate]:
@@ -904,26 +936,15 @@ class QSplitter(QFrame):
     return QSplitterPrivate._cuteAt(address)
 
   @staticmethod
-  def getRange(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitter::getRange(int index, int *a1, int *a2) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QSplitter.getRange' has no cute function yet. Qt's 'void "
-        "QSplitter::getRange(int index, int *a1, int *a2) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def setSizes(*__, **_) -> Never:
     """
-    Qt's 'void QSplitter::setSizes(const QList<int> &list)': takes a type
-    Python has no way to hand over yet.
+    Qt's 'void QSplitter::setSizes(const QList<int> &list)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSplitter.setSizes' has no cute function yet. Qt's 'void "
-        "QSplitter::setSizes(const QList<int> &list)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSplitter::setSizes(const QList<int> &list)': names 'QList<int>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def sizes(*__, **_) -> Never:

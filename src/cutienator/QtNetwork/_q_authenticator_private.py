@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -43,9 +44,10 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAuthenticatorPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'calculateResponse', 'getPrivate',
-  'digestMd5Response', 'parseHttpResponse', 'updateCredentials',
-  'isMethodSupported'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'swap', 'calculateResponse',
+  'getPrivate', 'digestMd5Response', 'parseHttpResponse',
+  'updateCredentials', 'isMethodSupported'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,13 +55,12 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QAuthenticatorPrivate
     &QAuthenticatorPrivate::operator=(QAuthenticatorPrivate &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QAuthenticatorPrivate::swap(QAuthenticatorPrivate &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QAuthenticatorPrivate::~QAuthenticatorPrivate()': the destructor:
     Python never removes a C++ QAuthenticatorPrivate.
-  - Qt's 'QAuthenticatorPrivate
-    *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'const QAuthenticatorPrivate
+    *QAuthenticatorPrivate::getPrivate(const QAuthenticator &auth)': takes in
+    Python what 'QAuthenticatorPrivate
+    *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)' takes.
   - Qt's 'QHash<QByteArray, QByteArray>
     QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArrayView
     challenge)': gives a type Python has no way to take yet.
@@ -76,8 +77,8 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAuthenticatorPrivate.
   - Each name of Qt's QAuthenticatorPrivate that has no cute function yet,
-    'parseDigestAuthenticationChallenge', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'parseDigestAuthenticationChallenge', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAuthenticatorPrivate, each a class in here
@@ -115,8 +116,8 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   @overload(QAuthenticator)
   def getPrivate(auth: QAuthenticator) -> Optional[QAuthenticatorPrivate]:
     """
-    Calls Qt's 'const QAuthenticatorPrivate
-    *QAuthenticatorPrivate::getPrivate(const QAuthenticator &auth)'.
+    Calls Qt's 'QAuthenticatorPrivate
+    *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qauthenticatorprivate.html#getPrivate
@@ -125,8 +126,8 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     ----------
 
     auth : QAuthenticator
-      Passed on as a value: Qt reads the C++ QAuthenticator, which stays
-      Python's own.
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
 
     Returns
     -------
@@ -135,11 +136,11 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  const QAuthenticatorPrivate *QAuthenticatorPrivate::getPrivate(const
-    #      QAuthenticator &auth)
+    #  QAuthenticatorPrivate
+    #      *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)
     address = Rituals.call(
-        'ritual_ZN21QAuthenticatorPrivate10getPrivateERK14QAuthenticator',
-        CuteMixin._valueOf(auth),
+        'ritual_ZN21QAuthenticatorPrivate10getPrivateER14QAuthenticator',
+        CuteMixin._addressOf(auth),
     )
     return QAuthenticatorPrivate._cuteAt(address)
 
@@ -237,6 +238,26 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QAuthenticatorPrivate) -> None:
+    """
+    Calls Qt's 'void QAuthenticatorPrivate::swap(QAuthenticatorPrivate
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qauthenticatorprivate.html#swap
+
+    Parameters
+    ----------
+
+    other : QAuthenticatorPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAuthenticatorPrivate::swap(QAuthenticatorPrivate &other)
+    self.uglySide.call(
+        'ritual_ZN21QAuthenticatorPrivate4swapERS_', self._addressOf(other),
+    )
 
   @overload(QByteArrayView, QByteArrayView, str)
   def calculateResponse(
@@ -388,14 +409,3 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
         "cute function yet. Qt's 'QHash<QByteArray, QByteArray> "
         "QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArra"
         "yView challenge)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QAuthenticatorPrivate::swap(QAuthenticatorPrivate &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAuthenticatorPrivate.swap' has no cute function yet. Qt's 'void "
-        "QAuthenticatorPrivate::swap(QAuthenticatorPrivate &other)': takes "
-        "a type Python has no way to hand over yet.")

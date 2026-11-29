@@ -22,8 +22,6 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QByteArray, QMimeMagicRule
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -46,15 +44,13 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeMagicRuleMatcher that has a ritual and that
-  Python can call so far, 7 names in all: '__eq__', 'addRule', 'addRules',
-  'magicRules', 'matches', 'priority', 'mimetype'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 8 names in all: 'swap', '__eq__', 'addRule',
+  'addRules', 'magicRules', 'matches', 'priority', 'mimetype'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMimeMagicRuleMatcher::swap(QMimeMagicRuleMatcher &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QMimeMagicRuleMatcher::~QMimeMagicRuleMatcher()': the destructor:
     Python removes its C++ QMimeMagicRuleMatcher by it, and has no other use
     for it.
@@ -71,9 +67,6 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMimeMagicRuleMatcher back gives a copy the ritual
     made for Python, in a new cute QMimeMagicRuleMatcher.
-  - Each name of Qt's QMimeMagicRuleMatcher that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +259,26 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QMimeMagicRuleMatcher) -> None:
+    """
+    Calls Qt's 'void QMimeMagicRuleMatcher::swap(QMimeMagicRuleMatcher
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimemagicrulematcher.html#swap
+
+    Parameters
+    ----------
+
+    other : QMimeMagicRuleMatcher
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeMagicRuleMatcher::swap(QMimeMagicRuleMatcher &other)
+    self.uglySide.call(
+        'ritual_ZN21QMimeMagicRuleMatcher4swapERS_', self._addressOf(other),
+    )
+
   @overload(QMimeMagicRule)
   def addRule(self, rule: QMimeMagicRule) -> None:
     """
@@ -311,14 +324,3 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
         'eE',
         self._valueOf(rules),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeMagicRuleMatcher::swap(QMimeMagicRuleMatcher &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QMimeMagicRuleMatcher.swap' has no cute function yet. Qt's 'void "
-        "QMimeMagicRuleMatcher::swap(QMimeMagicRuleMatcher &other)': takes "
-        "a type Python has no way to hand over yet.")

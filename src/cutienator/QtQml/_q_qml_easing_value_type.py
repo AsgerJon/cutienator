@@ -53,7 +53,7 @@ class QQmlEasingValueType(QEasingCurve):
   - Qt's 'void QQmlEasingValueType::qt_qmlMarker_extended()': one of Qt's own
     inner workings.
   - Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> QQmlEasingValueType::bezierCurve() const': gives a
     type Python has no way to take yet.
   - Qt's 'QQmlEasingValueType::~QQmlEasingValueType()': the destructor:
@@ -93,6 +93,12 @@ class QQmlEasingValueType(QEasingCurve):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlEasingValueType'
+
+  #  What C++ makes a QQmlEasingValueType of, unasked, where a
+  #  QQmlEasingValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlEasingValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlEasing.Type', 'QEasingCurve',)
 
   #  Qt's '~QQmlEasingValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlEasingValueType behind a cute one, and removes
@@ -162,7 +168,7 @@ class QQmlEasingValueType(QEasingCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlEasing.Type)
-  def setType(self, a0: QQmlEasing.Type) -> None:
+  def setType(self, type: QQmlEasing.Type) -> None:
     """
     Calls Qt's 'void QQmlEasingValueType::setType(QQmlEasing::Type a0)'.
 
@@ -171,17 +177,17 @@ class QQmlEasingValueType(QEasingCurve):
     Parameters
     ----------
 
-    a0 : QQmlEasing.Type
+    type : QQmlEasing.Type
       Passed on as its number.
     """
     #  void QQmlEasingValueType::setType(QQmlEasing::Type a0)
     self.uglySide.call(
         'ritual_ZN19QQmlEasingValueType7setTypeEN10QQmlEasing4TypeE',
-        a0.value,
+        type.value,
     )
 
   @overload(float)
-  def setAmplitude(self, a0: float) -> None:
+  def setAmplitude(self, amplitude: float) -> None:
     """
     Calls Qt's 'void QQmlEasingValueType::setAmplitude(qreal a0)'.
 
@@ -191,14 +197,16 @@ class QQmlEasingValueType(QEasingCurve):
     Parameters
     ----------
 
-    a0 : float
+    amplitude : float
       Passed on as it is.
     """
     #  void QQmlEasingValueType::setAmplitude(qreal a0)
-    self.uglySide.call('ritual_ZN19QQmlEasingValueType12setAmplitudeEd', a0)
+    self.uglySide.call(
+        'ritual_ZN19QQmlEasingValueType12setAmplitudeEd', amplitude,
+    )
 
   @overload(float)
-  def setOvershoot(self, a0: float) -> None:
+  def setOvershoot(self, overshoot: float) -> None:
     """
     Calls Qt's 'void QQmlEasingValueType::setOvershoot(qreal a0)'.
 
@@ -208,14 +216,16 @@ class QQmlEasingValueType(QEasingCurve):
     Parameters
     ----------
 
-    a0 : float
+    overshoot : float
       Passed on as it is.
     """
     #  void QQmlEasingValueType::setOvershoot(qreal a0)
-    self.uglySide.call('ritual_ZN19QQmlEasingValueType12setOvershootEd', a0)
+    self.uglySide.call(
+        'ritual_ZN19QQmlEasingValueType12setOvershootEd', overshoot,
+    )
 
   @overload(float)
-  def setPeriod(self, a0: float) -> None:
+  def setPeriod(self, period: float) -> None:
     """
     Calls Qt's 'void QQmlEasingValueType::setPeriod(qreal a0)'.
 
@@ -224,11 +234,11 @@ class QQmlEasingValueType(QEasingCurve):
     Parameters
     ----------
 
-    a0 : float
+    period : float
       Passed on as it is.
     """
     #  void QQmlEasingValueType::setPeriod(qreal a0)
-    self.uglySide.call('ritual_ZN19QQmlEasingValueType9setPeriodEd', a0)
+    self.uglySide.call('ritual_ZN19QQmlEasingValueType9setPeriodEd', period)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,9 +365,9 @@ class QQmlEasingValueType(QEasingCurve):
   def setBezierCurve(*__, **_) -> Never:
     """
     Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> &a0)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlEasingValueType.setBezierCurve' has no cute function yet. "
         "Qt's 'void QQmlEasingValueType::setBezierCurve(const QList<qreal> "
-        "&a0)': takes a type Python has no way to hand over yet.")
+        "&a0)': names 'QList<qreal>', which has no cute class yet.")

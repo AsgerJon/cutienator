@@ -45,14 +45,14 @@ class QBarSet(QObject):
   -----------
 
   Every function of Qt's QBarSet that has a ritual and that Python can call
-  so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'setLabel', 'label',
+  so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'setLabel', 'label',
   'append', 'insert', 'remove', 'replace', 'at', 'count', 'sum', 'clear',
-  '__getitem__', 'color', 'setColor', 'borderColor', 'setBorderColor',
-  'labelColor', 'setLabelColor', 'selectedColor', 'setSelectedColor',
-  'values', 'setValues', 'borderWidth', 'setBorderWidth', 'isBarSelected',
-  'selectBar', 'deselectBar', 'setBarSelected', 'selectAllBars',
-  'deselectAllBars', 'update', 'labelChanged', 'colorChanged',
-  'borderColorChanged', 'labelColorChanged', 'valuesChanged',
+  '__getitem__', '__lshift__', 'color', 'setColor', 'borderColor',
+  'setBorderColor', 'labelColor', 'setLabelColor', 'selectedColor',
+  'setSelectedColor', 'values', 'setValues', 'borderWidth', 'setBorderWidth',
+  'isBarSelected', 'selectBar', 'deselectBar', 'setBarSelected',
+  'selectAllBars', 'deselectAllBars', 'update', 'labelChanged',
+  'colorChanged', 'borderColorChanged', 'labelColorChanged', 'valuesChanged',
   'selectedColorChanged', 'countChanged', 'borderWidthChanged',
   'valuesAdded', 'valuesRemoved', 'valueChanged', 'updatedBars',
   'valueAdded', 'valueRemoved'. It can be made from Python, in 2 ways; see
@@ -69,20 +69,18 @@ class QBarSet(QObject):
     what 'QBarSetPrivate *QBarSet::d_func()' takes.
   - Qt's 'QBarSet::~QBarSet()': the destructor: Python never removes a C++
     QBarSet.
-  - Qt's 'void QBarSet::append(const QList<qreal> &values)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QBarSet &QBarSet::operator<<(qreal value)': gives a type Python has
-    no way to take yet.
-  - Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'void QBarSet::append(const QList<qreal> &values)': names
+    'QList<qreal>', which has no cute class yet.
+  - Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': names
+    'QList<qsizetype>', which has no cute class yet.
+  - Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': names
+    'QList<qsizetype>', which has no cute class yet.
   - Qt's 'void QBarSet::toggleSelection(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
   - Qt's 'QList<qsizetype> QBarSet::selectedBars() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QBarSet::selectedBarsChanged(const QList<qsizetype>
-    &indexes)': takes a type Python has no way to hand over yet.
+    &indexes)': names 'QList<qsizetype>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -536,6 +534,39 @@ class QBarSet(QObject):
     """
     #  qreal QBarSet::operator[](qsizetype index) const
     return self.uglySide.call('ritual_ZNK7QBarSetixEx', index)
+
+  @overload(float)
+  def __lshift__(self, value: float) -> Optional[QBarSet]:
+    """
+    Calls Qt's 'QBarSet &QBarSet::operator<<(qreal value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbarset.html#operator<<
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QBarSet]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QBarSet &QBarSet::operator<<(qreal value)
+    address = self.uglySide.call('ritual_ZN7QBarSetlsEd', value)
+    return QBarSet._cuteAt(address)
+
+  @overload.fallback
+  def __lshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -996,24 +1027,24 @@ class QBarSet(QObject):
   @staticmethod
   def deselectBars(*__, **_) -> Never:
     """
-    Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'void QBarSet::deselectBars(const QList<qsizetype> &indexes)': names
+    'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarSet.deselectBars' has no cute function yet. Qt's 'void "
-        "QBarSet::deselectBars(const QList<qsizetype> &indexes)': takes a "
-        "type Python has no way to hand over yet.")
+        "QBarSet::deselectBars(const QList<qsizetype> &indexes)': names "
+        "'QList<qsizetype>', which has no cute class yet.")
 
   @staticmethod
   def selectBars(*__, **_) -> Never:
     """
-    Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'void QBarSet::selectBars(const QList<qsizetype> &indexes)': names
+    'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarSet.selectBars' has no cute function yet. Qt's 'void "
-        "QBarSet::selectBars(const QList<qsizetype> &indexes)': takes a "
-        "type Python has no way to hand over yet.")
+        "QBarSet::selectBars(const QList<qsizetype> &indexes)': names "
+        "'QList<qsizetype>', which has no cute class yet.")
 
   @staticmethod
   def selectedBars(*__, **_) -> Never:
@@ -1030,23 +1061,23 @@ class QBarSet(QObject):
   def selectedBarsChanged(*__, **_) -> Never:
     """
     Qt's 'void QBarSet::selectedBarsChanged(const QList<qsizetype>
-    &indexes)': takes a type Python has no way to hand over yet.
+    &indexes)': names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarSet.selectedBarsChanged' has no cute function yet. Qt's 'void "
         "QBarSet::selectedBarsChanged(const QList<qsizetype> &indexes)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qsizetype>', which has no cute class yet.")
 
   @staticmethod
   def toggleSelection(*__, **_) -> Never:
     """
     Qt's 'void QBarSet::toggleSelection(const QList<qsizetype> &indexes)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qsizetype>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBarSet.toggleSelection' has no cute function yet. Qt's 'void "
-        "QBarSet::toggleSelection(const QList<qsizetype> &indexes)': takes "
-        "a type Python has no way to hand over yet.")
+        "QBarSet::toggleSelection(const QList<qsizetype> &indexes)': names "
+        "'QList<qsizetype>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QBarSet *>': the list of QBarSet, which 'QList[QBarSet]'

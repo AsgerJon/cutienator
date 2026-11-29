@@ -20,18 +20,19 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtGui import QPointingDevice
-from . import QQuickMultiPointHandler
+from . import QQuickMultiPointHandler, QQuickPointerHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
-  from ..QtGui import QPointerEvent, QVector2D
+  from ..QtGui import QEventPoint, QPointerEvent, QVector2D
   from . import QQuickDragAxis, QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEventPoint = WAIT['QEventPoint']
   QPointF = WAIT['QPointF']
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
@@ -55,13 +56,14 @@ class QQuickDragHandler(QQuickMultiPointHandler):
   -----------
 
   Every function of Qt's QQuickDragHandler that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr',
+  can call so far, 19 names in all: 'metaObject', 'tr',
   'handlePointerEventImpl', 'xAxis', 'yAxis', 'translation',
   'activeTranslation', 'setActiveTranslation', 'persistentTranslation',
   'setPersistentTranslation', 'snapMode', 'setSnapMode',
   'translationChanged', 'snapModeChanged', 'wantsPointerEvent',
-  'onActiveChanged', 'enforceAxisConstraints', 'targetCentroidPosition'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'onActiveChanged', 'onGrabChanged', 'enforceAxisConstraints',
+  'targetCentroidPosition'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +72,6 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     own inner workings.
   - Qt's 'int QQuickDragHandler::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QQuickDragHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -534,6 +532,61 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QQuickDragHandler15onActiveChangedEv'
     self.uglySide.call(ritual)
+
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, QPointerEvent,
+      QEventPoint,
+  )
+  @overload(
+      QQuickPointerHandler, QPointingDevice.GrabTransition, NoneType,
+      QEventPoint,
+  )
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickDragHandler::onGrabChanged(QQuickPointerHandler
+    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdraghandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickDragHandler::onGrabChanged(QQuickPointerHandler *grabber,
+    #      QPointingDevice::GrabTransition transition, QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN17QQuickDragHandler13onGrabChangedEP20QQuickPointerHandle'
+        'rN15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(event),
+        self._addressOf(point),
+    )
 
   @overload(QPointF)
   @overload(NoneType)

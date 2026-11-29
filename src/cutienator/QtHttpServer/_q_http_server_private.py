@@ -265,6 +265,12 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHttpServerPrivate'
 
+  #  What C++ makes a QHttpServerPrivate of, unasked, where a
+  #  QHttpServerPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QHttpServerPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHttpServer',)
+
   #  Fallback Variables
 
   #  Private Variables

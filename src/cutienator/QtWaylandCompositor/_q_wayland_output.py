@@ -89,10 +89,10 @@ class QWaylandOutput(QWaylandObject):
   - Qt's 'struct ::wl_resource
     *QWaylandOutput::resourceForClient(QWaylandClient *client) const': gives
     'struct ::wl_resource', which has no cute class yet.
-  - Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names
+    'QWaylandOutput::Subpixel', which has no cute class yet.
   - Qt's 'void QWaylandOutput::setTransform(const Transform &transform)':
-    takes a type Python has no way to hand over yet.
+    names 'QWaylandOutput::Transform', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1141,24 +1141,24 @@ class QWaylandOutput(QWaylandObject):
   @staticmethod
   def setSubpixel(*__, **_) -> Never:
     """
-    Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'void QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names
+    'QWaylandOutput::Subpixel', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWaylandOutput.setSubpixel' has no cute function yet. Qt's 'void "
-        "QWaylandOutput::setSubpixel(const Subpixel &subpixel)': takes a "
-        "type Python has no way to hand over yet.")
+        "QWaylandOutput::setSubpixel(const Subpixel &subpixel)': names "
+        "'QWaylandOutput::Subpixel', which has no cute class yet.")
 
   @staticmethod
   def setTransform(*__, **_) -> Never:
     """
     Qt's 'void QWaylandOutput::setTransform(const Transform &transform)':
-    takes a type Python has no way to hand over yet.
+    names 'QWaylandOutput::Transform', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWaylandOutput.setTransform' has no cute function yet. Qt's 'void "
-        "QWaylandOutput::setTransform(const Transform &transform)': takes a "
-        "type Python has no way to hand over yet.")
+        "QWaylandOutput::setTransform(const Transform &transform)': names "
+        "'QWaylandOutput::Transform', which has no cute class yet.")
 
 
 #  Qt's 'QList<QWaylandOutput *>': the list of QWaylandOutput, which

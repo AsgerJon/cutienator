@@ -50,21 +50,23 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJS::ContextualTypes::ContextualTypes(CompileContext context,
     const QHash<QString, ContextualType> &types, const
     QMultiHash<QQmlJSScope::ConstPtr, QString> &names, const
-    QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &arrayType)': names 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJS::ContextualTypes::arrayType() const':
     gives a type Python has no way to take yet.
   - Qt's 'QString QQmlJS::ContextualTypes::name(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
   - Qt's 'const QHash<QString, ContextualType>
-    &QQmlJS::ContextualTypes::types() const': gives a type Python has no way
-    to take yet.
+    &QQmlJS::ContextualTypes::types() const': gives 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
   - Qt's 'FileSelectorInfo QQmlJS::ContextualTypes::fileSelectorInfoFor(const
-    QQmlJSScope::ConstPtr &scope) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &scope) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
   - Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-    &QQmlJS::ContextualTypes::names() const': gives a type Python has no way
-    to take yet.
+    &QQmlJS::ContextualTypes::names() const': gives
+    'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+    yet.
   - Qt's 'std::optional<ContextualType>
     QQmlJS::ContextualTypes::fileSelectedTypeFor(const QString &name, const
     QString &selector) const': gives a type Python has no way to take yet.
@@ -364,16 +366,16 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
     Qt's 'QQmlJS::ContextualTypes::ContextualTypes(CompileContext context,
     const QHash<QString, ContextualType> &types, const
     QMultiHash<QQmlJSScope::ConstPtr, QString> &names, const
-    QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &arrayType)': names 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJS.ContextualTypes.__init__' has no cute function yet. Qt's "
         "'QQmlJS::ContextualTypes::ContextualTypes(CompileContext context, "
         "const QHash<QString, ContextualType> &types, const "
         "QMultiHash<QQmlJSScope::ConstPtr, QString> &names, const "
-        "QQmlJSScope::ConstPtr &arrayType)': takes a type Python has no way "
-        "to hand over yet.")
+        "QQmlJSScope::ConstPtr &arrayType)': names 'QHash<QString, "
+        "QQmlJS::ContextualType>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,49 +493,53 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   def fileSelectorInfoFor(*__, **_) -> Never:
     """
     Qt's 'FileSelectorInfo QQmlJS::ContextualTypes::fileSelectorInfoFor(const
-    QQmlJSScope::ConstPtr &scope) const': takes a type Python has no way to
-    hand over yet.
+    QQmlJSScope::ConstPtr &scope) const': names 'QQmlJSScope::ConstPtr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJS.ContextualTypes.fileSelectorInfoFor' has no cute function "
         "yet. Qt's 'FileSelectorInfo "
         "QQmlJS::ContextualTypes::fileSelectorInfoFor(const "
-        "QQmlJSScope::ConstPtr &scope) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlJSScope::ConstPtr &scope) const': names "
+        "'QQmlJSScope::ConstPtr', which has no cute class yet.")
 
   @staticmethod
   def name(*__, **_) -> Never:
     """
     Qt's 'QString QQmlJS::ContextualTypes::name(const QQmlJSScope::ConstPtr
-    &type) const': takes a type Python has no way to hand over yet.
+    &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJS.ContextualTypes.name' has no cute function yet. Qt's "
         "'QString QQmlJS::ContextualTypes::name(const QQmlJSScope::ConstPtr "
-        "&type) const': takes a type Python has no way to hand over yet.")
+        "&type) const': names 'QQmlJSScope::ConstPtr', which has no cute "
+        "class yet.")
 
   @staticmethod
   def names(*__, **_) -> Never:
     """
     Qt's 'const QMultiHash<QQmlJSScope::ConstPtr, QString>
-    &QQmlJS::ContextualTypes::names() const': gives a type Python has no way
-    to take yet.
+    &QQmlJS::ContextualTypes::names() const': gives
+    'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlJS.ContextualTypes.names' has no cute function yet. Qt's "
         "'const QMultiHash<QQmlJSScope::ConstPtr, QString> "
-        "&QQmlJS::ContextualTypes::names() const': gives a type Python has "
-        "no way to take yet.")
+        "&QQmlJS::ContextualTypes::names() const': gives "
+        "'QMultiHash<QQmlJSScope::ConstPtr, QString>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def types(*__, **_) -> Never:
     """
     Qt's 'const QHash<QString, ContextualType>
-    &QQmlJS::ContextualTypes::types() const': gives a type Python has no way
-    to take yet.
+    &QQmlJS::ContextualTypes::types() const': gives 'QHash<QString,
+    QQmlJS::ContextualType>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJS.ContextualTypes.types' has no cute function yet. Qt's "
         "'const QHash<QString, ContextualType> "
-        "&QQmlJS::ContextualTypes::types() const': gives a type Python has "
-        "no way to take yet.")
+        "&QQmlJS::ContextualTypes::types() const': gives 'QHash<QString, "
+        "QQmlJS::ContextualType>', which has no cute class yet.")

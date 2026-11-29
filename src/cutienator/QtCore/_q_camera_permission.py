@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QCameraPermission(CuteMixin, metaclass=MetaCute):
   """
@@ -31,7 +28,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCameraPermission yet. It can be made from Python, in 2
+  Every function of Qt's QCameraPermission that has a ritual and that Python
+  can call so far, 1 name in all: 'swap'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -46,8 +44,6 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QCameraPermission &QCameraPermission::operator=(QCameraPermission
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCameraPermission::swap(QCameraPermission &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -61,9 +57,6 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCameraPermission back gives a copy the ritual made
     for Python, in a new cute QCameraPermission.
-  - Each name of Qt's QCameraPermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,13 +160,21 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QCameraPermission) -> None:
     """
-    Qt's 'void QCameraPermission::swap(QCameraPermission &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QCameraPermission::swap(QCameraPermission &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcamerapermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QCameraPermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QCameraPermission.swap' has no cute function yet. Qt's 'void "
-        "QCameraPermission::swap(QCameraPermission &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QCameraPermission::swap(QCameraPermission &other)
+    self.uglySide.call(
+        'ritual_ZN17QCameraPermission4swapERS_', self._addressOf(other),
+    )

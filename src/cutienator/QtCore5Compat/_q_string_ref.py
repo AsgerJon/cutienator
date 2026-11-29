@@ -7,6 +7,7 @@ QStringRef binding of the Qt C++
 #  QtCore5Compat/qstringref.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QChar, QLatin1String, QString
 else:
@@ -47,15 +48,17 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringRef that has a ritual and that Python can
-  call so far, 49 names in all: 'string', 'position', 'size', 'count',
+  call so far, 59 names in all: 'string', 'position', 'size', 'count',
   'length', 'indexOf', 'lastIndexOf', 'contains', 'split', 'left', 'right',
   'mid', 'chopped', 'truncate', 'chop', 'isRightToLeft', 'startsWith',
   'endsWith', 'unicode', 'data', 'constData', 'begin', 'cbegin',
   'constBegin', 'end', 'cend', 'constEnd', 'toLatin1', 'toUtf8',
   'toLocal8Bit', 'clear', 'toString', 'isEmpty', 'isNull', 'appendTo', 'at',
   '__getitem__', 'front', 'back', '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__', 'compare', 'localeAwareCompare', 'trimmed',
-  'compare_helper'. It can be made from Python, in 3 ways; see '__init__'.
+  '__gt__', '__ge__', 'compare', 'localeAwareCompare', 'trimmed', 'toShort',
+  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
+  'toULongLong', 'toFloat', 'toDouble', 'compare_helper'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,26 +96,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'QList<uint> QStringRef::toUcs4() const': gives a type Python has no
     way to take yet.
-  - Qt's 'short QStringRef::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QStringRef::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'int QStringRef::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-  - Qt's 'uint QStringRef::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'long QStringRef::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'ulong QStringRef::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QStringRef::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-  - Qt's 'qulonglong QStringRef::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'float QStringRef::toFloat(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'double QStringRef::toDouble(bool *ok) const': takes a number to
-    change where it is.
   - Qt's 'bool operator==(const char *s1, const QStringRef &s2)': takes in
     Python what 'bool QStringRef::operator==(const char *s) const' takes.
   - Qt's 'bool operator!=(const char *s1, const QStringRef &s2)': takes in
@@ -140,10 +123,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   - A function giving a QStringRef back gives a copy the ritual made for
     Python, in a new cute QStringRef.
   - Each name of Qt's QStringRef that has no cute function yet, 'crbegin',
-    'crend', 'rbegin', 'rend', 'toDouble', 'toFloat', 'toInt', 'toLong',
-    'toLongLong', 'toShort', 'toUInt', 'toULong', 'toULongLong', 'toUShort',
-    'toUcs4', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'crend', 'rbegin', 'rend', 'toUcs4', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +281,12 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringRef'
+
+  #  What C++ makes a QStringRef of, unasked, where a QStringRef is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QStringRef is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QString',)
 
   #  Qt's '~QStringRef()'. Naming it makes this a value class: Python owns
   #  every C++ QStringRef behind a cute one, and removes it by this ritual.
@@ -2007,6 +1994,262 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK10QStringRef7trimmedEv')
     return QStringRef._cuteOwning(address)
 
+  @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QStringRef::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QStringRef::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QStringRef::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QStringRef::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef8toUShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QStringRef::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QStringRef::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QStringRef::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QStringRef::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QStringRef::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QStringRef::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QStringRef::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QStringRef::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QStringRef::toLongLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QStringRef::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef10toLongLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QStringRef::toULongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QStringRef::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef11toULongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QStringRef::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QStringRef::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QStringRef::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QStringRef::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK10QStringRef8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2445,116 +2688,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         "'QStringRef.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QStringRef::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QStringRef::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toDouble' has no cute function yet. Qt's 'double "
-        "QStringRef::toDouble(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QStringRef::toFloat(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toFloat' has no cute function yet. Qt's 'float "
-        "QStringRef::toFloat(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QStringRef::toInt(bool *ok, int base) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toInt' has no cute function yet. Qt's 'int "
-        "QStringRef::toInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QStringRef::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toLong' has no cute function yet. Qt's 'long "
-        "QStringRef::toLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QStringRef::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QStringRef::toLongLong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QStringRef::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toShort' has no cute function yet. Qt's 'short "
-        "QStringRef::toShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QStringRef::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toUInt' has no cute function yet. Qt's 'uint "
-        "QStringRef::toUInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QStringRef::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toULong' has no cute function yet. Qt's 'ulong "
-        "QStringRef::toULong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QStringRef::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QStringRef::toULongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QStringRef::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toUShort' has no cute function yet. Qt's 'ushort "
-        "QStringRef::toUShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
 
   @staticmethod
   def toUcs4(*__, **_) -> Never:

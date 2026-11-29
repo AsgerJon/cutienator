@@ -25,6 +25,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QModbusDevicePrivate = WAIT['QModbusDevicePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,7 +49,7 @@ class QModbusDevice(QObject):
   'connectionParameter', 'setConnectionParameter', 'connectDevice',
   'disconnectDevice', 'state', 'error', 'errorString', 'device',
   'errorOccurred', 'stateChanged', 'setState', 'setError', 'open', 'close'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QModbusDevice(QObject):
     in Python what 'QModbusDevicePrivate *QModbusDevice::d_func()' takes.
   - Qt's 'QModbusDevice::~QModbusDevice()': the destructor: Python never
     removes a C++ QModbusDevice.
-  - Qt's 'QModbusDevice::QModbusDevice(QModbusDevicePrivate &dd, QObject
-    *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -191,6 +190,12 @@ class QModbusDevice(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QModbusDevice'
+
+  #  What C++ makes a QModbusDevice of, unasked, where a QModbusDevice is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QModbusDevice is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QModbusDevicePrivate',)
 
   #  A C++ QModbusDevice Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -455,6 +460,39 @@ class QModbusDevice(QObject):
     self._noteCreation(QModbusDevice, lambda: Rituals.call(
         'ritual_ZN13QModbusDeviceC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QModbusDevicePrivate)
+  @overload(QModbusDevicePrivate, QObject)
+  @overload(QModbusDevicePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QModbusDevicePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusDevice::QModbusDevice(QModbusDevicePrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusdevice.html#QModbusDevice
+
+    Parameters
+    ----------
+
+    dd : QModbusDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QModbusDevice::QModbusDevice(QModbusDevicePrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QModbusDevice, lambda: Rituals.call(
+        'ritual_ZN13QModbusDeviceC1ER20QModbusDevicePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,7 @@ QAccessibleTextInterface binding of the Qt C++
 #  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -15,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from ..QtCore import QPoint, QRect
 else:
@@ -34,32 +35,18 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessibleTextInterface that has a ritual and that
-  Python can call so far, 11 names in all: 'selectionCount', 'addSelection',
-  'removeSelection', 'setSelection', 'cursorPosition', 'setCursorPosition',
-  'text', 'characterCount', 'characterRect', 'offsetAtPoint',
-  'scrollToSubstring'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 16 names in all: 'selection', 'selectionCount',
+  'addSelection', 'removeSelection', 'setSelection', 'cursorPosition',
+  'setCursorPosition', 'text', 'textBeforeOffset', 'textAfterOffset',
+  'textAtOffset', 'characterCount', 'characterRect', 'offsetAtPoint',
+  'scrollToSubstring', 'attributes'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleTextInterface::~QAccessibleTextInterface()': the
     destructor: Python never removes a C++ QAccessibleTextInterface.
-  - Qt's 'void QAccessibleTextInterface::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-  - Qt's 'QString QAccessibleTextInterface::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextInterface::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextInterface::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-  - Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
 
   What has no ritual
   ------------------
@@ -80,9 +67,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAccessibleTextInterface.
   - Each name of Qt's QAccessibleTextInterface that has no cute function yet,
-    '__init__', 'attributes', 'selection', 'textAfterOffset', 'textAtOffset',
-    'textBeforeOffset', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +267,138 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
         startOffset, endOffset,
     )
 
+  @overload(int, QAccessible.TextBoundaryType)
+  def textBeforeOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextInterface::textBeforeOffset(int
+    offset, QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html#textBeforeOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextInterface::textBeforeOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self._callAs(
+        'QAccessibleTextInterface',
+        'ritual_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11QAccess'
+        'ible16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAfterOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextInterface::textAfterOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html#textAfterOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextInterface::textAfterOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self._callAs(
+        'QAccessibleTextInterface',
+        'ritual_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QAccessi'
+        'ble16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
+  @overload(int, QAccessible.TextBoundaryType)
+  def textAtOffset(
+      self,
+      offset: int,
+      boundaryType: QAccessible.TextBoundaryType,
+  ) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextInterface::textAtOffset(int offset,
+    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html#textAtOffset
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    boundaryType : QAccessible.TextBoundaryType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextInterface::textAtOffset(int offset,
+    #      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+    #      *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self._callAs(
+        'QAccessibleTextInterface',
+        'ritual_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible'
+        '16TextBoundaryTypeEPiS2_',
+        offset, boundaryType.value, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
+
   def characterCount(self) -> int:
     """
     Calls Qt's 'int QAccessibleTextInterface::characterCount() const'.
@@ -346,6 +464,39 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint',
         self._valueOf(point),
     )
+
+  @overload(int)
+  def attributes(self, offset: int) -> Tuple[str, int, int]:
+    """
+    Calls Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
+    *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html#attributes
+
+    Parameters
+    ----------
+
+    offset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[str, int, int]
+      The text Qt gave back. Then what Qt left in 'startOffset' and
+      'endOffset'.
+    """
+    #  QString QAccessibleTextInterface::attributes(int offset, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    given = self._callAs(
+        'QAccessibleTextInterface',
+        'ritual_ZNK24QAccessibleTextInterface10attributesEiPiS0_',
+        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
+    )
+    return given, startOffset.value, endOffset.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,6 +603,39 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int)
+  def selection(self, selectionIndex: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAccessibleTextInterface::selection(int selectionIndex,
+    int *startOffset, int *endOffset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html#selection
+
+    Parameters
+    ----------
+
+    selectionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'startOffset' and 'endOffset', in that order.
+    """
+    #  void QAccessibleTextInterface::selection(int selectionIndex, int
+    #      *startOffset, int *endOffset) const
+    startOffset = ctypes.c_int()
+    endOffset = ctypes.c_int()
+    self._callAs(
+        'QAccessibleTextInterface',
+        'ritual_ZNK24QAccessibleTextInterface9selectionEiPiS0_',
+        selectionIndex, ctypes.addressof(startOffset),
+        ctypes.addressof(endOffset),
+    )
+    return startOffset.value, endOffset.value
+
   @overload(int, int)
   def addSelection(self, startOffset: int, endOffset: int) -> None:
     """
@@ -525,70 +709,3 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QAccessibleTextInterface17scrollToSubstringEii',
         startIndex, endIndex,
     )
-
-  @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.attributes' has no cute function yet. "
-        "Qt's 'QString QAccessibleTextInterface::attributes(int offset, int "
-        "*startOffset, int *endOffset) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def selection(*__, **_) -> Never:
-    """
-    Qt's 'void QAccessibleTextInterface::selection(int selectionIndex, int
-    *startOffset, int *endOffset) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.selection' has no cute function yet. "
-        "Qt's 'void QAccessibleTextInterface::selection(int selectionIndex, "
-        "int *startOffset, int *endOffset) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def textAfterOffset(*__, **_) -> Never:
-    """
-    Qt's 'QString QAccessibleTextInterface::textAfterOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.textAfterOffset' has no cute function "
-        "yet. Qt's 'QString QAccessibleTextInterface::textAfterOffset(int "
-        "offset, QAccessible::TextBoundaryType boundaryType, int "
-        "*startOffset, int *endOffset) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def textAtOffset(*__, **_) -> Never:
-    """
-    Qt's 'QString QAccessibleTextInterface::textAtOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.textAtOffset' has no cute function yet. "
-        "Qt's 'QString QAccessibleTextInterface::textAtOffset(int offset, "
-        "QAccessible::TextBoundaryType boundaryType, int *startOffset, int "
-        "*endOffset) const': takes a number to change where it is.")
-
-  @staticmethod
-  def textBeforeOffset(*__, **_) -> Never:
-    """
-    Qt's 'QString QAccessibleTextInterface::textBeforeOffset(int offset,
-    QAccessible::TextBoundaryType boundaryType, int *startOffset, int
-    *endOffset) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.textBeforeOffset' has no cute function "
-        "yet. Qt's 'QString QAccessibleTextInterface::textBeforeOffset(int "
-        "offset, QAccessible::TextBoundaryType boundaryType, int "
-        "*startOffset, int *endOffset) const': takes a number to change "
-        "where it is.")

@@ -24,7 +24,7 @@ from . import QLottieBase, QLottieLiteral, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QLottieSpatialProperty
+  from . import QLottieRenderer, QLottieSpatialProperty
   from ..QtCore import QJsonObject, QPointF, QSizeF, QVariant
   from ..QtGui import QPainterPath
 else:
@@ -32,6 +32,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,18 +56,16 @@ class QLottieRect(QLottieShape):
   -----------
 
   Every function of Qt's QLottieRect that has a ritual and that Python can
-  call so far, 11 names in all: 'clone', 'setProperty', 'updateProperties',
-  'acceptsTrim', 'parse', 'position', 'size', 'roundness', 'isAnimated',
-  'fallbackPath', 'positionProperty'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 12 names in all: 'clone', 'setProperty', 'updateProperties',
+  'render', 'acceptsTrim', 'parse', 'position', 'size', 'roundness',
+  'isAnimated', 'fallbackPath', 'positionProperty'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieRect::render(QLottieRenderer &renderer) const': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QLottieProperty2D<QSizeF> &QLottieRect::sizeProperty()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QLottieProperty2D<QSizeF>', which has no cute class yet.
   - Qt's 'QLottieRect::~QLottieRect()': the destructor: Python removes its
     C++ QLottieRect by it, and has no other use for it.
 
@@ -104,6 +103,12 @@ class QLottieRect(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieRect'
+
+  #  What C++ makes a QLottieRect of, unasked, where a QLottieRect is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QLottieRect is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  A C++ QLottieRect Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -386,6 +391,26 @@ class QLottieRect(QLottieShape):
       ritual = 'ritual_own_ZN11QLottieRect16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieRect::render(QLottieRenderer &renderer) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottierect.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieRect::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK11QLottieRect6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:
     """
@@ -410,9 +435,9 @@ class QLottieRect(QLottieShape):
   def sizeProperty(*__, **_) -> Never:
     """
     Qt's 'const QLottieProperty2D<QSizeF> &QLottieRect::sizeProperty()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QLottieProperty2D<QSizeF>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLottieRect.sizeProperty' has no cute function yet. Qt's 'const "
         "QLottieProperty2D<QSizeF> &QLottieRect::sizeProperty() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QLottieProperty2D<QSizeF>', which has no cute class yet.")

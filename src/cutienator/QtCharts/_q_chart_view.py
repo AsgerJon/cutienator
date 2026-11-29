@@ -60,7 +60,7 @@ class QChartView(QGraphicsView):
   - Qt's 'QChartView::~QChartView()': the destructor: Python never removes a
     C++ QChartView.
   - Qt's 'void QChartView::setRubberBand(const RubberBands &rubberBands)':
-    takes a type Python has no way to hand over yet.
+    names 'QChartView::RubberBands', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -425,9 +425,9 @@ class QChartView(QGraphicsView):
   def setRubberBand(*__, **_) -> Never:
     """
     Qt's 'void QChartView::setRubberBand(const RubberBands &rubberBands)':
-    takes a type Python has no way to hand over yet.
+    names 'QChartView::RubberBands', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QChartView.setRubberBand' has no cute function yet. Qt's 'void "
-        "QChartView::setRubberBand(const RubberBands &rubberBands)': takes "
-        "a type Python has no way to hand over yet.")
+        "QChartView::setRubberBand(const RubberBands &rubberBands)': names "
+        "'QChartView::RubberBands', which has no cute class yet.")

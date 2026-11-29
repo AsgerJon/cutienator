@@ -227,7 +227,7 @@ class QClipPlane(Qt3DRender.QRenderState):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setPlaneIndex(self, a0: int) -> None:
+  def setPlaneIndex(self, planeIndex: int) -> None:
     """
     Calls Qt's 'void Qt3DRender::QClipPlane::setPlaneIndex(int a0)'.
 
@@ -237,16 +237,16 @@ class QClipPlane(Qt3DRender.QRenderState):
     Parameters
     ----------
 
-    a0 : int
+    planeIndex : int
       Passed on as it is.
     """
     #  void Qt3DRender::QClipPlane::setPlaneIndex(int a0)
     self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QClipPlane13setPlaneIndexEi', a0,
+        'ritual_ZN10Qt3DRender10QClipPlane13setPlaneIndexEi', planeIndex,
     )
 
   @overload(QVector3D)
-  def setNormal(self, a0: QVector3D) -> None:
+  def setNormal(self, normal: QVector3D) -> None:
     """
     Calls Qt's 'void Qt3DRender::QClipPlane::setNormal(QVector3D a0)'.
 
@@ -256,18 +256,18 @@ class QClipPlane(Qt3DRender.QRenderState):
     Parameters
     ----------
 
-    a0 : QVector3D
+    normal : QVector3D
       Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
       own.
     """
     #  void Qt3DRender::QClipPlane::setNormal(QVector3D a0)
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QClipPlane9setNormalE9QVector3D',
-        self._valueOf(a0),
+        self._valueOf(normal),
     )
 
   @overload(float)
-  def setDistance(self, a0: float) -> None:
+  def setDistance(self, distance: float) -> None:
     """
     Calls Qt's 'void Qt3DRender::QClipPlane::setDistance(float a0)'.
 
@@ -277,12 +277,12 @@ class QClipPlane(Qt3DRender.QRenderState):
     Parameters
     ----------
 
-    a0 : float
+    distance : float
       Passed on as it is.
     """
     #  void Qt3DRender::QClipPlane::setDistance(float a0)
     self.uglySide.call(
-        'ritual_ZN10Qt3DRender10QClipPlane11setDistanceEf', a0,
+        'ritual_ZN10Qt3DRender10QClipPlane11setDistanceEf', distance,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

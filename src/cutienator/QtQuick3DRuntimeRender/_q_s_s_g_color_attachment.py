@@ -21,13 +21,14 @@ from ..occult import Rituals
 from . import QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QDebug
   from ..QtQuick3DUtils import QSSGRenderTextureFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDebug = WAIT['QDebug']
 
 
 class QSSGColorAttachment(QSSGCommand):
@@ -46,14 +47,12 @@ class QSSGColorAttachment(QSSGCommand):
   -----------
 
   Every function of Qt's QSSGColorAttachment that has a ritual and that
-  Python can call so far, 1 name in all: 'format'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 2 names in all: 'addDebug', 'format'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGColorAttachment::addDebug(QDebug &stream) const': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QSSGColorAttachment::QSSGColorAttachment(const QByteArray &name,
     CommandType type)': names the enum 'CommandType', whose class cannot be
     named here.
@@ -86,6 +85,12 @@ class QSSGColorAttachment(QSSGCommand):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGColorAttachment'
+
+  #  What C++ makes a QSSGColorAttachment of, unasked, where a
+  #  QSSGColorAttachment is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSSGColorAttachment is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArray',)
 
   #  Qt's '~QSSGColorAttachment()'. Naming it makes this a value class:
   #  Python owns every C++ QSSGColorAttachment behind a cute one, and removes
@@ -180,3 +185,23 @@ class QSSGColorAttachment(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGColorAttachment::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgcolorattachment.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGColorAttachment::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK19QSSGColorAttachment8addDebugER6QDebug',
+        self._addressOf(stream),
+    )

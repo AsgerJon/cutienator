@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -52,11 +53,11 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   -----------
 
   Every function of Qt's QDeclarativeGeoServiceProviderRequirements that has
-  a ritual and that Python can call so far, 9 names in all: 'metaObject',
+  a ritual and that Python can call so far, 10 names in all: 'metaObject',
   'tr', 'mappingRequirements', 'routingRequirements',
   'geocodingRequirements', 'placesRequirements', 'navigationRequirements',
-  'matches', 'requirementsChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'matches', '__eq__', 'requirementsChanged'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,47 +75,54 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     never removes a C++ QDeclarativeGeoServiceProviderRequirements.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setMappingRequirements(const
-    QDeclarativeGeoServiceProvider::MappingFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::MappingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setRoutingRequirements(const
-    QDeclarativeGeoServiceProvider::RoutingFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::RoutingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setGeocodingRequirements(
     const QDeclarativeGeoServiceProvider::GeocodingFeatures &features)':
-    takes a type Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no
+    cute class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setPlacesRequirements(const
-    QDeclarativeGeoServiceProvider::PlacesFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::PlacesFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setNavigationRequirements(
     const QDeclarativeGeoServiceProvider::NavigationFeatures &features)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'bool QDeclarativeGeoServiceProviderRequirements::operator==(const
-    QDeclarativeGeoServiceProviderRequirements &rhs) const': takes a type
-    Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no
+    cute class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::mappingRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::MappingFeatures &features)': takes
-    a type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::MappingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::routingRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::RoutingFeatures &features)': takes
-    a type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::RoutingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::geocodingRequirementsChanged(
     const QDeclarativeGeoServiceProvider::GeocodingFeatures &features)':
-    takes a type Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no
+    cute class yet.
   - Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::placesRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::PlacesFeatures &features)': takes a
-    type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::PlacesFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
   - Qt's 'void QDeclarativeGeoServiceProviderRequirements::
     navigationRequirementsChanged(const
-    QDeclarativeGeoServiceProvider::NavigationFeatures &features)': takes a
-    type Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::NavigationFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -406,6 +414,39 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __eq__(self, rhs: QDeclarativeGeoServiceProviderRequirements) -> bool:
+    """
+    Calls Qt's 'bool
+    QDeclarativeGeoServiceProviderRequirements::operator==(const
+    QDeclarativeGeoServiceProviderRequirements &rhs) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoserviceproviderrequirements.html
+
+    Parameters
+    ----------
+
+    rhs : QDeclarativeGeoServiceProviderRequirements
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QDeclarativeGeoServiceProviderRequirements::operator==(const
+    #      QDeclarativeGeoServiceProviderRequirements &rhs) const
+    return self.uglySide.call(
+        'ritual_ZNK42QDeclarativeGeoServiceProviderRequirementseqERKS_',
+        self._addressOf(rhs),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,74 +520,89 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::geocodingRequirementsChanged(
     const QDeclarativeGeoServiceProvider::GeocodingFeatures &features)':
-    takes a type Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.geocodingRequirementsCh"
         "anged' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::geocodingRequirementsCh"
         "anged(const QDeclarativeGeoServiceProvider::GeocodingFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def mappingRequirementsChanged(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::mappingRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::MappingFeatures &features)': takes
-    a type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::MappingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.mappingRequirementsChan"
         "ged' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::mappingRequirementsChan"
         "ged(const QDeclarativeGeoServiceProvider::MappingFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::MappingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def navigationRequirementsChanged(*__, **_) -> Never:
     """
     Qt's 'void QDeclarativeGeoServiceProviderRequirements::
     navigationRequirementsChanged(const
-    QDeclarativeGeoServiceProvider::NavigationFeatures &features)': takes a
-    type Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::NavigationFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.navigationRequirementsC"
         "hanged' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::navigationRequirementsC"
         "hanged(const QDeclarativeGeoServiceProvider::NavigationFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def placesRequirementsChanged(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::placesRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::PlacesFeatures &features)': takes a
-    type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::PlacesFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.placesRequirementsChang"
         "ed' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::placesRequirementsChang"
         "ed(const QDeclarativeGeoServiceProvider::PlacesFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def routingRequirementsChanged(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::routingRequirementsChanged(
-    const QDeclarativeGeoServiceProvider::RoutingFeatures &features)': takes
-    a type Python has no way to hand over yet.
+    const QDeclarativeGeoServiceProvider::RoutingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.routingRequirementsChan"
         "ged' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::routingRequirementsChan"
         "ged(const QDeclarativeGeoServiceProvider::RoutingFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setGeocodingRequirements(*__, **_) -> Never:
@@ -554,29 +610,34 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setGeocodingRequirements(
     const QDeclarativeGeoServiceProvider::GeocodingFeatures &features)':
-    takes a type Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.setGeocodingRequirement"
         "s' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::setGeocodingRequirement"
         "s(const QDeclarativeGeoServiceProvider::GeocodingFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::GeocodingFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setMappingRequirements(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setMappingRequirements(const
-    QDeclarativeGeoServiceProvider::MappingFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::MappingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::MappingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.setMappingRequirements'"
         " has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::setMappingRequirements("
         "const QDeclarativeGeoServiceProvider::MappingFeatures &features)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QDeclarativeGeoServiceProvider::MappingFeatures', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setNavigationRequirements(*__, **_) -> Never:
@@ -584,41 +645,48 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setNavigationRequirements(
     const QDeclarativeGeoServiceProvider::NavigationFeatures &features)':
-    takes a type Python has no way to hand over yet.
+    names 'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.setNavigationRequiremen"
         "ts' has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::setNavigationRequiremen"
         "ts(const QDeclarativeGeoServiceProvider::NavigationFeatures "
-        "&features)': takes a type Python has no way to hand over yet.")
+        "&features)': names "
+        "'QDeclarativeGeoServiceProvider::NavigationFeatures', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setPlacesRequirements(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setPlacesRequirements(const
-    QDeclarativeGeoServiceProvider::PlacesFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::PlacesFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::PlacesFeatures', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.setPlacesRequirements' "
         "has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::setPlacesRequirements(c"
         "onst QDeclarativeGeoServiceProvider::PlacesFeatures &features)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QDeclarativeGeoServiceProvider::PlacesFeatures', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setRoutingRequirements(*__, **_) -> Never:
     """
     Qt's 'void
     QDeclarativeGeoServiceProviderRequirements::setRoutingRequirements(const
-    QDeclarativeGeoServiceProvider::RoutingFeatures &features)': takes a type
-    Python has no way to hand over yet.
+    QDeclarativeGeoServiceProvider::RoutingFeatures &features)': names
+    'QDeclarativeGeoServiceProvider::RoutingFeatures', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoServiceProviderRequirements.setRoutingRequirements'"
         " has no cute function yet. Qt's 'void "
         "QDeclarativeGeoServiceProviderRequirements::setRoutingRequirements("
         "const QDeclarativeGeoServiceProvider::RoutingFeatures &features)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QDeclarativeGeoServiceProvider::RoutingFeatures', which has "
+        "no cute class yet.")

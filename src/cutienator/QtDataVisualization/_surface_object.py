@@ -12,6 +12,7 @@ SurfaceObject binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QList
 from . import AbstractObjectHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QColor, QVector3D
   from . import Surface3DRenderer
@@ -56,13 +57,15 @@ class SurfaceObject(AbstractObjectHelper):
   -----------
 
   Every function of Qt's SurfaceObject that has a ritual and that Python can
-  call so far, 18 names in all: 'createSmoothIndices',
+  call so far, 22 names in all: 'createSmoothIndices',
   'createCoarseSubSection', 'createSmoothGridlineIndices',
   'createCoarseGridlineIndices', 'uploadBuffers', 'gridElementBuf', 'uvBuf',
   'gridIndexCount', 'vertexAt', 'clear', 'minYValue', 'maxYValue',
   'activateSurfaceTexture', 'setLineColor', 'wireframeColor',
-  'createSmoothNormalBodyLineItem', 'createSmoothNormalUpperLineItem',
-  'normal'. It can be made from Python, in 1 way; see '__init__'.
+  'createCoarseIndices', 'createNormals', 'createSmoothNormalBodyLine',
+  'createSmoothNormalUpperLine', 'createSmoothNormalBodyLineItem',
+  'createSmoothNormalUpperLineItem', 'normal'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,24 +73,16 @@ class SurfaceObject(AbstractObjectHelper):
   - Qt's 'SurfaceObject::~SurfaceObject()': the destructor: Python removes
     its C++ SurfaceObject by it, and has no other use for it.
   - Qt's 'void SurfaceObject::smoothUVs(const QSurfaceDataArray &dataArray,
-    const QSurfaceDataArray &modelArray)': takes a type Python has no way to
-    hand over yet.
+    const QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which
+    has no cute class yet.
   - Qt's 'void SurfaceObject::coarseUVs(const QSurfaceDataArray &dataArray,
-    const QSurfaceDataArray &modelArray)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void SurfaceObject::createCoarseIndices(GLint *indices, int &p, int
-    row, int upperRow, int j)': takes a number to change where it is.
-  - Qt's 'void SurfaceObject::createNormals(int &p, int row, int upperRow,
-    int j)': takes a number to change where it is.
-  - Qt's 'void SurfaceObject::createSmoothNormalBodyLine(int &totalIndex, int
-    column)': takes a number to change where it is.
-  - Qt's 'void SurfaceObject::createSmoothNormalUpperLine(int &totalIndex)':
-    takes a number to change where it is.
+    const QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which
+    has no cute class yet.
   - Qt's 'void SurfaceObject::createBuffers(const QList<QVector3D> &vertices,
     const QList<QVector2D> &uvs, const QList<QVector3D> &normals, const GLint
     *indices)': names 'GLint', which has no cute class yet.
   - Qt's 'void SurfaceObject::checkDirections(const QSurfaceDataArray
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QSurfaceDataArray', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -107,12 +102,10 @@ class SurfaceObject(AbstractObjectHelper):
   - A function giving a SurfaceObject back gives a copy the ritual made for
     Python, in a new cute SurfaceObject.
   - Each name of Qt's SurfaceObject that has no cute function yet,
-    'checkDirections', 'coarseUVs', 'createBuffers', 'createCoarseIndices',
-    'createNormals', 'createSmoothNormalBodyLine',
-    'createSmoothNormalUpperLine', 'getNormalizedVertex', 'setUpData',
-    'setUpSmoothData', 'smoothUVs', 'updateCoarseItem', 'updateCoarseRow',
-    'updateSmoothItem', 'updateSmoothRow', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'checkDirections', 'coarseUVs', 'createBuffers', 'getNormalizedVertex',
+    'setUpData', 'setUpSmoothData', 'smoothUVs', 'updateCoarseItem',
+    'updateCoarseRow', 'updateSmoothItem', 'updateSmoothRow', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside SurfaceObject, each a class in here as in
@@ -153,6 +146,12 @@ class SurfaceObject(AbstractObjectHelper):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'SurfaceObject'
+
+  #  What C++ makes a SurfaceObject of, unasked, where a SurfaceObject is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a SurfaceObject is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Surface3DRenderer',)
 
   #  A C++ SurfaceObject Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -536,6 +535,156 @@ class SurfaceObject(AbstractObjectHelper):
         'ritual_ZN13SurfaceObject22activateSurfaceTextureEb', value,
     )
 
+  @overload(int, int, int, int)
+  def createCoarseIndices(
+      self,
+      p: int,
+      row: int,
+      upperRow: int,
+      j: int,
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void SurfaceObject::createCoarseIndices(GLint *indices, int
+    &p, int row, int upperRow, int j)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surfaceobject.html#createCoarseIndices
+
+    Parameters
+    ----------
+
+    p : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    row : int
+      Passed on as it is.
+
+    upperRow : int
+      Passed on as it is.
+
+    j : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'indices' and 'p', in that order.
+    """
+    #  void SurfaceObject::createCoarseIndices(GLint *indices, int &p, int
+    #      row, int upperRow, int j)
+    indices = ctypes.c_int()
+    p = ctypes.c_int(p)
+    self.uglySide.call(
+        'ritual_ZN13SurfaceObject19createCoarseIndicesEPiRiiii',
+        ctypes.addressof(indices), ctypes.addressof(p), row, upperRow, j,
+    )
+    return indices.value, p.value
+
+  @overload(int, int, int, int)
+  def createNormals(self, p: int, row: int, upperRow: int, j: int) -> int:
+    """
+    Calls Qt's 'void SurfaceObject::createNormals(int &p, int row, int
+    upperRow, int j)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/surfaceobject.html#createNormals
+
+    Parameters
+    ----------
+
+    p : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    row : int
+      Passed on as it is.
+
+    upperRow : int
+      Passed on as it is.
+
+    j : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'p', in that order.
+    """
+    #  void SurfaceObject::createNormals(int &p, int row, int upperRow, int
+    #      j)
+    p = ctypes.c_int(p)
+    self.uglySide.call(
+        'ritual_ZN13SurfaceObject13createNormalsERiiii',
+        ctypes.addressof(p), row, upperRow, j,
+    )
+    return p.value
+
+  @overload(int, int)
+  def createSmoothNormalBodyLine(self, totalIndex: int, column: int) -> int:
+    """
+    Calls Qt's 'void SurfaceObject::createSmoothNormalBodyLine(int
+    &totalIndex, int column)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surfaceobject.html#createSmoothNormalBodyLine
+
+    Parameters
+    ----------
+
+    totalIndex : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    column : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'totalIndex', in that order.
+    """
+    #  void SurfaceObject::createSmoothNormalBodyLine(int &totalIndex, int
+    #      column)
+    totalIndex = ctypes.c_int(totalIndex)
+    self.uglySide.call(
+        'ritual_ZN13SurfaceObject26createSmoothNormalBodyLineERii',
+        ctypes.addressof(totalIndex), column,
+    )
+    return totalIndex.value
+
+  @overload(int)
+  def createSmoothNormalUpperLine(self, totalIndex: int) -> int:
+    """
+    Calls Qt's 'void SurfaceObject::createSmoothNormalUpperLine(int
+    &totalIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/surfaceobject.html#createSmoothNormalUpperLine
+
+    Parameters
+    ----------
+
+    totalIndex : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'totalIndex', in that order.
+    """
+    #  void SurfaceObject::createSmoothNormalUpperLine(int &totalIndex)
+    totalIndex = ctypes.c_int(totalIndex)
+    self.uglySide.call(
+        'ritual_ZN13SurfaceObject27createSmoothNormalUpperLineERi',
+        ctypes.addressof(totalIndex),
+    )
+    return totalIndex.value
+
   @overload(int, int)
   def createSmoothNormalBodyLineItem(self, x: int, y: int) -> QVector3D:
     """
@@ -640,25 +789,25 @@ class SurfaceObject(AbstractObjectHelper):
   def checkDirections(*__, **_) -> Never:
     """
     Qt's 'void SurfaceObject::checkDirections(const QSurfaceDataArray
-    &array)': takes a type Python has no way to hand over yet.
+    &array)': names 'QSurfaceDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'SurfaceObject.checkDirections' has no cute function yet. Qt's "
         "'void SurfaceObject::checkDirections(const QSurfaceDataArray "
-        "&array)': takes a type Python has no way to hand over yet.")
+        "&array)': names 'QSurfaceDataArray', which has no cute class yet.")
 
   @staticmethod
   def coarseUVs(*__, **_) -> Never:
     """
     Qt's 'void SurfaceObject::coarseUVs(const QSurfaceDataArray &dataArray,
-    const QSurfaceDataArray &modelArray)': takes a type Python has no way to
-    hand over yet.
+    const QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'SurfaceObject.coarseUVs' has no cute function yet. Qt's 'void "
         "SurfaceObject::coarseUVs(const QSurfaceDataArray &dataArray, const "
-        "QSurfaceDataArray &modelArray)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which "
+        "has no cute class yet.")
 
   @staticmethod
   def createBuffers(*__, **_) -> Never:
@@ -673,51 +822,6 @@ class SurfaceObject(AbstractObjectHelper):
         "const QList<QVector2D> &uvs, const QList<QVector3D> &normals, "
         "const GLint *indices)': names 'GLint', which has no cute class yet."
     )
-
-  @staticmethod
-  def createCoarseIndices(*__, **_) -> Never:
-    """
-    Qt's 'void SurfaceObject::createCoarseIndices(GLint *indices, int &p, int
-    row, int upperRow, int j)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'SurfaceObject.createCoarseIndices' has no cute function yet. Qt's "
-        "'void SurfaceObject::createCoarseIndices(GLint *indices, int &p, "
-        "int row, int upperRow, int j)': takes a number to change where it "
-        "is.")
-
-  @staticmethod
-  def createNormals(*__, **_) -> Never:
-    """
-    Qt's 'void SurfaceObject::createNormals(int &p, int row, int upperRow,
-    int j)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'SurfaceObject.createNormals' has no cute function yet. Qt's 'void "
-        "SurfaceObject::createNormals(int &p, int row, int upperRow, int "
-        "j)': takes a number to change where it is.")
-
-  @staticmethod
-  def createSmoothNormalBodyLine(*__, **_) -> Never:
-    """
-    Qt's 'void SurfaceObject::createSmoothNormalBodyLine(int &totalIndex, int
-    column)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'SurfaceObject.createSmoothNormalBodyLine' has no cute function "
-        "yet. Qt's 'void SurfaceObject::createSmoothNormalBodyLine(int "
-        "&totalIndex, int column)': takes a number to change where it is.")
-
-  @staticmethod
-  def createSmoothNormalUpperLine(*__, **_) -> Never:
-    """
-    Qt's 'void SurfaceObject::createSmoothNormalUpperLine(int &totalIndex)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'SurfaceObject.createSmoothNormalUpperLine' has no cute function "
-        "yet. Qt's 'void SurfaceObject::createSmoothNormalUpperLine(int "
-        "&totalIndex)': takes a number to change where it is.")
 
   @staticmethod
   def getNormalizedVertex(*__, **_) -> Never:
@@ -775,14 +879,14 @@ class SurfaceObject(AbstractObjectHelper):
   def smoothUVs(*__, **_) -> Never:
     """
     Qt's 'void SurfaceObject::smoothUVs(const QSurfaceDataArray &dataArray,
-    const QSurfaceDataArray &modelArray)': takes a type Python has no way to
-    hand over yet.
+    const QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'SurfaceObject.smoothUVs' has no cute function yet. Qt's 'void "
         "SurfaceObject::smoothUVs(const QSurfaceDataArray &dataArray, const "
-        "QSurfaceDataArray &modelArray)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which "
+        "has no cute class yet.")
 
   @staticmethod
   def updateCoarseItem(*__, **_) -> Never:

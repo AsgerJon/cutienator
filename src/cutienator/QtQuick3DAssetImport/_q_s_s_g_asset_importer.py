@@ -16,14 +16,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
+from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QJsonObject, QMetaObject
+  from ..QtCore import QJsonObject, QMetaObject, QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QJsonObject = WAIT['QJsonObject']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,10 +49,10 @@ class QSSGAssetImporter(QObject):
   -----------
 
   Every function of Qt's QSSGAssetImporter that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'name',
+  can call so far, 9 names in all: 'metaObject', 'tr', 'name',
   'inputExtensions', 'outputExtension', 'type', 'importOptions',
-  'typeDescription'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'typeDescription', 'import_'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +64,6 @@ class QSSGAssetImporter(QObject):
   - Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile, const
     QDir &savePath, const QJsonObject &options, QStringList
     *generatedFiles)': names 'QStringList', which has no cute class yet.
-  - Qt's 'QString QSSGAssetImporter::import(const QUrl &url, const
-    QJsonObject &options, QSSGSceneDesc::Scene &scene)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,9 +84,6 @@ class QSSGAssetImporter(QObject):
   - Qt tells when it has removed the C++ QSSGAssetImporter. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSSGAssetImporter that has no cute function yet,
-    'import_', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,21 +367,43 @@ class QSSGAssetImporter(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def import_(*__, **_) -> Never:
+  @overload(QUrl, QJsonObject, WAIT['QSSGSceneDesc.Scene'])
+  def import_(
+      self,
+      url: QUrl,
+      options: QJsonObject,
+      scene: QSSGSceneDesc.Scene,
+  ) -> str:
     """
-    - Qt's 'QString QSSGAssetImporter::import(const QString &sourceFile,
-      const QDir &savePath, const QJsonObject &options, QStringList
-      *generatedFiles)': names 'QStringList', which has no cute class yet.
-    - Qt's 'QString QSSGAssetImporter::import(const QUrl &url, const
-      QJsonObject &options, QSSGSceneDesc::Scene &scene)': takes a type
-      Python has no way to hand over yet.
+    Calls Qt's 'QString QSSGAssetImporter::import(const QUrl &url, const
+    QJsonObject &options, QSSGSceneDesc::Scene &scene)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgassetimporter.html#import
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    options : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+
+    scene : QSSGSceneDesc.Scene
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
     """
-    raise NotImplementedError(
-        "'QSSGAssetImporter.import_' has no cute function yet. Qt's "
-        "'QString QSSGAssetImporter::import(const QString &sourceFile, "
-        "const QDir &savePath, const QJsonObject &options, QStringList "
-        "*generatedFiles)': names 'QStringList', which has no cute class "
-        "yet. Qt's 'QString QSSGAssetImporter::import(const QUrl &url, "
-        "const QJsonObject &options, QSSGSceneDesc::Scene &scene)': takes a "
-        "type Python has no way to hand over yet.")
+    #  QString QSSGAssetImporter::import(const QUrl &url, const QJsonObject
+    #      &options, QSSGSceneDesc::Scene &scene)
+    return self.uglySide.call(
+        'ritual_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSG'
+        'SceneDesc5SceneE',
+        self._valueOf(url), self._valueOf(options), self._addressOf(scene),
+    )

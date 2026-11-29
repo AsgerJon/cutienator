@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..Qt3DRender import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,8 +36,9 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureAtlasGenerator that has a ritual
-  and that Python can call so far, 1 name in all: 'id'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  and that Python can call so far, 2 names in all: '__eq__', 'id'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,9 +49,6 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   - Qt's 'Qt3DRender::QTextureDataPtr
     Qt3DExtras::QTextureAtlasGenerator::operator()()': gives a type Python
     has no way to take yet.
-  - Qt's 'bool Qt3DExtras::QTextureAtlasGenerator::operator==(const
-    QTextureGenerator &other) const': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -124,6 +124,39 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(Qt3DRender.QTextureGenerator)
+  def __eq__(self, other: Qt3DRender.QTextureGenerator) -> bool:
+    """
+    Calls Qt's 'bool Qt3DExtras::QTextureAtlasGenerator::operator==(const
+    QTextureGenerator &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qtextureatlasgenerator.html#operator==
+
+    Parameters
+    ----------
+
+    other : Qt3DRender.QTextureGenerator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool Qt3DExtras::QTextureAtlasGenerator::operator==(const
+    #      QTextureGenerator &other) const
+    return self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras22QTextureAtlasGeneratoreqERKN10Qt3DRender17'
+        'QTextureGeneratorE',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

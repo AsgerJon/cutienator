@@ -64,8 +64,8 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QSsl::SslOption> QQmlSslConfiguration::sslOptions() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQmlSslConfiguration::setSslOptions(const
-    QList<QSsl::SslOption> &options)': takes a type Python has no way to hand
-    over yet.
+    QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', which
+    has no cute class yet.
   - Qt's 'QQmlSslConfiguration::~QQmlSslConfiguration()': the destructor:
     Python removes its C++ QQmlSslConfiguration by it, and has no other use
     for it.
@@ -579,14 +579,14 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   def setSslOptions(*__, **_) -> Never:
     """
     Qt's 'void QQmlSslConfiguration::setSslOptions(const
-    QList<QSsl::SslOption> &options)': takes a type Python has no way to hand
-    over yet.
+    QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlSslConfiguration.setSslOptions' has no cute function yet. "
         "Qt's 'void QQmlSslConfiguration::setSslOptions(const "
-        "QList<QSsl::SslOption> &options)': takes a type Python has no way "
-        "to hand over yet.")
+        "QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def sslOptions(*__, **_) -> Never:

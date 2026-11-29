@@ -142,6 +142,13 @@ class HorizontalStackedBarChartItem(AbstractBarChartItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'HorizontalStackedBarChartItem'
 
+  #  What C++ makes a HorizontalStackedBarChartItem of, unasked, where a
+  #  HorizontalStackedBarChartItem is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a HorizontalStackedBarChartItem is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QAbstractBarSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -16,11 +16,25 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtQuick import QSGRenderContext
+  from . import QSSGLayerRenderData, QSSGRenderContextInterface, QSSGRenderer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGRenderContext = WAIT['QSGRenderContext']
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderer = WAIT['QSSGRenderer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
@@ -35,8 +49,11 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRendererPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  Every function of Qt's QSSGRendererPrivate that has a ritual and that
+  Python can call so far, 6 names in all: 'isGlobalPickingEnabled',
+  'setGlobalPickingEnabled', 'setRenderContextInterface',
+  'setSgRenderContext', 'getCurrentRenderData', 'getSgRenderContext'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,43 +65,43 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     &shaderProgramGenerator, const QSSGShaderDefaultMaterialKeyProperties
     &shaderKeyProperties, const QSSGShaderFeatures &featureSet, const
     QSSGUserShaderAugmentation &shaderAugmentation, QByteArray
-    &shaderString)': takes a type Python has no way to hand over yet.
+    &shaderString)': gives a type Python has no way to take yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer &renderer,
     QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRenderer
     &renderer, QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
   - Qt's 'void QSSGRendererPrivate::getLayerHitObjectList(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &ray, bool inPickEverything, PickResultList
-    &outIntersectionResult)': takes a type Python has no way to hand over
-    yet.
+    &outIntersectionResult)': names 'QSSGRendererPrivate::PickResultList',
+    which has no cute class yet.
   - Qt's 'void QSSGRendererPrivate::intersectRayWithSubsetRenderable(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &inRay, const QSSGRenderNode &node, PickResultList
-    &outIntersectionResultList)': takes a type Python has no way to hand over
-    yet.
+    &outIntersectionResultList)': names
+    'QSSGRendererPrivate::PickResultList', which has no cute class yet.
   - Qt's 'void QSSGRendererPrivate::intersectRayWithItem2D(const
     QSSGRenderLayer &layer, const QSSGRenderRay &inRay, const
     QSSGRenderItem2D &item2D, PickResultList &outIntersectionResultList)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGRendererPrivate::PickResultList', which has no cute class yet.
   - Qt's 'std::optional<QSSGRenderPickResult>
     QSSGRendererPrivate::closestPointOnSubsetRenderable(const QSSGRenderLayer
     &layer, QSSGBufferManager &bufferManager, const QVector3D &center, float
-    radiusSquared, const QSSGRenderNode &node)': takes a type Python has no
-    way to hand over yet.
+    radiusSquared, const QSSGRenderNode &node)': gives a type Python has no
+    way to take yet.
   - Qt's 'PickResultList QSSGRendererPrivate::syncPickAll(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QSSGRenderRay &ray)': takes a type Python has no way to hand over yet.
+    QSSGRenderRay &ray)': gives a type Python has no way to take yet.
   - Qt's 'PickResultList QSSGRendererPrivate::syncPick(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QSSGRenderRay &ray, QSSGRenderNode *target)': takes a type Python has no
-    way to hand over yet.
+    QSSGRenderRay &ray, QSSGRenderNode *target)': gives a type Python has no
+    way to take yet.
   - Qt's 'PickResultList QSSGRendererPrivate::syncPickSubset(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &ray, QVarLengthArray<QSSGRenderNode *> subset)': takes a
@@ -93,28 +110,11 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRendererPrivate::syncPickClosestPoint(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
     QVector3D &center, const float radiusSquared, QSSGRenderNode *target)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
   - Qt's 'QList<const QSSGRenderNode *>
     QSSGRendererPrivate::syncPickInFrustum(const QSSGRenderContextInterface
-    &ctx, const QSSGRenderLayer &layer, const QSSGFrustum &frustum)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool QSSGRendererPrivate::isGlobalPickingEnabled(const QSSGRenderer
-    &renderer)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRendererPrivate::setGlobalPickingEnabled(QSSGRenderer
-    &renderer, bool isEnabled)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSSGRendererPrivate::setRenderContextInterface(QSSGRenderer
-    &renderer, QSSGRenderContextInterface *ctx)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QSSGRendererPrivate::setSgRenderContext(QSSGRenderer
-    &renderer, QSGRenderContext *sgRenderCtx)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'QSSGLayerRenderData
-    *QSSGRendererPrivate::getCurrentRenderData(const QSSGRenderer
-    &renderer)': takes a type Python has no way to hand over yet.
-  - Qt's 'QSGRenderContext *QSSGRendererPrivate::getSgRenderContext(const
-    QSSGRenderer &renderer)': takes a type Python has no way to hand over
-    yet.
+    &ctx, const QSSGRenderLayer &layer, const QSSGFrustum &frustum)': gives a
+    type Python has no way to take yet.
   - Qt's 'QSSGRendererPrivate::~QSSGRendererPrivate()': the destructor:
     Python removes its C++ QSSGRendererPrivate by it, and has no other use
     for it.
@@ -133,19 +133,213 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     for Python, in a new cute QSSGRendererPrivate.
   - Each name of Qt's QSSGRendererPrivate that has no cute function yet,
     'closestPointOnSubsetRenderable', 'generateRhiShaderPipeline',
-    'generateRhiShaderPipelineImpl', 'getCurrentRenderData',
-    'getLayerHitObjectList', 'getSgRenderContext',
+    'generateRhiShaderPipelineImpl', 'getLayerHitObjectList',
     'getShaderPipelineForDefaultMaterial', 'intersectRayWithItem2D',
-    'intersectRayWithSubsetRenderable', 'isGlobalPickingEnabled',
-    'setGlobalPickingEnabled', 'setRenderContextInterface',
-    'setSgRenderContext', 'syncPick', 'syncPickAll', 'syncPickClosestPoint',
-    'syncPickInFrustum', 'syncPickSubset', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'intersectRayWithSubsetRenderable', 'syncPick', 'syncPickAll',
+    'syncPickClosestPoint', 'syncPickInFrustum', 'syncPickSubset', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGRenderer)
+  def isGlobalPickingEnabled(renderer: QSSGRenderer) -> bool:
+    """
+    Calls Qt's 'bool QSSGRendererPrivate::isGlobalPickingEnabled(const
+    QSSGRenderer &renderer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#isGlobalPickingEnabled
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSSGRendererPrivate::isGlobalPickingEnabled(const QSSGRenderer
+    #      &renderer)
+    return Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate22isGlobalPickingEnabledERK12QSSGRen'
+        'derer',
+        CuteMixin._addressOf(renderer),
+    )
+
+  @staticmethod
+  @overload(QSSGRenderer, bool)
+  def setGlobalPickingEnabled(
+      renderer: QSSGRenderer,
+      isEnabled: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRendererPrivate::setGlobalPickingEnabled(QSSGRenderer &renderer, bool
+    isEnabled)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#setGlobalPickingEnabled
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    isEnabled : bool
+      Passed on as it is.
+    """
+    #  void QSSGRendererPrivate::setGlobalPickingEnabled(QSSGRenderer
+    #      &renderer, bool isEnabled)
+    Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate23setGlobalPickingEnabledER12QSSGRen'
+        'dererb',
+        CuteMixin._addressOf(renderer), isEnabled,
+    )
+
+  @staticmethod
+  @overload(QSSGRenderer, QSSGRenderContextInterface)
+  @overload(QSSGRenderer, NoneType)
+  def setRenderContextInterface(
+      renderer: QSSGRenderer,
+      ctx: Optional[QSSGRenderContextInterface],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRendererPrivate::setRenderContextInterface(QSSGRenderer &renderer,
+    QSSGRenderContextInterface *ctx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#setRenderContextInterface
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    ctx : Optional[QSSGRenderContextInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSSGRendererPrivate::setRenderContextInterface(QSSGRenderer
+    #      &renderer, QSSGRenderContextInterface *ctx)
+    Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate25setRenderContextInterfaceER12QSSGR'
+        'endererP26QSSGRenderContextInterface',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(ctx),
+    )
+
+  @staticmethod
+  @overload(QSSGRenderer, QSGRenderContext)
+  @overload(QSSGRenderer, NoneType)
+  def setSgRenderContext(
+      renderer: QSSGRenderer,
+      sgRenderCtx: Optional[QSGRenderContext],
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRendererPrivate::setSgRenderContext(QSSGRenderer
+    &renderer, QSGRenderContext *sgRenderCtx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#setSgRenderContext
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    sgRenderCtx : Optional[QSGRenderContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QSSGRendererPrivate::setSgRenderContext(QSSGRenderer &renderer,
+    #      QSGRenderContext *sgRenderCtx)
+    Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate18setSgRenderContextER12QSSGRenderer'
+        'P16QSGRenderContext',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(sgRenderCtx),
+    )
+
+  @staticmethod
+  @overload(QSSGRenderer)
+  def getCurrentRenderData(
+      renderer: QSSGRenderer,
+  ) -> Optional[QSSGLayerRenderData]:
+    """
+    Calls Qt's 'QSSGLayerRenderData
+    *QSSGRendererPrivate::getCurrentRenderData(const QSSGRenderer
+    &renderer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#getCurrentRenderData
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGLayerRenderData]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGLayerRenderData *QSSGRendererPrivate::getCurrentRenderData(const
+    #      QSSGRenderer &renderer)
+    address = Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate20getCurrentRenderDataERK12QSSGRende'
+        'rer',
+        CuteMixin._addressOf(renderer),
+    )
+    from . import QSSGLayerRenderData
+    return QSSGLayerRenderData._cuteAt(address)
+
+  @staticmethod
+  @overload(QSSGRenderer)
+  def getSgRenderContext(
+      renderer: QSSGRenderer,
+  ) -> Optional[QSGRenderContext]:
+    """
+    Calls Qt's 'QSGRenderContext
+    *QSSGRendererPrivate::getSgRenderContext(const QSSGRenderer &renderer)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#getSgRenderContext
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSGRenderContext]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSGRenderContext *QSSGRendererPrivate::getSgRenderContext(const
+    #      QSSGRenderer &renderer)
+    address = Rituals.call(
+        'ritual_ZN19QSSGRendererPrivate18getSgRenderContextERK12QSSGRendere'
+        'r',
+        CuteMixin._addressOf(renderer),
+    )
+    from ..QtQuick import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,8 +423,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'std::optional<QSSGRenderPickResult>
     QSSGRendererPrivate::closestPointOnSubsetRenderable(const QSSGRenderLayer
     &layer, QSSGBufferManager &bufferManager, const QVector3D &center, float
-    radiusSquared, const QSSGRenderNode &node)': takes a type Python has no
-    way to hand over yet.
+    radiusSquared, const QSSGRenderNode &node)': gives a type Python has no
+    way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.closestPointOnSubsetRenderable' has no cute "
@@ -238,7 +432,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRendererPrivate::closestPointOnSubsetRenderable(const "
         "QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const "
         "QVector3D &center, float radiusSquared, const QSSGRenderNode "
-        "&node)': takes a type Python has no way to hand over yet.")
+        "&node)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def generateRhiShaderPipeline(*__, **_) -> Never:
@@ -247,7 +441,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer &renderer,
     QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.generateRhiShaderPipeline' has no cute "
@@ -255,8 +449,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRendererPrivate::generateRhiShaderPipeline(QSSGRenderer "
         "&renderer, QSSGSubsetRenderable &inRenderable, const "
         "QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': takes a type Python has no way to hand over "
-        "yet.")
+        "&shaderAugmentation)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def generateRhiShaderPipelineImpl(*__, **_) -> Never:
@@ -268,7 +461,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     &shaderProgramGenerator, const QSSGShaderDefaultMaterialKeyProperties
     &shaderKeyProperties, const QSSGShaderFeatures &featureSet, const
     QSSGUserShaderAugmentation &shaderAugmentation, QByteArray
-    &shaderString)': takes a type Python has no way to hand over yet.
+    &shaderString)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.generateRhiShaderPipelineImpl' has no cute "
@@ -279,21 +472,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "&shaderProgramGenerator, const "
         "QSSGShaderDefaultMaterialKeyProperties &shaderKeyProperties, const "
         "QSSGShaderFeatures &featureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation, QByteArray &shaderString)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def getCurrentRenderData(*__, **_) -> Never:
-    """
-    Qt's 'QSSGLayerRenderData
-    *QSSGRendererPrivate::getCurrentRenderData(const QSSGRenderer
-    &renderer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.getCurrentRenderData' has no cute function "
-        "yet. Qt's 'QSSGLayerRenderData "
-        "*QSSGRendererPrivate::getCurrentRenderData(const QSSGRenderer "
-        "&renderer)': takes a type Python has no way to hand over yet.")
+        "&shaderAugmentation, QByteArray &shaderString)': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def getLayerHitObjectList(*__, **_) -> Never:
@@ -301,29 +481,17 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGRendererPrivate::getLayerHitObjectList(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &ray, bool inPickEverything, PickResultList
-    &outIntersectionResult)': takes a type Python has no way to hand over
-    yet.
+    &outIntersectionResult)': names 'QSSGRendererPrivate::PickResultList',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.getLayerHitObjectList' has no cute function "
         "yet. Qt's 'void QSSGRendererPrivate::getLayerHitObjectList(const "
         "QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const "
         "QSSGRenderRay &ray, bool inPickEverything, PickResultList "
-        "&outIntersectionResult)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def getSgRenderContext(*__, **_) -> Never:
-    """
-    Qt's 'QSGRenderContext *QSSGRendererPrivate::getSgRenderContext(const
-    QSSGRenderer &renderer)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.getSgRenderContext' has no cute function yet. "
-        "Qt's 'QSGRenderContext "
-        "*QSSGRendererPrivate::getSgRenderContext(const QSSGRenderer "
-        "&renderer)': takes a type Python has no way to hand over yet.")
+        "&outIntersectionResult)': names "
+        "'QSSGRendererPrivate::PickResultList', which has no cute class yet."
+    )
 
   @staticmethod
   def getShaderPipelineForDefaultMaterial(*__, **_) -> Never:
@@ -332,7 +500,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRenderer
     &renderer, QSSGSubsetRenderable &inRenderable, const QSSGShaderFeatures
     &inFeatureSet, const QSSGUserShaderAugmentation &shaderAugmentation)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.getShaderPipelineForDefaultMaterial' has no "
@@ -340,8 +508,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRendererPrivate::getShaderPipelineForDefaultMaterial(QSSGRender"
         "er &renderer, QSSGSubsetRenderable &inRenderable, const "
         "QSSGShaderFeatures &inFeatureSet, const QSSGUserShaderAugmentation "
-        "&shaderAugmentation)': takes a type Python has no way to hand over "
-        "yet.")
+        "&shaderAugmentation)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def intersectRayWithItem2D(*__, **_) -> Never:
@@ -349,15 +516,16 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGRendererPrivate::intersectRayWithItem2D(const
     QSSGRenderLayer &layer, const QSSGRenderRay &inRay, const
     QSSGRenderItem2D &item2D, PickResultList &outIntersectionResultList)':
-    takes a type Python has no way to hand over yet.
+    names 'QSSGRendererPrivate::PickResultList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.intersectRayWithItem2D' has no cute function "
         "yet. Qt's 'void QSSGRendererPrivate::intersectRayWithItem2D(const "
         "QSSGRenderLayer &layer, const QSSGRenderRay &inRay, const "
         "QSSGRenderItem2D &item2D, PickResultList "
-        "&outIntersectionResultList)': takes a type Python has no way to "
-        "hand over yet.")
+        "&outIntersectionResultList)': names "
+        "'QSSGRendererPrivate::PickResultList', which has no cute class yet."
+    )
 
   @staticmethod
   def intersectRayWithSubsetRenderable(*__, **_) -> Never:
@@ -365,8 +533,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGRendererPrivate::intersectRayWithSubsetRenderable(const
     QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const
     QSSGRenderRay &inRay, const QSSGRenderNode &node, PickResultList
-    &outIntersectionResultList)': takes a type Python has no way to hand over
-    yet.
+    &outIntersectionResultList)': names
+    'QSSGRendererPrivate::PickResultList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.intersectRayWithSubsetRenderable' has no cute "
@@ -374,90 +542,38 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRendererPrivate::intersectRayWithSubsetRenderable(const "
         "QSSGRenderLayer &layer, QSSGBufferManager &bufferManager, const "
         "QSSGRenderRay &inRay, const QSSGRenderNode &node, PickResultList "
-        "&outIntersectionResultList)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def isGlobalPickingEnabled(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRendererPrivate::isGlobalPickingEnabled(const QSSGRenderer
-    &renderer)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.isGlobalPickingEnabled' has no cute function "
-        "yet. Qt's 'bool QSSGRendererPrivate::isGlobalPickingEnabled(const "
-        "QSSGRenderer &renderer)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def setGlobalPickingEnabled(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRendererPrivate::setGlobalPickingEnabled(QSSGRenderer
-    &renderer, bool isEnabled)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.setGlobalPickingEnabled' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGRendererPrivate::setGlobalPickingEnabled(QSSGRenderer "
-        "&renderer, bool isEnabled)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def setRenderContextInterface(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRendererPrivate::setRenderContextInterface(QSSGRenderer
-    &renderer, QSSGRenderContextInterface *ctx)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.setRenderContextInterface' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGRendererPrivate::setRenderContextInterface(QSSGRenderer "
-        "&renderer, QSSGRenderContextInterface *ctx)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setSgRenderContext(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRendererPrivate::setSgRenderContext(QSSGRenderer
-    &renderer, QSGRenderContext *sgRenderCtx)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRendererPrivate.setSgRenderContext' has no cute function yet. "
-        "Qt's 'void QSSGRendererPrivate::setSgRenderContext(QSSGRenderer "
-        "&renderer, QSGRenderContext *sgRenderCtx)': takes a type Python "
-        "has no way to hand over yet.")
+        "&outIntersectionResultList)': names "
+        "'QSSGRendererPrivate::PickResultList', which has no cute class yet."
+    )
 
   @staticmethod
   def syncPick(*__, **_) -> Never:
     """
     Qt's 'PickResultList QSSGRendererPrivate::syncPick(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QSSGRenderRay &ray, QSSGRenderNode *target)': takes a type Python has no
-    way to hand over yet.
+    QSSGRenderRay &ray, QSSGRenderNode *target)': gives a type Python has no
+    way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.syncPick' has no cute function yet. Qt's "
         "'PickResultList QSSGRendererPrivate::syncPick(const "
         "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
-        "const QSSGRenderRay &ray, QSSGRenderNode *target)': takes a type "
-        "Python has no way to hand over yet.")
+        "const QSSGRenderRay &ray, QSSGRenderNode *target)': gives a type "
+        "Python has no way to take yet.")
 
   @staticmethod
   def syncPickAll(*__, **_) -> Never:
     """
     Qt's 'PickResultList QSSGRendererPrivate::syncPickAll(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
-    QSSGRenderRay &ray)': takes a type Python has no way to hand over yet.
+    QSSGRenderRay &ray)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.syncPickAll' has no cute function yet. Qt's "
         "'PickResultList QSSGRendererPrivate::syncPickAll(const "
         "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
-        "const QSSGRenderRay &ray)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QSSGRenderRay &ray)': gives a type Python has no way to take "
+        "yet.")
 
   @staticmethod
   def syncPickClosestPoint(*__, **_) -> Never:
@@ -466,7 +582,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     QSSGRendererPrivate::syncPickClosestPoint(const
     QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, const
     QVector3D &center, const float radiusSquared, QSSGRenderNode *target)':
-    takes a type Python has no way to hand over yet.
+    gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.syncPickClosestPoint' has no cute function "
@@ -474,23 +590,23 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         "QSSGRendererPrivate::syncPickClosestPoint(const "
         "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
         "const QVector3D &center, const float radiusSquared, QSSGRenderNode "
-        "*target)': takes a type Python has no way to hand over yet.")
+        "*target)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def syncPickInFrustum(*__, **_) -> Never:
     """
     Qt's 'QList<const QSSGRenderNode *>
     QSSGRendererPrivate::syncPickInFrustum(const QSSGRenderContextInterface
-    &ctx, const QSSGRenderLayer &layer, const QSSGFrustum &frustum)': takes a
-    type Python has no way to hand over yet.
+    &ctx, const QSSGRenderLayer &layer, const QSSGFrustum &frustum)': gives a
+    type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QSSGRendererPrivate.syncPickInFrustum' has no cute function yet. "
         "Qt's 'QList<const QSSGRenderNode *> "
         "QSSGRendererPrivate::syncPickInFrustum(const "
         "QSSGRenderContextInterface &ctx, const QSSGRenderLayer &layer, "
-        "const QSSGFrustum &frustum)': takes a type Python has no way to "
-        "hand over yet.")
+        "const QSSGFrustum &frustum)': gives a type Python has no way to "
+        "take yet.")
 
   @staticmethod
   def syncPickSubset(*__, **_) -> Never:

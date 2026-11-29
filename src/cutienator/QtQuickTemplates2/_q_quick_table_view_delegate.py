@@ -34,6 +34,7 @@ else:
   #  see 'WAIT'.
   QMouseEvent = WAIT['QMouseEvent']
   QQuickTableView = WAIT['QQuickTableView']
+  QQuickTableViewDelegatePrivate = WAIT['QQuickTableViewDelegatePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,7 +58,7 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
   'setCurrent', 'selected', 'setSelected', 'editing', 'setEditing',
   'tableView', 'setTableView', 'tableViewChanged', 'currentChanged',
   'selectedChanged', 'editingChanged', 'defaultFont', 'mousePressEvent',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,6 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     Qt's own inner workings.
   - Qt's 'int QQuickTableViewDelegate::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QQuickTableViewDelegate::QQuickTableViewDelegate(
-    QQuickTableViewDelegatePrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QQuickTableViewDelegatePrivate
     *QQuickTableViewDelegate::d_func() const': takes in Python what
     'QQuickTableViewDelegatePrivate *QQuickTableViewDelegate::d_func()'
@@ -383,6 +381,41 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.call(
         'ritual_ZN23QQuickTableViewDelegateC1EP10QQuickItem',
         self._addressOf(parent),
+    ))
+
+  @overload(QQuickTableViewDelegatePrivate, QQuickItem)
+  @overload(QQuickTableViewDelegatePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickTableViewDelegatePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTableViewDelegate::QQuickTableViewDelegate(
+    QQuickTableViewDelegatePrivate &dd, QQuickItem *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewdelegate.html
+
+    Parameters
+    ----------
+
+    dd : QQuickTableViewDelegatePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickTableViewDelegate::QQuickTableViewDelegate(
+    #      QQuickTableViewDelegatePrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.call(
+        'ritual_ZN23QQuickTableViewDelegateC1ER30QQuickTableViewDelegatePri'
+        'vateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

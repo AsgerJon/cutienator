@@ -934,7 +934,7 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     return QVariant._cuteOwning(address)
 
   @overload(Qt.WindowFlags)
-  def defaultWindowState(self, a0: Qt.WindowFlags) -> Qt.WindowState:
+  def defaultWindowState(self, flags: Qt.WindowFlags) -> Qt.WindowState:
     """
     Calls Qt's 'Qt::WindowState
     QPlatformIntegration::defaultWindowState(Qt::WindowFlags a0) const'.
@@ -945,7 +945,7 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Qt.WindowFlags
+    flags : Qt.WindowFlags
       Passed on as its number.
 
     Returns
@@ -965,7 +965,7 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK20QPlatformIntegration18defaultWindowStateE6QFlags'
           'IN2Qt10WindowTypeEE')
-    return Qt.WindowState(self.uglySide.call(ritual, a0.value))
+    return Qt.WindowState(self.uglySide.call(ritual, flags.value))
 
   def queryKeyboardModifiers(self) -> Qt.KeyboardModifiers:
     """

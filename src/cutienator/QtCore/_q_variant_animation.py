@@ -63,13 +63,14 @@ class QVariantAnimation(QAbstractAnimation):
   - Qt's 'KeyValues QVariantAnimation::keyValues() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
-    takes a type Python has no way to hand over yet.
+    names 'QVariantAnimation::KeyValues', which has no cute class yet.
   - Qt's 'QBindable<int> QVariantAnimation::bindableDuration()': gives a type
     Python has no way to take yet.
   - Qt's 'QBindable<QEasingCurve> QVariantAnimation::bindableEasingCurve()':
     gives a type Python has no way to take yet.
   - Qt's 'QVariantAnimation::QVariantAnimation(QVariantAnimationPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
+    QObject *parent)': names 'QVariantAnimationPrivate', which has no cute
+    class yet.
   - Qt's 'void QVariantAnimation::registerInterpolator(Interpolator func, int
     interpolationType)': takes a type Python has no way to hand over yet.
   - Qt's 'QVariantAnimationPrivate *QVariantAnimation::d_func()': gives
@@ -156,6 +157,12 @@ class QVariantAnimation(QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVariantAnimation'
+
+  #  What C++ makes a QVariantAnimation of, unasked, where a
+  #  QVariantAnimation is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QVariantAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QVariantAnimation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -710,9 +717,9 @@ class QVariantAnimation(QAbstractAnimation):
   def setKeyValues(*__, **_) -> Never:
     """
     Qt's 'void QVariantAnimation::setKeyValues(const KeyValues &values)':
-    takes a type Python has no way to hand over yet.
+    names 'QVariantAnimation::KeyValues', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVariantAnimation.setKeyValues' has no cute function yet. Qt's "
         "'void QVariantAnimation::setKeyValues(const KeyValues &values)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVariantAnimation::KeyValues', which has no cute class yet.")

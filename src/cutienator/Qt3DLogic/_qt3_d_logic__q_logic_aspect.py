@@ -41,7 +41,7 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
 
   Every function of Qt's Qt3DLogic::QLogicAspect that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'onRegistered',
-  'onEngineStartup', 'd_func'. It can be made from Python, in 1 way; see
+  'onEngineStartup', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,8 +59,6 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
   - Qt's 'const QLogicAspectPrivate *Qt3DLogic::QLogicAspect::d_func()
     const': takes in Python what 'QLogicAspectPrivate
     *Qt3DLogic::QLogicAspect::d_func()' takes.
-  - Qt's 'Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -217,6 +215,40 @@ class QLogicAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QLogicAspect, lambda: Rituals.call(
         'ritual_ZN9Qt3DLogic12QLogicAspectC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(WAIT['Qt3DLogic.QLogicAspectPrivate'], QObject)
+  @overload(WAIT['Qt3DLogic.QLogicAspectPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DLogic.QLogicAspectPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dlogic-qlogicaspect.html#QLogicAspect
+
+    Parameters
+    ----------
+
+    dd : Qt3DLogic.QLogicAspectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DLogic::QLogicAspect::QLogicAspect(QLogicAspectPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QLogicAspect, lambda: Rituals.call(
+        'ritual_ZN9Qt3DLogic12QLogicAspectC1ERNS_19QLogicAspectPrivateEP7QO'
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

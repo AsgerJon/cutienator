@@ -27,6 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QContextMenuEvent
+  from ..QtWidgets import QGraphicsScene
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,11 +53,11 @@ class ZoomView(QGraphicsView):
   -----------
 
   Every function of Qt's qdesigner_internal::ZoomView that has a ritual and
-  that Python can call so far, 14 names in all: 'metaObject', 'tr', 'zoom',
+  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'zoom',
   'zoomFactor', 'isZoomContextMenuEnabled', 'setZoomContextMenuEnabled',
-  'zoomMenu', 'scrollPosition', 'setScrollPosition', 'scrollToOrigin',
-  'setZoom', 'showContextMenu', 'contextMenuEvent', 'applyZoom'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'scene', 'zoomMenu', 'scrollPosition', 'setScrollPosition',
+  'scrollToOrigin', 'setZoom', 'showContextMenu', 'contextMenuEvent',
+  'applyZoom'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,10 +66,9 @@ class ZoomView(QGraphicsView):
     one of Qt's own inner workings.
   - Qt's 'int qdesigner_internal::ZoomView::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QGraphicsScene &qdesigner_internal::ZoomView::scene()': gives a
-    type Python has no way to take yet.
   - Qt's 'const QGraphicsScene &qdesigner_internal::ZoomView::scene() const':
-    gives a type Python has no way to take yet.
+    takes in Python what 'QGraphicsScene
+    &qdesigner_internal::ZoomView::scene()' takes.
 
   What has no ritual
   ------------------
@@ -147,6 +147,13 @@ class ZoomView(QGraphicsView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::ZoomView'
+
+  #  What C++ makes a qdesigner_internal::ZoomView of, unasked, where a
+  #  qdesigner_internal::ZoomView is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a qdesigner_internal::ZoomView is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
 
   #  The functions Qt calls itself that qdesigner_internal::ZoomView is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -377,6 +384,27 @@ class ZoomView(QGraphicsView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def scene(self) -> Optional[QGraphicsScene]:
+    """
+    Calls Qt's 'QGraphicsScene &qdesigner_internal::ZoomView::scene()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-zoomview.html#scene
+
+    Returns
+    -------
+
+    Optional[QGraphicsScene]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGraphicsScene &qdesigner_internal::ZoomView::scene()
+    address = self.uglySide.call(
+        'ritual_ZN18qdesigner_internal8ZoomView5sceneEv',
+    )
+    from ..QtWidgets import QGraphicsScene
+    return QGraphicsScene._cuteAt(address)
 
   def zoomMenu(self) -> Optional[qdesigner_internal.ZoomMenu]:
     """

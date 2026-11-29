@@ -13,6 +13,7 @@ qdesigner_internal::Layout binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QList, QObject
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtWidgets import QLayout, QWidget
@@ -53,10 +54,10 @@ class Layout(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::Layout that has a ritual and
-  that Python can call so far, 17 names in all: 'metaObject', 'tr',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr',
   'createLayout', 'sort', 'doLayout', 'setup', 'undoLayout', 'breakLayout',
   'widgets', 'parentWidget', 'layoutBaseWidget', 'reparentLayoutWidget',
-  'setReparentLayoutWidget', 'finishLayout', 'setWidgets',
+  'setReparentLayoutWidget', 'finishLayout', 'prepareLayout', 'setWidgets',
   'reparentToLayoutBase', 'widgetDestroyed'. It can be made from Python, in 1
   way; see '__init__'.
 
@@ -69,8 +70,6 @@ class Layout(QObject):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'qdesigner_internal::Layout::~Layout()': the destructor: Python
     never removes a C++ qdesigner_internal::Layout.
-  - Qt's 'bool qdesigner_internal::Layout::prepareLayout(bool &needMove, bool
-    &needReparent)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -91,9 +90,6 @@ class Layout(QObject):
   - Qt tells when it has removed the C++ qdesigner_internal::Layout. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::Layout that has no cute function
-    yet, 'prepareLayout', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,6 +688,46 @@ class Layout(QObject):
           't')
     self.uglySide.call(ritual, needMove, self._addressOf(layout))
 
+  @overload(bool, bool)
+  def prepareLayout(
+      self,
+      needMove: bool,
+      needReparent: bool,
+  ) -> Tuple[bool, bool, bool]:
+    """
+    Calls Qt's 'bool qdesigner_internal::Layout::prepareLayout(bool
+    &needMove, bool &needReparent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layout.html#prepareLayout
+
+    Parameters
+    ----------
+
+    needMove : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    needReparent : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, bool, bool]
+      What Qt gave back. Then what Qt left in 'needMove' and 'needReparent'.
+    """
+    #  bool qdesigner_internal::Layout::prepareLayout(bool &needMove, bool
+    #      &needReparent)
+    needMove = ctypes.c_bool(needMove)
+    needReparent = ctypes.c_bool(needReparent)
+    given = self.uglySide.call(
+        'ritual_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_',
+        ctypes.addressof(needMove), ctypes.addressof(needReparent),
+    )
+    return given, needMove.value, needReparent.value
+
   @overload(QWidget)
   @overload(NoneType)
   def reparentToLayoutBase(self, w: Optional[QWidget]) -> None:
@@ -727,15 +763,3 @@ class Layout(QObject):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal6Layout15widgetDestroyedEv',
     )
-
-  @staticmethod
-  def prepareLayout(*__, **_) -> Never:
-    """
-    Qt's 'bool qdesigner_internal::Layout::prepareLayout(bool &needMove, bool
-    &needReparent)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.Layout.prepareLayout' has no cute function "
-        "yet. Qt's 'bool qdesigner_internal::Layout::prepareLayout(bool "
-        "&needMove, bool &needReparent)': takes a number to change where it "
-        "is.")

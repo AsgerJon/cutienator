@@ -1764,7 +1764,7 @@ class QRangeModel(QAbstractItemModel):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QRangeModel::event(QEvent *a0)'.
 
@@ -1773,7 +1773,7 @@ class QRangeModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1781,13 +1781,17 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZN11QRangeModel5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRangeModel5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(
+      self,
+      object: Optional[QObject],
+      event: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QRangeModel::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -1796,11 +1800,11 @@ class QRangeModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1809,5 +1813,5 @@ class QRangeModel(QAbstractItemModel):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(object, 'QObject'), self._addressOf(event),
     )

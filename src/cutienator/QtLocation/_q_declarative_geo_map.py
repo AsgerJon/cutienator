@@ -116,7 +116,8 @@ class QDeclarativeGeoMap(QQuickItem):
     never removes a C++ QDeclarativeGeoMap.
   - Qt's 'void QDeclarativeGeoMap::fitViewportToMapItemsRefine(const
     QList<QPointer<QDeclarativeGeoMapItemBase>> &mapItems, bool refine, bool
-    onlyVisible)': takes a type Python has no way to hand over yet.
+    onlyVisible)': names 'QList<QPointer<QDeclarativeGeoMapItemBase>>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1590,8 +1591,8 @@ class QDeclarativeGeoMap(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QDeclarativeGeoMap::itemChange(ItemChange a0, const
@@ -1602,10 +1603,10 @@ class QDeclarativeGeoMap(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -1618,7 +1619,7 @@ class QDeclarativeGeoMap(QQuickItem):
       ritual = (
           'ritual_own_ZN18QDeclarativeGeoMap10itemChangeEN10QQuickItem10Ite'
           'mChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)
@@ -2086,7 +2087,7 @@ class QDeclarativeGeoMap(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -2099,7 +2100,7 @@ class QDeclarativeGeoMap(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -2124,7 +2125,7 @@ class QDeclarativeGeoMap(QQuickItem):
           'ritual_own_ZN18QDeclarativeGeoMap15updatePaintNodeEP7QSGNodePN10'
           'QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -2589,12 +2590,14 @@ class QDeclarativeGeoMap(QQuickItem):
     """
     Qt's 'void QDeclarativeGeoMap::fitViewportToMapItemsRefine(const
     QList<QPointer<QDeclarativeGeoMapItemBase>> &mapItems, bool refine, bool
-    onlyVisible)': takes a type Python has no way to hand over yet.
+    onlyVisible)': names 'QList<QPointer<QDeclarativeGeoMapItemBase>>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QDeclarativeGeoMap.fitViewportToMapItemsRefine' has no cute "
         "function yet. Qt's 'void "
         "QDeclarativeGeoMap::fitViewportToMapItemsRefine(const "
         "QList<QPointer<QDeclarativeGeoMapItemBase>> &mapItems, bool "
-        "refine, bool onlyVisible)': takes a type Python has no way to hand "
-        "over yet.")
+        "refine, bool onlyVisible)': names "
+        "'QList<QPointer<QDeclarativeGeoMapItemBase>>', which has no cute "
+        "class yet.")

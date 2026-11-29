@@ -24,11 +24,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaType, QVariant
+  from . import QQmlAdaptorModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMetaType = WAIT['QMetaType']
+  QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,22 +47,10 @@ class VDMListDelegateDataType(QAbstractDynamicMetaObject):
   -----------
 
   Every function of Qt's VDMListDelegateDataType that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObjectFromType',
-  'createMissingProperties', 'createProperty'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void VDMListDelegateDataType::cleanup(QQmlAdaptorModel &a0) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'int VDMListDelegateDataType::rowCount(const QQmlAdaptorModel
-    &model) const': takes a type Python has no way to hand over yet.
-  - Qt's 'int VDMListDelegateDataType::columnCount(const QQmlAdaptorModel
-    &model) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QVariant VDMListDelegateDataType::value(const QQmlAdaptorModel
-    &model, int index, const QString &role) const': takes a type Python has
-    no way to hand over yet.
+  Python can call so far, 7 names in all: 'cleanup', 'rowCount',
+  'columnCount', 'metaObjectFromType', 'createMissingProperties', 'value',
+  'createProperty'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -153,6 +143,95 @@ class VDMListDelegateDataType(QAbstractDynamicMetaObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQmlAdaptorModel)
+  def rowCount(self, model: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMListDelegateDataType::rowCount(const QQmlAdaptorModel
+    &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmlistdelegatedatatype.html#rowCount
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMListDelegateDataType::rowCount(const QQmlAdaptorModel &model)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK23VDMListDelegateDataType8rowCountERK16QQmlAdaptorModel',
+        self._addressOf(model),
+    )
+
+  @overload(QQmlAdaptorModel)
+  def columnCount(self, model: QQmlAdaptorModel) -> int:
+    """
+    Calls Qt's 'int VDMListDelegateDataType::columnCount(const
+    QQmlAdaptorModel &model) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmlistdelegatedatatype.html#columnCount
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int VDMListDelegateDataType::columnCount(const QQmlAdaptorModel
+    #      &model) const
+    return self.uglySide.call(
+        'ritual_ZNK23VDMListDelegateDataType11columnCountERK16QQmlAdaptorMo'
+        'del',
+        self._addressOf(model),
+    )
+
+  @overload(QQmlAdaptorModel, int, str)
+  def value(
+      self,
+      model: QQmlAdaptorModel,
+      index: int,
+      role: str,
+  ) -> QVariant:
+    """
+    Calls Qt's 'QVariant VDMListDelegateDataType::value(const
+    QQmlAdaptorModel &model, int index, const QString &role) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/vdmlistdelegatedatatype.html#value
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    index : int
+      Passed on as it is.
+
+    role : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant VDMListDelegateDataType::value(const QQmlAdaptorModel &model,
+    #      int index, const QString &role) const
+    address = self.uglySide.call(
+        'ritual_ZNK23VDMListDelegateDataType5valueERK16QQmlAdaptorModeliRK7'
+        'QString',
+        self._addressOf(model), index, role,
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +282,28 @@ class VDMListDelegateDataType(QAbstractDynamicMetaObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QQmlAdaptorModel)
+  def cleanup(self, a0: QQmlAdaptorModel) -> None:
+    """
+    Calls Qt's 'void VDMListDelegateDataType::cleanup(QQmlAdaptorModel &a0)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/vdmlistdelegatedatatype.html#cleanup
+
+    Parameters
+    ----------
+
+    a0 : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void VDMListDelegateDataType::cleanup(QQmlAdaptorModel &a0) const
+    self.uglySide.call(
+        'ritual_ZNK23VDMListDelegateDataType7cleanupER16QQmlAdaptorModel',
+        self._addressOf(a0),
+    )
 
   @overload(QVariant)
   @overload(NoneType)

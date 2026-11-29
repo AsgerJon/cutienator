@@ -12,6 +12,7 @@ QAbstractSpinBoxPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QStyle, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QVariant
   from . import QAbstractSpinBox
@@ -45,13 +46,14 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QAbstractSpinBoxPrivate that has a ritual and that
-  Python can call so far, 20 names in all: 'q_func', 'init', 'reset',
-  'specialValue', 'getZeroVariant', 'setRange', 'bound', 'roundValue',
-  'updateEdit', 'textFromValue', 'valueFromText', 'editorTextChanged',
-  'editorCursorPositionChanged', 'newHoverControl', 'updateHoverControl',
-  'clearCache', 'updateEditFieldGeometry', 'variantCompare', 'variantBound',
-  'calculateAdaptiveDecimalStep'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  Python can call so far, 21 names in all: 'q_func', 'init', 'reset',
+  'stripped', 'specialValue', 'getZeroVariant', 'setRange', 'bound',
+  'roundValue', 'updateEdit', 'textFromValue', 'valueFromText',
+  'editorTextChanged', 'editorCursorPositionChanged', 'newHoverControl',
+  'updateHoverControl', 'clearCache', 'updateEditFieldGeometry',
+  'variantCompare', 'variantBound', 'calculateAdaptiveDecimalStep'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +63,6 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     *QAbstractSpinBoxPrivate::q_func()' takes.
   - Qt's 'QAbstractSpinBoxPrivate::~QAbstractSpinBoxPrivate()': the
     destructor: Python never removes a C++ QAbstractSpinBoxPrivate.
-  - Qt's 'QString QAbstractSpinBoxPrivate::stripped(const QString &text, int
-    *pos) const': takes a number to change where it is.
   - Qt's 'void QAbstractSpinBoxPrivate::setValue(const QVariant &val,
     EmitPolicy ep, bool updateEdit)': names the enum 'EmitPolicy', whose
     class cannot be named here.
@@ -91,9 +91,8 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     is as in C++.
   - Python never removes the C++ QAbstractSpinBoxPrivate.
   - Each name of Qt's QAbstractSpinBoxPrivate that has no cute function yet,
-    '__init__', 'emitSignals', 'interpret', 'setValue', 'stripped',
-    'updateState', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'emitSignals', 'interpret', 'setValue', 'updateState', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,6 +297,36 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def stripped(self, text: str) -> Tuple[str, int]:
+    """
+    Calls Qt's 'QString QAbstractSpinBoxPrivate::stripped(const QString
+    &text, int *pos) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractspinboxprivate.html#stripped
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[str, int]
+      The text Qt gave back. Then what Qt left in 'pos'.
+    """
+    #  QString QAbstractSpinBoxPrivate::stripped(const QString &text, int
+    #      *pos) const
+    pos = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK23QAbstractSpinBoxPrivate8strippedERK7QStringPi',
+        text, ctypes.addressof(pos),
+    )
+    return given, pos.value
 
   def specialValue(self) -> bool:
     """
@@ -642,7 +671,7 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     self.uglySide.call(ritual)
 
   @overload(str)
-  def editorTextChanged(self, a0: str) -> None:
+  def editorTextChanged(self, t: str) -> None:
     """
     Calls Qt's 'void QAbstractSpinBoxPrivate::editorTextChanged(const QString
     &a0)'.
@@ -653,13 +682,13 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : str
+    t : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QAbstractSpinBoxPrivate::editorTextChanged(const QString &a0)
     self.uglySide.call(
         'ritual_ZN23QAbstractSpinBoxPrivate17editorTextChangedERK7QString',
-        a0,
+        t,
     )
 
   @overload(int, int)
@@ -809,17 +838,6 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
         "'void QAbstractSpinBoxPrivate::setValue(const QVariant &val, "
         "EmitPolicy ep, bool updateEdit)': names the enum 'EmitPolicy', "
         "whose class cannot be named here.")
-
-  @staticmethod
-  def stripped(*__, **_) -> Never:
-    """
-    Qt's 'QString QAbstractSpinBoxPrivate::stripped(const QString &text, int
-    *pos) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBoxPrivate.stripped' has no cute function yet. Qt's "
-        "'QString QAbstractSpinBoxPrivate::stripped(const QString &text, "
-        "int *pos) const': takes a number to change where it is.")
 
   @staticmethod
   def updateState(*__, **_) -> Never:

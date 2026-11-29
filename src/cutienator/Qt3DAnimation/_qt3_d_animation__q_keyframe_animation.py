@@ -68,13 +68,13 @@ class QKeyframeAnimation(QAbstractAnimation):
     Qt3DAnimation::QKeyframeAnimation::keyframeList() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
-    QList<Qt3DCore::QTransform *> &keyframes)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QTransform *> &keyframes)': names
+    'QList<Qt3DCore::QTransform *>', which has no cute class yet.
   - Qt's 'void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
-    QList<float> &positions)': takes a type Python has no way to hand over
+    QList<float> &positions)': names 'QList<float>', which has no cute class
     yet.
   - Qt's 'void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
-    QList<float> &positions)': takes a type Python has no way to hand over
+    QList<float> &positions)': names 'QList<float>', which has no cute class
     yet.
   - Qt's 'const QKeyframeAnimationPrivate
     *Qt3DAnimation::QKeyframeAnimation::d_func() const': takes in Python what
@@ -727,15 +727,15 @@ class QKeyframeAnimation(QAbstractAnimation):
   def framePositionsChanged(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
-    QList<float> &positions)': takes a type Python has no way to hand over
+    QList<float> &positions)': names 'QList<float>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QKeyframeAnimation.framePositionsChanged' has no "
         "cute function yet. Qt's 'void "
         "Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const "
-        "QList<float> &positions)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<float> &positions)': names 'QList<float>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def keyframeList(*__, **_) -> Never:
@@ -754,26 +754,26 @@ class QKeyframeAnimation(QAbstractAnimation):
   def setFramePositions(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
-    QList<float> &positions)': takes a type Python has no way to hand over
+    QList<float> &positions)': names 'QList<float>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QKeyframeAnimation.setFramePositions' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::QKeyframeAnimation::setFramePositions(const "
-        "QList<float> &positions)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<float> &positions)': names 'QList<float>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setKeyframes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
-    QList<Qt3DCore::QTransform *> &keyframes)': takes a type Python has no
-    way to hand over yet.
+    QList<Qt3DCore::QTransform *> &keyframes)': names
+    'QList<Qt3DCore::QTransform *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.QKeyframeAnimation.setKeyframes' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::QKeyframeAnimation::setKeyframes(const "
-        "QList<Qt3DCore::QTransform *> &keyframes)': takes a type Python "
-        "has no way to hand over yet.")
+        "QList<Qt3DCore::QTransform *> &keyframes)': names "
+        "'QList<Qt3DCore::QTransform *>', which has no cute class yet.")

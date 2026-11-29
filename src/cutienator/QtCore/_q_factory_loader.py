@@ -332,7 +332,7 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
       self,
       iid: Optional[str],
       suffix: str = '',
-      a2: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+      cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
   ) -> None:
     """
     Notes what was given, for Qt's 'QFactoryLoader::QFactoryLoader(const char
@@ -351,7 +351,7 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call. May be left
       out, as in Qt: it is then ''.
 
-    a2 : Qt.CaseSensitivity
+    cs : Qt.CaseSensitivity
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.CaseSensitivity.CaseSensitive.
     """
@@ -359,7 +359,7 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     #      Qt::CaseSensitivity a2)
     self._noteCreation(QFactoryLoader, lambda: Rituals.call(
         'ritual_ZN14QFactoryLoaderC1EPKcRK7QStringN2Qt15CaseSensitivityE',
-        self._bytesOf(iid), suffix, a2.value,
+        self._bytesOf(iid), suffix, cs.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

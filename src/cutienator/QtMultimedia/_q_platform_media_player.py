@@ -703,7 +703,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
 
   @overload(QPlatformAudioOutput)
   @overload(NoneType)
-  def setAudioOutput(self, a0: Optional[QPlatformAudioOutput]) -> None:
+  def setAudioOutput(self, output: Optional[QPlatformAudioOutput]) -> None:
     """
     Calls Qt's 'void
     QPlatformMediaPlayer::setAudioOutput(QPlatformAudioOutput *a0)'.
@@ -714,7 +714,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformAudioOutput]
+    output : Optional[QPlatformAudioOutput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -726,11 +726,14 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QPlatformMediaPlayer14setAudioOutputEP20QPlatform'
           'AudioOutput')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(output))
 
   @overload(QAudioBufferOutput)
   @overload(NoneType)
-  def setAudioBufferOutput(self, a0: Optional[QAudioBufferOutput]) -> None:
+  def setAudioBufferOutput(
+      self,
+      output: Optional[QAudioBufferOutput],
+  ) -> None:
     """
     Calls Qt's 'void
     QPlatformMediaPlayer::setAudioBufferOutput(QAudioBufferOutput *a0)'.
@@ -741,7 +744,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QAudioBufferOutput]
+    output : Optional[QAudioBufferOutput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -754,11 +757,11 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QPlatformMediaPlayer20setAudioBufferOutputEP18QAu'
           'dioBufferOutput')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(output))
 
   @overload(QVideoSink)
   @overload(NoneType)
-  def setVideoSink(self, a0: Optional[QVideoSink]) -> None:
+  def setVideoSink(self, sink: Optional[QVideoSink]) -> None:
     """
     Calls Qt's 'void QPlatformMediaPlayer::setVideoSink(QVideoSink *a0)'.
 
@@ -768,14 +771,14 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QVideoSink]
+    sink : Optional[QVideoSink]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QPlatformMediaPlayer::setVideoSink(QVideoSink *a0)
     self.uglySide.call(
         'ritual_ZN20QPlatformMediaPlayer12setVideoSinkEP10QVideoSink',
-        self._addressOf(a0),
+        self._addressOf(sink),
     )
 
   @overload(TrackType, int)
@@ -808,7 +811,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
   @overload(QMediaPlayer.Error, str)
   def setInvalidMediaWithError(
       self,
-      a0: QMediaPlayer.Error,
+      err: QMediaPlayer.Error,
       errString: str,
   ) -> None:
     """
@@ -822,7 +825,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMediaPlayer.Error
+    err : QMediaPlayer.Error
       Passed on as its number.
 
     errString : str
@@ -834,7 +837,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QPlatformMediaPlayer24setInvalidMediaWithErrorEN12QMedi'
         'aPlayer5ErrorERK7QString',
-        a0.value, errString,
+        err.value, errString,
     )
 
   @overload(int)
@@ -1258,7 +1261,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QMediaPlayer.Error, str)
-  def error(self, a0: QMediaPlayer.Error, errorString: str) -> None:
+  def error(self, error: QMediaPlayer.Error, errorString: str) -> None:
     """
     Calls Qt's 'void QPlatformMediaPlayer::error(QMediaPlayer::Error a0,
     const QString &errorString)'.
@@ -1268,7 +1271,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QMediaPlayer.Error
+    error : QMediaPlayer.Error
       Passed on as its number.
 
     errorString : str
@@ -1279,7 +1282,7 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QPlatformMediaPlayer5errorEN12QMediaPlayer5ErrorERK7QSt'
         'ring',
-        a0.value, errorString,
+        error.value, errorString,
     )
 
   def resetCurrentLoop(self) -> None:

@@ -91,6 +91,13 @@ class QHorizontalPercentBarSeriesPrivate(QAbstractBarSeriesPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHorizontalPercentBarSeriesPrivate'
 
+  #  What C++ makes a QHorizontalPercentBarSeriesPrivate of, unasked, where a
+  #  QHorizontalPercentBarSeriesPrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QHorizontalPercentBarSeriesPrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QHorizontalPercentBarSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

@@ -74,18 +74,18 @@ class QTreeModel(QAbstractItemModel):
   - Qt's 'QTreeModel::~QTreeModel()': the destructor: Python never removes a
     C++ QTreeModel.
   - Qt's 'bool QTreeModel::itemLessThan(const std::pair<QTreeWidgetItem *,
-    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': names
+    'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.
   - Qt's 'bool QTreeModel::itemGreaterThan(const std::pair<QTreeWidgetItem *,
-    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': names
+    'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.
   - Qt's 'QList<QTreeWidgetItem *>::iterator
     QTreeModel::sortedInsertionIterator(const QList<QTreeWidgetItem
     *>::iterator &begin, const QList<QTreeWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QTreeWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QTreeWidgetItem *item)': names
+    'QList<QTreeWidgetItem *>::iterator', which has no cute class yet.
   - Qt's 'void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
   - Qt's 'void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int
     column, Qt::SortOrder order)': names 'QList<QTreeWidgetItem *>', which
@@ -172,6 +172,12 @@ class QTreeModel(QAbstractItemModel):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QTreeModel::SkipSorting'
+
+    #  What C++ makes a QTreeModel::SkipSorting of, unasked, where a
+    #  QTreeModel::SkipSorting is taken: the one argument of each constructor
+    #  Qt does not declare 'explicit'. A call given one of these where a
+    #  QTreeModel::SkipSorting is taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QTreeModel',)
 
     #  Qt's '~QTreeModel::SkipSorting()'. Naming it makes this a value class:
     #  Python owns every C++ QTreeModel::SkipSorting behind a cute one, and
@@ -1074,7 +1080,7 @@ class QTreeModel(QAbstractItemModel):
     )
 
   @overload(int, int, QModelIndex)
-  def insertRows(self, row: int, count: int, a2: QModelIndex) -> bool:
+  def insertRows(self, row: int, count: int, parent: QModelIndex) -> bool:
     """
     Calls Qt's 'bool QTreeModel::insertRows(int row, int count, const
     QModelIndex &a2)'.
@@ -1090,7 +1096,7 @@ class QTreeModel(QAbstractItemModel):
     count : int
       Passed on as it is.
 
-    a2 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -1098,10 +1104,15 @@ class QTreeModel(QAbstractItemModel):
     ritual = 'ritual_ZN10QTreeModel10insertRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTreeModel10insertRowsEiiRK11QModelIndex'
-    return self.uglySide.call(ritual, row, count, self._valueOf(a2))
+    return self.uglySide.call(ritual, row, count, self._valueOf(parent))
 
   @overload(int, int, QModelIndex)
-  def insertColumns(self, column: int, count: int, a2: QModelIndex) -> bool:
+  def insertColumns(
+      self,
+      column: int,
+      count: int,
+      parent: QModelIndex,
+  ) -> bool:
     """
     Calls Qt's 'bool QTreeModel::insertColumns(int column, int count, const
     QModelIndex &a2)'.
@@ -1117,7 +1128,7 @@ class QTreeModel(QAbstractItemModel):
     count : int
       Passed on as it is.
 
-    a2 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
@@ -1126,7 +1137,7 @@ class QTreeModel(QAbstractItemModel):
     ritual = 'ritual_ZN10QTreeModel13insertColumnsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTreeModel13insertColumnsEiiRK11QModelIndex'
-    return self.uglySide.call(ritual, column, count, self._valueOf(a2))
+    return self.uglySide.call(ritual, column, count, self._valueOf(parent))
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -1305,7 +1316,7 @@ class QTreeModel(QAbstractItemModel):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, ev: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QTreeModel::timerEvent(QTimerEvent *a0)'.
 
@@ -1314,7 +1325,7 @@ class QTreeModel(QAbstractItemModel):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    ev : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1322,7 +1333,7 @@ class QTreeModel(QAbstractItemModel):
     ritual = 'ritual_ZN10QTreeModel10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTreeModel10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   def d_func(self) -> Optional[QTreeModelPrivate]:
     """
@@ -1346,40 +1357,41 @@ class QTreeModel(QAbstractItemModel):
   def emitDataChanged(*__, **_) -> Never:
     """
     Qt's 'void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column,
-    const QList<int> &roles)': takes a type Python has no way to hand over
+    const QList<int> &roles)': names 'QList<int>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QTreeModel.emitDataChanged' has no cute function yet. Qt's 'void "
         "QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column, "
-        "const QList<int> &roles)': takes a type Python has no way to hand "
-        "over yet.")
+        "const QList<int> &roles)': names 'QList<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:
     """
     Qt's 'bool QTreeModel::itemGreaterThan(const std::pair<QTreeWidgetItem *,
-    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': names
+    'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTreeModel.itemGreaterThan' has no cute function yet. Qt's 'bool "
         "QTreeModel::itemGreaterThan(const std::pair<QTreeWidgetItem *, "
         "int> &left, const std::pair<QTreeWidgetItem *, int> &right)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::pair<QTreeWidgetItem *, int>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def itemLessThan(*__, **_) -> Never:
     """
     Qt's 'bool QTreeModel::itemLessThan(const std::pair<QTreeWidgetItem *,
-    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': takes a
-    type Python has no way to hand over yet.
+    int> &left, const std::pair<QTreeWidgetItem *, int> &right)': names
+    'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTreeModel.itemLessThan' has no cute function yet. Qt's 'bool "
         "QTreeModel::itemLessThan(const std::pair<QTreeWidgetItem *, int> "
-        "&left, const std::pair<QTreeWidgetItem *, int> &right)': takes a "
-        "type Python has no way to hand over yet.")
+        "&left, const std::pair<QTreeWidgetItem *, int> &right)': names "
+        "'std::pair<QTreeWidgetItem *, int>', which has no cute class yet.")
 
   @staticmethod
   def sortItems(*__, **_) -> Never:
@@ -1400,13 +1412,13 @@ class QTreeModel(QAbstractItemModel):
     Qt's 'QList<QTreeWidgetItem *>::iterator
     QTreeModel::sortedInsertionIterator(const QList<QTreeWidgetItem
     *>::iterator &begin, const QList<QTreeWidgetItem *>::iterator &end,
-    Qt::SortOrder order, QTreeWidgetItem *item)': takes a type Python has no
-    way to hand over yet.
+    Qt::SortOrder order, QTreeWidgetItem *item)': names
+    'QList<QTreeWidgetItem *>::iterator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTreeModel.sortedInsertionIterator' has no cute function yet. "
         "Qt's 'QList<QTreeWidgetItem *>::iterator "
         "QTreeModel::sortedInsertionIterator(const QList<QTreeWidgetItem "
         "*>::iterator &begin, const QList<QTreeWidgetItem *>::iterator "
-        "&end, Qt::SortOrder order, QTreeWidgetItem *item)': takes a type "
-        "Python has no way to hand over yet.")
+        "&end, Qt::SortOrder order, QTreeWidgetItem *item)': names "
+        "'QList<QTreeWidgetItem *>::iterator', which has no cute class yet.")

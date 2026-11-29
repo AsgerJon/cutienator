@@ -237,7 +237,7 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     )
 
   @overload(int)
-  def setLoops(self, a0: int) -> None:
+  def setLoops(self, loops: int) -> None:
     """
     Calls Qt's 'void QSpatialAudioSoundPrivate::setLoops(int a0)'.
 
@@ -247,14 +247,16 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : int
+    loops : int
       Passed on as it is.
     """
     #  void QSpatialAudioSoundPrivate::setLoops(int a0)
-    self.uglySide.call('ritual_ZN25QSpatialAudioSoundPrivate8setLoopsEi', a0)
+    self.uglySide.call(
+        'ritual_ZN25QSpatialAudioSoundPrivate8setLoopsEi', loops,
+    )
 
   @overload(bool)
-  def setAutoPlay(self, a0: bool) -> None:
+  def setAutoPlay(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QSpatialAudioSoundPrivate::setAutoPlay(bool a0)'.
 
@@ -264,12 +266,12 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QSpatialAudioSoundPrivate::setAutoPlay(bool a0)
     self.uglySide.call(
-        'ritual_ZN25QSpatialAudioSoundPrivate11setAutoPlayEb', a0,
+        'ritual_ZN25QSpatialAudioSoundPrivate11setAutoPlayEb', enabled,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

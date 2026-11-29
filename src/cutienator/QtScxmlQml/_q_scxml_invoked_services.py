@@ -190,6 +190,12 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
           'ritual_cast_QScxmlInvokedServices_QQmlParserStatus',
   }
 
+  #  What C++ makes a QScxmlInvokedServices of, unasked, where a
+  #  QScxmlInvokedServices is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QScxmlInvokedServices is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

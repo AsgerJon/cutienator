@@ -55,7 +55,7 @@ class QQuickAttachedPropertyPropagator(QObject):
   a ritual and that Python can call so far, 8 names in all: 'metaObject',
   'tr', 'attachedParent', 'attachedObject', 'fallbackAttachedObject',
   'initialize', 'attachedParentChange', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,6 @@ class QQuickAttachedPropertyPropagator(QObject):
   - Qt's 'QList<QQuickAttachedPropertyPropagator *>
     QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QtPrivate::QQuickAttachedPropertyPropagator::
-    QQuickAttachedPropertyPropagator(QQuickAttachedPropertyPropagatorPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QDebug operator<<(QDebug debug, const
     QQuickAttachedPropertyPropagator *propagator)': an operator between other
     classes, written inside this one.
@@ -393,6 +390,47 @@ class QQuickAttachedPropertyPropagator(QObject):
             'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagatorC1EP7QObj'
             'ect',
             self._addressOf(parent, 'QObject'),
+        ))
+
+  @overload(
+      WAIT['QtPrivate.QQuickAttachedPropertyPropagatorPrivate'], QObject,
+  )
+  @overload(
+      WAIT['QtPrivate.QQuickAttachedPropertyPropagatorPrivate'], NoneType,
+  )
+  def __init__(
+      self,
+      dd: QtPrivate.QQuickAttachedPropertyPropagatorPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QQuickAttachedPropertyPropagator::
+    QQuickAttachedPropertyPropagator(QQuickAttachedPropertyPropagatorPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qquickattachedpropertypropagator.html
+
+    Parameters
+    ----------
+
+    dd : QtPrivate.QQuickAttachedPropertyPropagatorPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QtPrivate::QQuickAttachedPropertyPropagator::
+    #      QQuickAttachedPropertyPropagator(
+    #      QQuickAttachedPropertyPropagatorPrivate &dd, QObject *parent)
+    self._noteCreation(
+        QQuickAttachedPropertyPropagator, lambda: Rituals.call(
+            'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagatorC1ERNS_39'
+            'QQuickAttachedPropertyPropagatorPrivateEP7QObject',
+            self._addressOf(dd), self._addressOf(parent, 'QObject'),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

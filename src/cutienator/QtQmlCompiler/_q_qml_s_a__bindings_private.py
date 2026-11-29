@@ -65,8 +65,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     way to take yet.
   - Qt's 'QQmlSA::Binding::Bindings
     QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
-    QQmlJSMetaPropertyBinding> &a0)': takes a type Python has no way to hand
-    over yet.
+    QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString,
+    QQmlJSMetaPropertyBinding>', which has no cute class yet.
   - Qt's 'QQmlSA::Binding::Bindings
     QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QString,
     QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
@@ -137,7 +137,7 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlSA.Binding.Bindings)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.Binding.Bindings]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.Binding.Bindings]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::BindingsPrivate::BindingsPrivate(QQmlSA::Binding::Bindings
@@ -149,7 +149,7 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Binding.Bindings]
+    iface : Optional[QQmlSA.Binding.Bindings]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -157,15 +157,15 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     #      *a0)
     self._noteCreation(BindingsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(QQmlSA.Binding.Bindings, THIS)
   @overload(NoneType, THIS)
   def __init__(
       self,
-      a0: Optional[QQmlSA.Binding.Bindings],
-      a1: BindingsPrivate,
+      iface: Optional[QQmlSA.Binding.Bindings],
+      other: BindingsPrivate,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -178,11 +178,11 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Binding.Bindings]
+    iface : Optional[QQmlSA.Binding.Bindings]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : BindingsPrivate
+    other : BindingsPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::BindingsPrivate, which
       stays Python's own.
     """
@@ -190,7 +190,7 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     #      *a0, const BindingsPrivate &a1)
     self._noteCreation(BindingsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,8 +264,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     """
     - Qt's 'QQmlSA::Binding::Bindings
       QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
-      QQmlJSMetaPropertyBinding> &a0)': takes a type Python has no way to
-      hand over yet.
+      QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString,
+      QQmlJSMetaPropertyBinding>', which has no cute class yet.
     - Qt's 'QQmlSA::Binding::Bindings
       QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QString,
       QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
@@ -276,8 +276,9 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
         "'QQmlSA.BindingsPrivate.createBindings' has no cute function yet. "
         "Qt's 'QQmlSA::Binding::Bindings "
         "QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding> &a0)': takes a type Python has no way "
-        "to hand over yet. Qt's 'QQmlSA::Binding::Bindings "
+        "QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString, "
+        "QQmlJSMetaPropertyBinding>', which has no cute class yet. Qt's "
+        "'QQmlSA::Binding::Bindings "
         "QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QStrin"
         "g, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, "
         "QQmlJSMetaPropertyBinding>::const_iterator> a0)': takes a type "

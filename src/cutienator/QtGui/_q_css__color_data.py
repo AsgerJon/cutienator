@@ -76,6 +76,12 @@ class ColorData(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCss::ColorData'
 
+  #  What C++ makes a QCss::ColorData of, unasked, where a QCss::ColorData is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCss::ColorData is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QColor', 'QPalette.ColorRole',)
+
   #  Qt's '~QCss::ColorData()'. Naming it makes this a value class: Python
   #  owns every C++ QCss::ColorData behind a cute one, and removes it by this
   #  ritual.

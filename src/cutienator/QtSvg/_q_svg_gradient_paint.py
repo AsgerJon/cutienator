@@ -22,13 +22,16 @@ from . import QSvgPaintServer
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtGui import QGradient, QTransform
-  from . import QSvgDocument
+  from ..QtGui import QBrush, QGradient, QPainter, QTransform
+  from . import QSvgDocument, QSvgExtraStates, QSvgNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
   QSvgDocument = WAIT['QSvgDocument']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
   QTransform = WAIT['QTransform']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,20 +51,18 @@ class QSvgGradientPaint(QSvgPaintServer):
   -----------
 
   Every function of Qt's QSvgGradientPaint that has a ritual and that Python
-  can call so far, 9 names in all: 'type', 'setStopLink', 'stopLink',
+  can call so far, 10 names in all: 'type', 'setStopLink', 'stopLink',
   'setTransform', 'qtransform', 'qgradient', 'gradientStopsSet',
-  'setGradientStopsSet', 'resolveStops'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setGradientStopsSet', 'brush', 'resolveStops'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgGradientPaint::~QSvgGradientPaint()': the destructor: Python
     never removes a C++ QSvgGradientPaint.
-  - Qt's 'QBrush QSvgGradientPaint::brush(QPainter *a0, const QSvgNode *a1,
-    QSvgExtraStates &a2)': takes a type Python has no way to hand over yet.
   - Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString>
-    &visited)': takes a type Python has no way to hand over yet.
+    &visited)': names 'QSet<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -315,6 +316,53 @@ class QSvgGradientPaint(QSvgPaintServer):
     from ..QtGui import QGradient
     return QGradient._cuteAt(address)
 
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def brush(
+      self,
+      a0: Optional[QPainter],
+      a1: Optional[QSvgNode],
+      a2: QSvgExtraStates,
+  ) -> QBrush:
+    """
+    Calls Qt's 'QBrush QSvgGradientPaint::brush(QPainter *a0, const QSvgNode
+    *a1, QSvgExtraStates &a2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvggradientpaint.html#brush
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a2 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QBrush
+      A new cute QBrush around the copy Qt gave back. Python owns it.
+    """
+    #  QBrush QSvgGradientPaint::brush(QPainter *a0, const QSvgNode *a1,
+    #      QSvgExtraStates &a2)
+    address = self.uglySide.call(
+        'ritual_ZN17QSvgGradientPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExt'
+        'raStates',
+        self._addressOf(a0), self._addressOf(a1), self._addressOf(a2),
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteOwning(address)
+
   def resolveStops(self) -> None:
     """
     Calls Qt's 'void QSvgGradientPaint::resolveStops()'.
@@ -329,9 +377,9 @@ class QSvgGradientPaint(QSvgPaintServer):
   def resolveStops_helper(*__, **_) -> Never:
     """
     Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString>
-    &visited)': takes a type Python has no way to hand over yet.
+    &visited)': names 'QSet<QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgGradientPaint.resolveStops_helper' has no cute function yet. "
         "Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString> "
-        "&visited)': takes a type Python has no way to hand over yet.")
+        "&visited)': names 'QSet<QString>', which has no cute class yet.")

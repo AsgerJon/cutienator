@@ -16,21 +16,22 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtPositioning import QGeoCoordinate
-  from . import QGeoManeuver
+  from . import QGeoManeuver, QGeoRouteSegment
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QGeoManeuver = WAIT['QGeoManeuver']
+  QGeoRouteSegment = WAIT['QGeoRouteSegment']
 
 
 class QGeoRouteSegmentPrivate(QSharedData):
@@ -49,7 +50,7 @@ class QGeoRouteSegmentPrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoRouteSegmentPrivate that has a ritual and that
-  Python can call so far, 12 names in all: 'valid', 'setValid',
+  Python can call so far, 13 names in all: 'get', 'valid', 'setValid',
   'isLegLastSegment', 'setLegLastSegment', 'travelTime', 'setTravelTime',
   'distance', 'setDistance', 'path', 'setPath', 'maneuver', 'setManeuver'. It
   can be made from Python, in 1 way; see '__init__'.
@@ -57,15 +58,13 @@ class QGeoRouteSegmentPrivate(QSharedData):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGeoRouteSegmentPrivate
-    *QGeoRouteSegmentPrivate::get(QGeoRouteSegment &segment)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate>
     QGeoRouteSegmentPrivate::nextRouteSegment() const': gives a type Python
     has no way to take yet.
   - Qt's 'void QGeoRouteSegmentPrivate::setNextRouteSegment(const
-    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &next)': takes a
-    type Python has no way to hand over yet.
+    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &next)': names
+    'QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate>', which has no
+    cute class yet.
   - Qt's 'QGeoRouteSegmentPrivate::~QGeoRouteSegmentPrivate()': the
     destructor: Python removes its C++ QGeoRouteSegmentPrivate by it, and has
     no other use for it.
@@ -91,13 +90,44 @@ class QGeoRouteSegmentPrivate(QSharedData):
   - A function giving a QGeoRouteSegmentPrivate back gives a copy the ritual
     made for Python, in a new cute QGeoRouteSegmentPrivate.
   - Each name of Qt's QGeoRouteSegmentPrivate that has no cute function yet,
-    'get', 'nextRouteSegment', 'setNextRouteSegment', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'nextRouteSegment', 'setNextRouteSegment', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QGeoRouteSegment)
+  def get(segment: QGeoRouteSegment) -> Optional[QGeoRouteSegmentPrivate]:
+    """
+    Calls Qt's 'QGeoRouteSegmentPrivate
+    *QGeoRouteSegmentPrivate::get(QGeoRouteSegment &segment)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoroutesegmentprivate.html#get
+
+    Parameters
+    ----------
+
+    segment : QGeoRouteSegment
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QGeoRouteSegmentPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QGeoRouteSegmentPrivate *QGeoRouteSegmentPrivate::get(QGeoRouteSegment
+    #      &segment)
+    address = Rituals.call(
+        'ritual_ZN23QGeoRouteSegmentPrivate3getER16QGeoRouteSegment',
+        CuteMixin._addressOf(segment),
+    )
+    return QGeoRouteSegmentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,19 +416,6 @@ class QGeoRouteSegmentPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    Qt's 'QGeoRouteSegmentPrivate
-    *QGeoRouteSegmentPrivate::get(QGeoRouteSegment &segment)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteSegmentPrivate.get' has no cute function yet. Qt's "
-        "'QGeoRouteSegmentPrivate "
-        "*QGeoRouteSegmentPrivate::get(QGeoRouteSegment &segment)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def nextRouteSegment(*__, **_) -> Never:
     """
     Qt's 'QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate>
@@ -415,11 +432,13 @@ class QGeoRouteSegmentPrivate(QSharedData):
   def setNextRouteSegment(*__, **_) -> Never:
     """
     Qt's 'void QGeoRouteSegmentPrivate::setNextRouteSegment(const
-    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &next)': takes a
-    type Python has no way to hand over yet.
+    QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &next)': names
+    'QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QGeoRouteSegmentPrivate.setNextRouteSegment' has no cute function "
         "yet. Qt's 'void QGeoRouteSegmentPrivate::setNextRouteSegment(const "
         "QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> &next)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate>', "
+        "which has no cute class yet.")

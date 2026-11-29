@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
 
 class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
@@ -28,21 +28,15 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QXmlNamespaceSupport that has a ritual and that
-  Python can call so far, 7 names in all: 'setPrefix', 'prefix', 'uri',
-  'prefixes', 'pushContext', 'popContext', 'reset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'setPrefix', 'prefix', 'uri',
+  'splitName', 'processName', 'prefixes', 'pushContext', 'popContext',
+  'reset'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlNamespaceSupport::~QXmlNamespaceSupport()': the destructor:
     Python never removes a C++ QXmlNamespaceSupport.
-  - Qt's 'void QXmlNamespaceSupport::splitName(const QString &a0, QString
-    &a1, QString &a2) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QXmlNamespaceSupport::processName(const QString &a0, bool a1,
-    QString &a2, QString &a3) const': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -60,9 +54,6 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlNamespaceSupport.
-  - Each name of Qt's QXmlNamespaceSupport that has no cute function yet,
-    'processName', 'splitName', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,7 +81,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def prefix(self, a0: str) -> str:
+  def prefix(self, uri: str) -> str:
     """
     Calls Qt's 'QString QXmlNamespaceSupport::prefix(const QString &a0)
     const'.
@@ -100,7 +91,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    uri : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -111,11 +102,11 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QString QXmlNamespaceSupport::prefix(const QString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK20QXmlNamespaceSupport6prefixERK7QString', a0,
+        'ritual_ZNK20QXmlNamespaceSupport6prefixERK7QString', uri,
     )
 
   @overload(str)
-  def uri(self, a0: str) -> str:
+  def uri(self, prefix: str) -> str:
     """
     Calls Qt's 'QString QXmlNamespaceSupport::uri(const QString &a0) const'.
 
@@ -124,7 +115,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    prefix : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -135,7 +126,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QString QXmlNamespaceSupport::uri(const QString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK20QXmlNamespaceSupport3uriERK7QString', a0,
+        'ritual_ZNK20QXmlNamespaceSupport3uriERK7QString', prefix,
     )
 
   @overload()
@@ -158,7 +149,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     return QStringList._cuteOwning(address)
 
   @overload(str)
-  def prefixes(self, a0: str) -> QStringList:
+  def prefixes(self, uri: str) -> QStringList:
     """
     Calls Qt's 'QStringList QXmlNamespaceSupport::prefixes(const QString &a0)
     const'.
@@ -168,7 +159,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    uri : str
       Passed on as it is: a QString is made of it for the call.
 
     Returns
@@ -179,7 +170,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QXmlNamespaceSupport::prefixes(const QString &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK20QXmlNamespaceSupport8prefixesERK7QString', a0,
+        'ritual_ZNK20QXmlNamespaceSupport8prefixesERK7QString', uri,
     )
     return QStringList._cuteOwning(address)
 
@@ -188,7 +179,7 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, str)
-  def setPrefix(self, a0: str, a1: str) -> None:
+  def setPrefix(self, pre: str, uri: str) -> None:
     """
     Calls Qt's 'void QXmlNamespaceSupport::setPrefix(const QString &a0, const
     QString &a1)'.
@@ -199,16 +190,16 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    pre : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : str
+    uri : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QXmlNamespaceSupport::setPrefix(const QString &a0, const QString
     #      &a1)
     self.uglySide.call(
-        'ritual_ZN20QXmlNamespaceSupport9setPrefixERK7QStringS2_', a0, a1,
+        'ritual_ZN20QXmlNamespaceSupport9setPrefixERK7QStringS2_', pre, uri,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +249,98 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str, str, str)
+  def splitName(
+      self,
+      qname: str,
+      prefix: str,
+      localname: str,
+  ) -> Tuple[str, str]:
+    """
+    Calls Qt's 'void QXmlNamespaceSupport::splitName(const QString &a0,
+    QString &a1, QString &a2) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlnamespacesupport.html#splitName
+
+    Parameters
+    ----------
+
+    qname : str
+      Passed on as it is: a QString is made of it for the call.
+
+    prefix : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    localname : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      What Qt left in 'prefix' and 'localname', in that order.
+    """
+    #  void QXmlNamespaceSupport::splitName(const QString &a0, QString &a1,
+    #      QString &a2) const
+    prefix = Rituals.holdText(prefix)
+    localname = Rituals.holdText(localname)
+    self.uglySide.call(
+        'ritual_ZNK20QXmlNamespaceSupport9splitNameERK7QStringRS0_S3_',
+        qname, prefix, localname,
+    )
+    return Rituals.releaseText(prefix), Rituals.releaseText(localname)
+
+  @overload(str, bool, str, str)
+  def processName(
+      self,
+      qname: str,
+      isAttribute: bool,
+      nsuri: str,
+      localname: str,
+  ) -> Tuple[str, str]:
+    """
+    Calls Qt's 'void QXmlNamespaceSupport::processName(const QString &a0,
+    bool a1, QString &a2, QString &a3) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlnamespacesupport.html#processName
+
+    Parameters
+    ----------
+
+    qname : str
+      Passed on as it is: a QString is made of it for the call.
+
+    isAttribute : bool
+      Passed on as it is.
+
+    nsuri : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    localname : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    Tuple[str, str]
+      What Qt left in 'nsuri' and 'localname', in that order.
+    """
+    #  void QXmlNamespaceSupport::processName(const QString &a0, bool a1,
+    #      QString &a2, QString &a3) const
+    nsuri = Rituals.holdText(nsuri)
+    localname = Rituals.holdText(localname)
+    self.uglySide.call(
+        'ritual_ZNK20QXmlNamespaceSupport11processNameERK7QStringbRS0_S3_',
+        qname, isAttribute, nsuri, localname,
+    )
+    return Rituals.releaseText(nsuri), Rituals.releaseText(localname)
+
   def pushContext(self) -> None:
     """
     Calls Qt's 'void QXmlNamespaceSupport::pushContext()'.
@@ -286,29 +369,3 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     """
     #  void QXmlNamespaceSupport::reset()
     self.uglySide.call('ritual_ZN20QXmlNamespaceSupport5resetEv')
-
-  @staticmethod
-  def processName(*__, **_) -> Never:
-    """
-    Qt's 'void QXmlNamespaceSupport::processName(const QString &a0, bool a1,
-    QString &a2, QString &a3) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QXmlNamespaceSupport.processName' has no cute function yet. Qt's "
-        "'void QXmlNamespaceSupport::processName(const QString &a0, bool "
-        "a1, QString &a2, QString &a3) const': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def splitName(*__, **_) -> Never:
-    """
-    Qt's 'void QXmlNamespaceSupport::splitName(const QString &a0, QString
-    &a1, QString &a2) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QXmlNamespaceSupport.splitName' has no cute function yet. Qt's "
-        "'void QXmlNamespaceSupport::splitName(const QString &a0, QString "
-        "&a1, QString &a2) const': takes a type Python has no way to hand "
-        "over yet.")

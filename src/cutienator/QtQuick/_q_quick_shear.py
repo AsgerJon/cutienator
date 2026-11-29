@@ -144,6 +144,12 @@ class QQuickShear(QQuickTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShear'
 
+  #  What C++ makes a QQuickShear of, unasked, where a QQuickShear is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickShear is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -252,7 +258,7 @@ class QQuickShear(QQuickTransform):
     )
 
   @overload(float)
-  def setXFactor(self, a0: float) -> None:
+  def setXFactor(self, xFactor: float) -> None:
     """
     Calls Qt's 'void QQuickShear::setXFactor(qreal a0)'.
 
@@ -261,14 +267,14 @@ class QQuickShear(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    xFactor : float
       Passed on as it is.
     """
     #  void QQuickShear::setXFactor(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickShear10setXFactorEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickShear10setXFactorEd', xFactor)
 
   @overload(float)
-  def setYFactor(self, a0: float) -> None:
+  def setYFactor(self, yFactor: float) -> None:
     """
     Calls Qt's 'void QQuickShear::setYFactor(qreal a0)'.
 
@@ -277,14 +283,14 @@ class QQuickShear(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    yFactor : float
       Passed on as it is.
     """
     #  void QQuickShear::setYFactor(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickShear10setYFactorEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickShear10setYFactorEd', yFactor)
 
   @overload(float)
-  def setXAngle(self, a0: float) -> None:
+  def setXAngle(self, xAngle: float) -> None:
     """
     Calls Qt's 'void QQuickShear::setXAngle(qreal a0)'.
 
@@ -293,14 +299,14 @@ class QQuickShear(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    xAngle : float
       Passed on as it is.
     """
     #  void QQuickShear::setXAngle(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickShear9setXAngleEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickShear9setXAngleEd', xAngle)
 
   @overload(float)
-  def setYAngle(self, a0: float) -> None:
+  def setYAngle(self, yAngle: float) -> None:
     """
     Calls Qt's 'void QQuickShear::setYAngle(qreal a0)'.
 
@@ -309,11 +315,11 @@ class QQuickShear(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    yAngle : float
       Passed on as it is.
     """
     #  void QQuickShear::setYAngle(qreal a0)
-    self.uglySide.call('ritual_ZN11QQuickShear9setYAngleEd', a0)
+    self.uglySide.call('ritual_ZN11QQuickShear9setYAngleEd', yAngle)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

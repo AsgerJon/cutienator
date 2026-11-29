@@ -8,6 +8,7 @@ QPlatformFontDatabase binding of the Qt C++
 #  here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import QStringList
 from . import QFont, QFontDatabasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QFontEngine, QFontEngineMulti, QSupportedWritingSystems
@@ -47,16 +48,16 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformFontDatabase that has a ritual and that
-  Python can call so far, 20 names in all: 'populateFontDatabase',
+  Python can call so far, 21 names in all: 'populateFontDatabase',
   'populateFamilyAliases', 'populateFamily', 'invalidate',
   'fallbacksForFamily', 'addApplicationFont', 'fontEngine',
   'fontEngineMulti', 'fontDir', 'defaultFont', 'isPrivateFontFamily',
   'resolveFontFamilyAlias', 'fontsAlwaysScalable',
   'supportsVariableApplicationFonts', 'supportsColrv0Fonts',
-  'writingSystemsFromOS2Table', 'registerFontFamily',
-  'registerAliasToFontFamily', 'repopulateFontDatabase', 'isFamilyPopulated'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'writingSystemsFromTrueTypeBits', 'writingSystemsFromOS2Table',
+  'registerFontFamily', 'registerAliasToFontFamily',
+  'repopulateFontDatabase', 'isFamilyPopulated'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +71,6 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     'void', which has no cute class yet.
   - Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QSupportedWritingSystems
-    QPlatformFontDatabase::writingSystemsFromTrueTypeBits(quint32
-    *unicodeRange, quint32 *codePageRange)': takes a number to change where
-    it is.
   - Qt's 'void QPlatformFontDatabase::registerFont(const QString &familyname,
     const QString &stylename, const QString &foundryname, QFont::Weight
     weight, QFont::Style style, QFont::Stretch stretch, bool antialiased,
@@ -94,14 +91,46 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlatformFontDatabase back gives a copy the ritual
     made for Python, in a new cute QPlatformFontDatabase.
   - Each name of Qt's QPlatformFontDatabase that has no cute function yet,
-    'registerFont', 'releaseHandle', 'standardSizes',
-    'writingSystemsFromTrueTypeBits', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerFont', 'releaseHandle', 'standardSizes', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def writingSystemsFromTrueTypeBits(
+  ) -> Tuple[QSupportedWritingSystems, int, int]:
+    """
+    Calls Qt's 'QSupportedWritingSystems
+    QPlatformFontDatabase::writingSystemsFromTrueTypeBits(quint32
+    *unicodeRange, quint32 *codePageRange)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html
+
+    Returns
+    -------
+
+    Tuple[QSupportedWritingSystems, int, int]
+      A new cute QSupportedWritingSystems around the copy Qt gave back.
+      Python owns it. Then what Qt left in 'unicodeRange' and
+      'codePageRange'.
+    """
+    #  QSupportedWritingSystems
+    #      QPlatformFontDatabase::writingSystemsFromTrueTypeBits(quint32
+    #      *unicodeRange, quint32 *codePageRange)
+    unicodeRange = ctypes.c_uint()
+    codePageRange = ctypes.c_uint()
+    address = Rituals.call(
+        'ritual_ZN21QPlatformFontDatabase30writingSystemsFromTrueTypeBitsEP'
+        'jS0_',
+        ctypes.addressof(unicodeRange), ctypes.addressof(codePageRange),
+    )
+    from . import QSupportedWritingSystems
+    given = QSupportedWritingSystems._cuteOwning(address)
+    return given, unicodeRange.value, codePageRange.value
 
   @staticmethod
   @overload(str, int)
@@ -855,18 +884,3 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
         "'QPlatformFontDatabase.standardSizes' has no cute function yet. "
         "Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def writingSystemsFromTrueTypeBits(*__, **_) -> Never:
-    """
-    Qt's 'QSupportedWritingSystems
-    QPlatformFontDatabase::writingSystemsFromTrueTypeBits(quint32
-    *unicodeRange, quint32 *codePageRange)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDatabase.writingSystemsFromTrueTypeBits' has no cute "
-        "function yet. Qt's 'QSupportedWritingSystems "
-        "QPlatformFontDatabase::writingSystemsFromTrueTypeBits(quint32 "
-        "*unicodeRange, quint32 *codePageRange)': takes a number to change "
-        "where it is.")

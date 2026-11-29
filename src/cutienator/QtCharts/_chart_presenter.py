@@ -23,7 +23,7 @@ from ..QtCore import QList, QObject
 from . import QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QLocale, QMetaObject, QPointF, QRectF
   from ..QtGui import QBrush, QFont, QPen
@@ -63,7 +63,7 @@ class ChartPresenter(QObject):
   -----------
 
   Every function of Qt's ChartPresenter that has a ritual and that Python can
-  call so far, 67 names in all: 'metaObject', 'tr', 'isFixedGeometry',
+  call so far, 68 names in all: 'metaObject', 'tr', 'isFixedGeometry',
   'setFixedGeometry', 'setGeometry', 'geometry', 'updateGeometry',
   'rootItem', 'backgroundElement', 'plotAreaElement', 'titleElement',
   'axisItems', 'chartItems', 'legend', 'setBackgroundBrush',
@@ -80,11 +80,11 @@ class ChartPresenter(QObject):
   'setAnimationDuration', 'animationDuration', 'setAnimationEasingCurve',
   'animationEasingCurve', 'startAnimation', 'setState', 'state',
   'statePoint', 'layout', 'chartType', 'chart', 'textBoundingRect',
-  'textMargin', 'numberToString', 'updateGLWidget', 'glSetUseWidget',
-  'createBackgroundItem', 'createPlotAreaBackgroundItem', 'createTitleItem',
-  'handleSeriesAdded', 'handleSeriesRemoved', 'handleAxisAdded',
-  'handleAxisRemoved', 'plotAreaChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  'truncatedText', 'textMargin', 'numberToString', 'updateGLWidget',
+  'glSetUseWidget', 'createBackgroundItem', 'createPlotAreaBackgroundItem',
+  'createTitleItem', 'handleSeriesAdded', 'handleSeriesRemoved',
+  'handleAxisAdded', 'handleAxisRemoved', 'plotAreaChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,9 +95,6 @@ class ChartPresenter(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'ChartPresenter::~ChartPresenter()': the destructor: Python never
     removes a C++ ChartPresenter.
-  - Qt's 'QString ChartPresenter::truncatedText(const QFont &font, const
-    QString &text, qreal angle, qreal maxWidth, qreal maxHeight, QRectF
-    &boundingRect)': takes a type Python has no way to hand over yet.
   - Qt's 'QString ChartPresenter::numberToString(double value, char f, int
     prec)': takes a single letter as C has it.
 
@@ -120,9 +117,6 @@ class ChartPresenter(QObject):
   - Qt tells when it has removed the C++ ChartPresenter. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ChartPresenter that has no cute function yet,
-    'truncatedText', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside ChartPresenter, each a class in here as in
@@ -247,6 +241,61 @@ class ChartPresenter(QObject):
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
+
+  @staticmethod
+  @overload(QFont, str, float, float, float, QRectF)
+  def truncatedText(
+      font: QFont,
+      text: str,
+      angle: float,
+      maxWidth: float,
+      maxHeight: float,
+      boundingRect: QRectF,
+  ) -> str:
+    """
+    Calls Qt's 'QString ChartPresenter::truncatedText(const QFont &font,
+    const QString &text, qreal angle, qreal maxWidth, qreal maxHeight, QRectF
+    &boundingRect)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartpresenter.html#truncatedText
+
+    Parameters
+    ----------
+
+    font : QFont
+      Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    angle : float
+      Passed on as it is.
+
+    maxWidth : float
+      Passed on as it is.
+
+    maxHeight : float
+      Passed on as it is.
+
+    boundingRect : QRectF
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString ChartPresenter::truncatedText(const QFont &font, const QString
+    #      &text, qreal angle, qreal maxWidth, qreal maxHeight, QRectF
+    #      &boundingRect)
+    return Rituals.call(
+        'ritual_ZN14ChartPresenter13truncatedTextERK5QFontRK7QStringdddR6QR'
+        'ectF',
+        CuteMixin._valueOf(font), text, angle, maxWidth, maxHeight,
+        CuteMixin._addressOf(boundingRect),
+    )
 
   @staticmethod
   def textMargin() -> float:
@@ -1511,17 +1560,3 @@ class ChartPresenter(QObject):
         'ritual_ZN14ChartPresenter15plotAreaChangedERK6QRectF',
         self._valueOf(plotArea),
     )
-
-  @staticmethod
-  def truncatedText(*__, **_) -> Never:
-    """
-    Qt's 'QString ChartPresenter::truncatedText(const QFont &font, const
-    QString &text, qreal angle, qreal maxWidth, qreal maxHeight, QRectF
-    &boundingRect)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'ChartPresenter.truncatedText' has no cute function yet. Qt's "
-        "'QString ChartPresenter::truncatedText(const QFont &font, const "
-        "QString &text, qreal angle, qreal maxWidth, qreal maxHeight, "
-        "QRectF &boundingRect)': takes a type Python has no way to hand "
-        "over yet.")

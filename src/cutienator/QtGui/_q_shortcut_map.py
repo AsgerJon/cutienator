@@ -68,10 +68,10 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<const QShortcutEntry *> QShortcutMap::matches() const': gives
     a type Python has no way to take yet.
   - Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
-    QList<QKeySequence> &ksl, int ignoredModifiers)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': takes
-    a type Python has no way to hand over yet.
+    QList<QKeySequence> &ksl, int ignoredModifiers)': names
+    'QList<QKeySequence>', which has no cute class yet.
+  - Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names
+    'QList<QKeySequence>', which has no cute class yet.
 
   What to expect
   --------------
@@ -523,26 +523,26 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def clearSequence(*__, **_) -> Never:
     """
-    Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': takes
-    a type Python has no way to hand over yet.
+    Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names
+    'QList<QKeySequence>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QShortcutMap.clearSequence' has no cute function yet. Qt's 'void "
-        "QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': takes a "
-        "type Python has no way to hand over yet.")
+        "QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names "
+        "'QList<QKeySequence>', which has no cute class yet.")
 
   @staticmethod
   def createNewSequences(*__, **_) -> Never:
     """
     Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
-    QList<QKeySequence> &ksl, int ignoredModifiers)': takes a type Python has
-    no way to hand over yet.
+    QList<QKeySequence> &ksl, int ignoredModifiers)': names
+    'QList<QKeySequence>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QShortcutMap.createNewSequences' has no cute function yet. Qt's "
         "'void QShortcutMap::createNewSequences(QKeyEvent *e, "
-        "QList<QKeySequence> &ksl, int ignoredModifiers)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QKeySequence> &ksl, int ignoredModifiers)': names "
+        "'QList<QKeySequence>', which has no cute class yet.")
 
   @staticmethod
   def d_func(*__, **_) -> Never:

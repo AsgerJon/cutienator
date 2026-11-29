@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QScatter3DSeries = WAIT['QtGraphs:QScatter3DSeries']
   QScatterDataItem = WAIT['QtGraphs:QScatterDataItem']
+  QScatterDataProxyPrivate = WAIT['QtGraphs:QScatterDataProxyPrivate']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,7 +53,7 @@ class QScatterDataProxy(QAbstractDataProxy):
   'setItem', 'setItems', 'addItem', 'addItems', 'insertItem', 'insertItems',
   'removeItems', 'arrayReset', 'scaleArrayReset', 'itemsAdded',
   'itemsChanged', 'itemsRemoved', 'itemsInserted', 'itemCountChanged',
-  'seriesChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'seriesChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +69,6 @@ class QScatterDataProxy(QAbstractDataProxy):
     own inner workings.
   - Qt's 'QScatterDataProxy::~QScatterDataProxy()': the destructor: Python
     never removes a C++ QScatterDataProxy.
-  - Qt's 'QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -359,6 +358,41 @@ class QScatterDataProxy(QAbstractDataProxy):
     self._noteCreation(QScatterDataProxy, lambda: Rituals.call(
         'ritual_ZN17QScatterDataProxyC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QScatterDataProxyPrivate)
+  @overload(QScatterDataProxyPrivate, QObject)
+  @overload(QScatterDataProxyPrivate, NoneType)
+  def __init__(
+      self,
+      d: QScatterDataProxyPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatterdataproxy.html#QScatterDataProxy
+
+    Parameters
+    ----------
+
+    d : QScatterDataProxyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScatterDataProxy::QScatterDataProxy(QScatterDataProxyPrivate &d,
+    #      QObject *parent)
+    self._noteCreation(QScatterDataProxy, lambda: Rituals.call(
+        'ritual_ZN17QScatterDataProxyC1ER24QScatterDataProxyPrivateP7QObjec'
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

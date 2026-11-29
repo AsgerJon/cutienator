@@ -100,6 +100,12 @@ class Element(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtCbor::Element'
 
+  #  What C++ makes a QtCbor::Element of, unasked, where a QtCbor::Element is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QtCbor::Element is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QtCbor::Element()'. Naming it makes this a value class: Python
   #  owns every C++ QtCbor::Element behind a cute one, and removes it by this
   #  ritual.

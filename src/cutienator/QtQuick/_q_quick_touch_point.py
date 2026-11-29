@@ -149,6 +149,12 @@ class QQuickTouchPoint(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTouchPoint'
 
+  #  What C++ makes a QQuickTouchPoint of, unasked, where a QQuickTouchPoint
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTouchPoint is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('bool',)
+
   #  Fallback Variables
 
   #  Private Variables

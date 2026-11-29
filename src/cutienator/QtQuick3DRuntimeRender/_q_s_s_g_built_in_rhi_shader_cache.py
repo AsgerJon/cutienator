@@ -14,13 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSSGRenderLayer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QSSGShaderCache
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGShaderCache = WAIT['QSSGShaderCache']
 
 
 class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
@@ -36,16 +45,12 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBuiltInRhiShaderCache that has a ritual and that
-  Python can call so far, 1 name in all: 'releaseCachedResources'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 1 name in all: 'releaseCachedResources'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(QSSGShaderCache
-    &shaderCache)': takes a type Python has no way to hand over yet.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getRhiGridShader(int viewCount)': gives a type
     Python has no way to take yet.
@@ -123,7 +128,8 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
     BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': takes a type Python has no way to hand over yet.
+    vertexStageFlags)': names 'QSSGBuiltInRhiShaderCache::BuiltinShader',
+    which has no cute class yet.
   - Qt's 'QSSGBuiltInRhiShaderCache::~QSSGBuiltInRhiShaderCache()': the
     destructor: Python removes its C++ QSSGBuiltInRhiShaderCache by it, and
     has no other use for it.
@@ -141,7 +147,7 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGBuiltInRhiShaderCache back gives a copy the
     ritual made for Python, in a new cute QSSGBuiltInRhiShaderCache.
   - Each name of Qt's QSSGBuiltInRhiShaderCache that has no cute function
-    yet, '__init__', 'getBuiltinRhiShader', 'getRhiClearBufferShader',
+    yet, 'getBuiltinRhiShader', 'getRhiClearBufferShader',
     'getRhiClearImageShader', 'getRhiClearMRTShader',
     'getRhiClearShadowMapShader', 'getRhiCubeMapToAtlasShader',
     'getRhiDebugObjectShader', 'getRhiEnvironmentmapShader',
@@ -216,19 +222,29 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGShaderCache)
+  def __init__(self, shaderCache: QSSGShaderCache) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(QSSGShaderCache
-    &shaderCache)': takes a type Python has no way to hand over yet.
+    &shaderCache)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    shaderCache : QSSGShaderCache
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGBuiltInRhiShaderCache.__init__' has no cute function yet. "
-        "Qt's "
-        "'QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(QSSGShaderCac"
-        "he &shaderCache)': takes a type Python has no way to hand over yet."
-    )
+    #  QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(QSSGShaderCache
+    #      &shaderCache)
+    self._noteCreation(QSSGBuiltInRhiShaderCache, lambda: Rituals.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ER15QSSGShaderCache',
+        self._addressOf(shaderCache),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,15 +284,17 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     Qt's 'QSSGRhiShaderPipelinePtr
     QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray &name,
     BuiltinShader &storage, int viewCount, QSSGRhiShaderPipeline::StageFlags
-    vertexStageFlags)': takes a type Python has no way to hand over yet.
+    vertexStageFlags)': names 'QSSGBuiltInRhiShaderCache::BuiltinShader',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGBuiltInRhiShaderCache.getBuiltinRhiShader' has no cute "
         "function yet. Qt's 'QSSGRhiShaderPipelinePtr "
         "QSSGBuiltInRhiShaderCache::getBuiltinRhiShader(const QByteArray "
         "&name, BuiltinShader &storage, int viewCount, "
-        "QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSSGRhiShaderPipeline::StageFlags vertexStageFlags)': names "
+        "'QSSGBuiltInRhiShaderCache::BuiltinShader', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getRhiClearBufferShader(*__, **_) -> Never:

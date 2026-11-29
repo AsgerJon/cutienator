@@ -48,12 +48,12 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'bool
     QReadWriteLockPrivate::lockForWrite(std::unique_lock<std::mutex> &lock,
-    QDeadlineTimer timeout)': takes a type Python has no way to hand over
-    yet.
+    QDeadlineTimer timeout)': names 'std::unique_lock<std::mutex>', which has
+    no cute class yet.
   - Qt's 'bool
     QReadWriteLockPrivate::lockForRead(std::unique_lock<std::mutex> &lock,
-    QDeadlineTimer timeout)': takes a type Python has no way to hand over
-    yet.
+    QDeadlineTimer timeout)': names 'std::unique_lock<std::mutex>', which has
+    no cute class yet.
   - Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)': names
     'void', which has no cute class yet.
 
@@ -355,30 +355,30 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool
     QReadWriteLockPrivate::lockForRead(std::unique_lock<std::mutex> &lock,
-    QDeadlineTimer timeout)': takes a type Python has no way to hand over
-    yet.
+    QDeadlineTimer timeout)': names 'std::unique_lock<std::mutex>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QReadWriteLockPrivate.lockForRead' has no cute function yet. Qt's "
         "'bool "
         "QReadWriteLockPrivate::lockForRead(std::unique_lock<std::mutex> "
-        "&lock, QDeadlineTimer timeout)': takes a type Python has no way to "
-        "hand over yet.")
+        "&lock, QDeadlineTimer timeout)': names "
+        "'std::unique_lock<std::mutex>', which has no cute class yet.")
 
   @staticmethod
   def lockForWrite(*__, **_) -> Never:
     """
     Qt's 'bool
     QReadWriteLockPrivate::lockForWrite(std::unique_lock<std::mutex> &lock,
-    QDeadlineTimer timeout)': takes a type Python has no way to hand over
-    yet.
+    QDeadlineTimer timeout)': names 'std::unique_lock<std::mutex>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QReadWriteLockPrivate.lockForWrite' has no cute function yet. "
         "Qt's 'bool "
         "QReadWriteLockPrivate::lockForWrite(std::unique_lock<std::mutex> "
-        "&lock, QDeadlineTimer timeout)': takes a type Python has no way to "
-        "hand over yet.")
+        "&lock, QDeadlineTimer timeout)': names "
+        "'std::unique_lock<std::mutex>', which has no cute class yet.")
 
   @staticmethod
   def recursiveUnlock(*__, **_) -> Never:

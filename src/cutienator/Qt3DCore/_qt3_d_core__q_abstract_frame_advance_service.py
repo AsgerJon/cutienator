@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import Qt3DCore
 
@@ -46,7 +46,7 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
 
   Every function of Qt's Qt3DCore::QAbstractFrameAdvanceService that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'waitForNextFrame', 'start', 'stop'. It can be made from Python, in 1 way;
+  'waitForNextFrame', 'start', 'stop'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,10 +57,6 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
   - Qt's 'int
     Qt3DCore::QAbstractFrameAdvanceService::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's
-    'Qt3DCore::QAbstractFrameAdvanceService::QAbstractFrameAdvanceService(
-    QAbstractFrameAdvanceServicePrivate &dd)': takes a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------
@@ -140,6 +136,15 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractFrameAdvanceService'
+
+  #  What C++ makes a Qt3DCore::QAbstractFrameAdvanceService of, unasked,
+  #  where a Qt3DCore::QAbstractFrameAdvanceService is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DCore::QAbstractFrameAdvanceService is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = (
+      'str', 'Qt3DCore.QAbstractFrameAdvanceServicePrivate',
+  )
 
   #  A C++ Qt3DCore::QAbstractFrameAdvanceService Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
@@ -243,6 +248,36 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QAbstractFrameAdvanceService, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERK7QString',
         description,
+    ))
+
+  @overload(WAIT['Qt3DCore.QAbstractFrameAdvanceServicePrivate'])
+  def __init__(
+      self,
+      dd: Qt3DCore.QAbstractFrameAdvanceServicePrivate,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QAbstractFrameAdvanceService::QAbstractFrameAdvanceService(
+    QAbstractFrameAdvanceServicePrivate &dd)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractframeadvanceservice.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAbstractFrameAdvanceServicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DCore::QAbstractFrameAdvanceService::
+    #      QAbstractFrameAdvanceService(QAbstractFrameAdvanceServicePrivate
+    #      &dd)
+    self._noteCreation(QAbstractFrameAdvanceService, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERNS_35QAbstract'
+        'FrameAdvanceServicePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

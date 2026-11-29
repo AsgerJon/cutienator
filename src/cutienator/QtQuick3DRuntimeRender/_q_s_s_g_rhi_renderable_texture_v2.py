@@ -56,25 +56,26 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
-    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': takes
-    a type Python has no way to hand over yet.
+    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': names
+    'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute class
+    yet.
   - Qt's 'QSSGRhiRenderableTextureV2::~QSSGRhiRenderableTextureV2()': the
     destructor: Python never removes a C++ QSSGRhiRenderableTextureV2.
   - Qt's 'const QSSGManagedRhiTexturePtr
-    &QSSGRhiRenderableTextureV2::getDepthTexture() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getDepthTexture() const': gives
+    'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QRhiRenderBuffer>
-    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives
+    'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QRhiRenderPassDescriptor>
-    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives a
-    type Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives
+    'std::unique_ptr<QRhiRenderPassDescriptor>', which has no cute class yet.
   - Qt's 'const std::unique_ptr<QRhiTextureRenderTarget>
-    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives
+    'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute class yet.
   - Qt's 'const QSSGManagedRhiTexturePtr
-    &QSSGRhiRenderableTextureV2::getColorTexture(int index) const': gives a
-    type Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getColorTexture(int index) const': gives
+    'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -187,7 +188,7 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
       self,
       rhi: Optional[QRhi],
       rtDesc: QRhiTextureRenderTargetDescription,
-      a2: QRhiTextureRenderTarget.Flags = QRhiTextureRenderTarget.Flags(),
+      flags: QRhiTextureRenderTarget.Flags = QRhiTextureRenderTarget.Flags(),
   ) -> None:
     """
     Calls Qt's 'void QSSGRhiRenderableTextureV2::setDescription(QRhi *rhi,
@@ -208,7 +209,7 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QRhiTextureRenderTargetDescription, which stays Python's own.
 
-    a2 : QRhiTextureRenderTarget.Flags
+    flags : QRhiTextureRenderTarget.Flags
       Passed on as its number. May be left out, as in Qt: it is then
       QRhiTextureRenderTarget.Flags().
     """
@@ -219,7 +220,7 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSSGRhiRenderableTextureV214setDescriptionEP4QRhi34QRhi'
         'TextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget4F'
         'lagEE',
-        self._addressOf(rhi), self._valueOf(rtDesc), a2.value,
+        self._addressOf(rhi), self._valueOf(rtDesc), flags.value,
     )
 
   @overload(QByteArray)
@@ -260,14 +261,16 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const
-    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': takes
-    a type Python has no way to hand over yet.
+    std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': names
+    'std::shared_ptr<QSSGUserRenderPassManager>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.__init__' has no cute function yet. "
         "Qt's 'QSSGRhiRenderableTextureV2::QSSGRhiRenderableTextureV2(const "
         "std::shared_ptr<QSSGUserRenderPassManager> &manager, Private a1)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::shared_ptr<QSSGUserRenderPassManager>', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,64 +349,68 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   def getColorTexture(*__, **_) -> Never:
     """
     Qt's 'const QSSGManagedRhiTexturePtr
-    &QSSGRhiRenderableTextureV2::getColorTexture(int index) const': gives a
-    type Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getColorTexture(int index) const': gives
+    'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.getColorTexture' has no cute function "
         "yet. Qt's 'const QSSGManagedRhiTexturePtr "
         "&QSSGRhiRenderableTextureV2::getColorTexture(int index) const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def getDepthStencil(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QRhiRenderBuffer>
-    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getDepthStencil() const': gives
+    'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.getDepthStencil' has no cute function "
         "yet. Qt's 'const std::unique_ptr<QRhiRenderBuffer> "
-        "&QSSGRhiRenderableTextureV2::getDepthStencil() const': gives a "
-        "type Python has no way to take yet.")
+        "&QSSGRhiRenderableTextureV2::getDepthStencil() const': gives "
+        "'std::unique_ptr<QRhiRenderBuffer>', which has no cute class yet.")
 
   @staticmethod
   def getDepthTexture(*__, **_) -> Never:
     """
     Qt's 'const QSSGManagedRhiTexturePtr
-    &QSSGRhiRenderableTextureV2::getDepthTexture() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getDepthTexture() const': gives
+    'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.getDepthTexture' has no cute function "
         "yet. Qt's 'const QSSGManagedRhiTexturePtr "
-        "&QSSGRhiRenderableTextureV2::getDepthTexture() const': gives a "
-        "type Python has no way to take yet.")
+        "&QSSGRhiRenderableTextureV2::getDepthTexture() const': gives "
+        "'std::unique_ptr<QSSGManagedRhiTexture>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def getRenderPassDescriptor(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QRhiRenderPassDescriptor>
-    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives a
-    type Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': gives
+    'std::unique_ptr<QRhiRenderPassDescriptor>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.getRenderPassDescriptor' has no cute "
         "function yet. Qt's 'const "
         "std::unique_ptr<QRhiRenderPassDescriptor> "
         "&QSSGRhiRenderableTextureV2::getRenderPassDescriptor() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'std::unique_ptr<QRhiRenderPassDescriptor>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def getRenderTarget(*__, **_) -> Never:
     """
     Qt's 'const std::unique_ptr<QRhiTextureRenderTarget>
-    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives a type
-    Python has no way to take yet.
+    &QSSGRhiRenderableTextureV2::getRenderTarget() const': gives
+    'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRhiRenderableTextureV2.getRenderTarget' has no cute function "
         "yet. Qt's 'const std::unique_ptr<QRhiTextureRenderTarget> "
-        "&QSSGRhiRenderableTextureV2::getRenderTarget() const': gives a "
-        "type Python has no way to take yet.")
+        "&QSSGRhiRenderableTextureV2::getRenderTarget() const': gives "
+        "'std::unique_ptr<QRhiTextureRenderTarget>', which has no cute "
+        "class yet.")

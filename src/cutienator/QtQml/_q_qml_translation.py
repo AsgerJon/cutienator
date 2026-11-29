@@ -44,8 +44,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlTranslation::QQmlTranslation(const Data &d)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QQmlTranslation::QQmlTranslation(const Data &d)': names
+    'QQmlTranslation::Data', which has no cute class yet.
   - Qt's 'QQmlTranslation::~QQmlTranslation()': the destructor: Python
     removes its C++ QQmlTranslation by it, and has no other use for it.
 

@@ -29,6 +29,7 @@ else:
   QRectF = WAIT['QRectF']
   QRhi = WAIT['QRhi']
   QRhiResourceUpdateBatch = WAIT['QRhiResourceUpdateBatch']
+  QSGTexturePrivate = WAIT['QSGTexturePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,7 +55,7 @@ class QSGTexture(QObject):
   'mipmapFiltering', 'setFiltering', 'filtering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setHorizontalWrapMode', 'horizontalWrapMode',
   'setVerticalWrapMode', 'verticalWrapMode', 'convertToNormalizedSourceRect'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QSGTexture(QObject):
     C++ QSGTexture.
   - Qt's 'void *QSGTexture::resolveInterface(const char *name, int revision)
     const': gives 'void', which has no cute class yet.
-  - Qt's 'QSGTexture::QSGTexture(QSGTexturePrivate &dd)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -181,6 +180,12 @@ class QSGTexture(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGTexture'
+
+  #  What C++ makes a QSGTexture of, unasked, where a QSGTexture is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSGTexture is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGTexturePrivate',)
 
   #  A C++ QSGTexture Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -659,6 +664,26 @@ class QSGTexture(QObject):
     #  QSGTexture::QSGTexture()
     self._noteCreation(QSGTexture, lambda: Rituals.call(
         'ritual_ZN10QSGTextureC1Ev',
+    ))
+
+  @overload(QSGTexturePrivate)
+  def __init__(self, dd: QSGTexturePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QSGTexture::QSGTexture(QSGTexturePrivate
+    &dd)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtexture.html#QSGTexture
+
+    Parameters
+    ----------
+
+    dd : QSGTexturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSGTexture::QSGTexture(QSGTexturePrivate &dd)
+    self._noteCreation(QSGTexture, lambda: Rituals.call(
+        'ritual_ZN10QSGTextureC1ER17QSGTexturePrivate', self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

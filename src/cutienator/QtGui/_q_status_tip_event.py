@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -31,13 +32,11 @@ class QStatusTipEvent(QEvent):
 
   Every function of Qt's QStatusTipEvent that has a ritual and that Python
   can call so far, 2 names in all: 'clone', 'tip'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QStatusTipEvent::QStatusTipEvent(const QStatusTipEvent &a0)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QStatusTipEvent &QStatusTipEvent::operator=(const QStatusTipEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QStatusTipEvent::~QStatusTipEvent()': the destructor: Python never
@@ -140,6 +139,27 @@ class QStatusTipEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, tip: QStatusTipEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QStatusTipEvent::QStatusTipEvent(const
+    QStatusTipEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstatustipevent.html#QStatusTipEvent
+
+    Parameters
+    ----------
+
+    tip : QStatusTipEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QStatusTipEvent::QStatusTipEvent(const QStatusTipEvent &a0)
+    self._noteCreation(QStatusTipEvent, lambda: Rituals.call(
+        'ritual_ZN15QStatusTipEventC1ERKS_', self._addressOf(tip),
+    ))
 
   @overload(str)
   def __init__(self, tip: str) -> None:

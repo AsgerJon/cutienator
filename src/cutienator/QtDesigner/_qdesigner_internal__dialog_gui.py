@@ -24,7 +24,7 @@ from ..QtWidgets import QFileDialog, QMessageBox
 from . import QDesignerDialogGuiInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
   from ..QtWidgets import QFileIconProvider, QWidget
@@ -53,20 +53,17 @@ class DialogGui(QDesignerDialogGuiInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::DialogGui that has a ritual and
-  that Python can call so far, 8 names in all: 'message',
+  that Python can call so far, 9 names in all: 'message',
   'getExistingDirectory', 'getOpenFileName', 'getOpenFileNames',
   'getSaveFileName', 'getOpenImageFileName', 'getOpenImageFileNames',
-  'ensureIconProvider'. It can be made from Python, in 1 way; see '__init__'.
+  'ensureIconProvider', 'initializeImageFileDialog'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'qdesigner_internal::DialogGui::~DialogGui()': the destructor:
     Python never removes a C++ qdesigner_internal::DialogGui.
-  - Qt's 'void
-    qdesigner_internal::DialogGui::initializeImageFileDialog(QFileDialog &fd,
-    QFileDialog::Options options, QFileDialog::FileMode a2)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -79,9 +76,6 @@ class DialogGui(QDesignerDialogGuiInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ qdesigner_internal::DialogGui.
-  - Each name of Qt's qdesigner_internal::DialogGui that has no cute function
-    yet, 'initializeImageFileDialog', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -976,17 +970,39 @@ class DialogGui(QDesignerDialogGuiInterface):
     from ..QtWidgets import QFileIconProvider
     return QFileIconProvider._cuteAt(address)
 
-  @staticmethod
-  def initializeImageFileDialog(*__, **_) -> Never:
+  @overload(QFileDialog, QFileDialog.Options, QFileDialog.FileMode)
+  def initializeImageFileDialog(
+      self,
+      fd: QFileDialog,
+      options: QFileDialog.Options,
+      fm: QFileDialog.FileMode,
+  ) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     qdesigner_internal::DialogGui::initializeImageFileDialog(QFileDialog &fd,
-    QFileDialog::Options options, QFileDialog::FileMode a2)': takes a type
-    Python has no way to hand over yet.
+    QFileDialog::Options options, QFileDialog::FileMode a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-dialoggui.html
+
+    Parameters
+    ----------
+
+    fd : QFileDialog
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    options : QFileDialog.Options
+      Passed on as its number.
+
+    fm : QFileDialog.FileMode
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.DialogGui.initializeImageFileDialog' has no "
-        "cute function yet. Qt's 'void "
-        "qdesigner_internal::DialogGui::initializeImageFileDialog(QFileDialo"
-        "g &fd, QFileDialog::Options options, QFileDialog::FileMode a2)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void qdesigner_internal::DialogGui::initializeImageFileDialog(
+    #      QFileDialog &fd, QFileDialog::Options options,
+    #      QFileDialog::FileMode a2)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal9DialogGui25initializeImageFileDialog'
+        'ER11QFileDialog6QFlagsINS1_6OptionEENS1_8FileModeE',
+        self._addressOf(fd), options.value, fm.value,
+    )

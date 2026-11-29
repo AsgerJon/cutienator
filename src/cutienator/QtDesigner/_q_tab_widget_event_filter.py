@@ -21,9 +21,9 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QEvent, QMetaObject, QPoint, QRect
   from ..QtWidgets import QMenu, QTabBar, QTabWidget
   from . import QDesignerFormWindowInterface
 else:
@@ -32,6 +32,8 @@ else:
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QMenu = WAIT['QMenu']
+  QPoint = WAIT['QPoint']
+  QRect = WAIT['QRect']
   QTabWidget = WAIT['QTabWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,11 +53,11 @@ class QTabWidgetEventFilter(QObject):
   -----------
 
   Every function of Qt's QTabWidgetEventFilter that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'install',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'install',
   'eventFilterOf', 'addTabWidgetContextMenuActions', 'addContextMenuActions',
   'eventFilter', 'formWindow', 'removeCurrentPage', 'addPage',
-  'addPageAfter', 'tabBar'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'addPageAfter', 'pageFromPosition', 'tabBar'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +68,6 @@ class QTabWidgetEventFilter(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QTabWidgetEventFilter::~QTabWidgetEventFilter()': the destructor:
     Python never removes a C++ QTabWidgetEventFilter.
-  - Qt's 'int QTabWidgetEventFilter::pageFromPosition(const QPoint &pos,
-    QRect &rect) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -88,9 +88,6 @@ class QTabWidgetEventFilter(QObject):
   - Qt tells when it has removed the C++ QTabWidgetEventFilter. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QTabWidgetEventFilter that has no cute function yet,
-    'pageFromPosition', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,6 +309,34 @@ class QTabWidgetEventFilter(QObject):
     from . import QDesignerFormWindowInterface
     return QDesignerFormWindowInterface._cuteAt(address)
 
+  @overload(QPoint, QRect)
+  def pageFromPosition(self, pos: QPoint, rect: QRect) -> int:
+    """
+    Calls Qt's 'int QTabWidgetEventFilter::pageFromPosition(const QPoint
+    &pos, QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtabwidgeteventfilter.html#pageFromPosition
+
+    Parameters
+    ----------
+
+    pos : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    rect : QRect
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int QTabWidgetEventFilter::pageFromPosition(const QPoint &pos, QRect
+    #      &rect) const
+    return self.uglySide.call(
+        'ritual_ZNK21QTabWidgetEventFilter16pageFromPositionERK6QPointR5QRe'
+        'ct',
+        self._valueOf(pos), self._addressOf(rect),
+    )
+
   def tabBar(self) -> Optional[QTabBar]:
     """
     Calls Qt's 'QTabBar *QTabWidgetEventFilter::tabBar() const'.
@@ -488,15 +513,3 @@ class QTabWidgetEventFilter(QObject):
     """
     #  void QTabWidgetEventFilter::addPageAfter()
     self.uglySide.call('ritual_ZN21QTabWidgetEventFilter12addPageAfterEv')
-
-  @staticmethod
-  def pageFromPosition(*__, **_) -> Never:
-    """
-    Qt's 'int QTabWidgetEventFilter::pageFromPosition(const QPoint &pos,
-    QRect &rect) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTabWidgetEventFilter.pageFromPosition' has no cute function yet. "
-        "Qt's 'int QTabWidgetEventFilter::pageFromPosition(const QPoint "
-        "&pos, QRect &rect) const': takes a type Python has no way to hand "
-        "over yet.")

@@ -292,7 +292,7 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setModel(self, a0: QVariant) -> None:
+  def setModel(self, model: QVariant) -> None:
     """
     Calls Qt's 'void QDeclarativeGeoMapItemView::setModel(const QVariant
     &a0)'.
@@ -303,19 +303,19 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     Parameters
     ----------
 
-    a0 : QVariant
+    model : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QDeclarativeGeoMapItemView::setModel(const QVariant &a0)
     self.uglySide.call(
         'ritual_ZN26QDeclarativeGeoMapItemView8setModelERK8QVariant',
-        self._valueOf(a0),
+        self._valueOf(model),
     )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QDeclarativeGeoMapItemView::setDelegate(QQmlComponent
     *a0)'.
@@ -326,7 +326,7 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -334,7 +334,7 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     self.uglySide.call(
         'ritual_ZN26QDeclarativeGeoMapItemView11setDelegateEP13QQmlComponen'
         't',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(bool)
@@ -359,7 +359,7 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
 
   @overload(QDeclarativeGeoMap)
   @overload(NoneType)
-  def setMap(self, a0: Optional[QDeclarativeGeoMap]) -> None:
+  def setMap(self, map: Optional[QDeclarativeGeoMap]) -> None:
     """
     Calls Qt's 'void QDeclarativeGeoMapItemView::setMap(QDeclarativeGeoMap
     *a0)'.
@@ -370,14 +370,14 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     Parameters
     ----------
 
-    a0 : Optional[QDeclarativeGeoMap]
+    map : Optional[QDeclarativeGeoMap]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QDeclarativeGeoMapItemView::setMap(QDeclarativeGeoMap *a0)
     self.uglySide.call(
         'ritual_ZN26QDeclarativeGeoMapItemView6setMapEP18QDeclarativeGeoMap',
-        self._addressOf(a0),
+        self._addressOf(map),
     )
 
   @overload(bool)

@@ -17,7 +17,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +38,8 @@ class QRenderState(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderState that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +50,6 @@ class QRenderState(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderState::~QRenderState()': the destructor: Python
     never removes a C++ Qt3DRender::QRenderState.
-  - Qt's 'Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'const QRenderStatePrivate *Qt3DRender::QRenderState::d_func()
     const': takes in Python what 'QRenderStatePrivate
     *Qt3DRender::QRenderState::d_func()' takes.
@@ -77,9 +73,6 @@ class QRenderState(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::QRenderState. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRenderState that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,18 +186,40 @@ class QRenderState(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DRender.QRenderStatePrivate'])
+  @overload(WAIT['Qt3DRender.QRenderStatePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QRenderStatePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QRenderStatePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
-    Qt3DCore::QNode *parent)': takes a type Python has no way to hand over
-    yet.
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
+    Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderstate.html#QRenderState
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QRenderStatePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderState.__init__' has no cute function yet. Qt's "
-        "'Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd, "
-        "Qt3DCore::QNode *parent)': takes a type Python has no way to hand "
-        "over yet.")
+    #  Qt3DRender::QRenderState::QRenderState(QRenderStatePrivate &dd,
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QRenderState, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender12QRenderStateC1ERNS_19QRenderStatePrivateEPN'
+        '8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

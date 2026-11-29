@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -38,13 +39,11 @@ class QFutureCallOutEvent(QEvent):
 
   Every function of Qt's QFutureCallOutEvent that has a ritual and that
   Python can call so far, 1 name in all: 'clone'. It can be made from Python,
-  in 4 ways; see '__init__'.
+  in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFutureCallOutEvent::QFutureCallOutEvent(const QFutureCallOutEvent
-    &a0)': takes a type Python has no way to hand over yet.
   - Qt's 'QFutureCallOutEvent &QFutureCallOutEvent::operator=(const
     QFutureCallOutEvent &other)': assignment: Python binds a name and has no
     operator for it.
@@ -152,6 +151,29 @@ class QFutureCallOutEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QFutureCallOutEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFutureCallOutEvent::QFutureCallOutEvent(const QFutureCallOutEvent
+    &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfuturecalloutevent.html#QFutureCallOutEvent
+
+    Parameters
+    ----------
+
+    a0 : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QFutureCallOutEvent::QFutureCallOutEvent(const QFutureCallOutEvent
+    #      &a0)
+    self._noteCreation(QFutureCallOutEvent, lambda: Rituals.call(
+        'ritual_ZN19QFutureCallOutEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:

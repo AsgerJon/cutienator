@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -41,14 +42,12 @@ class QContextMenuEvent(QInputEvent):
 
   Every function of Qt's QContextMenuEvent that has a ritual and that Python
   can call so far, 8 names in all: 'clone', 'x', 'y', 'globalX', 'globalY',
-  'pos', 'globalPos', 'reason'. It can be made from Python, in 2 ways; see
+  'pos', 'globalPos', 'reason'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QContextMenuEvent &QContextMenuEvent::operator=(const
     QContextMenuEvent &other)': assignment: Python binds a name and has no
     operator for it.
@@ -238,6 +237,28 @@ class QContextMenuEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QContextMenuEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcontextmenuevent.html#QContextMenuEvent
+
+    Parameters
+    ----------
+
+    a0 : QContextMenuEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)
+    self._noteCreation(QContextMenuEvent, lambda: Rituals.call(
+        'ritual_ZN17QContextMenuEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(Reason, QPoint, QPoint)
   @overload(Reason, QPoint, QPoint, Qt.KeyboardModifiers)

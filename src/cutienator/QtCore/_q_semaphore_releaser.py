@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSemaphore
 else:
@@ -38,14 +39,12 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSemaphoreReleaser that has a ritual and that Python
-  can call so far, 2 names in all: 'semaphore', 'cancel'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  can call so far, 3 names in all: 'swap', 'semaphore', 'cancel'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSemaphoreReleaser::QSemaphoreReleaser(QSemaphore &sem, int n)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QSemaphoreReleaser::QSemaphoreReleaser(QSemaphoreReleaser
     &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'QSemaphoreReleaser
@@ -53,8 +52,6 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSemaphoreReleaser::~QSemaphoreReleaser()': the destructor: Python
     never removes a C++ QSemaphoreReleaser.
-  - Qt's 'void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -67,9 +64,6 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSemaphoreReleaser.
-  - Each name of Qt's QSemaphoreReleaser that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,8 +142,33 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QSemaphore)
-  @overload(NoneType)
   @overload(QSemaphore, int)
+  def __init__(self, sem: QSemaphore, n: int = 1) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSemaphoreReleaser::QSemaphoreReleaser(QSemaphore &sem, int n)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsemaphorereleaser.html#QSemaphoreReleaser
+
+    Parameters
+    ----------
+
+    sem : QSemaphore
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    n : int
+      Passed on as it is. May be left out, as in Qt: it is then 1.
+    """
+    #  QSemaphoreReleaser::QSemaphoreReleaser(QSemaphore &sem, int n)
+    self._noteCreation(QSemaphoreReleaser, lambda: Rituals.call(
+        'ritual_ZN18QSemaphoreReleaserC1ER10QSemaphorei',
+        self._addressOf(sem), n,
+    ))
+
+  @overload(NoneType)
   @overload(NoneType, int)
   def __init__(self, sem: Optional[QSemaphore], n: int = 1) -> None:
     """
@@ -196,6 +215,25 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QSemaphoreReleaser) -> None:
+    """
+    Calls Qt's 'void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsemaphorereleaser.html#swap
+
+    Parameters
+    ----------
+
+    other : QSemaphoreReleaser
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)
+    self.uglySide.call(
+        'ritual_ZN18QSemaphoreReleaser4swapERS_', self._addressOf(other),
+    )
+
   def cancel(self) -> Optional[QSemaphore]:
     """
     Calls Qt's 'QSemaphore *QSemaphoreReleaser::cancel()'.
@@ -213,14 +251,3 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN18QSemaphoreReleaser6cancelEv')
     from . import QSemaphore
     return QSemaphore._cuteAt(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSemaphoreReleaser.swap' has no cute function yet. Qt's 'void "
-        "QSemaphoreReleaser::swap(QSemaphoreReleaser &other)': takes a type "
-        "Python has no way to hand over yet.")

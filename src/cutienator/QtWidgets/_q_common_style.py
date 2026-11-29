@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize
-  from ..QtGui import QPainter, QPixmap
+  from ..QtGui import QPainter, QPalette, QPixmap
   from . import QApplication, QCommonStylePrivate, QStyleHintReturn
   from . import QStyleOption, QStyleOptionComplex, QWidget
 else:
@@ -29,7 +29,9 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QApplication = WAIT['QApplication']
+  QCommonStylePrivate = WAIT['QCommonStylePrivate']
   QPainter = WAIT['QPainter']
+  QPalette = WAIT['QPalette']
   QPixmap = WAIT['QPixmap']
   QPoint = WAIT['QPoint']
   QSize = WAIT['QSize']
@@ -60,7 +62,7 @@ class QCommonStyle(QStyle):
   'hitTestComplexControl', 'subControlRect', 'sizeFromContents',
   'pixelMetric', 'styleHint', 'standardIcon', 'standardPixmap',
   'generatedIconPixmap', 'layoutSpacing', 'polish', 'unpolish', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +73,6 @@ class QCommonStyle(QStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCommonStyle::~QCommonStyle()': the destructor: Python never
     removes a C++ QCommonStyle.
-  - Qt's 'void QCommonStyle::polish(QPalette &a0)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QCommonStylePrivate *QCommonStyle::d_func() const': takes in
     Python what 'QCommonStylePrivate *QCommonStyle::d_func()' takes.
 
@@ -153,6 +151,12 @@ class QCommonStyle(QStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCommonStyle'
+
+  #  What C++ makes a QCommonStyle of, unasked, where a QCommonStyle is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCommonStyle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCommonStylePrivate',)
 
   #  A C++ QCommonStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -798,6 +802,28 @@ class QCommonStyle(QStyle):
         'ritual_ZN12QCommonStyleC1Ev',
     ))
 
+  @overload(QCommonStylePrivate)
+  def __init__(self, dd: QCommonStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcommonstyle.html#QCommonStyle
+
+    Parameters
+    ----------
+
+    dd : QCommonStylePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)
+    self._noteCreation(QCommonStyle, lambda: Rituals.call(
+        'ritual_ZN12QCommonStyleC1ER19QCommonStylePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -991,6 +1017,25 @@ class QCommonStyle(QStyle):
         ritual,
         cc.value, self._addressOf(opt), self._addressOf(p),
         self._addressOf(w),
+    )
+
+  @overload(QPalette)
+  def polish(self, a0: QPalette) -> None:
+    """
+    Calls Qt's 'void QCommonStyle::polish(QPalette &a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcommonstyle.html#polish
+
+    Parameters
+    ----------
+
+    a0 : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCommonStyle::polish(QPalette &a0)
+    self.uglySide.call(
+        'ritual_ZN12QCommonStyle6polishER8QPalette', self._addressOf(a0),
     )
 
   @overload(QApplication)

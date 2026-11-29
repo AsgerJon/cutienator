@@ -59,21 +59,22 @@ class QColorSpacePrivate(QSharedData):
   ------------------------------------------
 
   - Qt's 'QColorSpacePrivate::QColorSpacePrivate(QColorSpace::Primaries
-    primaries, const QList<uint16_t> &transferFunctionTable)': takes a type
-    Python has no way to hand over yet.
+    primaries, const QList<uint16_t> &transferFunctionTable)': names
+    'QList<uint16_t>', which has no cute class yet.
   - Qt's 'QColorSpacePrivate::QColorSpacePrivate(QPointF whitePoint, const
-    QList<uint16_t> &transferFunctionTable)': takes a type Python has no way
-    to hand over yet.
+    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
+    has no cute class yet.
   - Qt's 'QColorSpacePrivate *QColorSpacePrivate::get(QColorSpace
-    &colorSpace)': takes a type Python has no way to hand over yet.
+    &colorSpace)': takes in Python what 'const QColorSpacePrivate
+    *QColorSpacePrivate::get(const QColorSpace &colorSpace)' takes.
   - Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const
-    QList<uint16_t> &transferFunctionTable)': takes a type Python has no way
-    to hand over yet.
+    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
+    has no cute class yet.
   - Qt's 'void QColorSpacePrivate::setTransferFunctionTables(const
     QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
   - Qt's 'QColorSpacePrivate::~QColorSpacePrivate()': the destructor: Python
     removes its C++ QColorSpacePrivate by it, and has no other use for it.
 
@@ -126,11 +127,11 @@ class QColorSpacePrivate(QSharedData):
     - Qt's 'QColorSpacePrivate::LUT::~LUT()': the destructor: Python removes
       its C++ QColorSpacePrivate::LUT by it, and has no other use for it.
     - Qt's 'std::shared_ptr<QColorTrcLut>
-      &QColorSpacePrivate::LUT::operator[](int i)': gives a type Python has
-      no way to take yet.
+      &QColorSpacePrivate::LUT::operator[](int i)': gives
+      'std::shared_ptr<QColorTrcLut>', which has no cute class yet.
     - Qt's 'const std::shared_ptr<QColorTrcLut>
-      &QColorSpacePrivate::LUT::operator[](int i) const': gives a type Python
-      has no way to take yet.
+      &QColorSpacePrivate::LUT::operator[](int i) const': gives
+      'std::shared_ptr<QColorTrcLut>', which has no cute class yet.
 
     What to expect
     --------------
@@ -390,6 +391,12 @@ class QColorSpacePrivate(QSharedData):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QColorSpacePrivate'
+
+  #  What C++ makes a QColorSpacePrivate of, unasked, where a
+  #  QColorSpacePrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QColorSpacePrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QColorSpace.NamedColorSpace',)
 
   #  Qt's '~QColorSpacePrivate()'. Naming it makes this a value class: Python
   #  owns every C++ QColorSpacePrivate behind a cute one, and removes it by
@@ -739,14 +746,14 @@ class QColorSpacePrivate(QSharedData):
   def setTransferFunctionTable(*__, **_) -> Never:
     """
     Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const
-    QList<uint16_t> &transferFunctionTable)': takes a type Python has no way
-    to hand over yet.
+    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QColorSpacePrivate.setTransferFunctionTable' has no cute function "
         "yet. Qt's 'void QColorSpacePrivate::setTransferFunctionTable(const "
-        "QList<uint16_t> &transferFunctionTable)': takes a type Python has "
-        "no way to hand over yet.")
+        "QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def setTransferFunctionTables(*__, **_) -> Never:
@@ -754,8 +761,8 @@ class QColorSpacePrivate(QSharedData):
     Qt's 'void QColorSpacePrivate::setTransferFunctionTables(const
     QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
     &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': takes a type Python has no way to hand over
-    yet.
+    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QColorSpacePrivate.setTransferFunctionTables' has no cute "
@@ -763,8 +770,8 @@ class QColorSpacePrivate(QSharedData):
         "QColorSpacePrivate::setTransferFunctionTables(const "
         "QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t> "
         "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable)': takes a type Python has no way to "
-        "hand over yet.")
+        "&blueTransferFunctionTable)': names 'QList<uint16_t>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def transformationToColorSpace(*__, **_) -> Never:

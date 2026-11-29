@@ -12,6 +12,7 @@ QQuick3DLoader binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtQml import QQmlIncubator
 from . import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtQml import QQmlComponent, QQmlV4Function
@@ -53,7 +54,7 @@ class QQuick3DLoader(QQuick3DNode):
   -----------
 
   Every function of Qt's QQuick3DLoader that has a ritual and that Python can
-  call so far, 33 names in all: 'metaObject', 'tr', 'active', 'setActive',
+  call so far, 34 names in all: 'metaObject', 'tr', 'active', 'setActive',
   'setSource', 'source', 'sourceComponent', 'setSourceComponent',
   'resetSourceComponent', 'status', 'progress', 'asynchronous',
   'setAsynchronous', 'item', 'itemChanged', 'activeChanged', 'sourceChanged',
@@ -61,8 +62,8 @@ class QQuick3DLoader(QQuick3DNode):
   'asynchronousChanged', 'componentComplete', 'sourceLoaded',
   'loadFromSource', 'loadFromSourceComponent', 'clear', 'load',
   'incubatorStateChanged', 'setInitialState', 'disposeInitialPropertyValues',
-  'resolveSourceUrl', 'createComponent'. It can be made from Python, in 1
-  way; see '__init__'.
+  'resolveSourceUrl', 'extractInitialPropertyValues', 'createComponent'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +74,6 @@ class QQuick3DLoader(QQuick3DNode):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DLoader::~QQuick3DLoader()': the destructor: Python never
     removes a C++ QQuick3DLoader.
-  - Qt's 'QV4::ReturnedValue
-    QQuick3DLoader::extractInitialPropertyValues(QQmlV4FunctionPtr args, bool
-    *error)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -96,9 +94,6 @@ class QQuick3DLoader(QQuick3DNode):
   - Qt tells when it has removed the C++ QQuick3DLoader. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DLoader that has no cute function yet,
-    'extractInitialPropertyValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DLoader, each a class in here as in
@@ -420,7 +415,7 @@ class QQuick3DLoader(QQuick3DNode):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setSourceComponent(self, a0: Optional[QQmlComponent]) -> None:
+  def setSourceComponent(self, comp: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuick3DLoader::setSourceComponent(QQmlComponent *a0)'.
 
@@ -430,14 +425,14 @@ class QQuick3DLoader(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    comp : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuick3DLoader::setSourceComponent(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuick3DLoader18setSourceComponentEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(comp),
     )
 
   @overload(bool)
@@ -716,6 +711,44 @@ class QQuick3DLoader(QQuick3DNode):
         'ritual_ZN14QQuick3DLoader28disposeInitialPropertyValuesEv',
     )
 
+  @overload(QQmlV4Function)
+  @overload(NoneType)
+  def extractInitialPropertyValues(
+      self,
+      args: Optional[QQmlV4Function],
+  ) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'QV4::ReturnedValue
+    QQuick3DLoader::extractInitialPropertyValues(QQmlV4FunctionPtr args, bool
+    *error)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dloader.html#extractInitialPropertyValues
+
+    Parameters
+    ----------
+
+    args : Optional[QQmlV4Function]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'error'.
+    """
+    #  QV4::ReturnedValue
+    #      QQuick3DLoader::extractInitialPropertyValues(QQmlV4FunctionPtr
+    #      args, bool *error)
+    error = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN14QQuick3DLoader28extractInitialPropertyValuesEP14QQmlV4F'
+        'unctionPb',
+        self._addressOf(args), ctypes.addressof(error),
+    )
+    return given, error.value
+
   def createComponent(self) -> None:
     """
     Calls Qt's 'void QQuick3DLoader::createComponent()'.
@@ -725,16 +758,3 @@ class QQuick3DLoader(QQuick3DNode):
     """
     #  void QQuick3DLoader::createComponent()
     self.uglySide.call('ritual_ZN14QQuick3DLoader15createComponentEv')
-
-  @staticmethod
-  def extractInitialPropertyValues(*__, **_) -> Never:
-    """
-    Qt's 'QV4::ReturnedValue
-    QQuick3DLoader::extractInitialPropertyValues(QQmlV4FunctionPtr args, bool
-    *error)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuick3DLoader.extractInitialPropertyValues' has no cute function "
-        "yet. Qt's 'QV4::ReturnedValue "
-        "QQuick3DLoader::extractInitialPropertyValues(QQmlV4FunctionPtr "
-        "args, bool *error)': takes a number to change where it is.")

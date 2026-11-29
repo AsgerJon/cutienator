@@ -14,7 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from . import QSSGLayerRenderData, QSSGRenderer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderer = WAIT['QSSGRenderer']
 
 
 class UserExtensionPass(QSSGRenderPass):
@@ -33,18 +45,13 @@ class UserExtensionPass(QSSGRenderPass):
   -----------
 
   Every function of Qt's UserExtensionPass that has a ritual and that Python
-  can call so far, 3 names in all: 'passType', 'resetForFrame', 'hasData'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 5 names in all: 'renderPrep', 'renderPass', 'passType',
+  'resetForFrame', 'hasData'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void UserExtensionPass::renderPrep(QSSGRenderer &renderer,
-    QSSGLayerRenderData &data)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void UserExtensionPass::renderPass(QSSGRenderer &renderer)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'UserExtensionPass::~UserExtensionPass()': the destructor: Python
     removes its C++ UserExtensionPass by it, and has no other use for it.
 
@@ -154,6 +161,57 @@ class UserExtensionPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void UserExtensionPass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/userextensionpass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void UserExtensionPass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN17UserExtensionPass10renderPrepER12QSSGRendererR19QSSGLay'
+        'erRenderData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
+
+  @overload(QSSGRenderer)
+  def renderPass(self, renderer: QSSGRenderer) -> None:
+    """
+    Calls Qt's 'void UserExtensionPass::renderPass(QSSGRenderer &renderer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/userextensionpass.html#renderPass
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void UserExtensionPass::renderPass(QSSGRenderer &renderer)
+    self.uglySide.call(
+        'ritual_ZN17UserExtensionPass10renderPassER12QSSGRenderer',
+        self._addressOf(renderer),
+    )
 
   def resetForFrame(self) -> None:
     """

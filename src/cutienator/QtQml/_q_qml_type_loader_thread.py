@@ -62,20 +62,21 @@ class QQmlTypeLoaderThread(QQmlThread):
     Python removes its C++ QQmlTypeLoaderThread by it, and has no other use
     for it.
   - Qt's 'void QQmlTypeLoaderThread::loadThread(const QQmlDataBlob::Ptr &b)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoaderThread::loadWithStaticDataThread(const
-    QQmlDataBlob::Ptr &b, const QByteArray &a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlDataBlob::Ptr &b, const QByteArray &a1)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
   - Qt's 'void QQmlTypeLoaderThread::loadWithCachedUnitThread(const
-    QQmlDataBlob::Ptr &b, const QQmlPrivate::CachedQmlUnit *unit)': takes a
-    type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &b, const QQmlPrivate::CachedQmlUnit *unit)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
   - Qt's 'void QQmlTypeLoaderThread::callCompletedMain(const
-    QQmlDataBlob::Ptr &b)': takes a type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &b)': names 'QQmlDataBlob::Ptr', which has no cute
+    class yet.
   - Qt's 'void QQmlTypeLoaderThread::callDownloadProgressChangedMain(const
-    QQmlDataBlob::Ptr &b, qreal p)': takes a type Python has no way to hand
-    over yet.
+    QQmlDataBlob::Ptr &b, qreal p)': names 'QQmlDataBlob::Ptr', which has no
+    cute class yet.
   - Qt's 'void QQmlTypeLoaderThread::dropThread(const QQmlDataBlob::Ptr &b)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -276,13 +277,14 @@ class QQmlTypeLoaderThread(QQmlThread):
   def callCompletedMain(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::callCompletedMain(const
-    QQmlDataBlob::Ptr &b)': takes a type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &b)': names 'QQmlDataBlob::Ptr', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.callCompletedMain' has no cute function yet. "
         "Qt's 'void QQmlTypeLoaderThread::callCompletedMain(const "
-        "QQmlDataBlob::Ptr &b)': takes a type Python has no way to hand "
-        "over yet.")
+        "QQmlDataBlob::Ptr &b)': names 'QQmlDataBlob::Ptr', which has no "
+        "cute class yet.")
 
   @staticmethod
   def callDownloadProgressChanged(*__, **_) -> Never:
@@ -306,15 +308,15 @@ class QQmlTypeLoaderThread(QQmlThread):
   def callDownloadProgressChangedMain(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::callDownloadProgressChangedMain(const
-    QQmlDataBlob::Ptr &b, qreal p)': takes a type Python has no way to hand
-    over yet.
+    QQmlDataBlob::Ptr &b, qreal p)': names 'QQmlDataBlob::Ptr', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.callDownloadProgressChangedMain' has no cute "
         "function yet. Qt's 'void "
         "QQmlTypeLoaderThread::callDownloadProgressChangedMain(const "
-        "QQmlDataBlob::Ptr &b, qreal p)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlDataBlob::Ptr &b, qreal p)': names 'QQmlDataBlob::Ptr', which "
+        "has no cute class yet.")
 
   @staticmethod
   def drop(*__, **_) -> Never:
@@ -335,12 +337,12 @@ class QQmlTypeLoaderThread(QQmlThread):
   def dropThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::dropThread(const QQmlDataBlob::Ptr &b)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.dropThread' has no cute function yet. Qt's "
         "'void QQmlTypeLoaderThread::dropThread(const QQmlDataBlob::Ptr "
-        "&b)': takes a type Python has no way to hand over yet.")
+        "&b)': names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def initializeEngine(*__, **_) -> Never:
@@ -407,12 +409,12 @@ class QQmlTypeLoaderThread(QQmlThread):
   def loadThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::loadThread(const QQmlDataBlob::Ptr &b)':
-    takes a type Python has no way to hand over yet.
+    names 'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.loadThread' has no cute function yet. Qt's "
         "'void QQmlTypeLoaderThread::loadThread(const QQmlDataBlob::Ptr "
-        "&b)': takes a type Python has no way to hand over yet.")
+        "&b)': names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithCachedUnit(*__, **_) -> Never:
@@ -455,15 +457,15 @@ class QQmlTypeLoaderThread(QQmlThread):
   def loadWithCachedUnitThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::loadWithCachedUnitThread(const
-    QQmlDataBlob::Ptr &b, const QQmlPrivate::CachedQmlUnit *unit)': takes a
-    type Python has no way to hand over yet.
+    QQmlDataBlob::Ptr &b, const QQmlPrivate::CachedQmlUnit *unit)': names
+    'QQmlDataBlob::Ptr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.loadWithCachedUnitThread' has no cute "
         "function yet. Qt's 'void "
         "QQmlTypeLoaderThread::loadWithCachedUnitThread(const "
         "QQmlDataBlob::Ptr &b, const QQmlPrivate::CachedQmlUnit *unit)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def loadWithStaticData(*__, **_) -> Never:
@@ -504,15 +506,15 @@ class QQmlTypeLoaderThread(QQmlThread):
   def loadWithStaticDataThread(*__, **_) -> Never:
     """
     Qt's 'void QQmlTypeLoaderThread::loadWithStaticDataThread(const
-    QQmlDataBlob::Ptr &b, const QByteArray &a1)': takes a type Python has no
-    way to hand over yet.
+    QQmlDataBlob::Ptr &b, const QByteArray &a1)': names 'QQmlDataBlob::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlTypeLoaderThread.loadWithStaticDataThread' has no cute "
         "function yet. Qt's 'void "
         "QQmlTypeLoaderThread::loadWithStaticDataThread(const "
-        "QQmlDataBlob::Ptr &b, const QByteArray &a1)': takes a type Python "
-        "has no way to hand over yet.")
+        "QQmlDataBlob::Ptr &b, const QByteArray &a1)': names "
+        "'QQmlDataBlob::Ptr', which has no cute class yet.")
 
   @staticmethod
   def networkAccessManager(*__, **_) -> Never:

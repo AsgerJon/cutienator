@@ -41,8 +41,8 @@ class LightSource(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::LightSource::LightSource(const Entity *entity,
-    const std::vector<Light *> &lights)': takes a type Python has no way to
-    hand over yet.
+    const std::vector<Light *> &lights)': names
+    'std::vector<Qt3DRender::Render::Light *>', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::LightSource::~LightSource()': the destructor:
     Python removes its C++ Qt3DRender::Render::LightSource by it, and has no
     other use for it.

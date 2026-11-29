@@ -91,6 +91,12 @@ class QStyleOptionSpinBox(QStyleOptionComplex):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionSpinBox'
 
+  #  What C++ makes a QStyleOptionSpinBox of, unasked, where a
+  #  QStyleOptionSpinBox is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionSpinBox is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionSpinBox()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionSpinBox behind a cute one, and removes
   #  it by this ritual.

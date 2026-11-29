@@ -12,6 +12,7 @@ QBezier binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QLineF, QPointF, QRectF
   from . import QPolygonF, QTransform
@@ -51,9 +52,10 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBezier that has a ritual and that Python can call
-  so far, 24 names in all: 'fromPoints', 'pointAt', 'normalVector',
-  'derivedAt', 'secondDerivedAt', 'toPolygon', 'addToPolygon', 'bounds',
-  'length', 'tAtLength', 'tForY', 'pt1', 'pt2', 'pt3', 'pt4', 'mapBy',
+  so far, 27 names in all: 'fromPoints', 'coefficients', 'pointAt',
+  'normalVector', 'derivedAt', 'secondDerivedAt', 'toPolygon',
+  'addToPolygon', 'bounds', 'length', 'addIfClose', 'tAtLength',
+  'stationaryYPoints', 'tForY', 'pt1', 'pt2', 'pt3', 'pt4', 'mapBy',
   'midPoint', 'midTangent', 'startTangent', 'endTangent',
   'parameterSplitLeft', 'shifted', 'bezierOnInterval', 'getSubRange'. None
   can be made from Python: one comes out of a function of another class that
@@ -62,15 +64,9 @@ class QBezier(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QBezier::coefficients(qreal t, qreal &a, qreal &b, qreal &c,
-    qreal &d)': takes a number to change where it is.
   - Qt's 'void QBezier::addToPolygon(QDataBuffer<QPointF> &polygon, qreal
-    bezier_flattening_threshold) const': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QBezier::addIfClose(qreal *length, qreal error) const': takes
-    a number to change where it is.
-  - Qt's 'int QBezier::stationaryYPoints(qreal &t0, qreal &t1) const': takes
-    a number to change where it is.
+    bezier_flattening_threshold) const': names 'QDataBuffer<QPointF>', which
+    has no cute class yet.
   - Qt's 'std::pair<QBezier, QBezier> QBezier::split() const': gives a type
     Python has no way to take yet.
   - Qt's 'QBezier::~QBezier()': the destructor: Python removes its C++
@@ -87,9 +83,8 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBezier back gives a copy the ritual made for Python,
     in a new cute QBezier.
-  - Each name of Qt's QBezier that has no cute function yet, 'addIfClose',
-    'coefficients', 'split', 'stationaryYPoints', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QBezier that has no cute function yet, 'split', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +138,62 @@ class QBezier(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(p3, 'QPointF'), CuteMixin._valueOf(p4, 'QPointF'),
     )
     return QBezier._cuteOwning(address)
+
+  @staticmethod
+  @overload(float, float, float, float, float)
+  def coefficients(
+      t: float,
+      a: float,
+      b: float,
+      c: float,
+      d: float,
+  ) -> Tuple[float, float, float, float]:
+    """
+    Calls Qt's 'void QBezier::coefficients(qreal t, qreal &a, qreal &b, qreal
+    &c, qreal &d)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbezier.html#coefficients
+
+    Parameters
+    ----------
+
+    t : float
+      Passed on as it is.
+
+    a : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    b : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    c : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    d : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, float, float, float]
+      What Qt left in 'a', 'b', 'c' and 'd', in that order.
+    """
+    #  void QBezier::coefficients(qreal t, qreal &a, qreal &b, qreal &c,
+    #      qreal &d)
+    a = ctypes.c_double(a)
+    b = ctypes.c_double(b)
+    c = ctypes.c_double(c)
+    d = ctypes.c_double(d)
+    Rituals.call(
+        'ritual_ZN7QBezier12coefficientsEdRdS0_S0_S0_',
+        t, ctypes.addressof(a), ctypes.addressof(b), ctypes.addressof(c),
+        ctypes.addressof(d),
+    )
+    return a.value, b.value, c.value, d.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +392,43 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     """
     #  qreal QBezier::tAtLength(qreal len) const
     return self.uglySide.call('ritual_ZNK7QBezier9tAtLengthEd', len)
+
+  @overload(float, float)
+  def stationaryYPoints(
+      self,
+      t0: float,
+      t1: float,
+  ) -> Tuple[int, float, float]:
+    """
+    Calls Qt's 'int QBezier::stationaryYPoints(qreal &t0, qreal &t1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbezier.html#stationaryYPoints
+
+    Parameters
+    ----------
+
+    t0 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    t1 : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[int, float, float]
+      What Qt gave back. Then what Qt left in 't0' and 't1'.
+    """
+    #  int QBezier::stationaryYPoints(qreal &t0, qreal &t1) const
+    t0 = ctypes.c_double(t0)
+    t1 = ctypes.c_double(t1)
+    given = self.uglySide.call(
+        'ritual_ZNK7QBezier17stationaryYPointsERdS0_',
+        ctypes.addressof(t0), ctypes.addressof(t1),
+    )
+    return given, t0.value, t1.value
 
   @overload(float, float, float)
   def tForY(self, t0: float, t1: float, y: float) -> float:
@@ -688,6 +776,33 @@ class QBezier(CuteMixin, metaclass=MetaCute):
         self._addressOf(p), bezier_flattening_threshold,
     )
 
+  @overload(float)
+  def addIfClose(self, error: float) -> float:
+    """
+    Calls Qt's 'void QBezier::addIfClose(qreal *length, qreal error) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbezier.html#addIfClose
+
+    Parameters
+    ----------
+
+    error : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'length', in that order.
+    """
+    #  void QBezier::addIfClose(qreal *length, qreal error) const
+    length = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK7QBezier10addIfCloseEPdd',
+        ctypes.addressof(length), error,
+    )
+    return length.value
+
   @overload(float, THIS)
   @overload(float, NoneType)
   def parameterSplitLeft(self, t: float, left: Optional[QBezier]) -> None:
@@ -713,28 +828,6 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def addIfClose(*__, **_) -> Never:
-    """
-    Qt's 'void QBezier::addIfClose(qreal *length, qreal error) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBezier.addIfClose' has no cute function yet. Qt's 'void "
-        "QBezier::addIfClose(qreal *length, qreal error) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def coefficients(*__, **_) -> Never:
-    """
-    Qt's 'void QBezier::coefficients(qreal t, qreal &a, qreal &b, qreal &c,
-    qreal &d)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBezier.coefficients' has no cute function yet. Qt's 'void "
-        "QBezier::coefficients(qreal t, qreal &a, qreal &b, qreal &c, qreal "
-        "&d)': takes a number to change where it is.")
-
-  @staticmethod
   def split(*__, **_) -> Never:
     """
     Qt's 'std::pair<QBezier, QBezier> QBezier::split() const': gives a type
@@ -744,14 +837,3 @@ class QBezier(CuteMixin, metaclass=MetaCute):
         "'QBezier.split' has no cute function yet. Qt's 'std::pair<QBezier, "
         "QBezier> QBezier::split() const': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def stationaryYPoints(*__, **_) -> Never:
-    """
-    Qt's 'int QBezier::stationaryYPoints(qreal &t0, qreal &t1) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBezier.stationaryYPoints' has no cute function yet. Qt's 'int "
-        "QBezier::stationaryYPoints(qreal &t0, qreal &t1) const': takes a "
-        "number to change where it is.")

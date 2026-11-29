@@ -152,6 +152,12 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtCharts'
 
+  #  What C++ makes a QDateTimeAxisPrivate of, unasked, where a
+  #  QDateTimeAxisPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QDateTimeAxisPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDateTimeAxis',)
+
   #  A C++ QDateTimeAxisPrivate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

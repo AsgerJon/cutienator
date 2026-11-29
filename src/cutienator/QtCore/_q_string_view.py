@@ -7,6 +7,7 @@ QStringView binding of the Qt C++
 #  QtCore/qstringview.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -16,7 +17,7 @@ from ..occult import Rituals
 from . import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QChar, QLatin1String, QRegularExpression
   from . import QRegularExpressionMatch
@@ -47,15 +48,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringView that has a ritual and that Python can
-  call so far, 43 names in all: 'lengthHelperPointer', 'toString', 'maxSize',
+  call so far, 54 names in all: 'lengthHelperPointer', 'toString', 'maxSize',
   'size', '__getitem__', 'toLatin1', 'toUtf8', 'toLocal8Bit', 'at', 'mid',
   'left', 'right', 'first', 'last', 'sliced', 'chopped', 'truncate', 'chop',
-  'trimmed', 'compare', 'localeAwareCompare', 'startsWith', 'endsWith',
-  'indexOf', 'contains', 'count', 'lastIndexOf', 'isRightToLeft',
-  'isValidUtf16', 'isUpper', 'isLower', 'split', 'empty', 'front', 'back',
-  'max_size', 'isNull', 'isEmpty', 'length', 'verify',
-  'compare_single_char_helper', 'equal_helper', 'compare_helper'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
+  'endsWith', 'indexOf', 'contains', 'count', 'lastIndexOf', 'isRightToLeft',
+  'isValidUtf16', 'isUpper', 'isLower', 'toShort', 'toUShort', 'toInt',
+  'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat',
+  'toDouble', 'split', 'empty', 'front', 'back', 'max_size', 'isNull',
+  'isEmpty', 'length', 'verify', 'compare_single_char_helper',
+  'equal_helper', 'compare_helper'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,32 +75,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     short', which has no cute class yet.
   - Qt's 'QList<uint> QStringView::toUcs4() const': gives a type Python has
     no way to take yet.
-  - Qt's 'QStringView &QStringView::slice(qsizetype pos)': gives a type
-    Python has no way to take yet.
-  - Qt's 'QStringView &QStringView::slice(qsizetype pos, qsizetype n)': gives
-    a type Python has no way to take yet.
   - Qt's 'int QStringView::compare(QUtf8StringView other, Qt::CaseSensitivity
     cs) const': takes a type Python has no way to hand over yet.
-  - Qt's 'short QStringView::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QStringView::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'int QStringView::toInt(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'uint QStringView::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'long QStringView::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-  - Qt's 'ulong QStringView::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QStringView::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-  - Qt's 'qulonglong QStringView::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-  - Qt's 'float QStringView::toFloat(bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'double QStringView::toDouble(bool *ok) const': takes a number to
-    change where it is.
   - Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const': names
     'wchar_t', which has no cute class yet.
   - Qt's 'bool operator==(const QStringView &lhs, const QStringView &rhs)':
@@ -253,10 +232,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QStringView that has no cute function yet, 'arg',
     'begin', 'castHelper', 'cbegin', 'cend', 'constBegin', 'constData',
     'constEnd', 'crbegin', 'crend', 'data', 'end', 'fromArray', 'rbegin',
-    'rend', 'slice', 'toDouble', 'toFloat', 'toInt', 'toLong', 'toLongLong',
-    'toShort', 'toUInt', 'toULong', 'toULongLong', 'toUShort', 'toUcs4',
-    'toWCharArray', 'tokenize', 'utf16', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rend', 'toUcs4', 'toWCharArray', 'tokenize', 'utf16', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1693,6 +1670,263 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  bool QStringView::isLower() const
     return self.uglySide.call('ritual_ZNK11QStringView7isLowerEv')
 
+  @overload()
+  @overload(int)
+  def toShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QStringView::toShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QStringView::toShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView7toShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUShort(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QStringView::toUShort(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toUShort
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QStringView::toUShort(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView8toUShortEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QStringView::toInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QStringView::toInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView5toIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toUInt(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QStringView::toUInt(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toUInt
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QStringView::toUInt(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView6toUIntEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QStringView::toLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QStringView::toLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView6toLongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QStringView::toULong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toULong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QStringView::toULong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView7toULongEPbi', ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toLongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QStringView::toLongLong(bool *ok, int base) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toLongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QStringView::toLongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView10toLongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  @overload()
+  @overload(int)
+  def toULongLong(self, base: int = 10) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QStringView::toULongLong(bool *ok, int base)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toULongLong
+
+    Parameters
+    ----------
+
+    base : int
+      Passed on as it is. May be left out, as in Qt: it is then 10.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QStringView::toULongLong(bool *ok, int base) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView11toULongLongEPbi',
+        ctypes.addressof(ok), base,
+    )
+    return given, ok.value
+
+  def toFloat(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QStringView::toFloat(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toFloat
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QStringView::toFloat(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView7toFloatEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def toDouble(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QStringView::toDouble(bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toDouble
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QStringView::toDouble(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK11QStringView8toDoubleEPb', ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   @overload(str)
   @overload(str, Qt.SplitBehavior)
   @overload(str, Qt.SplitBehavior, Qt.CaseSensitivity)
@@ -2023,6 +2257,57 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  void QStringView::chop(qsizetype n)
     self.uglySide.call('ritual_ZN11QStringView4chopEx', n)
 
+  @overload(int)
+  def slice(self, pos: int) -> Optional[QStringView]:
+    """
+    Calls Qt's 'QStringView &QStringView::slice(qsizetype pos)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QStringView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QStringView &QStringView::slice(qsizetype pos)
+    address = self.uglySide.call('ritual_ZN11QStringView5sliceEx', pos)
+    return QStringView._cuteAt(address)
+
+  @overload(int, int)
+  def slice(self, pos: int, n: int) -> Optional[QStringView]:
+    """
+    Calls Qt's 'QStringView &QStringView::slice(qsizetype pos, qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#slice
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    n : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QStringView]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QStringView &QStringView::slice(qsizetype pos, qsizetype n)
+    address = self.uglySide.call('ritual_ZN11QStringView5sliceExx', pos, n)
+    return QStringView._cuteAt(address)
+
   @overload()
   @overload(int)
   @overload(int, int)
@@ -2210,130 +2495,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         "'QStringView.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QStringView::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def slice(*__, **_) -> Never:
-    """
-    - Qt's 'QStringView &QStringView::slice(qsizetype pos)': gives a type
-      Python has no way to take yet.
-    - Qt's 'QStringView &QStringView::slice(qsizetype pos, qsizetype n)':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.slice' has no cute function yet. Qt's 'QStringView "
-        "&QStringView::slice(qsizetype pos)': gives a type Python has no "
-        "way to take yet. Qt's 'QStringView &QStringView::slice(qsizetype "
-        "pos, qsizetype n)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    Qt's 'double QStringView::toDouble(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toDouble' has no cute function yet. Qt's 'double "
-        "QStringView::toDouble(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    Qt's 'float QStringView::toFloat(bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toFloat' has no cute function yet. Qt's 'float "
-        "QStringView::toFloat(bool *ok) const': takes a number to change "
-        "where it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    Qt's 'int QStringView::toInt(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toInt' has no cute function yet. Qt's 'int "
-        "QStringView::toInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    Qt's 'long QStringView::toLong(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toLong' has no cute function yet. Qt's 'long "
-        "QStringView::toLong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    Qt's 'qlonglong QStringView::toLongLong(bool *ok, int base) const': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QStringView::toLongLong(bool *ok, int base) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    Qt's 'short QStringView::toShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toShort' has no cute function yet. Qt's 'short "
-        "QStringView::toShort(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    Qt's 'uint QStringView::toUInt(bool *ok, int base) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toUInt' has no cute function yet. Qt's 'uint "
-        "QStringView::toUInt(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    Qt's 'ulong QStringView::toULong(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toULong' has no cute function yet. Qt's 'ulong "
-        "QStringView::toULong(bool *ok, int base) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    Qt's 'qulonglong QStringView::toULongLong(bool *ok, int base) const':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toULongLong' has no cute function yet. Qt's "
-        "'qulonglong QStringView::toULongLong(bool *ok, int base) const': "
-        "takes a number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    Qt's 'ushort QStringView::toUShort(bool *ok, int base) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QStringView.toUShort' has no cute function yet. Qt's 'ushort "
-        "QStringView::toUShort(bool *ok, int base) const': takes a number "
-        "to change where it is.")
 
   @staticmethod
   def toUcs4(*__, **_) -> Never:

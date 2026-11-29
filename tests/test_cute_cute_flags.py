@@ -182,14 +182,25 @@ class TestCuteCuteFlags(BaseTest):
     self.assertIs((left | top) ^ left, top)
     self.assertIs(~_Align.NULL, _Align(-1))
 
-  def test_bits_with_what_is_no_value_of_the_class(self) -> None:
-    """Bits with a number or other flags are refused."""
-    for other in (0x20, _Small.First, _Mode.One):
+  def test_bits_with_a_bare_number(self) -> None:
+    """Bits with a bare number are refused."""
+    for operate in (lambda a, b: a | b, lambda a, b: a & b,
+                    lambda a, b: a ^ b):
+      with self.assertRaises(TypeError):
+        operate(_Align.AlignLeft, 0x20)
+
+  def test_bits_with_another_class(self) -> None:
+    """Bits with flags of another class or a member of an enum give a
+    plain number, as C++ does."""
+    left = _Align.AlignLeft.value
+    for other in (_Small.First, _Mode.One):
       with self.subTest(other=other):
+        number = other.value
         for operate in (lambda a, b: a | b, lambda a, b: a & b,
                         lambda a, b: a ^ b):
-          with self.assertRaises(TypeError):
-            operate(_Align.AlignLeft, other)
+          given = operate(_Align.AlignLeft, other)
+          self.assertIs(type(given), int)
+          self.assertEqual(given, operate(left, number))
 
   def test_a_value_holds_another(self) -> None:
     """A value holds another of its class when it has each of its bits;

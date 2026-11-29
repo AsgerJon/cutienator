@@ -89,6 +89,12 @@ class QSortedModelEngine(QCompletionEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSortedModelEngine'
 
+  #  What C++ makes a QSortedModelEngine of, unasked, where a
+  #  QSortedModelEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSortedModelEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCompleterPrivate',)
+
   #  A C++ QSortedModelEngine Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -112,7 +118,7 @@ class QSortedModelEngine(QCompletionEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QModelIndex)
-  def sortOrder(self, a0: QModelIndex) -> Qt.SortOrder:
+  def sortOrder(self, parent: QModelIndex) -> Qt.SortOrder:
     """
     Calls Qt's 'Qt::SortOrder QSortedModelEngine::sortOrder(const QModelIndex
     &a0) const'.
@@ -122,7 +128,7 @@ class QSortedModelEngine(QCompletionEngine):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -138,7 +144,7 @@ class QSortedModelEngine(QCompletionEngine):
     #      const
     return Qt.SortOrder(self.uglySide.call(
         'ritual_ZNK18QSortedModelEngine9sortOrderERK11QModelIndex',
-        self._valueOf(a0),
+        self._valueOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,7 +208,7 @@ class QSortedModelEngine(QCompletionEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QModelIndex, int)
-  def filter(self, a0: str, a1: QModelIndex, a2: int) -> QMatchData:
+  def filter(self, part: str, parent: QModelIndex, a2: int) -> QMatchData:
     """
     Calls Qt's 'QMatchData QSortedModelEngine::filter(const QString &a0,
     const QModelIndex &a1, int a2)'.
@@ -212,10 +218,10 @@ class QSortedModelEngine(QCompletionEngine):
     Parameters
     ----------
 
-    a0 : str
+    part : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
@@ -236,16 +242,16 @@ class QSortedModelEngine(QCompletionEngine):
       ritual = (
           'ritual_own_ZN18QSortedModelEngine6filterERK7QStringRK11QModelInd'
           'exi')
-    address = self.uglySide.call(ritual, a0, self._valueOf(a1), a2)
+    address = self.uglySide.call(ritual, part, self._valueOf(parent), a2)
     from . import QMatchData
     return QMatchData._cuteOwning(address)
 
   @overload(str, QModelIndex, Qt.SortOrder)
   def indexHint(
       self,
-      a0: str,
-      a1: QModelIndex,
-      a2: Qt.SortOrder,
+      part: str,
+      parent: QModelIndex,
+      order: Qt.SortOrder,
   ) -> QIndexMapper:
     """
     Calls Qt's 'QIndexMapper QSortedModelEngine::indexHint(QString a0, const
@@ -256,14 +262,14 @@ class QSortedModelEngine(QCompletionEngine):
     Parameters
     ----------
 
-    a0 : str
+    part : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Qt.SortOrder
+    order : Qt.SortOrder
       Passed on as its number.
 
     Returns
@@ -277,7 +283,7 @@ class QSortedModelEngine(QCompletionEngine):
     address = self.uglySide.call(
         'ritual_ZN18QSortedModelEngine9indexHintE7QStringRK11QModelIndexN2Q'
         't9SortOrderE',
-        a0, self._valueOf(a1), a2.value,
+        part, self._valueOf(parent), order.value,
     )
     from . import QIndexMapper
     return QIndexMapper._cuteOwning(address)

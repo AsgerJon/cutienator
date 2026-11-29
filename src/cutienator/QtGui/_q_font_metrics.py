@@ -7,6 +7,7 @@ QFontMetrics binding of the Qt C++
 #  QtGui/qfontmetrics.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,9 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QChar, QRect
+  from ..QtCore import QChar, QRect, QSize
   from . import QFont, QPaintDevice, QTextOption
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -28,6 +29,7 @@ else:
   QChar = WAIT['QChar']
   QFont = WAIT['QFont']
   QPaintDevice = WAIT['QPaintDevice']
+  QRect = WAIT['QRect']
   QTextOption = WAIT['QTextOption']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,13 +50,13 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontMetrics that has a ritual and that Python can
-  call so far, 26 names in all: 'ascent', 'capHeight', 'descent', 'height',
-  'leading', 'lineSpacing', 'minLeftBearing', 'minRightBearing', 'maxWidth',
-  'xHeight', 'averageCharWidth', 'inFont', 'inFontUcs4', 'leftBearing',
-  'rightBearing', 'horizontalAdvance', 'boundingRect', 'tightBoundingRect',
-  'elidedText', 'underlinePos', 'overlinePos', 'strikeOutPos', 'lineWidth',
-  'fontDpi', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  call so far, 28 names in all: 'swap', 'ascent', 'capHeight', 'descent',
+  'height', 'leading', 'lineSpacing', 'minLeftBearing', 'minRightBearing',
+  'maxWidth', 'xHeight', 'averageCharWidth', 'inFont', 'inFontUcs4',
+  'leftBearing', 'rightBearing', 'horizontalAdvance', 'boundingRect', 'size',
+  'tightBoundingRect', 'elidedText', 'underlinePos', 'overlinePos',
+  'strikeOutPos', 'lineWidth', 'fontDpi', '__eq__', '__ne__'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,16 +69,6 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QFontMetrics &QFontMetrics::operator=(QFontMetrics &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QFontMetrics::swap(QFontMetrics &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'QRect QFontMetrics::boundingRect(const QRect &r, int flags, const
-    QString &text, int tabstops, int *tabarray) const': takes a number to
-    change where it is.
-  - Qt's 'QRect QFontMetrics::boundingRect(int x, int y, int w, int h, int
-    flags, const QString &text, int tabstops, int *tabarray) const': takes a
-    number to change where it is.
-  - Qt's 'QSize QFontMetrics::size(int flags, const QString &str, int
-    tabstops, int *tabarray) const': takes a number to change where it is.
 
   What to expect
   --------------
@@ -90,9 +82,6 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFontMetrics back gives a copy the ritual made for
     Python, in a new cute QFontMetrics.
-  - Each name of Qt's QFontMetrics that has no cute function yet, 'size',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,7 +212,7 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK12QFontMetrics16averageCharWidthEv')
 
   @overload(QChar)
-  def inFont(self, a0: QChar) -> bool:
+  def inFont(self, ch: QChar) -> bool:
     """
     Calls Qt's 'bool QFontMetrics::inFont(QChar a0) const'.
 
@@ -232,12 +221,12 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar
+    ch : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  bool QFontMetrics::inFont(QChar a0) const
     return self.uglySide.call(
-        'ritual_ZNK12QFontMetrics6inFontE5QChar', self._valueOf(a0),
+        'ritual_ZNK12QFontMetrics6inFontE5QChar', self._valueOf(ch),
     )
 
   @overload(int)
@@ -257,7 +246,7 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK12QFontMetrics10inFontUcs4Ej', ucs4)
 
   @overload(QChar)
-  def leftBearing(self, a0: QChar) -> int:
+  def leftBearing(self, ch: QChar) -> int:
     """
     Calls Qt's 'int QFontMetrics::leftBearing(QChar a0) const'.
 
@@ -266,16 +255,16 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar
+    ch : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  int QFontMetrics::leftBearing(QChar a0) const
     return self.uglySide.call(
-        'ritual_ZNK12QFontMetrics11leftBearingE5QChar', self._valueOf(a0),
+        'ritual_ZNK12QFontMetrics11leftBearingE5QChar', self._valueOf(ch),
     )
 
   @overload(QChar)
-  def rightBearing(self, a0: QChar) -> int:
+  def rightBearing(self, ch: QChar) -> int:
     """
     Calls Qt's 'int QFontMetrics::rightBearing(QChar a0) const'.
 
@@ -284,17 +273,17 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar
+    ch : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  int QFontMetrics::rightBearing(QChar a0) const
     return self.uglySide.call(
-        'ritual_ZNK12QFontMetrics12rightBearingE5QChar', self._valueOf(a0),
+        'ritual_ZNK12QFontMetrics12rightBearingE5QChar', self._valueOf(ch),
     )
 
   @overload(str)
   @overload(str, int)
-  def horizontalAdvance(self, a0: str, len: int = -1) -> int:
+  def horizontalAdvance(self, text: str, len: int = -1) -> int:
     """
     Calls Qt's 'int QFontMetrics::horizontalAdvance(const QString &a0, int
     len) const'.
@@ -305,7 +294,7 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
 
     len : int
@@ -313,11 +302,11 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     """
     #  int QFontMetrics::horizontalAdvance(const QString &a0, int len) const
     return self.uglySide.call(
-        'ritual_ZNK12QFontMetrics17horizontalAdvanceERK7QStringi', a0, len,
+        'ritual_ZNK12QFontMetrics17horizontalAdvanceERK7QStringi', text, len,
     )
 
   @overload(str, QTextOption)
-  def horizontalAdvance(self, a0: str, textOption: QTextOption) -> int:
+  def horizontalAdvance(self, text: str, textOption: QTextOption) -> int:
     """
     Calls Qt's 'int QFontMetrics::horizontalAdvance(const QString &a0, const
     QTextOption &textOption) const'.
@@ -328,7 +317,7 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
 
     textOption : QTextOption
@@ -340,11 +329,11 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK12QFontMetrics17horizontalAdvanceERK7QStringRK11QTextOpt'
         'ion',
-        a0, self._valueOf(textOption),
+        text, self._valueOf(textOption),
     )
 
   @overload(QChar)
-  def horizontalAdvance(self, a0: QChar) -> int:
+  def horizontalAdvance(self, ch: QChar) -> int:
     """
     Calls Qt's 'int QFontMetrics::horizontalAdvance(QChar a0) const'.
 
@@ -354,13 +343,13 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar
+    ch : QChar
       Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
     """
     #  int QFontMetrics::horizontalAdvance(QChar a0) const
     return self.uglySide.call(
         'ritual_ZNK12QFontMetrics17horizontalAdvanceE5QChar',
-        self._valueOf(a0),
+        self._valueOf(ch),
     )
 
   @overload(QChar)
@@ -447,6 +436,158 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
+
+  @overload(QRect, int, str)
+  @overload(QRect, int, str, int)
+  def boundingRect(
+      self,
+      r: QRect,
+      flags: int,
+      text: str,
+      tabstops: int = 0,
+  ) -> Tuple[QRect, int]:
+    """
+    Calls Qt's 'QRect QFontMetrics::boundingRect(const QRect &r, int flags,
+    const QString &text, int tabstops, int *tabarray) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontmetrics.html#boundingRect
+
+    Parameters
+    ----------
+
+    r : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    flags : int
+      Passed on as it is.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tabstops : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[QRect, int]
+      A new cute QRect around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'tabarray'.
+    """
+    #  QRect QFontMetrics::boundingRect(const QRect &r, int flags, const
+    #      QString &text, int tabstops, int *tabarray) const
+    tabarray = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK12QFontMetrics12boundingRectERK5QRectiRK7QStringiPi',
+        self._valueOf(r), flags, text, tabstops, ctypes.addressof(tabarray),
+    )
+    from ..QtCore import QRect
+    given = QRect._cuteOwning(address)
+    return given, tabarray.value
+
+  @overload(int, int, int, int, int, str)
+  @overload(int, int, int, int, int, str, int)
+  def boundingRect(
+      self,
+      x: int,
+      y: int,
+      w: int,
+      h: int,
+      flags: int,
+      text: str,
+      tabstops: int = 0,
+  ) -> Tuple[QRect, int]:
+    """
+    Calls Qt's 'QRect QFontMetrics::boundingRect(int x, int y, int w, int h,
+    int flags, const QString &text, int tabstops, int *tabarray) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontmetrics.html#boundingRect
+
+    Parameters
+    ----------
+
+    x : int
+      Passed on as it is.
+
+    y : int
+      Passed on as it is.
+
+    w : int
+      Passed on as it is.
+
+    h : int
+      Passed on as it is.
+
+    flags : int
+      Passed on as it is.
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tabstops : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[QRect, int]
+      A new cute QRect around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'tabarray'.
+    """
+    #  QRect QFontMetrics::boundingRect(int x, int y, int w, int h, int
+    #      flags, const QString &text, int tabstops, int *tabarray) const
+    tabarray = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK12QFontMetrics12boundingRectEiiiiiRK7QStringiPi',
+        x, y, w, h, flags, text, tabstops, ctypes.addressof(tabarray),
+    )
+    from ..QtCore import QRect
+    given = QRect._cuteOwning(address)
+    return given, tabarray.value
+
+  @overload(int, str)
+  @overload(int, str, int)
+  def size(
+      self,
+      flags: int,
+      str: str,
+      tabstops: int = 0,
+  ) -> Tuple[QSize, int]:
+    """
+    Calls Qt's 'QSize QFontMetrics::size(int flags, const QString &str, int
+    tabstops, int *tabarray) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontmetrics.html#size
+
+    Parameters
+    ----------
+
+    flags : int
+      Passed on as it is.
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tabstops : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Tuple[QSize, int]
+      A new cute QSize around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'tabarray'.
+    """
+    #  QSize QFontMetrics::size(int flags, const QString &str, int tabstops,
+    #      int *tabarray) const
+    tabarray = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK12QFontMetrics4sizeEiRK7QStringiPi',
+        flags, str, tabstops, ctypes.addressof(tabarray),
+    )
+    from ..QtCore import QSize
+    given = QSize._cuteOwning(address)
+    return given, tabarray.value
 
   @overload(str)
   def tightBoundingRect(self, text: str) -> QRect:
@@ -758,24 +899,21 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def size(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QFontMetrics) -> None:
     """
-    Qt's 'QSize QFontMetrics::size(int flags, const QString &str, int
-    tabstops, int *tabarray) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QFontMetrics.size' has no cute function yet. Qt's 'QSize "
-        "QFontMetrics::size(int flags, const QString &str, int tabstops, "
-        "int *tabarray) const': takes a number to change where it is.")
+    Calls Qt's 'void QFontMetrics::swap(QFontMetrics &other)'.
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qfontmetrics.html#swap
+
+    Parameters
+    ----------
+
+    other : QFontMetrics
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QFontMetrics::swap(QFontMetrics &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFontMetrics.swap' has no cute function yet. Qt's 'void "
-        "QFontMetrics::swap(QFontMetrics &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QFontMetrics::swap(QFontMetrics &other)
+    self.uglySide.call(
+        'ritual_ZN12QFontMetrics4swapERS_', self._addressOf(other),
+    )

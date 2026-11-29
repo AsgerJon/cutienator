@@ -16,9 +16,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
   """
@@ -33,8 +30,9 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDnsMailExchangeRecord that has a ritual and that
-  Python can call so far, 4 names in all: 'exchange', 'name', 'preference',
-  'timeToLive'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'swap', 'exchange', 'name',
+  'preference', 'timeToLive'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +46,6 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDnsMailExchangeRecord::~QDnsMailExchangeRecord()': the destructor:
     Python removes its C++ QDnsMailExchangeRecord by it, and has no other use
     for it.
-  - Qt's 'void QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord &other)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -63,9 +59,6 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDnsMailExchangeRecord back gives a copy the ritual
     made for Python, in a new cute QDnsMailExchangeRecord.
-  - Each name of Qt's QDnsMailExchangeRecord that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,16 +221,25 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QDnsMailExchangeRecord) -> None:
     """
-    Qt's 'void QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord &other)':
-    takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdnsmailexchangerecord.html#swap
+
+    Parameters
+    ----------
+
+    other : QDnsMailExchangeRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QDnsMailExchangeRecord.swap' has no cute function yet. Qt's 'void "
-        "QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord &other)': "
-        "takes a type Python has no way to hand over yet.")
+    #  void QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord &other)
+    self.uglySide.call(
+        'ritual_ZN22QDnsMailExchangeRecord4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QDnsMailExchangeRecord>': the list of QDnsMailExchangeRecord,

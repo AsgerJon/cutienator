@@ -189,7 +189,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QPalette)
-  def setPalette(a0: QPalette) -> None:
+  def setPalette(palette: QPalette) -> None:
     """
     Calls Qt's 'void QToolTip::setPalette(const QPalette &a0)'.
 
@@ -198,13 +198,14 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QPalette
+    palette : QPalette
       Passed on as a value: Qt reads the C++ QPalette, which stays Python's
       own.
     """
     #  void QToolTip::setPalette(const QPalette &a0)
     Rituals.call(
-        'ritual_ZN8QToolTip10setPaletteERK8QPalette', CuteMixin._valueOf(a0),
+        'ritual_ZN8QToolTip10setPaletteERK8QPalette',
+        CuteMixin._valueOf(palette),
     )
 
   @staticmethod
@@ -227,7 +228,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QFont)
-  def setFont(a0: QFont) -> None:
+  def setFont(font: QFont) -> None:
     """
     Calls Qt's 'void QToolTip::setFont(const QFont &a0)'.
 
@@ -236,12 +237,12 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QFont
+    font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
     """
     #  void QToolTip::setFont(const QFont &a0)
     Rituals.call(
-        'ritual_ZN8QToolTip7setFontERK5QFont', CuteMixin._valueOf(a0),
+        'ritual_ZN8QToolTip7setFontERK5QFont', CuteMixin._valueOf(font),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

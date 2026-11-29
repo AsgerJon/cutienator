@@ -7,6 +7,7 @@ QValidator binding of the Qt C++
 #  QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QLocale, QMetaObject
 else:
@@ -43,9 +44,9 @@ class QValidator(QObject):
   -----------
 
   Every function of Qt's QValidator that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'setLocale', 'locale',
-  'changed'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  call so far, 7 names in all: 'metaObject', 'tr', 'setLocale', 'locale',
+  'validate', 'fixup', 'changed'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,10 +57,6 @@ class QValidator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QValidator::~QValidator()': the destructor: Python never removes a
     C++ QValidator.
-  - Qt's 'State QValidator::validate(QString &a0, int &a1) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QValidator::fixup(QString &a0) const': takes a type Python has
-    no way to hand over yet.
   - Qt's 'QValidatorPrivate *QValidator::d_func()': gives
     'QValidatorPrivate', which has no cute class yet.
   - Qt's 'const QValidatorPrivate *QValidator::d_func() const': gives
@@ -86,8 +83,8 @@ class QValidator(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QValidator that has no cute function yet, '__init__',
-    'fixup', 'validate', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QValidator, each a class in here as in C++,
@@ -221,6 +218,41 @@ class QValidator(QObject):
     from ..QtCore import QLocale
     return QLocale._cuteOwning(address)
 
+  @overload(str, int)
+  def validate(self, input: str, pos: int) -> Tuple[State, str, int]:
+    """
+    Calls Qt's 'State QValidator::validate(QString &a0, int &a1) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#validate
+
+    Parameters
+    ----------
+
+    input : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'State(number)' gives.
+      Then what Qt left in 'input' and 'pos'.
+    """
+    #  State QValidator::validate(QString &a0, int &a1) const
+    input = Rituals.holdText(input)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK10QValidator8validateER7QStringRi',
+        input, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(input), pos.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +333,31 @@ class QValidator(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str)
+  def fixup(self, a0: str) -> str:
+    """
+    Calls Qt's 'void QValidator::fixup(QString &a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvalidator.html#fixup
+
+    Parameters
+    ----------
+
+    a0 : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    Returns
+    -------
+
+    str
+      What Qt left in 'a0', in that order.
+    """
+    #  void QValidator::fixup(QString &a0) const
+    a0 = Rituals.holdText(a0)
+    self.uglySide.call('ritual_ZNK10QValidator5fixupER7QString', a0)
+    return Rituals.releaseText(a0)
+
   def changed(self) -> None:
     """
     Calls Qt's 'void QValidator::changed()'.
@@ -309,25 +366,3 @@ class QValidator(QObject):
     """
     #  void QValidator::changed()
     self.uglySide.call('ritual_ZN10QValidator7changedEv')
-
-  @staticmethod
-  def fixup(*__, **_) -> Never:
-    """
-    Qt's 'void QValidator::fixup(QString &a0) const': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValidator.fixup' has no cute function yet. Qt's 'void "
-        "QValidator::fixup(QString &a0) const': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def validate(*__, **_) -> Never:
-    """
-    Qt's 'State QValidator::validate(QString &a0, int &a1) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QValidator.validate' has no cute function yet. Qt's 'State "
-        "QValidator::validate(QString &a0, int &a1) const': takes a type "
-        "Python has no way to hand over yet.")

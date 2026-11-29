@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug
   from ..QtGui import QWindow
@@ -48,7 +48,7 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCapturableWindow that has a ritual and that Python
-  can call so far, 5 names in all: '__eq__', '__ne__', 'isValid',
+  can call so far, 6 names in all: 'swap', '__eq__', '__ne__', 'isValid',
   'description', '__rlshift__'. It can be made from Python, in 4 ways; see
   '__init__'.
 
@@ -64,8 +64,6 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QCapturableWindow &QCapturableWindow::operator=(QCapturableWindow
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCapturableWindow::swap(QCapturableWindow &other)': takes a
-    type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +82,6 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCapturableWindow back gives a copy the ritual made
     for Python, in a new cute QCapturableWindow.
-  - Each name of Qt's QCapturableWindow that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,16 +358,24 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QCapturableWindow) -> None:
     """
-    Qt's 'void QCapturableWindow::swap(QCapturableWindow &other)': takes a
-    type Python has no way to hand over yet.
+    Calls Qt's 'void QCapturableWindow::swap(QCapturableWindow &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcapturablewindow.html#swap
+
+    Parameters
+    ----------
+
+    other : QCapturableWindow
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QCapturableWindow.swap' has no cute function yet. Qt's 'void "
-        "QCapturableWindow::swap(QCapturableWindow &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QCapturableWindow::swap(QCapturableWindow &other)
+    self.uglySide.call(
+        'ritual_ZN17QCapturableWindow4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QCapturableWindow>': the list of QCapturableWindow, which

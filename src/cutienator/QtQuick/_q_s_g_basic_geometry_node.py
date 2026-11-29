@@ -19,12 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtGui import QMatrix4x4
-  from . import QSGClipNode, QSGGeometry
+  from . import QSGBasicGeometryNodePrivate, QSGClipNode, QSGGeometry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
+  QSGBasicGeometryNodePrivate = WAIT['QSGBasicGeometryNodePrivate']
   QSGClipNode = WAIT['QSGClipNode']
   QSGGeometry = WAIT['QSGGeometry']
 
@@ -47,7 +48,7 @@ class QSGBasicGeometryNode(QSGNode):
   Every function of Qt's QSGBasicGeometryNode that has a ritual and that
   Python can call so far, 6 names in all: 'setGeometry', 'geometry',
   'matrix', 'clipList', 'setRendererMatrix', 'setRendererClipList'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +57,6 @@ class QSGBasicGeometryNode(QSGNode):
     Python never removes a C++ QSGBasicGeometryNode.
   - Qt's 'QSGGeometry *QSGBasicGeometryNode::geometry()': takes in Python
     what 'const QSGGeometry *QSGBasicGeometryNode::geometry() const' takes.
-  - Qt's
-    'QSGBasicGeometryNode::QSGBasicGeometryNode(QSGBasicGeometryNodePrivate
-    &dd, NodeType type)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -84,6 +82,12 @@ class QSGBasicGeometryNode(QSGNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGBasicGeometryNode'
+
+  #  What C++ makes a QSGBasicGeometryNode of, unasked, where a
+  #  QSGBasicGeometryNode is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSGBasicGeometryNode is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGNode.NodeType',)
 
   #  A C++ QSGBasicGeometryNode Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -272,6 +276,38 @@ class QSGBasicGeometryNode(QSGNode):
     #  QSGBasicGeometryNode::QSGBasicGeometryNode(NodeType type)
     self._noteCreation(QSGBasicGeometryNode, lambda: Rituals.call(
         'ritual_ZN20QSGBasicGeometryNodeC1EN7QSGNode8NodeTypeE', type.value,
+    ))
+
+  @overload(QSGBasicGeometryNodePrivate, QSGNode.NodeType)
+  def __init__(
+      self,
+      dd: QSGBasicGeometryNodePrivate,
+      type: QSGNode.NodeType,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBasicGeometryNode::QSGBasicGeometryNode(QSGBasicGeometryNodePrivate
+    &dd, NodeType type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbasicgeometrynode.html#QSGBasicGeometryNode
+
+    Parameters
+    ----------
+
+    dd : QSGBasicGeometryNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QSGNode.NodeType
+      Passed on as its number.
+    """
+    #  QSGBasicGeometryNode::QSGBasicGeometryNode(QSGBasicGeometryNodePrivate
+    #      &dd, NodeType type)
+    self._noteCreation(QSGBasicGeometryNode, lambda: Rituals.call(
+        'ritual_ZN20QSGBasicGeometryNodeC1ER27QSGBasicGeometryNodePrivateN7'
+        'QSGNode8NodeTypeE',
+        self._addressOf(dd), type.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

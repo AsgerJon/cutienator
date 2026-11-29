@@ -158,6 +158,12 @@ class QQuickDragAttached(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickDragAttached'
 
+  #  What C++ makes a QQuickDragAttached of, unasked, where a
+  #  QQuickDragAttached is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickDragAttached is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickDragAttached Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -713,7 +719,7 @@ class QQuickDragAttached(QObject):
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def start(self, a0: Optional[QQmlV4Function]) -> None:
+  def start(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQuickDragAttached::start(QQmlV4FunctionPtr a0)'.
 
@@ -722,19 +728,19 @@ class QQuickDragAttached(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickDragAttached::start(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN18QQuickDragAttached5startEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   @overload(QQmlV4Function)
   @overload(NoneType)
-  def startDrag(self, a0: Optional[QQmlV4Function]) -> None:
+  def startDrag(self, args: Optional[QQmlV4Function]) -> None:
     """
     Calls Qt's 'void QQuickDragAttached::startDrag(QQmlV4FunctionPtr a0)'.
 
@@ -743,14 +749,14 @@ class QQuickDragAttached(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQmlV4Function]
+    args : Optional[QQmlV4Function]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickDragAttached::startDrag(QQmlV4FunctionPtr a0)
     self.uglySide.call(
         'ritual_ZN18QQuickDragAttached9startDragEP14QQmlV4Function',
-        self._addressOf(a0),
+        self._addressOf(args),
     )
 
   def cancel(self) -> None:

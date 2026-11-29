@@ -45,12 +45,12 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': takes a type Python has no way to hand over yet.
+    &a2)': names 'std::optional<int>', which has no cute class yet.
   - Qt's 'qsizetype
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': takes a type Python has no way to hand over yet.
+    &a2)': names 'std::optional<int>', which has no cute class yet.
   - Qt's
     'QtMultimediaPrivate::QPlatformAudioIOStream::QPlatformAudioIOStream(
     QAudioDevice m_audioDevice, QAudioFormat m_format, std::optional<int>
@@ -148,7 +148,7 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setVolume(self, a0: float) -> None:
+  def setVolume(self, volume: float) -> None:
     """
     Calls Qt's 'void
     QtMultimediaPrivate::QPlatformAudioIOStream::setVolume(float a0)'.
@@ -159,13 +159,13 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    volume : float
       Passed on as it is.
     """
     #  void QtMultimediaPrivate::QPlatformAudioIOStream::setVolume(float a0)
     self.uglySide.call(
         'ritual_ZN19QtMultimediaPrivate22QPlatformAudioIOStream9setVolumeEf',
-        a0,
+        volume,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +254,7 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': takes a type Python has no way to hand over yet.
+    &a2)': names 'std::optional<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QPlatformAudioIOStream.inferRingbufferBytes' "
@@ -262,8 +262,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferBytes(c"
         "onst std::optional<int> &ringbufferSize, const "
         "std::optional<NativePeriodFrames> &nativePeriodFrames, const "
-        "QAudioFormat &a2)': takes a type Python has no way to hand over "
-        "yet.")
+        "QAudioFormat &a2)': names 'std::optional<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def inferRingbufferFrames(*__, **_) -> Never:
@@ -272,7 +272,7 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
     QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames(const
     std::optional<int> &ringbufferSize, const
     std::optional<NativePeriodFrames> &nativePeriodFrames, const QAudioFormat
-    &a2)': takes a type Python has no way to hand over yet.
+    &a2)': names 'std::optional<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QPlatformAudioIOStream.inferRingbufferFrames' "
@@ -280,8 +280,8 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
         "QtMultimediaPrivate::QPlatformAudioIOStream::inferRingbufferFrames("
         "const std::optional<int> &ringbufferSize, const "
         "std::optional<NativePeriodFrames> &nativePeriodFrames, const "
-        "QAudioFormat &a2)': takes a type Python has no way to hand over "
-        "yet.")
+        "QAudioFormat &a2)': names 'std::optional<int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def isStopRequested(*__, **_) -> Never:

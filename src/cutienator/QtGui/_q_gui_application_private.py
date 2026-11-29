@@ -60,7 +60,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   -----------
 
   Every function of Qt's QGuiApplicationPrivate that has a ritual and that
-  Python can call so far, 84 names in all: 'q_func', 'init',
+  Python can call so far, 85 names in all: 'q_func', 'init',
   'createPlatformIntegration', 'createEventDispatcher',
   'eventDispatcherReady', 'notifyLayoutDirectionChange',
   'notifyActiveWindowChange', 'canQuitAutomatically', 'quit',
@@ -84,15 +84,16 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   'visualAlignment', 'getPixmapCursor', '_q_updateFocusObject', 'instance',
   'showModalWindow', 'hideModalWindow', 'updateBlockedStatus',
   'defaultModality', 'windowNeverBlocked', 'popupCount', 'activePopupWindow',
-  'activatePopup', 'closePopup', 'closeAllPopups', 'commitData', 'saveState',
-  'inputDeviceManager', 'colorProfileForA8Text', 'colorProfileForA32Text',
-  'applyQIconStyleHelper', 'notifyWindowIconChanged',
-  'applyWindowGeometrySpecificationTo', 'setApplicationState',
-  'resetCachedDevicePixelRatio', 'createActionPrivate',
-  'createShortcutPrivate', 'updatePalette', 'contextMenuEventType',
-  'qtGuiThreadPool', '_q_updatePrimaryScreenDpis', 'handleThemeChanged',
-  'setPalette', 'basePalette', 'handlePaletteChanged', 'notifyDragStarted',
-  'clearPalette'. It can be made from Python, in 1 way; see '__init__'.
+  'activatePopup', 'closePopup', 'closeAllPopups', 'tabletDevicePoint',
+  'commitData', 'saveState', 'inputDeviceManager', 'colorProfileForA8Text',
+  'colorProfileForA32Text', 'applyQIconStyleHelper',
+  'notifyWindowIconChanged', 'applyWindowGeometrySpecificationTo',
+  'setApplicationState', 'resetCachedDevicePixelRatio',
+  'createActionPrivate', 'createShortcutPrivate', 'updatePalette',
+  'contextMenuEventType', 'qtGuiThreadPool', '_q_updatePrimaryScreenDpis',
+  'handleThemeChanged', 'setPalette', 'basePalette', 'handlePaletteChanged',
+  'notifyDragStarted', 'clearPalette'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,8 +115,6 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   - Qt's 'bool QGuiApplicationPrivate::isWindowBlocked(QWindow *window,
     QWindow **blockingWindow) const': takes a type Python has no way to hand
     over yet.
-  - Qt's 'TabletPointData &QGuiApplicationPrivate::tabletDevicePoint(qint64
-    deviceId)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -135,7 +134,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     is as in C++.
   - Python never removes the C++ QGuiApplicationPrivate.
   - Each name of Qt's QGuiApplicationPrivate that has no cute function yet,
-    'isWindowBlocked', 'processNativeEvent', 'tabletDevicePoint',
+    'isWindowBlocked', 'processNativeEvent',
     'updateFilteredScreenOrientation', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -211,6 +210,14 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QGuiApplicationPrivate::QLastCursorPosition'
+
+    #  What C++ makes a QGuiApplicationPrivate::QLastCursorPosition of,
+    #  unasked, where a QGuiApplicationPrivate::QLastCursorPosition is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QGuiApplicationPrivate::QLastCursorPosition is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('QPointF',)
 
     #  Qt's '~QGuiApplicationPrivate::QLastCursorPosition()'. Naming it makes
     #  this a value class: Python owns every C++
@@ -642,6 +649,13 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QGuiApplicationPrivate::TabletPointData'
+
+    #  What C++ makes a QGuiApplicationPrivate::TabletPointData of, unasked,
+    #  where a QGuiApplicationPrivate::TabletPointData is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QGuiApplicationPrivate::TabletPointData is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('int',)
 
     #  Qt's '~QGuiApplicationPrivate::TabletPointData()'. Naming it makes
     #  this a value class: Python owns every C++
@@ -2077,6 +2091,36 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     )
 
   @staticmethod
+  @overload(int)
+  def tabletDevicePoint(deviceId: int) -> Optional[TabletPointData]:
+    """
+    Calls Qt's 'TabletPointData
+    &QGuiApplicationPrivate::tabletDevicePoint(qint64 deviceId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qguiapplicationprivate.html#tabletDevicePoint
+
+    Parameters
+    ----------
+
+    deviceId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[TabletPointData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  TabletPointData &QGuiApplicationPrivate::tabletDevicePoint(qint64
+    #      deviceId)
+    address = Rituals.call(
+        'ritual_ZN22QGuiApplicationPrivate17tabletDevicePointEx', deviceId,
+    )
+    return QGuiApplicationPrivate.TabletPointData._cuteAt(address)
+
+  @staticmethod
   def inputDeviceManager() -> Optional[QInputDeviceManager]:
     """
     Calls Qt's 'QInputDeviceManager
@@ -2934,7 +2978,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
 
   @overload(QDrag)
   @overload(NoneType)
-  def notifyDragStarted(self, a0: Optional[QDrag]) -> None:
+  def notifyDragStarted(self, drag: Optional[QDrag]) -> None:
     """
     Calls Qt's 'void QGuiApplicationPrivate::notifyDragStarted(const QDrag
     *a0)'.
@@ -2945,7 +2989,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QDrag]
+    drag : Optional[QDrag]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2955,7 +2999,7 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
       ritual = (
           'ritual_own_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDra'
           'g')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(drag))
 
   @staticmethod
   def isWindowBlocked(*__, **_) -> Never:
@@ -2982,18 +3026,6 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
         "yet. Qt's 'bool QGuiApplicationPrivate::processNativeEvent(QWindow "
         "*window, const QByteArray &eventType, void *message, qintptr "
         "*result)': names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def tabletDevicePoint(*__, **_) -> Never:
-    """
-    Qt's 'TabletPointData &QGuiApplicationPrivate::tabletDevicePoint(qint64
-    deviceId)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGuiApplicationPrivate.tabletDevicePoint' has no cute function "
-        "yet. Qt's 'TabletPointData "
-        "&QGuiApplicationPrivate::tabletDevicePoint(qint64 deviceId)': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def updateFilteredScreenOrientation(*__, **_) -> Never:

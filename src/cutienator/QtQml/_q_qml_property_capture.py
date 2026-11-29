@@ -201,7 +201,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
 
   @overload(QQmlNotifier)
   @overload(NoneType)
-  def captureProperty(self, a0: Optional[QQmlNotifier]) -> None:
+  def captureProperty(self, n: Optional[QQmlNotifier]) -> None:
     """
     Calls Qt's 'void QQmlPropertyCapture::captureProperty(QQmlNotifier *a0)'.
 
@@ -211,14 +211,14 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlNotifier]
+    n : Optional[QQmlNotifier]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlPropertyCapture::captureProperty(QQmlNotifier *a0)
     self.uglySide.call(
         'ritual_ZN19QQmlPropertyCapture15capturePropertyEP12QQmlNotifier',
-        self._addressOf(a0),
+        self._addressOf(n),
     )
 
   @overload(QObject, int, int)
@@ -227,7 +227,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, int, int, bool)
   def captureProperty(
       self,
-      a0: Optional[QObject],
+      o: Optional[QObject],
       a1: int,
       a2: int,
       doNotify: bool = True,
@@ -242,7 +242,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -259,7 +259,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     #      bool doNotify)
     self.uglySide.call(
         'ritual_ZN19QQmlPropertyCapture15capturePropertyEP7QObjectiib',
-        self._addressOf(a0, 'QObject'), a1, a2, doNotify,
+        self._addressOf(o, 'QObject'), a1, a2, doNotify,
     )
 
   @overload(QObject, QQmlPropertyCache, QQmlPropertyData)
@@ -280,7 +280,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, NoneType, bool)
   def captureProperty(
       self,
-      a0: Optional[QObject],
+      o: Optional[QObject],
       a1: Optional[QQmlPropertyCache],
       a2: Optional[QQmlPropertyData],
       doNotify: bool = True,
@@ -295,7 +295,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -315,7 +315,7 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QQmlPropertyCapture15capturePropertyEP7QObjectPK17QQmlP'
         'ropertyCachePK16QQmlPropertyDatab',
-        self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        self._addressOf(o, 'QObject'), self._addressOf(a1),
         self._addressOf(a2), doNotify,
     )
 

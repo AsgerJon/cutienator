@@ -496,7 +496,7 @@ class QAudioDecoder(QObject):
     self.uglySide.call('ritual_ZN13QAudioDecoder4stopEv')
 
   @overload(bool)
-  def bufferAvailableChanged(self, a0: bool) -> None:
+  def bufferAvailableChanged(self, available: bool) -> None:
     """
     Calls Qt's 'void QAudioDecoder::bufferAvailableChanged(bool a0)'.
 
@@ -506,12 +506,12 @@ class QAudioDecoder(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    available : bool
       Passed on as it is.
     """
     #  void QAudioDecoder::bufferAvailableChanged(bool a0)
     self.uglySide.call(
-        'ritual_ZN13QAudioDecoder22bufferAvailableChangedEb', a0,
+        'ritual_ZN13QAudioDecoder22bufferAvailableChangedEb', available,
     )
 
   def bufferReady(self) -> None:

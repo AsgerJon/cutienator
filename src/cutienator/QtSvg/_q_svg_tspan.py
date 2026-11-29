@@ -16,12 +16,22 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QSvgNode, QSvgText
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -40,17 +50,15 @@ class QSvgTspan(QSvgNode):
   -----------
 
   Every function of Qt's QSvgTspan that has a ritual and that Python can call
-  so far, 6 names in all: 'type', 'addText', 'text', 'isTspan',
-  'setWhitespaceMode', 'whitespaceMode'. It can be made from Python, in 1
-  way; see '__init__'.
+  so far, 7 names in all: 'type', 'drawCommand', 'addText', 'text',
+  'isTspan', 'setWhitespaceMode', 'whitespaceMode'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgTspan::~QSvgTspan()': the destructor: Python never removes a
     C++ QSvgTspan.
-  - Qt's 'void QSvgTspan::drawCommand(QPainter *a0, QSvgExtraStates &a1)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,6 +83,12 @@ class QSvgTspan(QSvgNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgTspan'
+
+  #  What C++ makes a QSvgTspan of, unasked, where a QSvgTspan is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QSvgTspan is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSvgNode',)
 
   #  A C++ QSvgTspan Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -242,6 +256,36 @@ class QSvgTspan(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgTspan::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtspan.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgTspan::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   @overload(str)
   def addText(self, text: str) -> None:

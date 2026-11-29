@@ -18,7 +18,7 @@ from ..QtCore import Qt, QObject
 from . import QSqlQueryModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QModelIndex, QVariant
   from . import QSqlDatabase, QSqlIndex, QSqlRecord, QSqlTableModelPrivate
@@ -30,6 +30,7 @@ else:
   QSqlDatabase = WAIT['QSqlDatabase']
   QSqlIndex = WAIT['QSqlIndex']
   QSqlRecord = WAIT['QSqlRecord']
+  QSqlTableModelPrivate = WAIT['QSqlTableModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,16 +50,17 @@ class QSqlTableModel(QSqlQueryModel):
   -----------
 
   Every function of Qt's QSqlTableModel that has a ritual and that Python can
-  call so far, 44 names in all: 'metaObject', 'tr', 'd_func', 'setTable',
+  call so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'setTable',
   'tableName', 'flags', 'record', 'data', 'setData', 'clearItemData',
   'headerData', 'isDirty', 'clear', 'setEditStrategy', 'editStrategy',
   'primaryKey', 'database', 'fieldIndex', 'sort', 'setSort', 'filter',
   'setFilter', 'rowCount', 'removeColumns', 'removeRows', 'insertRows',
   'insertRecord', 'setRecord', 'revertRow', 'select', 'selectRow', 'submit',
-  'revert', 'submitAll', 'revertAll', 'beforeDelete', 'updateRowInTable',
-  'insertRowIntoTable', 'deleteRowFromTable', 'orderByClause',
-  'selectStatement', 'setPrimaryKey', 'indexInQuery', 'primaryValues'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'revert', 'submitAll', 'revertAll', 'primeInsert', 'beforeInsert',
+  'beforeUpdate', 'beforeDelete', 'updateRowInTable', 'insertRowIntoTable',
+  'deleteRowFromTable', 'orderByClause', 'selectStatement', 'setPrimaryKey',
+  'indexInQuery', 'primaryValues'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,15 +73,6 @@ class QSqlTableModel(QSqlQueryModel):
     in Python what 'QSqlTableModelPrivate *QSqlTableModel::d_func()' takes.
   - Qt's 'QSqlTableModel::~QSqlTableModel()': the destructor: Python never
     removes a C++ QSqlTableModel.
-  - Qt's 'void QSqlTableModel::primeInsert(int row, QSqlRecord &record)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSqlTableModel::beforeInsert(QSqlRecord &record)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QSqlTableModel::beforeUpdate(int row, QSqlRecord &record)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
-    *parent, const QSqlDatabase &db)': takes a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------
@@ -100,9 +93,6 @@ class QSqlTableModel(QSqlQueryModel):
   - Qt tells when it has removed the C++ QSqlTableModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSqlTableModel that has no cute function yet,
-    'beforeInsert', 'beforeUpdate', 'primeInsert', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSqlTableModel, each a class in here as in
@@ -172,6 +162,12 @@ class QSqlTableModel(QSqlQueryModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSqlTableModel'
+
+  #  What C++ makes a QSqlTableModel of, unasked, where a QSqlTableModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSqlTableModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSqlTableModelPrivate',)
 
   #  A C++ QSqlTableModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -911,6 +907,52 @@ class QSqlTableModel(QSqlQueryModel):
         self._addressOf(parent, 'QObject'), self._valueOf(db),
     ))
 
+  @overload(QSqlTableModelPrivate)
+  @overload(QSqlTableModelPrivate, QObject)
+  @overload(QSqlTableModelPrivate, NoneType)
+  @overload(QSqlTableModelPrivate, QObject, QSqlDatabase)
+  @overload(QSqlTableModelPrivate, NoneType, QSqlDatabase)
+  def __init__(
+      self,
+      dd: QSqlTableModelPrivate,
+      parent: Optional[QObject] = None,
+      db: Optional[QSqlDatabase] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
+    *parent, const QSqlDatabase &db)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#QSqlTableModel
+
+    Parameters
+    ----------
+
+    dd : QSqlTableModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    db : Optional[QSqlDatabase]
+      Passed on as a value: Qt reads the C++ QSqlDatabase, which stays
+      Python's own. May be left out, as in Qt: a new 'QSqlDatabase()' is then
+      passed on.
+    """
+    #  QSqlTableModel::QSqlTableModel(QSqlTableModelPrivate &dd, QObject
+    #      *parent, const QSqlDatabase &db)
+    if db is None:
+      from . import QSqlDatabase
+      db = QSqlDatabase()
+    self._noteCreation(QSqlTableModel, lambda: Rituals.call(
+        'ritual_ZN14QSqlTableModelC1ER21QSqlTableModelPrivateP7QObjectRK12Q'
+        'SqlDatabase',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._valueOf(db),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1235,6 +1277,74 @@ class QSqlTableModel(QSqlQueryModel):
     #  void QSqlTableModel::revertAll()
     self.uglySide.call('ritual_ZN14QSqlTableModel9revertAllEv')
 
+  @overload(int, QSqlRecord)
+  def primeInsert(self, row: int, record: QSqlRecord) -> None:
+    """
+    Calls Qt's 'void QSqlTableModel::primeInsert(int row, QSqlRecord
+    &record)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#primeInsert
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    record : QSqlRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlTableModel::primeInsert(int row, QSqlRecord &record)
+    self.uglySide.call(
+        'ritual_ZN14QSqlTableModel11primeInsertEiR10QSqlRecord',
+        row, self._addressOf(record),
+    )
+
+  @overload(QSqlRecord)
+  def beforeInsert(self, record: QSqlRecord) -> None:
+    """
+    Calls Qt's 'void QSqlTableModel::beforeInsert(QSqlRecord &record)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#beforeInsert
+
+    Parameters
+    ----------
+
+    record : QSqlRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlTableModel::beforeInsert(QSqlRecord &record)
+    self.uglySide.call(
+        'ritual_ZN14QSqlTableModel12beforeInsertER10QSqlRecord',
+        self._addressOf(record),
+    )
+
+  @overload(int, QSqlRecord)
+  def beforeUpdate(self, row: int, record: QSqlRecord) -> None:
+    """
+    Calls Qt's 'void QSqlTableModel::beforeUpdate(int row, QSqlRecord
+    &record)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqltablemodel.html#beforeUpdate
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    record : QSqlRecord
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlTableModel::beforeUpdate(int row, QSqlRecord &record)
+    self.uglySide.call(
+        'ritual_ZN14QSqlTableModel12beforeUpdateEiR10QSqlRecord',
+        row, self._addressOf(record),
+    )
+
   @overload(int)
   def beforeDelete(self, row: int) -> None:
     """
@@ -1320,36 +1430,3 @@ class QSqlTableModel(QSqlQueryModel):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QSqlTableModel18deleteRowFromTableEi'
     return self.uglySide.call(ritual, row)
-
-  @staticmethod
-  def beforeInsert(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlTableModel::beforeInsert(QSqlRecord &record)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlTableModel.beforeInsert' has no cute function yet. Qt's 'void "
-        "QSqlTableModel::beforeInsert(QSqlRecord &record)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def beforeUpdate(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlTableModel::beforeUpdate(int row, QSqlRecord &record)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlTableModel.beforeUpdate' has no cute function yet. Qt's 'void "
-        "QSqlTableModel::beforeUpdate(int row, QSqlRecord &record)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def primeInsert(*__, **_) -> Never:
-    """
-    Qt's 'void QSqlTableModel::primeInsert(int row, QSqlRecord &record)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSqlTableModel.primeInsert' has no cute function yet. Qt's 'void "
-        "QSqlTableModel::primeInsert(int row, QSqlRecord &record)': takes a "
-        "type Python has no way to hand over yet.")

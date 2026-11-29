@@ -13,6 +13,7 @@ qdesigner_internal::MorphLayoutCommand binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtWidgets import QWidget
   from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
@@ -54,9 +55,9 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   -----------
 
   Every function of Qt's qdesigner_internal::MorphLayoutCommand that has a
-  ritual and that Python can call so far, 4 names in all: 'init', 'redo',
-  'undo', 'formatDescription'. It can be made from Python, in 1 way; see
-  '__init__'.
+  ritual and that Python can call so far, 5 names in all: 'init', 'canMorph',
+  'redo', 'undo', 'formatDescription'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   - Qt's 'qdesigner_internal::MorphLayoutCommand::~MorphLayoutCommand()': the
     destructor: Python never removes a C++
     qdesigner_internal::MorphLayoutCommand.
-  - Qt's 'bool qdesigner_internal::MorphLayoutCommand::canMorph(const
-    QDesignerFormWindowInterface *formWindow, QWidget *w, int
-    *ptrToCurrentType)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -84,14 +82,57 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ qdesigner_internal::MorphLayoutCommand.
-  - Each name of Qt's qdesigner_internal::MorphLayoutCommand that has no cute
-    function yet, 'canMorph', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QDesignerFormWindowInterface, QWidget)
+  @overload(QDesignerFormWindowInterface, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  def canMorph(
+      formWindow: Optional[QDesignerFormWindowInterface],
+      w: Optional[QWidget],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool qdesigner_internal::MorphLayoutCommand::canMorph(const
+    QDesignerFormWindowInterface *formWindow, QWidget *w, int
+    *ptrToCurrentType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-morphlayoutcommand.html
+
+    Parameters
+    ----------
+
+    formWindow : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'ptrToCurrentType'.
+    """
+    #  bool qdesigner_internal::MorphLayoutCommand::canMorph(const
+    #      QDesignerFormWindowInterface *formWindow, QWidget *w, int
+    #      *ptrToCurrentType)
+    ptrToCurrentType = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN18qdesigner_internal18MorphLayoutCommand8canMorphEPK28QDe'
+        'signerFormWindowInterfaceP7QWidgetPi',
+        CuteMixin._addressOf(formWindow), CuteMixin._addressOf(w),
+        ctypes.addressof(ptrToCurrentType),
+    )
+    return given, ptrToCurrentType.value
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget, int, int)
@@ -289,17 +330,3 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18qdesigner_internal18MorphLayoutCommand4undoEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def canMorph(*__, **_) -> Never:
-    """
-    Qt's 'bool qdesigner_internal::MorphLayoutCommand::canMorph(const
-    QDesignerFormWindowInterface *formWindow, QWidget *w, int
-    *ptrToCurrentType)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.MorphLayoutCommand.canMorph' has no cute "
-        "function yet. Qt's 'bool "
-        "qdesigner_internal::MorphLayoutCommand::canMorph(const "
-        "QDesignerFormWindowInterface *formWindow, QWidget *w, int "
-        "*ptrToCurrentType)': takes a number to change where it is.")

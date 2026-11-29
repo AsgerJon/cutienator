@@ -43,7 +43,7 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
   that Python can call so far, 12 names in all: 'metaObject', 'tr',
   'activeInput', 'axisCount', 'buttonCount', 'axisNames', 'buttonNames',
   'axisIdentifier', 'buttonIdentifier', 'activeInputChanged', 'd_func',
-  'setActiveInput'. It can be made from Python, in 1 way; see '__init__'.
+  'setActiveInput'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +54,6 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QKeyboardDevice::~QKeyboardDevice()': the destructor:
     Python never removes a C++ Qt3DInput::QKeyboardDevice.
-  - Qt's 'Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate
-    &dd, QNode *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QKeyboardDevicePrivate *Qt3DInput::QKeyboardDevice::d_func()
     const': takes in Python what 'QKeyboardDevicePrivate
     *Qt3DInput::QKeyboardDevice::d_func()' takes.
@@ -371,6 +369,41 @@ class QKeyboardDevice(Qt3DInput.QAbstractPhysicalDevice):
     self._noteCreation(QKeyboardDevice, lambda: Rituals.call(
         'ritual_ZN9Qt3DInput15QKeyboardDeviceC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'])
+  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DInput.QKeyboardDevicePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DInput.QKeyboardDevicePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate &dd,
+    QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qkeyboarddevice.html#QKeyboardDevice
+
+    Parameters
+    ----------
+
+    dd : Qt3DInput.QKeyboardDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DInput::QKeyboardDevice::QKeyboardDevice(QKeyboardDevicePrivate
+    #      &dd, QNode *parent)
+    self._noteCreation(QKeyboardDevice, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput15QKeyboardDeviceC1ERNS_22QKeyboardDevicePrivat'
+        'eEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

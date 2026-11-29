@@ -192,7 +192,7 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaRange) -> None:
+  def __init__(self, rhs: QOpcUaRange) -> None:
     """
     Notes what was given, for Qt's 'QOpcUaRange::QOpcUaRange(const
     QOpcUaRange &a0)', which is called at the first use.
@@ -202,13 +202,13 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaRange
+    rhs : QOpcUaRange
       Passed on as a value: Qt reads the C++ QOpcUaRange, which stays
       Python's own.
     """
     #  QOpcUaRange::QOpcUaRange(const QOpcUaRange &a0)
     self._noteCreation(QOpcUaRange, lambda: Rituals.call(
-        'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(a0),
+        'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs),
     ))
 
   @overload(float, float)

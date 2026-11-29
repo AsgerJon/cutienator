@@ -57,8 +57,8 @@ class FaviconProviderHelper(QObject):
   - Qt's 'void FaviconProviderHelper::detach(QPointer<QQuickWebEngineView>
     view)': takes a type Python has no way to hand over yet.
   - Qt's 'const QList<QPointer<QQuickWebEngineView>>
-    &FaviconProviderHelper::views() const': gives a type Python has no way to
-    take yet.
+    &FaviconProviderHelper::views() const': gives
+    'QList<QPointer<QQuickWebEngineView>>', which has no cute class yet.
   - Qt's 'void
     FaviconProviderHelper::handleImageRequest(QPointer<FaviconImageResponse>
     faviconResponse)': takes a type Python has no way to hand over yet.
@@ -321,11 +321,12 @@ class FaviconProviderHelper(QObject):
   def views(*__, **_) -> Never:
     """
     Qt's 'const QList<QPointer<QQuickWebEngineView>>
-    &FaviconProviderHelper::views() const': gives a type Python has no way to
-    take yet.
+    &FaviconProviderHelper::views() const': gives
+    'QList<QPointer<QQuickWebEngineView>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'FaviconProviderHelper.views' has no cute function yet. Qt's "
         "'const QList<QPointer<QQuickWebEngineView>> "
-        "&FaviconProviderHelper::views() const': gives a type Python has no "
-        "way to take yet.")
+        "&FaviconProviderHelper::views() const': gives "
+        "'QList<QPointer<QQuickWebEngineView>>', which has no cute class "
+        "yet.")

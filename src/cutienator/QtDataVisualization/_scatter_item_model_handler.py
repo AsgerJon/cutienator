@@ -58,7 +58,7 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     destructor: Python never removes a C++ ScatterItemModelHandler.
   - Qt's 'void ScatterItemModelHandler::handleDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------

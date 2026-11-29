@@ -65,7 +65,8 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QEventPoint>
     QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
     QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': takes a type Python has no way to hand over yet.
+    QEvent::Type *type)': names 'QList<QWindowSystemInterface::TouchPoint>',
+    which has no cute class yet.
   - Qt's 'QWindowSystemInterfacePrivate::~QWindowSystemInterfacePrivate()':
     the destructor: Python removes its C++ QWindowSystemInterfacePrivate by
     it, and has no other use for it.
@@ -195,6 +196,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QWindowSystemInterfacePrivate::ApplicationStateChangedEvent'
+
+    #  What C++ makes a
+    #  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent of,
+    #  unasked, where a
+    #  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent is taken
+    #  makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('Qt.ApplicationState',)
 
     #  Qt's '~QWindowSystemInterfacePrivate::ApplicationStateChangedEvent()'.
     #  Naming it makes this a value class: Python owns every C++
@@ -952,6 +963,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QWindowSystemInterfacePrivate::FileOpenEvent'
 
+    #  What C++ makes a QWindowSystemInterfacePrivate::FileOpenEvent of,
+    #  unasked, where a QWindowSystemInterfacePrivate::FileOpenEvent is
+    #  taken: the one argument of each constructor Qt does not declare
+    #  'explicit'. A call given one of these where a
+    #  QWindowSystemInterfacePrivate::FileOpenEvent is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('str', 'QUrl',)
+
     #  Qt's '~QWindowSystemInterfacePrivate::FileOpenEvent()'. Naming it
     #  makes this a value class: Python owns every C++
     #  QWindowSystemInterfacePrivate::FileOpenEvent behind a cute one, and
@@ -1111,6 +1130,14 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QWindowSystemInterfacePrivate::FlushEventsEvent'
+
+    #  What C++ makes a QWindowSystemInterfacePrivate::FlushEventsEvent of,
+    #  unasked, where a QWindowSystemInterfacePrivate::FlushEventsEvent is
+    #  taken: the one argument of each constructor Qt does not declare
+    #  'explicit'. A call given one of these where a
+    #  QWindowSystemInterfacePrivate::FlushEventsEvent is taken makes one of
+    #  it; see 'CuteSpace'.
+    __implicit_from__ = ('QEventLoop.ProcessEventsFlag',)
 
     #  Qt's '~QWindowSystemInterfacePrivate::FlushEventsEvent()'. Naming it
     #  makes this a value class: Python owns every C++
@@ -3090,6 +3117,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent'
+
+    #  What C++ makes a
+    #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent of,
+    #  unasked, where a
+    #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent is taken
+    #  makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QWindow',)
 
     #  Qt's '~QWindowSystemInterfacePrivate::SafeAreaMarginsChangedEvent()'.
     #  Naming it makes this a value class: Python owns every C++
@@ -5284,6 +5321,16 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent'
 
+    #  What C++ makes a
+    #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent of,
+    #  unasked, where a
+    #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent is
+    #  taken: the one argument of each constructor Qt does not declare
+    #  'explicit'. A call given one of these where a
+    #  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QWindow',)
+
     #  Qt's
     #  '~QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent()'.
     #  Naming it makes this a value class: Python owns every C++
@@ -6472,15 +6519,17 @@ class QWindowSystemInterfacePrivate(CuteMixin, metaclass=MetaCute):
     Qt's 'QList<QEventPoint>
     QWindowSystemInterfacePrivate::fromNativeTouchPoints(const
     QList<QWindowSystemInterface::TouchPoint> &points, const QWindow *window,
-    QEvent::Type *type)': takes a type Python has no way to hand over yet.
+    QEvent::Type *type)': names 'QList<QWindowSystemInterface::TouchPoint>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWindowSystemInterfacePrivate.fromNativeTouchPoints' has no cute "
         "function yet. Qt's 'QList<QEventPoint> "
         "QWindowSystemInterfacePrivate::fromNativeTouchPoints(const "
         "QList<QWindowSystemInterface::TouchPoint> &points, const QWindow "
-        "*window, QEvent::Type *type)': takes a type Python has no way to "
-        "hand over yet.")
+        "*window, QEvent::Type *type)': names "
+        "'QList<QWindowSystemInterface::TouchPoint>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def toNativeTouchPoints(*__, **_) -> Never:

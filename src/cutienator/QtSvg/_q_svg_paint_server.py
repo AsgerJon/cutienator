@@ -14,12 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtGui import QBrush, QPainter
+  from . import QSvgExtraStates, QSvgNode
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
@@ -31,17 +46,14 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgPaintServer that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'brush', 'type'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgPaintServer::~QSvgPaintServer()': the destructor: Python never
     removes a C++ QSvgPaintServer.
-  - Qt's 'QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -62,8 +74,8 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSvgPaintServer.
   - Each name of Qt's QSvgPaintServer that has no cute function yet,
-    '__init__', 'brush', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSvgPaintServer, each a class in here as in
@@ -199,15 +211,49 @@ class QSvgPaintServer(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def brush(*__, **_) -> Never:
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def brush(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> QBrush:
     """
-    Qt's 'QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
+    Calls Qt's 'QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode
+    *node, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgpaintserver.html#brush
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QBrush
+      A new cute QBrush around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QSvgPaintServer.brush' has no cute function yet. Qt's 'QBrush "
-        "QSvgPaintServer::brush(QPainter *p, const QSvgNode *node, "
-        "QSvgExtraStates &states)': takes a type Python has no way to hand "
-        "over yet.")
+    #  QBrush QSvgPaintServer::brush(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    address = self.uglySide.call(
+        'ritual_ZN15QSvgPaintServer5brushEP8QPainterPK8QSvgNodeR15QSvgExtra'
+        'States',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteOwning(address)

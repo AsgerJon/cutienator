@@ -82,6 +82,13 @@ class QSGDefaultInternalImageNode(QSGBasicInternalImageNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDefaultInternalImageNode'
 
+  #  What C++ makes a QSGDefaultInternalImageNode of, unasked, where a
+  #  QSGDefaultInternalImageNode is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGDefaultInternalImageNode is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGDefaultRenderContext',)
+
   #  Fallback Variables
 
   #  Private Variables

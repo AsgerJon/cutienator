@@ -46,7 +46,7 @@ class QAudioDevicePrivate(QSharedData):
 
   Every function of Qt's QAudioDevicePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'handle'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +79,8 @@ class QAudioDevicePrivate(QSharedData):
     QAudioDevicePrivate::isFormatSupported(const QAudioFormat &format)
     const': gives a type Python has no way to take yet.
   - Qt's 'QAudioDevicePrivate *QAudioDevicePrivate::handle(QAudioDevice
-    &device)': takes a type Python has no way to hand over yet.
-  - Qt's 'QAudioDevicePrivate::QAudioDevicePrivate(const QAudioDevicePrivate
-    &a0)': takes a type Python has no way to hand over yet.
+    &device)': takes in Python what 'const QAudioDevicePrivate
+    *QAudioDevicePrivate::handle(const QAudioDevice &device)' takes.
 
   What has no ritual
   ------------------
@@ -369,6 +368,29 @@ class QAudioDevicePrivate(QSharedData):
         'eE7QStringbNS_17AudioDeviceFormatE',
         self._valueOf(i), m.value, description, isDefault,
         self._valueOf(format),
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QAudioDevicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAudioDevicePrivate::QAudioDevicePrivate(const QAudioDevicePrivate
+    &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodeviceprivate.html#QAudioDevicePrivate
+
+    Parameters
+    ----------
+
+    a0 : QAudioDevicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QAudioDevicePrivate::QAudioDevicePrivate(const QAudioDevicePrivate
+    #      &a0)
+    self._noteCreation(QAudioDevicePrivate, lambda: Rituals.call(
+        'ritual_ZN19QAudioDevicePrivateC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

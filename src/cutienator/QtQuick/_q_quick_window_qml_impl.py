@@ -35,6 +35,7 @@ else:
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QQuickScreenInfo = WAIT['QQuickScreenInfo']
+  QQuickWindowQmlImplPrivate = WAIT['QQuickWindowQmlImplPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -62,7 +63,7 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
   'screenChanged', 'xChanged', 'yChanged', 'classBegin', 'componentComplete',
   'event', 'applyWindowVisibility', 'updateTransientParent',
   'transientParentVisible', 'applyVisualParent', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,8 +76,6 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     inner workings.
   - Qt's 'QQuickWindowQmlImpl::~QQuickWindowQmlImpl()': the destructor:
     Python never removes a C++ QQuickWindowQmlImpl.
-  - Qt's 'QQuickWindowQmlImpl::QQuickWindowQmlImpl(QQuickWindowQmlImplPrivate
-    &dd, QWindow *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickWindowQmlImplPrivate *QQuickWindowQmlImpl::d_func()
     const': takes in Python what 'QQuickWindowQmlImplPrivate
     *QQuickWindowQmlImpl::d_func()' takes.
@@ -200,6 +199,12 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
   __cast_rituals__ = {
       'QQmlParserStatus': 'ritual_cast_QQuickWindowQmlImpl_QQmlParserStatus',
   }
+
+  #  What C++ makes a QQuickWindowQmlImpl of, unasked, where a
+  #  QQuickWindowQmlImpl is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWindowQmlImpl is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QWindow',)
 
   #  A C++ QQuickWindowQmlImpl Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -479,6 +484,40 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
         self._addressOf(parent),
     ))
 
+  @overload(QQuickWindowQmlImplPrivate, QWindow)
+  @overload(QQuickWindowQmlImplPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickWindowQmlImplPrivate,
+      parent: Optional[QWindow],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWindowQmlImpl::QQuickWindowQmlImpl(QQuickWindowQmlImplPrivate &dd,
+    QWindow *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowqmlimpl.html#QQuickWindowQmlImpl
+
+    Parameters
+    ----------
+
+    dd : QQuickWindowQmlImplPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWindow]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickWindowQmlImpl::QQuickWindowQmlImpl(QQuickWindowQmlImplPrivate
+    #      &dd, QWindow *parent)
+    self._noteCreation(QQuickWindowQmlImpl, lambda: Rituals.call(
+        'ritual_ZN19QQuickWindowQmlImplC1ER26QQuickWindowQmlImplPrivateP7QW'
+        'indow',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +681,7 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickWindowQmlImpl::event(QEvent *a0)'.
 
@@ -651,7 +690,7 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -659,7 +698,7 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     ritual = 'ritual_ZN19QQuickWindowQmlImpl5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickWindowQmlImpl5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   def applyWindowVisibility(self) -> None:
     """

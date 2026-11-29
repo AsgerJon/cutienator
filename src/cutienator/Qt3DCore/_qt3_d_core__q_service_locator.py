@@ -103,6 +103,12 @@ class QServiceLocator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QServiceLocator'
 
+  #  What C++ makes a Qt3DCore::QServiceLocator of, unasked, where a
+  #  Qt3DCore::QServiceLocator is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  Qt3DCore::QServiceLocator is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QAspectEngine',)
+
   #  Fallback Variables
 
   #  Private Variables

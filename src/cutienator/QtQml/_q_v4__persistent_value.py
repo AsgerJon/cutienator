@@ -42,9 +42,9 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::PersistentValue that has a ritual and that
-  Python can call so far, 9 names in all: 'set', 'value', 'valueRef',
-  'asManaged', 'engine', 'isUndefined', 'isNullOrUndefined', 'clear',
-  'isEmpty'. It can be made from Python, in 5 ways; see '__init__'.
+  Python can call so far, 10 names in all: 'swap', 'set', 'value',
+  'valueRef', 'asManaged', 'engine', 'isUndefined', 'isNullOrUndefined',
+  'clear', 'isEmpty'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +54,6 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QV4::PersistentValue::PersistentValue(PersistentValue &&other)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'void QV4::PersistentValue::swap(PersistentValue &other)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'PersistentValue &QV4::PersistentValue::operator=(PersistentValue
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QV4::PersistentValue::~PersistentValue()': the destructor: Python
@@ -83,8 +81,8 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::PersistentValue back gives a copy the ritual
     made for Python, in a new cute QV4::PersistentValue.
   - Each name of Qt's QV4::PersistentValue that has no cute function yet,
-    'as_', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'as_', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,6 +376,25 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: PersistentValue) -> None:
+    """
+    Calls Qt's 'void QV4::PersistentValue::swap(PersistentValue &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-persistentvalue.html#swap
+
+    Parameters
+    ----------
+
+    other : PersistentValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QV4::PersistentValue::swap(PersistentValue &other)
+    self.uglySide.call(
+        'ritual_ZN3QV415PersistentValue4swapERS0_', self._addressOf(other),
+    )
+
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'])
   @overload(NoneType, WAIT['QV4.Value'])
   def set(
@@ -498,14 +515,3 @@ class PersistentValue(CuteMixin, metaclass=MetaCute):
         "'QV4.PersistentValue.as_' has no cute function yet. Qt's "
         "'QV4::PersistentValue::as': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::PersistentValue::swap(PersistentValue &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.PersistentValue.swap' has no cute function yet. Qt's 'void "
-        "QV4::PersistentValue::swap(PersistentValue &other)': takes a type "
-        "Python has no way to hand over yet.")

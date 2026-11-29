@@ -1190,7 +1190,7 @@ class QQuickAnimatedSprite(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -1203,7 +1203,7 @@ class QQuickAnimatedSprite(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1228,7 +1228,7 @@ class QQuickAnimatedSprite(QQuickItem):
           'ritual_own_ZN20QQuickAnimatedSprite15updatePaintNodeEP7QSGNodePN'
           '10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)
@@ -1236,8 +1236,8 @@ class QQuickAnimatedSprite(QQuickItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickAnimatedSprite::itemChange(ItemChange a0, const
@@ -1249,10 +1249,10 @@ class QQuickAnimatedSprite(QQuickItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -1265,7 +1265,7 @@ class QQuickAnimatedSprite(QQuickItem):
       ritual = (
           'ritual_own_ZN20QQuickAnimatedSprite10itemChangeEN10QQuickItem10I'
           'temChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def maybeUpdate(self) -> None:
     """

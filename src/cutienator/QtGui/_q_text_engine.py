@@ -12,6 +12,7 @@ QTextEngine binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -24,7 +25,7 @@ from ..QtCore import Qt
 from . import QTextCursor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QCharAttributes, QLineF
   from . import QAbstractTextDocumentLayout, QFixed, QFont, QFontEngine
@@ -34,6 +35,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCharAttributes = WAIT['QCharAttributes']
   QFixed = WAIT['QFixed']
   QFont = WAIT['QFont']
   QLineF = WAIT['QLineF']
@@ -59,7 +61,7 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextEngine that has a ritual and that Python can
-  call so far, 56 names in all: 'invalidate', 'clearLineData', 'validate',
+  call so far, 57 names in all: 'invalidate', 'clearLineData', 'validate',
   'itemize', 'isRightToLeft', 'attributes', 'shape', 'justify', 'alignLine',
   'width', 'boundingBox', 'tightBoundingBox', 'length', 'fontEngine', 'font',
   'availableGlyphs', 'shapedGlyphs', 'ensureSpace', 'freeMemory', 'findItem',
@@ -73,8 +75,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   'resetFontEngineCache', 'enableDelayDecorations', 'addUnderline',
   'addStrikeOut', 'addOverline', 'drawDecorations', 'clearDecorations',
   'adjustUnderlines', 'setBoundary', 'addRequiredBoundaries', 'shapeText',
-  'endOfLine', 'beginningOfLine'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'endOfLine', 'beginningOfLine', 'getClusterLength'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,23 +88,21 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QTextLayout::FormatRange> QTextEngine::formats() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QTextEngine::setFormats(const QList<QTextLayout::FormatRange>
-    &formats)': takes a type Python has no way to hand over yet.
+    &formats)': names 'QList<QTextLayout::FormatRange>', which has no cute
+    class yet.
   - Qt's 'std::vector<int> QTextEngine::insertionPointsForLine(int lineNum)':
     gives a type Python has no way to take yet.
   - Qt's 'void QTextEngine::addItemDecoration(QPainter *painter, const QLineF
     &line, ItemDecorationList *decorationList)': names
     'QTextEngine::ItemDecorationList', which has no cute class yet.
   - Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, const
-    ItemDecorationList &decorationList)': takes a type Python has no way to
-    hand over yet.
+    ItemDecorationList &decorationList)': names
+    'QTextEngine::ItemDecorationList', which has no cute class yet.
   - Qt's 'int QTextEngine::shapeTextWithHarfbuzzNG(const QScriptItem &si,
     const ushort *string, int stringBaseIndex, int stringLength, int
     itemLength, QFontEngine *fontEngine, QSpan<uint> itemBoundaries, bool
     kerningEnabled, bool hasLetterSpacing, const QMap<QFont::Tag, quint32>
     &features) const': names 'ushort', which has no cute class yet.
-  - Qt's 'int QTextEngine::getClusterLength(unsigned short *logClusters,
-    const QCharAttributes *attributes, int from, int to, int glyph_pos, int
-    *start)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -124,8 +124,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QTextEngine.
   - Each name of Qt's QTextEngine that has no cute function yet,
     'addItemDecoration', 'bidiReorder', 'drawItemDecorationList', 'formats',
-    'getClusterLength', 'insertionPointsForLine', 'logClusters',
-    'setFormats', 'shapeTextWithHarfbuzzNG', holds a function that raises
+    'insertionPointsForLine', 'logClusters', 'setFormats',
+    'shapeTextWithHarfbuzzNG', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -1771,6 +1771,57 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QTextEngine15beginningOfLineEi', lineNum,
     )
 
+  @overload(QCharAttributes, int, int, int)
+  @overload(NoneType, int, int, int)
+  def getClusterLength(
+      self,
+      attributes: Optional[QCharAttributes],
+      from_: int,
+      to: int,
+      glyph_pos: int,
+  ) -> Tuple[int, int, int]:
+    """
+    Calls Qt's 'int QTextEngine::getClusterLength(unsigned short
+    *logClusters, const QCharAttributes *attributes, int from, int to, int
+    glyph_pos, int *start)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextengine.html#getClusterLength
+
+    Parameters
+    ----------
+
+    attributes : Optional[QCharAttributes]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    from_ : int
+      Passed on as it is.
+
+    to : int
+      Passed on as it is.
+
+    glyph_pos : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, int]
+      What Qt gave back. Then what Qt left in 'logClusters' and 'start'.
+    """
+    #  int QTextEngine::getClusterLength(unsigned short *logClusters, const
+    #      QCharAttributes *attributes, int from, int to, int glyph_pos, int
+    #      *start)
+    logClusters = ctypes.c_ushort()
+    start = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN11QTextEngine16getClusterLengthEPtPK15QCharAttributesiiiP'
+        'i',
+        ctypes.addressof(logClusters), self._addressOf(attributes), from_,
+        to, glyph_pos, ctypes.addressof(start),
+    )
+    return given, logClusters.value, start.value
+
   @staticmethod
   def addItemDecoration(*__, **_) -> Never:
     """
@@ -1799,14 +1850,14 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   def drawItemDecorationList(*__, **_) -> Never:
     """
     Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, const
-    ItemDecorationList &decorationList)': takes a type Python has no way to
-    hand over yet.
+    ItemDecorationList &decorationList)': names
+    'QTextEngine::ItemDecorationList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTextEngine.drawItemDecorationList' has no cute function yet. "
         "Qt's 'void QTextEngine::drawItemDecorationList(QPainter *painter, "
-        "const ItemDecorationList &decorationList)': takes a type Python "
-        "has no way to hand over yet.")
+        "const ItemDecorationList &decorationList)': names "
+        "'QTextEngine::ItemDecorationList', which has no cute class yet.")
 
   @staticmethod
   def formats(*__, **_) -> Never:
@@ -1818,19 +1869,6 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
         "'QTextEngine.formats' has no cute function yet. Qt's "
         "'QList<QTextLayout::FormatRange> QTextEngine::formats() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getClusterLength(*__, **_) -> Never:
-    """
-    Qt's 'int QTextEngine::getClusterLength(unsigned short *logClusters,
-    const QCharAttributes *attributes, int from, int to, int glyph_pos, int
-    *start)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QTextEngine.getClusterLength' has no cute function yet. Qt's 'int "
-        "QTextEngine::getClusterLength(unsigned short *logClusters, const "
-        "QCharAttributes *attributes, int from, int to, int glyph_pos, int "
-        "*start)': takes a number to change where it is.")
 
   @staticmethod
   def insertionPointsForLine(*__, **_) -> Never:
@@ -1859,12 +1897,14 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
   def setFormats(*__, **_) -> Never:
     """
     Qt's 'void QTextEngine::setFormats(const QList<QTextLayout::FormatRange>
-    &formats)': takes a type Python has no way to hand over yet.
+    &formats)': names 'QList<QTextLayout::FormatRange>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QTextEngine.setFormats' has no cute function yet. Qt's 'void "
         "QTextEngine::setFormats(const QList<QTextLayout::FormatRange> "
-        "&formats)': takes a type Python has no way to hand over yet.")
+        "&formats)': names 'QList<QTextLayout::FormatRange>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def shapeTextWithHarfbuzzNG(*__, **_) -> Never:

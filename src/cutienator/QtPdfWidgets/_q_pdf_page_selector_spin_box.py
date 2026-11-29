@@ -12,15 +12,18 @@ QPdfPageSelectorSpinBox binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
+from ..QtGui import QValidator
 from ..QtWidgets import QSpinBox
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtPdf import QPdfDocument
@@ -47,8 +50,8 @@ class QPdfPageSelectorSpinBox(QSpinBox):
   -----------
 
   Every function of Qt's QPdfPageSelectorSpinBox that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'document',
-  '_q_documentChanged', 'valueFromText', 'textFromValue',
+  Python can call so far, 7 names in all: 'metaObject', 'document',
+  '_q_documentChanged', 'valueFromText', 'textFromValue', 'validate',
   'documentStatusChanged'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -61,8 +64,6 @@ class QPdfPageSelectorSpinBox(QSpinBox):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfPageSelectorSpinBox::~QPdfPageSelectorSpinBox()': the
     destructor: Python never removes a C++ QPdfPageSelectorSpinBox.
-  - Qt's 'QValidator::State QPdfPageSelectorSpinBox::validate(QString &text,
-    int &pos) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -210,6 +211,48 @@ class QPdfPageSelectorSpinBox(QSpinBox):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK23QPdfPageSelectorSpinBox13textFromValueEi'
     return self.uglySide.call(ritual, value)
+
+  @overload(str, int)
+  def validate(
+      self,
+      text: str,
+      pos: int,
+  ) -> Tuple[QValidator.State, str, int]:
+    """
+    Calls Qt's 'QValidator::State QPdfPageSelectorSpinBox::validate(QString
+    &text, int &pos) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpdfpageselectorspinbox.html#validate
+
+    Parameters
+    ----------
+
+    text : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    pos : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QValidator.State, str, int]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QValidator.State(number)'
+      gives. Then what Qt left in 'text' and 'pos'.
+    """
+    #  QValidator::State QPdfPageSelectorSpinBox::validate(QString &text, int
+    #      &pos) const
+    text = Rituals.holdText(text)
+    pos = ctypes.c_int(pos)
+    given = QValidator.State(self.uglySide.call(
+        'ritual_ZNK23QPdfPageSelectorSpinBox8validateER7QStringRi',
+        text, ctypes.addressof(pos),
+    ))
+    return given, Rituals.releaseText(text), pos.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

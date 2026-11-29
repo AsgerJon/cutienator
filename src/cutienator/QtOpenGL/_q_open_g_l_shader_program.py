@@ -89,11 +89,13 @@ class QOpenGLShaderProgram(QObject):
     QOpenGLShaderProgram::addCacheableShaderFromSourceCode(QOpenGLShader::
     ShaderType type, const char *source)' takes.
   - Qt's 'void QOpenGLShaderProgram::setDefaultOuterTessellationLevels(const
-    QList<float> &levels)': takes a type Python has no way to hand over yet.
+    QList<float> &levels)': names 'QList<float>', which has no cute class
+    yet.
   - Qt's 'QList<float> QOpenGLShaderProgram::defaultOuterTessellationLevels()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QOpenGLShaderProgram::setDefaultInnerTessellationLevels(const
-    QList<float> &levels)': takes a type Python has no way to hand over yet.
+    QList<float> &levels)': names 'QList<float>', which has no cute class
+    yet.
   - Qt's 'QList<float> QOpenGLShaderProgram::defaultInnerTessellationLevels()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QOpenGLShaderProgram::bindAttributeLocation(const QString
@@ -128,41 +130,41 @@ class QOpenGLShaderProgram(QObject):
     value)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValue(int location, GLint value)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x2 &value)': names 'QMatrix2x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x3 &value)': names 'QMatrix2x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x4 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x4 &value)': names 'QMatrix2x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x3 &value)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x4 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix4x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix4x2 &value)': names 'QMatrix4x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix4x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix4x3 &value)': names 'QMatrix4x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, GLuint
     value)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValue(const char *name, GLint value)'
     takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x2 &value)': names 'QMatrix2x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x3 &value)': names 'QMatrix2x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x4 &value)': takes a type Python has no way to hand over yet.
+    QMatrix2x4 &value)': names 'QMatrix2x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x3 &value)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x4 &value)': takes a type Python has no way to hand over yet.
+    QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix4x2 &value)': takes a type Python has no way to hand over yet.
+    QMatrix4x2 &value)': names 'QMatrix4x2', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix4x3 &value)': takes a type Python has no way to hand over yet.
+    QMatrix4x3 &value)': names 'QMatrix4x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
     GLfloat *values, int count, int tupleSize)': names 'GLfloat', which has
     no cute class yet.
@@ -3037,24 +3039,26 @@ class QOpenGLShaderProgram(QObject):
   def setDefaultInnerTessellationLevels(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLShaderProgram::setDefaultInnerTessellationLevels(const
-    QList<float> &levels)': takes a type Python has no way to hand over yet.
+    QList<float> &levels)': names 'QList<float>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QOpenGLShaderProgram.setDefaultInnerTessellationLevels' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLShaderProgram::setDefaultInnerTessellationLevels(const "
-        "QList<float> &levels)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<float> &levels)': names 'QList<float>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setDefaultOuterTessellationLevels(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLShaderProgram::setDefaultOuterTessellationLevels(const
-    QList<float> &levels)': takes a type Python has no way to hand over yet.
+    QList<float> &levels)': names 'QList<float>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QOpenGLShaderProgram.setDefaultOuterTessellationLevels' has no "
         "cute function yet. Qt's 'void "
         "QOpenGLShaderProgram::setDefaultOuterTessellationLevels(const "
-        "QList<float> &levels)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<float> &levels)': names 'QList<float>', which has no cute "
+        "class yet.")

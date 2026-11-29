@@ -20,16 +20,17 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QRhiTextureRenderTarget
-  from . import QSSGRenderLayer
+  from . import QSSGRenderLayer, QSSGRhiContext
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRhiTextureRenderTarget = WAIT['QRhiTextureRenderTarget']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
+  QSSGRhiContext = WAIT['QSSGRhiContext']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,26 +50,21 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiContextStats that has a ritual and that
-  Python can call so far, 17 names in all: 'profilingEnabled',
+  Python can call so far, 18 names in all: 'get', 'profilingEnabled',
   'rendererDebugEnabled', 'isEnabled', 'drawIndexed', 'draw',
   'meshDataSizeChanges', 'imageDataSizeChanges',
   'registerMaterialShaderGenerationTime',
   'registerEffectShaderGenerationTime', 'totalDrawCallCountForPass',
   'totalVertexCountForPass', 'start', 'stop', 'beginRenderPass',
-  'endRenderPass', 'printRenderPass', 'cleanupLayerInfo'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'endRenderPass', 'printRenderPass', 'cleanupLayerInfo'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRhiContextStats &QSSGRhiContextStats::get(QSSGRhiContext
-    &rhiCtx)': takes a type Python has no way to hand over yet.
   - Qt's 'const QSSGRhiContextStats &QSSGRhiContextStats::get(const
-    QSSGRhiContext &rhiCtx)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QSSGRhiContextStats::QSSGRhiContextStats(QSSGRhiContext &context)':
-    takes a type Python has no way to hand over yet.
+    QSSGRhiContext &rhiCtx)': takes in Python what 'QSSGRhiContextStats
+    &QSSGRhiContextStats::get(QSSGRhiContext &rhiCtx)' takes.
   - Qt's 'QSSGRhiContextStats::~QSSGRhiContextStats()': the destructor:
     Python removes its C++ QSSGRhiContextStats by it, and has no other use
     for it.
@@ -85,9 +81,6 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGRhiContextStats back gives a copy the ritual made
     for Python, in a new cute QSSGRhiContextStats.
-  - Each name of Qt's QSSGRhiContextStats that has no cute function yet,
-    '__init__', 'get', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRhiContextStats, each a class in here
@@ -636,6 +629,36 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(QSSGRhiContext)
+  def get(rhiCtx: QSSGRhiContext) -> Optional[QSSGRhiContextStats]:
+    """
+    Calls Qt's 'QSSGRhiContextStats &QSSGRhiContextStats::get(QSSGRhiContext
+    &rhiCtx)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhicontextstats.html#get
+
+    Parameters
+    ----------
+
+    rhiCtx : QSSGRhiContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QSSGRhiContextStats]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGRhiContextStats &QSSGRhiContextStats::get(QSSGRhiContext &rhiCtx)
+    address = Rituals.call(
+        'ritual_ZN19QSSGRhiContextStats3getER14QSSGRhiContext',
+        CuteMixin._addressOf(rhiCtx),
+    )
+    return QSSGRhiContextStats._cuteAt(address)
+
+  @staticmethod
   def profilingEnabled() -> bool:
     """
     Calls Qt's 'bool QSSGRhiContextStats::profilingEnabled()'.
@@ -717,6 +740,12 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRhiContextStats'
 
+  #  What C++ makes a QSSGRhiContextStats of, unasked, where a
+  #  QSSGRhiContextStats is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSSGRhiContextStats is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRhiContext',)
+
   #  Qt's '~QSSGRhiContextStats()'. Naming it makes this a value class:
   #  Python owns every C++ QSSGRhiContextStats behind a cute one, and removes
   #  it by this ritual.
@@ -759,16 +788,28 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRhiContext)
+  def __init__(self, context: QSSGRhiContext) -> None:
     """
-    Qt's 'QSSGRhiContextStats::QSSGRhiContextStats(QSSGRhiContext &context)':
-    takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRhiContextStats::QSSGRhiContextStats(QSSGRhiContext &context)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextstats.html#QSSGRhiContextStats
+
+    Parameters
+    ----------
+
+    context : QSSGRhiContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGRhiContextStats.__init__' has no cute function yet. Qt's "
-        "'QSSGRhiContextStats::QSSGRhiContextStats(QSSGRhiContext "
-        "&context)': takes a type Python has no way to hand over yet.")
+    #  QSSGRhiContextStats::QSSGRhiContextStats(QSSGRhiContext &context)
+    self._noteCreation(QSSGRhiContextStats, lambda: Rituals.call(
+        'ritual_ZN19QSSGRhiContextStatsC1ER14QSSGRhiContext',
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1046,20 +1087,3 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
         'r',
         self._addressOf(layer),
     )
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    - Qt's 'QSSGRhiContextStats &QSSGRhiContextStats::get(QSSGRhiContext
-      &rhiCtx)': takes a type Python has no way to hand over yet.
-    - Qt's 'const QSSGRhiContextStats &QSSGRhiContextStats::get(const
-      QSSGRhiContext &rhiCtx)': takes a type Python has no way to hand over
-      yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiContextStats.get' has no cute function yet. Qt's "
-        "'QSSGRhiContextStats &QSSGRhiContextStats::get(QSSGRhiContext "
-        "&rhiCtx)': takes a type Python has no way to hand over yet. Qt's "
-        "'const QSSGRhiContextStats &QSSGRhiContextStats::get(const "
-        "QSSGRhiContext &rhiCtx)': takes a type Python has no way to hand "
-        "over yet.")

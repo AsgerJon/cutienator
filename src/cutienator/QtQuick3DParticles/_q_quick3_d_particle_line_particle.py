@@ -184,6 +184,13 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleLineParticle'
 
+  #  What C++ makes a QQuick3DParticleLineParticle of, unasked, where a
+  #  QQuick3DParticleLineParticle is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuick3DParticleLineParticle is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  A C++ QQuick3DParticleLineParticle Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

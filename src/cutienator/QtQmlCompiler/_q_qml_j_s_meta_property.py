@@ -63,13 +63,14 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'void QQmlJSMetaProperty::setType(const QDeferredSharedPointer<const
-    QQmlJSScope> &type)': takes a type Python has no way to hand over yet.
+    QQmlJSScope> &type)': names 'QDeferredSharedPointer<const QQmlJSScope>',
+    which has no cute class yet.
   - Qt's 'QDeferredSharedPointer<const QQmlJSScope>
     QQmlJSMetaProperty::type() const': gives a type Python has no way to take
     yet.
   - Qt's 'void QQmlJSMetaProperty::setAliasTargetScope(const
-    QSharedPointer<const QQmlJSScope> &scope)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &scope)': names 'QSharedPointer<const
+    QQmlJSScope>', which has no cute class yet.
   - Qt's 'QSharedPointer<const QQmlJSScope>
     QQmlJSMetaProperty::aliasTargetScope() const': gives a type Python has no
     way to take yet.
@@ -1014,26 +1015,27 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   def setAliasTargetScope(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaProperty::setAliasTargetScope(const
-    QSharedPointer<const QQmlJSScope> &scope)': takes a type Python has no
-    way to hand over yet.
+    QSharedPointer<const QQmlJSScope> &scope)': names 'QSharedPointer<const
+    QQmlJSScope>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaProperty.setAliasTargetScope' has no cute function yet. "
         "Qt's 'void QQmlJSMetaProperty::setAliasTargetScope(const "
-        "QSharedPointer<const QQmlJSScope> &scope)': takes a type Python "
-        "has no way to hand over yet.")
+        "QSharedPointer<const QQmlJSScope> &scope)': names "
+        "'QSharedPointer<const QQmlJSScope>', which has no cute class yet.")
 
   @staticmethod
   def setType(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaProperty::setType(const QDeferredSharedPointer<const
-    QQmlJSScope> &type)': takes a type Python has no way to hand over yet.
+    QQmlJSScope> &type)': names 'QDeferredSharedPointer<const QQmlJSScope>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSMetaProperty.setType' has no cute function yet. Qt's 'void "
         "QQmlJSMetaProperty::setType(const QDeferredSharedPointer<const "
-        "QQmlJSScope> &type)': takes a type Python has no way to hand over "
-        "yet.")
+        "QQmlJSScope> &type)': names 'QDeferredSharedPointer<const "
+        "QQmlJSScope>', which has no cute class yet.")
 
   @staticmethod
   def type(*__, **_) -> Never:

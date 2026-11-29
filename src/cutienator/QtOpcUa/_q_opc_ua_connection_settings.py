@@ -33,7 +33,7 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaConnectionSettings that has a ritual and that
-  Python can call so far, 4 names in all: 'sessionLocaleIds',
+  Python can call so far, 5 names in all: 'swap', 'sessionLocaleIds',
   'setSessionLocaleIds', '__eq__', '__ne__'. It can be made from Python, in 2
   ways; see '__init__'.
 
@@ -52,8 +52,6 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaConnectionSettings::~QOpcUaConnectionSettings()': the
     destructor: Python removes its C++ QOpcUaConnectionSettings by it, and
     has no other use for it.
-  - Qt's 'void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'std::chrono::milliseconds
     QOpcUaConnectionSettings::secureChannelLifeTime() const': gives a type
     Python has no way to take yet.
@@ -94,8 +92,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QOpcUaConnectionSettings that has no cute function yet,
     'connectTimeout', 'requestTimeout', 'secureChannelLifeTime',
     'sessionTimeout', 'setConnectTimeout', 'setRequestTimeout',
-    'setSecureChannelLifeTime', 'setSessionTimeout', 'swap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setSecureChannelLifeTime', 'setSessionTimeout', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +308,27 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaConnectionSettings) -> None:
+    """
+    Calls Qt's 'void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaconnectionsettings.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaConnectionSettings
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings &other)
+    self.uglySide.call(
+        'ritual_ZN24QOpcUaConnectionSettings4swapERS_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def connectTimeout(*__, **_) -> Never:
     """
@@ -414,14 +433,3 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'void "
         "QOpcUaConnectionSettings::setSessionTimeout(std::chrono::millisecon"
         "ds timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaConnectionSettings.swap' has no cute function yet. Qt's "
-        "'void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings "
-        "&other)': takes a type Python has no way to hand over yet.")

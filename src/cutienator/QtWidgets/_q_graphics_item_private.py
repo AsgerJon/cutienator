@@ -1438,7 +1438,7 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(float)
-  def setWidth(self, a0: float) -> None:
+  def setWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QGraphicsItemPrivate::setWidth(qreal a0)'.
 
@@ -1447,17 +1447,17 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QGraphicsItemPrivate::setWidth(qreal a0)
     ritual = 'ritual_ZN20QGraphicsItemPrivate8setWidthEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QGraphicsItemPrivate8setWidthEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, w)
 
   @overload(float)
-  def setHeight(self, a0: float) -> None:
+  def setHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QGraphicsItemPrivate::setHeight(qreal a0)'.
 
@@ -1467,14 +1467,14 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QGraphicsItemPrivate::setHeight(qreal a0)
     ritual = 'ritual_ZN20QGraphicsItemPrivate9setHeightEd'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QGraphicsItemPrivate9setHeightEd'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

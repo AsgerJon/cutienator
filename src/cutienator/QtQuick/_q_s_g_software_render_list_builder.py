@@ -105,6 +105,13 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGSoftwareRenderListBuilder'
 
+  #  What C++ makes a QSGSoftwareRenderListBuilder of, unasked, where a
+  #  QSGSoftwareRenderListBuilder is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGSoftwareRenderListBuilder is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSGAbstractSoftwareRenderer',)
+
   #  Qt's '~QSGSoftwareRenderListBuilder()'. Naming it makes this a value
   #  class: Python owns every C++ QSGSoftwareRenderListBuilder behind a cute
   #  one, and removes it by this ritual.
@@ -190,7 +197,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
 
   @overload(QSGTransformNode)
   @overload(NoneType)
-  def visit(self, a0: Optional[QSGTransformNode]) -> bool:
+  def visit(self, node: Optional[QSGTransformNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGTransformNode
     *a0)'.
@@ -201,7 +208,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGTransformNode]
+    node : Optional[QSGTransformNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -213,11 +220,11 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP16QSGTransfor'
           'mNode')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGTransformNode'),
+        ritual, self._addressOf(node, 'QSGTransformNode'),
     )
 
   @overload(QSGClipNode)
-  def visit(self, a0: Optional[QSGClipNode]) -> bool:
+  def visit(self, node: Optional[QSGClipNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGClipNode *a0)'.
 
@@ -227,7 +234,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGClipNode]
+    node : Optional[QSGClipNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -236,10 +243,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP11QSGClipNode')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGInternalImageNode)
-  def visit(self, a0: Optional[QSGInternalImageNode]) -> bool:
+  def visit(self, node: Optional[QSGInternalImageNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGInternalImageNode
     *a0)'.
@@ -250,7 +257,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGInternalImageNode]
+    node : Optional[QSGInternalImageNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -262,10 +269,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP20QSGInternal'
           'ImageNode')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGPainterNode)
-  def visit(self, a0: Optional[QSGPainterNode]) -> bool:
+  def visit(self, node: Optional[QSGPainterNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGPainterNode
     *a0)'.
@@ -276,7 +283,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGPainterNode]
+    node : Optional[QSGPainterNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -287,10 +294,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP14QSGPainterN'
           'ode')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGInternalRectangleNode)
-  def visit(self, a0: Optional[QSGInternalRectangleNode]) -> bool:
+  def visit(self, node: Optional[QSGInternalRectangleNode]) -> bool:
     """
     Calls Qt's 'bool
     QSGSoftwareRenderListBuilder::visit(QSGInternalRectangleNode *a0)'.
@@ -301,7 +308,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGInternalRectangleNode]
+    node : Optional[QSGInternalRectangleNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -313,10 +320,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP24QSGInternal'
           'RectangleNode')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGGlyphNode)
-  def visit(self, a0: Optional[QSGGlyphNode]) -> bool:
+  def visit(self, node: Optional[QSGGlyphNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGGlyphNode *a0)'.
 
@@ -326,7 +333,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGGlyphNode]
+    node : Optional[QSGGlyphNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -336,10 +343,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP12QSGGlyphNod'
           'e')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGSpriteNode)
-  def visit(self, a0: Optional[QSGSpriteNode]) -> bool:
+  def visit(self, node: Optional[QSGSpriteNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGSpriteNode *a0)'.
 
@@ -349,7 +356,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGSpriteNode]
+    node : Optional[QSGSpriteNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -359,10 +366,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP13QSGSpriteNo'
           'de')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGGeometryNode)
-  def visit(self, a0: Optional[QSGGeometryNode]) -> bool:
+  def visit(self, node: Optional[QSGGeometryNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGGeometryNode
     *a0)'.
@@ -373,7 +380,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGGeometryNode]
+    node : Optional[QSGGeometryNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -384,10 +391,12 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP15QSGGeometry'
           'Node')
-    return self.uglySide.call(ritual, self._addressOf(a0, 'QSGGeometryNode'))
+    return self.uglySide.call(
+        ritual, self._addressOf(node, 'QSGGeometryNode'),
+    )
 
   @overload(QSGOpacityNode)
-  def visit(self, a0: Optional[QSGOpacityNode]) -> bool:
+  def visit(self, node: Optional[QSGOpacityNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGOpacityNode
     *a0)'.
@@ -398,7 +407,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGOpacityNode]
+    node : Optional[QSGOpacityNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -409,10 +418,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP14QSGOpacityN'
           'ode')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGRootNode)
-  def visit(self, a0: Optional[QSGRootNode]) -> bool:
+  def visit(self, node: Optional[QSGRootNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGRootNode *a0)'.
 
@@ -422,7 +431,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGRootNode]
+    node : Optional[QSGRootNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -431,10 +440,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP11QSGRootNode')
-    return self.uglySide.call(ritual, self._addressOf(a0, 'QSGRootNode'))
+    return self.uglySide.call(ritual, self._addressOf(node, 'QSGRootNode'))
 
   @overload(QSGRenderNode)
-  def visit(self, a0: Optional[QSGRenderNode]) -> bool:
+  def visit(self, node: Optional[QSGRenderNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderListBuilder::visit(QSGRenderNode *a0)'.
 
@@ -444,7 +453,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGRenderNode]
+    node : Optional[QSGRenderNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -454,7 +463,7 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
       ritual = (
           'ritual_own_ZN28QSGSoftwareRenderListBuilder5visitEP13QSGRenderNo'
           'de')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSGTransformNode)
   @overload(NoneType)

@@ -26,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QPainter, QTransform
+  from . import QSvgExtraStates
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,6 +34,7 @@ else:
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,21 +53,17 @@ class QSvgSymbolLike(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgSymbolLike that has a ritual and that Python can
-  call so far, 9 names in all: 'requiresGroupRendering', 'viewBox', 'rect',
-  'refP', 'aspectRatioTransform', 'clipRect', 'overflow',
-  'preserveAspectRatios', 'setPainterToRectAndAdjustment'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 11 names in all: 'drawCommand', 'decoratedInternalBounds',
+  'requiresGroupRendering', 'viewBox', 'rect', 'refP',
+  'aspectRatioTransform', 'clipRect', 'overflow', 'preserveAspectRatios',
+  'setPainterToRectAndAdjustment'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgSymbolLike::~QSvgSymbolLike()': the destructor: Python never
     removes a C++ QSvgSymbolLike.
-  - Qt's 'void QSvgSymbolLike::drawCommand(QPainter *a0, QSvgExtraStates
-    &a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -147,6 +145,47 @@ class QSvgSymbolLike(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedInternalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgsymbollike.html#decoratedInternalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgSymbolLike::decoratedInternalBounds(QPainter *p,
+    #      QSvgExtraStates &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QSvgSymbolLike23decoratedInternalBoundsEP8QPainterR15Q'
+        'SvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   def requiresGroupRendering(self) -> bool:
     """
@@ -404,3 +443,34 @@ class QSvgSymbolLike(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgSymbolLike::drawCommand(QPainter *a0,
+    QSvgExtraStates &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgsymbollike.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgSymbolLike::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN14QSvgSymbolLike11drawCommandEP8QPainterR15QSvgExtraState'
+        's',
+        self._addressOf(p), self._addressOf(states),
+    )

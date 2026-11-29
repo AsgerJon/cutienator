@@ -25,11 +25,12 @@ from . import QFutureInterfaceBase
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QFutureCallOutInterface, QThreadPool
+  from . import QFutureCallOutEvent, QFutureCallOutInterface, QThreadPool
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QFutureCallOutEvent = WAIT['QFutureCallOutEvent']
   QFutureCallOutInterface = WAIT['QFutureCallOutInterface']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,23 +47,17 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureInterfaceBasePrivate that has a ritual and
-  that Python can call so far, 8 names in all: 'pool',
+  that Python can call so far, 10 names in all: 'pool',
   'internal_resultCount', 'internal_isResultReadyAt',
-  'internal_waitForNextResult', 'internal_setThrottled',
-  'connectOutputInterface', 'disconnectOutputInterface', 'setState'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'internal_waitForNextResult', 'internal_setThrottled', 'sendCallOut',
+  'sendCallOuts', 'connectOutputInterface', 'disconnectOutputInterface',
+  'setState'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFutureInterfaceBasePrivate::~QFutureInterfaceBasePrivate()': the
     destructor: Python never removes a C++ QFutureInterfaceBasePrivate.
-  - Qt's 'void QFutureInterfaceBasePrivate::sendCallOut(const
-    QFutureCallOutEvent &callOut)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'void QFutureInterfaceBasePrivate::sendCallOuts(const
-    QFutureCallOutEvent &callOut1, const QFutureCallOutEvent &callOut2)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -83,8 +78,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QFutureInterfaceBasePrivate.
   - Each name of Qt's QFutureInterfaceBasePrivate that has no cute function
     yet, 'cancelImpl', 'internal_updateProgress',
-    'internal_updateProgressValue', 'sendCallOut', 'sendCallOuts', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'internal_updateProgressValue', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFutureInterfaceBasePrivate, each a class in
@@ -133,8 +128,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     ------------------------------------------
 
     - Qt's 'void QFutureInterfaceBasePrivate::Data::setException(const
-      std::exception_ptr &e)': takes a type Python has no way to hand over
-      yet.
+      std::exception_ptr &e)': names 'std::exception_ptr', which has no cute
+      class yet.
     - Qt's 'QFutureInterfaceBasePrivate::Data::~Data()': the destructor:
       Python never removes a C++ QFutureInterfaceBasePrivate::Data.
 
@@ -218,15 +213,15 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     def setException(*__, **_) -> Never:
       """
       Qt's 'void QFutureInterfaceBasePrivate::Data::setException(const
-      std::exception_ptr &e)': takes a type Python has no way to hand over
-      yet.
+      std::exception_ptr &e)': names 'std::exception_ptr', which has no cute
+      class yet.
       """
       raise NotImplementedError(
           "'QFutureInterfaceBasePrivate.Data.setException' has no cute "
           "function yet. Qt's 'void "
           "QFutureInterfaceBasePrivate::Data::setException(const "
-          "std::exception_ptr &e)': takes a type Python has no way to hand "
-          "over yet.")
+          "std::exception_ptr &e)': names 'std::exception_ptr', which has "
+          "no cute class yet.")
 
   class ProgressData(CuteMixin, metaclass=MetaCute):
     """
@@ -389,6 +384,13 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QFutureInterfaceBasePrivate::RefCount'
+
+    #  What C++ makes a QFutureInterfaceBasePrivate::RefCount of, unasked,
+    #  where a QFutureInterfaceBasePrivate::RefCount is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QFutureInterfaceBasePrivate::RefCount is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('int',)
 
     #  Qt's '~QFutureInterfaceBasePrivate::RefCount()'. Naming it makes this
     #  a value class: Python owns every C++
@@ -554,6 +556,13 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFutureInterfaceBasePrivate'
+
+  #  What C++ makes a QFutureInterfaceBasePrivate of, unasked, where a
+  #  QFutureInterfaceBasePrivate is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QFutureInterfaceBasePrivate is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QFutureInterfaceBase.State',)
 
   #  Fallback Variables
 
@@ -744,6 +753,63 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
         enable,
     )
 
+  @overload(QFutureCallOutEvent)
+  def sendCallOut(self, callOut: QFutureCallOutEvent) -> None:
+    """
+    Calls Qt's 'void QFutureInterfaceBasePrivate::sendCallOut(const
+    QFutureCallOutEvent &callOut)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebaseprivate.html#sendCallOut
+
+    Parameters
+    ----------
+
+    callOut : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFutureInterfaceBasePrivate::sendCallOut(const
+    #      QFutureCallOutEvent &callOut)
+    self.uglySide.call(
+        'ritual_ZN27QFutureInterfaceBasePrivate11sendCallOutERK19QFutureCal'
+        'lOutEvent',
+        self._addressOf(callOut),
+    )
+
+  @overload(QFutureCallOutEvent, QFutureCallOutEvent)
+  def sendCallOuts(
+      self,
+      callOut1: QFutureCallOutEvent,
+      callOut2: QFutureCallOutEvent,
+  ) -> None:
+    """
+    Calls Qt's 'void QFutureInterfaceBasePrivate::sendCallOuts(const
+    QFutureCallOutEvent &callOut1, const QFutureCallOutEvent &callOut2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfutureinterfacebaseprivate.html#sendCallOuts
+
+    Parameters
+    ----------
+
+    callOut1 : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    callOut2 : QFutureCallOutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFutureInterfaceBasePrivate::sendCallOuts(const
+    #      QFutureCallOutEvent &callOut1, const QFutureCallOutEvent
+    #      &callOut2)
+    self.uglySide.call(
+        'ritual_ZN27QFutureInterfaceBasePrivate12sendCallOutsERK19QFutureCa'
+        'llOutEventS2_',
+        self._addressOf(callOut1), self._addressOf(callOut2),
+    )
+
   @overload(QFutureCallOutInterface)
   @overload(NoneType)
   def connectOutputInterface(
@@ -848,29 +914,3 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
         "progress)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
         "identifier 'MaxProgressEmitsPerSecond'.")
-
-  @staticmethod
-  def sendCallOut(*__, **_) -> Never:
-    """
-    Qt's 'void QFutureInterfaceBasePrivate::sendCallOut(const
-    QFutureCallOutEvent &callOut)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBasePrivate.sendCallOut' has no cute function "
-        "yet. Qt's 'void QFutureInterfaceBasePrivate::sendCallOut(const "
-        "QFutureCallOutEvent &callOut)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def sendCallOuts(*__, **_) -> Never:
-    """
-    Qt's 'void QFutureInterfaceBasePrivate::sendCallOuts(const
-    QFutureCallOutEvent &callOut1, const QFutureCallOutEvent &callOut2)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFutureInterfaceBasePrivate.sendCallOuts' has no cute function "
-        "yet. Qt's 'void QFutureInterfaceBasePrivate::sendCallOuts(const "
-        "QFutureCallOutEvent &callOut1, const QFutureCallOutEvent "
-        "&callOut2)': takes a type Python has no way to hand over yet.")

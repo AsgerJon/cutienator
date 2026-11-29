@@ -13,6 +13,7 @@ QHttpNetworkConnectionPrivate binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtCore import QObjectPrivate
 from . import QAbstractSocket, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QIODevice, QUrl
   from . import QAuthenticator, QHttpNetworkConnection
@@ -37,6 +38,7 @@ else:
   QAuthenticator = WAIT['QAuthenticator']
   QHttpNetworkConnectionChannel = WAIT['QHttpNetworkConnectionChannel']
   QHttpNetworkReply = WAIT['QHttpNetworkReply']
+  QHttpNetworkRequest = WAIT['QHttpNetworkRequest']
   QIODevice = WAIT['QIODevice']
   QNetworkProxy = WAIT['QNetworkProxy']
 
@@ -58,11 +60,13 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QHttpNetworkConnectionPrivate that has a ritual and
-  that Python can call so far, 17 names in all: 'q_func', 'init',
+  that Python can call so far, 21 names in all: 'q_func', 'init',
   'pauseConnection', 'resumeConnection', 'indexOf', 'fillHttp2Queue',
   'dequeueRequest', 'predictNextRequest', 'predictNextRequestsReply',
-  'readMoreLater', 'copyCredentials', 'networkLayerDetected', 'errorDetail',
-  'removeReply', 'emitReplyError', 'parseRedirectResponse',
+  'readMoreLater', 'copyCredentials', 'networkLayerDetected',
+  'createAuthorization', 'errorDetail', 'removeReply',
+  'uncompressedBytesAvailable', 'uncompressedBytesAvailableNextBlock',
+  'emitReplyError', 'handleAuthenticateChallenge', 'parseRedirectResponse',
   'emitProxyAuthenticationRequired'. None can be made from Python: one comes
   out of a function of another class that gives one back.
 
@@ -75,31 +79,17 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   - Qt's 'QHttpNetworkConnectionPrivate::~QHttpNetworkConnectionPrivate()':
     the destructor: Python never removes a C++ QHttpNetworkConnectionPrivate.
   - Qt's 'void QHttpNetworkConnectionPrivate::requeueRequest(const
-    HttpMessagePair &pair)': takes a type Python has no way to hand over yet.
+    HttpMessagePair &pair)': names 'HttpMessagePair', which has no cute class
+    yet.
   - Qt's 'void QHttpNetworkConnectionPrivate::prepareRequest(HttpMessagePair
-    &request)': takes a type Python has no way to hand over yet.
+    &request)': names 'HttpMessagePair', which has no cute class yet.
   - Qt's 'void QHttpNetworkConnectionPrivate::updateChannel(int i, const
-    HttpMessagePair &messagePair)': takes a type Python has no way to hand
-    over yet.
+    HttpMessagePair &messagePair)': names 'HttpMessagePair', which has no
+    cute class yet.
   - Qt's 'bool
     QHttpNetworkConnectionPrivate::fillPipeline(QList<HttpMessagePair>
-    &queue, QHttpNetworkConnectionChannel &channel)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void QHttpNetworkConnectionPrivate::createAuthorization(QIODevice
-    *socket, QHttpNetworkRequest &request)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'qint64
-    QHttpNetworkConnectionPrivate::uncompressedBytesAvailable(const
-    QHttpNetworkReply &reply) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'qint64
-    QHttpNetworkConnectionPrivate::uncompressedBytesAvailableNextBlock(const
-    QHttpNetworkReply &reply) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'bool
-    QHttpNetworkConnectionPrivate::handleAuthenticateChallenge(QIODevice
-    *socket, QHttpNetworkReply *reply, bool isProxy, bool &resend)': takes a
-    number to change where it is.
+    &queue, QHttpNetworkConnectionChannel &channel)': names
+    'QList<HttpMessagePair>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -123,12 +113,10 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   - Python never removes the C++ QHttpNetworkConnectionPrivate.
   - Each name of Qt's QHttpNetworkConnectionPrivate that has no cute function
     yet, '__init__', '_q_connectDelayedChannel', '_q_hostLookupFinished',
-    '_q_startNextRequest', 'createAuthorization', 'fillPipeline',
-    'handleAuthenticateChallenge', 'prepareRequest', 'queueRequest',
+    '_q_startNextRequest', 'fillPipeline', 'prepareRequest', 'queueRequest',
     'requeueRequest', 'shouldEmitChannelError', 'startHostInfoLookup',
-    'startNetworkLayerStateLookup', 'uncompressedBytesAvailable',
-    'uncompressedBytesAvailableNextBlock', 'updateChannel', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'startNetworkLayerStateLookup', 'updateChannel', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpNetworkConnectionPrivate, each a class
@@ -444,6 +432,60 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     from . import QHttpNetworkReply
     return QHttpNetworkReply._cuteAt(address)
 
+  @overload(QHttpNetworkReply)
+  def uncompressedBytesAvailable(self, reply: QHttpNetworkReply) -> int:
+    """
+    Calls Qt's 'qint64
+    QHttpNetworkConnectionPrivate::uncompressedBytesAvailable(const
+    QHttpNetworkReply &reply) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate.html
+
+    Parameters
+    ----------
+
+    reply : QHttpNetworkReply
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  qint64 QHttpNetworkConnectionPrivate::uncompressedBytesAvailable(const
+    #      QHttpNetworkReply &reply) const
+    return self.uglySide.call(
+        'ritual_ZNK29QHttpNetworkConnectionPrivate26uncompressedBytesAvaila'
+        'bleERK17QHttpNetworkReply',
+        self._addressOf(reply),
+    )
+
+  @overload(QHttpNetworkReply)
+  def uncompressedBytesAvailableNextBlock(
+      self,
+      reply: QHttpNetworkReply,
+  ) -> int:
+    """
+    Calls Qt's 'qint64
+    QHttpNetworkConnectionPrivate::uncompressedBytesAvailableNextBlock(const
+    QHttpNetworkReply &reply) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate.html
+
+    Parameters
+    ----------
+
+    reply : QHttpNetworkReply
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  qint64 QHttpNetworkConnectionPrivate::
+    #      uncompressedBytesAvailableNextBlock(const QHttpNetworkReply
+    #      &reply) const
+    return self.uglySide.call(
+        'ritual_ZNK29QHttpNetworkConnectionPrivate35uncompressedBytesAvaila'
+        'bleNextBlockERK17QHttpNetworkReply',
+        self._addressOf(reply),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -681,6 +723,40 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
         protocol.value,
     )
 
+  @overload(QIODevice, QHttpNetworkRequest)
+  @overload(NoneType, QHttpNetworkRequest)
+  def createAuthorization(
+      self,
+      socket: Optional[QIODevice],
+      request: QHttpNetworkRequest,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QHttpNetworkConnectionPrivate::createAuthorization(QIODevice *socket,
+    QHttpNetworkRequest &request)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate.html
+
+    Parameters
+    ----------
+
+    socket : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    request : QHttpNetworkRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpNetworkConnectionPrivate::createAuthorization(QIODevice
+    #      *socket, QHttpNetworkRequest &request)
+    self.uglySide.call(
+        'ritual_ZN29QHttpNetworkConnectionPrivate19createAuthorizationEP9QI'
+        'ODeviceR19QHttpNetworkRequest',
+        self._addressOf(socket), self._addressOf(request),
+    )
+
   @overload(QNetworkReply.NetworkError, QIODevice)
   @overload(QNetworkReply.NetworkError, NoneType)
   @overload(QNetworkReply.NetworkError, QIODevice, str)
@@ -793,6 +869,61 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
         self._addressOf(socket), self._addressOf(reply), errorCode.value,
     )
 
+  @overload(QIODevice, QHttpNetworkReply, bool, bool)
+  @overload(QIODevice, NoneType, bool, bool)
+  @overload(NoneType, QHttpNetworkReply, bool, bool)
+  @overload(NoneType, NoneType, bool, bool)
+  def handleAuthenticateChallenge(
+      self,
+      socket: Optional[QIODevice],
+      reply: Optional[QHttpNetworkReply],
+      isProxy: bool,
+      resend: bool,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QHttpNetworkConnectionPrivate::handleAuthenticateChallenge(QIODevice
+    *socket, QHttpNetworkReply *reply, bool isProxy, bool &resend)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkconnectionprivate.html
+
+    Parameters
+    ----------
+
+    socket : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    reply : Optional[QHttpNetworkReply]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    isProxy : bool
+      Passed on as it is.
+
+    resend : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'resend'.
+    """
+    #  bool QHttpNetworkConnectionPrivate::handleAuthenticateChallenge(
+    #      QIODevice *socket, QHttpNetworkReply *reply, bool isProxy, bool
+    #      &resend)
+    resend = ctypes.c_bool(resend)
+    given = self.uglySide.call(
+        'ritual_ZN29QHttpNetworkConnectionPrivate27handleAuthenticateChalle'
+        'ngeEP9QIODeviceP17QHttpNetworkReplybRb',
+        self._addressOf(socket), self._addressOf(reply), isProxy,
+        ctypes.addressof(resend),
+    )
+    return given, resend.value
+
   @overload(QHttpNetworkConnectionChannel, QNetworkProxy, QAuthenticator)
   @overload(QHttpNetworkConnectionChannel, QNetworkProxy, NoneType)
   @overload(NoneType, QNetworkProxy, QAuthenticator)
@@ -887,26 +1018,12 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
         "that could be taken.")
 
   @staticmethod
-  def createAuthorization(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpNetworkConnectionPrivate::createAuthorization(QIODevice
-    *socket, QHttpNetworkRequest &request)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkConnectionPrivate.createAuthorization' has no cute "
-        "function yet. Qt's 'void "
-        "QHttpNetworkConnectionPrivate::createAuthorization(QIODevice "
-        "*socket, QHttpNetworkRequest &request)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
   def fillPipeline(*__, **_) -> Never:
     """
     - Qt's 'bool
       QHttpNetworkConnectionPrivate::fillPipeline(QList<HttpMessagePair>
-      &queue, QHttpNetworkConnectionChannel &channel)': takes a type Python
-      has no way to hand over yet.
+      &queue, QHttpNetworkConnectionChannel &channel)': names
+      'QList<HttpMessagePair>', which has no cute class yet.
     - Qt's 'void QHttpNetworkConnectionPrivate::fillPipeline(QIODevice
       *socket)': leans on
       'QHttpNetworkConnectionPrivate::defaultPipelineLength', which Qt's
@@ -917,39 +1034,24 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
         "'QHttpNetworkConnectionPrivate.fillPipeline' has no cute function "
         "yet. Qt's 'bool "
         "QHttpNetworkConnectionPrivate::fillPipeline(QList<HttpMessagePair> "
-        "&queue, QHttpNetworkConnectionChannel &channel)': takes a type "
-        "Python has no way to hand over yet. Qt's 'void "
+        "&queue, QHttpNetworkConnectionChannel &channel)': names "
+        "'QList<HttpMessagePair>', which has no cute class yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::fillPipeline(QIODevice *socket)': "
         "leans on 'QHttpNetworkConnectionPrivate::defaultPipelineLength', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
 
   @staticmethod
-  def handleAuthenticateChallenge(*__, **_) -> Never:
-    """
-    Qt's 'bool
-    QHttpNetworkConnectionPrivate::handleAuthenticateChallenge(QIODevice
-    *socket, QHttpNetworkReply *reply, bool isProxy, bool &resend)': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkConnectionPrivate.handleAuthenticateChallenge' has no "
-        "cute function yet. Qt's 'bool "
-        "QHttpNetworkConnectionPrivate::handleAuthenticateChallenge(QIODevic"
-        "e *socket, QHttpNetworkReply *reply, bool isProxy, bool &resend)': "
-        "takes a number to change where it is.")
-
-  @staticmethod
   def prepareRequest(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::prepareRequest(HttpMessagePair
-    &request)': takes a type Python has no way to hand over yet.
+    &request)': names 'HttpMessagePair', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.prepareRequest' has no cute "
         "function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::prepareRequest(HttpMessagePair "
-        "&request)': takes a type Python has no way to hand over yet.")
+        "&request)': names 'HttpMessagePair', which has no cute class yet.")
 
   @staticmethod
   def queueRequest(*__, **_) -> Never:
@@ -974,14 +1076,15 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
   def requeueRequest(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::requeueRequest(const
-    HttpMessagePair &pair)': takes a type Python has no way to hand over yet.
+    HttpMessagePair &pair)': names 'HttpMessagePair', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.requeueRequest' has no cute "
         "function yet. Qt's 'void "
         "QHttpNetworkConnectionPrivate::requeueRequest(const "
-        "HttpMessagePair &pair)': takes a type Python has no way to hand "
-        "over yet.")
+        "HttpMessagePair &pair)': names 'HttpMessagePair', which has no "
+        "cute class yet.")
 
   @staticmethod
   def shouldEmitChannelError(*__, **_) -> Never:
@@ -1034,44 +1137,14 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
         "for that could be taken.")
 
   @staticmethod
-  def uncompressedBytesAvailable(*__, **_) -> Never:
-    """
-    Qt's 'qint64
-    QHttpNetworkConnectionPrivate::uncompressedBytesAvailable(const
-    QHttpNetworkReply &reply) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkConnectionPrivate.uncompressedBytesAvailable' has no "
-        "cute function yet. Qt's 'qint64 "
-        "QHttpNetworkConnectionPrivate::uncompressedBytesAvailable(const "
-        "QHttpNetworkReply &reply) const': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def uncompressedBytesAvailableNextBlock(*__, **_) -> Never:
-    """
-    Qt's 'qint64
-    QHttpNetworkConnectionPrivate::uncompressedBytesAvailableNextBlock(const
-    QHttpNetworkReply &reply) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkConnectionPrivate.uncompressedBytesAvailableNextBlock'"
-        " has no cute function yet. Qt's 'qint64 "
-        "QHttpNetworkConnectionPrivate::uncompressedBytesAvailableNextBlock("
-        "const QHttpNetworkReply &reply) const': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
   def updateChannel(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkConnectionPrivate::updateChannel(int i, const
-    HttpMessagePair &messagePair)': takes a type Python has no way to hand
-    over yet.
+    HttpMessagePair &messagePair)': names 'HttpMessagePair', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QHttpNetworkConnectionPrivate.updateChannel' has no cute function "
         "yet. Qt's 'void QHttpNetworkConnectionPrivate::updateChannel(int "
-        "i, const HttpMessagePair &messagePair)': takes a type Python has "
-        "no way to hand over yet.")
+        "i, const HttpMessagePair &messagePair)': names 'HttpMessagePair', "
+        "which has no cute class yet.")

@@ -17,13 +17,14 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QByteArrayView, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
   QDebug = WAIT['QDebug']
 
 
@@ -40,8 +41,10 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcCallOptions that has a ritual and that Python
-  can call so far, 3 names in all: '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  can call so far, 8 names in all: 'swap', 'addMetadata',
+  'setFilterServerMetadata', 'setMaximumReceiveMessageSize',
+  'setRequestCompression', '__eq__', '__ne__', '__rlshift__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +60,6 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcCallOptions::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'void QGrpcCallOptions::swap(QGrpcCallOptions &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'std::optional<std::chrono::milliseconds>
     QGrpcCallOptions::deadlineTimeout() const': gives a type Python has no
     way to take yet.
@@ -66,19 +67,20 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcCallOptions::setDeadlineTimeout(std::chrono::milliseconds
     timeout)': takes a type Python has no way to hand over yet.
   - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcCallOptions::metadata()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
+    yet.
   - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const
-    QHash<QByteArray, QByteArray> &metadata)': takes a type Python has no way
-    to hand over yet.
+    QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
+    QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(QHash<QByteArray,
     QByteArray> &&metadata)': takes a type Python has no way to hand over
     yet.
   - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a type
-    Python has no way to take yet.
+    &QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const
-    QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-    no way to hand over yet.
+    QMultiHash<QByteArray, QByteArray> &metadata)': names
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcCallOptions
     &QGrpcCallOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
     &&metadata)': takes a type Python has no way to hand over yet.
@@ -86,24 +88,14 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     &QGrpcCallOptions::setMetadata(std::initializer_list<std::
     pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'QGrpcCallOptions &QGrpcCallOptions::addMetadata(QByteArrayView key,
-    QByteArrayView value)': gives a type Python has no way to take yet.
   - Qt's 'std::optional<bool> QGrpcCallOptions::filterServerMetadata()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setFilterServerMetadata(bool
-    value)': gives a type Python has no way to take yet.
   - Qt's 'std::optional<quint64>
     QGrpcCallOptions::maximumReceiveMessageSize() const': gives a type Python
     has no way to take yet.
-  - Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setMaximumReceiveMessageSize(quint64 size)': gives a
-    type Python has no way to take yet.
   - Qt's 'std::optional<QtGrpc::CompressionAlgorithm>
     QGrpcCallOptions::requestCompression() const': gives a type Python has no
     way to take yet.
-  - Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
-    algorithm)': gives a type Python has no way to take yet.
   - Qt's 'QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func()': gives
     'QGrpcCallOptionsPrivate', which has no cute class yet.
   - Qt's 'const QGrpcCallOptionsPrivate *QGrpcCallOptions::d_func() const':
@@ -127,12 +119,10 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   - A function giving a QGrpcCallOptions back gives a copy the ritual made
     for Python, in a new cute QGrpcCallOptions.
   - Each name of Qt's QGrpcCallOptions that has no cute function yet,
-    'addMetadata', 'd_func', 'deadlineTimeout', 'filterServerMetadata',
+    'd_func', 'deadlineTimeout', 'filterServerMetadata',
     'maximumReceiveMessageSize', 'metadata', 'requestCompression',
-    'setDeadlineTimeout', 'setFilterServerMetadata',
-    'setMaximumReceiveMessageSize', 'setMetadata', 'setRequestCompression',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'setDeadlineTimeout', 'setMetadata', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +157,105 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(bool)
+  def setFilterServerMetadata(
+      self,
+      value: bool,
+  ) -> Optional[QGrpcCallOptions]:
+    """
+    Calls Qt's 'QGrpcCallOptions
+    &QGrpcCallOptions::setFilterServerMetadata(bool value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#setFilterServerMetadata
+
+    Parameters
+    ----------
+
+    value : bool
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QGrpcCallOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcCallOptions &QGrpcCallOptions::setFilterServerMetadata(bool
+    #      value)
+    address = self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions23setFilterServerMetadataEb', value,
+    )
+    return QGrpcCallOptions._cuteAt(address)
+
+  @overload(int)
+  def setMaximumReceiveMessageSize(
+      self,
+      size: int,
+  ) -> Optional[QGrpcCallOptions]:
+    """
+    Calls Qt's 'QGrpcCallOptions
+    &QGrpcCallOptions::setMaximumReceiveMessageSize(quint64 size)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#setMaximumReceiveMessageSize
+
+    Parameters
+    ----------
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QGrpcCallOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcCallOptions
+    #      &QGrpcCallOptions::setMaximumReceiveMessageSize(quint64 size)
+    address = self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions28setMaximumReceiveMessageSizeEy', size,
+    )
+    return QGrpcCallOptions._cuteAt(address)
+
+  @overload(QtGrpc.CompressionAlgorithm)
+  def setRequestCompression(
+      self,
+      algorithm: QtGrpc.CompressionAlgorithm,
+  ) -> Optional[QGrpcCallOptions]:
+    """
+    Calls Qt's 'QGrpcCallOptions
+    &QGrpcCallOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
+    algorithm)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccalloptions.html#setRequestCompression
+
+    Parameters
+    ----------
+
+    algorithm : QtGrpc.CompressionAlgorithm
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QGrpcCallOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcCallOptions &QGrpcCallOptions::setRequestCompression(QtGrpc::
+    #      CompressionAlgorithm algorithm)
+    address = self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions21setRequestCompressionEN6QtGrpc20Compr'
+        'essionAlgorithmE',
+        algorithm.value,
+    )
+    return QGrpcCallOptions._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,17 +424,63 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def addMetadata(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGrpcCallOptions) -> None:
     """
-    Qt's 'QGrpcCallOptions &QGrpcCallOptions::addMetadata(QByteArrayView key,
-    QByteArrayView value)': gives a type Python has no way to take yet.
+    Calls Qt's 'void QGrpcCallOptions::swap(QGrpcCallOptions &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpccalloptions.html#swap
+
+    Parameters
+    ----------
+
+    other : QGrpcCallOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.addMetadata' has no cute function yet. Qt's "
-        "'QGrpcCallOptions &QGrpcCallOptions::addMetadata(QByteArrayView "
-        "key, QByteArrayView value)': gives a type Python has no way to "
-        "take yet.")
+    #  void QGrpcCallOptions::swap(QGrpcCallOptions &other)
+    self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions4swapERS_', self._addressOf(other),
+    )
+
+  @overload(QByteArrayView, QByteArrayView)
+  def addMetadata(
+      self,
+      key: QByteArrayView,
+      value: QByteArrayView,
+  ) -> Optional[QGrpcCallOptions]:
+    """
+    Calls Qt's 'QGrpcCallOptions
+    &QGrpcCallOptions::addMetadata(QByteArrayView key, QByteArrayView
+    value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpccalloptions.html#addMetadata
+
+    Parameters
+    ----------
+
+    key : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    value : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QGrpcCallOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcCallOptions &QGrpcCallOptions::addMetadata(QByteArrayView key,
+    #      QByteArrayView value)
+    address = self.uglySide.call(
+        'ritual_ZN16QGrpcCallOptions11addMetadataE14QByteArrayViewS0_',
+        self._valueOf(key), self._valueOf(value),
+    )
+    return QGrpcCallOptions._cuteAt(address)
 
   @staticmethod
   def d_func(*__, **_) -> Never:
@@ -403,18 +538,19 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   def metadata(*__, **_) -> Never:
     """
     - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcCallOptions::metadata()
-      const': gives a type Python has no way to take yet.
+      const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
+      yet.
     - Qt's 'const QMultiHash<QByteArray, QByteArray>
-      &QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a
-      type Python has no way to take yet.
+      &QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcCallOptions.metadata' has no cute function yet. Qt's 'const "
         "QHash<QByteArray, QByteArray> &QGrpcCallOptions::metadata() "
-        "const': gives a type Python has no way to take yet. Qt's 'const "
-        "QMultiHash<QByteArray, QByteArray> "
+        "const': gives 'QHash<QByteArray, QByteArray>', which has no cute "
+        "class yet. Qt's 'const QMultiHash<QByteArray, QByteArray> "
         "&QGrpcCallOptions::metadata(QtGrpc::MultiValue_t a0) const': gives "
-        "a type Python has no way to take yet.")
+        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def requestCompression(*__, **_) -> Never:
@@ -443,42 +579,17 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
         "timeout)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
-  def setFilterServerMetadata(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcCallOptions &QGrpcCallOptions::setFilterServerMetadata(bool
-    value)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.setFilterServerMetadata' has no cute function "
-        "yet. Qt's 'QGrpcCallOptions "
-        "&QGrpcCallOptions::setFilterServerMetadata(bool value)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setMaximumReceiveMessageSize(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setMaximumReceiveMessageSize(quint64 size)': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.setMaximumReceiveMessageSize' has no cute "
-        "function yet. Qt's 'QGrpcCallOptions "
-        "&QGrpcCallOptions::setMaximumReceiveMessageSize(quint64 size)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def setMetadata(*__, **_) -> Never:
     """
     - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const
-      QHash<QByteArray, QByteArray> &metadata)': takes a type Python has no
-      way to hand over yet.
+      QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
+      QByteArray>', which has no cute class yet.
     - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(QHash<QByteArray,
       QByteArray> &&metadata)': takes a type Python has no way to hand over
       yet.
     - Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const
-      QMultiHash<QByteArray, QByteArray> &metadata)': takes a type Python has
-      no way to hand over yet.
+      QMultiHash<QByteArray, QByteArray> &metadata)': names
+      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     - Qt's 'QGrpcCallOptions
       &QGrpcCallOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
       &&metadata)': takes a type Python has no way to hand over yet.
@@ -490,40 +601,17 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QGrpcCallOptions.setMetadata' has no cute function yet. Qt's "
         "'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const "
-        "QHash<QByteArray, QByteArray> &metadata)': takes a type Python has "
-        "no way to hand over yet. Qt's 'QGrpcCallOptions "
-        "&QGrpcCallOptions::setMetadata(QHash<QByteArray, QByteArray> "
-        "&&metadata)': takes a type Python has no way to hand over yet. "
-        "Qt's 'QGrpcCallOptions &QGrpcCallOptions::setMetadata(const "
-        "QMultiHash<QByteArray, QByteArray> &metadata)': takes a type "
-        "Python has no way to hand over yet. Qt's 'QGrpcCallOptions "
+        "QHash<QByteArray, QByteArray> &metadata)': names "
+        "'QHash<QByteArray, QByteArray>', which has no cute class yet. Qt's "
+        "'QGrpcCallOptions &QGrpcCallOptions::setMetadata(QHash<QByteArray, "
+        "QByteArray> &&metadata)': takes a type Python has no way to hand "
+        "over yet. Qt's 'QGrpcCallOptions "
+        "&QGrpcCallOptions::setMetadata(const QMultiHash<QByteArray, "
+        "QByteArray> &metadata)': names 'QMultiHash<QByteArray, "
+        "QByteArray>', which has no cute class yet. Qt's 'QGrpcCallOptions "
         "&QGrpcCallOptions::setMetadata(QMultiHash<QByteArray, QByteArray> "
         "&&metadata)': takes a type Python has no way to hand over yet. "
         "Qt's 'QGrpcCallOptions "
         "&QGrpcCallOptions::setMetadata(std::initializer_list<std::pair<QByt"
         "eArray, QByteArray>> list)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def setRequestCompression(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcCallOptions
-    &QGrpcCallOptions::setRequestCompression(QtGrpc::CompressionAlgorithm
-    algorithm)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.setRequestCompression' has no cute function yet. "
-        "Qt's 'QGrpcCallOptions "
-        "&QGrpcCallOptions::setRequestCompression(QtGrpc::CompressionAlgorit"
-        "hm algorithm)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcCallOptions::swap(QGrpcCallOptions &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCallOptions.swap' has no cute function yet. Qt's 'void "
-        "QGrpcCallOptions::swap(QGrpcCallOptions &other)': takes a type "
-        "Python has no way to hand over yet.")

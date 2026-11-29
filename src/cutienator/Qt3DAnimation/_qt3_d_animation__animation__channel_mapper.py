@@ -52,8 +52,8 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
   ------------------------------------------
 
   - Qt's 'void Qt3DAnimation::Animation::ChannelMapper::setMappingIds(const
-    Qt3DCore::QNodeIdVector &mappingIds)': takes a type Python has no way to
-    hand over yet.
+    Qt3DCore::QNodeIdVector &mappingIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
   - Qt's 'Qt3DCore::QNodeIdVector
     Qt3DAnimation::Animation::ChannelMapper::mappingIds() const': gives a
     type Python has no way to take yet.
@@ -244,12 +244,12 @@ class ChannelMapper(Qt3DAnimation.Animation.BackendNode):
   def setMappingIds(*__, **_) -> Never:
     """
     Qt's 'void Qt3DAnimation::Animation::ChannelMapper::setMappingIds(const
-    Qt3DCore::QNodeIdVector &mappingIds)': takes a type Python has no way to
-    hand over yet.
+    Qt3DCore::QNodeIdVector &mappingIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ChannelMapper.setMappingIds' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ChannelMapper::setMappingIds(const "
-        "Qt3DCore::QNodeIdVector &mappingIds)': takes a type Python has no "
-        "way to hand over yet.")
+        "Qt3DCore::QNodeIdVector &mappingIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

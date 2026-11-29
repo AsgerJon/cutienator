@@ -195,7 +195,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
 
   @overload(QSGTransformNode)
   @overload(NoneType)
-  def visit(self, a0: Optional[QSGTransformNode]) -> bool:
+  def visit(self, node: Optional[QSGTransformNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGTransformNode
     *a0)'.
@@ -206,7 +206,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGTransformNode]
+    node : Optional[QSGTransformNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -214,11 +214,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP16QSGTransformN'
         'ode',
-        self._addressOf(a0, 'QSGTransformNode'),
+        self._addressOf(node, 'QSGTransformNode'),
     )
 
   @overload(QSGClipNode)
-  def visit(self, a0: Optional[QSGClipNode]) -> bool:
+  def visit(self, node: Optional[QSGClipNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode
     *a0)'.
@@ -229,18 +229,18 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGClipNode]
+    node : Optional[QSGClipNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode *a0)
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP11QSGClipNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGInternalImageNode)
-  def visit(self, a0: Optional[QSGInternalImageNode]) -> bool:
+  def visit(self, node: Optional[QSGInternalImageNode]) -> bool:
     """
     Calls Qt's 'bool
     QSGSoftwareRenderableNodeUpdater::visit(QSGInternalImageNode *a0)'.
@@ -251,7 +251,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGInternalImageNode]
+    node : Optional[QSGInternalImageNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -259,11 +259,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP20QSGInternalIm'
         'ageNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGPainterNode)
-  def visit(self, a0: Optional[QSGPainterNode]) -> bool:
+  def visit(self, node: Optional[QSGPainterNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGPainterNode
     *a0)'.
@@ -274,7 +274,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGPainterNode]
+    node : Optional[QSGPainterNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -282,11 +282,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP14QSGPainterNod'
         'e',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGInternalRectangleNode)
-  def visit(self, a0: Optional[QSGInternalRectangleNode]) -> bool:
+  def visit(self, node: Optional[QSGInternalRectangleNode]) -> bool:
     """
     Calls Qt's 'bool
     QSGSoftwareRenderableNodeUpdater::visit(QSGInternalRectangleNode *a0)'.
@@ -297,7 +297,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGInternalRectangleNode]
+    node : Optional[QSGInternalRectangleNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -306,11 +306,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP24QSGInternalRe'
         'ctangleNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGGlyphNode)
-  def visit(self, a0: Optional[QSGGlyphNode]) -> bool:
+  def visit(self, node: Optional[QSGGlyphNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGGlyphNode
     *a0)'.
@@ -321,18 +321,18 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGGlyphNode]
+    node : Optional[QSGGlyphNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSGSoftwareRenderableNodeUpdater::visit(QSGGlyphNode *a0)
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP12QSGGlyphNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGSpriteNode)
-  def visit(self, a0: Optional[QSGSpriteNode]) -> bool:
+  def visit(self, node: Optional[QSGSpriteNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGSpriteNode
     *a0)'.
@@ -343,18 +343,18 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGSpriteNode]
+    node : Optional[QSGSpriteNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSGSoftwareRenderableNodeUpdater::visit(QSGSpriteNode *a0)
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP13QSGSpriteNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGGeometryNode)
-  def visit(self, a0: Optional[QSGGeometryNode]) -> bool:
+  def visit(self, node: Optional[QSGGeometryNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGGeometryNode
     *a0)'.
@@ -365,7 +365,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGGeometryNode]
+    node : Optional[QSGGeometryNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -373,11 +373,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP15QSGGeometryNo'
         'de',
-        self._addressOf(a0, 'QSGGeometryNode'),
+        self._addressOf(node, 'QSGGeometryNode'),
     )
 
   @overload(QSGOpacityNode)
-  def visit(self, a0: Optional[QSGOpacityNode]) -> bool:
+  def visit(self, node: Optional[QSGOpacityNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGOpacityNode
     *a0)'.
@@ -388,7 +388,7 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGOpacityNode]
+    node : Optional[QSGOpacityNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -396,11 +396,11 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP14QSGOpacityNod'
         'e',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGRootNode)
-  def visit(self, a0: Optional[QSGRootNode]) -> bool:
+  def visit(self, node: Optional[QSGRootNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGRootNode
     *a0)'.
@@ -411,18 +411,18 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGRootNode]
+    node : Optional[QSGRootNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSGSoftwareRenderableNodeUpdater::visit(QSGRootNode *a0)
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP11QSGRootNode',
-        self._addressOf(a0, 'QSGRootNode'),
+        self._addressOf(node, 'QSGRootNode'),
     )
 
   @overload(QSGRenderNode)
-  def visit(self, a0: Optional[QSGRenderNode]) -> bool:
+  def visit(self, node: Optional[QSGRenderNode]) -> bool:
     """
     Calls Qt's 'bool QSGSoftwareRenderableNodeUpdater::visit(QSGRenderNode
     *a0)'.
@@ -433,14 +433,14 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
     Parameters
     ----------
 
-    a0 : Optional[QSGRenderNode]
+    node : Optional[QSGRenderNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  bool QSGSoftwareRenderableNodeUpdater::visit(QSGRenderNode *a0)
     return self.uglySide.call(
         'ritual_ZN32QSGSoftwareRenderableNodeUpdater5visitEP13QSGRenderNode',
-        self._addressOf(a0),
+        self._addressOf(node),
     )
 
   @overload(QSGTransformNode)

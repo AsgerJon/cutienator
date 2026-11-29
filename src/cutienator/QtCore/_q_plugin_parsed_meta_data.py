@@ -93,6 +93,12 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPluginParsedMetaData'
 
+  #  What C++ makes a QPluginParsedMetaData of, unasked, where a
+  #  QPluginParsedMetaData is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPluginParsedMetaData is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QByteArrayView',)
+
   #  Qt's '~QPluginParsedMetaData()'. Naming it makes this a value class:
   #  Python owns every C++ QPluginParsedMetaData behind a cute one, and
   #  removes it by this ritual.

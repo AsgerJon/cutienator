@@ -26,15 +26,16 @@ from . import QSvgStyleProperty
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QLatin1String, QRectF
+  from ..QtCore import QLatin1String, QRect, QRectF
   from ..QtGui import QImage, QPainter
-  from . import QSvgDocument, QSvgExtraStates
+  from . import QSvgDocument, QSvgExtraStates, QSvgStaticStyle
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
   QPainter = WAIT['QPainter']
+  QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
   QSvgDocument = WAIT['QSvgDocument']
   QSvgExtraStates = WAIT['QSvgExtraStates']
@@ -53,9 +54,13 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgNode that has a ritual and that Python can call
-  so far, 48 names in all: 'separateFillStroke', 'applyMaskToBuffer',
-  'applyBufferToCanvas', 'parent', 'isDescendantOf', 'styleProperty',
-  'document', 'type', 'typeName', 'bounds', 'setRequiredFeatures',
+  so far, 65 names in all: 'draw', 'separateFillStroke', 'drawCommand',
+  'fillThenStroke', 'drawIntoBuffer', 'applyMaskToBuffer', 'drawWithMask',
+  'applyBufferToCanvas', 'parent', 'isDescendantOf', 'applyStyle',
+  'applyStyleRecursive', 'revertStyle', 'revertStyleRecursive',
+  'applyAnimatedStyle', 'revertAnimatedStyle', 'styleProperty', 'document',
+  'type', 'typeName', 'internalFastBounds', 'internalBounds', 'bounds',
+  'decoratedInternalBounds', 'decoratedBounds', 'setRequiredFeatures',
   'requiredFeatures', 'setRequiredExtensions', 'requiredExtensions',
   'setRequiredLanguages', 'requiredLanguages', 'setRequiredFormats',
   'requiredFormats', 'setRequiredFonts', 'requiredFonts', 'setVisible',
@@ -64,54 +69,15 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   'setFilterId', 'hasFilter', 'markerStartId', 'setMarkerStartId',
   'hasMarkerStart', 'markerMidId', 'setMarkerMidId', 'hasMarkerMid',
   'markerEndId', 'setMarkerEndId', 'hasMarkerEnd', 'hasAnyMarker',
-  'requiresGroupRendering', 'filterRegion', 'strokeWidth', 'initPainter'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'requiresGroupRendering', 'shouldDrawNode', 'style', 'filterRegion',
+  'strokeWidth', 'initPainter'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgNode::~QSvgNode()': the destructor: Python never removes a C++
     QSvgNode.
-  - Qt's 'void QSvgNode::draw(QPainter *p, QSvgExtraStates &states)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::fillThenStroke(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
-  - Qt's 'QImage QSvgNode::drawIntoBuffer(QPainter *p, QSvgExtraStates
-    &states, const QRect &boundsRect)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QSvgNode::drawWithMask(QPainter *p, QSvgExtraStates &states,
-    const QImage &mask, const QRect &boundsRect)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'void QSvgNode::applyStyle(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::applyStyleRecursive(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::revertStyle(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::revertStyleRecursive(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::applyAnimatedStyle(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgNode::revertAnimatedStyle(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgNode::bounds(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRectF QSvgNode::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'const QSvgStaticStyle &QSvgNode::style() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath
     &path, qreal width, BoundsMode mode)': names the enum
     'QSvgNode::BoundsMode', whose class cannot be named here.
@@ -135,12 +101,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSvgNode.
   - Each name of Qt's QSvgNode that has no cute function yet, '__init__',
-    'appendStyleProperty', 'applyAnimatedStyle', 'applyStyle',
-    'applyStyleRecursive', 'boundsOnStroke', 'decoratedBounds',
-    'decoratedInternalBounds', 'draw', 'drawCommand', 'drawIntoBuffer',
-    'drawWithMask', 'fillThenStroke', 'internalBounds', 'internalFastBounds',
-    'revertAnimatedStyle', 'revertStyle', 'revertStyleRecursive',
-    'shouldDrawNode', 'style', holds a function that raises
+    'appendStyleProperty', 'boundsOnStroke', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -342,8 +303,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QSvgExtraStates)
   def separateFillStroke(
       self,
-      a0: Optional[QPainter],
-      a1: QSvgExtraStates,
+      p: Optional[QPainter],
+      s: QSvgExtraStates,
   ) -> bool:
     """
     Calls Qt's 'bool QSvgNode::separateFillStroke(const QPainter *a0, const
@@ -354,11 +315,11 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
+    p : Optional[QPainter]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QSvgExtraStates
+    s : QSvgExtraStates
       Passed on as a value: Qt reads the C++ QSvgExtraStates, which stays
       Python's own.
     """
@@ -371,7 +332,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgE'
           'xtraStates')
-    return self.uglySide.call(ritual, self._addressOf(a0), self._valueOf(a1))
+    return self.uglySide.call(ritual, self._addressOf(p), self._valueOf(s))
 
   def parent(self) -> Optional[QSvgNode]:
     """
@@ -493,6 +454,119 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalFastBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::internalFastBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#internalFastBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates &states)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def bounds(self, p: Optional[QPainter], states: QSvgExtraStates) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::bounds(QPainter *p, QSvgExtraStates &states)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#bounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::bounds(QPainter *p, QSvgExtraStates &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgNode6boundsEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
   @overload(QSvgDocument)
   @overload(NoneType)
   def bounds(self, doc: Optional[QSvgDocument]) -> QRectF:
@@ -517,6 +591,86 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     #  QRectF QSvgNode::bounds(const QSvgDocument *doc) const
     address = self.uglySide.call(
         'ritual_ZNK8QSvgNode6boundsEPK12QSvgDocument', self._addressOf(doc),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedInternalBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::decoratedInternalBounds(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgnode.html#decoratedInternalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::decoratedInternalBounds(QPainter *p, QSvgExtraStates
+    #      &states) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtr'
+        'aStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def decoratedBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#decoratedBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates &states)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -800,6 +954,55 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK8QSvgNode22requiresGroupRenderingEv'
     return self.uglySide.call(ritual)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  def style(self) -> Optional[QSvgStaticStyle]:
+    """
+    Calls Qt's 'const QSvgStaticStyle &QSvgNode::style() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#style
+
+    Returns
+    -------
+
+    Optional[QSvgStaticStyle]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QSvgStaticStyle &QSvgNode::style() const
+    address = self.uglySide.call('ritual_ZNK8QSvgNode5styleEv')
+    from . import QSvgStaticStyle
+    return QSvgStaticStyle._cuteAt(address)
 
   @overload(QSvgDocument, QRectF)
   @overload(NoneType, QRectF)
@@ -1145,6 +1348,136 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def draw(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgNode::draw(QPainter *p, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#draw
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::draw(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN8QSvgNode4drawEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def fillThenStroke(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::fillThenStroke(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#fillThenStroke
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::fillThenStroke(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN8QSvgNode14fillThenStrokeEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates, QRect)
+  @overload(NoneType, QSvgExtraStates, QRect)
+  def drawIntoBuffer(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      boundsRect: QRect,
+  ) -> QImage:
+    """
+    Calls Qt's 'QImage QSvgNode::drawIntoBuffer(QPainter *p, QSvgExtraStates
+    &states, const QRect &boundsRect)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#drawIntoBuffer
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    boundsRect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    Returns
+    -------
+
+    QImage
+      A new cute QImage around the copy Qt gave back. Python owns it.
+    """
+    #  QImage QSvgNode::drawIntoBuffer(QPainter *p, QSvgExtraStates &states,
+    #      const QRect &boundsRect)
+    address = self.uglySide.call(
+        'ritual_ZN8QSvgNode14drawIntoBufferEP8QPainterR15QSvgExtraStatesRK5'
+        'QRect',
+        self._addressOf(p), self._addressOf(states),
+        self._valueOf(boundsRect),
+    )
+    from ..QtGui import QImage
+    return QImage._cuteOwning(address)
+
   @overload(QImage, QImage)
   @overload(NoneType, QImage)
   def applyMaskToBuffer(self, proxy: Optional[QImage], mask: QImage) -> None:
@@ -1170,6 +1503,48 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZNK8QSvgNode17applyMaskToBufferEP6QImageRKS0_',
         self._addressOf(proxy), self._valueOf(mask),
+    )
+
+  @overload(QPainter, QSvgExtraStates, QImage, QRect)
+  @overload(NoneType, QSvgExtraStates, QImage, QRect)
+  def drawWithMask(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+      mask: QImage,
+      boundsRect: QRect,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::drawWithMask(QPainter *p, QSvgExtraStates
+    &states, const QImage &mask, const QRect &boundsRect)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#drawWithMask
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    mask : QImage
+      Passed on as a value: Qt reads the C++ QImage, which stays Python's
+      own.
+
+    boundsRect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  void QSvgNode::drawWithMask(QPainter *p, QSvgExtraStates &states,
+    #      const QImage &mask, const QRect &boundsRect)
+    self.uglySide.call(
+        'ritual_ZN8QSvgNode12drawWithMaskEP8QPainterR15QSvgExtraStatesRK6QI'
+        'mageRK5QRect',
+        self._addressOf(p), self._addressOf(states), self._valueOf(mask),
+        self._valueOf(boundsRect),
     )
 
   @overload(QPainter, QImage)
@@ -1203,6 +1578,194 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         self._addressOf(p), self._valueOf(proxy),
     )
 
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def applyStyle(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::applyStyle(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#applyStyle
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::applyStyle(QPainter *p, QSvgExtraStates &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode10applyStyleEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def applyStyleRecursive(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::applyStyleRecursive(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#applyStyleRecursive
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::applyStyleRecursive(QPainter *p, QSvgExtraStates
+    #      &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode19applyStyleRecursiveEP8QPainterR15QSvgExtraSta'
+        'tes',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revertStyle(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::revertStyle(QPainter *p, QSvgExtraStates
+    &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#revertStyle
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::revertStyle(QPainter *p, QSvgExtraStates &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode11revertStyleEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revertStyleRecursive(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::revertStyleRecursive(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#revertStyleRecursive
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::revertStyleRecursive(QPainter *p, QSvgExtraStates
+    #      &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode20revertStyleRecursiveEP8QPainterR15QSvgExtraSt'
+        'ates',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def applyAnimatedStyle(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::applyAnimatedStyle(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#applyAnimatedStyle
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::applyAnimatedStyle(QPainter *p, QSvgExtraStates
+    #      &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode18applyAnimatedStyleEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revertAnimatedStyle(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgNode::revertAnimatedStyle(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgnode.html#revertAnimatedStyle
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgNode::revertAnimatedStyle(QPainter *p, QSvgExtraStates
+    #      &states) const
+    self.uglySide.call(
+        'ritual_ZNK8QSvgNode19revertAnimatedStyleEP8QPainterR15QSvgExtraSta'
+        'tes',
+        self._addressOf(p), self._addressOf(states),
+    )
+
   @staticmethod
   def appendStyleProperty(*__, **_) -> Never:
     """
@@ -1219,39 +1782,6 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         "'std::unique_ptr<QSvgStyleProperty>').")
 
   @staticmethod
-  def applyAnimatedStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::applyAnimatedStyle(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.applyAnimatedStyle' has no cute function yet. Qt's 'void "
-        "QSvgNode::applyAnimatedStyle(QPainter *p, QSvgExtraStates &states) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def applyStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::applyStyle(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.applyStyle' has no cute function yet. Qt's 'void "
-        "QSvgNode::applyStyle(QPainter *p, QSvgExtraStates &states) const': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def applyStyleRecursive(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::applyStyleRecursive(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.applyStyleRecursive' has no cute function yet. Qt's "
-        "'void QSvgNode::applyStyleRecursive(QPainter *p, QSvgExtraStates "
-        "&states) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def boundsOnStroke(*__, **_) -> Never:
     """
     Qt's 'QRectF QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath
@@ -1263,163 +1793,3 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         "QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath &path, "
         "qreal width, BoundsMode mode)': names the enum "
         "'QSvgNode::BoundsMode', whose class cannot be named here.")
-
-  @staticmethod
-  def decoratedBounds(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.decoratedBounds' has no cute function yet. Qt's 'QRectF "
-        "QSvgNode::decoratedBounds(QPainter *p, QSvgExtraStates &states) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def decoratedInternalBounds(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QSvgNode::decoratedInternalBounds(QPainter *p,
-    QSvgExtraStates &states) const': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.decoratedInternalBounds' has no cute function yet. Qt's "
-        "'QRectF QSvgNode::decoratedInternalBounds(QPainter *p, "
-        "QSvgExtraStates &states) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def draw(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::draw(QPainter *p, QSvgExtraStates &states)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.draw' has no cute function yet. Qt's 'void "
-        "QSvgNode::draw(QPainter *p, QSvgExtraStates &states)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def drawCommand(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.drawCommand' has no cute function yet. Qt's 'void "
-        "QSvgNode::drawCommand(QPainter *p, QSvgExtraStates &states)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def drawIntoBuffer(*__, **_) -> Never:
-    """
-    Qt's 'QImage QSvgNode::drawIntoBuffer(QPainter *p, QSvgExtraStates
-    &states, const QRect &boundsRect)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.drawIntoBuffer' has no cute function yet. Qt's 'QImage "
-        "QSvgNode::drawIntoBuffer(QPainter *p, QSvgExtraStates &states, "
-        "const QRect &boundsRect)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def drawWithMask(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::drawWithMask(QPainter *p, QSvgExtraStates &states,
-    const QImage &mask, const QRect &boundsRect)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.drawWithMask' has no cute function yet. Qt's 'void "
-        "QSvgNode::drawWithMask(QPainter *p, QSvgExtraStates &states, const "
-        "QImage &mask, const QRect &boundsRect)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def fillThenStroke(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::fillThenStroke(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.fillThenStroke' has no cute function yet. Qt's 'void "
-        "QSvgNode::fillThenStroke(QPainter *p, QSvgExtraStates &states)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def internalBounds(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QSvgNode::internalBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.internalBounds' has no cute function yet. Qt's 'QRectF "
-        "QSvgNode::internalBounds(QPainter *p, QSvgExtraStates &states) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def internalFastBounds(*__, **_) -> Never:
-    """
-    Qt's 'QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.internalFastBounds' has no cute function yet. Qt's "
-        "'QRectF QSvgNode::internalFastBounds(QPainter *p, QSvgExtraStates "
-        "&states) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def revertAnimatedStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::revertAnimatedStyle(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.revertAnimatedStyle' has no cute function yet. Qt's "
-        "'void QSvgNode::revertAnimatedStyle(QPainter *p, QSvgExtraStates "
-        "&states) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def revertStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::revertStyle(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.revertStyle' has no cute function yet. Qt's 'void "
-        "QSvgNode::revertStyle(QPainter *p, QSvgExtraStates &states) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def revertStyleRecursive(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgNode::revertStyleRecursive(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.revertStyleRecursive' has no cute function yet. Qt's "
-        "'void QSvgNode::revertStyleRecursive(QPainter *p, QSvgExtraStates "
-        "&states) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def shouldDrawNode(*__, **_) -> Never:
-    """
-    Qt's 'bool QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.shouldDrawNode' has no cute function yet. Qt's 'bool "
-        "QSvgNode::shouldDrawNode(QPainter *p, QSvgExtraStates &states) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def style(*__, **_) -> Never:
-    """
-    Qt's 'const QSvgStaticStyle &QSvgNode::style() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgNode.style' has no cute function yet. Qt's 'const "
-        "QSvgStaticStyle &QSvgNode::style() const': gives a type Python has "
-        "no way to take yet.")

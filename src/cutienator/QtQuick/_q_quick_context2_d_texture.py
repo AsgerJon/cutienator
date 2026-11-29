@@ -345,6 +345,13 @@ class QQuickContext2DTexture(QObject):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQuickContext2DTexture::PaintEvent'
 
+    #  What C++ makes a QQuickContext2DTexture::PaintEvent of, unasked, where
+    #  a QQuickContext2DTexture::PaintEvent is taken: the one argument of
+    #  each constructor Qt does not declare 'explicit'. A call given one of
+    #  these where a QQuickContext2DTexture::PaintEvent is taken makes one of
+    #  it; see 'CuteSpace'.
+    __implicit_from__ = ('QQuickContext2DCommandBuffer',)
+
     #  A C++ QQuickContext2DTexture::PaintEvent Python makes is of a C++
     #  class of ours, in which Python can take functions over. This ritual
     #  hands one over; see 'CuteMixin._takeOver'.

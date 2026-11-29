@@ -18,14 +18,15 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QDateTime, QDebug, QVariant
+  from ..QtCore import QDataStream, QDateTime, QDebug, QVariant
   from . import QGeoShape
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDateTime = WAIT['QDateTime']
   QDebug = WAIT['QDebug']
   QGeoShape = WAIT['QGeoShape']
@@ -45,11 +46,12 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoAreaMonitorInfo that has a ritual and that
-  Python can call so far, 18 names in all: '__eq__', '__ne__', 'name',
-  'setName', 'identifier', 'isValid', 'area', 'setArea', 'expiration',
-  'setExpiration', 'isPersistent', 'setPersistent', 'notificationParameters',
-  'setNotificationParameters', 'detach', 'equals', '__rlshift__',
-  'debugStreaming'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 21 names in all: 'swap', '__eq__', '__ne__',
+  'name', 'setName', 'identifier', 'isValid', 'area', 'setArea',
+  'expiration', 'setExpiration', 'isPersistent', 'setPersistent',
+  'notificationParameters', 'setNotificationParameters', 'detach', 'equals',
+  '__rlshift__', 'dataStreamOut', 'dataStreamIn', 'debugStreaming'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,18 +67,8 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGeoAreaMonitorInfo
     &QGeoAreaMonitorInfo::operator=(QGeoAreaMonitorInfo &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &ds, const QGeoAreaMonitorInfo
-    &monitor)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &ds, QGeoAreaMonitorInfo
     &monitor)': an operator between other classes, written inside this one.
-  - Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds,
-    const QGeoAreaMonitorInfo &monitor)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
-    QGeoAreaMonitorInfo &monitor)': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -90,9 +82,6 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoAreaMonitorInfo back gives a copy the ritual made
     for Python, in a new cute QGeoAreaMonitorInfo.
-  - Each name of Qt's QGeoAreaMonitorInfo that has no cute function yet,
-    'dataStreamIn', 'dataStreamOut', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +114,86 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QGeoAreaMonitorInfo6equalsERKS_S1_',
         CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
     )
+
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamOut(
+      ds: QDataStream,
+      monitor: QGeoAreaMonitorInfo,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream
+    &ds, const QGeoAreaMonitorInfo &monitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#dataStreamOut
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    monitor : QGeoAreaMonitorInfo
+      Passed on as a value: Qt reads the C++ QGeoAreaMonitorInfo, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds, const
+    #      QGeoAreaMonitorInfo &monitor)
+    address = Rituals.call(
+        'ritual_ZN19QGeoAreaMonitorInfo13dataStreamOutER11QDataStreamRKS_',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(monitor),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamIn(
+      ds: QDataStream,
+      monitor: QGeoAreaMonitorInfo,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream
+    &ds, QGeoAreaMonitorInfo &monitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#dataStreamIn
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    monitor : QGeoAreaMonitorInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
+    #      QGeoAreaMonitorInfo &monitor)
+    address = Rituals.call(
+        'ritual_ZN19QGeoAreaMonitorInfo12dataStreamInER11QDataStreamRS_',
+        CuteMixin._addressOf(ds), CuteMixin._addressOf(monitor),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
 
   @staticmethod
   @overload(QDebug, THIS)
@@ -483,6 +552,38 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, ds: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &ds, const
+    QGeoAreaMonitorInfo &monitor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    ds : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &ds, const QGeoAreaMonitorInfo
+    #      &monitor)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK19QGeoAreaMonitorInfo',
+        CuteMixin._addressOf(ds), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:
     """
@@ -592,6 +693,25 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QGeoAreaMonitorInfo) -> None:
+    """
+    Calls Qt's 'void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeoareamonitorinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoAreaMonitorInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)
+    self.uglySide.call(
+        'ritual_ZN19QGeoAreaMonitorInfo4swapERS_', self._addressOf(other),
+    )
+
   def detach(self) -> None:
     """
     Calls Qt's 'void QGeoAreaMonitorInfo::detach()'.
@@ -600,43 +720,6 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoAreaMonitorInfo::detach()
     self.uglySide.call('ritual_ZN19QGeoAreaMonitorInfo6detachEv')
-
-  @staticmethod
-  def dataStreamIn(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds,
-    QGeoAreaMonitorInfo &monitor)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoAreaMonitorInfo.dataStreamIn' has no cute function yet. Qt's "
-        "'QDataStream &QGeoAreaMonitorInfo::dataStreamIn(QDataStream &ds, "
-        "QGeoAreaMonitorInfo &monitor)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def dataStreamOut(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds,
-    const QGeoAreaMonitorInfo &monitor)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoAreaMonitorInfo.dataStreamOut' has no cute function yet. Qt's "
-        "'QDataStream &QGeoAreaMonitorInfo::dataStreamOut(QDataStream &ds, "
-        "const QGeoAreaMonitorInfo &monitor)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoAreaMonitorInfo.swap' has no cute function yet. Qt's 'void "
-        "QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)': takes a "
-        "type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QGeoAreaMonitorInfo>': the list of QGeoAreaMonitorInfo, which

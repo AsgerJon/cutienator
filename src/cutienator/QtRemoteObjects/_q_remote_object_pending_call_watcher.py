@@ -152,6 +152,13 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
           'ritual_cast_QRemoteObjectPendingCallWatcher_QRemoteObjectPendingCall',
   }
 
+  #  What C++ makes a QRemoteObjectPendingCallWatcher of, unasked, where a
+  #  QRemoteObjectPendingCallWatcher is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QRemoteObjectPendingCallWatcher is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRemoteObjectPendingCall',)
+
   #  A C++ QRemoteObjectPendingCallWatcher Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

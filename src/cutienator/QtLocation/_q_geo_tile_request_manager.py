@@ -55,7 +55,7 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QGeoTileRequestManager.
   - Qt's 'QMap<QGeoTileSpec, QSharedPointer<QGeoTileTexture>>
     QGeoTileRequestManager::requestTiles(const QSet<QGeoTileSpec> &tiles)':
-    takes a type Python has no way to hand over yet.
+    names 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'QSharedPointer<QGeoTileTexture>
     QGeoTileRequestManager::tileTexture(const QGeoTileSpec &spec)': gives a
     type Python has no way to take yet.
@@ -232,13 +232,13 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QMap<QGeoTileSpec, QSharedPointer<QGeoTileTexture>>
     QGeoTileRequestManager::requestTiles(const QSet<QGeoTileSpec> &tiles)':
-    takes a type Python has no way to hand over yet.
+    names 'QSet<QGeoTileSpec>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoTileRequestManager.requestTiles' has no cute function yet. "
         "Qt's 'QMap<QGeoTileSpec, QSharedPointer<QGeoTileTexture>> "
         "QGeoTileRequestManager::requestTiles(const QSet<QGeoTileSpec> "
-        "&tiles)': takes a type Python has no way to hand over yet.")
+        "&tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.")
 
   @staticmethod
   def tileTexture(*__, **_) -> Never:

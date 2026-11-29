@@ -23,12 +23,16 @@ from . import QMimeProviderBase, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from . import QMimeGlobPattern, QMimeMagicRuleMatcher, QMimeTypeXMLData
+  from . import QByteArray, QMimeGlobMatchResult, QMimeGlobPattern
+  from . import QMimeMagicResult, QMimeMagicRuleMatcher, QMimeTypeXMLData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QMimeGlobMatchResult = WAIT['QMimeGlobMatchResult']
   QMimeGlobPattern = WAIT['QMimeGlobPattern']
+  QMimeMagicResult = WAIT['QMimeMagicResult']
   QMimeMagicRuleMatcher = WAIT['QMimeMagicRuleMatcher']
   QMimeTypeXMLData = WAIT['QMimeTypeXMLData']
 
@@ -45,29 +49,24 @@ class QMimeXMLProvider(QMimeProviderBase):
   -----------
 
   Every function of Qt's QMimeXMLProvider that has a ritual and that Python
-  can call so far, 13 names in all: 'isValid', 'isInternalDatabase',
-  'knowsMimeType', 'resolveAlias', 'hasGlobDeleteAll', 'globPatterns',
-  'icon', 'genericIcon', 'addMimeType', 'addGlobPattern', 'addParent',
-  'addAlias', 'addMagicMatcher'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  can call so far, 15 names in all: 'isValid', 'isInternalDatabase',
+  'knowsMimeType', 'addFileNameMatches', 'resolveAlias', 'findByMagic',
+  'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'addMimeType',
+  'addGlobPattern', 'addParent', 'addAlias', 'addMagicMatcher'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMimeXMLProvider::~QMimeXMLProvider()': the destructor: Python
     never removes a C++ QMimeXMLProvider.
-  - Qt's 'void QMimeXMLProvider::addFileNameMatches(const QString &fileName,
-    QMimeGlobMatchResult &result)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'void QMimeXMLProvider::addParents(const QString &mime, QStringList
-    &result)': takes a type Python has no way to hand over yet.
+    &result)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QMimeXMLProvider::addAliases(const QString &name, QStringList
-    &result)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QMimeXMLProvider::findByMagic(const QByteArray &data,
-    QMimeMagicResult &result)': takes a type Python has no way to hand over
-    yet.
+    &result)': names 'QStringList', which has no cute class yet.
   - Qt's 'void QMimeXMLProvider::addAllMimeTypes(QList<QMimeType> &result)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash QMimeXMLProvider::localeComments(const
     QString &name)': gives a type Python has no way to take yet.
 
@@ -238,6 +237,37 @@ class QMimeXMLProvider(QMimeProviderBase):
         'ritual_ZN16QMimeXMLProvider13knowsMimeTypeERK7QString', name,
     )
 
+  @overload(str, QMimeGlobMatchResult)
+  def addFileNameMatches(
+      self,
+      fileName: str,
+      result: QMimeGlobMatchResult,
+  ) -> None:
+    """
+    Calls Qt's 'void QMimeXMLProvider::addFileNameMatches(const QString
+    &fileName, QMimeGlobMatchResult &result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimexmlprovider.html#addFileNameMatches
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QMimeGlobMatchResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeXMLProvider::addFileNameMatches(const QString &fileName,
+    #      QMimeGlobMatchResult &result)
+    self.uglySide.call(
+        'ritual_ZN16QMimeXMLProvider18addFileNameMatchesERK7QStringR20QMime'
+        'GlobMatchResult',
+        fileName, self._addressOf(result),
+    )
+
   @overload(str)
   def resolveAlias(self, name: str) -> str:
     """
@@ -260,6 +290,33 @@ class QMimeXMLProvider(QMimeProviderBase):
     #  QString QMimeXMLProvider::resolveAlias(const QString &name)
     return self.uglySide.call(
         'ritual_ZN16QMimeXMLProvider12resolveAliasERK7QString', name,
+    )
+
+  @overload(QByteArray, QMimeMagicResult)
+  def findByMagic(self, data: QByteArray, result: QMimeMagicResult) -> None:
+    """
+    Calls Qt's 'void QMimeXMLProvider::findByMagic(const QByteArray &data,
+    QMimeMagicResult &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimexmlprovider.html#findByMagic
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    result : QMimeMagicResult
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QMimeXMLProvider::findByMagic(const QByteArray &data,
+    #      QMimeMagicResult &result)
+    self.uglySide.call(
+        'ritual_ZN16QMimeXMLProvider11findByMagicERK10QByteArrayR16QMimeMag'
+        'icResult',
+        self._valueOf(data), self._addressOf(result),
     )
 
   @overload(str)

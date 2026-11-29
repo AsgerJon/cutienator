@@ -12,6 +12,7 @@ QGeoProjectionWebMercator binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList
 from . import QGeoProjection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
   from ..QtCore import QPointF, QRectF, QSize
   from ..QtGui import QMatrix4x4
@@ -298,10 +299,6 @@ class QGeoProjectionWebMercator(QGeoProjection):
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QDoubleVector3D
-      QGeoProjectionWebMercator::Plane::lineIntersection(const
-      QDoubleVector3D &linePoint, const QDoubleVector3D &lineDirection,
-      double &s) const': takes a number to change where it is.
     - Qt's 'QGeoProjectionWebMercator::Plane::~Plane()': the destructor:
       Python removes its C++ QGeoProjectionWebMercator::Plane by it, and has
       no other use for it.
@@ -409,6 +406,59 @@ class QGeoProjectionWebMercator(QGeoProjection):
       )
       from ..QtPositioning import QDoubleVector3D
       return QDoubleVector3D._cuteOwning(address)
+
+    @overload(QDoubleVector3D, QDoubleVector3D, float)
+    def lineIntersection(
+        self,
+        linePoint: QDoubleVector3D,
+        lineDirection: QDoubleVector3D,
+        s: float,
+    ) -> Tuple[QDoubleVector3D, float]:
+      """
+      Calls Qt's 'QDoubleVector3D
+      QGeoProjectionWebMercator::Plane::lineIntersection(const
+      QDoubleVector3D &linePoint, const QDoubleVector3D &lineDirection,
+      double &s) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgeoprojectionwebmercator-plane.html
+
+      Parameters
+      ----------
+
+      linePoint : QDoubleVector3D
+        Passed on as a value: Qt reads the C++ QDoubleVector3D, which stays
+        Python's own.
+
+      lineDirection : QDoubleVector3D
+        Passed on as a value: Qt reads the C++ QDoubleVector3D, which stays
+        Python's own.
+
+      s : float
+        Qt reads it and may change it: the number as Qt left it is given back
+        after the result.
+
+      Returns
+      -------
+
+      Tuple[QDoubleVector3D, float]
+        A new cute QDoubleVector3D around the copy Qt gave back. Python owns
+        it. Then what Qt left in 's'.
+      """
+      #  QDoubleVector3D
+      #      QGeoProjectionWebMercator::Plane::lineIntersection(const
+      #      QDoubleVector3D &linePoint, const QDoubleVector3D
+      #      &lineDirection, double &s) const
+      s = ctypes.c_double(s)
+      address = self.uglySide.call(
+          'ritual_ZNK25QGeoProjectionWebMercator5Plane16lineIntersectionERK'
+          '15QDoubleVector3DS3_Rd',
+          self._valueOf(linePoint), self._valueOf(lineDirection),
+          ctypes.addressof(s),
+      )
+      from ..QtPositioning import QDoubleVector3D
+      given = QDoubleVector3D._cuteOwning(address)
+      return given, s.value
 
     def isValid(self) -> bool:
       """

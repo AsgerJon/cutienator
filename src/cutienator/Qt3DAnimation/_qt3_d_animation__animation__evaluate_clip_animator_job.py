@@ -53,8 +53,8 @@ class EvaluateClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipAnimat
 
   - Qt's 'void
     Qt3DAnimation::Animation::EvaluateClipAnimatorJob::setClipAnimator(const
-    HClipAnimator &clipAnimatorHandle)': takes a type Python has no way to
-    hand over yet.
+    HClipAnimator &clipAnimatorHandle)': names
+    'Qt3DAnimation::Animation::HClipAnimator', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -244,12 +244,13 @@ class EvaluateClipAnimatorJob(Qt3DAnimation.Animation.AbstractEvaluateClipAnimat
     """
     Qt's 'void
     Qt3DAnimation::Animation::EvaluateClipAnimatorJob::setClipAnimator(const
-    HClipAnimator &clipAnimatorHandle)': takes a type Python has no way to
-    hand over yet.
+    HClipAnimator &clipAnimatorHandle)': names
+    'Qt3DAnimation::Animation::HClipAnimator', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.EvaluateClipAnimatorJob.setClipAnimator' "
         "has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::EvaluateClipAnimatorJob::setClipAnimator("
-        "const HClipAnimator &clipAnimatorHandle)': takes a type Python has "
-        "no way to hand over yet.")
+        "const HClipAnimator &clipAnimatorHandle)': names "
+        "'Qt3DAnimation::Animation::HClipAnimator', which has no cute class "
+        "yet.")

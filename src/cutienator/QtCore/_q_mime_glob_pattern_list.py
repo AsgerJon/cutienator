@@ -44,7 +44,7 @@ class QMimeGlobPatternList(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'void QMimeGlobPatternList::match(QMimeGlobMatchResult &result,
     const QString &fileName, const AddMatchFilterFunc &filterFunc) const':
-    takes a type Python has no way to hand over yet.
+    names 'AddMatchFilterFunc', which has no cute class yet.
   - Qt's 'QMimeGlobPatternList::~QMimeGlobPatternList()': the destructor:
     Python removes its C++ QMimeGlobPatternList by it, and has no other use
     for it.
@@ -182,10 +182,10 @@ class QMimeGlobPatternList(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QMimeGlobPatternList::match(QMimeGlobMatchResult &result,
     const QString &fileName, const AddMatchFilterFunc &filterFunc) const':
-    takes a type Python has no way to hand over yet.
+    names 'AddMatchFilterFunc', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QMimeGlobPatternList.match' has no cute function yet. Qt's 'void "
         "QMimeGlobPatternList::match(QMimeGlobMatchResult &result, const "
         "QString &fileName, const AddMatchFilterFunc &filterFunc) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'AddMatchFilterFunc', which has no cute class yet.")

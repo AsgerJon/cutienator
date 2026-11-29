@@ -7,6 +7,7 @@ QAbstractFormBuilder binding of the Qt C++
 #  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -14,13 +15,14 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QHash, QList
+from ..QtGui import QPalette
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QDir, QIODevice, QMetaEnum, QMetaObject, QObject
   from ..QtCore import QVariant
-  from ..QtGui import QAction, QActionGroup, QBrush, QPalette
+  from ..QtGui import QAction, QActionGroup, QBrush
   from ..QtWidgets import QAbstractButton, QAbstractItemView, QButtonGroup
   from ..QtWidgets import QComboBox, QLayout, QLayoutItem, QListWidget
   from ..QtWidgets import QSpacerItem, QTableWidget, QTreeWidget, QWidget
@@ -37,6 +39,7 @@ else:
   DomAction = WAIT['DomAction']
   DomActionGroup = WAIT['DomActionGroup']
   DomBrush = WAIT['DomBrush']
+  DomColorGroup = WAIT['DomColorGroup']
   DomConnections = WAIT['DomConnections']
   DomCustomWidgets = WAIT['DomCustomWidgets']
   DomLayout = WAIT['DomLayout']
@@ -61,7 +64,6 @@ else:
   QListWidget = WAIT['QListWidget']
   QMetaObject = WAIT['QMetaObject']
   QObject = WAIT['QObject']
-  QPalette = WAIT['QPalette']
   QResourceBuilder = WAIT['QResourceBuilder']
   QSpacerItem = WAIT['QSpacerItem']
   QTableWidget = WAIT['QTableWidget']
@@ -84,7 +86,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFormBuilder that has a ritual and that
-  Python can call so far, 60 names in all: 'workingDirectory',
+  Python can call so far, 62 names in all: 'workingDirectory',
   'setWorkingDirectory', 'load', 'save', 'errorString', 'loadExtraInfo',
   'create', 'addMenuAction', 'applyProperties', 'applyPropertyInternally',
   'applyTabStops', 'createWidget', 'createLayout', 'createAction',
@@ -92,33 +94,29 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   'createResources', 'addItem', 'saveExtraInfo', 'saveDom',
   'createActionRefDom', 'createDom', 'saveConnections', 'saveCustomWidgets',
   'saveTabStops', 'saveResources', 'saveButtonGroups', 'computeProperties',
-  'checkProperty', 'createProperty', 'loadListWidgetExtraInfo',
+  'checkProperty', 'createProperty', 'layoutInfo', 'loadListWidgetExtraInfo',
   'loadTreeWidgetExtraInfo', 'loadTableWidgetExtraInfo',
   'loadComboBoxExtraInfo', 'loadButtonExtraInfo', 'loadItemViewExtraInfo',
   'saveListWidgetExtraInfo', 'saveTreeWidgetExtraInfo',
   'saveTableWidgetExtraInfo', 'saveComboBoxExtraInfo', 'saveButtonExtraInfo',
   'saveItemViewExtraInfo', 'setResourceBuilder', 'resourceBuilder',
   'saveResource', 'setTextBuilder', 'textBuilder', 'saveText', 'toVariant',
-  'toString', 'propertyMap', 'saveColorGroup', 'setupBrush', 'saveBrush',
-  'reset', 'initialize', 'toolBarAreaMetaEnum', 'domPixmap',
-  'toolbarAreaFromDOMAttributes'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'toString', 'propertyMap', 'setupColorGroup', 'saveColorGroup',
+  'setupBrush', 'saveBrush', 'reset', 'initialize', 'toolBarAreaMetaEnum',
+  'domPixmap', 'toolbarAreaFromDOMAttributes'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFormBuilder::~QAbstractFormBuilder()': the destructor:
     Python never removes a C++ QAbstractFormBuilder.
-  - Qt's 'void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
-    *parent, int *margin, int *spacing)': takes a number to change where it
-    is.
-  - Qt's 'void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
-    QPalette::ColorGroup colorGroup, DomColorGroup *group)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QAbstractFormBuilder::setIconProperty(DomProperty &a0, const
-    IconPaths &a1) const': takes a type Python has no way to hand over yet.
+    IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
+    no cute class yet.
   - Qt's 'void QAbstractFormBuilder::setPixmapProperty(DomProperty &a0, const
-    IconPaths &a1) const': takes a type Python has no way to hand over yet.
+    IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -137,9 +135,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractFormBuilder.
   - Each name of Qt's QAbstractFormBuilder that has no cute function yet,
-    'layoutInfo', 'setIconProperty', 'setPixmapProperty', 'setupColorGroup',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'setIconProperty', 'setPixmapProperty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1669,7 +1666,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
 
   @overload(DomCustomWidgets)
   @overload(NoneType)
-  def createCustomWidgets(self, a0: Optional[DomCustomWidgets]) -> None:
+  def createCustomWidgets(self, dc: Optional[DomCustomWidgets]) -> None:
     """
     Calls Qt's 'void
     QAbstractFormBuilder::createCustomWidgets(DomCustomWidgets *a0)'.
@@ -1680,7 +1677,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[DomCustomWidgets]
+    dc : Optional[DomCustomWidgets]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1692,7 +1689,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QAbstractFormBuilder19createCustomWidgetsEP16DomC'
           'ustomWidgets')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(dc))
 
   @overload(DomConnections, QWidget)
   @overload(DomConnections, NoneType)
@@ -1700,8 +1697,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType)
   def createConnections(
       self,
-      a0: Optional[DomConnections],
-      a1: Optional[QWidget],
+      ui_connections: Optional[DomConnections],
+      widget: Optional[QWidget],
   ) -> None:
     """
     Calls Qt's 'void QAbstractFormBuilder::createConnections(DomConnections
@@ -1713,11 +1710,11 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[DomConnections]
+    ui_connections : Optional[DomConnections]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1730,7 +1727,9 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN20QAbstractFormBuilder17createConnectionsEP14DomCon'
           'nectionsP7QWidget')
-    self.uglySide.call(ritual, self._addressOf(a0), self._addressOf(a1))
+    self.uglySide.call(
+        ritual, self._addressOf(ui_connections), self._addressOf(widget),
+    )
 
   @overload(DomResources)
   @overload(NoneType)
@@ -2513,6 +2512,51 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     from . import DomProperty
     return DomProperty._cuteAt(address)
 
+  @overload(DomLayout, QObject)
+  @overload(DomLayout, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def layoutInfo(
+      self,
+      layout: Optional[DomLayout],
+      parent: Optional[QObject],
+  ) -> Tuple[int, int]:
+    """
+    Calls Qt's 'void QAbstractFormBuilder::layoutInfo(DomLayout *layout,
+    QObject *parent, int *margin, int *spacing)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractformbuilder.html#layoutInfo
+
+    Parameters
+    ----------
+
+    layout : Optional[DomLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt left in 'margin' and 'spacing', in that order.
+    """
+    #  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
+    #      *parent, int *margin, int *spacing)
+    margin = ctypes.c_int()
+    spacing = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPi'
+        'S4_',
+        self._addressOf(layout), self._addressOf(parent, 'QObject'),
+        ctypes.addressof(margin), ctypes.addressof(spacing),
+    )
+    return margin.value, spacing.value
+
   @overload(DomWidget, QListWidget, QWidget)
   @overload(DomWidget, QListWidget, NoneType)
   @overload(DomWidget, NoneType, QWidget)
@@ -3102,6 +3146,43 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(QPalette, QPalette.ColorGroup, DomColorGroup)
+  @overload(QPalette, QPalette.ColorGroup, NoneType)
+  def setupColorGroup(
+      self,
+      palette: QPalette,
+      colorGroup: QPalette.ColorGroup,
+      group: Optional[DomColorGroup],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
+    QPalette::ColorGroup colorGroup, DomColorGroup *group)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractformbuilder.html#setupColorGroup
+
+    Parameters
+    ----------
+
+    palette : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    colorGroup : QPalette.ColorGroup
+      Passed on as its number.
+
+    group : Optional[DomColorGroup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
+    #      QPalette::ColorGroup colorGroup, DomColorGroup *group)
+    self.uglySide.call(
+        'ritual_ZN20QAbstractFormBuilder15setupColorGroupER8QPaletteNS0_10C'
+        'olorGroupEP13DomColorGroup',
+        self._addressOf(palette), colorGroup.value, self._addressOf(group),
+    )
+
   @overload(QPalette)
   def saveColorGroup(self, palette: QPalette) -> Optional[DomColorGroup]:
     """
@@ -3227,51 +3308,27 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def layoutInfo(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
-    *parent, int *margin, int *spacing)': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QAbstractFormBuilder.layoutInfo' has no cute function yet. Qt's "
-        "'void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject "
-        "*parent, int *margin, int *spacing)': takes a number to change "
-        "where it is.")
-
-  @staticmethod
   def setIconProperty(*__, **_) -> Never:
     """
     Qt's 'void QAbstractFormBuilder::setIconProperty(DomProperty &a0, const
-    IconPaths &a1) const': takes a type Python has no way to hand over yet.
+    IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractFormBuilder.setIconProperty' has no cute function yet. "
         "Qt's 'void QAbstractFormBuilder::setIconProperty(DomProperty &a0, "
-        "const IconPaths &a1) const': takes a type Python has no way to "
-        "hand over yet.")
+        "const IconPaths &a1) const': names "
+        "'QAbstractFormBuilder::IconPaths', which has no cute class yet.")
 
   @staticmethod
   def setPixmapProperty(*__, **_) -> Never:
     """
     Qt's 'void QAbstractFormBuilder::setPixmapProperty(DomProperty &a0, const
-    IconPaths &a1) const': takes a type Python has no way to hand over yet.
+    IconPaths &a1) const': names 'QAbstractFormBuilder::IconPaths', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractFormBuilder.setPixmapProperty' has no cute function yet. "
         "Qt's 'void QAbstractFormBuilder::setPixmapProperty(DomProperty "
-        "&a0, const IconPaths &a1) const': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def setupColorGroup(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
-    QPalette::ColorGroup colorGroup, DomColorGroup *group)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFormBuilder.setupColorGroup' has no cute function yet. "
-        "Qt's 'void QAbstractFormBuilder::setupColorGroup(QPalette "
-        "&palette, QPalette::ColorGroup colorGroup, DomColorGroup *group)': "
-        "takes a type Python has no way to hand over yet.")
+        "&a0, const IconPaths &a1) const': names "
+        "'QAbstractFormBuilder::IconPaths', which has no cute class yet.")

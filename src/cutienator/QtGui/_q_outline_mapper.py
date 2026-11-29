@@ -58,7 +58,7 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
   - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath
     &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
   - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath
-    &path)': takes a type Python has no way to hand over yet.
+    &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
   - Qt's 'QPainterPath::ElementType *QOutlineMapper::elementTypes() const':
     gives 'QPainterPath::ElementType', which has no cute class yet.
 
@@ -339,15 +339,15 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath
       &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
     - Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const QVectorPath
-      &path)': takes a type Python has no way to hand over yet.
+      &path)': gives 'struct QT_FT_Outline_', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOutlineMapper.convertPath' has no cute function yet. Qt's "
         "'QT_FT_Outline *QOutlineMapper::convertPath(const QPainterPath "
         "&path)': gives 'struct QT_FT_Outline_', which has no cute class "
         "yet. Qt's 'QT_FT_Outline *QOutlineMapper::convertPath(const "
-        "QVectorPath &path)': takes a type Python has no way to hand over "
-        "yet.")
+        "QVectorPath &path)': gives 'struct QT_FT_Outline_', which has no "
+        "cute class yet.")
 
   @staticmethod
   def elementTypes(*__, **_) -> Never:

@@ -50,13 +50,13 @@ class QQmlPropertyCacheVector(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyCacheVector::~QQmlPropertyCacheVector()': the
     destructor: Python never removes a C++ QQmlPropertyCacheVector.
   - Qt's 'void QQmlPropertyCacheVector::appendOwn(const
-    QQmlPropertyCache::Ptr &cache)': takes a type Python has no way to hand
-    over yet.
+    QQmlPropertyCache::Ptr &cache)': names 'QQmlPropertyCache::Ptr', which
+    has no cute class yet.
   - Qt's 'QQmlPropertyCache::Ptr QQmlPropertyCacheVector::ownAt(int index)
     const': gives a type Python has no way to take yet.
   - Qt's 'void QQmlPropertyCacheVector::setOwn(int index, const
-    QQmlPropertyCache::Ptr &replacement)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyCache::Ptr &replacement)': names 'QQmlPropertyCache::Ptr',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -370,14 +370,14 @@ class QQmlPropertyCacheVector(CuteMixin, metaclass=MetaCute):
   def appendOwn(*__, **_) -> Never:
     """
     Qt's 'void QQmlPropertyCacheVector::appendOwn(const
-    QQmlPropertyCache::Ptr &cache)': takes a type Python has no way to hand
-    over yet.
+    QQmlPropertyCache::Ptr &cache)': names 'QQmlPropertyCache::Ptr', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyCacheVector.appendOwn' has no cute function yet. Qt's "
         "'void QQmlPropertyCacheVector::appendOwn(const "
-        "QQmlPropertyCache::Ptr &cache)': takes a type Python has no way to "
-        "hand over yet.")
+        "QQmlPropertyCache::Ptr &cache)': names 'QQmlPropertyCache::Ptr', "
+        "which has no cute class yet.")
 
   @staticmethod
   def ownAt(*__, **_) -> Never:
@@ -394,11 +394,11 @@ class QQmlPropertyCacheVector(CuteMixin, metaclass=MetaCute):
   def setOwn(*__, **_) -> Never:
     """
     Qt's 'void QQmlPropertyCacheVector::setOwn(int index, const
-    QQmlPropertyCache::Ptr &replacement)': takes a type Python has no way to
-    hand over yet.
+    QQmlPropertyCache::Ptr &replacement)': names 'QQmlPropertyCache::Ptr',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlPropertyCacheVector.setOwn' has no cute function yet. Qt's "
         "'void QQmlPropertyCacheVector::setOwn(int index, const "
-        "QQmlPropertyCache::Ptr &replacement)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlPropertyCache::Ptr &replacement)': names "
+        "'QQmlPropertyCache::Ptr', which has no cute class yet.")

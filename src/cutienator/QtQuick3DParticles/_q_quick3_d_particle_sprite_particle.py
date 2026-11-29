@@ -66,7 +66,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   -----------
 
   Every function of Qt's QQuick3DParticleSpriteParticle that has a ritual and
-  that Python can call so far, 51 names in all: 'metaObject', 'tr',
+  that Python can call so far, 52 names in all: 'metaObject', 'tr',
   'blendMode', 'sprite', 'spriteSequence', 'billboard', 'particleScale',
   'colorTable', 'offsetX', 'offsetY', 'castsReflections', 'setBlendMode',
   'setSprite', 'setSpriteSequence', 'setBillboard', 'setParticleScale',
@@ -76,7 +76,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   'lightsChanged', 'offsetXChanged', 'offsetYChanged',
   'castsReflectionsChanged', 'itemChange', 'reset', 'componentComplete',
   'nextCurrentIndex', 'setParticleData', 'resetParticleData',
-  'commitParticles', 'setDepthBias', 'onLightDestroyed',
+  'commitParticles', 'setDepthBias', 'onLightDestroyed', 'perEmitterData',
   'updateParticleNode', 'handleMaxAmountChanged', 'handleSystemChanged',
   'updateNodes', 'deleteNodes', 'markNodesDirty', 'updateNodeLayers',
   'mapFeatureLevel', 'updateParticleBuffer', 'updateAnimatedParticleBuffer',
@@ -96,11 +96,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   - Qt's 'QQmlListProperty<QQuick3DAbstractLight>
     QQuick3DParticleSpriteParticle::lights()': gives a type Python has no way
     to take yet.
-  - Qt's 'PerEmitterData
-    &QQuick3DParticleSpriteParticle::perEmitterData(const QQuick3DNode
-    *updateNode)': gives a type Python has no way to take yet.
-  - Qt's 'PerEmitterData &QQuick3DParticleSpriteParticle::perEmitterData(int
-    emitterIndex)': gives a type Python has no way to take yet.
   - Qt's 'void QQuick3DParticleSpriteParticle::qmlAppendLight(
     QQmlListProperty<QQuick3DAbstractLight> *list, QQuick3DAbstractLight
     *light)': names 'QQmlListProperty<QQuick3DAbstractLight>', which has no
@@ -135,9 +130,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DParticleSpriteParticle that has no cute
-    function yet, 'lights', 'perEmitterData', 'qmlAppendLight',
-    'qmlClearLights', 'qmlLightAt', 'qmlLightsCount', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'lights', 'qmlAppendLight', 'qmlClearLights', 'qmlLightAt',
+    'qmlLightsCount', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DParticleSpriteParticle, each a class
@@ -224,6 +219,15 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQuick3DParticleSpriteParticle::ParticleUpdateNode'
+
+    #  What C++ makes a QQuick3DParticleSpriteParticle::ParticleUpdateNode
+    #  of, unasked, where a
+    #  QQuick3DParticleSpriteParticle::ParticleUpdateNode is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a
+    #  QQuick3DParticleSpriteParticle::ParticleUpdateNode is taken makes one
+    #  of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQuick3DNode',)
 
     #  A C++ QQuick3DParticleSpriteParticle::ParticleUpdateNode Python makes
     #  is of a C++ class of ours, in which Python can take functions over.
@@ -660,6 +664,13 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleSpriteParticle'
+
+  #  What C++ makes a QQuick3DParticleSpriteParticle of, unasked, where a
+  #  QQuick3DParticleSpriteParticle is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuick3DParticleSpriteParticle is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
 
   #  A C++ QQuick3DParticleSpriteParticle Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -1377,8 +1388,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DParticleSpriteParticle::itemChange(ItemChange
@@ -1390,10 +1401,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -1406,7 +1417,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       ritual = (
           'ritual_own_ZN30QQuick3DParticleSpriteParticle10itemChangeEN14QQu'
           'ick3DObject10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def reset(self) -> None:
     """
@@ -1536,6 +1547,73 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
         'ect',
         self._addressOf(object, 'QObject'),
     )
+
+  @overload(QQuick3DNode)
+  @overload(NoneType)
+  def perEmitterData(
+      self,
+      updateNode: Optional[QQuick3DNode],
+  ) -> Optional[PerEmitterData]:
+    """
+    Calls Qt's 'PerEmitterData
+    &QQuick3DParticleSpriteParticle::perEmitterData(const QQuick3DNode
+    *updateNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#perEmitterData
+
+    Parameters
+    ----------
+
+    updateNode : Optional[QQuick3DNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[PerEmitterData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PerEmitterData &QQuick3DParticleSpriteParticle::perEmitterData(const
+    #      QQuick3DNode *updateNode)
+    address = self.uglySide.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle14perEmitterDataEPK12QQui'
+        'ck3DNode',
+        self._addressOf(updateNode),
+    )
+    return QQuick3DParticleSpriteParticle.PerEmitterData._cuteAt(address)
+
+  @overload(int)
+  def perEmitterData(self, emitterIndex: int) -> Optional[PerEmitterData]:
+    """
+    Calls Qt's 'PerEmitterData
+    &QQuick3DParticleSpriteParticle::perEmitterData(int emitterIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlespriteparticle.html#perEmitterData
+
+    Parameters
+    ----------
+
+    emitterIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[PerEmitterData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  PerEmitterData &QQuick3DParticleSpriteParticle::perEmitterData(int
+    #      emitterIndex)
+    address = self.uglySide.call(
+        'ritual_ZN30QQuick3DParticleSpriteParticle14perEmitterDataEi',
+        emitterIndex,
+    )
+    return QQuick3DParticleSpriteParticle.PerEmitterData._cuteAt(address)
 
   @overload(ParticleUpdateNode, QSSGRenderGraphObject)
   @overload(ParticleUpdateNode, NoneType)
@@ -1816,25 +1894,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
         "Qt's 'QQmlListProperty<QQuick3DAbstractLight> "
         "QQuick3DParticleSpriteParticle::lights()': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def perEmitterData(*__, **_) -> Never:
-    """
-    - Qt's 'PerEmitterData
-      &QQuick3DParticleSpriteParticle::perEmitterData(const QQuick3DNode
-      *updateNode)': gives a type Python has no way to take yet.
-    - Qt's 'PerEmitterData
-      &QQuick3DParticleSpriteParticle::perEmitterData(int emitterIndex)':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSpriteParticle.perEmitterData' has no cute "
-        "function yet. Qt's 'PerEmitterData "
-        "&QQuick3DParticleSpriteParticle::perEmitterData(const QQuick3DNode "
-        "*updateNode)': gives a type Python has no way to take yet. Qt's "
-        "'PerEmitterData "
-        "&QQuick3DParticleSpriteParticle::perEmitterData(int "
-        "emitterIndex)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def qmlAppendLight(*__, **_) -> Never:

@@ -57,8 +57,8 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     Qt3DAnimation::Animation::ClipBlendNode.
   - Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNode::setClipResults(Qt3DCore::QNodeId
-    animatorId, const ClipResults &clipResults)': takes a type Python has no
-    way to hand over yet.
+    animatorId, const ClipResults &clipResults)': names
+    'Qt3DAnimation::Animation::ClipResults', which has no cute class yet.
   - Qt's 'ClipResults
     Qt3DAnimation::Animation::ClipBlendNode::clipResults(Qt3DCore::QNodeId
     animatorId) const': gives a type Python has no way to take yet.
@@ -69,8 +69,9 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     Qt3DAnimation::Animation::ClipBlendNode::currentDependencyIds() const':
     gives a type Python has no way to take yet.
   - Qt's 'ClipResults Qt3DAnimation::Animation::ClipBlendNode::doBlend(const
-    QList<ClipResults> &blendData) const': takes a type Python has no way to
-    hand over yet.
+    QList<ClipResults> &blendData) const': names
+    'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -381,27 +382,30 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   def doBlend(*__, **_) -> Never:
     """
     Qt's 'ClipResults Qt3DAnimation::Animation::ClipBlendNode::doBlend(const
-    QList<ClipResults> &blendData) const': takes a type Python has no way to
-    hand over yet.
+    QList<ClipResults> &blendData) const': names
+    'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNode.doBlend' has no cute "
         "function yet. Qt's 'ClipResults "
         "Qt3DAnimation::Animation::ClipBlendNode::doBlend(const "
-        "QList<ClipResults> &blendData) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<ClipResults> &blendData) const': names "
+        "'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setClipResults(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DAnimation::Animation::ClipBlendNode::setClipResults(Qt3DCore::QNodeId
-    animatorId, const ClipResults &clipResults)': takes a type Python has no
-    way to hand over yet.
+    animatorId, const ClipResults &clipResults)': names
+    'Qt3DAnimation::Animation::ClipResults', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.ClipBlendNode.setClipResults' has no cute "
         "function yet. Qt's 'void "
         "Qt3DAnimation::Animation::ClipBlendNode::setClipResults(Qt3DCore::Q"
-        "NodeId animatorId, const ClipResults &clipResults)': takes a type "
-        "Python has no way to hand over yet.")
+        "NodeId animatorId, const ClipResults &clipResults)': names "
+        "'Qt3DAnimation::Animation::ClipResults', which has no cute class "
+        "yet.")

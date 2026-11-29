@@ -19,8 +19,6 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDateTime
   from . import QOpcUaReadItem
 else:
@@ -45,7 +43,7 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaHistoryReadRawRequest that has a ritual and
-  that Python can call so far, 15 names in all: 'startTimestamp',
+  that Python can call so far, 16 names in all: 'swap', 'startTimestamp',
   'setStartTimestamp', 'endTimestamp', 'setEndTimestamp', 'numValuesPerNode',
   'setNumValuesPerNode', 'returnBounds', 'setReturnBounds',
   'timestampsToReturn', 'setTimestampsToReturn', 'nodesToRead',
@@ -58,8 +56,6 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaHistoryReadRawRequest::~QOpcUaHistoryReadRawRequest()': the
     destructor: Python removes its C++ QOpcUaHistoryReadRawRequest by it, and
     has no other use for it.
-  - Qt's 'void QOpcUaHistoryReadRawRequest::swap(QOpcUaHistoryReadRawRequest
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QOpcUaHistoryReadRawRequest
     &QOpcUaHistoryReadRawRequest::operator=(const QOpcUaHistoryReadRawRequest
     &other)': assignment: Python binds a name and has no operator for it.
@@ -76,9 +72,6 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaHistoryReadRawRequest back gives a copy the
     ritual made for Python, in a new cute QOpcUaHistoryReadRawRequest.
-  - Each name of Qt's QOpcUaHistoryReadRawRequest that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,6 +598,29 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOpcUaHistoryReadRawRequest) -> None:
+    """
+    Calls Qt's 'void
+    QOpcUaHistoryReadRawRequest::swap(QOpcUaHistoryReadRawRequest &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuahistoryreadrawrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaHistoryReadRawRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOpcUaHistoryReadRawRequest::swap(QOpcUaHistoryReadRawRequest
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN27QOpcUaHistoryReadRawRequest4swapERS_',
+        self._addressOf(other),
+    )
+
   @overload(QOpcUaReadItem)
   def addNodeToRead(self, nodeToRead: QOpcUaReadItem) -> None:
     """
@@ -628,15 +644,3 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
         'adItem',
         self._valueOf(nodeToRead),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaHistoryReadRawRequest::swap(QOpcUaHistoryReadRawRequest
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaHistoryReadRawRequest.swap' has no cute function yet. Qt's "
-        "'void "
-        "QOpcUaHistoryReadRawRequest::swap(QOpcUaHistoryReadRawRequest "
-        "&other)': takes a type Python has no way to hand over yet.")

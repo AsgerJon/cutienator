@@ -28,14 +28,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPointF
   from ..QtPositioning import QGeoCoordinate, QGeoShape
   from ..QtQuick import QSGNode
-  from . import QDeclarativeGeoMap, QGeoCameraData
-  from . import QGeoMapViewportChangeEvent
+  from . import QDeclarativeGeoMap, QDeclarativeGeoMapItemGroup
+  from . import QGeoCameraData, QGeoMapViewportChangeEvent
   from ..QtQuickShapes import QQuickShape
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDeclarativeGeoMap = WAIT['QDeclarativeGeoMap']
+  QDeclarativeGeoMapItemGroup = WAIT['QDeclarativeGeoMapItemGroup']
   QGeoCameraData = WAIT['QGeoCameraData']
   QGeoCoordinate = WAIT['QGeoCoordinate']
   QGeoMapViewportChangeEvent = WAIT['QGeoMapViewportChangeEvent']
@@ -61,11 +62,11 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   -----------
 
   Every function of Qt's QDeclarativeGeoMapItemBase that has a ritual and
-  that Python can call so far, 32 names in all: 'metaObject', 'tr', 'setMap',
+  that Python can call so far, 33 names in all: 'metaObject', 'tr', 'setMap',
   'setPositionOnMap', 'quickMap', 'map', 'geoShape', 'setGeoShape',
   'autoFadeIn', 'setAutoFadeIn', 'referenceSurface', 'setReferenceSurface',
   'lodThreshold', 'setLodThreshold', 'zoomForLOD', 'updatePaintNode',
-  'updateMapItemPaintNode', 'itemType', 'mapItemOpacity',
+  'updateMapItemPaintNode', 'itemType', 'mapItemOpacity', 'setParentGroup',
   'setShapeTriangulationScale', 'mapItemOpacityChanged',
   'addTransitionFinished', 'removeTransitionFinished',
   'referenceSurfaceChanged', 'lodThresholdChanged', 'afterChildrenChanged',
@@ -84,9 +85,6 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoMapItemBase::~QDeclarativeGeoMapItemBase()': the
     destructor: Python never removes a C++ QDeclarativeGeoMapItemBase.
-  - Qt's 'void
-    QDeclarativeGeoMapItemBase::setParentGroup(QDeclarativeGeoMapItemGroup
-    &parentGroup)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -108,8 +106,8 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDeclarativeGeoMapItemBase that has no cute function
-    yet, 'quickChildren', 'setParentGroup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'quickChildren', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -621,6 +619,31 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
         'ritual_ZN26QDeclarativeGeoMapItemBase15setLodThresholdEi', lt,
     )
 
+  @overload(QDeclarativeGeoMapItemGroup)
+  def setParentGroup(self, parentGroup: QDeclarativeGeoMapItemGroup) -> None:
+    """
+    Calls Qt's 'void
+    QDeclarativeGeoMapItemBase::setParentGroup(QDeclarativeGeoMapItemGroup
+    &parentGroup)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeomapitembase.html#setParentGroup
+
+    Parameters
+    ----------
+
+    parentGroup : QDeclarativeGeoMapItemGroup
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDeclarativeGeoMapItemBase::setParentGroup(
+    #      QDeclarativeGeoMapItemGroup &parentGroup)
+    self.uglySide.call(
+        'ritual_ZN26QDeclarativeGeoMapItemBase14setParentGroupER27QDeclarat'
+        'iveGeoMapItemGroup',
+        self._addressOf(parentGroup),
+    )
+
   @overload(QQuickShape, float)
   @overload(NoneType, float)
   def setShapeTriangulationScale(
@@ -719,8 +742,8 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      pd: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QDeclarativeGeoMapItemBase::updatePaintNode(QSGNode
@@ -732,11 +755,11 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    pd : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -757,7 +780,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
           'ritual_own_ZN26QDeclarativeGeoMapItemBase15updatePaintNodeEP7QSG'
           'NodePN10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(pd),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -768,7 +791,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   @overload(NoneType, NoneType)
   def updateMapItemPaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -782,7 +805,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -807,7 +830,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
           'ritual_own_ZN26QDeclarativeGeoMapItemBase22updateMapItemPaintNod'
           'eEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -969,17 +992,3 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
         "'QDeclarativeGeoMapItemBase.quickChildren' has no cute function "
         "yet. Qt's 'QDeclarativeGeoMapItemBase::quickChildren': a template: "
         "a pattern and no single function.")
-
-  @staticmethod
-  def setParentGroup(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeGeoMapItemBase::setParentGroup(QDeclarativeGeoMapItemGroup
-    &parentGroup)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoMapItemBase.setParentGroup' has no cute function "
-        "yet. Qt's 'void "
-        "QDeclarativeGeoMapItemBase::setParentGroup(QDeclarativeGeoMapItemGr"
-        "oup &parentGroup)': takes a type Python has no way to hand over "
-        "yet.")

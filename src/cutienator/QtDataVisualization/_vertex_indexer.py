@@ -43,7 +43,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'bool VertexIndexer::getSimilarVertexIndex_fast(const PackedVertex
     &packed, QMap<PackedVertex, GLuint> &VertexToOutIndex, GLuint &result)':
-    takes a type Python has no way to hand over yet.
+    names 'QMap<VertexIndexer::PackedVertex, GLuint>', which has no cute
+    class yet.
   - Qt's 'VertexIndexer::~VertexIndexer()': the destructor: Python removes
     its C++ VertexIndexer by it, and has no other use for it.
 
@@ -279,14 +280,16 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool VertexIndexer::getSimilarVertexIndex_fast(const PackedVertex
     &packed, QMap<PackedVertex, GLuint> &VertexToOutIndex, GLuint &result)':
-    takes a type Python has no way to hand over yet.
+    names 'QMap<VertexIndexer::PackedVertex, GLuint>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'VertexIndexer.getSimilarVertexIndex_fast' has no cute function "
         "yet. Qt's 'bool VertexIndexer::getSimilarVertexIndex_fast(const "
         "PackedVertex &packed, QMap<PackedVertex, GLuint> "
-        "&VertexToOutIndex, GLuint &result)': takes a type Python has no "
-        "way to hand over yet.")
+        "&VertexToOutIndex, GLuint &result)': names "
+        "'QMap<VertexIndexer::PackedVertex, GLuint>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def indexVBO(*__, **_) -> Never:

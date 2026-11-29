@@ -454,7 +454,7 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def waitForSource(self, a0: int) -> bool:
+  def waitForSource(self, timeout: int) -> bool:
     """
     Calls Qt's 'bool QRemoteObjectReplicaImplementation::waitForSource(int
     a0)'.
@@ -465,7 +465,7 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
     Parameters
     ----------
 
-    a0 : int
+    timeout : int
       Passed on as it is.
     """
     #  bool QRemoteObjectReplicaImplementation::waitForSource(int a0)
@@ -474,10 +474,14 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
       ritual = (
           'ritual_own_ZN34QRemoteObjectReplicaImplementation13waitForSource'
           'Ei')
-    return self.uglySide.call(ritual, a0)
+    return self.uglySide.call(ritual, timeout)
 
   @overload(QRemoteObjectPendingCall, int)
-  def waitForFinished(self, a0: QRemoteObjectPendingCall, a1: int) -> bool:
+  def waitForFinished(
+      self,
+      call: QRemoteObjectPendingCall,
+      timeout: int,
+  ) -> bool:
     """
     Calls Qt's 'bool
     QRemoteObjectReplicaImplementation::waitForFinished(const
@@ -489,11 +493,11 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
     Parameters
     ----------
 
-    a0 : QRemoteObjectPendingCall
+    call : QRemoteObjectPendingCall
       Passed on as a value: Qt reads the C++ QRemoteObjectPendingCall, which
       stays Python's own.
 
-    a1 : int
+    timeout : int
       Passed on as it is.
     """
     #  bool QRemoteObjectReplicaImplementation::waitForFinished(const
@@ -506,11 +510,11 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
           'ritual_own_ZN34QRemoteObjectReplicaImplementation15waitForFinish'
           'edERK24QRemoteObjectPendingCalli')
     return self.uglySide.call(
-        ritual, self._valueOf(a0, 'QRemoteObjectPendingCall'), a1,
+        ritual, self._valueOf(call, 'QRemoteObjectPendingCall'), timeout,
     )
 
   @overload(int, QVariant)
-  def notifyAboutReply(self, a0: int, a1: QVariant) -> None:
+  def notifyAboutReply(self, ackedSerialId: int, value: QVariant) -> None:
     """
     Calls Qt's 'void QRemoteObjectReplicaImplementation::notifyAboutReply(int
     a0, const QVariant &a1)'.
@@ -521,10 +525,10 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
     Parameters
     ----------
 
-    a0 : int
+    ackedSerialId : int
       Passed on as it is.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -537,11 +541,11 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
       ritual = (
           'ritual_own_ZN34QRemoteObjectReplicaImplementation16notifyAboutRe'
           'plyEiRK8QVariant')
-    self.uglySide.call(ritual, a0, self._valueOf(a1))
+    self.uglySide.call(ritual, ackedSerialId, self._valueOf(value))
 
   @overload(QRemoteObjectReplica)
   @overload(NoneType)
-  def configurePrivate(self, a0: Optional[QRemoteObjectReplica]) -> None:
+  def configurePrivate(self, rep: Optional[QRemoteObjectReplica]) -> None:
     """
     Calls Qt's 'void
     QRemoteObjectReplicaImplementation::configurePrivate(QRemoteObjectReplica
@@ -553,7 +557,7 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectReplica]
+    rep : Optional[QRemoteObjectReplica]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -566,7 +570,7 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
       ritual = (
           'ritual_own_ZN34QRemoteObjectReplicaImplementation16configurePriv'
           'ateEP20QRemoteObjectReplica')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(rep))
 
   def emitInitialized(self) -> None:
     """

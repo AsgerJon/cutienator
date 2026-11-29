@@ -19,11 +19,14 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QOpcUaX509DistinguishedName, QOpcUaX509Extension
+  from ..QtCore import QByteArray
+  from . import QOpcUaKeyPair, QOpcUaX509DistinguishedName
+  from . import QOpcUaX509Extension
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QOpcUaKeyPair = WAIT['QOpcUaKeyPair']
   QOpcUaX509DistinguishedName = WAIT['QOpcUaX509DistinguishedName']
   QOpcUaX509Extension = WAIT['QOpcUaX509Extension']
 
@@ -46,9 +49,10 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaX509CertificateSigningRequest that has a
-  ritual and that Python can call so far, 7 names in all: 'setMessageDigest',
+  ritual and that Python can call so far, 9 names in all: 'setMessageDigest',
   'messageDigest', 'setEncoding', 'encoding', 'setSubject', 'subject',
-  'addExtension'. It can be made from Python, in 1 way; see '__init__'.
+  'addExtension', 'createRequest', 'createSelfSignedCertificate'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,13 +69,6 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     ~QOpcUaX509CertificateSigningRequest()': the destructor: Python removes
     its C++ QOpcUaX509CertificateSigningRequest by it, and has no other use
     for it.
-  - Qt's 'QByteArray QOpcUaX509CertificateSigningRequest::createRequest(const
-    QOpcUaKeyPair &privateKey)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QByteArray
-    QOpcUaX509CertificateSigningRequest::createSelfSignedCertificate(const
-    QOpcUaKeyPair &privateKey, int validityInDays)': takes a type Python has
-    no way to hand over yet.
 
   What to expect
   --------------
@@ -87,9 +84,8 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     QOpcUaX509CertificateSigningRequest.
   - Each name of Qt's QOpcUaX509CertificateSigningRequest that has no cute
-    function yet, 'createRequest', 'createSelfSignedCertificate', 'd_func',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'd_func', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaX509CertificateSigningRequest, each a
@@ -360,34 +356,80 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
         self._addressOf(extension),
     )
 
-  @staticmethod
-  def createRequest(*__, **_) -> Never:
+  @overload(QOpcUaKeyPair)
+  def createRequest(self, privateKey: QOpcUaKeyPair) -> QByteArray:
     """
-    Qt's 'QByteArray QOpcUaX509CertificateSigningRequest::createRequest(const
-    QOpcUaKeyPair &privateKey)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaX509CertificateSigningRequest.createRequest' has no cute "
-        "function yet. Qt's 'QByteArray "
-        "QOpcUaX509CertificateSigningRequest::createRequest(const "
-        "QOpcUaKeyPair &privateKey)': takes a type Python has no way to "
-        "hand over yet.")
+    Calls Qt's 'QByteArray
+    QOpcUaX509CertificateSigningRequest::createRequest(const QOpcUaKeyPair
+    &privateKey)'.
 
-  @staticmethod
-  def createSelfSignedCertificate(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html
+
+    Parameters
+    ----------
+
+    privateKey : QOpcUaKeyPair
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QByteArray
+    #  QByteArray QOpcUaX509CertificateSigningRequest::createRequest(const
+    #      QOpcUaKeyPair &privateKey)
+    address = self.uglySide.call(
+        'ritual_ZN35QOpcUaX509CertificateSigningRequest13createRequestERK13'
+        'QOpcUaKeyPair',
+        self._addressOf(privateKey),
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(QOpcUaKeyPair)
+  @overload(QOpcUaKeyPair, int)
+  def createSelfSignedCertificate(
+      self,
+      privateKey: QOpcUaKeyPair,
+      validityInDays: int = 365,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray
     QOpcUaX509CertificateSigningRequest::createSelfSignedCertificate(const
-    QOpcUaKeyPair &privateKey, int validityInDays)': takes a type Python has
-    no way to hand over yet.
+    QOpcUaKeyPair &privateKey, int validityInDays)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html
+
+    Parameters
+    ----------
+
+    privateKey : QOpcUaKeyPair
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    validityInDays : int
+      Passed on as it is. May be left out, as in Qt: it is then 365.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QOpcUaX509CertificateSigningRequest.createSelfSignedCertificate' "
-        "has no cute function yet. Qt's 'QByteArray "
-        "QOpcUaX509CertificateSigningRequest::createSelfSignedCertificate(co"
-        "nst QOpcUaKeyPair &privateKey, int validityInDays)': takes a type "
-        "Python has no way to hand over yet.")
+    #  QByteArray
+    #      QOpcUaX509CertificateSigningRequest::createSelfSignedCertificate(
+    #      const QOpcUaKeyPair &privateKey, int validityInDays)
+    address = self.uglySide.call(
+        'ritual_ZN35QOpcUaX509CertificateSigningRequest27createSelfSignedCe'
+        'rtificateERK13QOpcUaKeyPairi',
+        self._addressOf(privateKey), validityInDays,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @staticmethod
   def d_func(*__, **_) -> Never:

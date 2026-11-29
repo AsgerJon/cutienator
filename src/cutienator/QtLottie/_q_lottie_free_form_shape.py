@@ -24,6 +24,7 @@ from . import QLottieBase, QLottieShape
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonArray, QJsonObject, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -31,6 +32,7 @@ else:
   #  see 'WAIT'.
   QJsonArray = WAIT['QJsonArray']
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
   QPointF = WAIT['QPointF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,21 +56,18 @@ class QLottieFreeFormShape(QLottieShape):
   -----------
 
   Every function of Qt's QLottieFreeFormShape that has a ritual and that
-  Python can call so far, 10 names in all: 'clone', 'parse',
-  'updateProperties', 'acceptsTrim', 'isAnimated', 'buildShape',
-  'parseEasedVertices', 'finalizeVertices', 'createKeyframe', 'addCurve'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 12 names in all: 'clone', 'parse',
+  'updateProperties', 'render', 'acceptsTrim', 'isAnimated',
+  'parseShapeKeyframes', 'buildShape', 'parseEasedVertices',
+  'finalizeVertices', 'createKeyframe', 'addCurve'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottieFreeFormShape::render(QLottieRenderer &renderer)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QLottieProperty2D<QPointF>
     QLottieFreeFormShape::startPointProperty() const': gives a type Python
     has no way to take yet.
-  - Qt's 'void QLottieFreeFormShape::parseShapeKeyframes(QJsonObject
-    &keyframes)': takes a type Python has no way to hand over yet.
   - Qt's 'QLottieFreeFormShape::~QLottieFreeFormShape()': the destructor:
     Python removes its C++ QLottieFreeFormShape by it, and has no other use
     for it.
@@ -86,8 +85,8 @@ class QLottieFreeFormShape(QLottieShape):
   - A function giving a QLottieFreeFormShape back gives a copy the ritual
     made for Python, in a new cute QLottieFreeFormShape.
   - Each name of Qt's QLottieFreeFormShape that has no cute function yet,
-    'parseShapeKeyframes', 'startPointProperty', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'startPointProperty', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +100,12 @@ class QLottieFreeFormShape(QLottieShape):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieFreeFormShape'
+
+  #  What C++ makes a QLottieFreeFormShape of, unasked, where a
+  #  QLottieFreeFormShape is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QLottieFreeFormShape is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QLottieBase',)
 
   #  Qt's '~QLottieFreeFormShape()'. Naming it makes this a value class:
   #  Python owns every C++ QLottieFreeFormShape behind a cute one, and
@@ -290,6 +295,50 @@ class QLottieFreeFormShape(QLottieShape):
       ritual = 'ritual_own_ZN20QLottieFreeFormShape16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
 
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottieFreeFormShape::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiefreeformshape.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieFreeFormShape::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK20QLottieFreeFormShape6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
+
+  @overload(QJsonObject)
+  def parseShapeKeyframes(self, keyframes: QJsonObject) -> None:
+    """
+    Calls Qt's 'void QLottieFreeFormShape::parseShapeKeyframes(QJsonObject
+    &keyframes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlottiefreeformshape.html#parseShapeKeyframes
+
+    Parameters
+    ----------
+
+    keyframes : QJsonObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottieFreeFormShape::parseShapeKeyframes(QJsonObject &keyframes)
+    self.uglySide.call(
+        'ritual_ZN20QLottieFreeFormShape19parseShapeKeyframesER11QJsonObjec'
+        't',
+        self._addressOf(keyframes),
+    )
+
   @overload(QJsonObject)
   def buildShape(self, keyframe: QJsonObject) -> None:
     """
@@ -470,18 +519,6 @@ class QLottieFreeFormShape(QLottieShape):
         'QPointF'), self._valueOf(ctlOffset2, 'QPointF'), self._valueOf(end,
         'QPointF'),
     )
-
-  @staticmethod
-  def parseShapeKeyframes(*__, **_) -> Never:
-    """
-    Qt's 'void QLottieFreeFormShape::parseShapeKeyframes(QJsonObject
-    &keyframes)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLottieFreeFormShape.parseShapeKeyframes' has no cute function "
-        "yet. Qt's 'void "
-        "QLottieFreeFormShape::parseShapeKeyframes(QJsonObject "
-        "&keyframes)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def startPointProperty(*__, **_) -> Never:

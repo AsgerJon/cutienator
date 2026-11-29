@@ -114,6 +114,12 @@ class QDomElement(QDomNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomElement'
 
+  #  What C++ makes a QDomElement of, unasked, where a QDomElement is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QDomElement is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QDomElementPrivate',)
+
   #  Qt's '~QDomElement()'. Naming it makes this a value class: Python owns
   #  every C++ QDomElement behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QDomElementD1Ev'

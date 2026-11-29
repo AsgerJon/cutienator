@@ -53,8 +53,8 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
     QV4::Compiler::JSUnitGenerator *unitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
     const InstructionAnnotations &annotations, QList<ObjectOrArrayDefinition>
-    objectAndArrayDefinitions)': takes a type Python has no way to hand over
-    yet.
+    objectAndArrayDefinitions)': names 'QQmlJSCompilePass::BasicBlocks',
+    which has no cute class yet.
   - Qt's 'QQmlJSOptimizations::~QQmlJSOptimizations()': the destructor:
     Python never removes a C++ QQmlJSOptimizations.
   - Qt's 'QV4::Moth::ByteCodeHandler::Verdict
@@ -62,11 +62,13 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
     the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot be
     named here.
   - Qt's 'bool QQmlJSOptimizations::canMove(int instructionOffset, const
-    RegisterAccess &access) const': takes a type Python has no way to hand
-    over yet.
+    RegisterAccess &access) const': names
+    'QQmlJSOptimizations::RegisterAccess', which has no cute class yet.
   - Qt's 'void QQmlJSOptimizations::removeReadsFromErasedInstructions(const
-    QFlatMap<int, InstructionAnnotation>::const_iterator &it)': takes a type
-    Python has no way to hand over yet.
+    QFlatMap<int, InstructionAnnotation>::const_iterator &it)': names
+    'QFlatMap<int,
+    QQmlJSCompilePass::InstructionAnnotation>::const_iterator', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -143,8 +145,8 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
     QV4::Compiler::JSUnitGenerator *unitGenerator, const QQmlJSTypeResolver
     *typeResolver, QQmlJSLogger *logger, const BasicBlocks &basicBlocks,
     const InstructionAnnotations &annotations, QList<ObjectOrArrayDefinition>
-    objectAndArrayDefinitions)': takes a type Python has no way to hand over
-    yet.
+    objectAndArrayDefinitions)': names 'QQmlJSCompilePass::BasicBlocks',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSOptimizations.__init__' has no cute function yet. Qt's "
@@ -153,8 +155,8 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
         "QQmlJSTypeResolver *typeResolver, QQmlJSLogger *logger, const "
         "BasicBlocks &basicBlocks, const InstructionAnnotations "
         "&annotations, QList<ObjectOrArrayDefinition> "
-        "objectAndArrayDefinitions)': takes a type Python has no way to "
-        "hand over yet.")
+        "objectAndArrayDefinitions)': names "
+        "'QQmlJSCompilePass::BasicBlocks', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,14 +306,15 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
   def canMove(*__, **_) -> Never:
     """
     Qt's 'bool QQmlJSOptimizations::canMove(int instructionOffset, const
-    RegisterAccess &access) const': takes a type Python has no way to hand
-    over yet.
+    RegisterAccess &access) const': names
+    'QQmlJSOptimizations::RegisterAccess', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSOptimizations.canMove' has no cute function yet. Qt's 'bool "
         "QQmlJSOptimizations::canMove(int instructionOffset, const "
-        "RegisterAccess &access) const': takes a type Python has no way to "
-        "hand over yet.")
+        "RegisterAccess &access) const': names "
+        "'QQmlJSOptimizations::RegisterAccess', which has no cute class yet."
+    )
 
   @staticmethod
   def eraseDeadStore(*__, **_) -> Never:
@@ -334,12 +337,16 @@ class QQmlJSOptimizations(QQmlJSCompilePass):
   def removeReadsFromErasedInstructions(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSOptimizations::removeReadsFromErasedInstructions(const
-    QFlatMap<int, InstructionAnnotation>::const_iterator &it)': takes a type
-    Python has no way to hand over yet.
+    QFlatMap<int, InstructionAnnotation>::const_iterator &it)': names
+    'QFlatMap<int,
+    QQmlJSCompilePass::InstructionAnnotation>::const_iterator', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQmlJSOptimizations.removeReadsFromErasedInstructions' has no "
         "cute function yet. Qt's 'void "
         "QQmlJSOptimizations::removeReadsFromErasedInstructions(const "
-        "QFlatMap<int, InstructionAnnotation>::const_iterator &it)': takes "
-        "a type Python has no way to hand over yet.")
+        "QFlatMap<int, InstructionAnnotation>::const_iterator &it)': names "
+        "'QFlatMap<int, "
+        "QQmlJSCompilePass::InstructionAnnotation>::const_iterator', which "
+        "has no cute class yet.")

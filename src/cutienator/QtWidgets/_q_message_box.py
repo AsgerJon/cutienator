@@ -1593,7 +1593,7 @@ class QMessageBox(QDialog):
     self.uglySide.call('ritual_ZN11QMessageBox7setTextERK7QString', text)
 
   @overload(Icon)
-  def setIcon(self, a0: Icon) -> None:
+  def setIcon(self, icon: Icon) -> None:
     """
     Calls Qt's 'void QMessageBox::setIcon(Icon a0)'.
 
@@ -1602,11 +1602,13 @@ class QMessageBox(QDialog):
     Parameters
     ----------
 
-    a0 : Icon
+    icon : Icon
       Passed on as its number.
     """
     #  void QMessageBox::setIcon(Icon a0)
-    self.uglySide.call('ritual_ZN11QMessageBox7setIconENS_4IconE', a0.value)
+    self.uglySide.call(
+        'ritual_ZN11QMessageBox7setIconENS_4IconE', icon.value,
+    )
 
   @overload(QPixmap)
   def setIconPixmap(self, pixmap: QPixmap) -> None:

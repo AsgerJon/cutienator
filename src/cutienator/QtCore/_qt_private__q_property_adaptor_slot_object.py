@@ -15,7 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QUntypedPropertyData
+from ..cute import WAIT
+from . import QUntypedPropertyData, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -38,19 +39,17 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   -----------
 
   Every function of Qt's QtPrivate::QPropertyAdaptorSlotObject that has a
-  ritual and that Python can call so far, 2 names in all: 'object',
-  'metaProperty'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  ritual and that Python can call so far, 3 names in all: 'bindingData',
+  'object', 'metaProperty'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QPropertyBindingData
-    &QtPrivate::QPropertyAdaptorSlotObject::bindingData() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QPropertyBindingData
-    &QtPrivate::QPropertyAdaptorSlotObject::bindingData()': gives a type
-    Python has no way to take yet.
+    &QtPrivate::QPropertyAdaptorSlotObject::bindingData()': takes in Python
+    what 'const QPropertyBindingData
+    &QtPrivate::QPropertyAdaptorSlotObject::bindingData() const' takes.
 
   What has no ritual
   ------------------
@@ -70,8 +69,8 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
     is as in C++.
   - Python never removes the C++ QtPrivate::QPropertyAdaptorSlotObject.
   - Each name of Qt's QtPrivate::QPropertyAdaptorSlotObject that has no cute
-    function yet, '__init__', 'bindingData', 'cast', 'impl', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'cast', 'impl', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +96,28 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def bindingData(self) -> Optional[QtPrivate.QPropertyBindingData]:
+    """
+    Calls Qt's 'const QPropertyBindingData
+    &QtPrivate::QPropertyAdaptorSlotObject::bindingData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qpropertyadaptorslotobject.html
+
+    Returns
+    -------
+
+    Optional[QtPrivate.QPropertyBindingData]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QPropertyBindingData
+    #      &QtPrivate::QPropertyAdaptorSlotObject::bindingData() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QtPrivate26QPropertyAdaptorSlotObject11bindingDataEv',
+    )
+    return QtPrivate.QPropertyBindingData._cuteAt(address)
 
   def object(self) -> Optional[QObject]:
     """
@@ -197,25 +218,6 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def bindingData(*__, **_) -> Never:
-    """
-    - Qt's 'const QPropertyBindingData
-      &QtPrivate::QPropertyAdaptorSlotObject::bindingData() const': gives a
-      type Python has no way to take yet.
-    - Qt's 'QPropertyBindingData
-      &QtPrivate::QPropertyAdaptorSlotObject::bindingData()': gives a type
-      Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QPropertyAdaptorSlotObject.bindingData' has no cute "
-        "function yet. Qt's 'const QPropertyBindingData "
-        "&QtPrivate::QPropertyAdaptorSlotObject::bindingData() const': "
-        "gives a type Python has no way to take yet. Qt's "
-        "'QPropertyBindingData "
-        "&QtPrivate::QPropertyAdaptorSlotObject::bindingData()': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def cast(*__, **_) -> Never:

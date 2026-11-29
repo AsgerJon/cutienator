@@ -186,6 +186,12 @@ class QQmlObjectModel(QQmlInstanceModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlObjectModel'
 
+  #  What C++ makes a QQmlObjectModel of, unasked, where a QQmlObjectModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlObjectModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlObjectModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -311,7 +317,7 @@ class QQmlObjectModel(QQmlInstanceModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QByteArray])
-  def setWatchedRoles(self, a0: QList[QByteArray]) -> None:
+  def setWatchedRoles(self, roles: QList[QByteArray]) -> None:
     """
     Calls Qt's 'void QQmlObjectModel::setWatchedRoles(const QList<QByteArray>
     &a0)'.
@@ -322,7 +328,7 @@ class QQmlObjectModel(QQmlInstanceModel):
     Parameters
     ----------
 
-    a0 : QList[QByteArray]
+    roles : QList[QByteArray]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -330,7 +336,7 @@ class QQmlObjectModel(QQmlInstanceModel):
     #  void QQmlObjectModel::setWatchedRoles(const QList<QByteArray> &a0)
     self.uglySide.call(
         'ritual_ZN15QQmlObjectModel15setWatchedRolesERK5QListI10QByteArrayE',
-        self._valueOf(a0),
+        self._valueOf(roles),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -80,11 +80,11 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
     physicalDevice, uint32_t queueFamilyIndex, QWindow *window)': names
     'struct VkPhysicalDevice_T', which has no cute class yet.
   - Qt's 'void QBasicPlatformVulkanInstance::setDebugFilters(const
-    QList<QVulkanInstance::DebugFilter> &filters)': takes a type Python has
-    no way to hand over yet.
+    QList<QVulkanInstance::DebugFilter> &filters)': names
+    'QList<QVulkanInstance::DebugFilter>', which has no cute class yet.
   - Qt's 'void QBasicPlatformVulkanInstance::setDebugUtilsFilters(const
-    QList<QVulkanInstance::DebugUtilsFilter> &filters)': takes a type Python
-    has no way to hand over yet.
+    QList<QVulkanInstance::DebugUtilsFilter> &filters)': names
+    'QList<QVulkanInstance::DebugUtilsFilter>', which has no cute class yet.
   - Qt's 'void QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR
     surface) const': names 'struct VkSurfaceKHR_T', which has no cute class
     yet.

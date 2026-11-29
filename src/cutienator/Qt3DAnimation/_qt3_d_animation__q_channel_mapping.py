@@ -42,7 +42,7 @@ class QChannelMapping(Qt3DAnimation.QAbstractChannelMapping):
   that Python can call so far, 12 names in all: 'metaObject', 'tr',
   'channelName', 'target', 'property', 'setChannelName', 'setTarget',
   'setProperty', 'channelNameChanged', 'targetChanged', 'propertyChanged',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,10 +53,6 @@ class QChannelMapping(Qt3DAnimation.QAbstractChannelMapping):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QChannelMapping::~QChannelMapping()': the
     destructor: Python never removes a C++ Qt3DAnimation::QChannelMapping.
-  - Qt's
-    'Qt3DAnimation::QChannelMapping::QChannelMapping(QChannelMappingPrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QChannelMappingPrivate
     *Qt3DAnimation::QChannelMapping::d_func() const': takes in Python what
     'QChannelMappingPrivate *Qt3DAnimation::QChannelMapping::d_func()' takes.
@@ -345,6 +341,41 @@ class QChannelMapping(Qt3DAnimation.QAbstractChannelMapping):
     self._noteCreation(QChannelMapping, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation15QChannelMappingC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DAnimation.QChannelMappingPrivate'])
+  @overload(WAIT['Qt3DAnimation.QChannelMappingPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DAnimation.QChannelMappingPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QChannelMappingPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QChannelMapping::QChannelMapping(QChannelMappingPrivate
+    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qchannelmapping.html#QChannelMapping
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QChannelMappingPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DAnimation::QChannelMapping::QChannelMapping(QChannelMappingPrivate
+    #      &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QChannelMapping, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation15QChannelMappingC1ERNS_22QChannelMappingP'
+        'rivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

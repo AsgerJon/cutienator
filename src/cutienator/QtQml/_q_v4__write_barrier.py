@@ -12,12 +12,21 @@ QV4::WriteBarrier binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class WriteBarrier(CuteMixin, metaclass=MetaCute):
@@ -32,18 +41,14 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::WriteBarrier yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Every function of Qt's QV4::WriteBarrier that has a ritual and that Python
+  can call so far, 2 names in all: 'write', 'write_slowpath'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
-    ReturnedValue *slot, ReturnedValue value)': takes a number to change
-    where it is.
-  - Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
-    Heap::Base *base, ReturnedValue *slot, ReturnedValue value)': takes a
-    number to change where it is.
   - Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
     Heap::Base **slot, Heap::Base *value)': takes a type Python has no way to
     hand over yet.
@@ -71,8 +76,8 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::WriteBarrier back gives a copy the ritual made
     for Python, in a new cute QV4::WriteBarrier.
   - Each name of Qt's QV4::WriteBarrier that has no cute function yet,
-    'markCustom', 'write', 'write_slowpath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'markCustom', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QV4::WriteBarrier, each a class in here as
@@ -204,6 +209,101 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], int)
+  @overload(WAIT['QV4.EngineBase'], NoneType, int)
+  @overload(NoneType, WAIT['QV4.Heap.Base'], int)
+  @overload(NoneType, NoneType, int)
+  def write(
+      engine: Optional[QV4.EngineBase],
+      base: Optional[QV4.Heap.Base],
+      value: int,
+  ) -> int:
+    """
+    Calls Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base
+    *base, ReturnedValue *slot, ReturnedValue value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-writebarrier.html#write
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.EngineBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    base : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'slot', in that order.
+    """
+    #  void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base,
+    #      ReturnedValue *slot, ReturnedValue value)
+    slot = ctypes.c_ulonglong()
+    Rituals.call(
+        'ritual_ZN3QV412WriteBarrier5writeEPNS_10EngineBaseEPNS_4Heap4BaseE'
+        'Pyy',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
+        ctypes.addressof(slot), value,
+    )
+    return slot.value
+
+  @staticmethod
+  @overload(WAIT['QV4.EngineBase'], WAIT['QV4.Heap.Base'], int)
+  @overload(WAIT['QV4.EngineBase'], NoneType, int)
+  @overload(NoneType, WAIT['QV4.Heap.Base'], int)
+  @overload(NoneType, NoneType, int)
+  def write_slowpath(
+      engine: Optional[QV4.EngineBase],
+      base: Optional[QV4.Heap.Base],
+      value: int,
+  ) -> int:
+    """
+    Calls Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
+    Heap::Base *base, ReturnedValue *slot, ReturnedValue value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-writebarrier.html#write_slowpath
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.EngineBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    base : Optional[QV4.Heap.Base]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    value : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'slot', in that order.
+    """
+    #  void QV4::WriteBarrier::write_slowpath(EngineBase *engine, Heap::Base
+    #      *base, ReturnedValue *slot, ReturnedValue value)
+    slot = ctypes.c_ulonglong()
+    Rituals.call(
+        'ritual_ZN3QV412WriteBarrier14write_slowpathEPNS_10EngineBaseEPNS_4'
+        'Heap4BaseEPyy',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(base),
+        ctypes.addressof(slot), value,
+    )
+    return slot.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,40 +375,3 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
         "'QV4.WriteBarrier.markCustom' has no cute function yet. Qt's "
         "'QV4::WriteBarrier::markCustom': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    - Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base
-      *base, ReturnedValue *slot, ReturnedValue value)': takes a number to
-      change where it is.
-    - Qt's 'void QV4::WriteBarrier::write(EngineBase *engine, Heap::Base
-      *base, Heap::Base **slot, Heap::Base *value)': takes a type Python has
-      no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.WriteBarrier.write' has no cute function yet. Qt's 'void "
-        "QV4::WriteBarrier::write(EngineBase *engine, Heap::Base *base, "
-        "ReturnedValue *slot, ReturnedValue value)': takes a number to "
-        "change where it is. Qt's 'void QV4::WriteBarrier::write(EngineBase "
-        "*engine, Heap::Base *base, Heap::Base **slot, Heap::Base *value)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def write_slowpath(*__, **_) -> Never:
-    """
-    - Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
-      Heap::Base *base, ReturnedValue *slot, ReturnedValue value)': takes a
-      number to change where it is.
-    - Qt's 'void QV4::WriteBarrier::write_slowpath(EngineBase *engine,
-      Heap::Base *base, Heap::Base **slot, Heap::Base *value)': takes a type
-      Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.WriteBarrier.write_slowpath' has no cute function yet. Qt's "
-        "'void QV4::WriteBarrier::write_slowpath(EngineBase *engine, "
-        "Heap::Base *base, ReturnedValue *slot, ReturnedValue value)': "
-        "takes a number to change where it is. Qt's 'void "
-        "QV4::WriteBarrier::write_slowpath(EngineBase *engine, Heap::Base "
-        "*base, Heap::Base **slot, Heap::Base *value)': takes a type Python "
-        "has no way to hand over yet.")

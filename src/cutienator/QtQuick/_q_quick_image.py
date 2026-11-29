@@ -30,6 +30,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuickImagePrivate = WAIT['QQuickImagePrivate']
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
 
@@ -59,7 +60,7 @@ class QQuickImage(QQuickImageBase):
   'verticalAlignmentChanged', 'mipmapChanged', 'autoTransformChanged',
   'invalidateSceneGraph', 'pixmapChange', 'updatePaintedGeometry',
   'releaseResources', 'geometryChange', 'updatePaintNode', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +71,6 @@ class QQuickImage(QQuickImageBase):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickImage::~QQuickImage()': the destructor: Python never removes
     a C++ QQuickImage.
-  - Qt's 'QQuickImage::QQuickImage(QQuickImagePrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickImagePrivate *QQuickImage::d_func() const': takes in
     Python what 'QQuickImagePrivate *QQuickImage::d_func()' takes.
 
@@ -186,6 +185,12 @@ class QQuickImage(QQuickImageBase):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImage'
+
+  #  What C++ makes a QQuickImage of, unasked, where a QQuickImage is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QQuickImage is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickImage Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -364,7 +369,7 @@ class QQuickImage(QQuickImageBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(FillMode)
-  def setFillMode(self, a0: FillMode) -> None:
+  def setFillMode(self, mode: FillMode) -> None:
     """
     Calls Qt's 'void QQuickImage::setFillMode(FillMode a0)'.
 
@@ -373,12 +378,12 @@ class QQuickImage(QQuickImageBase):
     Parameters
     ----------
 
-    a0 : FillMode
+    mode : FillMode
       Passed on as its number.
     """
     #  void QQuickImage::setFillMode(FillMode a0)
     self.uglySide.call(
-        'ritual_ZN11QQuickImage11setFillModeENS_8FillModeE', a0.value,
+        'ritual_ZN11QQuickImage11setFillModeENS_8FillModeE', mode.value,
     )
 
   @overload(HAlignment)
@@ -469,6 +474,37 @@ class QQuickImage(QQuickImageBase):
     #  QQuickImage::QQuickImage(QQuickItem *parent)
     self._noteCreation(QQuickImage, lambda: Rituals.call(
         'ritual_ZN11QQuickImageC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickImagePrivate, QQuickItem)
+  @overload(QQuickImagePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickImagePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImage::QQuickImage(QQuickImagePrivate &dd, QQuickItem *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickimage.html#QQuickImage
+
+    Parameters
+    ----------
+
+    dd : QQuickImagePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickImage::QQuickImage(QQuickImagePrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickImage, lambda: Rituals.call(
+        'ritual_ZN11QQuickImageC1ER18QQuickImagePrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +710,7 @@ class QQuickImage(QQuickImageBase):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -686,7 +722,7 @@ class QQuickImage(QQuickImageBase):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -711,7 +747,7 @@ class QQuickImage(QQuickImageBase):
           'ritual_own_ZN11QQuickImage15updatePaintNodeEP7QSGNodePN10QQuickI'
           'tem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

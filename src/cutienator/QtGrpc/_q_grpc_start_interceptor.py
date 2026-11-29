@@ -9,12 +9,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtProtobuf import QProtobufMessage
+  from . import QGrpcCallOptions, QGrpcInterceptionContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGrpcCallOptions = WAIT['QGrpcCallOptions']
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
+  QProtobufMessage = WAIT['QProtobufMessage']
 
 
 class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
@@ -25,7 +34,8 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcStartInterceptor yet. None can be made from
+  Every function of Qt's QGrpcStartInterceptor that has a ritual and that
+  Python can call so far, 1 name in all: 'onStart'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -33,10 +43,6 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QGrpcStartInterceptor::~QGrpcStartInterceptor()': the destructor:
     Python never removes a C++ QGrpcStartInterceptor.
-  - Qt's 'Continuation
-    QGrpcStartInterceptor::onStart(QGrpcInterceptionContext &context,
-    QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -49,9 +55,6 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcStartInterceptor.
-  - Each name of Qt's QGrpcStartInterceptor that has no cute function yet,
-    'onStart', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QGrpcStartInterceptor, each a class in here
@@ -139,17 +142,49 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onStart(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext, QProtobufMessage, QGrpcCallOptions)
+  def onStart(
+      self,
+      context: QGrpcInterceptionContext,
+      message: QProtobufMessage,
+      callOptions: QGrpcCallOptions,
+  ) -> Continuation:
     """
-    Qt's 'Continuation
+    Calls Qt's 'Continuation
     QGrpcStartInterceptor::onStart(QGrpcInterceptionContext &context,
-    QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes a type
-    Python has no way to hand over yet.
+    QProtobufMessage &message, QGrpcCallOptions &callOptions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcstartinterceptor.html#onStart
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    message : QProtobufMessage
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    callOptions : QGrpcCallOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Continuation
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Continuation(number)'
+      gives.
     """
-    raise NotImplementedError(
-        "'QGrpcStartInterceptor.onStart' has no cute function yet. Qt's "
-        "'Continuation "
-        "QGrpcStartInterceptor::onStart(QGrpcInterceptionContext &context, "
-        "QProtobufMessage &message, QGrpcCallOptions &callOptions)': takes "
-        "a type Python has no way to hand over yet.")
+    #  Continuation QGrpcStartInterceptor::onStart(QGrpcInterceptionContext
+    #      &context, QProtobufMessage &message, QGrpcCallOptions
+    #      &callOptions)
+    return QGrpcStartInterceptor.Continuation(self.uglySide.call(
+        'ritual_ZN21QGrpcStartInterceptor7onStartER24QGrpcInterceptionConte'
+        'xtR16QProtobufMessageR16QGrpcCallOptions',
+        self._addressOf(context), self._addressOf(message),
+        self._addressOf(callOptions),
+    ))

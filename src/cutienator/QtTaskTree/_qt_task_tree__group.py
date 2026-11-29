@@ -37,8 +37,8 @@ class Group(QtTaskTree.ExecutableItem):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': names
+    'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::Group::Group(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'QtTaskTree::Group::~Group()': the destructor: Python removes its
@@ -115,15 +115,15 @@ class Group(QtTaskTree.ExecutableItem):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': takes a
-      type Python has no way to hand over yet.
+    - Qt's 'QtTaskTree::Group::Group(const GroupItems &children)': names
+      'QtTaskTree::GroupItems', which has no cute class yet.
     - Qt's 'QtTaskTree::Group::Group(std::initializer_list<GroupItem>
       children)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.Group.__init__' has no cute function yet. Qt's "
-        "'QtTaskTree::Group::Group(const GroupItems &children)': takes a "
-        "type Python has no way to hand over yet. Qt's "
+        "'QtTaskTree::Group::Group(const GroupItems &children)': names "
+        "'QtTaskTree::GroupItems', which has no cute class yet. Qt's "
         "'QtTaskTree::Group::Group(std::initializer_list<GroupItem> "
         "children)': takes a type Python has no way to hand over yet.")
 

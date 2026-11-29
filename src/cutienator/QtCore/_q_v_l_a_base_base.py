@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -25,15 +26,13 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QVLABaseBase that has a ritual and that Python can
   call so far, 4 names in all: 'verify', 'capacity', 'size', 'empty'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVLABaseBase::~QVLABaseBase()': the destructor: Python never
     removes a C++ QVLABaseBase.
-  - Qt's 'QVLABaseBase::QVLABaseBase(const QVLABaseBase &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QVLABaseBase::QVLABaseBase(QVLABaseBase &&a0)': takes a type Python
     has no way to hand over yet.
   - Qt's 'QVLABaseBase &QVLABaseBase::operator=(const QVLABaseBase &a0)':
@@ -132,6 +131,26 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     #  QVLABaseBase::QVLABaseBase()
     self._noteCreation(QVLABaseBase, lambda: Rituals.call(
         'ritual_ZN12QVLABaseBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QVLABaseBase) -> None:
+    """
+    Notes what was given, for Qt's 'QVLABaseBase::QVLABaseBase(const
+    QVLABaseBase &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvlabasebase.html#QVLABaseBase
+
+    Parameters
+    ----------
+
+    a0 : QVLABaseBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QVLABaseBase::QVLABaseBase(const QVLABaseBase &a0)
+    self._noteCreation(QVLABaseBase, lambda: Rituals.call(
+        'ritual_ZN12QVLABaseBaseC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

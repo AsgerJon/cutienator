@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractSliderPrivate = WAIT['QAbstractSliderPrivate']
   QEvent = WAIT['QEvent']
   QKeyEvent = WAIT['QKeyEvent']
   QTimerEvent = WAIT['QTimerEvent']
@@ -58,8 +59,8 @@ class QAbstractSlider(QWidget):
   'setRange', 'valueChanged', 'sliderPressed', 'sliderMoved',
   'sliderReleased', 'rangeChanged', 'actionTriggered', 'event',
   'setRepeatAction', 'repeatAction', 'keyPressEvent', 'timerEvent',
-  'wheelEvent', 'changeEvent', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'wheelEvent', 'changeEvent', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +73,6 @@ class QAbstractSlider(QWidget):
     removes a C++ QAbstractSlider.
   - Qt's 'void QAbstractSlider::sliderChange(SliderChange change)': names the
     enum 'QAbstractSlider::SliderChange', whose class cannot be named here.
-  - Qt's 'QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd,
-    QWidget *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractSliderPrivate *QAbstractSlider::d_func() const':
     takes in Python what 'QAbstractSliderPrivate *QAbstractSlider::d_func()'
     takes.
@@ -174,6 +173,12 @@ class QAbstractSlider(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSlider'
+
+  #  What C++ makes a QAbstractSlider of, unasked, where a QAbstractSlider is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QAbstractSlider is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractSliderPrivate',)
 
   #  A C++ QAbstractSlider Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -362,7 +367,7 @@ class QAbstractSlider(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setMinimum(self, a0: int) -> None:
+  def setMinimum(self, min: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setMinimum(int a0)'.
 
@@ -371,14 +376,14 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    min : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setMinimum(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider10setMinimumEi', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider10setMinimumEi', min)
 
   @overload(int)
-  def setMaximum(self, a0: int) -> None:
+  def setMaximum(self, max: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setMaximum(int a0)'.
 
@@ -387,14 +392,14 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    max : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setMaximum(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider10setMaximumEi', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider10setMaximumEi', max)
 
   @overload(int)
-  def setSingleStep(self, a0: int) -> None:
+  def setSingleStep(self, step: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setSingleStep(int a0)'.
 
@@ -403,14 +408,14 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    step : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setSingleStep(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider13setSingleStepEi', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider13setSingleStepEi', step)
 
   @overload(int)
-  def setPageStep(self, a0: int) -> None:
+  def setPageStep(self, step: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setPageStep(int a0)'.
 
@@ -419,11 +424,11 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    step : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setPageStep(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider11setPageStepEi', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider11setPageStepEi', step)
 
   @overload(bool)
   def setTracking(self, enable: bool) -> None:
@@ -442,7 +447,7 @@ class QAbstractSlider(QWidget):
     self.uglySide.call('ritual_ZN15QAbstractSlider11setTrackingEb', enable)
 
   @overload(bool)
-  def setSliderDown(self, a0: bool) -> None:
+  def setSliderDown(self, down: bool) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setSliderDown(bool a0)'.
 
@@ -451,14 +456,14 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    down : bool
       Passed on as it is.
     """
     #  void QAbstractSlider::setSliderDown(bool a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider13setSliderDownEb', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider13setSliderDownEb', down)
 
   @overload(int)
-  def setSliderPosition(self, a0: int) -> None:
+  def setSliderPosition(self, position: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setSliderPosition(int a0)'.
 
@@ -468,14 +473,16 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    position : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setSliderPosition(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider17setSliderPositionEi', a0)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractSlider17setSliderPositionEi', position,
+    )
 
   @overload(bool)
-  def setInvertedAppearance(self, a0: bool) -> None:
+  def setInvertedAppearance(self, invert: bool) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setInvertedAppearance(bool a0)'.
 
@@ -485,16 +492,16 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    invert : bool
       Passed on as it is.
     """
     #  void QAbstractSlider::setInvertedAppearance(bool a0)
     self.uglySide.call(
-        'ritual_ZN15QAbstractSlider21setInvertedAppearanceEb', a0,
+        'ritual_ZN15QAbstractSlider21setInvertedAppearanceEb', invert,
     )
 
   @overload(bool)
-  def setInvertedControls(self, a0: bool) -> None:
+  def setInvertedControls(self, invert: bool) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setInvertedControls(bool a0)'.
 
@@ -504,16 +511,16 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    invert : bool
       Passed on as it is.
     """
     #  void QAbstractSlider::setInvertedControls(bool a0)
     self.uglySide.call(
-        'ritual_ZN15QAbstractSlider19setInvertedControlsEb', a0,
+        'ritual_ZN15QAbstractSlider19setInvertedControlsEb', invert,
     )
 
   @overload(int)
-  def setValue(self, a0: int) -> None:
+  def setValue(self, value: int) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setValue(int a0)'.
 
@@ -522,14 +529,14 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : int
+    value : int
       Passed on as it is.
     """
     #  void QAbstractSlider::setValue(int a0)
-    self.uglySide.call('ritual_ZN15QAbstractSlider8setValueEi', a0)
+    self.uglySide.call('ritual_ZN15QAbstractSlider8setValueEi', value)
 
   @overload(Qt.Orientation)
-  def setOrientation(self, a0: Qt.Orientation) -> None:
+  def setOrientation(self, orientation: Qt.Orientation) -> None:
     """
     Calls Qt's 'void QAbstractSlider::setOrientation(Qt::Orientation a0)'.
 
@@ -539,13 +546,13 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : Qt.Orientation
+    orientation : Qt.Orientation
       Passed on as its number.
     """
     #  void QAbstractSlider::setOrientation(Qt::Orientation a0)
     self.uglySide.call(
         'ritual_ZN15QAbstractSlider14setOrientationEN2Qt11OrientationE',
-        a0.value,
+        orientation.value,
     )
 
   @overload(int, int)
@@ -635,6 +642,40 @@ class QAbstractSlider(QWidget):
     #  QAbstractSlider::QAbstractSlider(QWidget *parent)
     self._noteCreation(QAbstractSlider, lambda: Rituals.call(
         'ritual_ZN15QAbstractSliderC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QAbstractSliderPrivate)
+  @overload(QAbstractSliderPrivate, QWidget)
+  @overload(QAbstractSliderPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractSliderPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractslider.html#QAbstractSlider
+
+    Parameters
+    ----------
+
+    dd : QAbstractSliderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractSlider::QAbstractSlider(QAbstractSliderPrivate &dd, QWidget
+    #      *parent)
+    self._noteCreation(QAbstractSlider, lambda: Rituals.call(
+        'ritual_ZN15QAbstractSliderC1ER22QAbstractSliderPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,7 +852,7 @@ class QAbstractSlider(QWidget):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, e: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QAbstractSlider::timerEvent(QTimerEvent *a0)'.
 
@@ -820,7 +861,7 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    e : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -828,7 +869,7 @@ class QAbstractSlider(QWidget):
     ritual = 'ritual_ZN15QAbstractSlider10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractSlider10timerEventEP11QTimerEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
   @overload(NoneType)

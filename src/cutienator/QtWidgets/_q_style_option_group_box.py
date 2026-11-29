@@ -91,6 +91,12 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionGroupBox'
 
+  #  What C++ makes a QStyleOptionGroupBox of, unasked, where a
+  #  QStyleOptionGroupBox is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionGroupBox is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionGroupBox()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionGroupBox behind a cute one, and
   #  removes it by this ritual.

@@ -150,6 +150,12 @@ class QQmlConnections(QObject, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQmlConnections_QQmlParserStatus',
   }
 
+  #  What C++ makes a QQmlConnections of, unasked, where a QQmlConnections is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlConnections is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlConnections Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -229,7 +235,7 @@ class QQmlConnections(QObject, QQmlParserStatus):
 
   @overload(QObject)
   @overload(NoneType)
-  def setTarget(self, a0: Optional[QObject]) -> None:
+  def setTarget(self, obj: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQmlConnections::setTarget(QObject *a0)'.
 
@@ -238,14 +244,14 @@ class QQmlConnections(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQmlConnections::setTarget(QObject *a0)
     self.uglySide.call(
         'ritual_ZN15QQmlConnections9setTargetEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(obj, 'QObject'),
     )
 
   @overload(bool)

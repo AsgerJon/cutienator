@@ -49,18 +49,17 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   -----------
 
   Every function of Qt's QGeoPolygonPrivate that has a ritual and that Python
-  can call so far, 12 names in all: 'clone', 'isValid', 'contains',
-  'translate', 'hash', 'markDirty', 'holesCount', 'polygonContains',
-  'holePath', 'addHole', 'removeHole', 'ensureClipperPathUpdated'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  can call so far, 13 names in all: 'clone', 'isValid', 'contains',
+  'translate', '__eq__', 'hash', 'markDirty', 'holesCount',
+  'polygonContains', 'holePath', 'addHole', 'removeHole',
+  'ensureClipperPathUpdated'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGeoPolygonPrivate::~QGeoPolygonPrivate()': the destructor: Python
     removes its C++ QGeoPolygonPrivate by it, and has no other use for it.
-  - Qt's 'bool QGeoPolygonPrivate::operator==(const QGeoShapePrivate &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -255,6 +254,37 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QGeoShapePrivate)
+  def __eq__(self, other: QGeoShapePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoPolygonPrivate::operator==(const QGeoShapePrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeopolygonprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoPolygonPrivate::operator==(const QGeoShapePrivate &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK18QGeoPolygonPrivateeqERK16QGeoShapePrivate',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

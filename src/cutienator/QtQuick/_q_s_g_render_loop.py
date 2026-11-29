@@ -412,7 +412,7 @@ class QSGRenderLoop(QObject):
   @overload(NoneType)
   def createRenderContext(
       self,
-      a0: Optional[QSGContext],
+      sg: Optional[QSGContext],
   ) -> Optional[QSGRenderContext]:
     """
     Calls Qt's 'QSGRenderContext
@@ -424,7 +424,7 @@ class QSGRenderLoop(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QSGContext]
+    sg : Optional[QSGContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -439,7 +439,7 @@ class QSGRenderLoop(QObject):
     #      const
     address = self.uglySide.call(
         'ritual_ZNK13QSGRenderLoop19createRenderContextEP10QSGContext',
-        self._addressOf(a0),
+        self._addressOf(sg),
     )
     from . import QSGRenderContext
     return QSGRenderContext._cuteAt(address)
@@ -571,7 +571,7 @@ class QSGRenderLoop(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def resize(self, a0: Optional[QQuickWindow]) -> None:
+  def resize(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QSGRenderLoop::resize(QQuickWindow *a0)'.
 
@@ -580,7 +580,7 @@ class QSGRenderLoop(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -588,7 +588,7 @@ class QSGRenderLoop(QObject):
     ritual = 'ritual_ZN13QSGRenderLoop6resizeEP12QQuickWindow'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QSGRenderLoop6resizeEP12QQuickWindow'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -705,7 +705,7 @@ class QSGRenderLoop(QObject):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def handleUpdateRequest(self, a0: Optional[QQuickWindow]) -> None:
+  def handleUpdateRequest(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QSGRenderLoop::handleUpdateRequest(QQuickWindow *a0)'.
 
@@ -715,7 +715,7 @@ class QSGRenderLoop(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -725,7 +725,7 @@ class QSGRenderLoop(QObject):
       ritual = (
           'ritual_own_ZN13QSGRenderLoop19handleUpdateRequestEP12QQuickWindo'
           'w')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)

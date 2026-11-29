@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSizeF
   from . import QFont, QTextOption, QTransform
@@ -44,7 +44,7 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStaticText that has a ritual and that Python can
-  call so far, 15 names in all: 'setText', 'text', 'setTextFormat',
+  call so far, 16 names in all: 'swap', 'setText', 'text', 'setTextFormat',
   'textFormat', 'setTextWidth', 'textWidth', 'setTextOption', 'textOption',
   'size', 'prepare', 'setPerformanceHint', 'performanceHint', '__eq__',
   '__ne__', 'detach'. It can be made from Python, in 3 ways; see '__init__'.
@@ -58,8 +58,6 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QStaticText::~QStaticText()': the destructor: Python removes its
     C++ QStaticText by it, and has no other use for it.
-  - Qt's 'void QStaticText::swap(QStaticText &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -73,9 +71,6 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QStaticText back gives a copy the ritual made for
     Python, in a new cute QStaticText.
-  - Each name of Qt's QStaticText that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QStaticText, each a class in here as in C++,
@@ -320,7 +315,7 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QStaticText) -> bool:
+  def __eq__(self, other: QStaticText) -> bool:
     """
     Calls Qt's 'bool QStaticText::operator==(const QStaticText &a0) const'.
 
@@ -329,13 +324,13 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QStaticText
+    other : QStaticText
       Passed on as a value: Qt reads the C++ QStaticText, which stays
       Python's own.
     """
     #  bool QStaticText::operator==(const QStaticText &a0) const
     return self.uglySide.call(
-        'ritual_ZNK11QStaticTexteqERKS_', self._valueOf(a0),
+        'ritual_ZNK11QStaticTexteqERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -348,7 +343,7 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QStaticText) -> bool:
+  def __ne__(self, other: QStaticText) -> bool:
     """
     Calls Qt's 'bool QStaticText::operator!=(const QStaticText &a0) const'.
 
@@ -357,13 +352,13 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QStaticText
+    other : QStaticText
       Passed on as a value: Qt reads the C++ QStaticText, which stays
       Python's own.
     """
     #  bool QStaticText::operator!=(const QStaticText &a0) const
     return self.uglySide.call(
-        'ritual_ZNK11QStaticTextneERKS_', self._valueOf(a0),
+        'ritual_ZNK11QStaticTextneERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -451,6 +446,25 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QStaticText) -> None:
+    """
+    Calls Qt's 'void QStaticText::swap(QStaticText &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstatictext.html#swap
+
+    Parameters
+    ----------
+
+    other : QStaticText
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QStaticText::swap(QStaticText &other)
+    self.uglySide.call(
+        'ritual_ZN11QStaticText4swapERS_', self._addressOf(other),
+    )
+
   @overload()
   @overload(QTransform)
   @overload(QTransform, QFont)
@@ -496,14 +510,3 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     """
     #  void QStaticText::detach()
     self.uglySide.call('ritual_ZN11QStaticText6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QStaticText::swap(QStaticText &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QStaticText.swap' has no cute function yet. Qt's 'void "
-        "QStaticText::swap(QStaticText &other)': takes a type Python has no "
-        "way to hand over yet.")

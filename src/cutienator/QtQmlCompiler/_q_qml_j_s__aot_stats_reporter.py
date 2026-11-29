@@ -22,7 +22,12 @@ from ..QtCore import QStringList
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QTextStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QTextStream = WAIT['QTextStream']
 
 
 class AotStatsReporter(CuteMixin, metaclass=MetaCute):
@@ -38,16 +43,13 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::AotStatsReporter that has a ritual and that
-  Python can call so far, 2 names in all: 'format', 'formatSuccessRate'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'format', 'formatDetailedStats',
+  'formatSummary', 'formatSuccessRate'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlJS::AotStatsReporter::formatDetailedStats(QTextStream &a0)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQmlJS::AotStatsReporter::formatSummary(QTextStream &a0)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QQmlJS::AotStatsReporter::~AotStatsReporter()': the destructor:
     Python removes its C++ QQmlJS::AotStatsReporter by it, and has no other
     use for it.
@@ -64,9 +66,6 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlJS::AotStatsReporter back gives a copy the ritual
     made for Python, in a new cute QQmlJS::AotStatsReporter.
-  - Each name of Qt's QQmlJS::AotStatsReporter that has no cute function yet,
-    'formatDetailedStats', 'formatSummary', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,25 +231,48 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def formatDetailedStats(*__, **_) -> Never:
+  @overload(QTextStream)
+  def formatDetailedStats(self, s: QTextStream) -> None:
     """
-    Qt's 'void QQmlJS::AotStatsReporter::formatDetailedStats(QTextStream &a0)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.AotStatsReporter.formatDetailedStats' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJS::AotStatsReporter::formatDetailedStats(QTextStream &a0) "
-        "const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void
+    QQmlJS::AotStatsReporter::formatDetailedStats(QTextStream &a0) const'.
 
-  @staticmethod
-  def formatSummary(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstatsreporter.html#formatDetailedStats
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QQmlJS::AotStatsReporter::formatSummary(QTextStream &a0)
-    const': takes a type Python has no way to hand over yet.
+    #  void QQmlJS::AotStatsReporter::formatDetailedStats(QTextStream &a0)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK6QQmlJS16AotStatsReporter19formatDetailedStatsER11QTextS'
+        'tream',
+        self._addressOf(s),
+    )
+
+  @overload(QTextStream)
+  def formatSummary(self, s: QTextStream) -> None:
     """
-    raise NotImplementedError(
-        "'QQmlJS.AotStatsReporter.formatSummary' has no cute function yet. "
-        "Qt's 'void QQmlJS::AotStatsReporter::formatSummary(QTextStream "
-        "&a0) const': takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QQmlJS::AotStatsReporter::formatSummary(QTextStream &a0)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstatsreporter.html#formatSummary
+
+    Parameters
+    ----------
+
+    s : QTextStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlJS::AotStatsReporter::formatSummary(QTextStream &a0) const
+    self.uglySide.call(
+        'ritual_ZNK6QQmlJS16AotStatsReporter13formatSummaryER11QTextStream',
+        self._addressOf(s),
+    )

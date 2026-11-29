@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -31,14 +32,11 @@ class QApplicationStateChangeEvent(QEvent):
 
   Every function of Qt's QApplicationStateChangeEvent that has a ritual and
   that Python can call so far, 2 names in all: 'clone', 'applicationState'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QApplicationStateChangeEvent::QApplicationStateChangeEvent(const
-    QApplicationStateChangeEvent &a0)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QApplicationStateChangeEvent
     &QApplicationStateChangeEvent::operator=(const
     QApplicationStateChangeEvent &other)': assignment: Python binds a name
@@ -153,6 +151,30 @@ class QApplicationStateChangeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, applicationState: QApplicationStateChangeEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QApplicationStateChangeEvent::QApplicationStateChangeEvent(const
+    QApplicationStateChangeEvent &a0)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qapplicationstatechangeevent.html
+
+    Parameters
+    ----------
+
+    applicationState : QApplicationStateChangeEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QApplicationStateChangeEvent::QApplicationStateChangeEvent(const
+    #      QApplicationStateChangeEvent &a0)
+    self._noteCreation(QApplicationStateChangeEvent, lambda: Rituals.call(
+        'ritual_ZN28QApplicationStateChangeEventC1ERKS_',
+        self._addressOf(applicationState),
+    ))
 
   @overload(Qt.ApplicationState)
   def __init__(self, state: Qt.ApplicationState) -> None:

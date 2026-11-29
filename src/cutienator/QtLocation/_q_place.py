@@ -18,7 +18,7 @@ from ..QtCore import QList, QMap, QStringList
 from . import QLocation, QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
   from ..QtPositioning import QGeoLocation
@@ -50,18 +50,18 @@ class QPlace(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlace that has a ritual and that Python can call so
-  far, 44 names in all: '__eq__', '__ne__', 'categories', 'setCategory',
-  'setCategories', 'location', 'setLocation', 'ratings', 'setRatings',
-  'supplier', 'setSupplier', 'attribution', 'setAttribution', 'icon',
-  'setIcon', 'content', 'setContent', 'insertContent', 'totalContentCount',
-  'setTotalContentCount', 'name', 'setName', 'placeId', 'setPlaceId',
-  'primaryPhone', 'primaryFax', 'primaryEmail', 'primaryWebsite',
-  'detailsFetched', 'setDetailsFetched', 'extendedAttributeTypes',
-  'extendedAttribute', 'setExtendedAttribute', 'removeExtendedAttribute',
-  'contactTypes', 'contactDetails', 'setContactDetails',
-  'appendContactDetail', 'removeContactDetails', 'visibility',
-  'setVisibility', 'isEmpty', 'isEqual', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  far, 45 names in all: 'swap', '__eq__', '__ne__', 'categories',
+  'setCategory', 'setCategories', 'location', 'setLocation', 'ratings',
+  'setRatings', 'supplier', 'setSupplier', 'attribution', 'setAttribution',
+  'icon', 'setIcon', 'content', 'setContent', 'insertContent',
+  'totalContentCount', 'setTotalContentCount', 'name', 'setName', 'placeId',
+  'setPlaceId', 'primaryPhone', 'primaryFax', 'primaryEmail',
+  'primaryWebsite', 'detailsFetched', 'setDetailsFetched',
+  'extendedAttributeTypes', 'extendedAttribute', 'setExtendedAttribute',
+  'removeExtendedAttribute', 'contactTypes', 'contactDetails',
+  'setContactDetails', 'appendContactDetail', 'removeContactDetails',
+  'visibility', 'setVisibility', 'isEmpty', 'isEqual', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +74,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QPlace &QPlace::operator=(QPlace &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QPlace::swap(QPlace &other)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QPlace::QPlace(const QSharedDataPointer<QPlacePrivate> &dd)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QPlace::QPlace(const QSharedDataPointer<QPlacePrivate> &dd)': names
+    'QSharedDataPointer<QPlacePrivate>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -96,8 +94,6 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlace back gives a copy the ritual made for Python,
     in a new cute QPlace.
-  - Each name of Qt's QPlace that has no cute function yet, 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -982,6 +978,23 @@ class QPlace(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlace) -> None:
+    """
+    Calls Qt's 'void QPlace::swap(QPlace &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplace.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlace
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlace::swap(QPlace &other)
+    self.uglySide.call('ritual_ZN6QPlace4swapERS_', self._addressOf(other))
+
   @overload(QPlaceContent.Type, QMap[int, QPlaceContent])
   def insertContent(
       self,
@@ -1082,17 +1095,6 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN6QPlace20removeContactDetailsERK7QString', contactType,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlace::swap(QPlace &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlace.swap' has no cute function yet. Qt's 'void "
-        "QPlace::swap(QPlace &other)': takes a type Python has no way to "
-        "hand over yet.")
 
 
 #  Qt's 'QList<QPlace>': the list of QPlace, which 'QList[QPlace]' gives. It

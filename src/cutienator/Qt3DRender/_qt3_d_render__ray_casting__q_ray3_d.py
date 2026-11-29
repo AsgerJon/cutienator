@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QMatrix4x4, QVector3D
 else:
@@ -47,10 +47,11 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::RayCasting::QRay3D that has a ritual and
-  that Python can call so far, 14 names in all: 'origin', 'setOrigin',
+  that Python can call so far, 15 names in all: 'origin', 'setOrigin',
   'direction', 'setDirection', 'distance', 'setDistance', 'contains',
-  'point', 'projectedDistance', 'project', 'transformed', '__eq__', '__ne__',
-  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+  'point', 'projectedDistance', 'project', 'transform', 'transformed',
+  '__eq__', '__ne__', 'isValid'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +59,6 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::RayCasting::QRay3D::~QRay3D()': the destructor: Python
     removes its C++ Qt3DRender::RayCasting::QRay3D by it, and has no other
     use for it.
-  - Qt's 'QRay3D &Qt3DRender::RayCasting::QRay3D::transform(const Matrix4x4
-    &matrix)': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -73,9 +72,6 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DRender::RayCasting::QRay3D back gives a copy the
     ritual made for Python, in a new cute Qt3DRender::RayCasting::QRay3D.
-  - Each name of Qt's Qt3DRender::RayCasting::QRay3D that has no cute
-    function yet, 'transform', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,13 +574,33 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def transform(*__, **_) -> Never:
+  @overload(QMatrix4x4)
+  def transform(self, matrix: QMatrix4x4) -> Optional[QRay3D]:
     """
-    Qt's 'QRay3D &Qt3DRender::RayCasting::QRay3D::transform(const Matrix4x4
-    &matrix)': gives a type Python has no way to take yet.
+    Calls Qt's 'QRay3D &Qt3DRender::RayCasting::QRay3D::transform(const
+    Matrix4x4 &matrix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qray3d.html#transform
+
+    Parameters
+    ----------
+
+    matrix : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Optional[QRay3D]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QRay3D.transform' has no cute function yet. "
-        "Qt's 'QRay3D &Qt3DRender::RayCasting::QRay3D::transform(const "
-        "Matrix4x4 &matrix)': gives a type Python has no way to take yet.")
+    #  QRay3D &Qt3DRender::RayCasting::QRay3D::transform(const Matrix4x4
+    #      &matrix)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender10RayCasting6QRay3D9transformERK10QMatrix4x4',
+        self._valueOf(matrix),
+    )
+    return QRay3D._cuteAt(address)

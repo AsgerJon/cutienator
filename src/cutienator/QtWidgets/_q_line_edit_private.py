@@ -67,9 +67,11 @@ class QLineEditPrivate(QWidgetPrivate):
   - Qt's 'QLineEditPrivate::~QLineEditPrivate()': the destructor: Python
     never removes a C++ QLineEditPrivate.
   - Qt's 'const SideWidgetEntryList &QLineEditPrivate::leftSideWidgetList()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
+    no cute class yet.
   - Qt's 'const SideWidgetEntryList &QLineEditPrivate::rightSideWidgetList()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
+    no cute class yet.
   - Qt's 'SideWidgetLocation QLineEditPrivate::findSideWidget(const QAction
     *a) const': gives a type Python has no way to take yet.
 
@@ -688,7 +690,7 @@ class QLineEditPrivate(QWidgetPrivate):
     self.uglySide.call('ritual_ZN16QLineEditPrivate19initMouseYThresholdEv')
 
   @overload(bool)
-  def updatePasswordEchoEditing(self, a0: bool) -> None:
+  def updatePasswordEchoEditing(self, editing: bool) -> None:
     """
     Calls Qt's 'void QLineEditPrivate::updatePasswordEchoEditing(bool a0)'.
 
@@ -698,12 +700,12 @@ class QLineEditPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    editing : bool
       Passed on as it is.
     """
     #  void QLineEditPrivate::updatePasswordEchoEditing(bool a0)
     self.uglySide.call(
-        'ritual_ZN16QLineEditPrivate25updatePasswordEchoEditingEb', a0,
+        'ritual_ZN16QLineEditPrivate25updatePasswordEchoEditingEb', editing,
     )
 
   def resetInputMethod(self) -> None:
@@ -727,7 +729,7 @@ class QLineEditPrivate(QWidgetPrivate):
     self.uglySide.call('ritual_ZN16QLineEditPrivate20handleWindowActivateEv')
 
   @overload(str)
-  def textEdited(self, a0: str) -> None:
+  def textEdited(self, text: str) -> None:
     """
     Calls Qt's 'void QLineEditPrivate::textEdited(const QString &a0)'.
 
@@ -736,16 +738,16 @@ class QLineEditPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QLineEditPrivate::textEdited(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QLineEditPrivate10textEditedERK7QString', a0,
+        'ritual_ZN16QLineEditPrivate10textEditedERK7QString', text,
     )
 
   @overload(int, int)
-  def cursorPositionChanged(self, a0: int, a1: int) -> None:
+  def cursorPositionChanged(self, from_: int, to: int) -> None:
     """
     Calls Qt's 'void QLineEditPrivate::cursorPositionChanged(int a0, int
     a1)'.
@@ -756,15 +758,15 @@ class QLineEditPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : int
+    from_ : int
       Passed on as it is.
 
-    a1 : int
+    to : int
       Passed on as it is.
     """
     #  void QLineEditPrivate::cursorPositionChanged(int a0, int a1)
     self.uglySide.call(
-        'ritual_ZN16QLineEditPrivate21cursorPositionChangedEii', a0, a1,
+        'ritual_ZN16QLineEditPrivate21cursorPositionChangedEii', from_, to,
     )
 
   def connectCompleter(self) -> None:
@@ -788,7 +790,7 @@ class QLineEditPrivate(QWidgetPrivate):
     self.uglySide.call('ritual_ZN16QLineEditPrivate19disconnectCompleterEv')
 
   @overload(str)
-  def completionHighlighted(self, a0: str) -> None:
+  def completionHighlighted(self, newText: str) -> None:
     """
     Calls Qt's 'void QLineEditPrivate::completionHighlighted(const QString
     &a0)'.
@@ -799,12 +801,13 @@ class QLineEditPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : str
+    newText : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QLineEditPrivate::completionHighlighted(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QLineEditPrivate21completionHighlightedERK7QString', a0,
+        'ritual_ZN16QLineEditPrivate21completionHighlightedERK7QString',
+        newText,
     )
 
   def drag(self) -> None:
@@ -949,13 +952,15 @@ class QLineEditPrivate(QWidgetPrivate):
   def leftSideWidgetList(*__, **_) -> Never:
     """
     Qt's 'const SideWidgetEntryList &QLineEditPrivate::leftSideWidgetList()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QLineEditPrivate.leftSideWidgetList' has no cute function yet. "
         "Qt's 'const SideWidgetEntryList "
-        "&QLineEditPrivate::leftSideWidgetList() const': gives a type "
-        "Python has no way to take yet.")
+        "&QLineEditPrivate::leftSideWidgetList() const': gives "
+        "'std::vector<QLineEditPrivate::SideWidgetEntry>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def removeAction(*__, **_) -> Never:
@@ -975,13 +980,15 @@ class QLineEditPrivate(QWidgetPrivate):
   def rightSideWidgetList(*__, **_) -> Never:
     """
     Qt's 'const SideWidgetEntryList &QLineEditPrivate::rightSideWidgetList()
-    const': gives a type Python has no way to take yet.
+    const': gives 'std::vector<QLineEditPrivate::SideWidgetEntry>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QLineEditPrivate.rightSideWidgetList' has no cute function yet. "
         "Qt's 'const SideWidgetEntryList "
-        "&QLineEditPrivate::rightSideWidgetList() const': gives a type "
-        "Python has no way to take yet.")
+        "&QLineEditPrivate::rightSideWidgetList() const': gives "
+        "'std::vector<QLineEditPrivate::SideWidgetEntry>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def selectionChanged(*__, **_) -> Never:

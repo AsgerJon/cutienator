@@ -12,6 +12,7 @@ QGles2SwapChainTimestamps binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QRhiGles2
 else:
@@ -46,16 +47,13 @@ class QGles2SwapChainTimestamps(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGles2SwapChainTimestamps that has a ritual and that
-  Python can call so far, 2 names in all: 'prepare', 'destroy'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 3 names in all: 'prepare', 'destroy',
+  'tryQueryTimestamps'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QGles2SwapChainTimestamps::tryQueryTimestamps(int pairIndex,
-    QRhiGles2 *rhiD, double *elapsedSec)': takes a number to change where it
-    is.
   - Qt's 'QGles2SwapChainTimestamps::~QGles2SwapChainTimestamps()': the
     destructor: Python removes its C++ QGles2SwapChainTimestamps by it, and
     has no other use for it.
@@ -72,9 +70,6 @@ class QGles2SwapChainTimestamps(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGles2SwapChainTimestamps back gives a copy the
     ritual made for Python, in a new cute QGles2SwapChainTimestamps.
-  - Each name of Qt's QGles2SwapChainTimestamps that has no cute function
-    yet, 'tryQueryTimestamps', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,16 +181,42 @@ class QGles2SwapChainTimestamps(CuteMixin, metaclass=MetaCute):
         self._addressOf(rhiD),
     )
 
-  @staticmethod
-  def tryQueryTimestamps(*__, **_) -> Never:
+  @overload(int, QRhiGles2)
+  @overload(int, NoneType)
+  def tryQueryTimestamps(
+      self,
+      pairIndex: int,
+      rhiD: Optional[QRhiGles2],
+  ) -> Tuple[bool, float]:
     """
-    Qt's 'bool QGles2SwapChainTimestamps::tryQueryTimestamps(int pairIndex,
-    QRhiGles2 *rhiD, double *elapsedSec)': takes a number to change where it
-    is.
+    Calls Qt's 'bool QGles2SwapChainTimestamps::tryQueryTimestamps(int
+    pairIndex, QRhiGles2 *rhiD, double *elapsedSec)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2swapchaintimestamps.html#tryQueryTimestamps
+
+    Parameters
+    ----------
+
+    pairIndex : int
+      Passed on as it is.
+
+    rhiD : Optional[QRhiGles2]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, float]
+      What Qt gave back. Then what Qt left in 'elapsedSec'.
     """
-    raise NotImplementedError(
-        "'QGles2SwapChainTimestamps.tryQueryTimestamps' has no cute "
-        "function yet. Qt's 'bool "
-        "QGles2SwapChainTimestamps::tryQueryTimestamps(int pairIndex, "
-        "QRhiGles2 *rhiD, double *elapsedSec)': takes a number to change "
-        "where it is.")
+    #  bool QGles2SwapChainTimestamps::tryQueryTimestamps(int pairIndex,
+    #      QRhiGles2 *rhiD, double *elapsedSec)
+    elapsedSec = ctypes.c_double()
+    given = self.uglySide.call(
+        'ritual_ZN25QGles2SwapChainTimestamps18tryQueryTimestampsEiP9QRhiGl'
+        'es2Pd',
+        pairIndex, self._addressOf(rhiD), ctypes.addressof(elapsedSec),
+    )
+    return given, elapsedSec.value

@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractPrintDialogPrivate = WAIT['QAbstractPrintDialogPrivate']
   QPrinter = WAIT['QPrinter']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,7 +50,7 @@ class QAbstractPrintDialog(QDialog):
   Python can call so far, 13 names in all: 'd_func', 'metaObject', 'tr',
   'setOptionTabs', 'setPrintRange', 'printRange', 'setMinMax', 'minPage',
   'maxPage', 'setFromTo', 'fromPage', 'toPage', 'printer'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +64,6 @@ class QAbstractPrintDialog(QDialog):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractPrintDialog::~QAbstractPrintDialog()': the destructor:
     Python never removes a C++ QAbstractPrintDialog.
-  - Qt's
-    'QAbstractPrintDialog::QAbstractPrintDialog(QAbstractPrintDialogPrivate
-    &ptr, QPrinter *printer, QWidget *parent)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -427,6 +424,51 @@ class QAbstractPrintDialog(QDialog):
     self._noteCreation(QAbstractPrintDialog, lambda: Rituals.call(
         'ritual_ZN20QAbstractPrintDialogC1EP8QPrinterP7QWidget',
         self._addressOf(printer), self._addressOf(parent),
+    ))
+
+  @overload(QAbstractPrintDialogPrivate, QPrinter)
+  @overload(QAbstractPrintDialogPrivate, NoneType)
+  @overload(QAbstractPrintDialogPrivate, QPrinter, QWidget)
+  @overload(QAbstractPrintDialogPrivate, QPrinter, NoneType)
+  @overload(QAbstractPrintDialogPrivate, NoneType, QWidget)
+  @overload(QAbstractPrintDialogPrivate, NoneType, NoneType)
+  def __init__(
+      self,
+      ptr: QAbstractPrintDialogPrivate,
+      printer: Optional[QPrinter],
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractPrintDialog::QAbstractPrintDialog(QAbstractPrintDialogPrivate
+    &ptr, QPrinter *printer, QWidget *parent)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractprintdialog.html#QAbstractPrintDialog
+
+    Parameters
+    ----------
+
+    ptr : QAbstractPrintDialogPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    printer : Optional[QPrinter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractPrintDialog::QAbstractPrintDialog(QAbstractPrintDialogPrivate
+    #      &ptr, QPrinter *printer, QWidget *parent)
+    self._noteCreation(QAbstractPrintDialog, lambda: Rituals.call(
+        'ritual_ZN20QAbstractPrintDialogC1ER27QAbstractPrintDialogPrivateP8'
+        'QPrinterP7QWidget',
+        self._addressOf(ptr), self._addressOf(printer),
+        self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

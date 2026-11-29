@@ -19,14 +19,16 @@ from . import Qt, QHash, QList, QMap, QObject, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractItemModelPrivate, QByteArray, QCollator, QMetaObject
-  from . import QMimeData, QModelIndex, QModelRoleDataSpan
+  from . import QAbstractItemModelPrivate, QByteArray, QCollator, QDataStream
+  from . import QMetaObject, QMimeData, QModelIndex, QModelRoleDataSpan
   from . import QPersistentModelIndex, QSize, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractItemModelPrivate = WAIT['QAbstractItemModelPrivate']
   QCollator = WAIT['QCollator']
+  QDataStream = WAIT['QDataStream']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
@@ -50,7 +52,7 @@ class QAbstractItemModel(QObject):
   -----------
 
   Every function of Qt's QAbstractItemModel that has a ritual and that Python
-  can call so far, 85 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
+  can call so far, 87 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
   'parent', 'sibling', 'rowCount', 'columnCount', 'hasChildren', 'data',
   'setData', 'headerData', 'setHeaderData', 'itemData', 'setItemData',
   'clearItemData', 'mimeTypes', 'mimeData', 'canDropMimeData',
@@ -65,13 +67,14 @@ class QAbstractItemModel(QObject):
   'columnsAboutToBeRemoved', 'columnsRemoved', 'modelAboutToBeReset',
   'modelReset', 'rowsAboutToBeMoved', 'rowsMoved', 'columnsAboutToBeMoved',
   'columnsMoved', 'submit', 'revert', 'resetInternalData', 'createIndex',
-  'beginInsertRows', 'endInsertRows', 'beginRemoveRows', 'endRemoveRows',
-  'beginMoveRows', 'endMoveRows', 'beginInsertColumns', 'endInsertColumns',
-  'beginRemoveColumns', 'endRemoveColumns', 'beginMoveColumns',
-  'endMoveColumns', 'beginResetModel', 'endResetModel',
-  'changePersistentIndex', 'changePersistentIndexList',
-  'persistentIndexList', 'compareData', 'd_func', 'compareDataImpl'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'encodeData', 'decodeData', 'beginInsertRows', 'endInsertRows',
+  'beginRemoveRows', 'endRemoveRows', 'beginMoveRows', 'endMoveRows',
+  'beginInsertColumns', 'endInsertColumns', 'beginRemoveColumns',
+  'endRemoveColumns', 'beginMoveColumns', 'endMoveColumns',
+  'beginResetModel', 'endResetModel', 'changePersistentIndex',
+  'changePersistentIndexList', 'persistentIndexList', 'compareData',
+  'd_func', 'compareDataImpl'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,18 +86,10 @@ class QAbstractItemModel(QObject):
   - Qt's 'QAbstractItemModel::~QAbstractItemModel()': the destructor: Python
     never removes a C++ QAbstractItemModel.
   - Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
+    const QModelIndex &bottomRight, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
   - Qt's 'QModelIndex QAbstractItemModel::createIndex(int row, int column,
     const void *data) const': names 'void', which has no cute class yet.
-  - Qt's 'void QAbstractItemModel::encodeData(const QModelIndexList &indexes,
-    QDataStream &stream) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'bool QAbstractItemModel::decodeData(int row, int column, const
-    QModelIndex &parent, QDataStream &stream)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractItemModelPrivate *QAbstractItemModel::d_func()
     const': takes in Python what 'QAbstractItemModelPrivate
     *QAbstractItemModel::d_func()' takes.
@@ -119,8 +114,8 @@ class QAbstractItemModel(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractItemModel that has no cute function yet,
-    'dataChanged', 'decodeData', 'encodeData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'dataChanged', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractItemModel, each a class in here as
@@ -334,6 +329,12 @@ class QAbstractItemModel(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemModel'
+
+  #  What C++ makes a QAbstractItemModel of, unasked, where a
+  #  QAbstractItemModel is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractItemModel is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractItemModelPrivate',)
 
   #  A C++ QAbstractItemModel Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -1570,6 +1571,41 @@ class QAbstractItemModel(QObject):
     self._noteCreation(QAbstractItemModel, lambda: Rituals.call(
         'ritual_ZN18QAbstractItemModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractItemModelPrivate)
+  @overload(QAbstractItemModelPrivate, QObject)
+  @overload(QAbstractItemModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractItemModelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#QAbstractItemModel
+
+    Parameters
+    ----------
+
+    dd : QAbstractItemModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractItemModel::QAbstractItemModel(QAbstractItemModelPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QAbstractItemModel, lambda: Rituals.call(
+        'ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObj'
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2859,6 +2895,77 @@ class QAbstractItemModel(QObject):
       ritual = 'ritual_own_ZN18QAbstractItemModel17resetInternalDataEv'
     self.uglySide.call(ritual)
 
+  @overload(QList[QModelIndex], QDataStream)
+  def encodeData(
+      self,
+      indexes: QList[QModelIndex],
+      stream: QDataStream,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractItemModel::encodeData(const QModelIndexList
+    &indexes, QDataStream &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#encodeData
+
+    Parameters
+    ----------
+
+    indexes : QList[QModelIndex]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAbstractItemModel::encodeData(const QModelIndexList &indexes,
+    #      QDataStream &stream) const
+    self.uglySide.call(
+        'ritual_ZNK18QAbstractItemModel10encodeDataERK5QListI11QModelIndexE'
+        'R11QDataStream',
+        self._valueOf(indexes), self._addressOf(stream),
+    )
+
+  @overload(int, int, QModelIndex, QDataStream)
+  def decodeData(
+      self,
+      row: int,
+      column: int,
+      parent: QModelIndex,
+      stream: QDataStream,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAbstractItemModel::decodeData(int row, int column,
+    const QModelIndex &parent, QDataStream &stream)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#decodeData
+
+    Parameters
+    ----------
+
+    row : int
+      Passed on as it is.
+
+    column : int
+      Passed on as it is.
+
+    parent : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QAbstractItemModel::decodeData(int row, int column, const
+    #      QModelIndex &parent, QDataStream &stream)
+    return self.uglySide.call(
+        'ritual_ZN18QAbstractItemModel10decodeDataEiiRK11QModelIndexR11QDat'
+        'aStream',
+        row, column, self._valueOf(parent), self._addressOf(stream),
+    )
+
   @overload(QModelIndex, int, int)
   def beginInsertRows(
       self,
@@ -3258,40 +3365,14 @@ class QAbstractItemModel(QObject):
   def dataChanged(*__, **_) -> Never:
     """
     Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': takes a type
-    Python has no way to hand over yet.
+    const QModelIndex &bottomRight, const QList<int> &roles)': names
+    'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QAbstractItemModel.dataChanged' has no cute function yet. Qt's "
         "'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft, "
-        "const QModelIndex &bottomRight, const QList<int> &roles)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def decodeData(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractItemModel::decodeData(int row, int column, const
-    QModelIndex &parent, QDataStream &stream)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModel.decodeData' has no cute function yet. Qt's "
-        "'bool QAbstractItemModel::decodeData(int row, int column, const "
-        "QModelIndex &parent, QDataStream &stream)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def encodeData(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractItemModel::encodeData(const QModelIndexList &indexes,
-    QDataStream &stream) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModel.encodeData' has no cute function yet. Qt's "
-        "'void QAbstractItemModel::encodeData(const QModelIndexList "
-        "&indexes, QDataStream &stream) const': takes a type Python has no "
-        "way to hand over yet.")
+        "const QModelIndex &bottomRight, const QList<int> &roles)': names "
+        "'QList<int>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QAbstractItemModel *>': the list of QAbstractItemModel, which

@@ -9,13 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QTemporaryDir(CuteMixin, metaclass=MetaCute):
@@ -27,9 +25,9 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTemporaryDir that has a ritual and that Python can
-  call so far, 7 names in all: 'isValid', 'errorString', 'autoRemove',
-  'setAutoRemove', 'remove', 'path', 'filePath'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  call so far, 8 names in all: 'swap', 'isValid', 'errorString',
+  'autoRemove', 'setAutoRemove', 'remove', 'path', 'filePath'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,8 +38,6 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTemporaryDir::~QTemporaryDir()': the destructor: Python never
     removes a C++ QTemporaryDir.
-  - Qt's 'void QTemporaryDir::swap(QTemporaryDir &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -59,9 +55,6 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTemporaryDir.
-  - Each name of Qt's QTemporaryDir that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +238,25 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QTemporaryDir) -> None:
+    """
+    Calls Qt's 'void QTemporaryDir::swap(QTemporaryDir &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtemporarydir.html#swap
+
+    Parameters
+    ----------
+
+    other : QTemporaryDir
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTemporaryDir::swap(QTemporaryDir &other)
+    self.uglySide.call(
+        'ritual_ZN13QTemporaryDir4swapERS_', self._addressOf(other),
+    )
+
   def remove(self) -> bool:
     """
     Calls Qt's 'bool QTemporaryDir::remove()'.
@@ -253,14 +265,3 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QTemporaryDir::remove()
     return self.uglySide.call('ritual_ZN13QTemporaryDir6removeEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTemporaryDir::swap(QTemporaryDir &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTemporaryDir.swap' has no cute function yet. Qt's 'void "
-        "QTemporaryDir::swap(QTemporaryDir &other)': takes a type Python "
-        "has no way to hand over yet.")

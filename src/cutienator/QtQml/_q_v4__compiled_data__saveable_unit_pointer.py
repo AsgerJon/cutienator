@@ -56,7 +56,8 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
     the destructor: Python never removes a C++
     QV4::CompiledData::SaveableUnitPointer.
   - Qt's 'quint32_le &QV4::CompiledData::SaveableUnitPointer::mutableFlags()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -244,13 +245,15 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
   def mutableFlags(*__, **_) -> Never:
     """
     Qt's 'quint32_le &QV4::CompiledData::SaveableUnitPointer::mutableFlags()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.CompiledData.SaveableUnitPointer.mutableFlags' has no cute "
         "function yet. Qt's 'quint32_le "
         "&QV4::CompiledData::SaveableUnitPointer::mutableFlags() const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QSpecialInteger<QLittleEndianStorageType<unsigned int>>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def saveToDisk(*__, **_) -> Never:

@@ -61,11 +61,11 @@ class QRemoteObjectSourceIo(QObject):
   - Qt's 'QRemoteObjectSourceIo::~QRemoteObjectSourceIo()': the destructor:
     Python never removes a C++ QRemoteObjectSourceIo.
   - Qt's 'void QRemoteObjectSourceIo::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
   - Qt's 'void QRemoteObjectSourceIo::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -394,27 +394,27 @@ class QRemoteObjectSourceIo(QObject):
   def remoteObjectAdded(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectSourceIo::remoteObjectAdded(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectSourceIo.remoteObjectAdded' has no cute function "
         "yet. Qt's 'void QRemoteObjectSourceIo::remoteObjectAdded(const "
-        "QRemoteObjectSourceLocation &a0)': takes a type Python has no way "
-        "to hand over yet.")
+        "QRemoteObjectSourceLocation &a0)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def remoteObjectRemoved(*__, **_) -> Never:
     """
     Qt's 'void QRemoteObjectSourceIo::remoteObjectRemoved(const
-    QRemoteObjectSourceLocation &a0)': takes a type Python has no way to hand
-    over yet.
+    QRemoteObjectSourceLocation &a0)': names 'QRemoteObjectSourceLocation',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QRemoteObjectSourceIo.remoteObjectRemoved' has no cute function "
         "yet. Qt's 'void QRemoteObjectSourceIo::remoteObjectRemoved(const "
-        "QRemoteObjectSourceLocation &a0)': takes a type Python has no way "
-        "to hand over yet.")
+        "QRemoteObjectSourceLocation &a0)': names "
+        "'QRemoteObjectSourceLocation', which has no cute class yet.")
 
   @staticmethod
   def setSocketOptions(*__, **_) -> Never:

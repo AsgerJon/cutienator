@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -44,13 +45,11 @@ class QShortcutEvent(QEvent):
 
   Every function of Qt's QShortcutEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'key', 'shortcutId', 'isAmbiguous'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QShortcutEvent &QShortcutEvent::operator=(const QShortcutEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QShortcutEvent::~QShortcutEvent()': the destructor: Python never
@@ -85,6 +84,12 @@ class QShortcutEvent(QEvent):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QShortcutEvent'
+
+  #  What C++ makes a QShortcutEvent of, unasked, where a QShortcutEvent is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QShortcutEvent is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QKeySequence',)
 
   #  A C++ QShortcutEvent Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -173,6 +178,26 @@ class QShortcutEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QShortcutEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QShortcutEvent::QShortcutEvent(const
+    QShortcutEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcutevent.html#QShortcutEvent
+
+    Parameters
+    ----------
+
+    a0 : QShortcutEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)
+    self._noteCreation(QShortcutEvent, lambda: Rituals.call(
+        'ritual_ZN14QShortcutEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(QKeySequence, int)
   @overload(QKeySequence, int, bool)

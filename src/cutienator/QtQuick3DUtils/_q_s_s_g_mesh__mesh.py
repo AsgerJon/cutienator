@@ -67,8 +67,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   - Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
     &vbufEntries, const QByteArray &indexBufferData, ComponentType
     indexComponentType, const QVector<AssetMeshSubset> &subsets, quint32
-    numTargets, quint32 numTargetComps)': takes a type Python has no way to
-    hand over yet.
+    numTargets, quint32 numTargetComps)': names
+    'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet.
   - Qt's 'DrawMode QSSGMesh::Mesh::drawMode() const': gives the enum
     'QSSGRenderDrawMode', whose class cannot be named here.
   - Qt's 'Winding QSSGMesh::Mesh::winding() const': gives the enum
@@ -1124,16 +1124,17 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
     &vbufEntries, const QByteArray &indexBufferData, ComponentType
     indexComponentType, const QVector<AssetMeshSubset> &subsets, quint32
-    numTargets, quint32 numTargetComps)': takes a type Python has no way to
-    hand over yet.
+    numTargets, quint32 numTargetComps)': names
+    'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGMesh.Mesh.fromAssetData' has no cute function yet. Qt's 'Mesh "
         "QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry> "
         "&vbufEntries, const QByteArray &indexBufferData, ComponentType "
         "indexComponentType, const QVector<AssetMeshSubset> &subsets, "
-        "quint32 numTargets, quint32 numTargetComps)': takes a type Python "
-        "has no way to hand over yet.")
+        "quint32 numTargets, quint32 numTargetComps)': names "
+        "'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet."
+    )
 
   @staticmethod
   def loadAll(*__, **_) -> Never:

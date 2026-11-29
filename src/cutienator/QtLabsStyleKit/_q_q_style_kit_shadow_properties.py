@@ -152,6 +152,13 @@ class QQStyleKitShadowProperties(QQStyleKitPropertyGroup):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQStyleKitShadowProperties'
 
+  #  What C++ makes a QQStyleKitShadowProperties of, unasked, where a
+  #  QQStyleKitShadowProperties is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQStyleKitShadowProperties is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQSK.PropertyGroup',)
+
   #  A C++ QQStyleKitShadowProperties Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

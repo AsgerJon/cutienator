@@ -77,11 +77,11 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   - Qt's 'QQmlDelegateModelPrivate::~QQmlDelegateModelPrivate()': the
     destructor: Python never removes a C++ QQmlDelegateModelPrivate.
   - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
-    QList<Compositor::Insert> &inserts)': takes a type Python has no way to
-    hand over yet.
+    QList<Compositor::Insert> &inserts)': names 'QList<Compositor::Insert>',
+    which has no cute class yet.
   - Qt's 'void QQmlDelegateModelPrivate::itemsChanged(const
-    QList<Compositor::Change> &changes)': takes a type Python has no way to
-    hand over yet.
+    QList<Compositor::Change> &changes)': names 'QList<Compositor::Change>',
+    which has no cute class yet.
   - Qt's 'void QQmlDelegateModelPrivate::group_append(
     QQmlListProperty<QQmlDelegateModelGroup> *property,
     QQmlDelegateModelGroup *group)': names
@@ -835,21 +835,21 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
   def itemsChanged(*__, **_) -> Never:
     """
     Qt's 'void QQmlDelegateModelPrivate::itemsChanged(const
-    QList<Compositor::Change> &changes)': takes a type Python has no way to
-    hand over yet.
+    QList<Compositor::Change> &changes)': names 'QList<Compositor::Change>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelPrivate.itemsChanged' has no cute function yet. "
         "Qt's 'void QQmlDelegateModelPrivate::itemsChanged(const "
-        "QList<Compositor::Change> &changes)': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<Compositor::Change> &changes)': names "
+        "'QList<Compositor::Change>', which has no cute class yet.")
 
   @staticmethod
   def itemsInserted(*__, **_) -> Never:
     """
     - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
-      QList<Compositor::Insert> &inserts)': takes a type Python has no way to
-      hand over yet.
+      QList<Compositor::Insert> &inserts)': names
+      'QList<Compositor::Insert>', which has no cute class yet.
     - Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const
       QList<Compositor::Insert> &inserts,
       QVarLengthArray<QList<QQmlChangeSet::Change>,
@@ -861,9 +861,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     raise NotImplementedError(
         "'QQmlDelegateModelPrivate.itemsInserted' has no cute function yet. "
         "Qt's 'void QQmlDelegateModelPrivate::itemsInserted(const "
-        "QList<Compositor::Insert> &inserts)': takes a type Python has no "
-        "way to hand over yet. Qt's 'void "
-        "QQmlDelegateModelPrivate::itemsInserted(const "
+        "QList<Compositor::Insert> &inserts)': names "
+        "'QList<Compositor::Insert>', which has no cute class yet. Qt's "
+        "'void QQmlDelegateModelPrivate::itemsInserted(const "
         "QList<Compositor::Insert> &inserts, "
         "QVarLengthArray<QList<QQmlChangeSet::Change>, "
         "Compositor::MaximumGroupCount> *translatedInserts, QHash<int, "

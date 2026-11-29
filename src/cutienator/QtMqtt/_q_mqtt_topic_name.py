@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,9 +38,9 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMqttTopicName that has a ritual and that Python can
-  call so far, 8 names in all: 'name', 'setName', 'isValid', 'levelCount',
-  'levels', '__eq__', '__ne__', '__lt__'. It can be made from Python, in 3
-  ways; see '__init__'.
+  call so far, 9 names in all: 'swap', 'name', 'setName', 'isValid',
+  'levelCount', 'levels', '__eq__', '__ne__', '__lt__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +51,6 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     &name)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QMqttTopicName &QMqttTopicName::operator=(QMqttTopicName &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QMqttTopicName::swap(QMqttTopicName &other)': takes a type
-    Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -68,9 +64,6 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMqttTopicName back gives a copy the ritual made for
     Python, in a new cute QMqttTopicName.
-  - Each name of Qt's QMqttTopicName that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,6 +77,12 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMqttTopicName'
+
+  #  What C++ makes a QMqttTopicName of, unasked, where a QMqttTopicName is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QMqttTopicName is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str', 'QLatin1String',)
 
   #  Qt's '~QMqttTopicName()'. Naming it makes this a value class: Python
   #  owns every C++ QMqttTopicName behind a cute one, and removes it by this
@@ -354,13 +353,21 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QMqttTopicName) -> None:
     """
-    Qt's 'void QMqttTopicName::swap(QMqttTopicName &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QMqttTopicName::swap(QMqttTopicName &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmqtttopicname.html#swap
+
+    Parameters
+    ----------
+
+    other : QMqttTopicName
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QMqttTopicName.swap' has no cute function yet. Qt's 'void "
-        "QMqttTopicName::swap(QMqttTopicName &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QMqttTopicName::swap(QMqttTopicName &other)
+    self.uglySide.call(
+        'ritual_ZN14QMqttTopicName4swapERS_', self._addressOf(other),
+    )

@@ -335,7 +335,7 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
 
   @overload(QQuick3DObject)
   @overload(NoneType)
-  def itemDestroyed(self, a0: Optional[QQuick3DObject]) -> None:
+  def itemDestroyed(self, item: Optional[QQuick3DObject]) -> None:
     """
     Calls Qt's 'void
     QQuick3DObjectChangeListener::itemDestroyed(QQuick3DObject *a0)'.
@@ -346,7 +346,7 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DObject]
+    item : Optional[QQuick3DObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -358,7 +358,7 @@ class QQuick3DObjectChangeListener(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN28QQuick3DObjectChangeListener13itemDestroyedEP14QQ'
           'uick3DObject')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(item))
 
   @overload(QQuick3DObject, QQuick3DObject)
   @overload(QQuick3DObject, NoneType)

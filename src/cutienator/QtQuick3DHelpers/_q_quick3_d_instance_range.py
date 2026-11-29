@@ -389,7 +389,7 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def updateSpatialNode(
       self,
-      a0: Optional[QSSGRenderGraphObject],
+      node: Optional[QSSGRenderGraphObject],
   ) -> Optional[QSSGRenderGraphObject]:
     """
     Calls Qt's 'QSSGRenderGraphObject
@@ -401,7 +401,7 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSSGRenderGraphObject]
+    node : Optional[QSSGRenderGraphObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -422,6 +422,6 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN21QQuick3DInstanceRange17updateSpatialNodeEP21QSSGR'
           'enderGraphObject')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(node))
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QSSGRenderGraphObject._cuteAt(address)

@@ -175,7 +175,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, QVariant)
-  def setProperty(self, i: int, a1: QVariant) -> None:
+  def setProperty(self, i: int, prop: QVariant) -> None:
     """
     Calls Qt's 'void QConnectedReplicaImplementation::setProperty(int i,
     const QVariant &a1)'.
@@ -189,7 +189,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
     i : int
       Passed on as it is.
 
-    a1 : QVariant
+    prop : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
@@ -198,7 +198,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
     self.uglySide.call(
         'ritual_ZN31QConnectedReplicaImplementation11setPropertyEiRK8QVaria'
         'nt',
-        i, self._valueOf(a1),
+        i, self._valueOf(prop),
     )
 
   def setDisconnected(self) -> None:
@@ -314,7 +314,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
 
   @overload(QRemoteObjectReplica)
   @overload(NoneType)
-  def configurePrivate(self, a0: Optional[QRemoteObjectReplica]) -> None:
+  def configurePrivate(self, rep: Optional[QRemoteObjectReplica]) -> None:
     """
     Calls Qt's 'void
     QConnectedReplicaImplementation::configurePrivate(QRemoteObjectReplica
@@ -326,7 +326,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
     Parameters
     ----------
 
-    a0 : Optional[QRemoteObjectReplica]
+    rep : Optional[QRemoteObjectReplica]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -335,7 +335,7 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
     self.uglySide.call(
         'ritual_ZN31QConnectedReplicaImplementation16configurePrivateEP20QR'
         'emoteObjectReplica',
-        self._addressOf(a0),
+        self._addressOf(rep),
     )
 
   @staticmethod

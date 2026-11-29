@@ -65,16 +65,19 @@ class QGrpcCommonOptions(QSharedData):
     QGrpcCommonOptions::setDeadlineTimeout(std::chrono::milliseconds t)':
     takes a type Python has no way to hand over yet.
   - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcCommonOptions::metadata()
-    const': gives a type Python has no way to take yet.
+    const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
+    yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
-    QByteArray> &md)': takes a type Python has no way to hand over yet.
+    QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which has no
+    cute class yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(QHash<QByteArray, QByteArray>
     &&md)': takes a type Python has no way to hand over yet.
   - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a
-    type Python has no way to take yet.
+    &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray,
-    QByteArray> &md)': takes a type Python has no way to hand over yet.
+    QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', which has
+    no cute class yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray,
     QByteArray> &&md)': takes a type Python has no way to hand over yet.
   - Qt's 'void QGrpcCommonOptions::addMetadata(QByteArray &&key, QByteArray
@@ -345,19 +348,21 @@ class QGrpcCommonOptions(QSharedData):
   def metadata(*__, **_) -> Never:
     """
     - Qt's 'const QHash<QByteArray, QByteArray>
-      &QGrpcCommonOptions::metadata() const': gives a type Python has no way
-      to take yet.
+      &QGrpcCommonOptions::metadata() const': gives 'QHash<QByteArray,
+      QByteArray>', which has no cute class yet.
     - Qt's 'const QMultiHash<QByteArray, QByteArray>
-      &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives a
-      type Python has no way to take yet.
+      &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
+      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGrpcCommonOptions.metadata' has no cute function yet. Qt's "
         "'const QHash<QByteArray, QByteArray> "
-        "&QGrpcCommonOptions::metadata() const': gives a type Python has no "
-        "way to take yet. Qt's 'const QMultiHash<QByteArray, QByteArray> "
+        "&QGrpcCommonOptions::metadata() const': gives 'QHash<QByteArray, "
+        "QByteArray>', which has no cute class yet. Qt's 'const "
+        "QMultiHash<QByteArray, QByteArray> "
         "&QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': "
-        "gives a type Python has no way to take yet.")
+        "gives 'QMultiHash<QByteArray, QByteArray>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def requestCompression(*__, **_) -> Never:
@@ -389,22 +394,25 @@ class QGrpcCommonOptions(QSharedData):
   def setMetadata(*__, **_) -> Never:
     """
     - Qt's 'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
-      QByteArray> &md)': takes a type Python has no way to hand over yet.
+      QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which has no
+      cute class yet.
     - Qt's 'void QGrpcCommonOptions::setMetadata(QHash<QByteArray,
       QByteArray> &&md)': takes a type Python has no way to hand over yet.
     - Qt's 'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray,
-      QByteArray> &md)': takes a type Python has no way to hand over yet.
+      QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', which
+      has no cute class yet.
     - Qt's 'void QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray,
       QByteArray> &&md)': takes a type Python has no way to hand over yet.
     """
     raise NotImplementedError(
         "'QGrpcCommonOptions.setMetadata' has no cute function yet. Qt's "
         "'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray, "
-        "QByteArray> &md)': takes a type Python has no way to hand over "
-        "yet. Qt's 'void QGrpcCommonOptions::setMetadata(QHash<QByteArray, "
-        "QByteArray> &&md)': takes a type Python has no way to hand over "
-        "yet. Qt's 'void QGrpcCommonOptions::setMetadata(const "
-        "QMultiHash<QByteArray, QByteArray> &md)': takes a type Python has "
-        "no way to hand over yet. Qt's 'void "
+        "QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which "
+        "has no cute class yet. Qt's 'void "
+        "QGrpcCommonOptions::setMetadata(QHash<QByteArray, QByteArray> "
+        "&&md)': takes a type Python has no way to hand over yet. Qt's "
+        "'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray, "
+        "QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', "
+        "which has no cute class yet. Qt's 'void "
         "QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray, QByteArray> "
         "&&md)': takes a type Python has no way to hand over yet.")

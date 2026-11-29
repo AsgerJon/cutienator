@@ -52,11 +52,11 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
   - Qt's 'int QPlatformMessageDialogHelper::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'const QSharedPointer<QMessageDialogOptions>
-    &QPlatformMessageDialogHelper::options() const': gives a type Python has
-    no way to take yet.
+    &QPlatformMessageDialogHelper::options() const': gives
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
   - Qt's 'void QPlatformMessageDialogHelper::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QMessageDialogOptions> &options)': names
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -270,24 +270,26 @@ class QPlatformMessageDialogHelper(QPlatformDialogHelper):
   def options(*__, **_) -> Never:
     """
     Qt's 'const QSharedPointer<QMessageDialogOptions>
-    &QPlatformMessageDialogHelper::options() const': gives a type Python has
-    no way to take yet.
+    &QPlatformMessageDialogHelper::options() const': gives
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformMessageDialogHelper.options' has no cute function yet. "
         "Qt's 'const QSharedPointer<QMessageDialogOptions> "
-        "&QPlatformMessageDialogHelper::options() const': gives a type "
-        "Python has no way to take yet.")
+        "&QPlatformMessageDialogHelper::options() const': gives "
+        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setOptions(*__, **_) -> Never:
     """
     Qt's 'void QPlatformMessageDialogHelper::setOptions(const
-    QSharedPointer<QMessageDialogOptions> &options)': takes a type Python has
-    no way to hand over yet.
+    QSharedPointer<QMessageDialogOptions> &options)': names
+    'QSharedPointer<QMessageDialogOptions>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformMessageDialogHelper.setOptions' has no cute function "
         "yet. Qt's 'void QPlatformMessageDialogHelper::setOptions(const "
-        "QSharedPointer<QMessageDialogOptions> &options)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSharedPointer<QMessageDialogOptions> &options)': names "
+        "'QSharedPointer<QMessageDialogOptions>', which has no cute class "
+        "yet.")

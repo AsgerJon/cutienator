@@ -15,9 +15,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QXmlString(CuteMixin, metaclass=MetaCute):
   """
@@ -32,7 +29,7 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QXmlString that has a ritual and that
-  Python can call so far, 4 names in all: 'size', 'isNull', '__eq__',
+  Python can call so far, 5 names in all: 'swap', 'size', 'isNull', '__eq__',
   '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -44,8 +41,6 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QXmlString &QtPrivate::QXmlString::operator=(QString &&s)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QtPrivate::QXmlString::swap(QXmlString &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QStringView QtPrivate::QXmlString::operator QStringView() const':
     an operator Python has no name for.
   - Qt's 'QtPrivate::QXmlString::~QXmlString()': the destructor: Python
@@ -63,9 +58,6 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtPrivate::QXmlString back gives a copy the ritual
     made for Python, in a new cute QtPrivate::QXmlString.
-  - Each name of Qt's QtPrivate::QXmlString that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -79,6 +71,12 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtPrivate::QXmlString'
+
+  #  What C++ makes a QtPrivate::QXmlString of, unasked, where a
+  #  QtPrivate::QXmlString is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QtPrivate::QXmlString is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QtPrivate::QXmlString()'. Naming it makes this a value class:
   #  Python owns every C++ QtPrivate::QXmlString behind a cute one, and
@@ -247,13 +245,21 @@ class QXmlString(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QXmlString) -> None:
     """
-    Qt's 'void QtPrivate::QXmlString::swap(QXmlString &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QtPrivate::QXmlString::swap(QXmlString &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-qxmlstring.html#swap
+
+    Parameters
+    ----------
+
+    other : QXmlString
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QtPrivate.QXmlString.swap' has no cute function yet. Qt's 'void "
-        "QtPrivate::QXmlString::swap(QXmlString &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QtPrivate::QXmlString::swap(QXmlString &other)
+    self.uglySide.call(
+        'ritual_ZN9QtPrivate10QXmlString4swapERS0_', self._addressOf(other),
+    )

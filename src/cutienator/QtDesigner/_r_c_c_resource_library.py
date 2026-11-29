@@ -212,6 +212,12 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'RCCResourceLibrary'
 
+  #  What C++ makes a RCCResourceLibrary of, unasked, where a
+  #  RCCResourceLibrary is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  RCCResourceLibrary is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -840,7 +846,7 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QByteArray)
-  def writeByteArray(self, a0: QByteArray) -> None:
+  def writeByteArray(self, other: QByteArray) -> None:
     """
     Calls Qt's 'void RCCResourceLibrary::writeByteArray(const QByteArray
     &a0)'.
@@ -851,19 +857,19 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QByteArray
+    other : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
     #  void RCCResourceLibrary::writeByteArray(const QByteArray &a0)
     self.uglySide.call(
         'ritual_ZN18RCCResourceLibrary14writeByteArrayERK10QByteArray',
-        self._valueOf(a0),
+        self._valueOf(other),
     )
 
   @overload(str, int)
   @overload(NoneType, int)
-  def write(self, a0: Optional[str], len: int) -> None:
+  def write(self, str: Optional[str], len: int) -> None:
     """
     Calls Qt's 'void RCCResourceLibrary::write(const char *a0, int len)'.
 
@@ -872,7 +878,7 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[str]
+    str : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
     len : int
@@ -880,7 +886,7 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  void RCCResourceLibrary::write(const char *a0, int len)
     self.uglySide.call(
-        'ritual_ZN18RCCResourceLibrary5writeEPKci', self._bytesOf(a0), len,
+        'ritual_ZN18RCCResourceLibrary5writeEPKci', self._bytesOf(str), len,
     )
 
   @overload(str)

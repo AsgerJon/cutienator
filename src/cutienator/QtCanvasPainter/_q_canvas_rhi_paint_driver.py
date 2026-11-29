@@ -21,10 +21,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QSize
   from ..QtGui import QColor, QMatrix4x4, QRhiCommandBuffer, QRhiRenderTarget
+  from . import QCanvasOffscreenCanvas
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
   QColor = WAIT['QColor']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
@@ -54,9 +56,6 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCanvasRhiPaintDriver::~QCanvasRhiPaintDriver()': the destructor:
     Python never removes a C++ QCanvasRhiPaintDriver.
-  - Qt's 'void QCanvasRhiPaintDriver::beginPaint(QCanvasOffscreenCanvas
-    &canvas, QRhiCommandBuffer *cb, BeginPaintFlags flags)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'void QCanvasRhiPaintDriver::grabCanvasImpl(const
     QCanvasOffscreenCanvas &canvas, const QObject *context,
     QtPrivate::QSlotObjectBase *slotObj)': names
@@ -333,6 +332,46 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
         '16QRhiRenderTargetRK10QMatrix4x46QFlagsINS_14BeginPaintFlagEE',
         self._addressOf(cb), self._addressOf(rt), self._valueOf(matrix),
         flags.value,
+    )
+
+  @overload(QCanvasOffscreenCanvas, QRhiCommandBuffer)
+  @overload(QCanvasOffscreenCanvas, NoneType)
+  @overload(QCanvasOffscreenCanvas, QRhiCommandBuffer, BeginPaintFlags)
+  @overload(QCanvasOffscreenCanvas, NoneType, BeginPaintFlags)
+  def beginPaint(
+      self,
+      canvas: QCanvasOffscreenCanvas,
+      cb: Optional[QRhiCommandBuffer],
+      flags: BeginPaintFlags = BeginPaintFlags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QCanvasRhiPaintDriver::beginPaint(QCanvasOffscreenCanvas
+    &canvas, QRhiCommandBuffer *cb, BeginPaintFlags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasrhipaintdriver.html#beginPaint
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    cb : Optional[QRhiCommandBuffer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : BeginPaintFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      BeginPaintFlags().
+    """
+    #  void QCanvasRhiPaintDriver::beginPaint(QCanvasOffscreenCanvas &canvas,
+    #      QRhiCommandBuffer *cb, BeginPaintFlags flags)
+    self.uglySide.call(
+        'ritual_ZN21QCanvasRhiPaintDriver10beginPaintER22QCanvasOffscreenCa'
+        'nvasP17QRhiCommandBuffer6QFlagsINS_14BeginPaintFlagEE',
+        self._addressOf(canvas), self._addressOf(cb), flags.value,
     )
 
   @overload()

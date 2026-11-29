@@ -688,7 +688,7 @@ class QComboBoxPrivateContainer(QFrame):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QModelIndex)
-  def itemSelected(self, a0: QModelIndex) -> None:
+  def itemSelected(self, item: QModelIndex) -> None:
     """
     Calls Qt's 'void QComboBoxPrivateContainer::itemSelected(const
     QModelIndex &a0)'.
@@ -699,14 +699,14 @@ class QComboBoxPrivateContainer(QFrame):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    item : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
     """
     #  void QComboBoxPrivateContainer::itemSelected(const QModelIndex &a0)
     self.uglySide.call(
         'ritual_ZN25QComboBoxPrivateContainer12itemSelectedERK11QModelIndex',
-        self._valueOf(a0),
+        self._valueOf(item),
     )
 
   def resetButton(self) -> None:

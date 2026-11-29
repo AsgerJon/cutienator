@@ -48,8 +48,8 @@ class ObjectHelper(AbstractObjectHelper):
 
   - Qt's 'ObjectHelper::~ObjectHelper()': the destructor: Python removes its
     C++ ObjectHelper by it, and has no other use for it.
-  - Qt's 'const QList<GLuint> &ObjectHelper::indices() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'const QList<GLuint> &ObjectHelper::indices() const': gives
+    'QList<GLuint>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -252,13 +252,13 @@ class ObjectHelper(AbstractObjectHelper):
   @staticmethod
   def indices(*__, **_) -> Never:
     """
-    Qt's 'const QList<GLuint> &ObjectHelper::indices() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QList<GLuint> &ObjectHelper::indices() const': gives
+    'QList<GLuint>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ObjectHelper.indices' has no cute function yet. Qt's 'const "
-        "QList<GLuint> &ObjectHelper::indices() const': gives a type Python "
-        "has no way to take yet.")
+        "QList<GLuint> &ObjectHelper::indices() const': gives "
+        "'QList<GLuint>', which has no cute class yet.")
 
   @staticmethod
   def load(*__, **_) -> Never:

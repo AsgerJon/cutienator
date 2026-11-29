@@ -224,7 +224,7 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
   def registerFunctionExpr(
       self,
       fexp: Optional[QQmlJS.AST.FunctionExpression],
-      a1: QmlIR.IRBuilder.IsQmlFunction,
+      isQmlFunction: QmlIR.IRBuilder.IsQmlFunction,
   ) -> None:
     """
     Calls Qt's 'void
@@ -241,7 +241,7 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QmlIR.IRBuilder.IsQmlFunction
+    isQmlFunction : QmlIR.IRBuilder.IsQmlFunction
       Passed on as its number.
     """
     #  void QQmlJSAOTIRBuilder::registerFunctionExpr(QQmlJS::AST::
@@ -253,4 +253,4 @@ class QQmlJSAOTIRBuilder(QmlIR.IRBuilder):
       ritual = (
           'ritual_own_ZN18QQmlJSAOTIRBuilder20registerFunctionExprEPN6QQmlJ'
           'S3AST18FunctionExpressionEN5QmlIR9IRBuilder13IsQmlFunctionE')
-    self.uglySide.call(ritual, self._addressOf(fexp), a1.value)
+    self.uglySide.call(ritual, self._addressOf(fexp), isQmlFunction.value)

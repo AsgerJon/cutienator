@@ -138,7 +138,7 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   @overload(NoneType)
   def canBePromoted(
       self,
-      a0: Optional[QDesignerWidgetDataBaseItemInterface],
+      dbItem: Optional[QDesignerWidgetDataBaseItemInterface],
   ) -> bool:
     """
     Calls Qt's 'bool
@@ -151,7 +151,7 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerWidgetDataBaseItemInterface]
+    dbItem : Optional[QDesignerWidgetDataBaseItemInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -160,7 +160,7 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     return self.uglySide.call(
         'ritual_ZNK18qdesigner_internal18QDesignerPromotion13canBePromotedE'
         'PK36QDesignerWidgetDataBaseItemInterface',
-        self._addressOf(a0),
+        self._addressOf(dbItem),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

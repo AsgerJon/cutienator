@@ -67,8 +67,8 @@ class QWebView(QWindow):
   - Qt's 'QWebView::~QWebView()': the destructor: Python never removes a C++
     QWebView.
   - Qt's 'void QWebView::runJavaScript(const QString &script, const
-    std::function<void (const QVariant &)> &resultCallback)': takes a type
-    Python has no way to hand over yet.
+    std::function<void (const QVariant &)> &resultCallback)': names
+    'std::function<void (const QVariant &)>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -682,7 +682,7 @@ class QWebView(QWindow):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QWebView::event(QEvent *a0)'.
 
@@ -691,7 +691,7 @@ class QWebView(QWindow):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -699,17 +699,18 @@ class QWebView(QWindow):
     ritual = 'ritual_ZN8QWebView5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QWebView5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @staticmethod
   def runJavaScript(*__, **_) -> Never:
     """
     Qt's 'void QWebView::runJavaScript(const QString &script, const
-    std::function<void (const QVariant &)> &resultCallback)': takes a type
-    Python has no way to hand over yet.
+    std::function<void (const QVariant &)> &resultCallback)': names
+    'std::function<void (const QVariant &)>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWebView.runJavaScript' has no cute function yet. Qt's 'void "
         "QWebView::runJavaScript(const QString &script, const "
-        "std::function<void (const QVariant &)> &resultCallback)': takes a "
-        "type Python has no way to hand over yet.")
+        "std::function<void (const QVariant &)> &resultCallback)': names "
+        "'std::function<void (const QVariant &)>', which has no cute class "
+        "yet.")

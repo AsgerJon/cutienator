@@ -5,8 +5,10 @@ CuteMixin provides shape
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import atexit
 import ctypes
 import importlib
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.desc import Field
@@ -263,6 +265,15 @@ class CuteMixin(BaseObject):
   #  and tell the removal of. True in the cute QObject and so in every
   #  class built on it.
   __watched_by_qt__: bool = False
+  #  The two rituals of Qt's QCoreApplication that give the application,
+  #  or nothing, and that run the events posted to objects; and the
+  #  number of the event 'deleteLater' posts. See '_finishDeletes'.
+  __application_ritual__ = 'ritual_ZN16QCoreApplication8instanceEv'
+  __posted_ritual__ = (
+      'ritual_ZN16QCoreApplication16sendPostedEventsEP7QObjecti')
+  __deferred_delete__ = 52
+  #  Whether '_finishDeletes' is set to run as Python ends.
+  __finish_noted__: bool = False
   #  In a class whose class of Qt is built on more than one class: for
   #  each class of Qt after the first, the ritual that gives where the
   #  part of an object belonging to it is. None in every other class.
@@ -310,7 +321,10 @@ class CuteMixin(BaseObject):
     """
     Notes what makes the C++ object, until the first use. Every
     '__init__' that a program wrote for a constructor of Qt ends with
-    this.
+    this. An object Qt watches, a QObject, is made at once, as C++ and
+    PySide make it: its constructor may tie it to other objects, as a
+    'QSyntaxHighlighter' to its document or a widget to its parent,
+    which has to happen whether or not Python uses it again.
 
     A cute class has the '__init__' functions of the class it is built
     on as well, and those make the C++ object of that class. A
@@ -345,6 +359,8 @@ class CuteMixin(BaseObject):
       info = infoSpec % (cls.__name__, cuteClass.__name__, cls.__name__)
       raise TypeError(' '.join(info.split()))
     self.__creation_call__ = creationCall
+    if self.__watched_by_qt__:
+      self._getUglySide()
 
   def _findCast(self, qtClass: str) -> Optional[str]:
     """
@@ -544,6 +560,21 @@ class CuteMixin(BaseObject):
           info = infoSpec % (type(self).__name__, name, generated.__name__)
           raise TypeError(' '.join(info.split()))
 
+  @staticmethod
+  def _finishDeletes() -> None:
+    """
+    Removes, as Python ends, each QObject whose removal Qt was asked
+    for by 'deleteLater' and has not got to. Qt would otherwise remove
+    them after Python, as the program itself ends, when the windows of
+    the system are gone already: a widget removed then ends the program
+    in a crash. Set to run at the end by the first QObject made; it does
+    nothing when there is no application.
+    """
+    if not Rituals.call(CuteMixin.__application_ritual__):
+      return
+    Rituals.call(CuteMixin.__posted_ritual__, None,
+                 CuteMixin.__deferred_delete__)
+
   def _createUglySide(self, ) -> None:
     """
     Creates the C++ object and the Ugly standing for it, by what the
@@ -587,6 +618,18 @@ class CuteMixin(BaseObject):
     #  was refused above, the next use raises the same once more.
     self.__ugly_side__ = ugly
     self.__creation_call__ = None
+    if self.__watched_by_qt__:
+      if not CuteMixin.__finish_noted__:
+        type.__setattr__(CuteMixin, '__finish_noted__', True)
+        atexit.register(CuteMixin._finishDeletes)
+      #  A QObject made with a parent is held by Qt from the start, and
+      #  one made without is Python's alone until Qt takes it; see
+      #  'Ugly.keepCuteSide' and 'Ugly.letGo'.
+      if ugly.hasParent():
+        ugly.keepCuteSide()
+      else:
+        letting = weakref.finalize(self, ugly.letGo)
+        letting.atexit = False
 
   @uglySide.GET
   def _getUglySide(self, **kwargs) -> object:
@@ -772,8 +815,10 @@ class CuteMixin(BaseObject):
     """
     meta = Rituals.call('ritual_ZNK7QObject10metaObjectEv', address)
     while meta:
-      name = Rituals.call('ritual_ZNK11QMetaObject9classNameEv', meta)
-      name = name.decode('ascii', 'replace')
+      #  'const char *QMetaObject::className() const', which Qt never
+      #  gives as null, comes as the address of its first character.
+      chars = Rituals.call('ritual_ZNK11QMetaObject9classNameEv', meta)
+      name = ctypes.string_at(chars).decode('ascii', 'replace')
       if name == cls.__name__:
         return cls
       for partName in Rituals.getComponents():

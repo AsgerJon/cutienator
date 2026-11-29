@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,9 +45,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerResponse that has a ritual and that
-  Python can call so far, 6 names in all: 'd_func', 'data', 'mimeType',
-  'statusCode', 'headers', 'setHeaders'. It can be made from Python, in 6
-  ways; see '__init__'.
+  Python can call so far, 7 names in all: 'd_func', 'swap', 'data',
+  'mimeType', 'statusCode', 'headers', 'setHeaders'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +60,6 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpServerResponse
     &QHttpServerResponse::operator=(QHttpServerResponse &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHttpServerResponse::swap(QHttpServerResponse &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QHttpServerResponse::QHttpServerResponse(const QString &data,
     StatusCode status)': takes in Python what
     'QHttpServerResponse::QHttpServerResponse(const char *data, StatusCode
@@ -94,8 +93,8 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerResponse.
   - Each name of Qt's QHttpServerResponse that has no cute function yet,
-    'fromFile', 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'fromFile', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,6 +475,25 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     from . import QHttpServerResponsePrivate
     return QHttpServerResponsePrivate._cuteAt(address)
 
+  @overload(THIS)
+  def swap(self, other: QHttpServerResponse) -> None:
+    """
+    Calls Qt's 'void QHttpServerResponse::swap(QHttpServerResponse &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverresponse.html#swap
+
+    Parameters
+    ----------
+
+    other : QHttpServerResponse
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QHttpServerResponse::swap(QHttpServerResponse &other)
+    self.uglySide.call(
+        'ritual_ZN19QHttpServerResponse4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def fromFile(*__, **_) -> Never:
     """
@@ -486,14 +504,3 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
         "'QHttpServerResponse.fromFile' has no cute function yet. Qt's "
         "'QHttpServerResponse QHttpServerResponse::fromFile(const QString "
         "&fileName)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QHttpServerResponse::swap(QHttpServerResponse &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerResponse.swap' has no cute function yet. Qt's 'void "
-        "QHttpServerResponse::swap(QHttpServerResponse &other)': takes a "
-        "type Python has no way to hand over yet.")

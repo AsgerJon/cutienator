@@ -235,7 +235,7 @@ class QDockWidgetPrivate(QWidgetPrivate):
     return QDockWidget._cuteAt(address)
 
   @overload(bool)
-  def toggleView(self, a0: bool) -> None:
+  def toggleView(self, b: bool) -> None:
     """
     Calls Qt's 'void QDockWidgetPrivate::toggleView(bool a0)'.
 
@@ -244,11 +244,11 @@ class QDockWidgetPrivate(QWidgetPrivate):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QDockWidgetPrivate::toggleView(bool a0)
-    self.uglySide.call('ritual_ZN18QDockWidgetPrivate10toggleViewEb', a0)
+    self.uglySide.call('ritual_ZN18QDockWidgetPrivate10toggleViewEb', b)
 
   def toggleTopLevel(self) -> None:
     """

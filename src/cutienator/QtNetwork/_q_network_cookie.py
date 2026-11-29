@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QByteArrayView, QDateTime, QUrl
 else:
@@ -44,12 +44,13 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkCookie that has a ritual and that Python can
-  call so far, 23 names in all: '__eq__', '__ne__', 'isSecure', 'setSecure',
-  'isHttpOnly', 'setHttpOnly', 'sameSitePolicy', 'setSameSitePolicy',
-  'isSessionCookie', 'expirationDate', 'setExpirationDate', 'domain',
-  'setDomain', 'path', 'setPath', 'name', 'setName', 'value', 'setValue',
-  'toRawForm', 'hasSameIdentifier', 'normalize', 'parseCookies'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  call so far, 24 names in all: 'swap', '__eq__', '__ne__', 'isSecure',
+  'setSecure', 'isHttpOnly', 'setHttpOnly', 'sameSitePolicy',
+  'setSameSitePolicy', 'isSessionCookie', 'expirationDate',
+  'setExpirationDate', 'domain', 'setDomain', 'path', 'setPath', 'name',
+  'setName', 'value', 'setValue', 'toRawForm', 'hasSameIdentifier',
+  'normalize', 'parseCookies'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QNetworkCookie &QNetworkCookie::operator=(const QNetworkCookie
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNetworkCookie::swap(QNetworkCookie &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -80,9 +79,6 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNetworkCookie back gives a copy the ritual made for
     Python, in a new cute QNetworkCookie.
-  - Each name of Qt's QNetworkCookie that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QNetworkCookie, each a class in here as in
@@ -651,6 +647,25 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QNetworkCookie) -> None:
+    """
+    Calls Qt's 'void QNetworkCookie::swap(QNetworkCookie &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkcookie.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkCookie
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkCookie::swap(QNetworkCookie &other)
+    self.uglySide.call(
+        'ritual_ZN14QNetworkCookie4swapERS_', self._addressOf(other),
+    )
+
   @overload(QUrl)
   def normalize(self, url: QUrl) -> None:
     """
@@ -668,17 +683,6 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QNetworkCookie9normalizeERK4QUrl', self._valueOf(url),
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkCookie::swap(QNetworkCookie &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkCookie.swap' has no cute function yet. Qt's 'void "
-        "QNetworkCookie::swap(QNetworkCookie &other)': takes a type Python "
-        "has no way to hand over yet.")
 
 
 #  Qt's 'QList<QNetworkCookie>': the list of QNetworkCookie, which

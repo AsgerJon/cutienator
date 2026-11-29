@@ -155,7 +155,7 @@ class QMetaObjectWrapper(QV4.FunctionObject):
   @overload(NoneType, NoneType, int, QV4.Value)
   @overload(NoneType, NoneType, int, NoneType)
   def virtualCallAsConstructor(
-      a0: Optional[QV4.FunctionObject],
+      f: Optional[QV4.FunctionObject],
       argv: Optional[QV4.Value],
       argc: int,
       a3: Optional[QV4.Value],
@@ -171,7 +171,7 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     Parameters
     ----------
 
-    a0 : Optional[QV4.FunctionObject]
+    f : Optional[QV4.FunctionObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -191,7 +191,7 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     return Rituals.call(
         'ritual_ZN3QV418QMetaObjectWrapper24virtualCallAsConstructorEPKNS_1'
         '4FunctionObjectEPKNS_5ValueEiS6_',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
         CuteMixin._addressOf(a3),
     )
 

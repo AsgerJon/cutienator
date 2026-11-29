@@ -115,7 +115,7 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(KeyUsage)
-  def keyUsage(self, a0: KeyUsage) -> bool:
+  def keyUsage(self, keyUsage: KeyUsage) -> bool:
     """
     Calls Qt's 'bool QOpcUaX509ExtensionKeyUsage::keyUsage(KeyUsage a0)
     const'.
@@ -126,13 +126,13 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : KeyUsage
+    keyUsage : KeyUsage
       Passed on as its number.
     """
     #  bool QOpcUaX509ExtensionKeyUsage::keyUsage(KeyUsage a0) const
     return self.uglySide.call(
         'ritual_ZNK27QOpcUaX509ExtensionKeyUsage8keyUsageENS_8KeyUsageE',
-        a0.value,
+        keyUsage.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,7 +224,7 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaX509ExtensionKeyUsage) -> None:
+  def __init__(self, rhs: QOpcUaX509ExtensionKeyUsage) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaX509ExtensionKeyUsage::QOpcUaX509ExtensionKeyUsage(const
@@ -236,14 +236,14 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
     Parameters
     ----------
 
-    a0 : QOpcUaX509ExtensionKeyUsage
+    rhs : QOpcUaX509ExtensionKeyUsage
       Passed on as a value: Qt reads the C++ QOpcUaX509ExtensionKeyUsage,
       which stays Python's own.
     """
     #  QOpcUaX509ExtensionKeyUsage::QOpcUaX509ExtensionKeyUsage(const
     #      QOpcUaX509ExtensionKeyUsage &a0)
     self._noteCreation(QOpcUaX509ExtensionKeyUsage, lambda: Rituals.call(
-        'ritual_ZN27QOpcUaX509ExtensionKeyUsageC1ERKS_', self._valueOf(a0),
+        'ritual_ZN27QOpcUaX509ExtensionKeyUsageC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

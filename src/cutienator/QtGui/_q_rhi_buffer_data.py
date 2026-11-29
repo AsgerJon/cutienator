@@ -12,6 +12,7 @@ QRhiBufferData binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -116,7 +117,7 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QRhiBufferData::constData() const
     chars = self.uglySide.call('ritual_ZNK14QRhiBufferData9constDataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def size(self) -> int:
     """

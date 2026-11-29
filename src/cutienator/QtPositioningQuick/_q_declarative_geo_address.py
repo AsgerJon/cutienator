@@ -144,6 +144,12 @@ class QDeclarativeGeoAddress(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativeGeoAddress'
 
+  #  What C++ makes a QDeclarativeGeoAddress of, unasked, where a
+  #  QDeclarativeGeoAddress is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QDeclarativeGeoAddress is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoAddress',)
+
   #  Fallback Variables
 
   #  Private Variables

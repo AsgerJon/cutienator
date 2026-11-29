@@ -54,16 +54,18 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
 
   - Qt's 'const MaterialParameterGathererData
     &Qt3DRender::Render::MaterialParameterGathererJob::
-    materialToPassAndParameter()': gives a type Python has no way to take
-    yet.
+    materialToPassAndParameter()': gives 'QMultiHash<Qt3DCore::QNodeId,
+    std::vector<Qt3DRender::Render::RenderPassParameterData>>', which has no
+    cute class yet.
   - Qt's 'void
     Qt3DRender::Render::MaterialParameterGathererJob::setHandles(std::
     vector<HMaterial> &&handles)': takes a type Python has no way to hand
     over yet.
   - Qt's 'void
     Qt3DRender::Render::MaterialParameterGathererJob::setHandles(const
-    std::vector<HMaterial> &handles)': takes a type Python has no way to hand
-    over yet.
+    std::vector<HMaterial> &handles)': names
+    'std::vector<Qt3DRender::Render::HMaterial>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -320,15 +322,18 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
     """
     Qt's 'const MaterialParameterGathererData
     &Qt3DRender::Render::MaterialParameterGathererJob::
-    materialToPassAndParameter()': gives a type Python has no way to take
-    yet.
+    materialToPassAndParameter()': gives 'QMultiHash<Qt3DCore::QNodeId,
+    std::vector<Qt3DRender::Render::RenderPassParameterData>>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.MaterialParameterGathererJob.materialToPassAndPa"
         "rameter' has no cute function yet. Qt's 'const "
         "MaterialParameterGathererData "
         "&Qt3DRender::Render::MaterialParameterGathererJob::materialToPassAn"
-        "dParameter()': gives a type Python has no way to take yet.")
+        "dParameter()': gives 'QMultiHash<Qt3DCore::QNodeId, "
+        "std::vector<Qt3DRender::Render::RenderPassParameterData>>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setHandles(*__, **_) -> Never:
@@ -339,8 +344,9 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
       over yet.
     - Qt's 'void
       Qt3DRender::Render::MaterialParameterGathererJob::setHandles(const
-      std::vector<HMaterial> &handles)': takes a type Python has no way to
-      hand over yet.
+      std::vector<HMaterial> &handles)': names
+      'std::vector<Qt3DRender::Render::HMaterial>', which has no cute class
+      yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.MaterialParameterGathererJob.setHandles' has no "
@@ -349,5 +355,6 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
         "ector<HMaterial> &&handles)': takes a type Python has no way to "
         "hand over yet. Qt's 'void "
         "Qt3DRender::Render::MaterialParameterGathererJob::setHandles(const "
-        "std::vector<HMaterial> &handles)': takes a type Python has no way "
-        "to hand over yet.")
+        "std::vector<HMaterial> &handles)': names "
+        "'std::vector<Qt3DRender::Render::HMaterial>', which has no cute "
+        "class yet.")

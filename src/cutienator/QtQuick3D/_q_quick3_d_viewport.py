@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -29,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QPointerEvent, QSinglePointEvent, QVector3D
   from ..QtQml import QJSValue
   from ..QtQuick import QSGNode, QSGTextureProvider
-  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderLayer
   from ..QtQuick3DRuntimeRender import QSSGRenderPickResult
   from . import QQuick3DCamera, QQuick3DLightmapBaker, QQuick3DMaterial
   from . import QQuick3DModel, QQuick3DNode, QQuick3DObject
@@ -54,6 +55,7 @@ else:
   QRectF = WAIT['QRectF']
   QSGNode = WAIT['QSGNode']
   QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
   QSSGRenderPickResult = WAIT['QSSGRenderPickResult']
   QSinglePointEvent = WAIT['QSinglePointEvent']
   QVector3D = WAIT['QVector3D']
@@ -75,7 +77,7 @@ class QQuick3DViewport(QQuickItem):
   -----------
 
   Every function of Qt's QQuick3DViewport that has a ritual and that Python
-  can call so far, 78 names in all: 'metaObject', 'tr', 'camera',
+  can call so far, 79 names in all: 'metaObject', 'tr', 'camera',
   'environment', 'scene', 'importScene', 'renderMode', 'renderFormat',
   'renderStats', 'createRenderer', 'isTextureProvider', 'textureProvider',
   'releaseResources', 'mapFrom3DScene', 'mapTo3DScene', 'pick', 'pickSubset',
@@ -84,10 +86,10 @@ class QQuick3DViewport(QQuickItem):
   'maybeLightmapBaker', 'lightmapBaker', 'bakeLightmap', 'denoiseLightmap',
   'explicitTextureWidth', 'explicitTextureHeight', 'effectiveTextureSize',
   'extensionListDirty', 'extensionList', 'clearExtensionListDirty',
-  'rebuildExtensionList', 'isXrViewInstance', 'renderOverrides',
-  'setRenderOverrides', 'geometryChange', 'updatePaintNode', 'itemChange',
-  'event', 'componentComplete', 'setCamera', 'setEnvironment',
-  'setImportScene', 'setRenderMode', 'setRenderFormat',
+  'rebuildExtensionList', 'isXrViewInstance', 'updateCameraForLayer',
+  'renderOverrides', 'setRenderOverrides', 'geometryChange',
+  'updatePaintNode', 'itemChange', 'event', 'componentComplete', 'setCamera',
+  'setEnvironment', 'setImportScene', 'setRenderMode', 'setRenderFormat',
   'setExplicitTextureWidth', 'setExplicitTextureHeight',
   'cleanupDirectRenderer', 'setGlobalPickingEnabled', 'invalidateSceneGraph',
   'updateInputProcessing', 'onReleaseCachedResources', 'cameraChanged',
@@ -114,9 +116,6 @@ class QQuick3DViewport(QQuickItem):
     Python has no way to take yet.
   - Qt's 'QQmlListProperty<QQuick3DObject> QQuick3DViewport::extensions()':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQuick3DViewport::updateCameraForLayer(const QQuick3DViewport
-    &view3D, QSSGRenderLayer &layerNode)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'void QQuick3DViewport::setMultiViewCameras(QQuick3DCamera
     **firstCamera, int count)': takes a type Python has no way to hand over
     yet.
@@ -133,15 +132,17 @@ class QQuick3DViewport(QQuickItem):
     yet.
   - Qt's 'bool QQuick3DViewport::forwardEventToSubscenes(QPointerEvent
     *event, bool useRayPicking, QQuick3DSceneRenderer *renderer, const
-    QFlatMap<QQuickItem *, SubsceneInfo> &visitedSubscenes) const': takes a
-    type Python has no way to hand over yet.
+    QFlatMap<QQuickItem *, SubsceneInfo> &visitedSubscenes) const': names
+    'QFlatMap<QQuickItem *, QQuick3DViewport::SubsceneInfo>', which has no
+    cute class yet.
   - Qt's 'void QQuick3DViewport::processPickedObject(const
     QSSGRenderPickResult &pickResult, int pointIndex, QPointerEvent *event,
-    QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) const': takes a
-    type Python has no way to hand over yet.
+    QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) const': names
+    'QFlatMap<QQuickItem *, QQuick3DViewport::SubsceneInfo>', which has no
+    cute class yet.
   - Qt's 'QQuick3DPickResult QQuick3DViewport::getNearestPickResult(const
-    QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': takes a
-    type Python has no way to hand over yet.
+    QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': names
+    'QVarLengthArray<QSSGRenderPickResult, 20>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -165,8 +166,8 @@ class QQuick3DViewport(QQuickItem):
   - Each name of Qt's QQuick3DViewport that has no cute function yet, 'data',
     'extensions', 'forwardEventToSubscenes', 'getItemAndPosition',
     'getNearestPickResult', 'getPickResults', 'processPickedObject',
-    'setMultiViewCameras', 'updateCameraForLayer', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'setMultiViewCameras', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DViewport, each a class in here as in
@@ -250,6 +251,38 @@ class QQuick3DViewport(QQuickItem):
     return Rituals.call(
         'ritual_ZN16QQuick3DViewport2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  @overload(THIS, QSSGRenderLayer)
+  def updateCameraForLayer(
+      view3D: QQuick3DViewport,
+      layerNode: QSSGRenderLayer,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DViewport::updateCameraForLayer(const
+    QQuick3DViewport &view3D, QSSGRenderLayer &layerNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dviewport.html#updateCameraForLayer
+
+    Parameters
+    ----------
+
+    view3D : QQuick3DViewport
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    layerNode : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuick3DViewport::updateCameraForLayer(const QQuick3DViewport
+    #      &view3D, QSSGRenderLayer &layerNode)
+    Rituals.call(
+        'ritual_ZN16QQuick3DViewport20updateCameraForLayerERKS_R15QSSGRende'
+        'rLayer',
+        CuteMixin._addressOf(view3D), CuteMixin._addressOf(layerNode),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1755,7 +1788,7 @@ class QQuick3DViewport(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      node: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -1768,7 +1801,7 @@ class QQuick3DViewport(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    node : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1793,7 +1826,7 @@ class QQuick3DViewport(QQuickItem):
           'ritual_own_ZN16QQuick3DViewport15updatePaintNodeEP7QSGNodePN10QQ'
           'uickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(node, 'QSGNode'), self._addressOf(a1),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -1833,7 +1866,7 @@ class QQuick3DViewport(QQuickItem):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuick3DViewport::event(QEvent *a0)'.
 
@@ -1842,7 +1875,7 @@ class QQuick3DViewport(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1850,7 +1883,7 @@ class QQuick3DViewport(QQuickItem):
     ritual = 'ritual_ZN16QQuick3DViewport5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QQuick3DViewport5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   def componentComplete(self) -> None:
     """
@@ -2207,8 +2240,9 @@ class QQuick3DViewport(QQuickItem):
     """
     Qt's 'bool QQuick3DViewport::forwardEventToSubscenes(QPointerEvent
     *event, bool useRayPicking, QQuick3DSceneRenderer *renderer, const
-    QFlatMap<QQuickItem *, SubsceneInfo> &visitedSubscenes) const': takes a
-    type Python has no way to hand over yet.
+    QFlatMap<QQuickItem *, SubsceneInfo> &visitedSubscenes) const': names
+    'QFlatMap<QQuickItem *, QQuick3DViewport::SubsceneInfo>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DViewport.forwardEventToSubscenes' has no cute function "
@@ -2216,7 +2250,8 @@ class QQuick3DViewport(QQuickItem):
         "QQuick3DViewport::forwardEventToSubscenes(QPointerEvent *event, "
         "bool useRayPicking, QQuick3DSceneRenderer *renderer, const "
         "QFlatMap<QQuickItem *, SubsceneInfo> &visitedSubscenes) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QFlatMap<QQuickItem *, QQuick3DViewport::SubsceneInfo>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def getItemAndPosition(*__, **_) -> Never:
@@ -2235,15 +2270,16 @@ class QQuick3DViewport(QQuickItem):
   def getNearestPickResult(*__, **_) -> Never:
     """
     Qt's 'QQuick3DPickResult QQuick3DViewport::getNearestPickResult(const
-    QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': takes a
-    type Python has no way to hand over yet.
+    QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': names
+    'QVarLengthArray<QSSGRenderPickResult, 20>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DViewport.getNearestPickResult' has no cute function yet. "
         "Qt's 'QQuick3DPickResult "
         "QQuick3DViewport::getNearestPickResult(const "
         "QVarLengthArray<QSSGRenderPickResult, 20> &pickResults) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QVarLengthArray<QSSGRenderPickResult, 20>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def getPickResults(*__, **_) -> Never:
@@ -2273,15 +2309,17 @@ class QQuick3DViewport(QQuickItem):
     """
     Qt's 'void QQuick3DViewport::processPickedObject(const
     QSSGRenderPickResult &pickResult, int pointIndex, QPointerEvent *event,
-    QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) const': takes a
-    type Python has no way to hand over yet.
+    QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) const': names
+    'QFlatMap<QQuickItem *, QQuick3DViewport::SubsceneInfo>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DViewport.processPickedObject' has no cute function yet. "
         "Qt's 'void QQuick3DViewport::processPickedObject(const "
         "QSSGRenderPickResult &pickResult, int pointIndex, QPointerEvent "
         "*event, QFlatMap<QQuickItem *, SubsceneInfo> &vistedSubscenes) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QFlatMap<QQuickItem *, "
+        "QQuick3DViewport::SubsceneInfo>', which has no cute class yet.")
 
   @staticmethod
   def setMultiViewCameras(*__, **_) -> Never:
@@ -2298,16 +2336,3 @@ class QQuick3DViewport(QQuickItem):
         "**firstCamera, int count)': takes a type Python has no way to hand "
         "over yet. Qt's 'QQuick3DViewport::setMultiViewCameras': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def updateCameraForLayer(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DViewport::updateCameraForLayer(const QQuick3DViewport
-    &view3D, QSSGRenderLayer &layerNode)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DViewport.updateCameraForLayer' has no cute function yet. "
-        "Qt's 'void QQuick3DViewport::updateCameraForLayer(const "
-        "QQuick3DViewport &view3D, QSSGRenderLayer &layerNode)': takes a "
-        "type Python has no way to hand over yet.")

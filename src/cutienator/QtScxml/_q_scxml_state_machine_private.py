@@ -56,15 +56,15 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QScxmlStateMachinePrivate that has a ritual and that
-  Python can call so far, 54 names in all: 'q_func', 'get',
+  Python can call so far, 55 names in all: 'q_func', 'get',
   'generateSessionId', 'parserData', 'setIsInvoked', 'addService',
   'removeService', 'serviceFactory', 'executeInitialSetup', 'routeEvent',
   'postEvent', 'submitDelayedEvent', 'submitError', 'start', 'pause',
   'processEvents', 'setEvent', 'resetEvent', 'emitStateActive',
   'emitInvokedServicesChanged', 'attach', 'configuration', 'updateMetaCache',
   'exitInterpreter', 'returnDoneEvent', 'removeConflictingTransitions',
-  'microstep', 'exitStates', 'executeTransitionContent', 'enterStates',
-  'computeEntrySet', 'addDescendantStatesToEnter',
+  'microstep', 'exitStates', 'computeExitSet', 'executeTransitionContent',
+  'enterStates', 'computeEntrySet', 'addDescendantStatesToEnter',
   'addAncestorStatesToEnter', 'hasDescendant', 'allDescendants',
   'isDescendant', 'isInFinalState', 'getTransitionDomain',
   'getEffectiveTargetStates', 'isInitializedChanged',
@@ -86,26 +86,23 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   - Qt's 'QScxmlStateMachinePrivate::~QScxmlStateMachinePrivate()': the
     destructor: Python never removes a C++ QScxmlStateMachinePrivate.
   - Qt's 'QStringList QScxmlStateMachinePrivate::stateNames(const
-    std::vector<int> &stateIndexes) const': takes a type Python has no way to
-    hand over yet.
+    std::vector<int> &stateIndexes) const': names 'std::vector<int>', which
+    has no cute class yet.
   - Qt's 'std::vector<int> QScxmlStateMachinePrivate::historyStates(int
     stateIdx) const': gives a type Python has no way to take yet.
   - Qt's 'void QScxmlStateMachinePrivate::selectTransitions(OrderedSet
     &enabledTransitions, const std::vector<int> &configInDocumentOrder,
-    QScxmlEvent *event) const': takes a type Python has no way to hand over
-    yet.
+    QScxmlEvent *event) const': names 'std::vector<int>', which has no cute
+    class yet.
   - Qt's 'void QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
     *ancestors, int state1, int state2) const': names 'std::vector<int>',
     which has no cute class yet.
-  - Qt's 'void QScxmlStateMachinePrivate::computeExitSet(const OrderedSet
-    &enabledTransitions, OrderedSet &statesToExit) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'bool QScxmlStateMachinePrivate::allInFinalStates(const
-    std::vector<int> &states) const': takes a type Python has no way to hand
-    over yet.
+    std::vector<int> &states) const': names 'std::vector<int>', which has no
+    cute class yet.
   - Qt's 'bool QScxmlStateMachinePrivate::someInFinalStates(const
-    std::vector<int> &states) const': takes a type Python has no way to hand
-    over yet.
+    std::vector<int> &states) const': names 'std::vector<int>', which has no
+    cute class yet.
   - Qt's 'int QScxmlStateMachinePrivate::findLCCA(OrderedSet &&states)
     const': takes a type Python has no way to hand over yet.
 
@@ -127,7 +124,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QScxmlStateMachinePrivate.
   - Each name of Qt's QScxmlStateMachinePrivate that has no cute function
-    yet, 'allInFinalStates', 'computeExitSet', 'findLCCA', 'getChildStates',
+    yet, 'allInFinalStates', 'findLCCA', 'getChildStates',
     'getProperAncestors', 'historyStates', 'nameMatch', 'selectTransitions',
     'someInFinalStates', 'stateNames', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -316,8 +313,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       QScxmlStateMachinePrivate::OrderedSet::takeList() const': gives a type
       Python has no way to take yet.
     - Qt's 'const std::vector<int>
-      &QScxmlStateMachinePrivate::OrderedSet::list() const': gives a type
-      Python has no way to take yet.
+      &QScxmlStateMachinePrivate::OrderedSet::list() const': gives
+      'std::vector<int>', which has no cute class yet.
     - Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::begin()
       const': gives a type Python has no way to take yet.
     - Qt's 'const_iterator QScxmlStateMachinePrivate::OrderedSet::end()
@@ -579,14 +576,14 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     def list(*__, **_) -> Never:
       """
       Qt's 'const std::vector<int>
-      &QScxmlStateMachinePrivate::OrderedSet::list() const': gives a type
-      Python has no way to take yet.
+      &QScxmlStateMachinePrivate::OrderedSet::list() const': gives
+      'std::vector<int>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QScxmlStateMachinePrivate.OrderedSet.list' has no cute function "
           "yet. Qt's 'const std::vector<int> "
-          "&QScxmlStateMachinePrivate::OrderedSet::list() const': gives a "
-          "type Python has no way to take yet.")
+          "&QScxmlStateMachinePrivate::OrderedSet::list() const': gives "
+          "'std::vector<int>', which has no cute class yet.")
 
     @staticmethod
     def takeList(*__, **_) -> Never:
@@ -1037,6 +1034,12 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachinePrivate'
+
+  #  What C++ makes a QScxmlStateMachinePrivate of, unasked, where a
+  #  QScxmlStateMachinePrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QScxmlStateMachinePrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QMetaObject',)
 
   #  Fallback Variables
 
@@ -1861,6 +1864,38 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         self._valueOf(enabledTransitions),
     )
 
+  @overload(OrderedSet, OrderedSet)
+  def computeExitSet(
+      self,
+      enabledTransitions: OrderedSet,
+      statesToExit: OrderedSet,
+  ) -> None:
+    """
+    Calls Qt's 'void QScxmlStateMachinePrivate::computeExitSet(const
+    OrderedSet &enabledTransitions, OrderedSet &statesToExit) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineprivate.html#computeExitSet
+
+    Parameters
+    ----------
+
+    enabledTransitions : OrderedSet
+      Passed on as a value: Qt reads the C++
+      QScxmlStateMachinePrivate::OrderedSet, which stays Python's own.
+
+    statesToExit : OrderedSet
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QScxmlStateMachinePrivate::computeExitSet(const OrderedSet
+    #      &enabledTransitions, OrderedSet &statesToExit) const
+    self.uglySide.call(
+        'ritual_ZNK25QScxmlStateMachinePrivate14computeExitSetERKNS_10Order'
+        'edSetERS0_',
+        self._valueOf(enabledTransitions), self._addressOf(statesToExit),
+    )
+
   @overload(OrderedSet)
   def executeTransitionContent(self, enabledTransitions: OrderedSet) -> None:
     """
@@ -2148,27 +2183,14 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   def allInFinalStates(*__, **_) -> Never:
     """
     Qt's 'bool QScxmlStateMachinePrivate::allInFinalStates(const
-    std::vector<int> &states) const': takes a type Python has no way to hand
-    over yet.
+    std::vector<int> &states) const': names 'std::vector<int>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.allInFinalStates' has no cute function "
         "yet. Qt's 'bool QScxmlStateMachinePrivate::allInFinalStates(const "
-        "std::vector<int> &states) const': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def computeExitSet(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlStateMachinePrivate::computeExitSet(const OrderedSet
-    &enabledTransitions, OrderedSet &statesToExit) const': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachinePrivate.computeExitSet' has no cute function "
-        "yet. Qt's 'void QScxmlStateMachinePrivate::computeExitSet(const "
-        "OrderedSet &enabledTransitions, OrderedSet &statesToExit) const': "
-        "takes a type Python has no way to hand over yet.")
+        "std::vector<int> &states) const': names 'std::vector<int>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def findLCCA(*__, **_) -> Never:
@@ -2244,39 +2266,39 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     """
     Qt's 'void QScxmlStateMachinePrivate::selectTransitions(OrderedSet
     &enabledTransitions, const std::vector<int> &configInDocumentOrder,
-    QScxmlEvent *event) const': takes a type Python has no way to hand over
-    yet.
+    QScxmlEvent *event) const': names 'std::vector<int>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.selectTransitions' has no cute function "
         "yet. Qt's 'void "
         "QScxmlStateMachinePrivate::selectTransitions(OrderedSet "
         "&enabledTransitions, const std::vector<int> "
-        "&configInDocumentOrder, QScxmlEvent *event) const': takes a type "
-        "Python has no way to hand over yet.")
+        "&configInDocumentOrder, QScxmlEvent *event) const': names "
+        "'std::vector<int>', which has no cute class yet.")
 
   @staticmethod
   def someInFinalStates(*__, **_) -> Never:
     """
     Qt's 'bool QScxmlStateMachinePrivate::someInFinalStates(const
-    std::vector<int> &states) const': takes a type Python has no way to hand
-    over yet.
+    std::vector<int> &states) const': names 'std::vector<int>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.someInFinalStates' has no cute function "
         "yet. Qt's 'bool QScxmlStateMachinePrivate::someInFinalStates(const "
-        "std::vector<int> &states) const': takes a type Python has no way "
-        "to hand over yet.")
+        "std::vector<int> &states) const': names 'std::vector<int>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def stateNames(*__, **_) -> Never:
     """
     Qt's 'QStringList QScxmlStateMachinePrivate::stateNames(const
-    std::vector<int> &stateIndexes) const': takes a type Python has no way to
-    hand over yet.
+    std::vector<int> &stateIndexes) const': names 'std::vector<int>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachinePrivate.stateNames' has no cute function yet. "
         "Qt's 'QStringList QScxmlStateMachinePrivate::stateNames(const "
-        "std::vector<int> &stateIndexes) const': takes a type Python has no "
-        "way to hand over yet.")
+        "std::vector<int> &stateIndexes) const': names 'std::vector<int>', "
+        "which has no cute class yet.")

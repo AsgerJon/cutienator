@@ -220,7 +220,7 @@ class QQuickPathView(QQuickItem):
   @overload(QObject)
   @overload(NoneType)
   def qmlAttachedProperties(
-      a0: Optional[QObject],
+      obj: Optional[QObject],
   ) -> Optional[QQuickPathViewAttached]:
     """
     Calls Qt's 'QQuickPathViewAttached
@@ -232,7 +232,7 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -247,7 +247,7 @@ class QQuickPathView(QQuickItem):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN14QQuickPathView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(obj, 'QObject'),
     )
     from . import QQuickPathViewAttached
     return QQuickPathViewAttached._cuteAt(address)
@@ -259,6 +259,12 @@ class QQuickPathView(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPathView'
+
+  #  What C++ makes a QQuickPathView of, unasked, where a QQuickPathView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPathView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickPathView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -690,7 +696,7 @@ class QQuickPathView(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setModel(self, a0: QVariant) -> None:
+  def setModel(self, m: QVariant) -> None:
     """
     Calls Qt's 'void QQuickPathView::setModel(const QVariant &a0)'.
 
@@ -699,18 +705,18 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : QVariant
+    m : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQuickPathView::setModel(const QVariant &a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickPathView8setModelERK8QVariant', self._valueOf(a0),
+        'ritual_ZN14QQuickPathView8setModelERK8QVariant', self._valueOf(m),
     )
 
   @overload(QQuickPath)
   @overload(NoneType)
-  def setPath(self, a0: Optional[QQuickPath]) -> None:
+  def setPath(self, path: Optional[QQuickPath]) -> None:
     """
     Calls Qt's 'void QQuickPathView::setPath(QQuickPath *a0)'.
 
@@ -719,14 +725,14 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickPath]
+    path : Optional[QQuickPath]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPathView::setPath(QQuickPath *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickPathView7setPathEP10QQuickPath',
-        self._addressOf(a0),
+        self._addressOf(path),
     )
 
   @overload(int)
@@ -806,7 +812,7 @@ class QQuickPathView(QQuickItem):
     )
 
   @overload(float)
-  def setPreferredHighlightBegin(self, a0: float) -> None:
+  def setPreferredHighlightBegin(self, start: float) -> None:
     """
     Calls Qt's 'void QQuickPathView::setPreferredHighlightBegin(qreal a0)'.
 
@@ -816,16 +822,16 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    start : float
       Passed on as it is.
     """
     #  void QQuickPathView::setPreferredHighlightBegin(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickPathView26setPreferredHighlightBeginEd', a0,
+        'ritual_ZN14QQuickPathView26setPreferredHighlightBeginEd', start,
     )
 
   @overload(float)
-  def setPreferredHighlightEnd(self, a0: float) -> None:
+  def setPreferredHighlightEnd(self, end: float) -> None:
     """
     Calls Qt's 'void QQuickPathView::setPreferredHighlightEnd(qreal a0)'.
 
@@ -835,16 +841,16 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    end : float
       Passed on as it is.
     """
     #  void QQuickPathView::setPreferredHighlightEnd(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickPathView24setPreferredHighlightEndEd', a0,
+        'ritual_ZN14QQuickPathView24setPreferredHighlightEndEd', end,
     )
 
   @overload(int)
-  def setHighlightMoveDuration(self, a0: int) -> None:
+  def setHighlightMoveDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickPathView::setHighlightMoveDuration(int a0)'.
 
@@ -854,12 +860,12 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickPathView::setHighlightMoveDuration(int a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickPathView24setHighlightMoveDurationEi', a0,
+        'ritual_ZN14QQuickPathView24setHighlightMoveDurationEi', duration,
     )
 
   @overload(float)
@@ -898,7 +904,7 @@ class QQuickPathView(QQuickItem):
     )
 
   @overload(float)
-  def setMaximumFlickVelocity(self, a0: float) -> None:
+  def setMaximumFlickVelocity(self, vel: float) -> None:
     """
     Calls Qt's 'void QQuickPathView::setMaximumFlickVelocity(qreal a0)'.
 
@@ -908,16 +914,16 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : float
+    vel : float
       Passed on as it is.
     """
     #  void QQuickPathView::setMaximumFlickVelocity(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickPathView23setMaximumFlickVelocityEd', a0,
+        'ritual_ZN14QQuickPathView23setMaximumFlickVelocityEd', vel,
     )
 
   @overload(bool)
-  def setInteractive(self, a0: bool) -> None:
+  def setInteractive(self, interactive: bool) -> None:
     """
     Calls Qt's 'void QQuickPathView::setInteractive(bool a0)'.
 
@@ -926,15 +932,17 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    interactive : bool
       Passed on as it is.
     """
     #  void QQuickPathView::setInteractive(bool a0)
-    self.uglySide.call('ritual_ZN14QQuickPathView14setInteractiveEb', a0)
+    self.uglySide.call(
+        'ritual_ZN14QQuickPathView14setInteractiveEb', interactive,
+    )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickPathView::setDelegate(QQmlComponent *a0)'.
 
@@ -943,18 +951,18 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickPathView::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickPathView11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(int)
-  def setPathItemCount(self, a0: int) -> None:
+  def setPathItemCount(self, i: int) -> None:
     """
     Calls Qt's 'void QQuickPathView::setPathItemCount(int a0)'.
 
@@ -964,14 +972,14 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
     """
     #  void QQuickPathView::setPathItemCount(int a0)
-    self.uglySide.call('ritual_ZN14QQuickPathView16setPathItemCountEi', a0)
+    self.uglySide.call('ritual_ZN14QQuickPathView16setPathItemCountEi', i)
 
   @overload(int)
-  def setCacheItemCount(self, a0: int) -> None:
+  def setCacheItemCount(self, i: int) -> None:
     """
     Calls Qt's 'void QQuickPathView::setCacheItemCount(int a0)'.
 
@@ -981,11 +989,11 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : int
+    i : int
       Passed on as it is.
     """
     #  void QQuickPathView::setCacheItemCount(int a0)
-    self.uglySide.call('ritual_ZN14QQuickPathView17setCacheItemCountEi', a0)
+    self.uglySide.call('ritual_ZN14QQuickPathView17setCacheItemCountEi', i)
 
   @overload(SnapMode)
   def setSnapMode(self, mode: SnapMode) -> None:
@@ -1506,7 +1514,7 @@ class QQuickPathView(QQuickItem):
 
   @overload(QMouseEvent)
   @overload(NoneType)
-  def mouseReleaseEvent(self, a0: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
     """
     Calls Qt's 'void QQuickPathView::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -1516,7 +1524,7 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QMouseEvent]
+    event : Optional[QMouseEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1525,7 +1533,7 @@ class QQuickPathView(QQuickItem):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickPathView17mouseReleaseEventEP11QMouseEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QQuickItem, QEvent)
   @overload(QQuickItem, NoneType)
@@ -1533,8 +1541,8 @@ class QQuickPathView(QQuickItem):
   @overload(NoneType, NoneType)
   def childMouseEventFilter(
       self,
-      a0: Optional[QQuickItem],
-      a1: Optional[QEvent],
+      i: Optional[QQuickItem],
+      e: Optional[QEvent],
   ) -> bool:
     """
     Calls Qt's 'bool QQuickPathView::childMouseEventFilter(QQuickItem *a0,
@@ -1546,11 +1554,11 @@ class QQuickPathView(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    i : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1562,9 +1570,7 @@ class QQuickPathView(QQuickItem):
       ritual = (
           'ritual_own_ZN14QQuickPathView21childMouseEventFilterEP10QQuickIt'
           'emP6QEvent')
-    return self.uglySide.call(
-        ritual, self._addressOf(a0), self._addressOf(a1),
-    )
+    return self.uglySide.call(ritual, self._addressOf(i), self._addressOf(e))
 
   def mouseUngrabEvent(self) -> None:
     """

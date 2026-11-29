@@ -143,6 +143,12 @@ class ChartCategoryAxisY(VerticalAxis):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartCategoryAxisY'
 
+  #  What C++ makes a ChartCategoryAxisY of, unasked, where a
+  #  ChartCategoryAxisY is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  ChartCategoryAxisY is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCategoryAxis',)
+
   #  A C++ ChartCategoryAxisY Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

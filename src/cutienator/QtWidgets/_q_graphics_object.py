@@ -20,11 +20,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
+  from . import QGraphicsItemPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QGraphicsItemPrivate = WAIT['QGraphicsItemPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,7 +51,7 @@ class QGraphicsObject(QObject, QGraphicsItem):
   'ungrabGesture', 'updateMicroFocus', 'parentChanged', 'opacityChanged',
   'visibleChanged', 'enabledChanged', 'xChanged', 'yChanged', 'zChanged',
   'rotationChanged', 'scaleChanged', 'childrenChanged', 'widthChanged',
-  'heightChanged', 'event'. It can be made from Python, in 1 way; see
+  'heightChanged', 'event'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -61,8 +63,6 @@ class QGraphicsObject(QObject, QGraphicsItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGraphicsObject::~QGraphicsObject()': the destructor: Python never
     removes a C++ QGraphicsObject.
-  - Qt's 'QGraphicsObject::QGraphicsObject(QGraphicsItemPrivate &dd,
-    QGraphicsItem *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -222,6 +222,40 @@ class QGraphicsObject(QObject, QGraphicsItem):
     self._noteCreation(QGraphicsObject, lambda: Rituals.call(
         'ritual_ZN15QGraphicsObjectC1EP13QGraphicsItem',
         self._addressOf(parent, 'QGraphicsItem'),
+    ))
+
+  @overload(QGraphicsItemPrivate, QGraphicsItem)
+  @overload(QGraphicsItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGraphicsItemPrivate,
+      parent: Optional[QGraphicsItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsObject::QGraphicsObject(QGraphicsItemPrivate &dd, QGraphicsItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsobject.html#QGraphicsObject
+
+    Parameters
+    ----------
+
+    dd : QGraphicsItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGraphicsObject::QGraphicsObject(QGraphicsItemPrivate &dd,
+    #      QGraphicsItem *parent)
+    self._noteCreation(QGraphicsObject, lambda: Rituals.call(
+        'ritual_ZN15QGraphicsObjectC1ER20QGraphicsItemPrivateP13QGraphicsIt'
+        'em',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

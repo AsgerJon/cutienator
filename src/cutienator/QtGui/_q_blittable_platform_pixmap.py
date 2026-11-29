@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPoint, QPointF, QRect, QRectF, QSize
   from . import QBlittable, QColor, QImage, QPaintEngine, QPainterPath
-  from . import QTextItem
+  from . import QTextItem, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,6 +41,7 @@ else:
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
   QTextItem = WAIT['QTextItem']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -70,8 +71,6 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
 
   - Qt's 'QBlittablePlatformPixmap::~QBlittablePlatformPixmap()': the
     destructor: Python never removes a C++ QBlittablePlatformPixmap.
-  - Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const QVectorPath
-    &a0)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -525,6 +524,30 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
         'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayERK7QPointFR'
         'K9QTextItem',
         self._valueOf(a0, 'QPointF'), self._valueOf(a1),
+    )
+
+  @overload(QVectorPath)
+  def markRasterOverlay(self, a0: QVectorPath) -> None:
+    """
+    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const
+    QVectorPath &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
+
+    Parameters
+    ----------
+
+    a0 : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBlittablePlatformPixmap::markRasterOverlay(const QVectorPath
+    #      &a0)
+    self.uglySide.call(
+        'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayERK11QVector'
+        'Path',
+        self._addressOf(a0),
     )
 
   @overload(QPainterPath)

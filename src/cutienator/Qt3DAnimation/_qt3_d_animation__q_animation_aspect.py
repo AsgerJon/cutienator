@@ -41,7 +41,7 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
 
   Every function of Qt's Qt3DAnimation::QAnimationAspect that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +59,6 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
     *Qt3DAnimation::QAnimationAspect::d_func() const': takes in Python what
     'QAnimationAspectPrivate *Qt3DAnimation::QAnimationAspect::d_func()'
     takes.
-  - Qt's 'Qt3DAnimation::QAnimationAspect::QAnimationAspect(
-    QAnimationAspectPrivate &dd, QObject *parent)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -219,6 +216,41 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QAnimationAspect, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation16QAnimationAspectC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(WAIT['Qt3DAnimation.QAnimationAspectPrivate'], QObject)
+  @overload(WAIT['Qt3DAnimation.QAnimationAspectPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAnimationAspectPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationAspect::QAnimationAspect(
+    QAnimationAspectPrivate &dd, QObject *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationaspect.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAnimationAspectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  Qt3DAnimation::QAnimationAspect::QAnimationAspect(
+    #      QAnimationAspectPrivate &dd, QObject *parent)
+    self._noteCreation(QAnimationAspect, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation16QAnimationAspectC1ERNS_23QAnimationAspec'
+        'tPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

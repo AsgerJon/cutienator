@@ -48,7 +48,8 @@ class ExecutableItem(QtTaskTree.GroupItem):
     timeout, const std::function<void ()> &handler) const': takes a type
     Python has no way to hand over yet.
   - Qt's 'QtTaskTree::ExecutableItem::ExecutableItem(const TaskHandler
-    &handler)': takes a type Python has no way to hand over yet.
+    &handler)': names 'QtTaskTree::GroupItem::TaskHandler', which has no cute
+    class yet.
   - Qt's 'Group operator!(const ExecutableItem &item)': an operator Python
     has no name for.
   - Qt's 'Group operator&&(const ExecutableItem &first, const ExecutableItem
@@ -61,10 +62,12 @@ class ExecutableItem(QtTaskTree.GroupItem):
     an operator Python has no name for.
   - Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const
     ConnectWrapper &connectWrapper, const GroupItems &postCancelRecipe)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QtTaskTree::ExecutableItem::ConnectWrapper', which has no
+    cute class yet.
   - Qt's 'Group QtTaskTree::ExecutableItem::withAcceptImpl(const
-    ConnectWrapper &connectWrapper) const': takes a type Python has no way to
-    hand over yet.
+    ConnectWrapper &connectWrapper) const': names
+    'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute class
+    yet.
   - Qt's 'QtTaskTree::ExecutableItem::~ExecutableItem()': the destructor:
     Python removes its C++ QtTaskTree::ExecutableItem by it, and has no other
     use for it.
@@ -227,14 +230,16 @@ class ExecutableItem(QtTaskTree.GroupItem):
   def withAcceptImpl(*__, **_) -> Never:
     """
     Qt's 'Group QtTaskTree::ExecutableItem::withAcceptImpl(const
-    ConnectWrapper &connectWrapper) const': takes a type Python has no way to
-    hand over yet.
+    ConnectWrapper &connectWrapper) const': names
+    'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.ExecutableItem.withAcceptImpl' has no cute function "
         "yet. Qt's 'Group QtTaskTree::ExecutableItem::withAcceptImpl(const "
-        "ConnectWrapper &connectWrapper) const': takes a type Python has no "
-        "way to hand over yet.")
+        "ConnectWrapper &connectWrapper) const': names "
+        "'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute "
+        "class yet.")
 
   @staticmethod
   def withCancel(*__, **_) -> Never:
@@ -252,14 +257,16 @@ class ExecutableItem(QtTaskTree.GroupItem):
     """
     Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const
     ConnectWrapper &connectWrapper, const GroupItems &postCancelRecipe)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QtTaskTree::ExecutableItem::ConnectWrapper', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.ExecutableItem.withCancelImpl' has no cute function "
         "yet. Qt's 'Group QtTaskTree::ExecutableItem::withCancelImpl(const "
         "ConnectWrapper &connectWrapper, const GroupItems "
-        "&postCancelRecipe) const': takes a type Python has no way to hand "
-        "over yet.")
+        "&postCancelRecipe) const': names "
+        "'QtTaskTree::ExecutableItem::ConnectWrapper', which has no cute "
+        "class yet.")
 
   @staticmethod
   def withTimeout(*__, **_) -> Never:

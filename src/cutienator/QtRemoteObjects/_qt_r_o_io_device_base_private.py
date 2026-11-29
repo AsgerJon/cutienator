@@ -19,6 +19,7 @@ from ..QtCore import QObjectPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QDataStream
   from . import QtROIoDeviceBase
 
 
@@ -34,14 +35,13 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QtROIoDeviceBasePrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 2 names in all: 'stream', 'q_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDataStream &QtROIoDeviceBasePrivate::stream()': gives a type
-    Python has no way to take yet.
   - Qt's 'const QtROIoDeviceBase *QtROIoDeviceBasePrivate::q_func() const':
     takes in Python what 'QtROIoDeviceBase
     *QtROIoDeviceBasePrivate::q_func()' takes.
@@ -64,8 +64,8 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QtROIoDeviceBasePrivate.
   - Each name of Qt's QtROIoDeviceBasePrivate that has no cute function yet,
-    '__init__', 'stream', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +144,27 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def stream(self) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QtROIoDeviceBasePrivate::stream()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroiodevicebaseprivate.html#stream
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QtROIoDeviceBasePrivate::stream()
+    address = self.uglySide.call(
+        'ritual_ZN23QtROIoDeviceBasePrivate6streamEv',
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   def q_func(self) -> Optional[QtROIoDeviceBase]:
     """
     Calls Qt's 'QtROIoDeviceBase *QtROIoDeviceBasePrivate::q_func()'.
@@ -164,14 +185,3 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
     )
     from . import QtROIoDeviceBase
     return QtROIoDeviceBase._cuteAt(address)
-
-  @staticmethod
-  def stream(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QtROIoDeviceBasePrivate::stream()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtROIoDeviceBasePrivate.stream' has no cute function yet. Qt's "
-        "'QDataStream &QtROIoDeviceBasePrivate::stream()': gives a type "
-        "Python has no way to take yet.")

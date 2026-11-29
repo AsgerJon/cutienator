@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -30,14 +31,12 @@ class QIconDragEvent(QEvent):
   -----------
 
   Every function of Qt's QIconDragEvent that has a ritual and that Python can
-  call so far, 1 name in all: 'clone'. It can be made from Python, in 1 way;
+  call so far, 1 name in all: 'clone'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QIconDragEvent &QIconDragEvent::operator=(const QIconDragEvent
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QIconDragEvent::~QIconDragEvent()': the destructor: Python never
@@ -125,6 +124,26 @@ class QIconDragEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QIconDragEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QIconDragEvent::QIconDragEvent(const
+    QIconDragEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qicondragevent.html#QIconDragEvent
+
+    Parameters
+    ----------
+
+    a0 : QIconDragEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)
+    self._noteCreation(QIconDragEvent, lambda: Rituals.call(
+        'ritual_ZN14QIconDragEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:

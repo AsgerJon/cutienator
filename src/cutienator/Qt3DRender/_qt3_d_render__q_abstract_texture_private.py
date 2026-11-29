@@ -61,8 +61,8 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
     Qt3DRender::QAbstractTexturePrivate::dataFunctor() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DRender::QAbstractTexturePrivate::setDataFunctor(const
-    QTextureGeneratorPtr &generator)': takes a type Python has no way to hand
-    over yet.
+    QTextureGeneratorPtr &generator)': names
+    'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
 
   What to expect
   --------------
@@ -268,12 +268,12 @@ class QAbstractTexturePrivate(Qt3DCore.QNodePrivate):
   def setDataFunctor(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::QAbstractTexturePrivate::setDataFunctor(const
-    QTextureGeneratorPtr &generator)': takes a type Python has no way to hand
-    over yet.
+    QTextureGeneratorPtr &generator)': names
+    'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.QAbstractTexturePrivate.setDataFunctor' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::QAbstractTexturePrivate::setDataFunctor(const "
-        "QTextureGeneratorPtr &generator)': takes a type Python has no way "
-        "to hand over yet.")
+        "QTextureGeneratorPtr &generator)': names "
+        "'Qt3DRender::QTextureGeneratorPtr', which has no cute class yet.")

@@ -74,6 +74,12 @@ class QQuickTextEditMimeData(QMimeData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTextEditMimeData'
 
+  #  What C++ makes a QQuickTextEditMimeData of, unasked, where a
+  #  QQuickTextEditMimeData is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickTextEditMimeData is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextDocumentFragment',)
+
   #  Fallback Variables
 
   #  Private Variables

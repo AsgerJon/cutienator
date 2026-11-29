@@ -51,8 +51,8 @@ class StringOrSymbol(QV4.Heap.Base):
 
   - Qt's 'void QV4::Heap::StringOrSymbol::init(QStringPrivate text)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives
+    'QArrayDataPointer<char16_t>', which has no cute class yet.
 
   What to expect
   --------------
@@ -247,10 +247,10 @@ class StringOrSymbol(QV4.Heap.Base):
   @staticmethod
   def text(*__, **_) -> Never:
     """
-    Qt's 'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives a
-    type Python has no way to take yet.
+    Qt's 'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives
+    'QArrayDataPointer<char16_t>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QV4.Heap.StringOrSymbol.text' has no cute function yet. Qt's "
-        "'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives a "
-        "type Python has no way to take yet.")
+        "'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives "
+        "'QArrayDataPointer<char16_t>', which has no cute class yet.")

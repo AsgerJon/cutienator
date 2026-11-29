@@ -12,6 +12,7 @@ QIODevicePrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray, QIODevice
 
@@ -133,17 +134,15 @@ class QIODevicePrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QIODevicePrivate::QRingBufferRef that has a ritual
-    and that Python can call so far, 15 names in all: 'setChunkSize',
-    'chunkSize', 'nextDataBlockSize', 'readPointer', 'free', 'truncate',
-    'chop', 'isEmpty', 'getChar', 'size', 'clear', 'read', 'append', 'skip',
-    'canReadLine'. It can be made from Python, in 1 way; see '__init__'.
+    and that Python can call so far, 16 names in all: 'setChunkSize',
+    'chunkSize', 'nextDataBlockSize', 'readPointer', 'readPointerAtPosition',
+    'free', 'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear',
+    'read', 'append', 'skip', 'canReadLine'. It can be made from Python, in 1
+    way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'const char
-      *QIODevicePrivate::QRingBufferRef::readPointerAtPosition(qint64 pos,
-      qint64 &length) const': takes a number to change where it is.
     - Qt's 'char *QIODevicePrivate::QRingBufferRef::reserve(qint64 bytes)':
       gives 'char', which has no cute class yet.
     - Qt's 'char *QIODevicePrivate::QRingBufferRef::reserveFront(qint64
@@ -182,10 +181,9 @@ class QIODevicePrivate(QObjectPrivate):
       the ritual made for Python, in a new cute
       QIODevicePrivate::QRingBufferRef.
     - Each name of Qt's QIODevicePrivate::QRingBufferRef that has no cute
-      function yet, 'indexOf', 'peek', 'putChar', 'readLine',
-      'readPointerAtPosition', 'reserve', 'reserveFront', 'ungetChar', holds
-      a function that raises 'NotImplementedError', and its docstring says
-      why.
+      function yet, 'indexOf', 'peek', 'putChar', 'readLine', 'reserve',
+      'reserveFront', 'ungetChar', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -267,7 +265,50 @@ class QIODevicePrivate(QObjectPrivate):
       chars = self.uglySide.call(
           'ritual_ZNK16QIODevicePrivate14QRingBufferRef11readPointerEv',
       )
-      return None if chars is None else chars.decode()
+      return None if not chars else ctypes.string_at(chars).decode()
+
+    @overload(int, int)
+    def readPointerAtPosition(
+        self,
+        pos: int,
+        length: int,
+    ) -> Tuple[Optional[str], int]:
+      """
+      Calls Qt's 'const char
+      *QIODevicePrivate::QRingBufferRef::readPointerAtPosition(qint64 pos,
+      qint64 &length) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html
+
+      Parameters
+      ----------
+
+      pos : int
+        Passed on as it is.
+
+      length : int
+        Qt reads it and may change it: the number as Qt left it is given back
+        after the result.
+
+      Returns
+      -------
+
+      Tuple[Optional[str], int]
+        The text Qt gave back. None when Qt gave back no text. Then what Qt
+        left in 'length'.
+      """
+      #  const char
+      #      *QIODevicePrivate::QRingBufferRef::readPointerAtPosition(qint64
+      #      pos, qint64 &length) const
+      length = ctypes.c_longlong(length)
+      chars = self.uglySide.call(
+          'ritual_ZNK16QIODevicePrivate14QRingBufferRef21readPointerAtPosit'
+          'ionExRx',
+          pos, ctypes.addressof(length),
+      )
+      given = None if not chars else ctypes.string_at(chars).decode()
+      return given, length.value
 
     def isEmpty(self) -> bool:
       """
@@ -603,20 +644,6 @@ class QIODevicePrivate(QObjectPrivate):
           "QIODevicePrivate::QRingBufferRef::readLine(char *data, qint64 "
           "maxLength, ReadLineOptions option)': names 'char', which has no "
           "cute class yet.")
-
-    @staticmethod
-    def readPointerAtPosition(*__, **_) -> Never:
-      """
-      Qt's 'const char
-      *QIODevicePrivate::QRingBufferRef::readPointerAtPosition(qint64 pos,
-      qint64 &length) const': takes a number to change where it is.
-      """
-      raise NotImplementedError(
-          "'QIODevicePrivate.QRingBufferRef.readPointerAtPosition' has no "
-          "cute function yet. Qt's 'const char "
-          "*QIODevicePrivate::QRingBufferRef::readPointerAtPosition(qint64 "
-          "pos, qint64 &length) const': takes a number to change where it "
-          "is.")
 
     @staticmethod
     def reserve(*__, **_) -> Never:

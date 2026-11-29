@@ -90,6 +90,12 @@ class QQmlPointFValueType(QPointF):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlPointFValueType'
 
+  #  What C++ makes a QQmlPointFValueType of, unasked, where a
+  #  QQmlPointFValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlPointFValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPointF', 'QPoint',)
+
   #  Qt's '~QQmlPointFValueType()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlPointFValueType behind a cute one, and removes
   #  it by this ritual.
@@ -145,7 +151,7 @@ class QQmlPointFValueType(QPointF):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQmlPointFValueType::setX(qreal a0)'.
 
@@ -154,14 +160,14 @@ class QQmlPointFValueType(QPointF):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQmlPointFValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN19QQmlPointFValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN19QQmlPointFValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQmlPointFValueType::setY(qreal a0)'.
 
@@ -170,11 +176,11 @@ class QQmlPointFValueType(QPointF):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQmlPointFValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN19QQmlPointFValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN19QQmlPointFValueType4setYEd', y)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

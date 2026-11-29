@@ -81,6 +81,12 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
 
+  #  What C++ makes a QScatterDataItem of, unasked, where a QScatterDataItem
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QScatterDataItem is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QVector3D',)
+
   #  Qt's '~QScatterDataItem()'. Naming it makes this a value class: Python
   #  owns every C++ QScatterDataItem behind a cute one, and removes it by
   #  this ritual.

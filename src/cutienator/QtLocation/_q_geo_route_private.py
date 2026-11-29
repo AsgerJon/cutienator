@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -49,22 +50,14 @@ class QGeoRoutePrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoRoutePrivate that has a ritual and that Python
-  can call so far, 26 names in all: 'setId', 'id', 'setRequest', 'request',
-  'setBounds', 'bounds', 'setTravelTime', 'travelTime', 'setDistance',
-  'distance', 'setTravelMode', 'travelMode', 'setPath', 'path',
-  'setFirstSegment', 'firstSegment', 'segmentsCount', 'segments',
-  'setRouteLegs', 'routeLegs', 'setExtendedAttributes', 'extendedAttributes',
-  'setLegIndex', 'legIndex', 'setContainingRoute', 'containingRoute'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'bool QGeoRoutePrivate::operator==(const QGeoRoutePrivate &other)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QGeoRoutePrivate::equals(const QGeoRoutePrivate &other)
-    const': takes a type Python has no way to hand over yet.
+  can call so far, 28 names in all: '__eq__', 'equals', 'setId', 'id',
+  'setRequest', 'request', 'setBounds', 'bounds', 'setTravelTime',
+  'travelTime', 'setDistance', 'distance', 'setTravelMode', 'travelMode',
+  'setPath', 'path', 'setFirstSegment', 'firstSegment', 'segmentsCount',
+  'segments', 'setRouteLegs', 'routeLegs', 'setExtendedAttributes',
+  'extendedAttributes', 'setLegIndex', 'legIndex', 'setContainingRoute',
+  'containingRoute'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -83,8 +76,8 @@ class QGeoRoutePrivate(QSharedData):
     is as in C++.
   - Python never removes the C++ QGeoRoutePrivate.
   - Each name of Qt's QGeoRoutePrivate that has no cute function yet,
-    'equals', 'forEachSegment', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'forEachSegment', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +103,26 @@ class QGeoRoutePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def equals(self, other: QGeoRoutePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoRoutePrivate::equals(const QGeoRoutePrivate &other)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouteprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QGeoRoutePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoRoutePrivate::equals(const QGeoRoutePrivate &other) const
+    return self.uglySide.call(
+        'ritual_ZNK16QGeoRoutePrivate6equalsERKS_', self._addressOf(other),
+    )
 
   def id(self) -> str:
     """
@@ -593,6 +606,35 @@ class QGeoRoutePrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __eq__(self, other: QGeoRoutePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoRoutePrivate::operator==(const QGeoRoutePrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouteprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoRoutePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoRoutePrivate::operator==(const QGeoRoutePrivate &other) const
+    return self.uglySide.call(
+        'ritual_ZNK16QGeoRoutePrivateeqERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,17 +658,6 @@ class QGeoRoutePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool QGeoRoutePrivate::equals(const QGeoRoutePrivate &other)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRoutePrivate.equals' has no cute function yet. Qt's 'bool "
-        "QGeoRoutePrivate::equals(const QGeoRoutePrivate &other) const': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def forEachSegment(*__, **_) -> Never:

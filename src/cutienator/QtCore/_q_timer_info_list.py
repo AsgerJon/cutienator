@@ -190,7 +190,7 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
 
   @overload(QTimerInfo)
   @overload(NoneType)
-  def timerInsert(self, a0: Optional[QTimerInfo]) -> None:
+  def timerInsert(self, ti: Optional[QTimerInfo]) -> None:
     """
     Calls Qt's 'void QTimerInfoList::timerInsert(QTimerInfo *a0)'.
 
@@ -199,14 +199,14 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QTimerInfo]
+    ti : Optional[QTimerInfo]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QTimerInfoList::timerInsert(QTimerInfo *a0)
     self.uglySide.call(
         'ritual_ZN14QTimerInfoList11timerInsertEP10QTimerInfo',
-        self._addressOf(a0),
+        self._addressOf(ti),
     )
 
   @overload(Qt.TimerId)

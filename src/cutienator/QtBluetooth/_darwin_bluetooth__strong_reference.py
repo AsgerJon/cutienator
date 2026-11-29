@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -33,14 +34,8 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DarwinBluetooth::StrongReference that has a ritual
-  and that Python can call so far, 1 name in all: '__bool__'. It can be made
-  from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void DarwinBluetooth::StrongReference::swap(StrongReference
-    &other)': takes a type Python has no way to hand over yet.
+  and that Python can call so far, 2 names in all: 'swap', '__bool__'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -60,8 +55,8 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ DarwinBluetooth::StrongReference.
   - Each name of Qt's DarwinBluetooth::StrongReference that has no cute
-    function yet, 'getAs', 'release', 'reset', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'getAs', 'release', 'reset', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +147,28 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: StrongReference) -> None:
+    """
+    Calls Qt's 'void DarwinBluetooth::StrongReference::swap(StrongReference
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/darwinbluetooth-strongreference.html#swap
+
+    Parameters
+    ----------
+
+    other : StrongReference
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DarwinBluetooth::StrongReference::swap(StrongReference &other)
+    self.uglySide.call(
+        'ritual_ZN15DarwinBluetooth15StrongReference4swapERS0_',
+        self._addressOf(other),
+    )
+
   @staticmethod
   def getAs(*__, **_) -> Never:
     """
@@ -219,14 +236,3 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void DarwinBluetooth::StrongReference::swap(StrongReference
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DarwinBluetooth.StrongReference.swap' has no cute function yet. "
-        "Qt's 'void DarwinBluetooth::StrongReference::swap(StrongReference "
-        "&other)': takes a type Python has no way to hand over yet.")

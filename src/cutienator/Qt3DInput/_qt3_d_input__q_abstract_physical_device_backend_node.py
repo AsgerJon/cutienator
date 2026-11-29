@@ -54,8 +54,9 @@ class QAbstractPhysicalDeviceBackendNode(Qt3DInput.Input.BackendNode):
 
   - Qt's 'Qt3DInput::QAbstractPhysicalDeviceBackendNode::
     QAbstractPhysicalDeviceBackendNode(
-    QAbstractPhysicalDeviceBackendNodePrivate &dd)': takes a type Python has
-    no way to hand over yet.
+    QAbstractPhysicalDeviceBackendNodePrivate &dd)': names
+    'Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate', which has no cute
+    class yet.
   - Qt's 'QAbstractPhysicalDeviceBackendNodePrivate
     *Qt3DInput::QAbstractPhysicalDeviceBackendNode::d_func()': gives
     'Qt3DInput::QAbstractPhysicalDeviceBackendNodePrivate', which has no cute

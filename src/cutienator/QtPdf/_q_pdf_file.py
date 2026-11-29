@@ -133,6 +133,12 @@ class QPdfFile(QFile):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfFile'
 
+  #  What C++ makes a QPdfFile of, unasked, where a QPdfFile is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPdfFile is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPdfDocument',)
+
   #  Fallback Variables
 
   #  Private Variables

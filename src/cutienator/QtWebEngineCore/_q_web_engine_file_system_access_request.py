@@ -18,8 +18,6 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QUrl
 
 
@@ -37,9 +35,9 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineFileSystemAccessRequest that has a ritual
-  and that Python can call so far, 8 names in all: 'accept', 'reject',
-  'origin', 'filePath', 'handleType', 'accessFlags', '__eq__', '__ne__'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  and that Python can call so far, 9 names in all: 'swap', 'accept',
+  'reject', 'origin', 'filePath', 'handleType', 'accessFlags', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +58,6 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     'QWebEngineFileSystemAccessRequest::~QWebEngineFileSystemAccessRequest(
     )': the destructor: Python removes its C++
     QWebEngineFileSystemAccessRequest by it, and has no other use for it.
-  - Qt's 'void
-    QWebEngineFileSystemAccessRequest::swap(QWebEngineFileSystemAccessRequest
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's
     'QWebEngineFileSystemAccessRequest::QWebEngineFileSystemAccessRequest(
     std::shared_ptr<QtWebEngineCore::
@@ -87,9 +82,6 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
   - A function giving a QWebEngineFileSystemAccessRequest back gives a copy
     the ritual made for Python, in a new cute
     QWebEngineFileSystemAccessRequest.
-  - Each name of Qt's QWebEngineFileSystemAccessRequest that has no cute
-    function yet, 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineFileSystemAccessRequest, each a
@@ -369,6 +361,30 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QWebEngineFileSystemAccessRequest) -> None:
+    """
+    Calls Qt's 'void
+    QWebEngineFileSystemAccessRequest::swap(QWebEngineFileSystemAccessRequest
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginefilesystemaccessrequest.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineFileSystemAccessRequest
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QWebEngineFileSystemAccessRequest::swap(
+    #      QWebEngineFileSystemAccessRequest &other)
+    self.uglySide.call(
+        'ritual_ZN33QWebEngineFileSystemAccessRequest4swapERS_',
+        self._addressOf(other),
+    )
+
   def accept(self) -> None:
     """
     Calls Qt's 'void QWebEngineFileSystemAccessRequest::accept()'.
@@ -392,16 +408,3 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN33QWebEngineFileSystemAccessRequest6rejectEv',
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QWebEngineFileSystemAccessRequest::swap(QWebEngineFileSystemAccessRequest
-    &other)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineFileSystemAccessRequest.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QWebEngineFileSystemAccessRequest::swap(QWebEngineFileSystemAccessR"
-        "equest &other)': takes a type Python has no way to hand over yet.")

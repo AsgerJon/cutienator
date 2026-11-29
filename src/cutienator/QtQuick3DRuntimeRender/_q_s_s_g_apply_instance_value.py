@@ -23,12 +23,13 @@ from ..QtQuick3DUtils import QSSGRenderShaderValue
 from . import QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDebug = WAIT['QDebug']
 
 
 class QSSGApplyInstanceValue(QSSGCommand):
@@ -46,14 +47,13 @@ class QSSGApplyInstanceValue(QSSGCommand):
   What exists
   -----------
 
-  No function of Qt's QSSGApplyInstanceValue yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  Every function of Qt's QSSGApplyInstanceValue that has a ritual and that
+  Python can call so far, 1 name in all: 'addDebug'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGApplyInstanceValue::addDebug(QDebug &stream) const': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QSSGApplyInstanceValue::~QSSGApplyInstanceValue()': the destructor:
     Python removes its C++ QSSGApplyInstanceValue by it, and has no other use
     for it.
@@ -212,3 +212,24 @@ class QSSGApplyInstanceValue(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGApplyInstanceValue::addDebug(QDebug &stream) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgapplyinstancevalue.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGApplyInstanceValue::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK22QSSGApplyInstanceValue8addDebugER6QDebug',
+        self._addressOf(stream),
+    )

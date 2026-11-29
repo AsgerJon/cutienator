@@ -18,7 +18,7 @@ from ..QtCore import QObject
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -43,8 +43,8 @@ class QAbstractAnimation(QObject):
   and that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'animationName', 'animationType', 'position', 'duration',
   'setAnimationName', 'setPosition', 'setDuration', 'animationNameChanged',
-  'positionChanged', 'durationChanged', 'd_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'positionChanged', 'durationChanged', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +54,6 @@ class QAbstractAnimation(QObject):
   - Qt's 'int
     Qt3DAnimation::QAbstractAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
-    QAbstractAnimationPrivate &dd, QObject *parent)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'const QAbstractAnimationPrivate
     *Qt3DAnimation::QAbstractAnimation::d_func() const': takes in Python what
     'QAbstractAnimationPrivate *Qt3DAnimation::QAbstractAnimation::d_func()'
@@ -81,9 +78,6 @@ class QAbstractAnimation(QObject):
   - Qt tells when it has removed the C++ Qt3DAnimation::QAbstractAnimation.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QAbstractAnimation that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DAnimation::QAbstractAnimation, each a
@@ -339,19 +333,41 @@ class QAbstractAnimation(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'])
+  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'], QObject)
+  @overload(WAIT['Qt3DAnimation.QAbstractAnimationPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DAnimation.QAbstractAnimationPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
-    QAbstractAnimationPrivate &dd, QObject *parent)': takes a type Python has
-    no way to hand over yet.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
+    QAbstractAnimationPrivate &dd, QObject *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qabstractanimation.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DAnimation.QAbstractAnimationPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QAbstractAnimation.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(QAbstractAni"
-        "mationPrivate &dd, QObject *parent)': takes a type Python has no "
-        "way to hand over yet.")
+    #  Qt3DAnimation::QAbstractAnimation::QAbstractAnimation(
+    #      QAbstractAnimationPrivate &dd, QObject *parent)
+    self._noteCreation(QAbstractAnimation, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnim'
+        'ationPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

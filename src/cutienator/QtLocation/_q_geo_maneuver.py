@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from ..QtPositioning import QGeoCoordinate
 else:
@@ -43,12 +41,13 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoManeuver that has a ritual and that Python can
-  call so far, 18 names in all: '__eq__', '__ne__', 'isValid', 'setPosition',
-  'position', 'setInstructionText', 'instructionText', 'setDirection',
-  'direction', 'setTimeToNextInstruction', 'timeToNextInstruction',
-  'setDistanceToNextInstruction', 'distanceToNextInstruction', 'setWaypoint',
-  'waypoint', 'setExtendedAttributes', 'extendedAttributes', 'isEqual'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  call so far, 19 names in all: 'swap', '__eq__', '__ne__', 'isValid',
+  'setPosition', 'position', 'setInstructionText', 'instructionText',
+  'setDirection', 'direction', 'setTimeToNextInstruction',
+  'timeToNextInstruction', 'setDistanceToNextInstruction',
+  'distanceToNextInstruction', 'setWaypoint', 'waypoint',
+  'setExtendedAttributes', 'extendedAttributes', 'isEqual'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +60,6 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGeoManeuver &QGeoManeuver::operator=(QGeoManeuver &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoManeuver::swap(QGeoManeuver &other)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -81,9 +78,6 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoManeuver back gives a copy the ritual made for
     Python, in a new cute QGeoManeuver.
-  - Each name of Qt's QGeoManeuver that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QGeoManeuver, each a class in here as in C++,
@@ -555,13 +549,21 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QGeoManeuver) -> None:
     """
-    Qt's 'void QGeoManeuver::swap(QGeoManeuver &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QGeoManeuver::swap(QGeoManeuver &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeomaneuver.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoManeuver
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGeoManeuver.swap' has no cute function yet. Qt's 'void "
-        "QGeoManeuver::swap(QGeoManeuver &other)': takes a type Python has "
-        "no way to hand over yet.")
+    #  void QGeoManeuver::swap(QGeoManeuver &other)
+    self.uglySide.call(
+        'ritual_ZN12QGeoManeuver4swapERS_', self._addressOf(other),
+    )

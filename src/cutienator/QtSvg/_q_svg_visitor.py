@@ -496,7 +496,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
 
   @overload(QSvgNode)
   @overload(NoneType)
-  def visitNode(self, a0: Optional[QSvgNode]) -> None:
+  def visitNode(self, node: Optional[QSvgNode]) -> None:
     """
     Calls Qt's 'void QSvgVisitor::visitNode(const QSvgNode *a0)'.
 
@@ -505,7 +505,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSvgNode]
+    node : Optional[QSvgNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -513,7 +513,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN11QSvgVisitor9visitNodeEPK8QSvgNode'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSvgVisitor9visitNodeEPK8QSvgNode'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSvgStructureNode)
   @overload(NoneType)
@@ -548,7 +548,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
 
   @overload(QSvgStructureNode)
   @overload(NoneType)
-  def visitStructureNodeEnd(self, a0: Optional[QSvgStructureNode]) -> None:
+  def visitStructureNodeEnd(self, node: Optional[QSvgStructureNode]) -> None:
     """
     Calls Qt's 'void QSvgVisitor::visitStructureNodeEnd(const
     QSvgStructureNode *a0)'.
@@ -559,7 +559,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QSvgStructureNode]
+    node : Optional[QSvgStructureNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -571,7 +571,7 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZN11QSvgVisitor21visitStructureNodeEndEPK17QSvgStruct'
           'ureNode')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(QSvgAnimateNode)
   @overload(NoneType)

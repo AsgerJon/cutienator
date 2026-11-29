@@ -139,6 +139,15 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJSValue'
 
+  #  What C++ makes a QJSValue of, unasked, where a QJSValue is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QJSValue is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'QJSValue.SpecialValue', 'bool', 'int', 'float', 'str',
+      'QLatin1String',
+  )
+
   #  Qt's '~QJSValue()'. Naming it makes this a value class: Python owns
   #  every C++ QJSValue behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QJSValueD1Ev'

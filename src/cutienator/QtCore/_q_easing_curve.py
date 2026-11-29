@@ -18,13 +18,14 @@ from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
-  from . import QDebug, QPointF
+  from . import QDataStream, QDebug, QPointF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QPointF = WAIT['QPointF']
 
@@ -42,11 +43,11 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QEasingCurve that has a ritual and that Python can
-  call so far, 16 names in all: 'amplitude', 'setAmplitude', 'period',
-  'setPeriod', 'overshoot', 'setOvershoot', 'addCubicBezierSegment',
-  'addTCBSegment', 'toCubicSpline', 'type', 'setType', 'valueForProgress',
-  'fromCubicBezier', '__rlshift__', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 17 names in all: 'swap', 'amplitude', 'setAmplitude',
+  'period', 'setPeriod', 'overshoot', 'setOvershoot',
+  'addCubicBezierSegment', 'addTCBSegment', 'toCubicSpline', 'type',
+  'setType', 'valueForProgress', 'fromCubicBezier', '__rlshift__', '__eq__',
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,14 +60,10 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QEasingCurve &QEasingCurve::operator=(QEasingCurve &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QEasingCurve::swap(QEasingCurve &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void QEasingCurve::setCustomType(EasingFunction func)': takes a
     type Python has no way to hand over yet.
   - Qt's 'EasingFunction QEasingCurve::customType() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QEasingCurve &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QEasingCurve &a1)': an
     operator between other classes, written inside this one.
 
@@ -88,7 +85,7 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   - A function giving a QEasingCurve back gives a copy the ritual made for
     Python, in a new cute QEasingCurve.
   - Each name of Qt's QEasingCurve that has no cute function yet,
-    'customType', 'setCustomType', 'swap', holds a function that raises
+    'customType', 'setCustomType', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -194,6 +191,12 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QEasingCurve'
+
+  #  What C++ makes a QEasingCurve of, unasked, where a QEasingCurve is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QEasingCurve is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QEasingCurve.Type',)
 
   #  Qt's '~QEasingCurve()'. Naming it makes this a value class: Python owns
   #  every C++ QEasingCurve behind a cute one, and removes it by this ritual.
@@ -397,6 +400,36 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     from . import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QEasingCurve
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeasingcurve.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QEasingCurve &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK12QEasingCurve',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -531,6 +564,25 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QEasingCurve) -> None:
+    """
+    Calls Qt's 'void QEasingCurve::swap(QEasingCurve &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeasingcurve.html#swap
+
+    Parameters
+    ----------
+
+    other : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QEasingCurve::swap(QEasingCurve &other)
+    self.uglySide.call(
+        'ritual_ZN12QEasingCurve4swapERS_', self._addressOf(other),
+    )
+
   @overload(QPointF, QPointF, QPointF)
   def addCubicBezierSegment(
       self,
@@ -626,14 +678,3 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
         "'QEasingCurve.setCustomType' has no cute function yet. Qt's 'void "
         "QEasingCurve::setCustomType(EasingFunction func)': takes a type "
         "Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QEasingCurve::swap(QEasingCurve &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QEasingCurve.swap' has no cute function yet. Qt's 'void "
-        "QEasingCurve::swap(QEasingCurve &other)': takes a type Python has "
-        "no way to hand over yet.")

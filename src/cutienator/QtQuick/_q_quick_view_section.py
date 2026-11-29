@@ -164,6 +164,12 @@ class QQuickViewSection(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickViewSection'
 
+  #  What C++ makes a QQuickViewSection of, unasked, where a
+  #  QQuickViewSection is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQuickViewSection is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickListView',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -265,7 +271,7 @@ class QQuickViewSection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setProperty(self, a0: str) -> None:
+  def setProperty(self, property: str) -> None:
     """
     Calls Qt's 'void QQuickViewSection::setProperty(const QString &a0)'.
 
@@ -274,16 +280,16 @@ class QQuickViewSection(QObject):
     Parameters
     ----------
 
-    a0 : str
+    property : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickViewSection::setProperty(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN17QQuickViewSection11setPropertyERK7QString', a0,
+        'ritual_ZN17QQuickViewSection11setPropertyERK7QString', property,
     )
 
   @overload(SectionCriteria)
-  def setCriteria(self, a0: SectionCriteria) -> None:
+  def setCriteria(self, criteria: SectionCriteria) -> None:
     """
     Calls Qt's 'void QQuickViewSection::setCriteria(SectionCriteria a0)'.
 
@@ -292,13 +298,13 @@ class QQuickViewSection(QObject):
     Parameters
     ----------
 
-    a0 : SectionCriteria
+    criteria : SectionCriteria
       Passed on as its number.
     """
     #  void QQuickViewSection::setCriteria(SectionCriteria a0)
     self.uglySide.call(
         'ritual_ZN17QQuickViewSection11setCriteriaENS_15SectionCriteriaE',
-        a0.value,
+        criteria.value,
     )
 
   @overload(QQmlComponent)

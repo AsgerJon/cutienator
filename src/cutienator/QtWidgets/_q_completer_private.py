@@ -150,7 +150,7 @@ class QCompleterPrivate(QObjectPrivate):
 
   @overload(QModelIndex)
   @overload(QModelIndex, bool)
-  def setCurrentIndex(self, a0: QModelIndex, a1: bool = True) -> None:
+  def setCurrentIndex(self, index: QModelIndex, select: bool = True) -> None:
     """
     Calls Qt's 'void QCompleterPrivate::setCurrentIndex(QModelIndex a0, bool
     a1)'.
@@ -161,17 +161,17 @@ class QCompleterPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : bool
+    select : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QCompleterPrivate::setCurrentIndex(QModelIndex a0, bool a1)
     self.uglySide.call(
         'ritual_ZN17QCompleterPrivate15setCurrentIndexE11QModelIndexb',
-        self._valueOf(a0), a1,
+        self._valueOf(index), select,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +239,7 @@ class QCompleterPrivate(QObjectPrivate):
     return QCompleter._cuteAt(address)
 
   @overload(QRect)
-  def showPopup(self, a0: QRect) -> None:
+  def showPopup(self, rect: QRect) -> None:
     """
     Calls Qt's 'void QCompleterPrivate::showPopup(const QRect &a0)'.
 
@@ -248,17 +248,22 @@ class QCompleterPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QRect
+    rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QCompleterPrivate::showPopup(const QRect &a0)
     self.uglySide.call(
-        'ritual_ZN17QCompleterPrivate9showPopupERK5QRect', self._valueOf(a0),
+        'ritual_ZN17QCompleterPrivate9showPopupERK5QRect',
+        self._valueOf(rect),
     )
 
   @overload(QModelIndex)
   @overload(QModelIndex, bool)
-  def _q_complete(self, a0: QModelIndex, a1: bool = False) -> None:
+  def _q_complete(
+      self,
+      index: QModelIndex,
+      highlighted: bool = False,
+  ) -> None:
     """
     Calls Qt's 'void QCompleterPrivate::_q_complete(QModelIndex a0, bool
     a1)'.
@@ -268,21 +273,21 @@ class QCompleterPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : bool
+    highlighted : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  void QCompleterPrivate::_q_complete(QModelIndex a0, bool a1)
     self.uglySide.call(
         'ritual_ZN17QCompleterPrivate11_q_completeE11QModelIndexb',
-        self._valueOf(a0), a1,
+        self._valueOf(index), highlighted,
     )
 
   @overload(QItemSelection)
-  def _q_completionSelected(self, a0: QItemSelection) -> None:
+  def _q_completionSelected(self, selection: QItemSelection) -> None:
     """
     Calls Qt's 'void QCompleterPrivate::_q_completionSelected(const
     QItemSelection &a0)'.
@@ -293,7 +298,7 @@ class QCompleterPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QItemSelection
+    selection : QItemSelection
       Passed on as a value: Qt reads the C++ QItemSelection, which stays
       Python's own.
     """
@@ -302,7 +307,7 @@ class QCompleterPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN17QCompleterPrivate21_q_completionSelectedERK14QItemSelec'
         'tion',
-        self._valueOf(a0),
+        self._valueOf(selection),
     )
 
   def _q_autoResizePopup(self) -> None:

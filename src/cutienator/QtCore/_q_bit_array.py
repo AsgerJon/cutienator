@@ -7,19 +7,25 @@ QBitArray binding of the Qt C++
 #  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QSysInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QBitRef
+  from . import QBitRef, QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -39,11 +45,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBitArray that has a ritual and that Python can call
-  so far, 27 names in all: '__and__', '__or__', '__xor__', '__invert__',
-  'size', 'count', 'isEmpty', 'isNull', 'resize', 'detach', 'isDetached',
-  'clear', 'testBit', 'setBit', 'clearBit', 'toggleBit', 'at', '__getitem__',
-  '__iand__', '__ior__', '__ixor__', 'fill', 'truncate', 'bits', 'fromBits',
-  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  so far, 30 names in all: '__and__', '__or__', '__xor__', '__rlshift__',
+  '__invert__', 'swap', 'size', 'count', 'isEmpty', 'isNull', 'resize',
+  'detach', 'isDetached', 'clear', 'testBit', 'setBit', 'clearBit',
+  'toggleBit', 'at', '__getitem__', '__iand__', '__ior__', '__ixor__',
+  'fill', 'truncate', 'bits', 'fromBits', 'toUInt32', '__eq__', '__ne__'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +73,6 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     type Python has no way to hand over yet.
   - Qt's 'QBitArray operator^(QBitArray &&a1, QBitArray &&a2)': an operator
     between other classes, written inside this one.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QBitArray &a1)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QBitArray &a1)': an
     operator between other classes, written inside this one.
   - Qt's 'QBitArray::QBitArray(QByteArrayData &&dd)': takes a type Python has
@@ -78,8 +83,6 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     no way to hand over yet.
   - Qt's 'QBitArray &QBitArray::operator=(QBitArray &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QBitArray::swap(QBitArray &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'bool QBitArray::operator[](qsizetype i) const': takes in Python
     what 'QBitRef QBitArray::operator[](qsizetype i)' takes.
   - Qt's 'QBitArray &QBitArray::operator&=(QBitArray &&a0)': takes a type
@@ -88,12 +91,10 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QBitArray &QBitArray::operator^=(QBitArray &&a0)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'quint32 QBitArray::toUInt32(QSysInfo::Endian endianness, bool *ok)
-    const': takes a number to change where it is.
-  - Qt's 'DataPtr &QBitArray::data_ptr()': gives a type Python has no way to
-    take yet.
-  - Qt's 'const DataPtr &QBitArray::data_ptr() const': gives a type Python
-    has no way to take yet.
+  - Qt's 'DataPtr &QBitArray::data_ptr()': gives 'QArrayDataPointer<char>',
+    which has no cute class yet.
+  - Qt's 'const DataPtr &QBitArray::data_ptr() const': gives
+    'QArrayDataPointer<char>', which has no cute class yet.
   - Qt's 'QBitArray::~QBitArray()': the destructor: Python removes its C++
     QBitArray by it, and has no other use for it.
 
@@ -115,8 +116,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   - A function giving a QBitArray back gives a copy the ritual made for
     Python, in a new cute QBitArray.
   - Each name of Qt's QBitArray that has no cute function yet, 'bitLocation',
-    'data_ptr', 'inverted_inplace', 'swap', 'toUInt32', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'data_ptr', 'inverted_inplace', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,7 +287,36 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QBitArray::bits() const
     chars = self.uglySide.call('ritual_ZNK9QBitArray4bitsEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @overload(QSysInfo.Endian)
+  def toUInt32(self, endianness: QSysInfo.Endian) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'quint32 QBitArray::toUInt32(QSysInfo::Endian endianness, bool
+    *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#toUInt32
+
+    Parameters
+    ----------
+
+    endianness : QSysInfo.Endian
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  quint32 QBitArray::toUInt32(QSysInfo::Endian endianness, bool *ok)
+    #      const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK9QBitArray8toUInt32EN8QSysInfo6EndianEPb',
+        endianness.value, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +476,45 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const QBitArray
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QBitArray &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK9QBitArray',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from . import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   def __invert__(self) -> QBitArray:
     """
     Calls Qt's 'QBitArray operator~(QBitArray a)'.
@@ -487,7 +556,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     return QBitRef._cuteOwning(address)
 
   @overload(THIS)
-  def __iand__(self, a0: QBitArray) -> QBitArray:
+  def __iand__(self, other: QBitArray) -> QBitArray:
     """
     Calls Qt's 'QBitArray &QBitArray::operator&=(const QBitArray &a0)'.
 
@@ -496,12 +565,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QBitArray
+    other : QBitArray
       Passed on as a value: Qt reads the C++ QBitArray, which stays Python's
       own.
     """
     #  QBitArray &QBitArray::operator&=(const QBitArray &a0)
-    self.uglySide.call('ritual_ZN9QBitArrayaNERKS_', self._valueOf(a0))
+    self.uglySide.call('ritual_ZN9QBitArrayaNERKS_', self._valueOf(other))
     return self
 
   @overload.fallback
@@ -514,7 +583,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ior__(self, a0: QBitArray) -> QBitArray:
+  def __ior__(self, other: QBitArray) -> QBitArray:
     """
     Calls Qt's 'QBitArray &QBitArray::operator|=(const QBitArray &a0)'.
 
@@ -523,12 +592,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QBitArray
+    other : QBitArray
       Passed on as a value: Qt reads the C++ QBitArray, which stays Python's
       own.
     """
     #  QBitArray &QBitArray::operator|=(const QBitArray &a0)
-    self.uglySide.call('ritual_ZN9QBitArrayoRERKS_', self._valueOf(a0))
+    self.uglySide.call('ritual_ZN9QBitArrayoRERKS_', self._valueOf(other))
     return self
 
   @overload.fallback
@@ -541,7 +610,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ixor__(self, a0: QBitArray) -> QBitArray:
+  def __ixor__(self, other: QBitArray) -> QBitArray:
     """
     Calls Qt's 'QBitArray &QBitArray::operator^=(const QBitArray &a0)'.
 
@@ -550,12 +619,12 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QBitArray
+    other : QBitArray
       Passed on as a value: Qt reads the C++ QBitArray, which stays Python's
       own.
     """
     #  QBitArray &QBitArray::operator^=(const QBitArray &a0)
-    self.uglySide.call('ritual_ZN9QBitArrayeOERKS_', self._valueOf(a0))
+    self.uglySide.call('ritual_ZN9QBitArrayeOERKS_', self._valueOf(other))
     return self
 
   @overload.fallback
@@ -705,6 +774,25 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QBitArray) -> None:
+    """
+    Calls Qt's 'void QBitArray::swap(QBitArray &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitarray.html#swap
+
+    Parameters
+    ----------
+
+    other : QBitArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBitArray::swap(QBitArray &other)
+    self.uglySide.call(
+        'ritual_ZN9QBitArray4swapERS_', self._addressOf(other),
+    )
+
   @overload(int)
   def resize(self, size: int) -> None:
     """
@@ -844,16 +932,17 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    - Qt's 'DataPtr &QBitArray::data_ptr()': gives a type Python has no way
-      to take yet.
-    - Qt's 'const DataPtr &QBitArray::data_ptr() const': gives a type Python
-      has no way to take yet.
+    - Qt's 'DataPtr &QBitArray::data_ptr()': gives 'QArrayDataPointer<char>',
+      which has no cute class yet.
+    - Qt's 'const DataPtr &QBitArray::data_ptr() const': gives
+      'QArrayDataPointer<char>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBitArray.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QBitArray::data_ptr()': gives a type Python has no way to take "
-        "yet. Qt's 'const DataPtr &QBitArray::data_ptr() const': gives a "
-        "type Python has no way to take yet.")
+        "&QBitArray::data_ptr()': gives 'QArrayDataPointer<char>', which "
+        "has no cute class yet. Qt's 'const DataPtr &QBitArray::data_ptr() "
+        "const': gives 'QArrayDataPointer<char>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def inverted_inplace(*__, **_) -> Never:
@@ -865,25 +954,3 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
         "'QBitArray.inverted_inplace' has no cute function yet. Qt's "
         "'QBitArray QBitArray::inverted_inplace()': can only be called on a "
         "value about to be thrown away.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QBitArray::swap(QBitArray &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBitArray.swap' has no cute function yet. Qt's 'void "
-        "QBitArray::swap(QBitArray &other)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def toUInt32(*__, **_) -> Never:
-    """
-    Qt's 'quint32 QBitArray::toUInt32(QSysInfo::Endian endianness, bool *ok)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QBitArray.toUInt32' has no cute function yet. Qt's 'quint32 "
-        "QBitArray::toUInt32(QSysInfo::Endian endianness, bool *ok) const': "
-        "takes a number to change where it is.")

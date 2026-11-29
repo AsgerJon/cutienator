@@ -36,6 +36,16 @@ PYTHON_NUMBERS = dict(
     bool='bool', float='float', double='float',
 )
 
+#  The 'ctypes' number of each word a number goes by in a sigil: a number
+#  Qt changes where it is lives in one of these for the call.
+CTYPES_NUMBERS = {
+    'bool': 'c_bool', 'signed char': 'c_byte', 'unsigned char': 'c_ubyte',
+    'short': 'c_short', 'unsigned short': 'c_ushort', 'int': 'c_int',
+    'unsigned int': 'c_uint', 'long': 'c_long', 'unsigned long': 'c_ulong',
+    'long long': 'c_longlong', 'unsigned long long': 'c_ulonglong',
+    'size_t': 'c_size_t', 'float': 'c_float', 'double': 'c_double',
+}
+
 #  The words Python has for the names of Qt that are words of Python in
 #  an enum.
 PYTHON_WORDS = {'None': 'NULL', 'True': 'TRUE', 'False': 'FALSE'}

@@ -141,6 +141,12 @@ class QGraphicsScale(QGraphicsTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsScale'
 
+  #  What C++ makes a QGraphicsScale of, unasked, where a QGraphicsScale is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGraphicsScale is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QGraphicsScale Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -245,7 +251,7 @@ class QGraphicsScale(QGraphicsTransform):
     )
 
   @overload(float)
-  def setXScale(self, a0: float) -> None:
+  def setXScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QGraphicsScale::setXScale(qreal a0)'.
 
@@ -254,14 +260,14 @@ class QGraphicsScale(QGraphicsTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QGraphicsScale::setXScale(qreal a0)
-    self.uglySide.call('ritual_ZN14QGraphicsScale9setXScaleEd', a0)
+    self.uglySide.call('ritual_ZN14QGraphicsScale9setXScaleEd', scale)
 
   @overload(float)
-  def setYScale(self, a0: float) -> None:
+  def setYScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QGraphicsScale::setYScale(qreal a0)'.
 
@@ -270,14 +276,14 @@ class QGraphicsScale(QGraphicsTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QGraphicsScale::setYScale(qreal a0)
-    self.uglySide.call('ritual_ZN14QGraphicsScale9setYScaleEd', a0)
+    self.uglySide.call('ritual_ZN14QGraphicsScale9setYScaleEd', scale)
 
   @overload(float)
-  def setZScale(self, a0: float) -> None:
+  def setZScale(self, scale: float) -> None:
     """
     Calls Qt's 'void QGraphicsScale::setZScale(qreal a0)'.
 
@@ -286,11 +292,11 @@ class QGraphicsScale(QGraphicsTransform):
     Parameters
     ----------
 
-    a0 : float
+    scale : float
       Passed on as it is.
     """
     #  void QGraphicsScale::setZScale(qreal a0)
-    self.uglySide.call('ritual_ZN14QGraphicsScale9setZScaleEd', a0)
+    self.uglySide.call('ritual_ZN14QGraphicsScale9setZScaleEd', scale)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

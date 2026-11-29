@@ -49,8 +49,9 @@ class QOpcUaInternalDataTypeNode(QObject):
   - Qt's 'int QOpcUaInternalDataTypeNode::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'const std::vector<std::unique_ptr<QOpcUaInternalDataTypeNode>>
-    &QOpcUaInternalDataTypeNode::children() const': gives a type Python has
-    no way to take yet.
+    &QOpcUaInternalDataTypeNode::children() const': gives
+    'std::vector<std::unique_ptr<QOpcUaInternalDataTypeNode>>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

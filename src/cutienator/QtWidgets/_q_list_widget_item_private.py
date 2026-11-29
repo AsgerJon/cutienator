@@ -82,6 +82,12 @@ class QListWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListWidgetItemPrivate'
 
+  #  What C++ makes a QListWidgetItemPrivate of, unasked, where a
+  #  QListWidgetItemPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QListWidgetItemPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QListWidgetItem',)
+
   #  Qt's '~QListWidgetItemPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QListWidgetItemPrivate behind a cute one, and
   #  removes it by this ritual.

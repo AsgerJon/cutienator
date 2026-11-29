@@ -69,7 +69,7 @@ class QWidgetTextControl(QInputControl):
   -----------
 
   Every function of Qt's QWidgetTextControl that has a ritual and that Python
-  can call so far, 97 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 98 names in all: 'metaObject', 'tr', 'd_func',
   'setDocument', 'document', 'setTextCursor', 'textCursor',
   'setTextInteractionFlags', 'textInteractionFlags',
   'mergeCurrentCharFormat', 'setCurrentCharFormat', 'currentCharFormat',
@@ -95,8 +95,8 @@ class QWidgetTextControl(QInputControl):
   'processEvent', 'drawContents', 'setFocus', 'inputMethodQuery',
   'createMimeDataFromSelection', 'canInsertFromMimeData',
   'insertFromMimeData', 'setFocusToAnchor', 'setFocusToNextOrPreviousAnchor',
-  'timerEvent', 'event'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'findNextPrevAnchor', 'timerEvent', 'event'. It can be made from Python, in
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,14 +111,11 @@ class QWidgetTextControl(QInputControl):
   - Qt's 'QWidgetTextControl::~QWidgetTextControl()': the destructor: Python
     never removes a C++ QWidgetTextControl.
   - Qt's 'void QWidgetTextControl::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': takes a type Python has
-    no way to hand over yet.
+    QList<QTextEdit::ExtraSelection> &selections)': names
+    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
   - Qt's 'QList<QTextEdit::ExtraSelection>
     QWidgetTextControl::extraSelections() const': gives a type Python has no
     way to take yet.
-  - Qt's 'bool QWidgetTextControl::findNextPrevAnchor(const QTextCursor
-    &from, bool next, QTextCursor &newAnchor)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -140,8 +137,8 @@ class QWidgetTextControl(QInputControl):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWidgetTextControl that has no cute function yet,
-    'extraSelections', 'findNextPrevAnchor', 'setExtraSelections', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'extraSelections', 'setExtraSelections', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1404,7 +1401,7 @@ class QWidgetTextControl(QInputControl):
   def setFocus(
       self,
       focus: bool,
-      a1: Qt.FocusReason = Qt.FocusReason.OtherFocusReason,
+      reason: Qt.FocusReason = Qt.FocusReason.OtherFocusReason,
   ) -> None:
     """
     Calls Qt's 'void QWidgetTextControl::setFocus(bool focus, Qt::FocusReason
@@ -1418,14 +1415,14 @@ class QWidgetTextControl(QInputControl):
     focus : bool
       Passed on as it is.
 
-    a1 : Qt.FocusReason
+    reason : Qt.FocusReason
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.FocusReason.OtherFocusReason.
     """
     #  void QWidgetTextControl::setFocus(bool focus, Qt::FocusReason a1)
     self.uglySide.call(
         'ritual_ZN18QWidgetTextControl8setFocusEbN2Qt11FocusReasonE',
-        focus, a1.value,
+        focus, reason.value,
     )
 
   @overload(QTextCursor)
@@ -2256,7 +2253,7 @@ class QWidgetTextControl(QInputControl):
     )
 
   @overload(str)
-  def linkHovered(self, a0: str) -> None:
+  def linkHovered(self, anchor: str) -> None:
     """
     Calls Qt's 'void QWidgetTextControl::linkHovered(const QString &a0)'.
 
@@ -2266,12 +2263,12 @@ class QWidgetTextControl(QInputControl):
     Parameters
     ----------
 
-    a0 : str
+    anchor : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QWidgetTextControl::linkHovered(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN18QWidgetTextControl11linkHoveredERK7QString', a0,
+        'ritual_ZN18QWidgetTextControl11linkHoveredERK7QString', anchor,
     )
 
   @overload(QTextBlock)
@@ -2485,6 +2482,42 @@ class QWidgetTextControl(QInputControl):
           'ta')
     self.uglySide.call(ritual, self._addressOf(source))
 
+  @overload(QTextCursor, bool, QTextCursor)
+  def findNextPrevAnchor(
+      self,
+      from_: QTextCursor,
+      next: bool,
+      newAnchor: QTextCursor,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QWidgetTextControl::findNextPrevAnchor(const QTextCursor
+    &from, bool next, QTextCursor &newAnchor)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrol.html#findNextPrevAnchor
+
+    Parameters
+    ----------
+
+    from_ : QTextCursor
+      Passed on as a value: Qt reads the C++ QTextCursor, which stays
+      Python's own.
+
+    next : bool
+      Passed on as it is.
+
+    newAnchor : QTextCursor
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QWidgetTextControl::findNextPrevAnchor(const QTextCursor &from,
+    #      bool next, QTextCursor &newAnchor)
+    return self.uglySide.call(
+        'ritual_ZN18QWidgetTextControl18findNextPrevAnchorERK11QTextCursorb'
+        'RS0_',
+        self._valueOf(from_), next, self._addressOf(newAnchor),
+    )
+
   @overload(QTimerEvent)
   @overload(NoneType)
   def timerEvent(self, e: Optional[QTimerEvent]) -> None:
@@ -2541,27 +2574,14 @@ class QWidgetTextControl(QInputControl):
         "has no way to take yet.")
 
   @staticmethod
-  def findNextPrevAnchor(*__, **_) -> Never:
-    """
-    Qt's 'bool QWidgetTextControl::findNextPrevAnchor(const QTextCursor
-    &from, bool next, QTextCursor &newAnchor)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControl.findNextPrevAnchor' has no cute function yet. "
-        "Qt's 'bool QWidgetTextControl::findNextPrevAnchor(const "
-        "QTextCursor &from, bool next, QTextCursor &newAnchor)': takes a "
-        "type Python has no way to hand over yet.")
-
-  @staticmethod
   def setExtraSelections(*__, **_) -> Never:
     """
     Qt's 'void QWidgetTextControl::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': takes a type Python has
-    no way to hand over yet.
+    QList<QTextEdit::ExtraSelection> &selections)': names
+    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWidgetTextControl.setExtraSelections' has no cute function yet. "
         "Qt's 'void QWidgetTextControl::setExtraSelections(const "
-        "QList<QTextEdit::ExtraSelection> &selections)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QTextEdit::ExtraSelection> &selections)': names "
+        "'QList<QTextEdit::ExtraSelection>', which has no cute class yet.")

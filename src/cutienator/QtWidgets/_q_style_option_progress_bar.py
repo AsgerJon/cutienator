@@ -91,6 +91,12 @@ class QStyleOptionProgressBar(QStyleOption):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionProgressBar'
 
+  #  What C++ makes a QStyleOptionProgressBar of, unasked, where a
+  #  QStyleOptionProgressBar is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionProgressBar is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionProgressBar()'. Naming it makes this a value class:
   #  Python owns every C++ QStyleOptionProgressBar behind a cute one, and
   #  removes it by this ritual.

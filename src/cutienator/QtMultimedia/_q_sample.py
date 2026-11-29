@@ -194,7 +194,7 @@ class QSample(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN7QSample8setErrorEv')
 
   @overload(QByteArray, QAudioFormat)
-  def setData(self, a0: QByteArray, a1: QAudioFormat) -> None:
+  def setData(self, data: QByteArray, format: QAudioFormat) -> None:
     """
     Calls Qt's 'void QSample::setData(QByteArray a0, QAudioFormat a1)'.
 
@@ -203,18 +203,18 @@ class QSample(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QByteArray
+    data : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    a1 : QAudioFormat
+    format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
       Python's own.
     """
     #  void QSample::setData(QByteArray a0, QAudioFormat a1)
     self.uglySide.call(
         'ritual_ZN7QSample7setDataE10QByteArray12QAudioFormat',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(data), self._valueOf(format),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

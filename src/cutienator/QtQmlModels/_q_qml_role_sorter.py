@@ -140,6 +140,12 @@ class QQmlRoleSorter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlRoleSorter'
 
+  #  What C++ makes a QQmlRoleSorter of, unasked, where a QQmlRoleSorter is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlRoleSorter is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlSorterBasePrivate',)
+
   #  A C++ QQmlRoleSorter Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

@@ -139,6 +139,12 @@ class QQmlLocalStorage(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlLocalStorage'
 
+  #  What C++ makes a QQmlLocalStorage of, unasked, where a QQmlLocalStorage
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlLocalStorage is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQmlLocalStorage Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

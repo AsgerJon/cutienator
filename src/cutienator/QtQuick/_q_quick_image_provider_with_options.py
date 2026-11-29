@@ -183,6 +183,13 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImageProviderWithOptions'
 
+  #  What C++ makes a QQuickImageProviderWithOptions of, unasked, where a
+  #  QQuickImageProviderWithOptions is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QQuickImageProviderWithOptions is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QQmlImageProviderBase.ImageType',)
+
   #  A C++ QQuickImageProviderWithOptions Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.

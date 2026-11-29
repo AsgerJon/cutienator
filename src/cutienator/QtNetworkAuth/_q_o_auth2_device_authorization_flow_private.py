@@ -108,6 +108,13 @@ class QOAuth2DeviceAuthorizationFlowPrivate(QAbstractOAuth2Private):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOAuth2DeviceAuthorizationFlowPrivate'
 
+  #  What C++ makes a QOAuth2DeviceAuthorizationFlowPrivate of, unasked,
+  #  where a QOAuth2DeviceAuthorizationFlowPrivate is taken: the one argument
+  #  of each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a QOAuth2DeviceAuthorizationFlowPrivate is taken makes one
+  #  of it; see 'CuteSpace'.
+  __implicit_from__ = ('QNetworkAccessManager',)
+
   #  Fallback Variables
 
   #  Private Variables

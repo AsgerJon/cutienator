@@ -26,11 +26,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor
+  from . import QQuickPalette, QQuickPaletteColorProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QQuickPalette = WAIT['QQuickPalette']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,7 +51,7 @@ class QQuickColorGroup(QObject):
   -----------
 
   Every function of Qt's QQuickColorGroup that has a ritual and that Python
-  can call so far, 92 names in all: 'metaObject', 'tr', 'alternateBase',
+  can call so far, 94 names in all: 'metaObject', 'tr', 'alternateBase',
   'setAlternateBase', 'resetAlternateBase', 'base', 'setBase', 'resetBase',
   'brightText', 'setBrightText', 'resetBrightText', 'button', 'setButton',
   'resetButton', 'buttonText', 'setButtonText', 'resetButtonText', 'dark',
@@ -63,15 +65,15 @@ class QQuickColorGroup(QObject):
   'resetToolTipText', 'window', 'setWindow', 'resetWindow', 'windowText',
   'setWindowText', 'resetWindowText', 'placeholderText',
   'setPlaceholderText', 'resetPlaceholderText', 'accent', 'setAccent',
-  'resetAccent', 'groupTag', 'setGroupTag', 'alternateBaseChanged',
-  'baseChanged', 'brightTextChanged', 'buttonChanged', 'buttonTextChanged',
-  'darkChanged', 'highlightChanged', 'highlightedTextChanged',
-  'lightChanged', 'linkChanged', 'linkVisitedChanged', 'midChanged',
-  'midlightChanged', 'shadowChanged', 'textChanged', 'toolTipBaseChanged',
-  'toolTipTextChanged', 'windowChanged', 'windowTextChanged',
-  'placeholderTextChanged', 'accentChanged', 'changed', 'defaultGroupTag',
-  'currentColorGroup', 'color'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'resetAccent', 'groupTag', 'setGroupTag', 'colorProvider',
+  'createWithParent', 'alternateBaseChanged', 'baseChanged',
+  'brightTextChanged', 'buttonChanged', 'buttonTextChanged', 'darkChanged',
+  'highlightChanged', 'highlightedTextChanged', 'lightChanged',
+  'linkChanged', 'linkVisitedChanged', 'midChanged', 'midlightChanged',
+  'shadowChanged', 'textChanged', 'toolTipBaseChanged', 'toolTipTextChanged',
+  'windowChanged', 'windowTextChanged', 'placeholderTextChanged',
+  'accentChanged', 'changed', 'defaultGroupTag', 'currentColorGroup',
+  'color'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,14 +82,9 @@ class QQuickColorGroup(QObject):
     own inner workings.
   - Qt's 'int QQuickColorGroup::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QQuickPaletteColorProvider &QQuickColorGroup::colorProvider()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QQuickPaletteColorProvider &QQuickColorGroup::colorProvider()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QQuickColorGroup *QQuickColorGroup::createWithParent(QQuickPalette
-    &parent)': takes a type Python has no way to hand over yet.
-  - Qt's 'QQuickColorGroup::QQuickColorGroup(QQuickPalette &parent)': takes a
-    type Python has no way to hand over yet.
+    takes in Python what 'const QQuickPaletteColorProvider
+    &QQuickColorGroup::colorProvider() const' takes.
 
   What has no ritual
   ------------------
@@ -110,8 +107,8 @@ class QQuickColorGroup(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickColorGroup that has no cute function yet,
-    'colorProvider', 'createWithParent', 'resetColor', 'setColor', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'resetColor', 'setColor', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +157,38 @@ class QQuickColorGroup(QObject):
         'ritual_ZN16QQuickColorGroup2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  @overload(QQuickPalette)
+  def createWithParent(parent: QQuickPalette) -> Optional[QQuickColorGroup]:
+    """
+    Calls Qt's 'QQuickColorGroup
+    *QQuickColorGroup::createWithParent(QQuickPalette &parent)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolorgroup.html#createWithParent
+
+    Parameters
+    ----------
+
+    parent : QQuickPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QQuickColorGroup]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QQuickColorGroup *QQuickColorGroup::createWithParent(QQuickPalette
+    #      &parent)
+    address = Rituals.call(
+        'ritual_ZN16QQuickColorGroup16createWithParentER13QQuickPalette',
+        CuteMixin._addressOf(parent),
+    )
+    return QQuickColorGroup._cuteAt(address)
 
   @staticmethod
   def defaultGroupTag() -> QPalette.ColorGroup:
@@ -630,6 +659,29 @@ class QQuickColorGroup(QObject):
     return QPalette.ColorGroup(self.uglySide.call(
         'ritual_ZNK16QQuickColorGroup8groupTagEv',
     ))
+
+  def colorProvider(self) -> Optional[QQuickPaletteColorProvider]:
+    """
+    Calls Qt's 'const QQuickPaletteColorProvider
+    &QQuickColorGroup::colorProvider() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolorgroup.html#colorProvider
+
+    Returns
+    -------
+
+    Optional[QQuickPaletteColorProvider]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QQuickPaletteColorProvider &QQuickColorGroup::colorProvider()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK16QQuickColorGroup13colorProviderEv',
+    )
+    from . import QQuickPaletteColorProvider
+    return QQuickPaletteColorProvider._cuteAt(address)
 
   def currentColorGroup(self) -> QPalette.ColorGroup:
     """
@@ -1148,6 +1200,29 @@ class QQuickColorGroup(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QQuickPalette)
+  def __init__(self, parent: QQuickPalette) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickColorGroup::QQuickColorGroup(QQuickPalette &parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolorgroup.html#QQuickColorGroup
+
+    Parameters
+    ----------
+
+    parent : QQuickPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QQuickColorGroup::QQuickColorGroup(QQuickPalette &parent)
+    self._noteCreation(QQuickColorGroup, lambda: Rituals.call(
+        'ritual_ZN16QQuickColorGroupC1ER13QQuickPalette',
+        self._addressOf(parent),
+    ))
+
   @overload()
   @overload(QObject)
   @overload(NoneType)
@@ -1609,35 +1684,6 @@ class QQuickColorGroup(QObject):
     """
     #  void QQuickColorGroup::changed()
     self.uglySide.call('ritual_ZN16QQuickColorGroup7changedEv')
-
-  @staticmethod
-  def colorProvider(*__, **_) -> Never:
-    """
-    - Qt's 'const QQuickPaletteColorProvider
-      &QQuickColorGroup::colorProvider() const': gives a type Python has no
-      way to take yet.
-    - Qt's 'QQuickPaletteColorProvider &QQuickColorGroup::colorProvider()':
-      gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickColorGroup.colorProvider' has no cute function yet. Qt's "
-        "'const QQuickPaletteColorProvider "
-        "&QQuickColorGroup::colorProvider() const': gives a type Python has "
-        "no way to take yet. Qt's 'QQuickPaletteColorProvider "
-        "&QQuickColorGroup::colorProvider()': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def createWithParent(*__, **_) -> Never:
-    """
-    Qt's 'QQuickColorGroup *QQuickColorGroup::createWithParent(QQuickPalette
-    &parent)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickColorGroup.createWithParent' has no cute function yet. Qt's "
-        "'QQuickColorGroup "
-        "*QQuickColorGroup::createWithParent(QQuickPalette &parent)': takes "
-        "a type Python has no way to hand over yet.")
 
   @staticmethod
   def resetColor(*__, **_) -> Never:

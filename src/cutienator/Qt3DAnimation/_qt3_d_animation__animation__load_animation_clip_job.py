@@ -52,8 +52,9 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
 
   - Qt's 'void
     Qt3DAnimation::Animation::LoadAnimationClipJob::addDirtyAnimationClips(
-    const QVector<HAnimationClip> &animationClipHandles)': takes a type
-    Python has no way to hand over yet.
+    const QVector<HAnimationClip> &animationClipHandles)': names
+    'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -243,12 +244,14 @@ class LoadAnimationClipJob(Qt3DCore.QAspectJob):
     """
     Qt's 'void
     Qt3DAnimation::Animation::LoadAnimationClipJob::addDirtyAnimationClips(
-    const QVector<HAnimationClip> &animationClipHandles)': takes a type
-    Python has no way to hand over yet.
+    const QVector<HAnimationClip> &animationClipHandles)': names
+    'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.LoadAnimationClipJob.addDirtyAnimationClip"
         "s' has no cute function yet. Qt's 'void "
         "Qt3DAnimation::Animation::LoadAnimationClipJob::addDirtyAnimationCl"
-        "ips(const QVector<HAnimationClip> &animationClipHandles)': takes a "
-        "type Python has no way to hand over yet.")
+        "ips(const QVector<HAnimationClip> &animationClipHandles)': names "
+        "'QVector<Qt3DAnimation::Animation::HAnimationClip>', which has no "
+        "cute class yet.")

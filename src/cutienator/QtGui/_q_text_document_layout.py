@@ -634,7 +634,7 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
     )
 
   @overload(float)
-  def ensureLayouted(self, a0: float) -> None:
+  def ensureLayouted(self, y: float) -> None:
     """
     Calls Qt's 'void QTextDocumentLayout::ensureLayouted(qreal a0)'.
 
@@ -644,13 +644,11 @@ class QTextDocumentLayout(QAbstractTextDocumentLayout):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QTextDocumentLayout::ensureLayouted(qreal a0)
-    self.uglySide.call(
-        'ritual_ZN19QTextDocumentLayout14ensureLayoutedEd', a0,
-    )
+    self.uglySide.call('ritual_ZN19QTextDocumentLayout14ensureLayoutedEd', y)
 
   @overload(int, int, int)
   def documentChanged(self, from_: int, oldLength: int, length: int) -> None:

@@ -12,8 +12,10 @@ QRingChunk binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,16 +45,15 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRingChunk that has a ritual and that Python can
-  call so far, 13 names in all: 'allocate', 'isShared', 'detach', 'head',
-  'size', 'capacity', 'available', 'data', 'advance', 'grow', 'assign',
-  'reset', 'clear'. It can be made from Python, in 3 ways; see '__init__'.
+  call so far, 14 names in all: 'swap', 'allocate', 'isShared', 'detach',
+  'head', 'size', 'capacity', 'available', 'data', 'advance', 'grow',
+  'assign', 'reset', 'clear'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QRingChunk::QRingChunk(QByteArray &&qba)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'void QRingChunk::swap(QRingChunk &other)': takes a type Python has
     no way to hand over yet.
   - Qt's 'char *QRingChunk::data()': gives 'char', which has no cute class
     yet.
@@ -78,7 +79,7 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRingChunk back gives a copy the ritual made for
     Python, in a new cute QRingChunk.
-  - Each name of Qt's QRingChunk that has no cute function yet, 'swap',
+  - Each name of Qt's QRingChunk that has no cute function yet,
     'toByteArray', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -170,7 +171,7 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QRingChunk::data() const
     chars = self.uglySide.call('ritual_ZNK10QRingChunk4dataEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +260,25 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QRingChunk) -> None:
+    """
+    Calls Qt's 'void QRingChunk::swap(QRingChunk &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qringchunk.html#swap
+
+    Parameters
+    ----------
+
+    other : QRingChunk
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QRingChunk::swap(QRingChunk &other)
+    self.uglySide.call(
+        'ritual_ZN10QRingChunk4swapERS_', self._addressOf(other),
+    )
 
   @overload(int)
   def allocate(self, alloc: int) -> None:
@@ -353,17 +373,6 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     """
     #  void QRingChunk::clear()
     self.uglySide.call('ritual_ZN10QRingChunk5clearEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QRingChunk::swap(QRingChunk &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QRingChunk.swap' has no cute function yet. Qt's 'void "
-        "QRingChunk::swap(QRingChunk &other)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def toByteArray(*__, **_) -> Never:

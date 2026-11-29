@@ -67,17 +67,19 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     destructor: Python never removes a C++ Qt3DCore::QAbstractAspectPrivate.
   - Qt's 'void
     Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
-    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': takes a
-    type Python has no way to hand over yet.
+    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': names
+    'QList<Qt3DCore::NodeTreeChange>', which has no cute class yet.
   - Qt's 'std::vector<QAspectJobPtr>
     Qt3DCore::QAbstractAspectPrivate::jobsToExecute(qint64 time)': gives a
     type Python has no way to take yet.
   - Qt's 'void Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
-    QList<QNode *> &nodes)': takes a type Python has no way to hand over yet.
+    QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which has no
+    cute class yet.
   - Qt's 'void
     Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(const
-    QList<ComponentRelationshipChange> &nodes)': takes a type Python has no
-    way to hand over yet.
+    QList<ComponentRelationshipChange> &nodes)': names
+    'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute class
+    yet.
   - Qt's 'const QAbstractAspect *Qt3DCore::QAbstractAspectPrivate::q_func()
     const': takes in Python what 'QAbstractAspect
     *Qt3DCore::QAbstractAspectPrivate::q_func()' takes.
@@ -510,40 +512,44 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     """
     Qt's 'void
     Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity
-    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': takes a
-    type Python has no way to hand over yet.
+    *rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': names
+    'QList<Qt3DCore::NodeTreeChange>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspectPrivate.setRootAndCreateNodes' has no "
         "cute function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspectPrivate::setRootAndCreateNodes(QEntity "
         "*rootObject, const QList<NodeTreeChange> &nodesTreeChanges)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<Qt3DCore::NodeTreeChange>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def syncDirtyEntityComponentNodes(*__, **_) -> Never:
     """
     Qt's 'void
     Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(const
-    QList<ComponentRelationshipChange> &nodes)': takes a type Python has no
-    way to hand over yet.
+    QList<ComponentRelationshipChange> &nodes)': names
+    'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspectPrivate.syncDirtyEntityComponentNodes' "
         "has no cute function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspectPrivate::syncDirtyEntityComponentNodes(con"
-        "st QList<ComponentRelationshipChange> &nodes)': takes a type "
-        "Python has no way to hand over yet.")
+        "st QList<ComponentRelationshipChange> &nodes)': names "
+        "'QList<Qt3DCore::ComponentRelationshipChange>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def syncDirtyFrontEndNodes(*__, **_) -> Never:
     """
     Qt's 'void Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const
-    QList<QNode *> &nodes)': takes a type Python has no way to hand over yet.
+    QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspectPrivate.syncDirtyFrontEndNodes' has no "
         "cute function yet. Qt's 'void "
         "Qt3DCore::QAbstractAspectPrivate::syncDirtyFrontEndNodes(const "
-        "QList<QNode *> &nodes)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<QNode *> &nodes)': names 'QList<Qt3DCore::QNode *>', which "
+        "has no cute class yet.")

@@ -13,9 +13,13 @@ QQmlPropertyBindingJSForBoundFunction binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from . import QQmlPropertyBindingJS
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Tuple
 
 
 class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
@@ -30,16 +34,10 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   What exists
   -----------
 
-  No function of Qt's QQmlPropertyBindingJSForBoundFunction yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QV4::ReturnedValue
-    QQmlPropertyBindingJSForBoundFunction::evaluate(bool *isUndefined)':
-    takes a number to change where it is.
+  Every function of Qt's QQmlPropertyBindingJSForBoundFunction that has a
+  ritual and that Python can call so far, 1 name in all: 'evaluate'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What to expect
   --------------
@@ -118,3 +116,26 @@ class QQmlPropertyBindingJSForBoundFunction(QQmlPropertyBindingJS):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def evaluate(self) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'QV4::ReturnedValue
+    QQmlPropertyBindingJSForBoundFunction::evaluate(bool *isUndefined)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertybindingjsforboundfunction.html
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'isUndefined'.
+    """
+    #  QV4::ReturnedValue
+    #      QQmlPropertyBindingJSForBoundFunction::evaluate(bool *isUndefined)
+    isUndefined = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN37QQmlPropertyBindingJSForBoundFunction8evaluateEPb',
+        ctypes.addressof(isUndefined),
+    )
+    return given, isUndefined.value

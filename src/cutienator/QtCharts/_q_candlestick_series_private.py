@@ -24,7 +24,7 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import ChartTheme, QAbstractSeries, QBarCategoryAxis
   from . import QCandlestickSeries, QCandlestickSet, QLegend, QLegendMarker
@@ -37,6 +37,7 @@ else:
   QBarCategoryAxis = WAIT['QtCharts:QBarCategoryAxis']
   QCandlestickSeries = WAIT['QCandlestickSeries']
   QCandlestickSet = WAIT['QCandlestickSet']
+  QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
 
@@ -58,14 +59,14 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QCandlestickSeriesPrivate that has a ritual and that
-  Python can call so far, 23 names in all: 'metaObject', 'tr',
+  Python can call so far, 24 names in all: 'metaObject', 'tr',
   'initializeDomain', 'initializeAxes', 'initializeTheme',
-  'initializeGraphics', 'createLegendMarkers', 'defaultAxisType',
-  'createDefaultAxis', 'append', 'remove', 'insert', 'clicked', 'pressed',
-  'released', 'doubleClicked', 'updated', 'updatedLayout',
-  'updatedCandlesticks', 'handleSeriesChange', 'handleSeriesRemove',
-  'populateBarCategories', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'initializeGraphics', 'initializeAnimations', 'createLegendMarkers',
+  'defaultAxisType', 'createDefaultAxis', 'append', 'remove', 'insert',
+  'clicked', 'pressed', 'released', 'doubleClicked', 'updated',
+  'updatedLayout', 'updatedCandlesticks', 'handleSeriesChange',
+  'handleSeriesRemove', 'populateBarCategories', 'q_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,10 +77,6 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QCandlestickSeriesPrivate::~QCandlestickSeriesPrivate()': the
     destructor: Python never removes a C++ QCandlestickSeriesPrivate.
-  - Qt's 'void
-    QCandlestickSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QCandlestickSeries *QCandlestickSeriesPrivate::q_func()
     const': takes in Python what 'QCandlestickSeries
     *QCandlestickSeriesPrivate::q_func()' takes.
@@ -160,6 +157,12 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCandlestickSeriesPrivate'
+
+  #  What C++ makes a QCandlestickSeriesPrivate of, unasked, where a
+  #  QCandlestickSeriesPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QCandlestickSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCandlestickSeries',)
 
   #  A C++ QCandlestickSeriesPrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -435,6 +438,42 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
           'ritual_own_ZN25QCandlestickSeriesPrivate18initializeGraphicsEP13'
           'QGraphicsItem')
     self.uglySide.call(ritual, self._addressOf(parent, 'QGraphicsItem'))
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QCandlestickSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcandlestickseriesprivate.html
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCandlestickSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN25QCandlestickSeriesPrivate20initializeAnimationsE6QFlags'
+        'IN6QChart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(QLegend)
   @overload(NoneType)

@@ -41,12 +41,12 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QModbusDataUnit::QModbusDataUnit(RegisterType type, int
-    newStartAddress, const QList<quint16> &newValues)': takes a type Python
-    has no way to hand over yet.
+    newStartAddress, const QList<quint16> &newValues)': names
+    'QList<quint16>', which has no cute class yet.
   - Qt's 'QList<quint16> QModbusDataUnit::values() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QModbusDataUnit::setValues(const QList<quint16> &newValues)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint16>', which has no cute class yet.
   - Qt's 'QModbusDataUnit::~QModbusDataUnit()': the destructor: Python
     removes its C++ QModbusDataUnit by it, and has no other use for it.
 
@@ -361,12 +361,12 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   def setValues(*__, **_) -> Never:
     """
     Qt's 'void QModbusDataUnit::setValues(const QList<quint16> &newValues)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<quint16>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QModbusDataUnit.setValues' has no cute function yet. Qt's 'void "
         "QModbusDataUnit::setValues(const QList<quint16> &newValues)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<quint16>', which has no cute class yet.")
 
   @staticmethod
   def values(*__, **_) -> Never:

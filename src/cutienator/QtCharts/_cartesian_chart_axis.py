@@ -75,7 +75,7 @@ class CartesianChartAxis(ChartAxisElement):
   - Qt's 'CartesianChartAxis::~CartesianChartAxis()': the destructor: Python
     never removes a C++ CartesianChartAxis.
   - Qt's 'void CartesianChartAxis::updateLayout(const QList<qreal> &layout)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------

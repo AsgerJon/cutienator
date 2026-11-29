@@ -349,7 +349,7 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
 
   @overload(QBackingStore)
   @overload(NoneType)
-  def setBackingStore(self, a0: Optional[QBackingStore]) -> None:
+  def setBackingStore(self, backingStore: Optional[QBackingStore]) -> None:
     """
     Calls Qt's 'void QPlatformBackingStore::setBackingStore(QBackingStore
     *a0)'.
@@ -360,14 +360,14 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QBackingStore]
+    backingStore : Optional[QBackingStore]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QPlatformBackingStore::setBackingStore(QBackingStore *a0)
     self.uglySide.call(
         'ritual_ZN21QPlatformBackingStore15setBackingStoreEP13QBackingStore',
-        self._addressOf(a0),
+        self._addressOf(backingStore),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

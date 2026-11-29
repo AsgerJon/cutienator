@@ -24,7 +24,7 @@ from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QEasingCurve, QMetaObject
   from . import ChartTheme, QAbstractBarSeries, QBarCategoryAxis, QBarSet
   from . import QLegend, QLegendMarker
 else:
@@ -34,6 +34,7 @@ else:
   ChartTheme = WAIT['ChartTheme']
   QBarCategoryAxis = WAIT['QtCharts:QBarCategoryAxis']
   QBarSet = WAIT['QtCharts:QBarSet']
+  QEasingCurve = WAIT['QEasingCurve']
   QLegend = WAIT['QLegend']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,18 +55,18 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QAbstractBarSeriesPrivate that has a ritual and that
-  Python can call so far, 53 names in all: 'metaObject', 'tr',
+  Python can call so far, 54 names in all: 'metaObject', 'tr',
   'categoryCount', 'setBarWidth', 'barWidth', 'setVisible',
   'setLabelsVisible', 'initializeDomain', 'initializeAxes',
-  'initializeTheme', 'createLegendMarkers', 'defaultAxisType',
-  'createDefaultAxis', 'append', 'remove', 'insert', 'barsetAt', 'min',
-  'max', 'valueAt', 'percentageAt', 'categorySum', 'absoluteCategorySum',
-  'maxCategorySum', 'minX', 'maxX', 'categoryTop', 'categoryBottom', 'top',
-  'bottom', 'blockBarUpdate', 'labelsAngle', 'setVisualsDirty',
-  'visualsDirty', 'setLabelsDirty', 'labelsDirty', 'clicked', 'pressed',
-  'released', 'doubleClicked', 'updatedBars', 'updatedLayout',
-  'restructuredBars', 'labelsVisibleChanged', 'visibleChanged',
-  'setValueChanged', 'setValueAdded', 'setValueRemoved',
+  'initializeAnimations', 'initializeTheme', 'createLegendMarkers',
+  'defaultAxisType', 'createDefaultAxis', 'append', 'remove', 'insert',
+  'barsetAt', 'min', 'max', 'valueAt', 'percentageAt', 'categorySum',
+  'absoluteCategorySum', 'maxCategorySum', 'minX', 'maxX', 'categoryTop',
+  'categoryBottom', 'top', 'bottom', 'blockBarUpdate', 'labelsAngle',
+  'setVisualsDirty', 'visualsDirty', 'setLabelsDirty', 'labelsDirty',
+  'clicked', 'pressed', 'released', 'doubleClicked', 'updatedBars',
+  'updatedLayout', 'restructuredBars', 'labelsVisibleChanged',
+  'visibleChanged', 'setValueChanged', 'setValueAdded', 'setValueRemoved',
   'handleSetValueChange', 'handleSetValueAdd', 'handleSetValueRemove',
   'populateCategories', 'q_func'. None can be made from Python: one comes out
   of a function of another class that gives one back.
@@ -77,10 +78,6 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     of Qt's own inner workings.
   - Qt's 'int QAbstractBarSeriesPrivate::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    QAbstractBarSeriesPrivate::initializeAnimations(QChart::AnimationOptions
-    options, int duration, QEasingCurve &curve)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractBarSeries *QAbstractBarSeriesPrivate::q_func()
     const': takes in Python what 'QAbstractBarSeries
     *QAbstractBarSeriesPrivate::q_func()' takes.
@@ -611,6 +608,42 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN25QAbstractBarSeriesPrivate14initializeAxesEv'
     self.uglySide.call(ritual)
+
+  @overload(QChart.AnimationOptions, int, QEasingCurve)
+  def initializeAnimations(
+      self,
+      options: QChart.AnimationOptions,
+      duration: int,
+      curve: QEasingCurve,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractBarSeriesPrivate::initializeAnimations(QChart::AnimationOptions
+    options, int duration, QEasingCurve &curve)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractbarseriesprivate.html
+
+    Parameters
+    ----------
+
+    options : QChart.AnimationOptions
+      Passed on as its number.
+
+    duration : int
+      Passed on as it is.
+
+    curve : QEasingCurve
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QAbstractBarSeriesPrivate::initializeAnimations(QChart::
+    #      AnimationOptions options, int duration, QEasingCurve &curve)
+    self.uglySide.call(
+        'ritual_ZN25QAbstractBarSeriesPrivate20initializeAnimationsE6QFlags'
+        'IN6QChart15AnimationOptionEEiR12QEasingCurve',
+        options.value, duration, self._addressOf(curve),
+    )
 
   @overload(int, ChartTheme)
   @overload(int, NoneType)

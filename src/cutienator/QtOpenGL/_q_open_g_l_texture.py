@@ -128,12 +128,12 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QOpenGLTexture::setBorderColor(uint r, uint g, uint b, uint
     a)': takes in Python what 'void QOpenGLTexture::setBorderColor(int r, int
     g, int b, int a)' takes.
-  - Qt's 'void QOpenGLTexture::borderColor(float *border) const': takes a
-    number to change where it is.
-  - Qt's 'void QOpenGLTexture::borderColor(int *border) const': takes a
-    number to change where it is.
+  - Qt's 'void QOpenGLTexture::borderColor(float *border) const': takes in
+    Python what 'QColor QOpenGLTexture::borderColor() const' takes.
+  - Qt's 'void QOpenGLTexture::borderColor(int *border) const': takes in
+    Python what 'QColor QOpenGLTexture::borderColor() const' takes.
   - Qt's 'void QOpenGLTexture::borderColor(unsigned int *border) const':
-    takes a number to change where it is.
+    takes in Python what 'QColor QOpenGLTexture::borderColor() const' takes.
   - Qt's 'std::pair<float, float> QOpenGLTexture::levelOfDetailRange()
     const': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug dbg, const QOpenGLTexture *t)': an

@@ -50,7 +50,7 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
   'aspectNames', 'threadPoolThreadCount', 'writePreviousFrameTraces',
   'revealLogFolder', 'setTraceEnabled', 'setGraphicsTraceEnabled',
   'executeCommand', 'dumpCommand', 'traceEnabledChanged',
-  'graphicsTraceEnabledChanged', 'd_func'. It can be made from Python, in 2
+  'graphicsTraceEnabledChanged', 'd_func'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -65,9 +65,6 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
     *Qt3DCore::QSystemInformationService::d_func() const': takes in Python
     what 'QSystemInformationServicePrivate
     *Qt3DCore::QSystemInformationService::d_func()' takes.
-  - Qt's 'Qt3DCore::QSystemInformationService::QSystemInformationService(
-    QSystemInformationServicePrivate &dd)': takes a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -146,6 +143,15 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QSystemInformationService'
+
+  #  What C++ makes a Qt3DCore::QSystemInformationService of, unasked, where
+  #  a Qt3DCore::QSystemInformationService is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DCore::QSystemInformationService is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = (
+      'Qt3DCore.QAspectEngine', 'Qt3DCore.QSystemInformationServicePrivate',
+  )
 
   #  A C++ Qt3DCore::QSystemInformationService Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -384,6 +390,31 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
         'ritual_ZN8Qt3DCore25QSystemInformationServiceC1EPNS_13QAspectEngin'
         'eERK7QString',
         self._addressOf(aspectEngine), description,
+    ))
+
+  @overload(WAIT['Qt3DCore.QSystemInformationServicePrivate'])
+  def __init__(self, dd: Qt3DCore.QSystemInformationServicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QSystemInformationService::QSystemInformationService(
+    QSystemInformationServicePrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qsysteminformationservice.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QSystemInformationServicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DCore::QSystemInformationService::QSystemInformationService(
+    #      QSystemInformationServicePrivate &dd)
+    self._noteCreation(QSystemInformationService, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore25QSystemInformationServiceC1ERNS_32QSystemInfor'
+        'mationServicePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -47,7 +47,7 @@ class OpaquePass(QSSGRenderPass):
     QSSGLayerRenderData &data, QSSGPassKey passKey,
     QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
     QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedOpaqueObjects)': takes a type Python has no way to hand over yet.
+    &sortedOpaqueObjects)': names 'void', which has no cute class yet.
   - Qt's 'OpaquePass::~OpaquePass()': the destructor: Python removes its C++
     OpaquePass by it, and has no other use for it.
 
@@ -172,7 +172,7 @@ class OpaquePass(QSSGRenderPass):
     QSSGLayerRenderData &data, QSSGPassKey passKey,
     QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures shaderFeatures,
     QRhiRenderPassDescriptor *rpDesc, const QSSGRenderableObjectList
-    &sortedOpaqueObjects)': takes a type Python has no way to hand over yet.
+    &sortedOpaqueObjects)': names 'void', which has no cute class yet.
     """
     raise NotImplementedError(
         "'OpaquePass.prep' has no cute function yet. Qt's 'void "
@@ -180,8 +180,8 @@ class OpaquePass(QSSGRenderPass):
         "QSSGLayerRenderData &data, QSSGPassKey passKey, "
         "QSSGRhiGraphicsPipelineState &ps, QSSGShaderFeatures "
         "shaderFeatures, QRhiRenderPassDescriptor *rpDesc, const "
-        "QSSGRenderableObjectList &sortedOpaqueObjects)': takes a type "
-        "Python has no way to hand over yet.")
+        "QSSGRenderableObjectList &sortedOpaqueObjects)': names 'void', "
+        "which has no cute class yet.")
 
   @staticmethod
   def render(*__, **_) -> Never:

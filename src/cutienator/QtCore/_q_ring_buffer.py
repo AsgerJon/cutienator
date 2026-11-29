@@ -12,6 +12,7 @@ QRingBuffer binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QByteArray
 else:
@@ -43,10 +44,11 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRingBuffer that has a ritual and that Python can
-  call so far, 15 names in all: 'setChunkSize', 'chunkSize',
-  'nextDataBlockSize', 'readPointer', 'free', 'truncate', 'chop', 'isEmpty',
-  'getChar', 'size', 'clear', 'read', 'append', 'skip', 'canReadLine'. It can
-  be made from Python, in 1 way; see '__init__'.
+  call so far, 16 names in all: 'setChunkSize', 'chunkSize',
+  'nextDataBlockSize', 'readPointer', 'readPointerAtPosition', 'free',
+  'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear', 'read',
+  'append', 'skip', 'canReadLine'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +57,6 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QRingBuffer &QRingBuffer::operator=(QRingBuffer &&a0)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'const char *QRingBuffer::readPointerAtPosition(qint64 pos, qint64
-    &length) const': takes a number to change where it is.
   - Qt's 'char *QRingBuffer::reserve(qint64 bytes)': gives 'char', which has
     no cute class yet.
   - Qt's 'char *QRingBuffer::reserveFront(qint64 bytes)': gives 'char', which
@@ -98,8 +98,8 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QRingBuffer.
   - Each name of Qt's QRingBuffer that has no cute function yet, 'indexOf',
     'peek', 'putChar', 'readLine', 'readLineWithoutTerminatingNull',
-    'readPointerAtPosition', 'reserve', 'reserveFront', 'ungetChar', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'reserve', 'reserveFront', 'ungetChar', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,7 +158,47 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QRingBuffer::readPointer() const
     chars = self.uglySide.call('ritual_ZNK11QRingBuffer11readPointerEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @overload(int, int)
+  def readPointerAtPosition(
+      self,
+      pos: int,
+      length: int,
+  ) -> Tuple[Optional[str], int]:
+    """
+    Calls Qt's 'const char *QRingBuffer::readPointerAtPosition(qint64 pos,
+    qint64 &length) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qringbuffer.html#readPointerAtPosition
+
+    Parameters
+    ----------
+
+    pos : int
+      Passed on as it is.
+
+    length : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[Optional[str], int]
+      The text Qt gave back. None when Qt gave back no text. Then what Qt
+      left in 'length'.
+    """
+    #  const char *QRingBuffer::readPointerAtPosition(qint64 pos, qint64
+    #      &length) const
+    length = ctypes.c_longlong(length)
+    chars = self.uglySide.call(
+        'ritual_ZNK11QRingBuffer21readPointerAtPositionExRx',
+        pos, ctypes.addressof(length),
+    )
+    given = None if not chars else ctypes.string_at(chars).decode()
+    return given, length.value
 
   def isEmpty(self) -> bool:
     """
@@ -456,17 +496,6 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char "
         "*data, qint64 maxLength)': names 'char', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def readPointerAtPosition(*__, **_) -> Never:
-    """
-    Qt's 'const char *QRingBuffer::readPointerAtPosition(qint64 pos, qint64
-    &length) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QRingBuffer.readPointerAtPosition' has no cute function yet. Qt's "
-        "'const char *QRingBuffer::readPointerAtPosition(qint64 pos, qint64 "
-        "&length) const': takes a number to change where it is.")
 
   @staticmethod
   def reserve(*__, **_) -> Never:

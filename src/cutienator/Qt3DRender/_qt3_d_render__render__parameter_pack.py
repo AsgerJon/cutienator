@@ -53,8 +53,8 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::ParameterPack::parameters() const': gives a type
     Python has no way to take yet.
   - Qt's 'void Qt3DRender::Render::ParameterPack::setParameters(const
-    Qt3DCore::QNodeIdVector &parameterIds)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QNodeIdVector &parameterIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -231,12 +231,12 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   def setParameters(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::ParameterPack::setParameters(const
-    Qt3DCore::QNodeIdVector &parameterIds)': takes a type Python has no way
-    to hand over yet.
+    Qt3DCore::QNodeIdVector &parameterIds)': names 'Qt3DCore::QNodeIdVector',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.ParameterPack.setParameters' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::Render::ParameterPack::setParameters(const "
-        "Qt3DCore::QNodeIdVector &parameterIds)': takes a type Python has "
-        "no way to hand over yet.")
+        "Qt3DCore::QNodeIdVector &parameterIds)': names "
+        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

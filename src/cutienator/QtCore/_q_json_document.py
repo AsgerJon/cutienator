@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QCborValue, QDebug, QJsonArray, QJsonObject
   from . import QJsonParseError, QJsonValue, QLatin1String, QVariant
@@ -52,10 +52,10 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonDocument that has a ritual and that Python can
-  call so far, 16 names in all: 'fromVariant', 'toVariant', 'fromJson',
-  'toJson', 'isEmpty', 'isArray', 'isObject', 'object', 'array', 'setObject',
-  'setArray', '__getitem__', 'isNull', '__rlshift__', '__eq__', '__ne__'. It
-  can be made from Python, in 5 ways; see '__init__'.
+  call so far, 17 names in all: 'swap', 'fromVariant', 'toVariant',
+  'fromJson', 'toJson', 'isEmpty', 'isArray', 'isObject', 'object', 'array',
+  'setObject', 'setArray', '__getitem__', 'isNull', '__rlshift__', '__eq__',
+  '__ne__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +72,6 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QJsonDocument &QJsonDocument::operator=(QJsonDocument &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QJsonDocument::swap(QJsonDocument &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QJsonValue QJsonDocument::operator[](QStringView key) const':
     takes in Python what 'const QJsonValue QJsonDocument::operator[](const
     QString &key) const' takes.
@@ -90,9 +88,6 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJsonDocument back gives a copy the ritual made for
     Python, in a new cute QJsonDocument.
-  - Each name of Qt's QJsonDocument that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QJsonDocument, each a class in here as in
@@ -666,13 +661,21 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QJsonDocument) -> None:
     """
-    Qt's 'void QJsonDocument::swap(QJsonDocument &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QJsonDocument::swap(QJsonDocument &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsondocument.html#swap
+
+    Parameters
+    ----------
+
+    other : QJsonDocument
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QJsonDocument.swap' has no cute function yet. Qt's 'void "
-        "QJsonDocument::swap(QJsonDocument &other)': takes a type Python "
-        "has no way to hand over yet.")
+    #  void QJsonDocument::swap(QJsonDocument &other)
+    self.uglySide.call(
+        'ritual_ZN13QJsonDocument4swapERS_', self._addressOf(other),
+    )

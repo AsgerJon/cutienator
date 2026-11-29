@@ -17,11 +17,14 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QDebug
+  from typing import Optional
+
+  from ..QtCore import QDataStream, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
 
 
@@ -45,8 +48,6 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasGradientStop
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasGradientStop &a1)':
     an operator between other classes, written inside this one.
   - Qt's 'QCanvasGradientStop::~QCanvasGradientStop()': the destructor:
@@ -201,6 +202,38 @@ class QCanvasGradientStop(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
+
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasGradientStop &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasgradientstop.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradientStop
+    #      &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK19QCanvasGradientStop',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
 
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:

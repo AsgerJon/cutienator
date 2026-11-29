@@ -58,8 +58,8 @@ class QOpenGLVertexArrayObject(QObject):
     *QOpenGLVertexArrayObject::d_func() const': gives
     'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
   - Qt's 'QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(
-    QOpenGLVertexArrayObjectPrivate &dd)': takes a type Python has no way to
-    hand over yet.
+    QOpenGLVertexArrayObjectPrivate &dd)': names
+    'QOpenGLVertexArrayObjectPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -138,6 +138,13 @@ class QOpenGLVertexArrayObject(QObject):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QOpenGLVertexArrayObject::Binder'
+
+    #  What C++ makes a QOpenGLVertexArrayObject::Binder of, unasked, where a
+    #  QOpenGLVertexArrayObject::Binder is taken: the one argument of each
+    #  constructor Qt does not declare 'explicit'. A call given one of these
+    #  where a QOpenGLVertexArrayObject::Binder is taken makes one of it; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('QOpenGLVertexArrayObject',)
 
     #  Fallback Variables
 

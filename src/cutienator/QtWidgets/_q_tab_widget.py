@@ -1051,7 +1051,7 @@ class QTabWidget(QWidget):
 
   @overload(QTabBar)
   @overload(NoneType)
-  def setTabBar(self, a0: Optional[QTabBar]) -> None:
+  def setTabBar(self, tb: Optional[QTabBar]) -> None:
     """
     Calls Qt's 'void QTabWidget::setTabBar(QTabBar *a0)'.
 
@@ -1060,18 +1060,18 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QTabBar]
+    tb : Optional[QTabBar]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QTabWidget::setTabBar(QTabBar *a0)
     self.uglySide.call(
-        'ritual_ZN10QTabWidget9setTabBarEP7QTabBar', self._addressOf(a0),
+        'ritual_ZN10QTabWidget9setTabBarEP7QTabBar', self._addressOf(tb),
     )
 
   @overload()
   @overload(bool)
-  def setUpLayout(self, a0: bool = False) -> None:
+  def setUpLayout(self, onlyCheck: bool = False) -> None:
     """
     Calls Qt's 'void QTabWidget::setUpLayout(bool a0)'.
 
@@ -1080,11 +1080,11 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    onlyCheck : bool
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  void QTabWidget::setUpLayout(bool a0)
-    self.uglySide.call('ritual_ZN10QTabWidget11setUpLayoutEb', a0)
+    self.uglySide.call('ritual_ZN10QTabWidget11setUpLayoutEb', onlyCheck)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1142,7 +1142,7 @@ class QTabWidget(QWidget):
 
   @overload(QWidget, str)
   @overload(NoneType, str)
-  def addTab(self, widget: Optional[QWidget], a1: str) -> int:
+  def addTab(self, widget: Optional[QWidget], label: str) -> int:
     """
     Calls Qt's 'int QTabWidget::addTab(QWidget *widget, const QString &a1)'.
 
@@ -1155,13 +1155,13 @@ class QTabWidget(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    label : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QTabWidget::addTab(QWidget *widget, const QString &a1)
     return self.uglySide.call(
         'ritual_ZN10QTabWidget6addTabEP7QWidgetRK7QString',
-        self._addressOf(widget), a1,
+        self._addressOf(widget), label,
     )
 
   @overload(QWidget, QIcon, str)
@@ -1200,7 +1200,12 @@ class QTabWidget(QWidget):
 
   @overload(int, QWidget, str)
   @overload(int, NoneType, str)
-  def insertTab(self, index: int, widget: Optional[QWidget], a2: str) -> int:
+  def insertTab(
+      self,
+      index: int,
+      widget: Optional[QWidget],
+      label: str,
+  ) -> int:
     """
     Calls Qt's 'int QTabWidget::insertTab(int index, QWidget *widget, const
     QString &a2)'.
@@ -1217,14 +1222,14 @@ class QTabWidget(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a2 : str
+    label : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  int QTabWidget::insertTab(int index, QWidget *widget, const QString
     #      &a2)
     return self.uglySide.call(
         'ritual_ZN10QTabWidget9insertTabEiP7QWidgetRK7QString',
-        index, self._addressOf(widget), a2,
+        index, self._addressOf(widget), label,
     )
 
   @overload(int, QWidget, QIcon, str)
@@ -1416,7 +1421,7 @@ class QTabWidget(QWidget):
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, e: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QTabWidget::resizeEvent(QResizeEvent *a0)'.
 
@@ -1425,7 +1430,7 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    e : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1433,11 +1438,11 @@ class QTabWidget(QWidget):
     ritual = 'ritual_ZN10QTabWidget11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTabWidget11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
   @overload(NoneType)
-  def keyPressEvent(self, a0: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
     """
     Calls Qt's 'void QTabWidget::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1446,7 +1451,7 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QKeyEvent]
+    e : Optional[QKeyEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1454,7 +1459,7 @@ class QTabWidget(QWidget):
     ritual = 'ritual_ZN10QTabWidget13keyPressEventEP9QKeyEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTabWidget13keyPressEventEP9QKeyEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QPaintEvent)
   @overload(NoneType)
@@ -1479,7 +1484,7 @@ class QTabWidget(QWidget):
 
   @overload(QEvent)
   @overload(NoneType)
-  def changeEvent(self, a0: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QTabWidget::changeEvent(QEvent *a0)'.
 
@@ -1488,7 +1493,7 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1496,11 +1501,11 @@ class QTabWidget(QWidget):
     ritual = 'ritual_ZN10QTabWidget11changeEventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTabWidget11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, ev: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QTabWidget::event(QEvent *a0)'.
 
@@ -1509,7 +1514,7 @@ class QTabWidget(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    ev : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1517,7 +1522,7 @@ class QTabWidget(QWidget):
     ritual = 'ritual_ZN10QTabWidget5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTabWidget5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QStyleOptionTabWidgetFrame)
   @overload(NoneType)

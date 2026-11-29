@@ -20,13 +20,14 @@ from ..QtCore import QList, QMetaObject, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QVariant
+  from ..QtCore import QByteArray, QObjectPrivate, QVariant
   from . import QRemoteObjectNode, QRemoteObjectPendingCall
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QObjectPrivate = WAIT['QObjectPrivate']
   QRemoteObjectNode = WAIT['QRemoteObjectNode']
   QVariant = WAIT['QVariant']
 
@@ -51,8 +52,8 @@ class QRemoteObjectReplica(QObject):
   'isReplicaValid', 'waitForSource', 'isInitialized', 'state', 'node',
   'setNode', 'initialized', 'notified', 'stateChanged', 'initialize', 'send',
   'sendWithReply', 'setChild', 'propAsVariant', 'persistProperties',
-  'retrieveProperties', 'initializeNode'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'retrieveProperties', 'initializeNode'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +67,6 @@ class QRemoteObjectReplica(QObject):
   - Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)':
     names the enum 'QRemoteObjectReplica::ConstructorType', whose class
     cannot be named here.
-  - Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'void QRemoteObjectReplica::setProperties(QVariantList &&a0)': takes
     a type Python has no way to hand over yet.
 
@@ -91,8 +90,8 @@ class QRemoteObjectReplica(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectReplica that has no cute function yet,
-    '__init__', 'setProperties', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setProperties', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QRemoteObjectReplica, each a class in here as
@@ -375,7 +374,7 @@ class QRemoteObjectReplica(QObject):
     self.uglySide.call(ritual, self._addressOf(node))
 
   @overload(int, QVariant)
-  def setChild(self, i: int, a1: QVariant) -> None:
+  def setChild(self, i: int, value: QVariant) -> None:
     """
     Calls Qt's 'void QRemoteObjectReplica::setChild(int i, const QVariant
     &a1)'.
@@ -388,14 +387,14 @@ class QRemoteObjectReplica(QObject):
     i : int
       Passed on as it is.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QRemoteObjectReplica::setChild(int i, const QVariant &a1)
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica8setChildEiRK8QVariant',
-        i, self._valueOf(a1),
+        i, self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,23 +409,39 @@ class QRemoteObjectReplica(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dptr: QObjectPrivate,
+      parent: Optional[QObject],
+  ) -> None:
     """
-    - Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)':
-      names the enum 'QRemoteObjectReplica::ConstructorType', whose class
-      cannot be named here.
-    - Qt's 'QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr,
-      QObject *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectreplica.html#QRemoteObjectReplica
+
+    Parameters
+    ----------
+
+    dptr : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QRemoteObjectReplica.__init__' has no cute function yet. Qt's "
-        "'QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)': "
-        "names the enum 'QRemoteObjectReplica::ConstructorType', whose "
-        "class cannot be named here. Qt's "
-        "'QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr, "
-        "QObject *parent)': takes a type Python has no way to hand over yet."
-    )
+    #  QRemoteObjectReplica::QRemoteObjectReplica(QObjectPrivate &dptr,
+    #      QObject *parent)
+    self._noteCreation(QRemoteObjectReplica, lambda: Rituals.call(
+        'ritual_ZN20QRemoteObjectReplicaC1ER14QObjectPrivateP7QObject',
+        self._addressOf(dptr, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,6 +140,12 @@ class QGraphicsRotation(QGraphicsTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsRotation'
 
+  #  What C++ makes a QGraphicsRotation of, unasked, where a
+  #  QGraphicsRotation is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QGraphicsRotation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QGraphicsRotation Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -245,7 +251,7 @@ class QGraphicsRotation(QGraphicsTransform):
     )
 
   @overload(float)
-  def setAngle(self, a0: float) -> None:
+  def setAngle(self, angle: float) -> None:
     """
     Calls Qt's 'void QGraphicsRotation::setAngle(qreal a0)'.
 
@@ -254,11 +260,11 @@ class QGraphicsRotation(QGraphicsTransform):
     Parameters
     ----------
 
-    a0 : float
+    angle : float
       Passed on as it is.
     """
     #  void QGraphicsRotation::setAngle(qreal a0)
-    self.uglySide.call('ritual_ZN17QGraphicsRotation8setAngleEd', a0)
+    self.uglySide.call('ritual_ZN17QGraphicsRotation8setAngleEd', angle)
 
   @overload(QVector3D)
   def setAxis(self, axis: QVector3D) -> None:

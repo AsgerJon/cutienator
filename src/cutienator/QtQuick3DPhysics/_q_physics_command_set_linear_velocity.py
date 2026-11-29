@@ -45,8 +45,8 @@ class QPhysicsCommandSetLinearVelocity(QPhysicsCommand):
     the destructor: Python never removes a C++
     QPhysicsCommandSetLinearVelocity.
   - Qt's 'void QPhysicsCommandSetLinearVelocity::execute(const
-    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': takes a type
-    Python has no way to hand over yet.
+    QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)': names
+    'physx::PxRigidBody', which has no cute class yet.
 
   What has no ritual
   ------------------

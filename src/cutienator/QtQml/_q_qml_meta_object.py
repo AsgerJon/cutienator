@@ -12,6 +12,7 @@ QQmlMetaObject binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -132,6 +133,14 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlMetaObject'
 
+  #  What C++ makes a QQmlMetaObject of, unasked, where a QQmlMetaObject is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlMetaObject is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = (
+      'QObject', 'QMetaObject', 'QQmlPropertyCache.ConstPtr',
+  )
+
   #  Qt's '~QQmlMetaObject()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlMetaObject behind a cute one, and removes it by this
   #  ritual.
@@ -172,7 +181,7 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QQmlMetaObject::className() const
     chars = self.uglySide.call('ritual_ZNK14QQmlMetaObject9classNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def propertyCount(self) -> int:
     """

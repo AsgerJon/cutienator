@@ -300,7 +300,7 @@ class QSGSoftwareRenderContext(QSGRenderContext):
   @overload(QSGRendererInterface.RenderMode)
   def createRenderer(
       self,
-      a0: QSGRendererInterface.RenderMode,
+      RenderMode: QSGRendererInterface.RenderMode,
   ) -> Optional[QSGRenderer]:
     """
     Calls Qt's 'QSGRenderer
@@ -313,7 +313,7 @@ class QSGSoftwareRenderContext(QSGRenderContext):
     Parameters
     ----------
 
-    a0 : QSGRendererInterface.RenderMode
+    RenderMode : QSGRendererInterface.RenderMode
       Passed on as its number.
 
     Returns
@@ -333,6 +333,6 @@ class QSGSoftwareRenderContext(QSGRenderContext):
       ritual = (
           'ritual_own_ZN24QSGSoftwareRenderContext14createRendererEN20QSGRe'
           'ndererInterface10RenderModeE')
-    address = self.uglySide.call(ritual, a0.value)
+    address = self.uglySide.call(ritual, RenderMode.value)
     from . import QSGRenderer
     return QSGRenderer._cuteAt(address)

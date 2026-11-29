@@ -17,8 +17,17 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QSSGCommand
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QDebug
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDebug = WAIT['QDebug']
 
 
 class QSSGAllocateBuffer(QSSGCommand):
@@ -36,7 +45,8 @@ class QSSGAllocateBuffer(QSSGCommand):
   What exists
   -----------
 
-  No function of Qt's QSSGAllocateBuffer yet. It can be made from Python, in
+  Every function of Qt's QSSGAllocateBuffer that has a ritual and that Python
+  can call so far, 1 name in all: 'addDebug'. It can be made from Python, in
   2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -47,8 +57,6 @@ class QSSGAllocateBuffer(QSSGCommand):
     QSSGRenderTextureCoordOp inCoordOp, float inMultiplier,
     QSSGAllocateBufferFlags inFlags)': names the enum
     'QSSGRenderTextureFilterOp', whose class cannot be named here.
-  - Qt's 'void QSSGAllocateBuffer::addDebug(QDebug &stream) const': takes a
-    type Python has no way to hand over yet.
   - Qt's 'QSSGAllocateBuffer::~QSSGAllocateBuffer()': the destructor: Python
     removes its C++ QSSGAllocateBuffer by it, and has no other use for it.
 
@@ -168,3 +176,23 @@ class QSSGAllocateBuffer(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDebug)
+  def addDebug(self, stream: QDebug) -> None:
+    """
+    Calls Qt's 'void QSSGAllocateBuffer::addDebug(QDebug &stream) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgallocatebuffer.html#addDebug
+
+    Parameters
+    ----------
+
+    stream : QDebug
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGAllocateBuffer::addDebug(QDebug &stream) const
+    self.uglySide.call(
+        'ritual_ZNK18QSSGAllocateBuffer8addDebugER6QDebug',
+        self._addressOf(stream),
+    )

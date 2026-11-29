@@ -17,8 +17,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QSGMaterialShader
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from . import QSGMaterial
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSGMaterial = WAIT['QSGMaterial']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
@@ -33,16 +48,13 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
   What exists
   -----------
 
-  No function of Qt's QSGOpaqueTextureMaterialRhiShader yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  Every function of Qt's QSGOpaqueTextureMaterialRhiShader that has a ritual
+  and that Python can call so far, 1 name in all: 'updateUniformData'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool
-    QSGOpaqueTextureMaterialRhiShader::updateUniformData(RenderState &state,
-    QSGMaterial *newMaterial, QSGMaterial *oldMaterial)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'void
     QSGOpaqueTextureMaterialRhiShader::updateSampledImage(RenderState &state,
     int binding, QSGTexture **texture, QSGMaterial *newMaterial, QSGMaterial
@@ -72,6 +84,13 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGOpaqueTextureMaterialRhiShader'
+
+  #  What C++ makes a QSGOpaqueTextureMaterialRhiShader of, unasked, where a
+  #  QSGOpaqueTextureMaterialRhiShader is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSGOpaqueTextureMaterialRhiShader is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
 
   #  Fallback Variables
 
@@ -143,3 +162,45 @@ class QSGOpaqueTextureMaterialRhiShader(QSGMaterialShader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, QSGMaterial, NoneType)
+  @overload(QSGMaterialShader.RenderState, NoneType, QSGMaterial)
+  @overload(QSGMaterialShader.RenderState, NoneType, NoneType)
+  def updateUniformData(
+      self,
+      state: QSGMaterialShader.RenderState,
+      newMaterial: Optional[QSGMaterial],
+      oldMaterial: Optional[QSGMaterial],
+  ) -> bool:
+    """
+    Calls Qt's 'bool
+    QSGOpaqueTextureMaterialRhiShader::updateUniformData(RenderState &state,
+    QSGMaterial *newMaterial, QSGMaterial *oldMaterial)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgopaquetexturematerialrhishader.html
+
+    Parameters
+    ----------
+
+    state : QSGMaterialShader.RenderState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    newMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    oldMaterial : Optional[QSGMaterial]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QSGOpaqueTextureMaterialRhiShader::updateUniformData(RenderState
+    #      &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+    return self.uglySide.call(
+        'ritual_ZN33QSGOpaqueTextureMaterialRhiShader17updateUniformDataERN'
+        '17QSGMaterialShader11RenderStateEP11QSGMaterialS4_',
+        self._addressOf(state), self._addressOf(newMaterial),
+        self._addressOf(oldMaterial),
+    )

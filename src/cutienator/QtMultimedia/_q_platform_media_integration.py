@@ -28,7 +28,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QGStreamerInterface, QPlatformAudioDevices
   from . import QPlatformCapturableWindows, QPlatformMediaFormatInfo
   from . import QPlatformSurfaceCapture, QPlatformVideoDevices
-  from . import QScreenCapture, QWindowCapture
+  from . import QScreenCapture, QVideoFrame, QVideoFrameFormat
+  from . import QWindowCapture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +37,8 @@ else:
   QCapturableWindowPrivate = WAIT['QCapturableWindowPrivate']
   QLatin1String = WAIT['QLatin1String']
   QScreenCapture = WAIT['QScreenCapture']
+  QVideoFrame = WAIT['QVideoFrame']
+  QVideoFrameFormat = WAIT['QVideoFrameFormat']
   QWindowCapture = WAIT['QWindowCapture']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,11 +58,11 @@ class QPlatformMediaIntegration(QObject):
   -----------
 
   Every function of Qt's QPlatformMediaIntegration that has a ritual and that
-  Python can call so far, 22 names in all: 'metaObject', 'tr', 'instance',
+  Python can call so far, 23 names in all: 'metaObject', 'tr', 'instance',
   'formatInfo', 'createScreenCapture', 'createWindowCapture',
   'capturableWindowsList', 'isCapturableWindowValid', 'videoDevices',
   'capturableWindows', 'audioDevices', 'availableBackends', 'defaultBackend',
-  'setBackend', 'name', 'audioBackendName',
+  'setBackend', 'name', 'convertVideoFrame', 'audioBackendName',
   'isCameraSwitchingDuringRecordingSupported', 'gstreamerInterface',
   'resetInstance', 'createFormatInfo', 'createVideoDevices',
   'createCapturableWindows'. It can be made from Python, in 1 way; see
@@ -107,13 +110,10 @@ class QPlatformMediaIntegration(QObject):
   - Qt's 'q23::expected<QCapturableWindow, QString>
     QPlatformMediaIntegration::capturableWindowFromQWindow(QWindow *a0)':
     gives a type Python has no way to take yet.
-  - Qt's 'QVideoFrame
-    QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &a0, const
-    QVideoFrameFormat &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'q23::expected<QPlatformCamera *, QString>
     QPlatformMediaIntegration::createGStreamerVideoSource(
-    QGStreamerVideoSource *a0, const GstElementOrDescription &a1)': takes a
-    type Python has no way to hand over yet.
+    QGStreamerVideoSource *a0, const GstElementOrDescription &a1)': names
+    'GstElementOrDescription', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -136,13 +136,12 @@ class QPlatformMediaIntegration(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformMediaIntegration that has no cute function
-    yet, 'capturableWindowFromQWindow', 'convertVideoFrame',
-    'createAudioDecoder', 'createAudioDevices', 'createAudioInput',
-    'createAudioOutput', 'createAudioResampler', 'createCamera',
-    'createCaptureSession', 'createGStreamerVideoSource',
-    'createImageCapture', 'createPlayer', 'createRecorder',
-    'createVideoSink', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'capturableWindowFromQWindow', 'createAudioDecoder',
+    'createAudioDevices', 'createAudioInput', 'createAudioOutput',
+    'createAudioResampler', 'createCamera', 'createCaptureSession',
+    'createGStreamerVideoSource', 'createImageCapture', 'createPlayer',
+    'createRecorder', 'createVideoSink', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,7 +490,7 @@ class QPlatformMediaIntegration(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QLatin1String)
-  def __init__(self, a0: QLatin1String) -> None:
+  def __init__(self, name: QLatin1String) -> None:
     """
     Notes what was given, for Qt's
     'QPlatformMediaIntegration::QPlatformMediaIntegration(QLatin1String a0)',
@@ -503,14 +502,14 @@ class QPlatformMediaIntegration(QObject):
     Parameters
     ----------
 
-    a0 : QLatin1String
+    name : QLatin1String
       Passed on as a value: Qt reads the C++ QLatin1String, which stays
       Python's own.
     """
     #  QPlatformMediaIntegration::QPlatformMediaIntegration(QLatin1String a0)
     self._noteCreation(QPlatformMediaIntegration, lambda: Rituals.call(
         'ritual_ZN25QPlatformMediaIntegrationC1E13QLatin1String',
-        self._valueOf(a0),
+        self._valueOf(name),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,7 +660,10 @@ class QPlatformMediaIntegration(QObject):
     return QList[QCapturableWindow]._cuteOwning(address)
 
   @overload(QCapturableWindowPrivate)
-  def isCapturableWindowValid(self, a0: QCapturableWindowPrivate) -> bool:
+  def isCapturableWindowValid(
+      self,
+      window: QCapturableWindowPrivate,
+  ) -> bool:
     """
     Calls Qt's 'bool QPlatformMediaIntegration::isCapturableWindowValid(const
     QCapturableWindowPrivate &a0)'.
@@ -672,7 +674,7 @@ class QPlatformMediaIntegration(QObject):
     Parameters
     ----------
 
-    a0 : QCapturableWindowPrivate
+    window : QCapturableWindowPrivate
       Passed on as a value: Qt reads the C++ QCapturableWindowPrivate, which
       stays Python's own.
     """
@@ -681,7 +683,7 @@ class QPlatformMediaIntegration(QObject):
     return self.uglySide.call(
         'ritual_ZN25QPlatformMediaIntegration23isCapturableWindowValidERK24'
         'QCapturableWindowPrivate',
-        self._valueOf(a0),
+        self._valueOf(window),
     )
 
   def videoDevices(self) -> Optional[QPlatformVideoDevices]:
@@ -770,6 +772,47 @@ class QPlatformMediaIntegration(QObject):
     )
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
+
+  @overload(QVideoFrame, QVideoFrameFormat)
+  def convertVideoFrame(
+      self,
+      a0: QVideoFrame,
+      a1: QVideoFrameFormat,
+  ) -> QVideoFrame:
+    """
+    Calls Qt's 'QVideoFrame
+    QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &a0, const
+    QVideoFrameFormat &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaintegration.html#convertVideoFrame
+
+    Parameters
+    ----------
+
+    a0 : QVideoFrame
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    a1 : QVideoFrameFormat
+      Passed on as a value: Qt reads the C++ QVideoFrameFormat, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QVideoFrame
+      A new cute QVideoFrame around the copy Qt gave back. Python owns it.
+    """
+    #  QVideoFrame QPlatformMediaIntegration::convertVideoFrame(QVideoFrame
+    #      &a0, const QVideoFrameFormat &a1)
+    address = self.uglySide.call(
+        'ritual_ZN25QPlatformMediaIntegration17convertVideoFrameER11QVideoF'
+        'rameRK17QVideoFrameFormat',
+        self._addressOf(a0), self._valueOf(a1),
+    )
+    from . import QVideoFrame
+    return QVideoFrame._cuteOwning(address)
 
   def gstreamerInterface(self) -> Optional[QGStreamerInterface]:
     """
@@ -896,20 +939,6 @@ class QPlatformMediaIntegration(QObject):
         "*a0)': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def convertVideoFrame(*__, **_) -> Never:
-    """
-    Qt's 'QVideoFrame
-    QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &a0, const
-    QVideoFrameFormat &a1)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaIntegration.convertVideoFrame' has no cute function "
-        "yet. Qt's 'QVideoFrame "
-        "QPlatformMediaIntegration::convertVideoFrame(QVideoFrame &a0, "
-        "const QVideoFrameFormat &a1)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def createAudioDecoder(*__, **_) -> Never:
     """
     Qt's 'q23::expected<QPlatformAudioDecoder *, QString>
@@ -1011,15 +1040,15 @@ class QPlatformMediaIntegration(QObject):
     """
     Qt's 'q23::expected<QPlatformCamera *, QString>
     QPlatformMediaIntegration::createGStreamerVideoSource(
-    QGStreamerVideoSource *a0, const GstElementOrDescription &a1)': takes a
-    type Python has no way to hand over yet.
+    QGStreamerVideoSource *a0, const GstElementOrDescription &a1)': names
+    'GstElementOrDescription', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlatformMediaIntegration.createGStreamerVideoSource' has no cute "
         "function yet. Qt's 'q23::expected<QPlatformCamera *, QString> "
         "QPlatformMediaIntegration::createGStreamerVideoSource(QGStreamerVid"
-        "eoSource *a0, const GstElementOrDescription &a1)': takes a type "
-        "Python has no way to hand over yet.")
+        "eoSource *a0, const GstElementOrDescription &a1)': names "
+        "'GstElementOrDescription', which has no cute class yet.")
 
   @staticmethod
   def createImageCapture(*__, **_) -> Never:

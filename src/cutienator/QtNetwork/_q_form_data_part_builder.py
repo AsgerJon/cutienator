@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -46,7 +47,7 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFormDataPartBuilder that has a ritual and that
-  Python can call so far, 4 names in all: 'setBody', 'setBodyDevice',
+  Python can call so far, 5 names in all: 'swap', 'setBody', 'setBodyDevice',
   'setHeaders', 'setBodyHelper'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -56,8 +57,6 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFormDataPartBuilder::QFormDataPartBuilder(QFormDataBuilderPrivate
     *qfdb, qsizetype idx)': names 'QFormDataBuilderPrivate', which has no
     cute class yet.
-  - Qt's 'void QFormDataPartBuilder::swap(QFormDataPartBuilder &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QFormDataPartBuilder::~QFormDataPartBuilder()': the destructor:
     Python removes its C++ QFormDataPartBuilder by it, and has no other use
     for it.
@@ -81,8 +80,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   - A function giving a QFormDataPartBuilder back gives a copy the ritual
     made for Python, in a new cute QFormDataPartBuilder.
   - Each name of Qt's QFormDataPartBuilder that has no cute function yet,
-    'd_func', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'd_func', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +338,26 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QFormDataPartBuilder) -> None:
+    """
+    Calls Qt's 'void QFormDataPartBuilder::swap(QFormDataPartBuilder
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qformdatapartbuilder.html#swap
+
+    Parameters
+    ----------
+
+    other : QFormDataPartBuilder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFormDataPartBuilder::swap(QFormDataPartBuilder &other)
+    self.uglySide.call(
+        'ritual_ZN20QFormDataPartBuilder4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def d_func(*__, **_) -> Never:
     """
@@ -359,14 +378,3 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
         "'QFormDataPartBuilderPrivate *QFormDataPartBuilder::d_func()': "
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: expected '{' or ','.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QFormDataPartBuilder::swap(QFormDataPartBuilder &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFormDataPartBuilder.swap' has no cute function yet. Qt's 'void "
-        "QFormDataPartBuilder::swap(QFormDataPartBuilder &other)': takes a "
-        "type Python has no way to hand over yet.")

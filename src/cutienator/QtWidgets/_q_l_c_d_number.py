@@ -342,7 +342,7 @@ class QLCDNumber(QFrame):
     self.uglySide.call('ritual_ZN10QLCDNumber13setDigitCountEi', nDigits)
 
   @overload(Mode)
-  def setMode(self, a0: Mode) -> None:
+  def setMode(self, m: Mode) -> None:
     """
     Calls Qt's 'void QLCDNumber::setMode(Mode a0)'.
 
@@ -351,14 +351,14 @@ class QLCDNumber(QFrame):
     Parameters
     ----------
 
-    a0 : Mode
+    m : Mode
       Passed on as its number.
     """
     #  void QLCDNumber::setMode(Mode a0)
-    self.uglySide.call('ritual_ZN10QLCDNumber7setModeENS_4ModeE', a0.value)
+    self.uglySide.call('ritual_ZN10QLCDNumber7setModeENS_4ModeE', m.value)
 
   @overload(SegmentStyle)
-  def setSegmentStyle(self, a0: SegmentStyle) -> None:
+  def setSegmentStyle(self, s: SegmentStyle) -> None:
     """
     Calls Qt's 'void QLCDNumber::setSegmentStyle(SegmentStyle a0)'.
 
@@ -367,13 +367,12 @@ class QLCDNumber(QFrame):
     Parameters
     ----------
 
-    a0 : SegmentStyle
+    s : SegmentStyle
       Passed on as its number.
     """
     #  void QLCDNumber::setSegmentStyle(SegmentStyle a0)
     self.uglySide.call(
-        'ritual_ZN10QLCDNumber15setSegmentStyleENS_12SegmentStyleE',
-        a0.value,
+        'ritual_ZN10QLCDNumber15setSegmentStyleENS_12SegmentStyleE', s.value,
     )
 
   def setHexMode(self) -> None:
@@ -413,7 +412,7 @@ class QLCDNumber(QFrame):
     self.uglySide.call('ritual_ZN10QLCDNumber10setBinModeEv')
 
   @overload(bool)
-  def setSmallDecimalPoint(self, a0: bool) -> None:
+  def setSmallDecimalPoint(self, b: bool) -> None:
     """
     Calls Qt's 'void QLCDNumber::setSmallDecimalPoint(bool a0)'.
 
@@ -423,11 +422,11 @@ class QLCDNumber(QFrame):
     Parameters
     ----------
 
-    a0 : bool
+    b : bool
       Passed on as it is.
     """
     #  void QLCDNumber::setSmallDecimalPoint(bool a0)
-    self.uglySide.call('ritual_ZN10QLCDNumber20setSmallDecimalPointEb', a0)
+    self.uglySide.call('ritual_ZN10QLCDNumber20setSmallDecimalPointEb', b)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

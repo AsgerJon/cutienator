@@ -67,18 +67,21 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     *texInfo, int width, int height, const void *pixels)': names 'void',
     which has no cute class yet.
   - Qt's 'void QCRhiDistanceFieldGlyphCache::referenceGlyphs(const
-    QVarLengthArray<glyph_t, 16> &glyphs)': takes a type Python has no way to
-    hand over yet.
+    QVarLengthArray<glyph_t, 16> &glyphs)': names 'QVarLengthArray<glyph_t,
+    16>', which has no cute class yet.
   - Qt's 'QList<TextureInfo> &QCRhiDistanceFieldGlyphCache::getTextures()':
-    gives a type Python has no way to take yet.
+    gives 'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no
+    cute class yet.
   - Qt's 'const QList<TextureInfo>
-    &QCRhiDistanceFieldGlyphCache::getTextures() const': gives a type Python
-    has no way to take yet.
+    &QCRhiDistanceFieldGlyphCache::getTextures() const': gives
+    'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no cute
+    class yet.
   - Qt's 'void QCRhiDistanceFieldGlyphCache::markGlyphsToRender(const
-    QList<glyph_t> &glyphs)': takes a type Python has no way to hand over
+    QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no cute class
     yet.
   - Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -640,6 +643,14 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QCRhiDistanceFieldGlyphCache::TextureInfo'
 
+    #  What C++ makes a QCRhiDistanceFieldGlyphCache::TextureInfo of,
+    #  unasked, where a QCRhiDistanceFieldGlyphCache::TextureInfo is taken:
+    #  the one argument of each constructor Qt does not declare 'explicit'. A
+    #  call given one of these where a
+    #  QCRhiDistanceFieldGlyphCache::TextureInfo is taken makes one of it;
+    #  see 'CuteSpace'.
+    __implicit_from__ = ('QRect',)
+
     #  Qt's '~QCRhiDistanceFieldGlyphCache::TextureInfo()'. Naming it makes
     #  this a value class: Python owns every C++
     #  QCRhiDistanceFieldGlyphCache::TextureInfo behind a cute one, and
@@ -915,6 +926,13 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCRhiDistanceFieldGlyphCache'
+
+  #  What C++ makes a QCRhiDistanceFieldGlyphCache of, unasked, where a
+  #  QCRhiDistanceFieldGlyphCache is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QCRhiDistanceFieldGlyphCache is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRhi',)
 
   #  Fallback Variables
 
@@ -1413,18 +1431,22 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def getTextures(*__, **_) -> Never:
     """
     - Qt's 'QList<TextureInfo> &QCRhiDistanceFieldGlyphCache::getTextures()':
-      gives a type Python has no way to take yet.
+      gives 'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no
+      cute class yet.
     - Qt's 'const QList<TextureInfo>
-      &QCRhiDistanceFieldGlyphCache::getTextures() const': gives a type
-      Python has no way to take yet.
+      &QCRhiDistanceFieldGlyphCache::getTextures() const': gives
+      'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no cute
+      class yet.
     """
     raise NotImplementedError(
         "'QCRhiDistanceFieldGlyphCache.getTextures' has no cute function "
         "yet. Qt's 'QList<TextureInfo> "
-        "&QCRhiDistanceFieldGlyphCache::getTextures()': gives a type Python "
-        "has no way to take yet. Qt's 'const QList<TextureInfo> "
-        "&QCRhiDistanceFieldGlyphCache::getTextures() const': gives a type "
-        "Python has no way to take yet.")
+        "&QCRhiDistanceFieldGlyphCache::getTextures()': gives "
+        "'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no "
+        "cute class yet. Qt's 'const QList<TextureInfo> "
+        "&QCRhiDistanceFieldGlyphCache::getTextures() const': gives "
+        "'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def glyphData(*__, **_) -> Never:
@@ -1445,15 +1467,15 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def markGlyphsToRender(*__, **_) -> Never:
     """
     Qt's 'void QCRhiDistanceFieldGlyphCache::markGlyphsToRender(const
-    QList<glyph_t> &glyphs)': takes a type Python has no way to hand over
+    QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no cute class
     yet.
     """
     raise NotImplementedError(
         "'QCRhiDistanceFieldGlyphCache.markGlyphsToRender' has no cute "
         "function yet. Qt's 'void "
         "QCRhiDistanceFieldGlyphCache::markGlyphsToRender(const "
-        "QList<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QList<glyph_t> &glyphs)': names 'QList<glyph_t>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def populate(*__, **_) -> Never:
@@ -1475,27 +1497,28 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   def referenceGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QCRhiDistanceFieldGlyphCache::referenceGlyphs(const
-    QVarLengthArray<glyph_t, 16> &glyphs)': takes a type Python has no way to
-    hand over yet.
+    QVarLengthArray<glyph_t, 16> &glyphs)': names 'QVarLengthArray<glyph_t,
+    16>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCRhiDistanceFieldGlyphCache.referenceGlyphs' has no cute "
         "function yet. Qt's 'void "
         "QCRhiDistanceFieldGlyphCache::referenceGlyphs(const "
-        "QVarLengthArray<glyph_t, 16> &glyphs)': takes a type Python has no "
-        "way to hand over yet.")
+        "QVarLengthArray<glyph_t, 16> &glyphs)': names "
+        "'QVarLengthArray<glyph_t, 16>', which has no cute class yet.")
 
   @staticmethod
   def releaseGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QCRhiDistanceFieldGlyphCache.releaseGlyphs' has no cute function "
         "yet. Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const "
-        "QSet<glyph_t> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def requestGlyphs(*__, **_) -> Never:

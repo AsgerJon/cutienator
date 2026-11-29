@@ -71,6 +71,12 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaExpandedNodeId'
 
+  #  What C++ makes a QOpcUaExpandedNodeId of, unasked, where a
+  #  QOpcUaExpandedNodeId is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QOpcUaExpandedNodeId is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QOpcUaExpandedNodeId()'. Naming it makes this a value class:
   #  Python owns every C++ QOpcUaExpandedNodeId behind a cute one, and
   #  removes it by this ritual.
@@ -207,7 +213,7 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QOpcUaExpandedNodeId) -> bool:
+  def __eq__(self, rhs: QOpcUaExpandedNodeId) -> bool:
     """
     Calls Qt's 'bool QOpcUaExpandedNodeId::operator==(const
     QOpcUaExpandedNodeId &a0) const'.
@@ -218,14 +224,14 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaExpandedNodeId
+    rhs : QOpcUaExpandedNodeId
       Passed on as a value: Qt reads the C++ QOpcUaExpandedNodeId, which
       stays Python's own.
     """
     #  bool QOpcUaExpandedNodeId::operator==(const QOpcUaExpandedNodeId &a0)
     #      const
     return self.uglySide.call(
-        'ritual_ZNK20QOpcUaExpandedNodeIdeqERKS_', self._valueOf(a0),
+        'ritual_ZNK20QOpcUaExpandedNodeIdeqERKS_', self._valueOf(rhs),
     )
 
   @overload.fallback

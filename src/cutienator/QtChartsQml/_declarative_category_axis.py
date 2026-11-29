@@ -56,8 +56,8 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   - Qt's 'QQmlListProperty<QObject> DeclarativeCategoryAxis::axisChildren()':
     gives a type Python has no way to take yet.
   - Qt's 'bool DeclarativeCategoryAxis::endValueLessThan(const QPair<QString,
-    qreal> &value1, const QPair<QString, qreal> &value2)': takes a type
-    Python has no way to hand over yet.
+    qreal> &value1, const QPair<QString, qreal> &value2)': names
+    'QPair<QString, qreal>', which has no cute class yet.
   - Qt's 'void
     DeclarativeCategoryAxis::appendAxisChildren(QQmlListProperty<QObject>
     *list, QObject *element)': names 'QQmlListProperty<QObject>', which has
@@ -379,11 +379,12 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   def endValueLessThan(*__, **_) -> Never:
     """
     Qt's 'bool DeclarativeCategoryAxis::endValueLessThan(const QPair<QString,
-    qreal> &value1, const QPair<QString, qreal> &value2)': takes a type
-    Python has no way to hand over yet.
+    qreal> &value1, const QPair<QString, qreal> &value2)': names
+    'QPair<QString, qreal>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'DeclarativeCategoryAxis.endValueLessThan' has no cute function "
         "yet. Qt's 'bool DeclarativeCategoryAxis::endValueLessThan(const "
         "QPair<QString, qreal> &value1, const QPair<QString, qreal> "
-        "&value2)': takes a type Python has no way to hand over yet.")
+        "&value2)': names 'QPair<QString, qreal>', which has no cute class "
+        "yet.")

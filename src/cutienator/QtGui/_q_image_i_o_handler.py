@@ -62,7 +62,7 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     takes in Python what 'void QImageIOHandler::setFormat(const QByteArray
     &format)' takes.
   - Qt's 'QImageIOHandler::QImageIOHandler(QImageIOHandlerPrivate &dd)':
-    takes a type Python has no way to hand over yet.
+    names 'QImageIOHandlerPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

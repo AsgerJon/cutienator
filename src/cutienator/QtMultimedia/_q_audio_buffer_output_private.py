@@ -16,19 +16,25 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from . import QAudioFormat
+  from . import QAudioBufferOutput, QAudioFormat, QMediaPlayer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAudioBufferOutput = WAIT['QAudioBufferOutput']
   QAudioFormat = WAIT['QAudioFormat']
+  QMediaPlayer = WAIT['QMediaPlayer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAudioBufferOutputPrivate(QObjectPrivate):
@@ -42,16 +48,9 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
   What exists
   -----------
 
-  No function of Qt's QAudioBufferOutputPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QMediaPlayer
-    *QAudioBufferOutputPrivate::exchangeMediaPlayer(QAudioBufferOutput
-    &output, QMediaPlayer *player)': takes a type Python has no way to hand
-    over yet.
+  Every function of Qt's QAudioBufferOutputPrivate that has a ritual and that
+  Python can call so far, 1 name in all: 'exchangeMediaPlayer'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -64,14 +63,55 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAudioBufferOutputPrivate.
-  - Each name of Qt's QAudioBufferOutputPrivate that has no cute function
-    yet, 'exchangeMediaPlayer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QAudioBufferOutput, QMediaPlayer)
+  @overload(QAudioBufferOutput, NoneType)
+  def exchangeMediaPlayer(
+      output: QAudioBufferOutput,
+      player: Optional[QMediaPlayer],
+  ) -> Optional[QMediaPlayer]:
+    """
+    Calls Qt's 'QMediaPlayer
+    *QAudioBufferOutputPrivate::exchangeMediaPlayer(QAudioBufferOutput
+    &output, QMediaPlayer *player)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiobufferoutputprivate.html#exchangeMediaPlayer
+
+    Parameters
+    ----------
+
+    output : QAudioBufferOutput
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    player : Optional[QMediaPlayer]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QMediaPlayer]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QMediaPlayer
+    #      *QAudioBufferOutputPrivate::exchangeMediaPlayer(QAudioBufferOutput
+    #      &output, QMediaPlayer *player)
+    address = Rituals.call(
+        'ritual_ZN25QAudioBufferOutputPrivate19exchangeMediaPlayerER18QAudi'
+        'oBufferOutputP12QMediaPlayer',
+        CuteMixin._addressOf(output), CuteMixin._addressOf(player),
+    )
+    from . import QMediaPlayer
+    return QMediaPlayer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,18 +192,3 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def exchangeMediaPlayer(*__, **_) -> Never:
-    """
-    Qt's 'QMediaPlayer
-    *QAudioBufferOutputPrivate::exchangeMediaPlayer(QAudioBufferOutput
-    &output, QMediaPlayer *player)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QAudioBufferOutputPrivate.exchangeMediaPlayer' has no cute "
-        "function yet. Qt's 'QMediaPlayer "
-        "*QAudioBufferOutputPrivate::exchangeMediaPlayer(QAudioBufferOutput "
-        "&output, QMediaPlayer *player)': takes a type Python has no way to "
-        "hand over yet.")

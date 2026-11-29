@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QBasicMutex
 else:
@@ -43,14 +44,12 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOrderedMutexLocker that has a ritual and that
-  Python can call so far, 3 names in all: 'relock', 'dismiss', 'unlock'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'swap', 'relock', 'dismiss',
+  'unlock'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOrderedMutexLocker::swap(QOrderedMutexLocker &other)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QOrderedMutexLocker
     &QOrderedMutexLocker::operator=(QOrderedMutexLocker &&other)':
     assignment: Python binds a name and has no operator for it.
@@ -75,9 +74,6 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOrderedMutexLocker.
-  - Each name of Qt's QOrderedMutexLocker that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +171,25 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QOrderedMutexLocker) -> None:
+    """
+    Calls Qt's 'void QOrderedMutexLocker::swap(QOrderedMutexLocker &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qorderedmutexlocker.html#swap
+
+    Parameters
+    ----------
+
+    other : QOrderedMutexLocker
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QOrderedMutexLocker::swap(QOrderedMutexLocker &other)
+    self.uglySide.call(
+        'ritual_ZN19QOrderedMutexLocker4swapERS_', self._addressOf(other),
+    )
+
   @overload()
   def relock(self) -> None:
     """
@@ -234,14 +249,3 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
     """
     #  void QOrderedMutexLocker::unlock()
     self.uglySide.call('ritual_ZN19QOrderedMutexLocker6unlockEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QOrderedMutexLocker::swap(QOrderedMutexLocker &other)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QOrderedMutexLocker.swap' has no cute function yet. Qt's 'void "
-        "QOrderedMutexLocker::swap(QOrderedMutexLocker &other)': takes a "
-        "type Python has no way to hand over yet.")

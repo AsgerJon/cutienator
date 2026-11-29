@@ -354,7 +354,7 @@ class QDrag(QObject):
     )
 
   @overload(QPixmap)
-  def setPixmap(self, a0: QPixmap) -> None:
+  def setPixmap(self, pixmap: QPixmap) -> None:
     """
     Calls Qt's 'void QDrag::setPixmap(const QPixmap &a0)'.
 
@@ -363,13 +363,13 @@ class QDrag(QObject):
     Parameters
     ----------
 
-    a0 : QPixmap
+    pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
     """
     #  void QDrag::setPixmap(const QPixmap &a0)
     self.uglySide.call(
-        'ritual_ZN5QDrag9setPixmapERK7QPixmap', self._valueOf(a0),
+        'ritual_ZN5QDrag9setPixmapERK7QPixmap', self._valueOf(pixmap),
     )
 
   @overload(QPoint)

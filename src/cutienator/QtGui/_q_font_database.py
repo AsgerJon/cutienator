@@ -747,7 +747,7 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(QChar.Script, QStringList)
   def setApplicationFallbackFontFamilies(
-      a0: QChar.Script,
+      script: QChar.Script,
       familyNames: QStringList,
   ) -> None:
     """
@@ -761,7 +761,7 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QChar.Script
+    script : QChar.Script
       Passed on as its number.
 
     familyNames : QStringList
@@ -774,7 +774,7 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN13QFontDatabase34setApplicationFallbackFontFamiliesEN5QCh'
         'ar6ScriptERK5QListI7QStringE',
-        a0.value, CuteMixin._valueOf(familyNames),
+        script.value, CuteMixin._valueOf(familyNames),
     )
 
   @staticmethod

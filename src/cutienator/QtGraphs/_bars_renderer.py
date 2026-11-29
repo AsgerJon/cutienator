@@ -72,13 +72,16 @@ class BarsRenderer(QQuickItem):
   - Qt's 'BarsRenderer::~BarsRenderer()': the destructor: Python never
     removes a C++ BarsRenderer.
   - Qt's 'void BarsRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-    QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+    QCanvasPainter *p)': names 'BarsRenderer::PaintSnapshot', which has no
+    cute class yet.
   - Qt's 'PaintSnapshot BarsRenderer::paintSnapshot() const': gives a type
     Python has no way to take yet.
   - Qt's 'void BarsRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
   - Qt's 'void BarsRenderer::afterPolish(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -708,23 +711,27 @@ class BarsRenderer(QQuickItem):
   def afterPolish(*__, **_) -> Never:
     """
     Qt's 'void BarsRenderer::afterPolish(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'BarsRenderer.afterPolish' has no cute function yet. Qt's 'void "
         "BarsRenderer::afterPolish(QList<QAbstractSeries *> "
-        "&cleanupSeries)': takes a type Python has no way to hand over yet.")
+        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def afterUpdate(*__, **_) -> Never:
     """
     Qt's 'void BarsRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': takes a type Python has no way to hand over yet.
+    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'BarsRenderer.afterUpdate' has no cute function yet. Qt's 'void "
         "BarsRenderer::afterUpdate(QList<QAbstractSeries *> "
-        "&cleanupSeries)': takes a type Python has no way to hand over yet.")
+        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def handlePolish(*__, **_) -> Never:
@@ -745,16 +752,18 @@ class BarsRenderer(QQuickItem):
   def paintSnapshot(*__, **_) -> Never:
     """
     - Qt's 'void BarsRenderer::paintSnapshot(const PaintSnapshot &snapshot,
-      QCanvasPainter *p)': takes a type Python has no way to hand over yet.
+      QCanvasPainter *p)': names 'BarsRenderer::PaintSnapshot', which has no
+      cute class yet.
     - Qt's 'PaintSnapshot BarsRenderer::paintSnapshot() const': gives a type
       Python has no way to take yet.
     """
     raise NotImplementedError(
         "'BarsRenderer.paintSnapshot' has no cute function yet. Qt's 'void "
         "BarsRenderer::paintSnapshot(const PaintSnapshot &snapshot, "
-        "QCanvasPainter *p)': takes a type Python has no way to hand over "
-        "yet. Qt's 'PaintSnapshot BarsRenderer::paintSnapshot() const': "
-        "gives a type Python has no way to take yet.")
+        "QCanvasPainter *p)': names 'BarsRenderer::PaintSnapshot', which "
+        "has no cute class yet. Qt's 'PaintSnapshot "
+        "BarsRenderer::paintSnapshot() const': gives a type Python has no "
+        "way to take yet.")
 
   @staticmethod
   def updateComponents(*__, **_) -> Never:

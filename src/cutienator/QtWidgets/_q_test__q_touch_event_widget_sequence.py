@@ -52,8 +52,9 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   -----------
 
   Every function of Qt's QTest::QTouchEventWidgetSequence that has a ritual
-  and that Python can call so far, 2 names in all: 'commit', 'mapToScreen'.
-  It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 6 names in all: 'press', 'move',
+  'release', 'stationary', 'commit', 'mapToScreen'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,18 +62,6 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   - Qt's 'QTest::QTouchEventWidgetSequence::~QTouchEventWidgetSequence()':
     the destructor: Python removes its C++ QTest::QTouchEventWidgetSequence
     by it, and has no other use for it.
-  - Qt's 'QTouchEventWidgetSequence
-    &QTest::QTouchEventWidgetSequence::press(int touchId, const QPoint &pt,
-    QWidget *widget)': gives a type Python has no way to take yet.
-  - Qt's 'QTouchEventWidgetSequence
-    &QTest::QTouchEventWidgetSequence::move(int touchId, const QPoint &pt,
-    QWidget *widget)': gives a type Python has no way to take yet.
-  - Qt's 'QTouchEventWidgetSequence
-    &QTest::QTouchEventWidgetSequence::release(int touchId, const QPoint &pt,
-    QWidget *widget)': gives a type Python has no way to take yet.
-  - Qt's 'QTouchEventWidgetSequence
-    &QTest::QTouchEventWidgetSequence::stationary(int touchId)': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -199,6 +188,177 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, QPoint)
+  @overload(int, QPoint, QWidget)
+  @overload(int, QPoint, NoneType)
+  def press(
+      self,
+      touchId: int,
+      pt: QPoint,
+      widget: Optional[QWidget] = None,
+  ) -> Optional[QTouchEventWidgetSequence]:
+    """
+    Calls Qt's 'QTouchEventWidgetSequence
+    &QTest::QTouchEventWidgetSequence::press(int touchId, const QPoint &pt,
+    QWidget *widget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html#press
+
+    Parameters
+    ----------
+
+    touchId : int
+      Passed on as it is.
+
+    pt : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QTouchEventWidgetSequence]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTouchEventWidgetSequence &QTest::QTouchEventWidgetSequence::press(int
+    #      touchId, const QPoint &pt, QWidget *widget)
+    address = self.uglySide.call(
+        'ritual_ZN5QTest25QTouchEventWidgetSequence5pressEiRK6QPointP7QWidg'
+        'et',
+        touchId, self._valueOf(pt), self._addressOf(widget),
+    )
+    return QTouchEventWidgetSequence._cuteAt(address)
+
+  @overload(int, QPoint)
+  @overload(int, QPoint, QWidget)
+  @overload(int, QPoint, NoneType)
+  def move(
+      self,
+      touchId: int,
+      pt: QPoint,
+      widget: Optional[QWidget] = None,
+  ) -> Optional[QTouchEventWidgetSequence]:
+    """
+    Calls Qt's 'QTouchEventWidgetSequence
+    &QTest::QTouchEventWidgetSequence::move(int touchId, const QPoint &pt,
+    QWidget *widget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html#move
+
+    Parameters
+    ----------
+
+    touchId : int
+      Passed on as it is.
+
+    pt : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QTouchEventWidgetSequence]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTouchEventWidgetSequence &QTest::QTouchEventWidgetSequence::move(int
+    #      touchId, const QPoint &pt, QWidget *widget)
+    address = self.uglySide.call(
+        'ritual_ZN5QTest25QTouchEventWidgetSequence4moveEiRK6QPointP7QWidge'
+        't',
+        touchId, self._valueOf(pt), self._addressOf(widget),
+    )
+    return QTouchEventWidgetSequence._cuteAt(address)
+
+  @overload(int, QPoint)
+  @overload(int, QPoint, QWidget)
+  @overload(int, QPoint, NoneType)
+  def release(
+      self,
+      touchId: int,
+      pt: QPoint,
+      widget: Optional[QWidget] = None,
+  ) -> Optional[QTouchEventWidgetSequence]:
+    """
+    Calls Qt's 'QTouchEventWidgetSequence
+    &QTest::QTouchEventWidgetSequence::release(int touchId, const QPoint &pt,
+    QWidget *widget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html#release
+
+    Parameters
+    ----------
+
+    touchId : int
+      Passed on as it is.
+
+    pt : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Optional[QTouchEventWidgetSequence]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTouchEventWidgetSequence
+    #      &QTest::QTouchEventWidgetSequence::release(int touchId, const
+    #      QPoint &pt, QWidget *widget)
+    address = self.uglySide.call(
+        'ritual_ZN5QTest25QTouchEventWidgetSequence7releaseEiRK6QPointP7QWi'
+        'dget',
+        touchId, self._valueOf(pt), self._addressOf(widget),
+    )
+    return QTouchEventWidgetSequence._cuteAt(address)
+
+  @overload(int)
+  def stationary(self, touchId: int) -> Optional[QTouchEventWidgetSequence]:
+    """
+    Calls Qt's 'QTouchEventWidgetSequence
+    &QTest::QTouchEventWidgetSequence::stationary(int touchId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html#stationary
+
+    Parameters
+    ----------
+
+    touchId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QTouchEventWidgetSequence]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QTouchEventWidgetSequence
+    #      &QTest::QTouchEventWidgetSequence::stationary(int touchId)
+    address = self.uglySide.call(
+        'ritual_ZN5QTest25QTouchEventWidgetSequence10stationaryEi', touchId,
+    )
+    return QTouchEventWidgetSequence._cuteAt(address)
 
   @overload()
   @overload(bool)

@@ -46,7 +46,7 @@ class QAbstractServiceProvider(QObject):
 
   Every function of Qt's Qt3DCore::QAbstractServiceProvider that has a ritual
   and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'type', 'description', 'd_func'. It can be made from Python, in 1 way; see
+  'type', 'description', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -60,9 +60,6 @@ class QAbstractServiceProvider(QObject):
   - Qt's 'Qt3DCore::QAbstractServiceProvider::~QAbstractServiceProvider()':
     the destructor: Python never removes a C++
     Qt3DCore::QAbstractServiceProvider.
-  - Qt's 'Qt3DCore::QAbstractServiceProvider::QAbstractServiceProvider(
-    QAbstractServiceProviderPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QAbstractServiceProviderPrivate
     *Qt3DCore::QAbstractServiceProvider::d_func() const': takes in Python
     what 'QAbstractServiceProviderPrivate
@@ -270,6 +267,42 @@ class QAbstractServiceProvider(QObject):
         'ritual_ZN8Qt3DCore24QAbstractServiceProviderC1EiRK7QStringP7QObjec'
         't',
         type, description, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(WAIT['Qt3DCore.QAbstractServiceProviderPrivate'])
+  @overload(WAIT['Qt3DCore.QAbstractServiceProviderPrivate'], QObject)
+  @overload(WAIT['Qt3DCore.QAbstractServiceProviderPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QAbstractServiceProviderPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QAbstractServiceProvider::QAbstractServiceProvider(
+    QAbstractServiceProviderPrivate &dd, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractserviceprovider.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QAbstractServiceProviderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QAbstractServiceProvider::QAbstractServiceProvider(
+    #      QAbstractServiceProviderPrivate &dd, QObject *parent)
+    self._noteCreation(QAbstractServiceProvider, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore24QAbstractServiceProviderC1ERNS_31QAbstractServ'
+        'iceProviderPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

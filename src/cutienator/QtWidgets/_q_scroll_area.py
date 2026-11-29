@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QResizeEvent = WAIT['QResizeEvent']
+  QScrollAreaPrivate = WAIT['QScrollAreaPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,7 +52,7 @@ class QScrollArea(QAbstractScrollArea):
   'focusNextPrevChild', 'alignment', 'setAlignment', 'ensureVisible',
   'ensureWidgetVisible', 'event', 'eventFilter', 'resizeEvent',
   'scrollContentsBy', 'viewportSizeHint', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QScrollArea(QAbstractScrollArea):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QScrollArea::~QScrollArea()': the destructor: Python never removes
     a C++ QScrollArea.
-  - Qt's 'QScrollArea::QScrollArea(QScrollAreaPrivate &dd, QWidget *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QScrollAreaPrivate *QScrollArea::d_func() const': takes in
     Python what 'QScrollAreaPrivate *QScrollArea::d_func()' takes.
 
@@ -142,6 +141,12 @@ class QScrollArea(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScrollArea'
+
+  #  What C++ makes a QScrollArea of, unasked, where a QScrollArea is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QScrollArea is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QScrollAreaPrivate',)
 
   #  A C++ QScrollArea Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -306,7 +311,7 @@ class QScrollArea(QAbstractScrollArea):
     )
 
   @overload(Qt.Alignment)
-  def setAlignment(self, a0: Qt.Alignment) -> None:
+  def setAlignment(self, alignment: Qt.Alignment) -> None:
     """
     Calls Qt's 'void QScrollArea::setAlignment(Qt::Alignment a0)'.
 
@@ -315,13 +320,13 @@ class QScrollArea(QAbstractScrollArea):
     Parameters
     ----------
 
-    a0 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number.
     """
     #  void QScrollArea::setAlignment(Qt::Alignment a0)
     self.uglySide.call(
         'ritual_ZN11QScrollArea12setAlignmentE6QFlagsIN2Qt13AlignmentFlagEE',
-        a0.value,
+        alignment.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,6 +361,38 @@ class QScrollArea(QAbstractScrollArea):
     #  QScrollArea::QScrollArea(QWidget *parent)
     self._noteCreation(QScrollArea, lambda: Rituals.call(
         'ritual_ZN11QScrollAreaC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QScrollAreaPrivate)
+  @overload(QScrollAreaPrivate, QWidget)
+  @overload(QScrollAreaPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QScrollAreaPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScrollArea::QScrollArea(QScrollAreaPrivate &dd, QWidget *parent)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscrollarea.html#QScrollArea
+
+    Parameters
+    ----------
+
+    dd : QScrollAreaPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScrollArea::QScrollArea(QScrollAreaPrivate &dd, QWidget *parent)
+    self._noteCreation(QScrollArea, lambda: Rituals.call(
+        'ritual_ZN11QScrollAreaC1ER18QScrollAreaPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +530,7 @@ class QScrollArea(QAbstractScrollArea):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QScrollArea::event(QEvent *a0)'.
 
@@ -502,7 +539,7 @@ class QScrollArea(QAbstractScrollArea):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -510,13 +547,13 @@ class QScrollArea(QAbstractScrollArea):
     ritual = 'ritual_ZN11QScrollArea5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QScrollArea5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QObject, QEvent)
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QScrollArea::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -525,11 +562,11 @@ class QScrollArea(QAbstractScrollArea):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -538,7 +575,7 @@ class QScrollArea(QAbstractScrollArea):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QScrollArea11eventFilterEP7QObjectP6QEvent'
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(o, 'QObject'), self._addressOf(e),
     )
 
   @overload(QResizeEvent)

@@ -73,14 +73,15 @@ class QScxmlStateMachineInfo(QObject):
   - Qt's 'QList<StateId> QScxmlStateMachineInfo::configuration() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QScxmlStateMachineInfo::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
   - Qt's 'void QScxmlStateMachineInfo::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
   - Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
+    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
+    yet.
   - Qt's 'QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()':
     gives 'QScxmlStateMachineInfoPrivate', which has no cute class yet.
   - Qt's 'const QScxmlStateMachineInfoPrivate
@@ -195,6 +196,12 @@ class QScxmlStateMachineInfo(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachineInfo'
+
+  #  What C++ makes a QScxmlStateMachineInfo of, unasked, where a
+  #  QScxmlStateMachineInfo is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QScxmlStateMachineInfo is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QScxmlStateMachine',)
 
   #  Fallback Variables
 
@@ -536,27 +543,29 @@ class QScxmlStateMachineInfo(QObject):
   def statesEntered(*__, **_) -> Never:
     """
     Qt's 'void QScxmlStateMachineInfo::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineInfo.statesEntered' has no cute function yet. "
         "Qt's 'void QScxmlStateMachineInfo::statesEntered(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
+        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def statesExited(*__, **_) -> Never:
     """
     Qt's 'void QScxmlStateMachineInfo::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineInfo.statesExited' has no cute function yet. "
         "Qt's 'void QScxmlStateMachineInfo::statesExited(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
+        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def transitionTargets(*__, **_) -> Never:
@@ -575,11 +584,13 @@ class QScxmlStateMachineInfo(QObject):
   def transitionsTriggered(*__, **_) -> Never:
     """
     Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
+    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QScxmlStateMachineInfo.transitionsTriggered' has no cute function "
         "yet. Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const "
-        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names "
+        "'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute "
+        "class yet.")

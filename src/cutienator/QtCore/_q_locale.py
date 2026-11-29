@@ -7,6 +7,7 @@ QLocale binding of the Qt C++
 #  QtCore/qlocale.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,9 +19,9 @@ from ..occult import Rituals
 from . import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
-  from . import QCalendar, QDate, QDateTime, QTime
+  from . import QCalendar, QDate, QDateTime, QLocalePrivate, QTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -28,6 +29,7 @@ else:
   QCalendar = WAIT['QCalendar']
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
+  QLocalePrivate = WAIT['QLocalePrivate']
   QTime = WAIT['QTime']
 
 
@@ -44,21 +46,23 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocale that has a ritual and that Python can call
-  so far, 60 names in all: 'language', 'script', 'country', 'name',
+  so far, 71 names in all: 'swap', 'language', 'script', 'country', 'name',
   'bcp47Name', 'nativeLanguageName', 'nativeTerritoryName',
-  'nativeCountryName', 'toString', 'dateFormat', 'timeFormat',
-  'dateTimeFormat', 'toTime', 'toDate', 'toDateTime', 'decimalPoint',
-  'groupSeparator', 'percent', 'zeroDigit', 'negativeSign', 'positiveSign',
-  'exponential', 'monthName', 'standaloneMonthName', 'dayName',
-  'standaloneDayName', 'firstDayOfWeek', 'amText', 'pmText',
-  'measurementSystem', 'collation', 'textDirection', 'toUpper', 'toLower',
-  'currencySymbol', 'toCurrencyString', 'formattedDataSize', 'uiLanguages',
-  'languageToCode', 'codeToLanguage', 'territoryToCode', 'countryToCode',
-  'codeToCountry', 'scriptToCode', 'codeToScript', 'languageToString',
-  'territoryToString', 'countryToString', 'scriptToString', 'setDefault',
-  'c', 'system', 'matchingLocales', 'setNumberOptions', 'numberOptions',
-  'quoteString', 'createSeparatedList', 'equals', '__eq__', '__ne__'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  'nativeCountryName', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
+  'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toString',
+  'dateFormat', 'timeFormat', 'dateTimeFormat', 'toTime', 'toDate',
+  'toDateTime', 'decimalPoint', 'groupSeparator', 'percent', 'zeroDigit',
+  'negativeSign', 'positiveSign', 'exponential', 'monthName',
+  'standaloneMonthName', 'dayName', 'standaloneDayName', 'firstDayOfWeek',
+  'amText', 'pmText', 'measurementSystem', 'collation', 'textDirection',
+  'toUpper', 'toLower', 'currencySymbol', 'toCurrencyString',
+  'formattedDataSize', 'uiLanguages', 'languageToCode', 'codeToLanguage',
+  'territoryToCode', 'countryToCode', 'codeToCountry', 'scriptToCode',
+  'codeToScript', 'languageToString', 'territoryToString', 'countryToString',
+  'scriptToString', 'setDefault', 'c', 'system', 'matchingLocales',
+  'setNumberOptions', 'numberOptions', 'quoteString', 'createSeparatedList',
+  'equals', '__eq__', '__ne__'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,50 +75,37 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QLocale::~QLocale()': the destructor: Python removes its C++
     QLocale by it, and has no other use for it.
-  - Qt's 'void QLocale::swap(QLocale &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'Territory QLocale::territory() const': gives a type Python has no
     way to take yet.
-  - Qt's 'short QLocale::toShort(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QLocale::toUShort(const QString &s, bool *ok) const': takes
-    a number to change where it is.
-  - Qt's 'int QLocale::toInt(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'uint QLocale::toUInt(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'long QLocale::toLong(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'ulong QLocale::toULong(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'qlonglong QLocale::toLongLong(const QString &s, bool *ok) const':
-    takes a number to change where it is.
-  - Qt's 'qulonglong QLocale::toULongLong(const QString &s, bool *ok) const':
-    takes a number to change where it is.
-  - Qt's 'float QLocale::toFloat(const QString &s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'double QLocale::toDouble(const QString &s, bool *ok) const': takes
-    a number to change where it is.
-  - Qt's 'short QLocale::toShort(QStringView s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'ushort QLocale::toUShort(QStringView s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'int QLocale::toInt(QStringView s, bool *ok) const': takes a number
-    to change where it is.
-  - Qt's 'uint QLocale::toUInt(QStringView s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'long QLocale::toLong(QStringView s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'ulong QLocale::toULong(QStringView s, bool *ok) const': takes a
-    number to change where it is.
+  - Qt's 'short QLocale::toShort(QStringView s, bool *ok) const': takes in
+    Python what 'short QLocale::toShort(const QString &s, bool *ok) const'
+    takes.
+  - Qt's 'ushort QLocale::toUShort(QStringView s, bool *ok) const': takes in
+    Python what 'ushort QLocale::toUShort(const QString &s, bool *ok) const'
+    takes.
+  - Qt's 'int QLocale::toInt(QStringView s, bool *ok) const': takes in Python
+    what 'int QLocale::toInt(const QString &s, bool *ok) const' takes.
+  - Qt's 'uint QLocale::toUInt(QStringView s, bool *ok) const': takes in
+    Python what 'uint QLocale::toUInt(const QString &s, bool *ok) const'
+    takes.
+  - Qt's 'long QLocale::toLong(QStringView s, bool *ok) const': takes in
+    Python what 'long QLocale::toLong(const QString &s, bool *ok) const'
+    takes.
+  - Qt's 'ulong QLocale::toULong(QStringView s, bool *ok) const': takes in
+    Python what 'ulong QLocale::toULong(const QString &s, bool *ok) const'
+    takes.
   - Qt's 'qlonglong QLocale::toLongLong(QStringView s, bool *ok) const':
-    takes a number to change where it is.
+    takes in Python what 'qlonglong QLocale::toLongLong(const QString &s,
+    bool *ok) const' takes.
   - Qt's 'qulonglong QLocale::toULongLong(QStringView s, bool *ok) const':
-    takes a number to change where it is.
-  - Qt's 'float QLocale::toFloat(QStringView s, bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'double QLocale::toDouble(QStringView s, bool *ok) const': takes a
-    number to change where it is.
+    takes in Python what 'qulonglong QLocale::toULongLong(const QString &s,
+    bool *ok) const' takes.
+  - Qt's 'float QLocale::toFloat(QStringView s, bool *ok) const': takes in
+    Python what 'float QLocale::toFloat(const QString &s, bool *ok) const'
+    takes.
+  - Qt's 'double QLocale::toDouble(QStringView s, bool *ok) const': takes in
+    Python what 'double QLocale::toDouble(const QString &s, bool *ok) const'
+    takes.
   - Qt's 'QString QLocale::toString(qulonglong i) const': takes in Python
     what 'QString QLocale::toString(qlonglong i) const' takes.
   - Qt's 'QString QLocale::toString(long i) const': takes in Python what
@@ -199,16 +190,14 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - Qt's 'QString QLocale::quoteString(QStringView str, QuotationStyle style)
     const': takes in Python what 'QString QLocale::quoteString(const QString
     &str, QuotationStyle style) const' takes.
-  - Qt's 'QLocale::QLocale(QLocalePrivate &dd)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool operator==(const QLocale &lhs, const Language &rhs)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool operator!=(const QLocale &lhs, const Language &rhs)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool operator==(const Language &lhs, const QLocale &rhs)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'bool operator!=(const Language &lhs, const QLocale &rhs)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'bool operator==(const QLocale &lhs, const Language &rhs)': names
+    'QLocale::Language', which has no cute class yet.
+  - Qt's 'bool operator!=(const QLocale &lhs, const Language &rhs)': names
+    'QLocale::Language', which has no cute class yet.
+  - Qt's 'bool operator==(const Language &lhs, const QLocale &rhs)': names
+    'QLocale::Language', which has no cute class yet.
+  - Qt's 'bool operator!=(const Language &lhs, const QLocale &rhs)': names
+    'QLocale::Language', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -227,10 +216,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   - A function giving a QLocale back gives a copy the ritual made for Python,
     in a new cute QLocale.
   - Each name of Qt's QLocale that has no cute function yet,
-    'codeToTerritory', 'countriesForLanguage', 'swap', 'territory',
-    'toDouble', 'toFloat', 'toInt', 'toLong', 'toLongLong', 'toShort',
-    'toUInt', 'toULong', 'toULongLong', 'toUShort', 'weekdays', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'codeToTerritory', 'countriesForLanguage', 'territory', 'weekdays', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocale, each a class in here as in C++, and
@@ -1575,6 +1562,12 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLocale'
 
+  #  What C++ makes a QLocale of, unasked, where a QLocale is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QLocale is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QLocale.Language', 'QLocalePrivate',)
+
   #  Qt's '~QLocale()'. Naming it makes this a value class: Python owns every
   #  C++ QLocale behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN7QLocaleD1Ev'
@@ -1739,6 +1732,270 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLocale::nativeCountryName() const
     return self.uglySide.call('ritual_ZNK7QLocale17nativeCountryNameEv')
+
+  @overload(str)
+  def toShort(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'short QLocale::toShort(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toShort
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  short QLocale::toShort(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale7toShortERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toUShort(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ushort QLocale::toUShort(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toUShort
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ushort QLocale::toUShort(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale8toUShortERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toInt(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'int QLocale::toInt(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toInt
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  int QLocale::toInt(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale5toIntERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toUInt(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QLocale::toUInt(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toUInt
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  uint QLocale::toUInt(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale6toUIntERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toLong(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'long QLocale::toLong(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toLong
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  long QLocale::toLong(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale6toLongERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toULong(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'ulong QLocale::toULong(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toULong
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  ulong QLocale::toULong(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale7toULongERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toLongLong(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qlonglong QLocale::toLongLong(const QString &s, bool *ok)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toLongLong
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qlonglong QLocale::toLongLong(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale10toLongLongERK7QStringPb',
+        s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toULongLong(self, s: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'qulonglong QLocale::toULongLong(const QString &s, bool *ok)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toULongLong
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qulonglong QLocale::toULongLong(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale11toULongLongERK7QStringPb',
+        s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toFloat(self, s: str) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'float QLocale::toFloat(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toFloat
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  float QLocale::toFloat(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale7toFloatERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str)
+  def toDouble(self, s: str) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'double QLocale::toDouble(const QString &s, bool *ok) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#toDouble
+
+    Parameters
+    ----------
+
+    s : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  double QLocale::toDouble(const QString &s, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK7QLocale8toDoubleERK7QStringPb', s, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(int)
   def toString(self, i: int) -> str:
@@ -2224,7 +2481,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   def toTime(
       self,
       string: str,
-      a1: FormatType = FormatType.LongFormat,
+      format: FormatType = FormatType.LongFormat,
   ) -> QTime:
     """
     Calls Qt's 'QTime QLocale::toTime(const QString &string, FormatType a1)
@@ -2238,7 +2495,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     string : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : FormatType
+    format : FormatType
       Passed on as its number. May be left out, as in Qt: it is then
       FormatType.LongFormat.
 
@@ -2251,7 +2508,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QTime QLocale::toTime(const QString &string, FormatType a1) const
     address = self.uglySide.call(
         'ritual_ZNK7QLocale6toTimeERK7QStringNS_10FormatTypeE',
-        string, a1.value,
+        string, format.value,
     )
     from . import QTime
     return QTime._cuteOwning(address)
@@ -2293,7 +2550,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   def toDate(
       self,
       string: str,
-      a1: FormatType = FormatType.LongFormat,
+      format: FormatType = FormatType.LongFormat,
       baseYear: int = 1900,
   ) -> QDate:
     """
@@ -2308,7 +2565,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     string : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : FormatType
+    format : FormatType
       Passed on as its number. May be left out, as in Qt: it is then
       FormatType.LongFormat.
 
@@ -2325,7 +2582,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #      baseYear) const
     address = self.uglySide.call(
         'ritual_ZNK7QLocale6toDateERK7QStringNS_10FormatTypeEi',
-        string, a1.value, baseYear,
+        string, format.value, baseYear,
     )
     from . import QDate
     return QDate._cuteOwning(address)
@@ -2743,7 +3000,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @overload(int, FormatType)
   def monthName(
       self,
-      a0: int,
+      month: int,
       format: FormatType = FormatType.LongFormat,
   ) -> str:
     """
@@ -2754,7 +3011,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    month : int
       Passed on as it is.
 
     format : FormatType
@@ -2769,14 +3026,15 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLocale::monthName(int a0, FormatType format) const
     return self.uglySide.call(
-        'ritual_ZNK7QLocale9monthNameEiNS_10FormatTypeE', a0, format.value,
+        'ritual_ZNK7QLocale9monthNameEiNS_10FormatTypeE',
+        month, format.value,
     )
 
   @overload(int)
   @overload(int, FormatType)
   def standaloneMonthName(
       self,
-      a0: int,
+      month: int,
       format: FormatType = FormatType.LongFormat,
   ) -> str:
     """
@@ -2788,7 +3046,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    month : int
       Passed on as it is.
 
     format : FormatType
@@ -2804,14 +3062,14 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::standaloneMonthName(int a0, FormatType format) const
     return self.uglySide.call(
         'ritual_ZNK7QLocale19standaloneMonthNameEiNS_10FormatTypeE',
-        a0, format.value,
+        month, format.value,
     )
 
   @overload(int)
   @overload(int, FormatType)
   def dayName(
       self,
-      a0: int,
+      day: int,
       format: FormatType = FormatType.LongFormat,
   ) -> str:
     """
@@ -2822,7 +3080,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    day : int
       Passed on as it is.
 
     format : FormatType
@@ -2837,14 +3095,14 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLocale::dayName(int a0, FormatType format) const
     return self.uglySide.call(
-        'ritual_ZNK7QLocale7dayNameEiNS_10FormatTypeE', a0, format.value,
+        'ritual_ZNK7QLocale7dayNameEiNS_10FormatTypeE', day, format.value,
     )
 
   @overload(int)
   @overload(int, FormatType)
   def standaloneDayName(
       self,
-      a0: int,
+      day: int,
       format: FormatType = FormatType.LongFormat,
   ) -> str:
     """
@@ -2856,7 +3114,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    day : int
       Passed on as it is.
 
     format : FormatType
@@ -2872,7 +3130,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::standaloneDayName(int a0, FormatType format) const
     return self.uglySide.call(
         'ritual_ZNK7QLocale17standaloneDayNameEiNS_10FormatTypeE',
-        a0, format.value,
+        day, format.value,
     )
 
   def firstDayOfWeek(self) -> Qt.DayOfWeek:
@@ -3026,7 +3284,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @overload(CurrencySymbolFormat)
   def currencySymbol(
       self,
-      a0: CurrencySymbolFormat = CurrencySymbolFormat.CurrencySymbol,
+      format: CurrencySymbolFormat = CurrencySymbolFormat.CurrencySymbol,
   ) -> str:
     """
     Calls Qt's 'QString QLocale::currencySymbol(CurrencySymbolFormat a0)
@@ -3037,7 +3295,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : CurrencySymbolFormat
+    format : CurrencySymbolFormat
       Passed on as its number. May be left out, as in Qt: it is then
       CurrencySymbolFormat.CurrencySymbol.
 
@@ -3050,12 +3308,12 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::currencySymbol(CurrencySymbolFormat a0) const
     return self.uglySide.call(
         'ritual_ZNK7QLocale14currencySymbolENS_20CurrencySymbolFormatE',
-        a0.value,
+        format.value,
     )
 
   @overload(int)
   @overload(int, str)
-  def toCurrencyString(self, a0: int, symbol: str = '') -> str:
+  def toCurrencyString(self, value: int, symbol: str = '') -> str:
     """
     Calls Qt's 'QString QLocale::toCurrencyString(qlonglong a0, const QString
     &symbol) const'.
@@ -3065,7 +3323,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    value : int
       Passed on as it is.
 
     symbol : str
@@ -3081,7 +3339,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::toCurrencyString(qlonglong a0, const QString &symbol)
     #      const
     return self.uglySide.call(
-        'ritual_ZNK7QLocale16toCurrencyStringExRK7QString', a0, symbol,
+        'ritual_ZNK7QLocale16toCurrencyStringExRK7QString', value, symbol,
     )
 
   @overload(float)
@@ -3089,7 +3347,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   @overload(float, str, int)
   def toCurrencyString(
       self,
-      a0: float,
+      value: float,
       symbol: str = '',
       precision: int = -1,
   ) -> str:
@@ -3102,7 +3360,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : float
+    value : float
       Passed on as it is.
 
     symbol : str
@@ -3122,7 +3380,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #      int precision) const
     return self.uglySide.call(
         'ritual_ZNK7QLocale16toCurrencyStringEdRK7QStringi',
-        a0, symbol, precision,
+        value, symbol, precision,
     )
 
   @overload(int)
@@ -3503,6 +3761,26 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QLocaleC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QLocalePrivate)
+  def __init__(self, dd: QLocalePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QLocale::QLocale(QLocalePrivate &dd)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#QLocale
+
+    Parameters
+    ----------
+
+    dd : QLocalePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QLocale::QLocale(QLocalePrivate &dd)
+    self._noteCreation(QLocale, lambda: Rituals.call(
+        'ritual_ZN7QLocaleC1ER14QLocalePrivate', self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3522,6 +3800,23 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QLocale) -> None:
+    """
+    Calls Qt's 'void QLocale::swap(QLocale &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#swap
+
+    Parameters
+    ----------
+
+    other : QLocale
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLocale::swap(QLocale &other)
+    self.uglySide.call('ritual_ZN7QLocale4swapERS_', self._addressOf(other))
 
   @staticmethod
   def codeToTerritory(*__, **_) -> Never:
@@ -3546,17 +3841,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         "gives a type Python has no way to take yet.")
 
   @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QLocale::swap(QLocale &other)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QLocale.swap' has no cute function yet. Qt's 'void "
-        "QLocale::swap(QLocale &other)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def territory(*__, **_) -> Never:
     """
     Qt's 'Territory QLocale::territory() const': gives a type Python has no
@@ -3566,153 +3850,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         "'QLocale.territory' has no cute function yet. Qt's 'Territory "
         "QLocale::territory() const': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def toDouble(*__, **_) -> Never:
-    """
-    - Qt's 'double QLocale::toDouble(const QString &s, bool *ok) const':
-      takes a number to change where it is.
-    - Qt's 'double QLocale::toDouble(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toDouble' has no cute function yet. Qt's 'double "
-        "QLocale::toDouble(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'double "
-        "QLocale::toDouble(QStringView s, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toFloat(*__, **_) -> Never:
-    """
-    - Qt's 'float QLocale::toFloat(const QString &s, bool *ok) const': takes
-      a number to change where it is.
-    - Qt's 'float QLocale::toFloat(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toFloat' has no cute function yet. Qt's 'float "
-        "QLocale::toFloat(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'float "
-        "QLocale::toFloat(QStringView s, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toInt(*__, **_) -> Never:
-    """
-    - Qt's 'int QLocale::toInt(const QString &s, bool *ok) const': takes a
-      number to change where it is.
-    - Qt's 'int QLocale::toInt(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toInt' has no cute function yet. Qt's 'int "
-        "QLocale::toInt(const QString &s, bool *ok) const': takes a number "
-        "to change where it is. Qt's 'int QLocale::toInt(QStringView s, "
-        "bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def toLong(*__, **_) -> Never:
-    """
-    - Qt's 'long QLocale::toLong(const QString &s, bool *ok) const': takes a
-      number to change where it is.
-    - Qt's 'long QLocale::toLong(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toLong' has no cute function yet. Qt's 'long "
-        "QLocale::toLong(const QString &s, bool *ok) const': takes a number "
-        "to change where it is. Qt's 'long QLocale::toLong(QStringView s, "
-        "bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def toLongLong(*__, **_) -> Never:
-    """
-    - Qt's 'qlonglong QLocale::toLongLong(const QString &s, bool *ok) const':
-      takes a number to change where it is.
-    - Qt's 'qlonglong QLocale::toLongLong(QStringView s, bool *ok) const':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toLongLong' has no cute function yet. Qt's 'qlonglong "
-        "QLocale::toLongLong(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'qlonglong "
-        "QLocale::toLongLong(QStringView s, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def toShort(*__, **_) -> Never:
-    """
-    - Qt's 'short QLocale::toShort(const QString &s, bool *ok) const': takes
-      a number to change where it is.
-    - Qt's 'short QLocale::toShort(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toShort' has no cute function yet. Qt's 'short "
-        "QLocale::toShort(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'short "
-        "QLocale::toShort(QStringView s, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toUInt(*__, **_) -> Never:
-    """
-    - Qt's 'uint QLocale::toUInt(const QString &s, bool *ok) const': takes a
-      number to change where it is.
-    - Qt's 'uint QLocale::toUInt(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toUInt' has no cute function yet. Qt's 'uint "
-        "QLocale::toUInt(const QString &s, bool *ok) const': takes a number "
-        "to change where it is. Qt's 'uint QLocale::toUInt(QStringView s, "
-        "bool *ok) const': takes a number to change where it is.")
-
-  @staticmethod
-  def toULong(*__, **_) -> Never:
-    """
-    - Qt's 'ulong QLocale::toULong(const QString &s, bool *ok) const': takes
-      a number to change where it is.
-    - Qt's 'ulong QLocale::toULong(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toULong' has no cute function yet. Qt's 'ulong "
-        "QLocale::toULong(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'ulong "
-        "QLocale::toULong(QStringView s, bool *ok) const': takes a number "
-        "to change where it is.")
-
-  @staticmethod
-  def toULongLong(*__, **_) -> Never:
-    """
-    - Qt's 'qulonglong QLocale::toULongLong(const QString &s, bool *ok)
-      const': takes a number to change where it is.
-    - Qt's 'qulonglong QLocale::toULongLong(QStringView s, bool *ok) const':
-      takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toULongLong' has no cute function yet. Qt's 'qulonglong "
-        "QLocale::toULongLong(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'qulonglong "
-        "QLocale::toULongLong(QStringView s, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def toUShort(*__, **_) -> Never:
-    """
-    - Qt's 'ushort QLocale::toUShort(const QString &s, bool *ok) const':
-      takes a number to change where it is.
-    - Qt's 'ushort QLocale::toUShort(QStringView s, bool *ok) const': takes a
-      number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocale.toUShort' has no cute function yet. Qt's 'ushort "
-        "QLocale::toUShort(const QString &s, bool *ok) const': takes a "
-        "number to change where it is. Qt's 'ushort "
-        "QLocale::toUShort(QStringView s, bool *ok) const': takes a number "
-        "to change where it is.")
 
   @staticmethod
   def weekdays(*__, **_) -> Never:

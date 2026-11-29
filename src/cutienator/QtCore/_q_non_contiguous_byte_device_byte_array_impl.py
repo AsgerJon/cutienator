@@ -13,6 +13,7 @@ QNonContiguousByteDeviceByteArrayImpl binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,7 +21,7 @@ from worktoy.dispatch import overload
 from . import QNonContiguousByteDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QMetaObject
 
@@ -38,10 +39,10 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   -----------
 
   Every function of Qt's QNonContiguousByteDeviceByteArrayImpl that has a
-  ritual and that Python can call so far, 6 names in all: 'metaObject',
-  'advanceReadPointer', 'atEnd', 'reset', 'size', 'pos'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  ritual and that Python can call so far, 7 names in all: 'metaObject',
+  'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size', 'pos'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +55,6 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   - Qt's 'QNonContiguousByteDeviceByteArrayImpl::
     ~QNonContiguousByteDeviceByteArrayImpl()': the destructor: Python never
     removes a C++ QNonContiguousByteDeviceByteArrayImpl.
-  - Qt's 'const char
-    *QNonContiguousByteDeviceByteArrayImpl::readPointer(qint64 maximumLength,
-    qint64 &len)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -239,6 +237,47 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int, int)
+  def readPointer(
+      self,
+      maximumLength: int,
+      len: int,
+  ) -> Tuple[Optional[str], int]:
+    """
+    Calls Qt's 'const char
+    *QNonContiguousByteDeviceByteArrayImpl::readPointer(qint64 maximumLength,
+    qint64 &len)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicebytearrayimpl.html
+
+    Parameters
+    ----------
+
+    maximumLength : int
+      Passed on as it is.
+
+    len : int
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[Optional[str], int]
+      The text Qt gave back. None when Qt gave back no text. Then what Qt
+      left in 'len'.
+    """
+    #  const char *QNonContiguousByteDeviceByteArrayImpl::readPointer(qint64
+    #      maximumLength, qint64 &len)
+    len = ctypes.c_longlong(len)
+    chars = self.uglySide.call(
+        'ritual_ZN37QNonContiguousByteDeviceByteArrayImpl11readPointerExRx',
+        maximumLength, ctypes.addressof(len),
+    )
+    given = None if not chars else ctypes.string_at(chars).decode()
+    return given, len.value
 
   @overload(int)
   def advanceReadPointer(self, amount: int) -> bool:

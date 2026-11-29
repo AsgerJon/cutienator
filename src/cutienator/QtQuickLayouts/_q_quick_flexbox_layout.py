@@ -528,7 +528,7 @@ class QQuickFlexboxLayout(QQuickLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(FlexboxDirection)
-  def setDirection(self, a0: FlexboxDirection) -> None:
+  def setDirection(self, direction: FlexboxDirection) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setDirection(FlexboxDirection a0)'.
 
@@ -538,18 +538,18 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : FlexboxDirection
+    direction : FlexboxDirection
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setDirection(FlexboxDirection a0)
     self.uglySide.call(
         'ritual_ZN19QQuickFlexboxLayout12setDirectionENS_16FlexboxDirection'
         'E',
-        a0.value,
+        direction.value,
     )
 
   @overload(FlexboxWrap)
-  def setWrap(self, a0: FlexboxWrap) -> None:
+  def setWrap(self, wrapMode: FlexboxWrap) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setWrap(FlexboxWrap a0)'.
 
@@ -558,16 +558,17 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : FlexboxWrap
+    wrapMode : FlexboxWrap
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setWrap(FlexboxWrap a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickFlexboxLayout7setWrapENS_11FlexboxWrapE', a0.value,
+        'ritual_ZN19QQuickFlexboxLayout7setWrapENS_11FlexboxWrapE',
+        wrapMode.value,
     )
 
   @overload(FlexboxAlignment)
-  def setAlignItems(self, a0: FlexboxAlignment) -> None:
+  def setAlignItems(self, alignment: FlexboxAlignment) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setAlignItems(FlexboxAlignment
     a0)'.
@@ -578,18 +579,18 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : FlexboxAlignment
+    alignment : FlexboxAlignment
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setAlignItems(FlexboxAlignment a0)
     self.uglySide.call(
         'ritual_ZN19QQuickFlexboxLayout13setAlignItemsENS_16FlexboxAlignmen'
         'tE',
-        a0.value,
+        alignment.value,
     )
 
   @overload(FlexboxJustify)
-  def setJustifyContent(self, a0: FlexboxJustify) -> None:
+  def setJustifyContent(self, justifyContent: FlexboxJustify) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setJustifyContent(FlexboxJustify
     a0)'.
@@ -600,18 +601,18 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : FlexboxJustify
+    justifyContent : FlexboxJustify
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setJustifyContent(FlexboxJustify a0)
     self.uglySide.call(
         'ritual_ZN19QQuickFlexboxLayout17setJustifyContentENS_14FlexboxJust'
         'ifyE',
-        a0.value,
+        justifyContent.value,
     )
 
   @overload(FlexboxAlignment)
-  def setAlignContent(self, a0: FlexboxAlignment) -> None:
+  def setAlignContent(self, alignment: FlexboxAlignment) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setAlignContent(FlexboxAlignment
     a0)'.
@@ -622,18 +623,18 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : FlexboxAlignment
+    alignment : FlexboxAlignment
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setAlignContent(FlexboxAlignment a0)
     self.uglySide.call(
         'ritual_ZN19QQuickFlexboxLayout15setAlignContentENS_16FlexboxAlignm'
         'entE',
-        a0.value,
+        alignment.value,
     )
 
   @overload(float)
-  def setGap(self, a0: float) -> None:
+  def setGap(self, gap: float) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setGap(qreal a0)'.
 
@@ -642,14 +643,14 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : float
+    gap : float
       Passed on as it is.
     """
     #  void QQuickFlexboxLayout::setGap(qreal a0)
-    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout6setGapEd', a0)
+    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout6setGapEd', gap)
 
   @overload(float)
-  def setRowGap(self, a0: float) -> None:
+  def setRowGap(self, gap: float) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setRowGap(qreal a0)'.
 
@@ -658,14 +659,14 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : float
+    gap : float
       Passed on as it is.
     """
     #  void QQuickFlexboxLayout::setRowGap(qreal a0)
-    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout9setRowGapEd', a0)
+    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout9setRowGapEd', gap)
 
   @overload(float)
-  def setColumnGap(self, a0: float) -> None:
+  def setColumnGap(self, gap: float) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setColumnGap(qreal a0)'.
 
@@ -675,15 +676,19 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : float
+    gap : float
       Passed on as it is.
     """
     #  void QQuickFlexboxLayout::setColumnGap(qreal a0)
-    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout12setColumnGapEd', a0)
+    self.uglySide.call('ritual_ZN19QQuickFlexboxLayout12setColumnGapEd', gap)
 
   @overload(QQuickItem, Qt.Alignment)
   @overload(NoneType, Qt.Alignment)
-  def setAlignment(self, a0: Optional[QQuickItem], a1: Qt.Alignment) -> None:
+  def setAlignment(
+      self,
+      a0: Optional[QQuickItem],
+      alignment: Qt.Alignment,
+  ) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::setAlignment(QQuickItem *a0,
     Qt::Alignment a1)'.
@@ -698,7 +703,7 @@ class QQuickFlexboxLayout(QQuickLayout):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Qt.Alignment
+    alignment : Qt.Alignment
       Passed on as its number.
     """
     #  void QQuickFlexboxLayout::setAlignment(QQuickItem *a0, Qt::Alignment
@@ -710,7 +715,7 @@ class QQuickFlexboxLayout(QQuickLayout):
       ritual = (
           'ritual_own_ZN19QQuickFlexboxLayout12setAlignmentEP10QQuickItem6Q'
           'FlagsIN2Qt13AlignmentFlagEE')
-    self.uglySide.call(ritual, self._addressOf(a0), a1.value)
+    self.uglySide.call(ritual, self._addressOf(a0), alignment.value)
 
   @overload(QQuickItem, int, Qt.Orientation)
   @overload(NoneType, int, Qt.Orientation)
@@ -887,7 +892,7 @@ class QQuickFlexboxLayout(QQuickLayout):
     self.uglySide.call(ritual)
 
   @overload(QSizeF)
-  def rearrange(self, a0: QSizeF) -> None:
+  def rearrange(self, newSize: QSizeF) -> None:
     """
     Calls Qt's 'void QQuickFlexboxLayout::rearrange(const QSizeF &a0)'.
 
@@ -896,7 +901,7 @@ class QQuickFlexboxLayout(QQuickLayout):
     Parameters
     ----------
 
-    a0 : QSizeF
+    newSize : QSizeF
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
       own.
     """
@@ -904,7 +909,7 @@ class QQuickFlexboxLayout(QQuickLayout):
     ritual = 'ritual_ZN19QQuickFlexboxLayout9rearrangeERK6QSizeF'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickFlexboxLayout9rearrangeERK6QSizeF'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(newSize))
 
   @overload(QQuickItem)
   @overload(NoneType)

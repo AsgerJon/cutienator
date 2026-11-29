@@ -24,7 +24,18 @@ from . import QSvgCssValues
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSvgCssAnimation
+  from ..QtCore import QXmlStreamAttributes
+  from . import QSvgCssAnimation, QSvgNode
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSvgNode = WAIT['QSvgNode']
+  QXmlStreamAttributes = WAIT['QXmlStreamAttributes']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
@@ -40,9 +51,9 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgCssHandler that has a ritual and that Python can
-  call so far, 4 names in all: 'createAnimation', 'collectAnimations',
-  'parseStyleSheet', 'parseDecltoString'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 6 names in all: 'createAnimation', 'collectAnimations',
+  'parseStyleSheet', 'parseDecltoString', 'parseCSStoXMLAttrs',
+  'styleLookup'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,17 +62,11 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     its C++ QSvgCssHandler by it, and has no other use for it.
   - Qt's 'QSvgCssEasingPtr
     QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction
-    easingFunction, const QSvgCssValues::EasingValues &values)': takes a type
-    Python has no way to hand over yet.
+    easingFunction, const QSvgCssValues::EasingValues &values)': names
+    'QSvgCssValues::EasingValues', which has no cute class yet.
   - Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const
     QList<QCss::Declaration> &declarations, QXmlStreamAttributes &attributes)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const QString &css,
-    QXmlStreamAttributes &attributes) const': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'void QSvgCssHandler::styleLookup(QSvgNode *node,
-    QXmlStreamAttributes &attributes) const': takes a type Python has no way
-    to hand over yet.
+    const': names 'QList<QCss::Declaration>', which has no cute class yet.
   - Qt's 'QSvgCssEasingPtr
     QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFunction
     easingFunction)': gives a type Python has no way to take yet.
@@ -82,9 +87,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   - A function giving a QSvgCssHandler back gives a copy the ritual made for
     Python, in a new cute QSvgCssHandler.
   - Each name of Qt's QSvgCssHandler that has no cute function yet,
-    'createEasing', 'createEasingFromKeyword', 'createStepsEasing',
-    'parseCSStoXMLAttrs', 'styleLookup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createEasing', 'createEasingFromKeyword', 'createStepsEasing', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,20 +270,83 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QSvgCssHandler15parseStyleSheetE11QStringView', str,
     )
 
+  @overload(str, QXmlStreamAttributes)
+  def parseCSStoXMLAttrs(
+      self,
+      css: str,
+      attributes: QXmlStreamAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const QString &css,
+    QXmlStreamAttributes &attributes) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcsshandler.html#parseCSStoXMLAttrs
+
+    Parameters
+    ----------
+
+    css : str
+      Passed on as it is: a QString is made of it for the call.
+
+    attributes : QXmlStreamAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgCssHandler::parseCSStoXMLAttrs(const QString &css,
+    #      QXmlStreamAttributes &attributes) const
+    self.uglySide.call(
+        'ritual_ZNK14QSvgCssHandler18parseCSStoXMLAttrsERK7QStringR20QXmlSt'
+        'reamAttributes',
+        css, self._addressOf(attributes),
+    )
+
+  @overload(QSvgNode, QXmlStreamAttributes)
+  @overload(NoneType, QXmlStreamAttributes)
+  def styleLookup(
+      self,
+      node: Optional[QSvgNode],
+      attributes: QXmlStreamAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgCssHandler::styleLookup(QSvgNode *node,
+    QXmlStreamAttributes &attributes) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgcsshandler.html#styleLookup
+
+    Parameters
+    ----------
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    attributes : QXmlStreamAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgCssHandler::styleLookup(QSvgNode *node, QXmlStreamAttributes
+    #      &attributes) const
+    self.uglySide.call(
+        'ritual_ZNK14QSvgCssHandler11styleLookupEP8QSvgNodeR20QXmlStreamAtt'
+        'ributes',
+        self._addressOf(node), self._addressOf(attributes),
+    )
+
   @staticmethod
   def createEasing(*__, **_) -> Never:
     """
     Qt's 'QSvgCssEasingPtr
     QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction
-    easingFunction, const QSvgCssValues::EasingValues &values)': takes a type
-    Python has no way to hand over yet.
+    easingFunction, const QSvgCssValues::EasingValues &values)': names
+    'QSvgCssValues::EasingValues', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSvgCssHandler.createEasing' has no cute function yet. Qt's "
         "'QSvgCssEasingPtr "
         "QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction "
-        "easingFunction, const QSvgCssValues::EasingValues &values)': takes "
-        "a type Python has no way to hand over yet.")
+        "easingFunction, const QSvgCssValues::EasingValues &values)': names "
+        "'QSvgCssValues::EasingValues', which has no cute class yet.")
 
   @staticmethod
   def createEasingFromKeyword(*__, **_) -> Never:
@@ -306,35 +373,3 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
         "'QSvgCssEasingPtr QSvgCssHandler::createStepsEasing(const "
         "QSvgCssValues::StepValues &values)': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def parseCSStoXMLAttrs(*__, **_) -> Never:
-    """
-    - Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const
-      QList<QCss::Declaration> &declarations, QXmlStreamAttributes
-      &attributes) const': takes a type Python has no way to hand over yet.
-    - Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const QString &css,
-      QXmlStreamAttributes &attributes) const': takes a type Python has no
-      way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgCssHandler.parseCSStoXMLAttrs' has no cute function yet. Qt's "
-        "'void QSvgCssHandler::parseCSStoXMLAttrs(const "
-        "QList<QCss::Declaration> &declarations, QXmlStreamAttributes "
-        "&attributes) const': takes a type Python has no way to hand over "
-        "yet. Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const QString "
-        "&css, QXmlStreamAttributes &attributes) const': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def styleLookup(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgCssHandler::styleLookup(QSvgNode *node,
-    QXmlStreamAttributes &attributes) const': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSvgCssHandler.styleLookup' has no cute function yet. Qt's 'void "
-        "QSvgCssHandler::styleLookup(QSvgNode *node, QXmlStreamAttributes "
-        "&attributes) const': takes a type Python has no way to hand over "
-        "yet.")

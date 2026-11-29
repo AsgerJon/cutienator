@@ -20,9 +20,9 @@ from . import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QCborArray, QCborMap, QCborParserError, QDateTime
-  from . import QJsonValue, QLatin1String, QRegularExpression, QUrl, QUuid
-  from . import QVariant
+  from . import QByteArray, QCborArray, QCborMap, QCborParserError
+  from . import QCborStreamReader, QCborStreamWriter, QDateTime, QJsonValue
+  from . import QLatin1String, QRegularExpression, QUrl, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,6 +31,8 @@ else:
   QCborArray = WAIT['QCborArray']
   QCborMap = WAIT['QCborMap']
   QCborParserError = WAIT['QCborParserError']
+  QCborStreamReader = WAIT['QCborStreamReader']
+  QCborStreamWriter = WAIT['QCborStreamWriter']
   QDateTime = WAIT['QDateTime']
   QJsonValue = WAIT['QJsonValue']
   QLatin1String = WAIT['QLatin1String']
@@ -57,7 +59,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValue that has a ritual and that Python can
-  call so far, 52 names in all: 'type', 'isInteger', 'isByteArray',
+  call so far, 53 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
@@ -99,8 +101,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborValue &QCborValue::operator=(QCborValue &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QCborValue::swap(QCborValue &other)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'bool QCborValue::isSimpleType(QCborSimpleType st) const': names the
     enum 'QCborSimpleType', whose class cannot be named here.
   - Qt's 'QCborSimpleType QCborValue::toSimpleType(QCborSimpleType
@@ -116,12 +116,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCborValueRef QCborValue::operator[](const QString &key)': takes in
     Python what 'const QCborValue QCborValue::operator[](const QString &key)
     const' takes.
-  - Qt's 'QCborValue QCborValue::fromCbor(QCborStreamReader &reader)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QCborValue QCborValue::fromCbor(const quint8 *data, qsizetype len,
     QCborParserError *error)': names 'quint8', which has no cute class yet.
-  - Qt's 'void QCborValue::toCbor(QCborStreamWriter &writer, EncodingOptions
-    opt) const': takes a type Python has no way to hand over yet.
   - Qt's 'Type QCborValue::type_helper(QCborSimpleType st)': names the enum
     'QCborSimpleType', whose class cannot be named here.
 
@@ -141,8 +137,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborValue back gives a copy the ritual made for
     Python, in a new cute QCborValue.
-  - Each name of Qt's QCborValue that has no cute function yet, 'swap',
-    'tag', 'toSimpleType', 'type_helper', holds a function that raises
+  - Each name of Qt's QCborValue that has no cute function yet, 'tag',
+    'toSimpleType', 'type_helper', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -261,6 +257,34 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     return QCborValue._cuteOwning(address)
 
   @staticmethod
+  @overload(QCborStreamReader)
+  def fromCbor(reader: QCborStreamReader) -> QCborValue:
+    """
+    Calls Qt's 'QCborValue QCborValue::fromCbor(QCborStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#fromCbor
+
+    Parameters
+    ----------
+
+    reader : QCborStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QCborValue
+      A new cute QCborValue around the copy Qt gave back. Python owns it.
+    """
+    #  QCborValue QCborValue::fromCbor(QCborStreamReader &reader)
+    address = Rituals.call(
+        'ritual_ZN10QCborValue8fromCborER17QCborStreamReader',
+        CuteMixin._addressOf(reader),
+    )
+    return QCborValue._cuteOwning(address)
+
+  @staticmethod
   @overload(QByteArray)
   @overload(QByteArray, QCborParserError)
   @overload(QByteArray, NoneType)
@@ -370,6 +394,15 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborValue'
+
+  #  What C++ makes a QCborValue of, unasked, where a QCborValue is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QCborValue is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'QCborValue.Type', 'bool', 'int', 'float', 'QByteArray', 'str',
+      'QLatin1String', 'QCborArray', 'QCborMap',
+  )
 
   #  Qt's '~QCborValue()'. Naming it makes this a value class: Python owns
   #  every C++ QCborValue behind a cute one, and removes it by this ritual.
@@ -1082,6 +1115,38 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload(QCborStreamWriter)
+  @overload(QCborStreamWriter, EncodingOptions)
+  def toCbor(
+      self,
+      writer: QCborStreamWriter,
+      opt: EncodingOptions = EncodingOptions.NoTransformation,
+  ) -> None:
+    """
+    Calls Qt's 'void QCborValue::toCbor(QCborStreamWriter &writer,
+    EncodingOptions opt) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#toCbor
+
+    Parameters
+    ----------
+
+    writer : QCborStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    opt : EncodingOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      EncodingOptions.NoTransformation.
+    """
+    #  void QCborValue::toCbor(QCborStreamWriter &writer, EncodingOptions
+    #      opt) const
+    self.uglySide.call(
+        'ritual_ZNK10QCborValue6toCborER17QCborStreamWriter6QFlagsINS_14Enc'
+        'odingOptionEE',
+        self._addressOf(writer), opt.value,
+    )
+
   @overload()
   @overload(DiagnosticNotationOptions)
   def toDiagnosticNotation(
@@ -1729,6 +1794,25 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCborValue) -> None:
+    """
+    Calls Qt's 'void QCborValue::swap(QCborValue &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#swap
+
+    Parameters
+    ----------
+
+    other : QCborValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCborValue::swap(QCborValue &other)
+    self.uglySide.call(
+        'ritual_ZN10QCborValue4swapERS_', self._addressOf(other),
+    )
+
   def dispose(self) -> None:
     """
     Calls Qt's 'void QCborValue::dispose()'.
@@ -1737,17 +1821,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  void QCborValue::dispose()
     self.uglySide.call('ritual_ZN10QCborValue7disposeEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCborValue::swap(QCborValue &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCborValue.swap' has no cute function yet. Qt's 'void "
-        "QCborValue::swap(QCborValue &other)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def tag(*__, **_) -> Never:

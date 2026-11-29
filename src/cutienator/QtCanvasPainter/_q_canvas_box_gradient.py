@@ -44,7 +44,7 @@ class QCanvasBoxGradient(QCanvasGradient):
   -----------
 
   Every function of Qt's QCanvasBoxGradient that has a ritual and that Python
-  can call so far, 6 names in all: 'rect', 'setRect', 'feather',
+  can call so far, 7 names in all: 'swap', 'rect', 'setRect', 'feather',
   'setFeather', 'radius', 'setRadius'. It can be made from Python, in 5 ways;
   see '__init__'.
 
@@ -61,8 +61,6 @@ class QCanvasBoxGradient(QCanvasGradient):
     Python binds a name and has no operator for it.
   - Qt's 'QCanvasBoxGradient::~QCanvasBoxGradient()': the destructor: Python
     removes its C++ QCanvasBoxGradient by it, and has no other use for it.
-  - Qt's 'void QCanvasBoxGradient::swap(QCanvasBoxGradient &other)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -89,6 +87,12 @@ class QCanvasBoxGradient(QCanvasGradient):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanvasBoxGradient'
+
+  #  What C++ makes a QCanvasBoxGradient of, unasked, where a
+  #  QCanvasBoxGradient is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QCanvasBoxGradient is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRectF',)
 
   #  Qt's '~QCanvasBoxGradient()'. Naming it makes this a value class: Python
   #  owns every C++ QCanvasBoxGradient behind a cute one, and removes it by
@@ -379,3 +383,22 @@ class QCanvasBoxGradient(QCanvasGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QCanvasBoxGradient) -> None:
+    """
+    Calls Qt's 'void QCanvasBoxGradient::swap(QCanvasBoxGradient &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasboxgradient.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasBoxGradient
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasBoxGradient::swap(QCanvasBoxGradient &other)
+    self.uglySide.call(
+        'ritual_ZN18QCanvasBoxGradient4swapERS_', self._addressOf(other),
+    )

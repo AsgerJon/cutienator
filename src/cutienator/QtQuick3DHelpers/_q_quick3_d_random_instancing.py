@@ -12,6 +12,7 @@ QQuick3DRandomInstancing binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QVector3D
   from . import QQuick3DInstanceRange
   from ..QtQuick3D import QQuick3DObject
@@ -49,11 +50,11 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DRandomInstancing that has a ritual and that
-  Python can call so far, 31 names in all: 'metaObject', 'tr',
-  'instanceCount', 'randomSeed', 'position', 'scale', 'rotation', 'color',
-  'customData', 'colorModel', 'gridSpacing', 'setGridSpacing',
-  'setInstanceCount', 'setRandomSeed', 'setPosition', 'setScale',
-  'setRotation', 'setColor', 'setCustomData', 'setColorModel',
+  Python can call so far, 32 names in all: 'metaObject', 'tr',
+  'getInstanceBuffer', 'instanceCount', 'randomSeed', 'position', 'scale',
+  'rotation', 'color', 'customData', 'colorModel', 'gridSpacing',
+  'setGridSpacing', 'setInstanceCount', 'setRandomSeed', 'setPosition',
+  'setScale', 'setRotation', 'setColor', 'setCustomData', 'setColorModel',
   'instanceCountChanged', 'randomSeedChanged', 'positionChanged',
   'scaleChanged', 'rotationChanged', 'colorChanged', 'customDataChanged',
   'colorModelChanged', 'gridSpacingChanged', 'handleChange',
@@ -69,8 +70,6 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DRandomInstancing::~QQuick3DRandomInstancing()': the
     destructor: Python never removes a C++ QQuick3DRandomInstancing.
-  - Qt's 'QByteArray QQuick3DRandomInstancing::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -651,6 +650,32 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray QQuick3DRandomInstancing::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drandominstancing.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray QQuick3DRandomInstancing::getInstanceBuffer(int
+    #      *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN24QQuick3DRandomInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
 
   def instanceCountChanged(self) -> None:
     """

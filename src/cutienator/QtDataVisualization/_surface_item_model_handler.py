@@ -50,7 +50,7 @@ class SurfaceItemModelHandler(AbstractItemModelHandler):
     destructor: Python never removes a C++ SurfaceItemModelHandler.
   - Qt's 'void SurfaceItemModelHandler::handleDataChanged(const QModelIndex
     &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------

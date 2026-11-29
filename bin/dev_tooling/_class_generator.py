@@ -1454,7 +1454,14 @@ class ClassGenerator:
         self._note('top', 'THIS')
       if 'NoneType' in signature:
         self._note('top', 'NoneType')
+    changed = 0
     for parameter in function['parameters']:
+      if parameter['kind'] == 'changed':
+        self._note('top', 'ctypes')
+        changed += 1
+      elif parameter['kind'] == 'held':
+        self._note('top', 'Rituals')
+        changed += 1
       if parameter['nullable']:
         self._note('typing', 'Optional')
       default = parameter['default']
@@ -1470,6 +1477,13 @@ class ClassGenerator:
       elif parameter.get('bring'):
         self._note('classes', parameter['bring'])
     gives = function['gives']
+    if gives and gives['kind'] == 'text reference':
+      self._note('top', 'Rituals')
+    if gives and gives['kind'] == 'chars':
+      self._note('top', 'ctypes')
+    given = gives is not None and gives['kind'] != 'nothing'
+    if changed + given > 1 or (changed and function.get('inPlace')):
+      self._note('typing', 'Tuple')
     if gives and gives.get('late'):
       if gives['hint']:
         self._note('hinted', gives['hint'])

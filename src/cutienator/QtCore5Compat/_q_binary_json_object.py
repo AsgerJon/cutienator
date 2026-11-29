@@ -44,8 +44,8 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QBinaryJsonObject &QBinaryJsonObject::operator=(QBinaryJsonObject
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'char *QBinaryJsonObject::takeRawData(uint *size) const': takes a
-    number to change where it is.
+  - Qt's 'char *QBinaryJsonObject::takeRawData(uint *size) const': gives
+    'char', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -208,10 +208,10 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def takeRawData(*__, **_) -> Never:
     """
-    Qt's 'char *QBinaryJsonObject::takeRawData(uint *size) const': takes a
-    number to change where it is.
+    Qt's 'char *QBinaryJsonObject::takeRawData(uint *size) const': gives
+    'char', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBinaryJsonObject.takeRawData' has no cute function yet. Qt's "
-        "'char *QBinaryJsonObject::takeRawData(uint *size) const': takes a "
-        "number to change where it is.")
+        "'char *QBinaryJsonObject::takeRawData(uint *size) const': gives "
+        "'char', which has no cute class yet.")

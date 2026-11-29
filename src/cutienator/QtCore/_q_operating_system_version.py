@@ -131,6 +131,12 @@ class QOperatingSystemVersion(QOperatingSystemVersionUnexported):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOperatingSystemVersion'
 
+  #  What C++ makes a QOperatingSystemVersion of, unasked, where a
+  #  QOperatingSystemVersion is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QOperatingSystemVersion is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QOperatingSystemVersionBase',)
+
   #  Qt's '~QOperatingSystemVersion()'. Naming it makes this a value class:
   #  Python owns every C++ QOperatingSystemVersion behind a cute one, and
   #  removes it by this ritual.

@@ -23,15 +23,17 @@ from ..QtCore import QSharedData
 from . import QQmlIncubator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QQmlComponent, QQmlContext, RequiredProperties
+  from . import QQmlComponent, QQmlContext, QQmlInstantiationInterrupt
+  from . import RequiredProperties
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlComponent = WAIT['QQmlComponent']
   QQmlContext = WAIT['QQmlContext']
+  QQmlInstantiationInterrupt = WAIT['QQmlInstantiationInterrupt']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,8 +49,9 @@ class QQmlIncubatorPrivate(QSharedData):
   -----------
 
   Every function of Qt's QQmlIncubatorPrivate that has a ritual and that
-  Python can call so far, 7 names in all: 'get', 'calculateStatus',
-  'changeStatus', 'clear', 'incubateCppBasedComponent', 'requiredProperties',
+  Python can call so far, 9 names in all: 'get', 'calculateStatus',
+  'changeStatus', 'clear', 'forceCompletion', 'incubate',
+  'incubateCppBasedComponent', 'requiredProperties',
   'hadTopLevelRequiredProperties'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -57,11 +60,6 @@ class QQmlIncubatorPrivate(QSharedData):
 
   - Qt's 'QQmlIncubatorPrivate::~QQmlIncubatorPrivate()': the destructor:
     Python never removes a C++ QQmlIncubatorPrivate.
-  - Qt's 'void
-    QQmlIncubatorPrivate::forceCompletion(QQmlInstantiationInterrupt &i)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt
-    &i)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -74,9 +72,6 @@ class QQmlIncubatorPrivate(QSharedData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlIncubatorPrivate.
-  - Each name of Qt's QQmlIncubatorPrivate that has no cute function yet,
-    'forceCompletion', 'incubate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlIncubatorPrivate, each a class in here as
@@ -271,7 +266,7 @@ class QQmlIncubatorPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlIncubator.Status)
-  def changeStatus(self, a0: QQmlIncubator.Status) -> None:
+  def changeStatus(self, s: QQmlIncubator.Status) -> None:
     """
     Calls Qt's 'void QQmlIncubatorPrivate::changeStatus(QQmlIncubator::Status
     a0)'.
@@ -282,14 +277,14 @@ class QQmlIncubatorPrivate(QSharedData):
     Parameters
     ----------
 
-    a0 : QQmlIncubator.Status
+    s : QQmlIncubator.Status
       Passed on as its number.
     """
     #  void QQmlIncubatorPrivate::changeStatus(QQmlIncubator::Status a0)
     self.uglySide.call(
         'ritual_ZN20QQmlIncubatorPrivate12changeStatusEN13QQmlIncubator6Sta'
         'tusE',
-        a0.value,
+        s.value,
     )
 
   def clear(self) -> None:
@@ -300,6 +295,52 @@ class QQmlIncubatorPrivate(QSharedData):
     """
     #  void QQmlIncubatorPrivate::clear()
     self.uglySide.call('ritual_ZN20QQmlIncubatorPrivate5clearEv')
+
+  @overload(QQmlInstantiationInterrupt)
+  def forceCompletion(self, i: QQmlInstantiationInterrupt) -> None:
+    """
+    Calls Qt's 'void
+    QQmlIncubatorPrivate::forceCompletion(QQmlInstantiationInterrupt &i)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlincubatorprivate.html#forceCompletion
+
+    Parameters
+    ----------
+
+    i : QQmlInstantiationInterrupt
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlIncubatorPrivate::forceCompletion(QQmlInstantiationInterrupt
+    #      &i)
+    self.uglySide.call(
+        'ritual_ZN20QQmlIncubatorPrivate15forceCompletionER26QQmlInstantiat'
+        'ionInterrupt',
+        self._addressOf(i),
+    )
+
+  @overload(QQmlInstantiationInterrupt)
+  def incubate(self, i: QQmlInstantiationInterrupt) -> None:
+    """
+    Calls Qt's 'void
+    QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt &i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlincubatorprivate.html#incubate
+
+    Parameters
+    ----------
+
+    i : QQmlInstantiationInterrupt
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt &i)
+    self.uglySide.call(
+        'ritual_ZN20QQmlIncubatorPrivate8incubateER26QQmlInstantiationInter'
+        'rupt',
+        self._addressOf(i),
+    )
 
   @overload(QQmlComponent, QQmlContext)
   @overload(QQmlComponent, NoneType)
@@ -358,27 +399,3 @@ class QQmlIncubatorPrivate(QSharedData):
     )
     from . import RequiredProperties
     return RequiredProperties._cuteAt(address)
-
-  @staticmethod
-  def forceCompletion(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQmlIncubatorPrivate::forceCompletion(QQmlInstantiationInterrupt &i)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlIncubatorPrivate.forceCompletion' has no cute function yet. "
-        "Qt's 'void "
-        "QQmlIncubatorPrivate::forceCompletion(QQmlInstantiationInterrupt "
-        "&i)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def incubate(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt
-    &i)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlIncubatorPrivate.incubate' has no cute function yet. Qt's "
-        "'void QQmlIncubatorPrivate::incubate(QQmlInstantiationInterrupt "
-        "&i)': takes a type Python has no way to hand over yet.")

@@ -5,6 +5,7 @@ file that goes with it."""
 from __future__ import annotations
 
 import os
+import re
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
@@ -298,6 +299,12 @@ class RitualGenerator:
   __meta_workings__ = (
       'qt_static_metacall', 'qt_create_metaobjectdata', 'qt_check_for_',
   )
+
+  #  'explicit' before the name of a constructor, but not Qt's
+  #  'explicit(false)', which says the constructor is not.
+  __explicit_pattern__ = re.compile(r'\bexplicit\b(?!\s*\(\s*false)')
+  #  The bytes of each header file read for 'explicit', by its path.
+  __header_bytes__ = {}  # type: Dict[str, bytes]
 
   #  Private Variables
   __dependency_tree__ = None  # type: Optional[DependencyTree]
@@ -989,6 +996,33 @@ class RitualGenerator:
     from outside Qt; see 'CallExpert.getMarkedSymbols'."""
     return self.getExpert(CallExpert).getMarkedSymbols()
 
+  def _isExplicit(self, member: Record) -> bool:
+    """
+    Tells whether Qt declares a constructor 'explicit', so that C++ never
+    makes an object of the class by it unasked. The records of the
+    compiler do not say it, so it is read from the header file: the
+    text from where the declaration begins to its name. 'explicit(false)'
+    is Qt's way to say the opposite. A declaration whose place is not
+    known, as one a macro writes, counts as 'explicit': nothing is then
+    made by it unasked.
+    """
+    begin = member.get('range', {}).get('begin', {})
+    named = member.get('loc', {})
+    path = named.get('file') or begin.get('file')
+    if path is None or 'offset' not in begin or 'offset' not in named:
+      return True
+    kept = RitualGenerator.__header_bytes__
+    if path not in kept:
+      try:
+        with open(path, 'rb') as file:
+          kept[path] = file.read()
+      except OSError:
+        return True
+    head = kept[path][begin['offset']:named['offset']].decode(
+        'utf-8', 'replace')
+    found = self.__explicit_pattern__.search(head)
+    return found is not None
+
   def _findListKind(self, cppType: str) -> Optional[Record]:
     """Says which kind of list a type hands around as a value; see
     'ListExpert.findListKind'."""
@@ -1430,6 +1464,8 @@ class RitualGenerator:
         words=(*words,), variadic='...' in taken,
         name=member['name'], arguments=(*noted,), giving=giving,
         inPlace=inPlace, placed=placed,
+        explicit=self._isExplicit(member) if kind == 'constructor' else (
+            None),
     )
     if kind == 'destructor':
       body = ['  delete self;']

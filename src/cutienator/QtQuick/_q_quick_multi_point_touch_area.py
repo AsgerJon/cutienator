@@ -176,6 +176,12 @@ class QQuickMultiPointTouchArea(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMultiPointTouchArea'
 
+  #  What C++ makes a QQuickMultiPointTouchArea of, unasked, where a
+  #  QQuickMultiPointTouchArea is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickMultiPointTouchArea is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickMultiPointTouchArea Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -560,7 +566,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
 
   @overload(QTouchEvent)
   @overload(NoneType)
-  def touchEvent(self, a0: Optional[QTouchEvent]) -> None:
+  def touchEvent(self, event: Optional[QTouchEvent]) -> None:
     """
     Calls Qt's 'void QQuickMultiPointTouchArea::touchEvent(QTouchEvent *a0)'.
 
@@ -570,7 +576,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QTouchEvent]
+    event : Optional[QTouchEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -581,7 +587,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
       ritual = (
           'ritual_own_ZN25QQuickMultiPointTouchArea10touchEventEP11QTouchEv'
           'ent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QQuickItem, QEvent)
   @overload(QQuickItem, NoneType)
@@ -822,7 +828,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
   @overload(NoneType, NoneType)
   def updateTouchPoint(
       self,
-      a0: Optional[QQuickTouchPoint],
+      dtp: Optional[QQuickTouchPoint],
       a1: Optional[QEventPoint],
   ) -> None:
     """
@@ -836,7 +842,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickTouchPoint]
+    dtp : Optional[QQuickTouchPoint]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -849,7 +855,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
     self.uglySide.call(
         'ritual_ZN25QQuickMultiPointTouchArea16updateTouchPointEP16QQuickTo'
         'uchPointPK11QEventPoint',
-        self._addressOf(a0), self._addressOf(a1),
+        self._addressOf(dtp), self._addressOf(a1),
     )
 
   @overload(QQuickTouchPoint, QMouseEvent)
@@ -962,8 +968,8 @@ class QQuickMultiPointTouchArea(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickMultiPointTouchArea::updatePaintNode(QSGNode
@@ -975,11 +981,11 @@ class QQuickMultiPointTouchArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -1000,7 +1006,7 @@ class QQuickMultiPointTouchArea(QQuickItem):
           'ritual_own_ZN25QQuickMultiPointTouchArea15updatePaintNodeEP7QSGN'
           'odePN10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

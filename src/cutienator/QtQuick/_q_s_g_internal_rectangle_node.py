@@ -65,7 +65,8 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   - Qt's 'QSGInternalRectangleNode::~QSGInternalRectangleNode()': the
     destructor: Python never removes a C++ QSGInternalRectangleNode.
   - Qt's 'void QSGInternalRectangleNode::setGradientStops(const
-    QGradientStops &stops)': takes a type Python has no way to hand over yet.
+    QGradientStops &stops)': names 'QGradientStops', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -607,10 +608,11 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   def setGradientStops(*__, **_) -> Never:
     """
     Qt's 'void QSGInternalRectangleNode::setGradientStops(const
-    QGradientStops &stops)': takes a type Python has no way to hand over yet.
+    QGradientStops &stops)': names 'QGradientStops', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSGInternalRectangleNode.setGradientStops' has no cute function "
         "yet. Qt's 'void QSGInternalRectangleNode::setGradientStops(const "
-        "QGradientStops &stops)': takes a type Python has no way to hand "
-        "over yet.")
+        "QGradientStops &stops)': names 'QGradientStops', which has no cute "
+        "class yet.")

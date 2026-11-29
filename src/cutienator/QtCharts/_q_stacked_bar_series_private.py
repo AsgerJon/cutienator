@@ -89,6 +89,12 @@ class QStackedBarSeriesPrivate(QAbstractBarSeriesPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStackedBarSeriesPrivate'
 
+  #  What C++ makes a QStackedBarSeriesPrivate of, unasked, where a
+  #  QStackedBarSeriesPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QStackedBarSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QStackedBarSeries',)
+
   #  Fallback Variables
 
   #  Private Variables

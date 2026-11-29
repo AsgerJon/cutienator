@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -48,14 +49,12 @@ class QTabletEvent(QSinglePointEvent):
   call so far, 18 names in all: 'clone', 'pos', 'globalPos', 'posF',
   'globalPosF', 'x', 'y', 'globalX', 'globalY', 'hiResGlobalX',
   'hiResGlobalY', 'uniqueId', 'pressure', 'rotation', 'z',
-  'tangentialPressure', 'xTilt', 'yTilt'. It can be made from Python, in 1
-  way; see '__init__'.
+  'tangentialPressure', 'xTilt', 'yTilt'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTabletEvent::QTabletEvent(const QTabletEvent &a0)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QTabletEvent &QTabletEvent::operator=(const QTabletEvent &other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTabletEvent::~QTabletEvent()': the destructor: Python never
@@ -331,6 +330,26 @@ class QTabletEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, a0: QTabletEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QTabletEvent::QTabletEvent(const
+    QTabletEvent &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtabletevent.html#QTabletEvent
+
+    Parameters
+    ----------
+
+    a0 : QTabletEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QTabletEvent::QTabletEvent(const QTabletEvent &a0)
+    self._noteCreation(QTabletEvent, lambda: Rituals.call(
+        'ritual_ZN12QTabletEventC1ERKS_', self._addressOf(a0),
+    ))
 
   @overload(
       QEvent.Type, QPointingDevice, QPointF, QPointF, float, float, float,

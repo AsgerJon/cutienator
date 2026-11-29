@@ -27,22 +27,21 @@ class Else(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::Else yet. It can be made from Python, in 1
+  Every function of Qt's QtTaskTree::Else that has a ritual and that Python
+  can call so far, 1 name in all: 'swap'. It can be made from Python, in 1
   way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Else::Else(const GroupItems &children)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QtTaskTree::Else::Else(const GroupItems &children)': names
+    'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::Else::Else(std::initializer_list<GroupItem> children)':
     takes a type Python has no way to hand over yet.
   - Qt's 'Else &QtTaskTree::Else::operator=(const Else &other)': assignment:
     Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::Else::Else(Else &&other)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'void QtTaskTree::Else::swap(Else &other)': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -63,8 +62,8 @@ class Else(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::Else.
   - Each name of Qt's QtTaskTree::Else that has no cute function yet, 'body',
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +146,25 @@ class Else(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: Else) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::Else::swap(Else &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-else.html#swap
+
+    Parameters
+    ----------
+
+    other : Else
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::Else::swap(Else &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree4Else4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def body(*__, **_) -> Never:
     """
@@ -161,14 +179,3 @@ class Else(CuteMixin, metaclass=MetaCute):
         "and its code in Qt's source does not compile apart from its file: "
         "member access into incomplete type 'constT' (aka "
         "'QtTaskTree::ElsePrivate').")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::Else::swap(Else &other)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.Else.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::Else::swap(Else &other)': takes a type Python has no "
-        "way to hand over yet.")

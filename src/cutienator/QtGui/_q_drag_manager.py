@@ -312,7 +312,7 @@ class QDragManager(QObject):
 
   @overload(QDrag)
   @overload(NoneType)
-  def drag(self, a0: Optional[QDrag]) -> Qt.DropAction:
+  def drag(self, o: Optional[QDrag]) -> Qt.DropAction:
     """
     Calls Qt's 'Qt::DropAction QDragManager::drag(QDrag *a0)'.
 
@@ -321,7 +321,7 @@ class QDragManager(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QDrag]
+    o : Optional[QDrag]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -335,7 +335,7 @@ class QDragManager(QObject):
     """
     #  Qt::DropAction QDragManager::drag(QDrag *a0)
     return Qt.DropAction(self.uglySide.call(
-        'ritual_ZN12QDragManager4dragEP5QDrag', self._addressOf(a0),
+        'ritual_ZN12QDragManager4dragEP5QDrag', self._addressOf(o),
     ))
 
   @staticmethod

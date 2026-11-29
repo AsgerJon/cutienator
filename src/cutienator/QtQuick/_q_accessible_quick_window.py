@@ -79,6 +79,12 @@ class QAccessibleQuickWindow(QAccessibleObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleQuickWindow'
 
+  #  What C++ makes a QAccessibleQuickWindow of, unasked, where a
+  #  QAccessibleQuickWindow is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAccessibleQuickWindow is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickWindow',)
+
   #  Fallback Variables
 
   #  Private Variables

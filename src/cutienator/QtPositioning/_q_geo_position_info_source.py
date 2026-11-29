@@ -27,6 +27,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QGeoPositionInfo = WAIT['QGeoPositionInfo']
+  QGeoPositionInfoSourcePrivate = WAIT['QGeoPositionInfoSourcePrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,7 +55,7 @@ class QGeoPositionInfoSource(QObject):
   'createSource', 'availableSources', 'error', 'startUpdates', 'stopUpdates',
   'requestUpdate', 'positionUpdated', 'errorOccurred',
   'supportedPositioningMethodsChanged', 'd_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +71,6 @@ class QGeoPositionInfoSource(QObject):
   - Qt's 'QBindable<PositioningMethods>
     QGeoPositionInfoSource::bindablePreferredPositioningMethods()': gives a
     type Python has no way to take yet.
-  - Qt's 'QGeoPositionInfoSource::QGeoPositionInfoSource(
-    QGeoPositionInfoSourcePrivate &dd, QObject *parent)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QGeoPositionInfoSourcePrivate
     *QGeoPositionInfoSource::d_func() const': takes in Python what
     'QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()' takes.
@@ -780,6 +778,41 @@ class QGeoPositionInfoSource(QObject):
     self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.call(
         'ritual_ZN22QGeoPositionInfoSourceC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QGeoPositionInfoSourcePrivate, QObject)
+  @overload(QGeoPositionInfoSourcePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGeoPositionInfoSourcePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoPositionInfoSource::QGeoPositionInfoSource(
+    QGeoPositionInfoSourcePrivate &dd, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopositioninfosource.html#QGeoPositionInfoSource
+
+    Parameters
+    ----------
+
+    dd : QGeoPositionInfoSourcePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QGeoPositionInfoSource::QGeoPositionInfoSource(
+    #      QGeoPositionInfoSourcePrivate &dd, QObject *parent)
+    self._noteCreation(QGeoPositionInfoSource, lambda: Rituals.call(
+        'ritual_ZN22QGeoPositionInfoSourceC1ER29QGeoPositionInfoSourcePriva'
+        'teP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

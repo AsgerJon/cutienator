@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDBusAbstractInterfacePrivate = WAIT['QDBusAbstractInterfacePrivate']
   QDBusConnection = WAIT['QDBusConnection']
   QMetaMethod = WAIT['QMetaMethod']
   QVariant = WAIT['QVariant']
@@ -55,7 +56,7 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
   'callWithCallback', 'asyncCall', 'asyncCallWithArgumentList',
   'connectNotify', 'disconnectNotify', 'internalPropGet', 'internalPropSet',
   'internalConstCall', 'doCall', 'doAsyncCall', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +67,6 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDBusAbstractInterface::~QDBusAbstractInterface()': the destructor:
     Python never removes a C++ QDBusAbstractInterface.
-  - Qt's 'QDBusAbstractInterface::QDBusAbstractInterface(
-    QDBusAbstractInterfacePrivate &a0, QObject *parent)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QDBusAbstractInterfacePrivate
     *QDBusAbstractInterface::d_func() const': takes in Python what
     'QDBusAbstractInterfacePrivate *QDBusAbstractInterface::d_func()' takes.
@@ -496,6 +494,41 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
         'ctionP7QObject',
         service, path, self._bytesOf(interface), self._valueOf(connection),
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QDBusAbstractInterfacePrivate, QObject)
+  @overload(QDBusAbstractInterfacePrivate, NoneType)
+  def __init__(
+      self,
+      d: QDBusAbstractInterfacePrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusAbstractInterface::QDBusAbstractInterface(
+    QDBusAbstractInterfacePrivate &a0, QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusabstractinterface.html#QDBusAbstractInterface
+
+    Parameters
+    ----------
+
+    d : QDBusAbstractInterfacePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QDBusAbstractInterface::QDBusAbstractInterface(
+    #      QDBusAbstractInterfacePrivate &a0, QObject *parent)
+    self._noteCreation(QDBusAbstractInterface, lambda: Rituals.call(
+        'ritual_ZN22QDBusAbstractInterfaceC1ER29QDBusAbstractInterfacePriva'
+        'teP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

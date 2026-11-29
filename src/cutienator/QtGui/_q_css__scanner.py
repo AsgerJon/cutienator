@@ -12,12 +12,16 @@ QCss::Scanner binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class Scanner(CuteMixin, metaclass=MetaCute):
@@ -32,14 +36,13 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::Scanner yet. None can be made from Python: one
+  Every function of Qt's QCss::Scanner that has a ritual and that Python can
+  call so far, 1 name in all: 'preprocess'. None can be made from Python: one
   comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QString QCss::Scanner::preprocess(const QString &input, bool
-    *hasEscapeSequences)': takes a number to change where it is.
   - Qt's 'void QCss::Scanner::scan(const QString &preprocessedInput,
     QList<Symbol> *symbols)': names 'QList<QCss::Symbol>', which has no cute
     class yet.
@@ -58,14 +61,44 @@ class Scanner(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCss::Scanner back gives a copy the ritual made for
     Python, in a new cute QCss::Scanner.
-  - Each name of Qt's QCss::Scanner that has no cute function yet,
-    'preprocess', 'scan', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Each name of Qt's QCss::Scanner that has no cute function yet, 'scan',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def preprocess(input: str) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QCss::Scanner::preprocess(const QString &input, bool
+    *hasEscapeSequences)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-scanner.html#preprocess
+
+    Parameters
+    ----------
+
+    input : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'hasEscapeSequences'.
+    """
+    #  QString QCss::Scanner::preprocess(const QString &input, bool
+    #      *hasEscapeSequences)
+    hasEscapeSequences = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN4QCss7Scanner10preprocessERK7QStringPb',
+        input, ctypes.addressof(hasEscapeSequences),
+    )
+    return given, hasEscapeSequences.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,17 +160,6 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def preprocess(*__, **_) -> Never:
-    """
-    Qt's 'QString QCss::Scanner::preprocess(const QString &input, bool
-    *hasEscapeSequences)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.Scanner.preprocess' has no cute function yet. Qt's 'QString "
-        "QCss::Scanner::preprocess(const QString &input, bool "
-        "*hasEscapeSequences)': takes a number to change where it is.")
 
   @staticmethod
   def scan(*__, **_) -> Never:

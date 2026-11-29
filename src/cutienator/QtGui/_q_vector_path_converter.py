@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from . import QVectorPath
 
 
 class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
@@ -28,17 +30,16 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QVectorPathConverter yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Every function of Qt's QVectorPathConverter that has a ritual and that
+  Python can call so far, 1 name in all: 'vectorPath'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVectorPathConverter::QVectorPathConverter(const
     QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'const QVectorPath &QVectorPathConverter::vectorPath()': gives a
-    type Python has no way to take yet.
+    names 'QList<QPainterPath::Element>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -57,8 +58,8 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QVectorPathConverter.
   - Each name of Qt's QVectorPathConverter that has no cute function yet,
-    '__init__', 'vectorPath', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QVectorPathConverter, each a class in here
@@ -87,7 +88,7 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
 
     - Qt's 'QVectorPathConverter::QVectorPathData::QVectorPathData(const
       QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-      takes a type Python has no way to hand over yet.
+      names 'QList<QPainterPath::Element>', which has no cute class yet.
     - Qt's 'QVectorPathConverter::QVectorPathData::~QVectorPathData()': the
       destructor: Python removes its C++
       QVectorPathConverter::QVectorPathData by it, and has no other use for
@@ -163,14 +164,15 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
       """
       Qt's 'QVectorPathConverter::QVectorPathData::QVectorPathData(const
       QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-      takes a type Python has no way to hand over yet.
+      names 'QList<QPainterPath::Element>', which has no cute class yet.
       """
       raise NotImplementedError(
           "'QVectorPathConverter.QVectorPathData.__init__' has no cute "
           "function yet. Qt's "
           "'QVectorPathConverter::QVectorPathData::QVectorPathData(const "
           "QList<QPainterPath::Element> &path, bool hasWindingFill, bool "
-          "convex)': takes a type Python has no way to hand over yet.")
+          "convex)': names 'QList<QPainterPath::Element>', which has no "
+          "cute class yet.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,13 +239,14 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QVectorPathConverter::QVectorPathConverter(const
     QList<QPainterPath::Element> &path, bool hasWindingFill, bool convex)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<QPainterPath::Element>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVectorPathConverter.__init__' has no cute function yet. Qt's "
         "'QVectorPathConverter::QVectorPathConverter(const "
         "QList<QPainterPath::Element> &path, bool hasWindingFill, bool "
-        "convex)': takes a type Python has no way to hand over yet.")
+        "convex)': names 'QList<QPainterPath::Element>', which has no cute "
+        "class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,13 +268,23 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def vectorPath(*__, **_) -> Never:
+  def vectorPath(self) -> Optional[QVectorPath]:
     """
-    Qt's 'const QVectorPath &QVectorPathConverter::vectorPath()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'const QVectorPath &QVectorPathConverter::vectorPath()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvectorpathconverter.html#vectorPath
+
+    Returns
+    -------
+
+    Optional[QVectorPath]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QVectorPathConverter.vectorPath' has no cute function yet. Qt's "
-        "'const QVectorPath &QVectorPathConverter::vectorPath()': gives a "
-        "type Python has no way to take yet.")
+    #  const QVectorPath &QVectorPathConverter::vectorPath()
+    address = self.uglySide.call(
+        'ritual_ZN20QVectorPathConverter10vectorPathEv',
+    )
+    from . import QVectorPath
+    return QVectorPath._cuteAt(address)

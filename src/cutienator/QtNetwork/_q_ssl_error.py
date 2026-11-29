@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QSslCertificate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,14 +39,12 @@ class QSslError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslError that has a ritual and that Python can call
-  so far, 5 names in all: '__eq__', '__ne__', 'error', 'errorString',
+  so far, 6 names in all: 'swap', '__eq__', '__ne__', 'error', 'errorString',
   'certificate'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSslError::swap(QSslError &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QSslError::~QSslError()': the destructor: Python removes its C++
     QSslError by it, and has no other use for it.
   - Qt's 'QSslError &QSslError::operator=(QSslError &&other)': assignment:
@@ -74,8 +70,6 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslError back gives a copy the ritual made for
     Python, in a new cute QSslError.
-  - Each name of Qt's QSslError that has no cute function yet, 'swap', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSslError, each a class in here as in C++,
@@ -373,16 +367,24 @@ class QSslError(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslError) -> None:
     """
-    Qt's 'void QSslError::swap(QSslError &other)': takes a type Python has no
-    way to hand over yet.
+    Calls Qt's 'void QSslError::swap(QSslError &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslerror.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslError.swap' has no cute function yet. Qt's 'void "
-        "QSslError::swap(QSslError &other)': takes a type Python has no way "
-        "to hand over yet.")
+    #  void QSslError::swap(QSslError &other)
+    self.uglySide.call(
+        'ritual_ZN9QSslError4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QSslError>': the list of QSslError, which 'QList[QSslError]'

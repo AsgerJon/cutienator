@@ -14,11 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QAbstractBarSeriesPrivate, QBarSet
@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractBarSeriesPrivate = WAIT['QAbstractBarSeriesPrivate']
   QBarSet = WAIT['QtCharts:QBarSet']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,8 +54,8 @@ class QAbstractBarSeries(QAbstractSeries):
   'hovered', 'pressed', 'released', 'doubleClicked', 'countChanged',
   'labelsVisibleChanged', 'labelsFormatChanged', 'labelsPositionChanged',
   'labelsAngleChanged', 'labelsPrecisionChanged', 'barsetsAdded',
-  'barsetsRemoved', 'd_func'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'barsetsRemoved', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QAbstractBarSeries(QAbstractSeries):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractBarSeries::~QAbstractBarSeries()': the destructor: Python
     never removes a C++ QAbstractBarSeries.
-  - Qt's 'QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate
-    &d, QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractBarSeriesPrivate *QAbstractBarSeries::d_func()
     const': takes in Python what 'QAbstractBarSeriesPrivate
     *QAbstractBarSeries::d_func()' takes.
@@ -90,9 +89,6 @@ class QAbstractBarSeries(QAbstractSeries):
   - Qt tells when it has removed the C++ QAbstractBarSeries. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractBarSeries that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractBarSeries, each a class in here as
@@ -447,17 +443,40 @@ class QAbstractBarSeries(QAbstractSeries):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractBarSeriesPrivate)
+  @overload(QAbstractBarSeriesPrivate, QObject)
+  @overload(QAbstractBarSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QAbstractBarSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate
-    &d, QObject *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate &d,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractbarseries.html#QAbstractBarSeries
+
+    Parameters
+    ----------
+
+    d : QAbstractBarSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractBarSeries.__init__' has no cute function yet. Qt's "
-        "'QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate "
-        "&d, QObject *parent)': takes a type Python has no way to hand over "
-        "yet.")
+    #  QAbstractBarSeries::QAbstractBarSeries(QAbstractBarSeriesPrivate &d,
+    #      QObject *parent)
+    self._noteCreation(QAbstractBarSeries, lambda: Rituals.call(
+        'ritual_ZN18QAbstractBarSeriesC1ER25QAbstractBarSeriesPrivateP7QObj'
+        'ect',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

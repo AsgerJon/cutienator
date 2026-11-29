@@ -643,7 +643,9 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(ActivationObserver)
   @overload(NoneType)
-  def installActivationObserver(a0: Optional[ActivationObserver]) -> None:
+  def installActivationObserver(
+      observer: Optional[ActivationObserver],
+  ) -> None:
     """
     Calls Qt's 'void
     QAccessible::installActivationObserver(ActivationObserver *a0)'.
@@ -654,7 +656,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[ActivationObserver]
+    observer : Optional[ActivationObserver]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -662,13 +664,15 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN11QAccessible25installActivationObserverEPNS_18Activation'
         'ObserverE',
-        CuteMixin._addressOf(a0, 'QAccessible::ActivationObserver'),
+        CuteMixin._addressOf(observer, 'QAccessible::ActivationObserver'),
     )
 
   @staticmethod
   @overload(ActivationObserver)
   @overload(NoneType)
-  def removeActivationObserver(a0: Optional[ActivationObserver]) -> None:
+  def removeActivationObserver(
+      observer: Optional[ActivationObserver],
+  ) -> None:
     """
     Calls Qt's 'void QAccessible::removeActivationObserver(ActivationObserver
     *a0)'.
@@ -679,7 +683,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[ActivationObserver]
+    observer : Optional[ActivationObserver]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -687,14 +691,14 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Rituals.call(
         'ritual_ZN11QAccessible24removeActivationObserverEPNS_18ActivationO'
         'bserverE',
-        CuteMixin._addressOf(a0, 'QAccessible::ActivationObserver'),
+        CuteMixin._addressOf(observer, 'QAccessible::ActivationObserver'),
     )
 
   @staticmethod
   @overload(QObject)
   @overload(NoneType)
   def queryAccessibleInterface(
-      a0: Optional[QObject],
+      object: Optional[QObject],
   ) -> Optional[QAccessibleInterface]:
     """
     Calls Qt's 'QAccessibleInterface
@@ -706,7 +710,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -721,7 +725,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #      *a0)
     address = Rituals.call(
         'ritual_ZN11QAccessible24queryAccessibleInterfaceEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'),
+        CuteMixin._addressOf(object, 'QObject'),
     )
     from . import QAccessibleInterface
     return QAccessibleInterface._cuteAt(address)

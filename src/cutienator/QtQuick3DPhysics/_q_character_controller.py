@@ -49,9 +49,9 @@ class QCharacterController(QAbstractPhysicsBody):
   -----------
 
   Every function of Qt's QCharacterController that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'movement',
-  'setMovement', 'gravity', 'setGravity', 'getDisplacement', 'midAirControl',
-  'setMidAirControl', 'teleport', 'enableShapeHitCallback',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'movement',
+  'setMovement', 'gravity', 'setGravity', 'getDisplacement', 'getTeleport',
+  'midAirControl', 'setMidAirControl', 'teleport', 'enableShapeHitCallback',
   'setEnableShapeHitCallback', 'movementChanged', 'gravityChanged',
   'midAirControlChanged', 'collisionsChanged',
   'enableShapeHitCallbackChanged', 'shapeHit'. It can be made from Python, in
@@ -64,12 +64,11 @@ class QCharacterController(QAbstractPhysicsBody):
     Qt's own inner workings.
   - Qt's 'int QCharacterController::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'bool QCharacterController::getTeleport(QVector3D &position)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'const Collisions &QCharacterController::collisions() const': gives
-    a type Python has no way to take yet.
+    'QFlags<QCharacterController::Collision>', which has no cute class yet.
   - Qt's 'void QCharacterController::setCollisions(const Collisions
-    &newCollisions)': takes a type Python has no way to hand over yet.
+    &newCollisions)': names 'QCharacterController::Collisions', which has no
+    cute class yet.
   - Qt's 'QAbstractPhysXNode *QCharacterController::createPhysXBackend()':
     gives 'QAbstractPhysXNode', which has no cute class yet.
 
@@ -93,8 +92,8 @@ class QCharacterController(QAbstractPhysicsBody):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCharacterController that has no cute function yet,
-    'collisions', 'getTeleport', 'setCollisions', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'collisions', 'setCollisions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCharacterController, each a class in here as
@@ -435,6 +434,27 @@ class QCharacterController(QAbstractPhysicsBody):
     return QVector3D._cuteOwning(address)
 
   @overload(QVector3D)
+  def getTeleport(self, position: QVector3D) -> bool:
+    """
+    Calls Qt's 'bool QCharacterController::getTeleport(QVector3D &position)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcharactercontroller.html#getTeleport
+
+    Parameters
+    ----------
+
+    position : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCharacterController::getTeleport(QVector3D &position)
+    return self.uglySide.call(
+        'ritual_ZN20QCharacterController11getTeleportER9QVector3D',
+        self._addressOf(position),
+    )
+
+  @overload(QVector3D)
   def teleport(self, position: QVector3D) -> None:
     """
     Calls Qt's 'void QCharacterController::teleport(const QVector3D
@@ -560,31 +580,23 @@ class QCharacterController(QAbstractPhysicsBody):
   def collisions(*__, **_) -> Never:
     """
     Qt's 'const Collisions &QCharacterController::collisions() const': gives
-    a type Python has no way to take yet.
+    'QFlags<QCharacterController::Collision>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCharacterController.collisions' has no cute function yet. Qt's "
         "'const Collisions &QCharacterController::collisions() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def getTeleport(*__, **_) -> Never:
-    """
-    Qt's 'bool QCharacterController::getTeleport(QVector3D &position)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCharacterController.getTeleport' has no cute function yet. Qt's "
-        "'bool QCharacterController::getTeleport(QVector3D &position)': "
-        "takes a type Python has no way to hand over yet.")
+        "gives 'QFlags<QCharacterController::Collision>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def setCollisions(*__, **_) -> Never:
     """
     Qt's 'void QCharacterController::setCollisions(const Collisions
-    &newCollisions)': takes a type Python has no way to hand over yet.
+    &newCollisions)': names 'QCharacterController::Collisions', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QCharacterController.setCollisions' has no cute function yet. "
         "Qt's 'void QCharacterController::setCollisions(const Collisions "
-        "&newCollisions)': takes a type Python has no way to hand over yet.")
+        "&newCollisions)': names 'QCharacterController::Collisions', which "
+        "has no cute class yet.")

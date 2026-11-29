@@ -74,6 +74,13 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRenderShaderMetadata::Image'
 
+  #  What C++ makes a QSSGRenderShaderMetadata::Image of, unasked, where a
+  #  QSSGRenderShaderMetadata::Image is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QSSGRenderShaderMetadata::Image is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderShaderMetadata.Uniform',)
+
   #  Qt's '~QSSGRenderShaderMetadata::Image()'. Naming it makes this a value
   #  class: Python owns every C++ QSSGRenderShaderMetadata::Image behind a
   #  cute one, and removes it by this ritual.

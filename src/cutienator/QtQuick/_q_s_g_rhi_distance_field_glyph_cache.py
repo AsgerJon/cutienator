@@ -67,11 +67,14 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   - Qt's 'QSGRhiDistanceFieldGlyphCache::~QSGRhiDistanceFieldGlyphCache()':
     the destructor: Python never removes a C++ QSGRhiDistanceFieldGlyphCache.
   - Qt's 'void QSGRhiDistanceFieldGlyphCache::requestGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
   - Qt's 'void QSGRhiDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
   - Qt's 'void QSGRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': takes a type Python has no way to hand over yet.
+    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
+    yet.
   - Qt's 'void QSGRhiDistanceFieldGlyphCache::createTexture(TextureInfo
     *texInfo, int width, int height, const void *pixels)': names
     'QSGRhiDistanceFieldGlyphCache::TextureInfo', which has no cute class

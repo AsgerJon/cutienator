@@ -88,6 +88,12 @@ class QPropertyBindingError(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPropertyBindingError'
 
+  #  What C++ makes a QPropertyBindingError of, unasked, where a
+  #  QPropertyBindingError is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPropertyBindingError is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPropertyBindingError.Type',)
+
   #  Qt's '~QPropertyBindingError()'. Naming it makes this a value class:
   #  Python owns every C++ QPropertyBindingError behind a cute one, and
   #  removes it by this ritual.

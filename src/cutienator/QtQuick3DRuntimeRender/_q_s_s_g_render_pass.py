@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QSSGLayerRenderData, QSSGRenderer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGRenderer = WAIT['QSSGRenderer']
 
 
 class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
@@ -31,20 +38,15 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderPass that has a ritual and that Python can
-  call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  call so far, 4 names in all: 'renderPrep', 'renderPass', 'passType',
+  'resetForFrame'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderPass::~QSSGRenderPass()': the destructor: Python never
     removes a C++ QSSGRenderPass.
-  - Qt's 'void QSSGRenderPass::renderPrep(QSSGRenderer &renderer,
-    QSSGLayerRenderData &data)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSSGRenderPass::renderPass(QSSGRenderer &renderer)': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -57,9 +59,6 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderPass.
-  - Each name of Qt's QSSGRenderPass that has no cute function yet,
-    'renderPass', 'renderPrep', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderPass, each a class in here as in
@@ -190,6 +189,57 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderer, QSSGLayerRenderData)
+  def renderPrep(
+      self,
+      renderer: QSSGRenderer,
+      data: QSSGLayerRenderData,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderPass::renderPrep(QSSGRenderer &renderer,
+    QSSGLayerRenderData &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderpass.html#renderPrep
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    data : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderPass::renderPrep(QSSGRenderer &renderer,
+    #      QSSGLayerRenderData &data)
+    self.uglySide.call(
+        'ritual_ZN14QSSGRenderPass10renderPrepER12QSSGRendererR19QSSGLayerR'
+        'enderData',
+        self._addressOf(renderer), self._addressOf(data),
+    )
+
+  @overload(QSSGRenderer)
+  def renderPass(self, renderer: QSSGRenderer) -> None:
+    """
+    Calls Qt's 'void QSSGRenderPass::renderPass(QSSGRenderer &renderer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderpass.html#renderPass
+
+    Parameters
+    ----------
+
+    renderer : QSSGRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderPass::renderPass(QSSGRenderer &renderer)
+    self.uglySide.call(
+        'ritual_ZN14QSSGRenderPass10renderPassER12QSSGRenderer',
+        self._addressOf(renderer),
+    )
+
   def resetForFrame(self) -> None:
     """
     Calls Qt's 'void QSSGRenderPass::resetForFrame()'.
@@ -198,27 +248,3 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRenderPass::resetForFrame()
     self.uglySide.call('ritual_ZN14QSSGRenderPass13resetForFrameEv')
-
-  @staticmethod
-  def renderPass(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderPass::renderPass(QSSGRenderer &renderer)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderPass.renderPass' has no cute function yet. Qt's 'void "
-        "QSSGRenderPass::renderPass(QSSGRenderer &renderer)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def renderPrep(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderPass::renderPrep(QSSGRenderer &renderer,
-    QSSGLayerRenderData &data)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderPass.renderPrep' has no cute function yet. Qt's 'void "
-        "QSSGRenderPass::renderPrep(QSSGRenderer &renderer, "
-        "QSSGLayerRenderData &data)': takes a type Python has no way to "
-        "hand over yet.")

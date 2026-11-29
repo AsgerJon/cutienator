@@ -162,6 +162,12 @@ class QQuickBorderImage(QQuickImageBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBorderImage'
 
+  #  What C++ makes a QQuickBorderImage of, unasked, where a
+  #  QQuickBorderImage is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQuickBorderImage is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickBorderImage Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -242,7 +248,7 @@ class QQuickBorderImage(QQuickImageBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(TileMode)
-  def setHorizontalTileMode(self, a0: TileMode) -> None:
+  def setHorizontalTileMode(self, t: TileMode) -> None:
     """
     Calls Qt's 'void QQuickBorderImage::setHorizontalTileMode(TileMode a0)'.
 
@@ -252,17 +258,17 @@ class QQuickBorderImage(QQuickImageBase):
     Parameters
     ----------
 
-    a0 : TileMode
+    t : TileMode
       Passed on as its number.
     """
     #  void QQuickBorderImage::setHorizontalTileMode(TileMode a0)
     self.uglySide.call(
         'ritual_ZN17QQuickBorderImage21setHorizontalTileModeENS_8TileModeE',
-        a0.value,
+        t.value,
     )
 
   @overload(TileMode)
-  def setVerticalTileMode(self, a0: TileMode) -> None:
+  def setVerticalTileMode(self, t: TileMode) -> None:
     """
     Calls Qt's 'void QQuickBorderImage::setVerticalTileMode(TileMode a0)'.
 
@@ -272,13 +278,13 @@ class QQuickBorderImage(QQuickImageBase):
     Parameters
     ----------
 
-    a0 : TileMode
+    t : TileMode
       Passed on as its number.
     """
     #  void QQuickBorderImage::setVerticalTileMode(TileMode a0)
     self.uglySide.call(
         'ritual_ZN17QQuickBorderImage19setVerticalTileModeENS_8TileModeE',
-        a0.value,
+        t.value,
     )
 
   @overload(QUrl)
@@ -464,7 +470,7 @@ class QQuickBorderImage(QQuickImageBase):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
+      oldNode: Optional[QSGNode],
       a1: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
@@ -477,7 +483,7 @@ class QQuickBorderImage(QQuickImageBase):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -502,7 +508,7 @@ class QQuickBorderImage(QQuickImageBase):
           'ritual_own_ZN17QQuickBorderImage15updatePaintNodeEP7QSGNodePN10Q'
           'QuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(a1),
     )
     from . import QSGNode
     return QSGNode._cuteAt(address)

@@ -12,8 +12,10 @@ QQmlComponentPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -23,12 +25,13 @@ from ..QtCore import QList, QMap, QObjectPrivate
 from . import QQmlComponent, QQmlTypeLoader, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QObject, QUrl, QVariant
   from . import QQmlContext, QQmlEngine, QQmlEnginePrivate, QQmlError
-  from . import QQmlNotifyingBlob, QQmlObjectCreator, QQmlPropertyData
-  from . import QQmlType, RequiredProperties, RequiredPropertyInfo
+  from . import QQmlNotifyingBlob, QQmlObjectCreator, QQmlProperty
+  from . import QQmlPropertyData, QQmlType, RequiredProperties
+  from . import RequiredPropertyInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +39,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QObject = WAIT['QObject']
   QQmlContext = WAIT['QQmlContext']
+  QQmlEngine = WAIT['QQmlEngine']
   QQmlEnginePrivate = WAIT['QQmlEnginePrivate']
   QQmlNotifyingBlob = WAIT['QQmlNotifyingBlob']
   QQmlObjectCreator = WAIT['QQmlObjectCreator']
@@ -63,11 +67,12 @@ class QQmlComponentPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQmlComponentPrivate that has a ritual and that
-  Python can call so far, 26 names in all: 'q_func', 'loadUrl', 'loadedType',
+  Python can call so far, 27 names in all: 'q_func', 'loadUrl', 'loadedType',
   'completeCreate', 'initializeObjectWithInitialProperties',
   'setInitialProperties', 'unsetRequiredPropertyToQQmlError', 'ready',
-  'progress', 'hadTopLevelRequiredProperties', 'complete', 'clear', 'get',
-  'doBeginCreate', 'setInitialProperty', 'createWithProperties', 'isBound',
+  'progress', 'hadTopLevelRequiredProperties', 'complete',
+  'removePropertyFromRequired', 'clear', 'get', 'doBeginCreate',
+  'setInitialProperty', 'createWithProperties', 'isBound',
   'prepareLoadFromModule', 'completeLoadFromModule', 'setProgress',
   'loadHelperType', 'hasUnsetRequiredProperties', 'requiredProperties',
   'creator', 'engine', 'setData'. None can be made from Python: one comes out
@@ -84,22 +89,17 @@ class QQmlComponentPrivate(QObjectPrivate):
   - Qt's 'void QQmlComponentPrivate::incubateObject(QQmlIncubator
     *incubationTask, QQmlComponent *component, QQmlEngine *engine, const
     QQmlRefPointer<QQmlContextData> &context, const
-    QQmlRefPointer<QQmlContextData> &forContext)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &forContext)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
   - Qt's 'void QQmlComponentPrivate::fromTypeData(const
-    QQmlRefPointer<QQmlTypeData> &data)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlTypeData> &data)': names
+    'QQmlRefPointer<QQmlTypeData>', which has no cute class yet.
   - Qt's 'void QQmlComponentPrivate::beginDeferred(QQmlEnginePrivate
     *enginePriv, QObject *object, DeferredState *deferredState)': names
     'QQmlComponentPrivate::DeferredState', which has no cute class yet.
   - Qt's 'void QQmlComponentPrivate::completeDeferred(QQmlEnginePrivate
     *enginePriv, DeferredState *deferredState)': names
     'QQmlComponentPrivate::DeferredState', which has no cute class yet.
-  - Qt's 'QQmlProperty
-    QQmlComponentPrivate::removePropertyFromRequired(QObject *target, const
-    QString &name, RequiredProperties *requiredProperties, QQmlEngine
-    *engine, bool *wasInRequiredProperties)': takes a number to change where
-    it is.
   - Qt's 'void
     QQmlComponentPrivate::setCreationContext(QQmlRefPointer<QQmlContextData>
     creationContext)': takes a type Python has no way to hand over yet.
@@ -107,8 +107,9 @@ class QQmlComponentPrivate(QObjectPrivate):
     QQmlComponentPrivate::compilationUnit() const': gives a type Python has
     no way to take yet.
   - Qt's 'void QQmlComponentPrivate::setCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -123,9 +124,9 @@ class QQmlComponentPrivate(QObjectPrivate):
   - Python never removes the C++ QQmlComponentPrivate.
   - Each name of Qt's QQmlComponentPrivate that has no cute function yet,
     'beginCreate', 'beginDeferred', 'compilationUnit', 'completeDeferred',
-    'fromTypeData', 'incubateObject', 'removePropertyFromRequired',
-    'setCompilationUnit', 'setCreationContext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'fromTypeData', 'incubateObject', 'setCompilationUnit',
+    'setCreationContext', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlComponentPrivate, each a class in here as
@@ -201,6 +202,13 @@ class QQmlComponentPrivate(QObjectPrivate):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlComponentPrivate::AnnotatedQmlError'
+
+    #  What C++ makes a QQmlComponentPrivate::AnnotatedQmlError of, unasked,
+    #  where a QQmlComponentPrivate::AnnotatedQmlError is taken: the one
+    #  argument of each constructor Qt does not declare 'explicit'. A call
+    #  given one of these where a QQmlComponentPrivate::AnnotatedQmlError is
+    #  taken makes one of it; see 'CuteSpace'.
+    __implicit_from__ = ('QQmlError',)
 
     #  Qt's '~QQmlComponentPrivate::AnnotatedQmlError()'. Naming it makes
     #  this a value class: Python owns every C++
@@ -338,7 +346,7 @@ class QQmlComponentPrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QQmlComponentPrivate::ConstructionState that has a
-    ritual and that Python can call so far, 13 names in all:
+    ritual and that Python can call so far, 14 names in all: 'swap',
     'ensureRequiredPropertyStorage', 'requiredProperties',
     'addPendingRequiredProperty', 'hasUnsetRequiredProperties',
     'clearRequiredProperties', 'appendErrors', 'appendCreatorErrors',
@@ -359,9 +367,6 @@ class QQmlComponentPrivate(QObjectPrivate):
       &QQmlComponentPrivate::ConstructionState::operator=(
       QQmlComponentPrivate::ConstructionState &&other)': assignment: Python
       binds a name and has no operator for it.
-    - Qt's 'void
-      QQmlComponentPrivate::ConstructionState::swap(ConstructionState
-      &other)': takes a type Python has no way to hand over yet.
     - Qt's 'const QQmlObjectCreator
       *QQmlComponentPrivate::ConstructionState::creator() const': takes in
       Python what 'QQmlObjectCreator
@@ -371,8 +376,8 @@ class QQmlComponentPrivate(QObjectPrivate):
       QQmlRefPointer<QQmlContextData> &parentContext, const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
       QQmlRefPointer<QQmlContextData> &creationContext, const QString
-      &inlineComponentName)': takes a type Python has no way to hand over
-      yet.
+      &inlineComponentName)': names 'QQmlRefPointer<QQmlContextData>', which
+      has no cute class yet.
 
     What has no ritual
     ------------------
@@ -391,7 +396,7 @@ class QQmlComponentPrivate(QObjectPrivate):
       there is as in C++.
     - Python never removes the C++ QQmlComponentPrivate::ConstructionState.
     - Each name of Qt's QQmlComponentPrivate::ConstructionState that has no
-      cute function yet, 'initCreator', 'swap', holds a function that raises
+      cute function yet, 'initCreator', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -597,6 +602,30 @@ class QQmlComponentPrivate(QObjectPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload(THIS)
+    def swap(self, other: QQmlComponentPrivate.ConstructionState) -> None:
+      """
+      Calls Qt's 'void
+      QQmlComponentPrivate::ConstructionState::swap(ConstructionState
+      &other)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcomponentprivate-constructionstate.html#swap
+
+      Parameters
+      ----------
+
+      other : QQmlComponentPrivate.ConstructionState
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QQmlComponentPrivate::ConstructionState::swap(ConstructionState
+      #      &other)
+      self.uglySide.call(
+          'ritual_ZN20QQmlComponentPrivate17ConstructionState4swapERS0_',
+          self._addressOf(other),
+      )
+
     @overload(QObject)
     @overload(NoneType)
     def ensureRequiredPropertyStorage(
@@ -769,8 +798,8 @@ class QQmlComponentPrivate(QObjectPrivate):
       QQmlRefPointer<QQmlContextData> &parentContext, const
       QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
       QQmlRefPointer<QQmlContextData> &creationContext, const QString
-      &inlineComponentName)': takes a type Python has no way to hand over
-      yet.
+      &inlineComponentName)': names 'QQmlRefPointer<QQmlContextData>', which
+      has no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlComponentPrivate.ConstructionState.initCreator' has no cute "
@@ -779,21 +808,8 @@ class QQmlComponentPrivate(QObjectPrivate):
           "QQmlRefPointer<QQmlContextData> &parentContext, const "
           "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, "
           "const QQmlRefPointer<QQmlContextData> &creationContext, const "
-          "QString &inlineComponentName)': takes a type Python has no way "
-          "to hand over yet.")
-
-    @staticmethod
-    def swap(*__, **_) -> Never:
-      """
-      Qt's 'void
-      QQmlComponentPrivate::ConstructionState::swap(ConstructionState
-      &other)': takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QQmlComponentPrivate.ConstructionState.swap' has no cute "
-          "function yet. Qt's 'void "
-          "QQmlComponentPrivate::ConstructionState::swap(ConstructionState "
-          "&other)': takes a type Python has no way to hand over yet.")
+          "QString &inlineComponentName)': names "
+          "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1096,6 +1112,72 @@ class QQmlComponentPrivate(QObjectPrivate):
         '7ConstructionStateE',
         CuteMixin._addressOf(enginePriv), CuteMixin._addressOf(state),
     )
+
+  @staticmethod
+  @overload(QObject, str, RequiredProperties, QQmlEngine)
+  @overload(QObject, str, RequiredProperties, NoneType)
+  @overload(QObject, str, NoneType, QQmlEngine)
+  @overload(QObject, str, NoneType, NoneType)
+  @overload(NoneType, str, RequiredProperties, QQmlEngine)
+  @overload(NoneType, str, RequiredProperties, NoneType)
+  @overload(NoneType, str, NoneType, QQmlEngine)
+  @overload(NoneType, str, NoneType, NoneType)
+  def removePropertyFromRequired(
+      target: Optional[QObject],
+      name: str,
+      requiredProperties: Optional[RequiredProperties],
+      engine: Optional[QQmlEngine],
+  ) -> Tuple[QQmlProperty, bool]:
+    """
+    Calls Qt's 'QQmlProperty
+    QQmlComponentPrivate::removePropertyFromRequired(QObject *target, const
+    QString &name, RequiredProperties *requiredProperties, QQmlEngine
+    *engine, bool *wasInRequiredProperties)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentprivate.html
+
+    Parameters
+    ----------
+
+    target : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    requiredProperties : Optional[RequiredProperties]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QQmlEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[QQmlProperty, bool]
+      A new cute QQmlProperty around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'wasInRequiredProperties'.
+    """
+    #  QQmlProperty QQmlComponentPrivate::removePropertyFromRequired(QObject
+    #      *target, const QString &name, RequiredProperties
+    #      *requiredProperties, QQmlEngine *engine, bool
+    #      *wasInRequiredProperties)
+    wasInRequiredProperties = ctypes.c_bool()
+    address = Rituals.call(
+        'ritual_ZN20QQmlComponentPrivate26removePropertyFromRequiredEP7QObj'
+        'ectRK7QStringP18RequiredPropertiesP10QQmlEnginePb',
+        CuteMixin._addressOf(target, 'QObject'), name,
+        CuteMixin._addressOf(requiredProperties),
+        CuteMixin._addressOf(engine),
+        ctypes.addressof(wasInRequiredProperties),
+    )
+    from . import QQmlProperty
+    given = QQmlProperty._cuteOwning(address)
+    return given, wasInRequiredProperties.value
 
   @staticmethod
   @overload(QQmlComponent)
@@ -1565,7 +1647,7 @@ class QQmlComponentPrivate(QObjectPrivate):
 
   @overload(QQmlNotifyingBlob, float)
   @overload(NoneType, float)
-  def progress(self, a0: Optional[QQmlNotifyingBlob], a1: float) -> None:
+  def progress(self, a0: Optional[QQmlNotifyingBlob], p: float) -> None:
     """
     Calls Qt's 'void QQmlComponentPrivate::progress(QQmlNotifyingBlob *a0,
     qreal a1)'.
@@ -1579,13 +1661,13 @@ class QQmlComponentPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : float
+    p : float
       Passed on as it is.
     """
     #  void QQmlComponentPrivate::progress(QQmlNotifyingBlob *a0, qreal a1)
     self.uglySide.call(
         'ritual_ZN20QQmlComponentPrivate8progressEP17QQmlNotifyingBlobd',
-        self._addressOf(a0), a1,
+        self._addressOf(a0), p,
     )
 
   def clear(self) -> None:
@@ -1819,14 +1901,14 @@ class QQmlComponentPrivate(QObjectPrivate):
   def fromTypeData(*__, **_) -> Never:
     """
     Qt's 'void QQmlComponentPrivate::fromTypeData(const
-    QQmlRefPointer<QQmlTypeData> &data)': takes a type Python has no way to
-    hand over yet.
+    QQmlRefPointer<QQmlTypeData> &data)': names
+    'QQmlRefPointer<QQmlTypeData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlComponentPrivate.fromTypeData' has no cute function yet. Qt's "
         "'void QQmlComponentPrivate::fromTypeData(const "
-        "QQmlRefPointer<QQmlTypeData> &data)': takes a type Python has no "
-        "way to hand over yet.")
+        "QQmlRefPointer<QQmlTypeData> &data)': names "
+        "'QQmlRefPointer<QQmlTypeData>', which has no cute class yet.")
 
   @staticmethod
   def incubateObject(*__, **_) -> Never:
@@ -1834,46 +1916,31 @@ class QQmlComponentPrivate(QObjectPrivate):
     Qt's 'void QQmlComponentPrivate::incubateObject(QQmlIncubator
     *incubationTask, QQmlComponent *component, QQmlEngine *engine, const
     QQmlRefPointer<QQmlContextData> &context, const
-    QQmlRefPointer<QQmlContextData> &forContext)': takes a type Python has no
-    way to hand over yet.
+    QQmlRefPointer<QQmlContextData> &forContext)': names
+    'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlComponentPrivate.incubateObject' has no cute function yet. "
         "Qt's 'void QQmlComponentPrivate::incubateObject(QQmlIncubator "
         "*incubationTask, QQmlComponent *component, QQmlEngine *engine, "
         "const QQmlRefPointer<QQmlContextData> &context, const "
-        "QQmlRefPointer<QQmlContextData> &forContext)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def removePropertyFromRequired(*__, **_) -> Never:
-    """
-    Qt's 'QQmlProperty
-    QQmlComponentPrivate::removePropertyFromRequired(QObject *target, const
-    QString &name, RequiredProperties *requiredProperties, QQmlEngine
-    *engine, bool *wasInRequiredProperties)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QQmlComponentPrivate.removePropertyFromRequired' has no cute "
-        "function yet. Qt's 'QQmlProperty "
-        "QQmlComponentPrivate::removePropertyFromRequired(QObject *target, "
-        "const QString &name, RequiredProperties *requiredProperties, "
-        "QQmlEngine *engine, bool *wasInRequiredProperties)': takes a "
-        "number to change where it is.")
+        "QQmlRefPointer<QQmlContextData> &forContext)': names "
+        "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
 
   @staticmethod
   def setCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'void QQmlComponentPrivate::setCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a type
-    Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlComponentPrivate.setCompilationUnit' has no cute function "
         "yet. Qt's 'void QQmlComponentPrivate::setCompilationUnit(const "
-        "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def setCreationContext(*__, **_) -> Never:

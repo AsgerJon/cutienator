@@ -80,7 +80,7 @@ class QPropertyChangeTrigger(QPropertyObserver):
   @overload(NoneType, QUntypedPropertyData)
   @overload(NoneType, NoneType)
   def trigger(
-      a0: Optional[QPropertyObserver],
+      observer: Optional[QPropertyObserver],
       a1: Optional[QUntypedPropertyData],
   ) -> None:
     """
@@ -93,7 +93,7 @@ class QPropertyChangeTrigger(QPropertyObserver):
     Parameters
     ----------
 
-    a0 : Optional[QPropertyObserver]
+    observer : Optional[QPropertyObserver]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -106,7 +106,7 @@ class QPropertyChangeTrigger(QPropertyObserver):
     Rituals.call(
         'ritual_ZN22QPropertyChangeTrigger7triggerEP17QPropertyObserverP20Q'
         'UntypedPropertyData',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +116,12 @@ class QPropertyChangeTrigger(QPropertyObserver):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPropertyChangeTrigger'
+
+  #  What C++ makes a QPropertyChangeTrigger of, unasked, where a
+  #  QPropertyChangeTrigger is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QPropertyChangeTrigger is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlJavaScriptExpression',)
 
   #  Fallback Variables
 

@@ -24,6 +24,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QFilePrivate = WAIT['QFilePrivate']
   QString = WAIT['QString']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -47,7 +48,7 @@ class QFile(QFileDevice):
   'setFileName', 'encodeName', 'decodeName', 'exists', 'symLinkTarget',
   'remove', 'supportsMoveToTrash', 'moveToTrash', 'rename', 'link', 'open',
   'size', 'resize', 'permissions', 'setPermissions'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +72,6 @@ class QFile(QFileDevice):
     no way to hand over yet.
   - Qt's 'bool QFile::open(FILE *f, OpenMode ioFlags, FileHandleFlags
     handleFlags)': names 'FILE', which has no cute class yet.
-  - Qt's 'QFile::QFile(QFilePrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -241,6 +240,12 @@ class QFile(QFileDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFile'
+
+  #  What C++ makes a QFile of, unasked, where a QFile is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QFile is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QFilePrivate',)
 
   #  A C++ QFile Python makes is of a C++ class of ours, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -577,6 +582,37 @@ class QFile(QFileDevice):
     self._noteCreation(QFile, lambda: Rituals.call(
         'ritual_ZN5QFileC1ERK7QStringP7QObject',
         name, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QFilePrivate)
+  @overload(QFilePrivate, QObject)
+  @overload(QFilePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QFilePrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QFile::QFile(QFilePrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfile.html#QFile
+
+    Parameters
+    ----------
+
+    dd : QFilePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QFile::QFile(QFilePrivate &dd, QObject *parent)
+    self._noteCreation(QFile, lambda: Rituals.call(
+        'ritual_ZN5QFileC1ER12QFilePrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

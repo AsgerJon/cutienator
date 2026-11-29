@@ -135,6 +135,12 @@ class QQuickUniformAnimator(QQuickAnimator):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickUniformAnimator'
 
+  #  What C++ makes a QQuickUniformAnimator of, unasked, where a
+  #  QQuickUniformAnimator is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickUniformAnimator is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickUniformAnimator Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -235,7 +241,7 @@ class QQuickUniformAnimator(QQuickAnimator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setUniform(self, a0: str) -> None:
+  def setUniform(self, uniform: str) -> None:
     """
     Calls Qt's 'void QQuickUniformAnimator::setUniform(const QString &a0)'.
 
@@ -245,12 +251,12 @@ class QQuickUniformAnimator(QQuickAnimator):
     Parameters
     ----------
 
-    a0 : str
+    uniform : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickUniformAnimator::setUniform(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN21QQuickUniformAnimator10setUniformERK7QString', a0,
+        'ritual_ZN21QQuickUniformAnimator10setUniformERK7QString', uniform,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,6 +12,7 @@ QSSGParticleBuffer binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -114,7 +115,7 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QSSGParticleBuffer::pointer() const
     chars = self.uglySide.call('ritual_ZNK18QSSGParticleBuffer7pointerEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def particlesPerSlice(self) -> int:
     """

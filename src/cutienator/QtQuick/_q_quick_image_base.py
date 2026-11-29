@@ -12,6 +12,7 @@ QQuickImageBase binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QQuickImplicitSizeItem, QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize, QUrl
   from ..QtGui import QColorSpace, QImage
@@ -32,6 +33,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColorSpace = WAIT['QColorSpace']
+  QQuickImageBasePrivate = WAIT['QQuickImageBasePrivate']
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
   QUrl = WAIT['QUrl']
@@ -53,21 +55,21 @@ class QQuickImageBase(QQuickImplicitSizeItem):
   -----------
 
   Every function of Qt's QQuickImageBase that has a ritual and that Python
-  can call so far, 53 names in all: 'metaObject', 'tr', 'status', 'progress',
+  can call so far, 54 names in all: 'metaObject', 'tr', 'status', 'progress',
   'source', 'setSource', 'asynchronous', 'setAsynchronous', 'cache',
   'setCache', 'image', 'setSourceSize', 'sourceSize', 'resetSourceSize',
   'sourceClipRect', 'setSourceClipRect', 'resetSourceClipRect', 'setMirror',
   'mirror', 'setMirrorVertically', 'mirrorVertically', 'setCurrentFrame',
   'currentFrame', 'frameCount', 'setAutoTransform', 'autoTransform',
   'colorSpace', 'setColorSpace', 'retainWhileLoading',
-  'setRetainWhileLoading', 'emitAutoTransformBaseChanged', 'sourceChanged',
-  'sourceSizeChanged', 'statusChanged', 'progressChanged',
-  'asynchronousChanged', 'cacheChanged', 'mirrorChanged',
-  'currentFrameChanged', 'frameCountChanged', 'sourceClipRectChanged',
-  'colorSpaceChanged', 'mirrorVerticallyChanged',
+  'setRetainWhileLoading', 'resolve2xLocalFile',
+  'emitAutoTransformBaseChanged', 'sourceChanged', 'sourceSizeChanged',
+  'statusChanged', 'progressChanged', 'asynchronousChanged', 'cacheChanged',
+  'mirrorChanged', 'currentFrameChanged', 'frameCountChanged',
+  'sourceClipRectChanged', 'colorSpaceChanged', 'mirrorVerticallyChanged',
   'retainWhileLoadingChanged', 'loadEmptyUrl', 'loadPixmap', 'load',
   'componentComplete', 'pixmapChange', 'itemChange', 'requestFinished',
-  'requestProgress', 'd_func'. It can be made from Python, in 1 way; see
+  'requestProgress', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -81,11 +83,6 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     inner workings.
   - Qt's 'QQuickImageBase::~QQuickImageBase()': the destructor: Python never
     removes a C++ QQuickImageBase.
-  - Qt's 'void QQuickImageBase::resolve2xLocalFile(const QUrl &url, qreal
-    targetDevicePixelRatio, QUrl *sourceUrl, qreal *sourceDevicePixelRatio)':
-    takes a number to change where it is.
-  - Qt's 'QQuickImageBase::QQuickImageBase(QQuickImageBasePrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickImageBasePrivate *QQuickImageBase::d_func() const':
     takes in Python what 'QQuickImageBasePrivate *QQuickImageBase::d_func()'
     takes.
@@ -109,9 +106,6 @@ class QQuickImageBase(QQuickImplicitSizeItem):
   - Qt tells when it has removed the C++ QQuickImageBase. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickImageBase that has no cute function yet,
-    'resolve2xLocalFile', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickImageBase, each a class in here as in
@@ -188,6 +182,53 @@ class QQuickImageBase(QQuickImplicitSizeItem):
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
 
+  @staticmethod
+  @overload(QUrl, float, QUrl)
+  @overload(QUrl, float, NoneType)
+  def resolve2xLocalFile(
+      url: QUrl,
+      targetDevicePixelRatio: float,
+      sourceUrl: Optional[QUrl],
+  ) -> float:
+    """
+    Calls Qt's 'void QQuickImageBase::resolve2xLocalFile(const QUrl &url,
+    qreal targetDevicePixelRatio, QUrl *sourceUrl, qreal
+    *sourceDevicePixelRatio)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimagebase.html#resolve2xLocalFile
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    targetDevicePixelRatio : float
+      Passed on as it is.
+
+    sourceUrl : Optional[QUrl]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'sourceDevicePixelRatio', in that order.
+    """
+    #  void QQuickImageBase::resolve2xLocalFile(const QUrl &url, qreal
+    #      targetDevicePixelRatio, QUrl *sourceUrl, qreal
+    #      *sourceDevicePixelRatio)
+    sourceDevicePixelRatio = ctypes.c_double()
+    Rituals.call(
+        'ritual_ZN15QQuickImageBase18resolve2xLocalFileERK4QUrldPS0_Pd',
+        CuteMixin._valueOf(url), targetDevicePixelRatio,
+        CuteMixin._addressOf(sourceUrl),
+        ctypes.addressof(sourceDevicePixelRatio),
+    )
+    return sourceDevicePixelRatio.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +236,12 @@ class QQuickImageBase(QQuickImplicitSizeItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickImageBase'
+
+  #  What C++ makes a QQuickImageBase of, unasked, where a QQuickImageBase is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickImageBase is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
 
   #  A C++ QQuickImageBase Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -540,7 +587,7 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     self.uglySide.call(ritual, self._valueOf(url))
 
   @overload(bool)
-  def setAsynchronous(self, a0: bool) -> None:
+  def setAsynchronous(self, async_: bool) -> None:
     """
     Calls Qt's 'void QQuickImageBase::setAsynchronous(bool a0)'.
 
@@ -550,14 +597,16 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : bool
+    async_ : bool
       Passed on as it is.
     """
     #  void QQuickImageBase::setAsynchronous(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickImageBase15setAsynchronousEb', a0)
+    self.uglySide.call(
+        'ritual_ZN15QQuickImageBase15setAsynchronousEb', async_,
+    )
 
   @overload(bool)
-  def setCache(self, a0: bool) -> None:
+  def setCache(self, cache: bool) -> None:
     """
     Calls Qt's 'void QQuickImageBase::setCache(bool a0)'.
 
@@ -566,14 +615,14 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : bool
+    cache : bool
       Passed on as it is.
     """
     #  void QQuickImageBase::setCache(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickImageBase8setCacheEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickImageBase8setCacheEb', cache)
 
   @overload(QSize)
-  def setSourceSize(self, a0: QSize) -> None:
+  def setSourceSize(self, size: QSize) -> None:
     """
     Calls Qt's 'void QQuickImageBase::setSourceSize(const QSize &a0)'.
 
@@ -582,14 +631,14 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : QSize
+    size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QQuickImageBase::setSourceSize(const QSize &a0)
     ritual = 'ritual_ZN15QQuickImageBase13setSourceSizeERK5QSize'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QQuickImageBase13setSourceSizeERK5QSize'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(size))
 
   @overload(QRectF)
   def setSourceClipRect(self, r: QRectF) -> None:
@@ -769,6 +818,40 @@ class QQuickImageBase(QQuickImplicitSizeItem):
         self._addressOf(parent),
     ))
 
+  @overload(QQuickImageBasePrivate, QQuickItem)
+  @overload(QQuickImageBasePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickImageBasePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImageBase::QQuickImageBase(QQuickImageBasePrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimagebase.html#QQuickImageBase
+
+    Parameters
+    ----------
+
+    dd : QQuickImageBasePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickImageBase::QQuickImageBase(QQuickImageBasePrivate &dd,
+    #      QQuickItem *parent)
+    self._noteCreation(QQuickImageBase, lambda: Rituals.call(
+        'ritual_ZN15QQuickImageBaseC1ER22QQuickImageBasePrivateP10QQuickIte'
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -853,7 +936,7 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     self.uglySide.call('ritual_ZN15QQuickImageBase17sourceSizeChangedEv')
 
   @overload(Status)
-  def statusChanged(self, a0: Status) -> None:
+  def statusChanged(self, status: Status) -> None:
     """
     Calls Qt's 'void QQuickImageBase::statusChanged(QQuickImageBase::Status
     a0)'.
@@ -863,12 +946,13 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Status
+    status : Status
       Passed on as its number.
     """
     #  void QQuickImageBase::statusChanged(QQuickImageBase::Status a0)
     self.uglySide.call(
-        'ritual_ZN15QQuickImageBase13statusChangedENS_6StatusE', a0.value,
+        'ritual_ZN15QQuickImageBase13statusChangedENS_6StatusE',
+        status.value,
     )
 
   @overload(float)
@@ -1106,7 +1190,7 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     self.uglySide.call(ritual)
 
   @overload(int, int)
-  def requestProgress(self, a0: int, a1: int) -> None:
+  def requestProgress(self, received: int, total: int) -> None:
     """
     Calls Qt's 'void QQuickImageBase::requestProgress(qint64 a0, qint64 a1)'.
 
@@ -1116,15 +1200,15 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : int
+    received : int
       Passed on as it is.
 
-    a1 : int
+    total : int
       Passed on as it is.
     """
     #  void QQuickImageBase::requestProgress(qint64 a0, qint64 a1)
     self.uglySide.call(
-        'ritual_ZN15QQuickImageBase15requestProgressExx', a0, a1,
+        'ritual_ZN15QQuickImageBase15requestProgressExx', received, total,
     )
 
   def d_func(self) -> Optional[QQuickImageBasePrivate]:
@@ -1144,16 +1228,3 @@ class QQuickImageBase(QQuickImplicitSizeItem):
     address = self.uglySide.call('ritual_ZN15QQuickImageBase6d_funcEv')
     from . import QQuickImageBasePrivate
     return QQuickImageBasePrivate._cuteAt(address)
-
-  @staticmethod
-  def resolve2xLocalFile(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickImageBase::resolve2xLocalFile(const QUrl &url, qreal
-    targetDevicePixelRatio, QUrl *sourceUrl, qreal *sourceDevicePixelRatio)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickImageBase.resolve2xLocalFile' has no cute function yet. "
-        "Qt's 'void QQuickImageBase::resolve2xLocalFile(const QUrl &url, "
-        "qreal targetDevicePixelRatio, QUrl *sourceUrl, qreal "
-        "*sourceDevicePixelRatio)': takes a number to change where it is.")

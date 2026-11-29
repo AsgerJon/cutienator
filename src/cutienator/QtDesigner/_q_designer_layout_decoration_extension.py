@@ -59,8 +59,8 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPair<int, int> QDesignerLayoutDecorationExtension::currentCell()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QDesignerLayoutDecorationExtension::insertWidget(QWidget
-    *widget, const QPair<int, int> &cell)': takes a type Python has no way to
-    hand over yet.
+    *widget, const QPair<int, int> &cell)': names 'QPair<int, int>', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -611,12 +611,12 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   def insertWidget(*__, **_) -> Never:
     """
     Qt's 'void QDesignerLayoutDecorationExtension::insertWidget(QWidget
-    *widget, const QPair<int, int> &cell)': takes a type Python has no way to
-    hand over yet.
+    *widget, const QPair<int, int> &cell)': names 'QPair<int, int>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QDesignerLayoutDecorationExtension.insertWidget' has no cute "
         "function yet. Qt's 'void "
         "QDesignerLayoutDecorationExtension::insertWidget(QWidget *widget, "
-        "const QPair<int, int> &cell)': takes a type Python has no way to "
-        "hand over yet.")
+        "const QPair<int, int> &cell)': names 'QPair<int, int>', which has "
+        "no cute class yet.")

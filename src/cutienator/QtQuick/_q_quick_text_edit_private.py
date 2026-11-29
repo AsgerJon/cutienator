@@ -78,7 +78,8 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
   - Qt's 'void
     QQuickTextEditPrivate::addCurrentTextNodeToRoot(QQuickTextNodeEngine *a0,
     QSGTransformNode *a1, QSGInternalTextNode *a2, TextNodeIterator &a3, int
-    startPos)': takes a type Python has no way to hand over yet.
+    startPos)': names 'QQuickTextEditPrivate::TextNodeIterator', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -669,7 +670,7 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
   @overload(QQuickTextEdit.HAlignment, bool)
   def setHAlign(
       self,
-      a0: QQuickTextEdit.HAlignment,
+      align: QQuickTextEdit.HAlignment,
       forceAlign: bool = False,
   ) -> bool:
     """
@@ -683,7 +684,7 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
     Parameters
     ----------
 
-    a0 : QQuickTextEdit.HAlignment
+    align : QQuickTextEdit.HAlignment
       Passed on as its number.
 
     forceAlign : bool
@@ -694,7 +695,7 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
     return self.uglySide.call(
         'ritual_ZN21QQuickTextEditPrivate9setHAlignEN14QQuickTextEdit10HAli'
         'gnmentEb',
-        a0.value, forceAlign,
+        align.value, forceAlign,
     )
 
   @overload(bool)
@@ -1124,15 +1125,17 @@ class QQuickTextEditPrivate(QQuickImplicitSizeItemPrivate):
     Qt's 'void
     QQuickTextEditPrivate::addCurrentTextNodeToRoot(QQuickTextNodeEngine *a0,
     QSGTransformNode *a1, QSGInternalTextNode *a2, TextNodeIterator &a3, int
-    startPos)': takes a type Python has no way to hand over yet.
+    startPos)': names 'QQuickTextEditPrivate::TextNodeIterator', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTextEditPrivate.addCurrentTextNodeToRoot' has no cute "
         "function yet. Qt's 'void "
         "QQuickTextEditPrivate::addCurrentTextNodeToRoot(QQuickTextNodeEngin"
         "e *a0, QSGTransformNode *a1, QSGInternalTextNode *a2, "
-        "TextNodeIterator &a3, int startPos)': takes a type Python has no "
-        "way to hand over yet.")
+        "TextNodeIterator &a3, int startPos)': names "
+        "'QQuickTextEditPrivate::TextNodeIterator', which has no cute class "
+        "yet.")
 
   @staticmethod
   def relayoutDocument(*__, **_) -> Never:

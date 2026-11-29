@@ -148,6 +148,12 @@ class QQuickPinchArea(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPinchArea'
 
+  #  What C++ makes a QQuickPinchArea of, unasked, where a QQuickPinchArea is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickPinchArea is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickPinchArea Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -197,7 +203,7 @@ class QQuickPinchArea(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, a: bool) -> None:
     """
     Calls Qt's 'void QQuickPinchArea::setEnabled(bool a0)'.
 
@@ -206,11 +212,11 @@ class QQuickPinchArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    a : bool
       Passed on as it is.
     """
     #  void QQuickPinchArea::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN15QQuickPinchArea10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN15QQuickPinchArea10setEnabledEb', a)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +510,7 @@ class QQuickPinchArea(QQuickItem):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, event: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickPinchArea::event(QEvent *a0)'.
 
@@ -513,7 +519,7 @@ class QQuickPinchArea(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    event : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -521,7 +527,7 @@ class QQuickPinchArea(QQuickItem):
     ritual = 'ritual_ZN15QQuickPinchArea5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QQuickPinchArea5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QTouchEvent)
   @overload(NoneType)

@@ -222,6 +222,12 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DParticleEmitter'
 
+  #  What C++ makes a QQuick3DParticleEmitter of, unasked, where a
+  #  QQuick3DParticleEmitter is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuick3DParticleEmitter is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuick3DNode',)
+
   #  A C++ QQuick3DParticleEmitter Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -613,7 +619,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     )
 
   @overload(int)
-  def emitBurst(self, a0: int) -> Optional[QQuick3DParticleEmitBurst]:
+  def emitBurst(self, index: int) -> Optional[QQuick3DParticleEmitBurst]:
     """
     Calls Qt's 'QQuick3DParticleEmitBurst
     *QQuick3DParticleEmitter::emitBurst(qsizetype a0) const'.
@@ -624,7 +630,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -637,7 +643,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     #  QQuick3DParticleEmitBurst
     #      *QQuick3DParticleEmitter::emitBurst(qsizetype a0) const
     address = self.uglySide.call(
-        'ritual_ZNK23QQuick3DParticleEmitter9emitBurstEx', a0,
+        'ritual_ZNK23QQuick3DParticleEmitter9emitBurstEx', index,
     )
     from . import QQuick3DParticleEmitBurst
     return QQuick3DParticleEmitBurst._cuteAt(address)
@@ -1731,7 +1737,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
 
   @overload(QQuick3DParticleEmitBurst)
   @overload(NoneType)
-  def appendEmitBurst(self, a0: Optional[QQuick3DParticleEmitBurst]) -> None:
+  def appendEmitBurst(self, n: Optional[QQuick3DParticleEmitBurst]) -> None:
     """
     Calls Qt's 'void
     QQuick3DParticleEmitter::appendEmitBurst(QQuick3DParticleEmitBurst *a0)'.
@@ -1742,7 +1748,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : Optional[QQuick3DParticleEmitBurst]
+    n : Optional[QQuick3DParticleEmitBurst]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1752,7 +1758,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN23QQuick3DParticleEmitter15appendEmitBurstEP25QQuick3DPar'
         'ticleEmitBurst',
-        self._addressOf(a0),
+        self._addressOf(n),
     )
 
   def clearEmitBursts(self) -> None:
@@ -1771,8 +1777,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   @overload(int, NoneType)
   def replaceEmitBurst(
       self,
-      a0: int,
-      a1: Optional[QQuick3DParticleEmitBurst],
+      index: int,
+      n: Optional[QQuick3DParticleEmitBurst],
   ) -> None:
     """
     Calls Qt's 'void QQuick3DParticleEmitter::replaceEmitBurst(qsizetype a0,
@@ -1784,10 +1790,10 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
-    a1 : Optional[QQuick3DParticleEmitBurst]
+    n : Optional[QQuick3DParticleEmitBurst]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1796,7 +1802,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN23QQuick3DParticleEmitter16replaceEmitBurstExP25QQuick3DP'
         'articleEmitBurst',
-        a0, self._addressOf(a1),
+        index, self._addressOf(n),
     )
 
   def removeLastEmitBurst(self) -> None:

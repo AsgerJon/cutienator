@@ -43,8 +43,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     class cannot be named here.
   - Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
     QSSGFrameData &frameData, const QSSGRenderExtension &ext, QSSGCameraId
-    cameraId, quint32 slot)': takes a type Python has no way to hand over
-    yet.
+    cameraId, quint32 slot)': names the enum 'QSSGCameraId', whose class
+    cannot be named here.
   - Qt's 'QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
     &frameData, QSSGPrepContextId prepId, QSSGRenderablesId renderablesId,
     float lodThreshold)': names the enum 'QSSGPrepContextId', whose class
@@ -209,15 +209,15 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
     QSSGFrameData &frameData, const QSSGRenderExtension &ext, QSSGCameraId
-    cameraId, quint32 slot)': takes a type Python has no way to hand over
-    yet.
+    cameraId, quint32 slot)': names the enum 'QSSGCameraId', whose class
+    cannot be named here.
     """
     raise NotImplementedError(
         "'QSSGRenderHelpers.prepareForRender' has no cute function yet. "
         "Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const "
         "QSSGFrameData &frameData, const QSSGRenderExtension &ext, "
-        "QSSGCameraId cameraId, quint32 slot)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGCameraId cameraId, quint32 slot)': names the enum "
+        "'QSSGCameraId', whose class cannot be named here.")
 
   @staticmethod
   def prepareRenderables(*__, **_) -> Never:

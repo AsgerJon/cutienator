@@ -7,6 +7,7 @@ QTextCursor binding of the Qt C++
 #  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from . import QTextDocument, QTextFrameFormat, QTextListFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QImage, QTextBlock, QTextBlockFormat, QTextCharFormat
   from . import QTextCursorPrivate, QTextDocumentFragment
@@ -57,23 +58,23 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextCursor that has a ritual and that Python can
-  call so far, 63 names in all: 'isNull', 'setPosition', 'position',
+  call so far, 65 names in all: 'swap', 'isNull', 'setPosition', 'position',
   'positionInBlock', 'anchor', 'insertText', 'movePosition',
   'visualNavigation', 'setVisualNavigation', 'setVerticalMovementX',
   'verticalMovementX', 'setKeepPositionOnInsert', 'keepPositionOnInsert',
   'deleteChar', 'deletePreviousChar', 'select', 'hasSelection',
   'hasComplexSelection', 'removeSelectedText', 'clearSelection',
-  'selectionStart', 'selectionEnd', 'selectedText', 'selection', 'block',
-  'charFormat', 'setCharFormat', 'mergeCharFormat', 'blockFormat',
-  'setBlockFormat', 'mergeBlockFormat', 'blockCharFormat',
-  'setBlockCharFormat', 'mergeBlockCharFormat', 'atBlockStart', 'atBlockEnd',
-  'atStart', 'atEnd', 'insertBlock', 'insertList', 'createList',
-  'currentList', 'insertTable', 'currentTable', 'insertFrame',
-  'currentFrame', 'insertFragment', 'insertHtml', 'insertMarkdown',
-  'insertImage', 'beginEditBlock', 'joinPreviousEditBlock', 'endEditBlock',
-  '__ne__', '__lt__', '__le__', '__eq__', '__ge__', '__gt__', 'isCopyOf',
-  'blockNumber', 'columnNumber', 'document'. It can be made from Python, in 7
-  ways; see '__init__'.
+  'selectionStart', 'selectionEnd', 'selectedText', 'selection',
+  'selectedTableCells', 'block', 'charFormat', 'setCharFormat',
+  'mergeCharFormat', 'blockFormat', 'setBlockFormat', 'mergeBlockFormat',
+  'blockCharFormat', 'setBlockCharFormat', 'mergeBlockCharFormat',
+  'atBlockStart', 'atBlockEnd', 'atStart', 'atEnd', 'insertBlock',
+  'insertList', 'createList', 'currentList', 'insertTable', 'currentTable',
+  'insertFrame', 'currentFrame', 'insertFragment', 'insertHtml',
+  'insertMarkdown', 'insertImage', 'beginEditBlock', 'joinPreviousEditBlock',
+  'endEditBlock', '__ne__', '__lt__', '__le__', '__eq__', '__ge__', '__gt__',
+  'isCopyOf', 'blockNumber', 'columnNumber', 'document'. It can be made from
+  Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,11 +85,6 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QTextCursor::~QTextCursor()': the destructor: Python removes its
     C++ QTextCursor by it, and has no other use for it.
-  - Qt's 'void QTextCursor::swap(QTextCursor &other)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QTextCursor::selectedTableCells(int *firstRow, int *numRows,
-    int *firstColumn, int *numColumns) const': takes a number to change where
-    it is.
 
   What to expect
   --------------
@@ -102,9 +98,6 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextCursor back gives a copy the ritual made for
     Python, in a new cute QTextCursor.
-  - Each name of Qt's QTextCursor that has no cute function yet,
-    'selectedTableCells', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextCursor, each a class in here as in C++,
@@ -1035,6 +1028,25 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QTextCursor) -> None:
+    """
+    Calls Qt's 'void QTextCursor::swap(QTextCursor &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextcursor.html#swap
+
+    Parameters
+    ----------
+
+    other : QTextCursor
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTextCursor::swap(QTextCursor &other)
+    self.uglySide.call(
+        'ritual_ZN11QTextCursor4swapERS_', self._addressOf(other),
+    )
+
   @overload(str)
   def insertText(self, text: str) -> None:
     """
@@ -1082,7 +1094,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   def movePosition(
       self,
       op: MoveOperation,
-      a1: MoveMode = MoveMode.MoveAnchor,
+      mode: MoveMode = MoveMode.MoveAnchor,
       n: int = 1,
   ) -> bool:
     """
@@ -1097,7 +1109,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     op : MoveOperation
       Passed on as its number.
 
-    a1 : MoveMode
+    mode : MoveMode
       Passed on as its number. May be left out, as in Qt: it is then
       MoveMode.MoveAnchor.
 
@@ -1108,7 +1120,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN11QTextCursor12movePositionENS_13MoveOperationENS_8MoveMo'
         'deEi',
-        op.value, a1.value, n,
+        op.value, mode.value, n,
     )
 
   def deleteChar(self) -> None:
@@ -1166,6 +1178,34 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextCursor::clearSelection()
     self.uglySide.call('ritual_ZN11QTextCursor14clearSelectionEv')
+
+  def selectedTableCells(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QTextCursor::selectedTableCells(int *firstRow, int
+    *numRows, int *firstColumn, int *numColumns) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcursor.html#selectedTableCells
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'firstRow', 'numRows', 'firstColumn' and 'numColumns',
+      in that order.
+    """
+    #  void QTextCursor::selectedTableCells(int *firstRow, int *numRows, int
+    #      *firstColumn, int *numColumns) const
+    firstRow = ctypes.c_int()
+    numRows = ctypes.c_int()
+    firstColumn = ctypes.c_int()
+    numColumns = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK11QTextCursor18selectedTableCellsEPiS0_S0_S0_',
+        ctypes.addressof(firstRow), ctypes.addressof(numRows),
+        ctypes.addressof(firstColumn), ctypes.addressof(numColumns),
+    )
+    return firstRow.value, numRows.value, firstColumn.value, numColumns.value
 
   @overload(QTextCharFormat)
   def mergeCharFormat(self, modifier: QTextCharFormat) -> None:
@@ -1707,27 +1747,3 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextCursor::endEditBlock()
     self.uglySide.call('ritual_ZN11QTextCursor12endEditBlockEv')
-
-  @staticmethod
-  def selectedTableCells(*__, **_) -> Never:
-    """
-    Qt's 'void QTextCursor::selectedTableCells(int *firstRow, int *numRows,
-    int *firstColumn, int *numColumns) const': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QTextCursor.selectedTableCells' has no cute function yet. Qt's "
-        "'void QTextCursor::selectedTableCells(int *firstRow, int *numRows, "
-        "int *firstColumn, int *numColumns) const': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QTextCursor::swap(QTextCursor &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTextCursor.swap' has no cute function yet. Qt's 'void "
-        "QTextCursor::swap(QTextCursor &other)': takes a type Python has no "
-        "way to hand over yet.")

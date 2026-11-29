@@ -51,8 +51,8 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': takes a type
-    Python has no way to hand over yet.
+  - Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': names
+    'QList<QTimePattern::Field>', which has no cute class yet.
   - Qt's 'QtTemporalPattern::ParseResult<QTime>
     QTimePattern::parse(QStringView text, QTime defaults) const': gives a
     type Python has no way to take yet.
@@ -275,13 +275,13 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': takes a type
-    Python has no way to hand over yet.
+    Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': names
+    'QList<QTimePattern::Field>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTimePattern.__init__' has no cute function yet. Qt's "
-        "'QTimePattern::QTimePattern(const QList<Field> &fs)': takes a type "
-        "Python has no way to hand over yet.")
+        "'QTimePattern::QTimePattern(const QList<Field> &fs)': names "
+        "'QList<QTimePattern::Field>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

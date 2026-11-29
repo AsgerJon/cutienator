@@ -61,6 +61,12 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAtomicInt'
 
+  #  What C++ makes a QAtomicInt of, unasked, where a QAtomicInt is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QAtomicInt is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QAtomicInt()'. Naming it makes this a value class: Python owns
   #  every C++ QAtomicInt behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN10QAtomicIntD1Ev'

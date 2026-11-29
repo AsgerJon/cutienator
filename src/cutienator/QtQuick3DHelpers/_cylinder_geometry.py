@@ -63,14 +63,15 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'CylinderGeometry::~CylinderGeometry()': the destructor: Python
     never removes a C++ CylinderGeometry.
   - Qt's 'void CylinderGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CylinderGeometry::GeometryData', which has no
+    cute class yet.
   - Qt's 'CylinderGeometry::GeometryData
     CylinderGeometry::generateCylinderGeometry(float radius, float length,
     int rings, int slices)': gives a type Python has no way to take yet.
   - Qt's 'void CylinderGeometry::generateCylinderGeometryAsync(
     QPromise<CylinderGeometry::GeometryData> &promise, float radius, float
-    length, int rings, int segments)': takes a type Python has no way to hand
-    over yet.
+    length, int rings, int segments)': names
+    'QPromise<CylinderGeometry::GeometryData>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -523,24 +524,27 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void CylinderGeometry::generateCylinderGeometryAsync(
     QPromise<CylinderGeometry::GeometryData> &promise, float radius, float
-    length, int rings, int segments)': takes a type Python has no way to hand
-    over yet.
+    length, int rings, int segments)': names
+    'QPromise<CylinderGeometry::GeometryData>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'CylinderGeometry.generateCylinderGeometryAsync' has no cute "
         "function yet. Qt's 'void "
         "CylinderGeometry::generateCylinderGeometryAsync(QPromise<CylinderGe"
         "ometry::GeometryData> &promise, float radius, float length, int "
-        "rings, int segments)': takes a type Python has no way to hand over "
-        "yet.")
+        "rings, int segments)': names "
+        "'QPromise<CylinderGeometry::GeometryData>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void CylinderGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CylinderGeometry::GeometryData', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'CylinderGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void CylinderGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'CylinderGeometry::GeometryData', which has "
+        "no cute class yet.")

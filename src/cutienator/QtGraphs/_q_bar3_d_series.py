@@ -81,11 +81,11 @@ class QBar3DSeries(QAbstract3DSeries):
   - Qt's 'QBar3DSeries::~QBar3DSeries()': the destructor: Python never
     removes a C++ QBar3DSeries.
   - Qt's 'void QBar3DSeries::setDataArray(const QBarDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives a type
-    Python has no way to take yet.
+    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
+  - Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives
+    'QList<QList<QBarDataItem>>', which has no cute class yet.
   - Qt's 'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)':
-    takes a type Python has no way to hand over yet.
+    names 'QBarDataArray', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1102,35 +1102,35 @@ class QBar3DSeries(QAbstract3DSeries):
   @staticmethod
   def dataArray(*__, **_) -> Never:
     """
-    Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives a type
-    Python has no way to take yet.
+    Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives
+    'QList<QList<QBarDataItem>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBar3DSeries.dataArray' has no cute function yet. Qt's 'const "
-        "QBarDataArray &QBar3DSeries::dataArray() const': gives a type "
-        "Python has no way to take yet.")
+        "QBarDataArray &QBar3DSeries::dataArray() const': gives "
+        "'QList<QList<QBarDataItem>>', which has no cute class yet.")
 
   @staticmethod
   def dataArrayChanged(*__, **_) -> Never:
     """
     Qt's 'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)':
-    takes a type Python has no way to hand over yet.
+    names 'QBarDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBar3DSeries.dataArrayChanged' has no cute function yet. Qt's "
         "'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QBarDataArray', which has no cute class yet.")
 
   @staticmethod
   def setDataArray(*__, **_) -> Never:
     """
     Qt's 'void QBar3DSeries::setDataArray(const QBarDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBar3DSeries.setDataArray' has no cute function yet. Qt's 'void "
         "QBar3DSeries::setDataArray(const QBarDataArray &newDataArray)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QBarDataArray', which has no cute class yet.")
 
 
 #  Qt's 'QList<QBar3DSeries *>': the list of QBar3DSeries, which

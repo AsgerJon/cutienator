@@ -18,7 +18,7 @@ from ..QtCore import QList
 from ..QtGui import QClipboard
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from ..QtGui import QPolygonF
@@ -49,7 +49,7 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPdfSelection that has a ritual and that Python can
-  call so far, 7 names in all: 'isValid', 'bounds', 'text',
+  call so far, 8 names in all: 'swap', 'isValid', 'bounds', 'text',
   'boundingRectangle', 'startIndex', 'endIndex', 'copyToClipboard'. It can be
   made from Python, in 4 ways; see '__init__'.
 
@@ -64,8 +64,6 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QPdfSelection &QPdfSelection::operator=(QPdfSelection &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QPdfSelection::swap(QPdfSelection &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -84,9 +82,6 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPdfSelection back gives a copy the ritual made for
     Python, in a new cute QPdfSelection.
-  - Each name of Qt's QPdfSelection that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +95,12 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfSelection'
+
+  #  What C++ makes a QPdfSelection of, unasked, where a QPdfSelection is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QPdfSelection is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QPdfSelectionPrivate',)
 
   #  Qt's '~QPdfSelection()'. Naming it makes this a value class: Python owns
   #  every C++ QPdfSelection behind a cute one, and removes it by this
@@ -334,6 +335,25 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPdfSelection) -> None:
+    """
+    Calls Qt's 'void QPdfSelection::swap(QPdfSelection &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfselection.html#swap
+
+    Parameters
+    ----------
+
+    other : QPdfSelection
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPdfSelection::swap(QPdfSelection &other)
+    self.uglySide.call(
+        'ritual_ZN13QPdfSelection4swapERS_', self._addressOf(other),
+    )
+
   @overload()
   @overload(QClipboard.Mode)
   def copyToClipboard(
@@ -358,14 +378,3 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK13QPdfSelection15copyToClipboardEN10QClipboard4ModeE',
         mode.value,
     )
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPdfSelection::swap(QPdfSelection &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPdfSelection.swap' has no cute function yet. Qt's 'void "
-        "QPdfSelection::swap(QPdfSelection &other)': takes a type Python "
-        "has no way to hand over yet.")

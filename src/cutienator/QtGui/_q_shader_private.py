@@ -12,18 +12,26 @@ QShaderPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
+
+  from ..QtCore import QDataStream
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,16 +51,14 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShaderPrivate that has a ritual and that Python can
-  call so far, 2 names in all: 'get', 'qtQsbVersion'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 3 names in all: 'get', 'readCount', 'qtQsbVersion'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QShaderPrivate *QShaderPrivate::get(const QShader *s)': takes
     in Python what 'QShaderPrivate *QShaderPrivate::get(QShader *s)' takes.
-  - Qt's 'bool QShaderPrivate::readCount(QDataStream *stream, int *count)':
-    takes a number to change where it is.
   - Qt's 'QShaderPrivate::~QShaderPrivate()': the destructor: Python removes
     its C++ QShaderPrivate by it, and has no other use for it.
 
@@ -68,9 +74,6 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QShaderPrivate back gives a copy the ritual made for
     Python, in a new cute QShaderPrivate.
-  - Each name of Qt's QShaderPrivate that has no cute function yet,
-    'readCount', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QShaderPrivate, each a class in here as in
@@ -123,6 +126,37 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QShaderPrivate3getEP7QShader', CuteMixin._addressOf(s),
     )
     return QShaderPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(QDataStream)
+  @overload(NoneType)
+  def readCount(stream: Optional[QDataStream]) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QShaderPrivate::readCount(QDataStream *stream, int
+    *count)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshaderprivate.html#readCount
+
+    Parameters
+    ----------
+
+    stream : Optional[QDataStream]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'count'.
+    """
+    #  bool QShaderPrivate::readCount(QDataStream *stream, int *count)
+    count = ctypes.c_int()
+    given = Rituals.call(
+        'ritual_ZN14QShaderPrivate9readCountEP11QDataStreamPi',
+        CuteMixin._addressOf(stream), ctypes.addressof(count),
+    )
+    return given, count.value
 
   @staticmethod
   @overload(QShader.SerializedFormatVersion)
@@ -241,14 +275,3 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def readCount(*__, **_) -> Never:
-    """
-    Qt's 'bool QShaderPrivate::readCount(QDataStream *stream, int *count)':
-    takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QShaderPrivate.readCount' has no cute function yet. Qt's 'bool "
-        "QShaderPrivate::readCount(QDataStream *stream, int *count)': takes "
-        "a number to change where it is.")

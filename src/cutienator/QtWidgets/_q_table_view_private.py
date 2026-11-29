@@ -57,28 +57,25 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QTableViewPrivate that has a ritual and that Python
-  can call so far, 39 names in all: 'q_func', 'clearConnections',
+  can call so far, 40 names in all: 'q_func', 'clearConnections',
   'trimHiddenSelections', 'intersectedRect', 'isHidden', 'visualRow',
   'visualColumn', 'logicalRow', 'logicalColumn', 'viewItemPosition',
   'accessibleChildIndex', 'sectionSpanEndLogical', 'sectionSpanSize',
   'spanContainsSection', 'drawAndClipSpans', 'drawCell', 'widthHintForIndex',
-  'setSpan', 'span', 'rowSpan', 'columnSpan', 'hasSpans', 'rowSpanHeight',
-  'columnSpanWidth', 'rowSpanEndLogical', 'columnSpanEndLogical',
-  'isRowHidden', 'isColumnHidden', 'isCellEnabled', 'nextActiveVisualRow',
-  'nextActiveVisualColumn', 'visualSpanRect', 'selectRow', 'selectColumn',
-  'updateSpanInsertedRows', 'updateSpanInsertedColumns',
-  'updateSpanRemovedRows', 'updateSpanRemovedColumns',
-  'sortIndicatorChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'heightHintForIndex', 'setSpan', 'span', 'rowSpan', 'columnSpan',
+  'hasSpans', 'rowSpanHeight', 'columnSpanWidth', 'rowSpanEndLogical',
+  'columnSpanEndLogical', 'isRowHidden', 'isColumnHidden', 'isCellEnabled',
+  'nextActiveVisualRow', 'nextActiveVisualColumn', 'visualSpanRect',
+  'selectRow', 'selectColumn', 'updateSpanInsertedRows',
+  'updateSpanInsertedColumns', 'updateSpanRemovedRows',
+  'updateSpanRemovedColumns', 'sortIndicatorChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QTableView *QTableViewPrivate::q_func() const': takes in
     Python what 'QTableView *QTableViewPrivate::q_func()' takes.
-  - Qt's 'int QTableViewPrivate::heightHintForIndex(const QModelIndex &index,
-    int hint, QStyleOptionViewItem &option) const': takes a type Python has
-    no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -99,8 +96,8 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QTableViewPrivate.
   - Each name of Qt's QTableViewPrivate that has no cute function yet,
-    '__init__', 'heightHintForIndex', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QTableViewPrivate, each a class in here as in
@@ -498,6 +495,42 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
         'ritual_ZNK17QTableViewPrivate17widthHintForIndexERK11QModelIndexiR'
         'K20QStyleOptionViewItem',
         self._valueOf(index), hint, self._valueOf(option),
+    )
+
+  @overload(QModelIndex, int, QStyleOptionViewItem)
+  def heightHintForIndex(
+      self,
+      index: QModelIndex,
+      hint: int,
+      option: QStyleOptionViewItem,
+  ) -> int:
+    """
+    Calls Qt's 'int QTableViewPrivate::heightHintForIndex(const QModelIndex
+    &index, int hint, QStyleOptionViewItem &option) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtableviewprivate.html#heightHintForIndex
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    hint : int
+      Passed on as it is.
+
+    option : QStyleOptionViewItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  int QTableViewPrivate::heightHintForIndex(const QModelIndex &index,
+    #      int hint, QStyleOptionViewItem &option) const
+    return self.uglySide.call(
+        'ritual_ZNK17QTableViewPrivate18heightHintForIndexERK11QModelIndexi'
+        'R20QStyleOptionViewItem',
+        self._valueOf(index), hint, self._addressOf(option),
     )
 
   @overload(int, int)
@@ -1311,16 +1344,3 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
         'E',
         column, order.value,
     )
-
-  @staticmethod
-  def heightHintForIndex(*__, **_) -> Never:
-    """
-    Qt's 'int QTableViewPrivate::heightHintForIndex(const QModelIndex &index,
-    int hint, QStyleOptionViewItem &option) const': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTableViewPrivate.heightHintForIndex' has no cute function yet. "
-        "Qt's 'int QTableViewPrivate::heightHintForIndex(const QModelIndex "
-        "&index, int hint, QStyleOptionViewItem &option) const': takes a "
-        "type Python has no way to hand over yet.")

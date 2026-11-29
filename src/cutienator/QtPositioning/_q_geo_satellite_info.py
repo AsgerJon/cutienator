@@ -18,14 +18,17 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
-  from ..QtCore import QDebug
+  from ..QtCore import QDataStream, QDebug
+  from . import QGeoSatelliteInfoPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
+  QGeoSatelliteInfoPrivate = WAIT['QGeoSatelliteInfoPrivate']
 
 
 class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
@@ -41,17 +44,16 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoSatelliteInfo that has a ritual and that Python
-  can call so far, 16 names in all: '__eq__', '__ne__', 'setSatelliteSystem',
-  'satelliteSystem', 'setSatelliteIdentifier', 'satelliteIdentifier',
-  'setSignalStrength', 'signalStrength', 'setAttribute', 'attribute',
-  'removeAttribute', 'hasAttribute', 'detach', 'equals', '__rlshift__',
-  'debugStreaming'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 19 names in all: 'swap', '__eq__', '__ne__',
+  'setSatelliteSystem', 'satelliteSystem', 'setSatelliteIdentifier',
+  'satelliteIdentifier', 'setSignalStrength', 'signalStrength',
+  'setAttribute', 'attribute', 'removeAttribute', 'hasAttribute', 'detach',
+  'equals', '__rlshift__', 'debugStreaming', 'dataStreamOut', 'dataStreamIn'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfoPrivate
-    &dd)': takes a type Python has no way to hand over yet.
   - Qt's 'QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfo &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QGeoSatelliteInfo::~QGeoSatelliteInfo()': the destructor: Python
@@ -61,19 +63,8 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoSatelliteInfo &QGeoSatelliteInfo::operator=(QGeoSatelliteInfo
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &stream, const
-    QGeoSatelliteInfo &info)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QGeoSatelliteInfo
     &info)': an operator between other classes, written inside this one.
-  - Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream &stream,
-    const QGeoSatelliteInfo &info)': takes a type Python has no way to hand
-    over yet.
-  - Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream,
-    QGeoSatelliteInfo &info)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -92,9 +83,6 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoSatelliteInfo back gives a copy the ritual made
     for Python, in a new cute QGeoSatelliteInfo.
-  - Each name of Qt's QGeoSatelliteInfo that has no cute function yet,
-    'dataStreamIn', 'dataStreamOut', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoSatelliteInfo, each a class in here as in
@@ -193,6 +181,86 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamOut(
+      stream: QDataStream,
+      info: QGeoSatelliteInfo,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream
+    &stream, const QGeoSatelliteInfo &info)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfo.html#dataStreamOut
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    info : QGeoSatelliteInfo
+      Passed on as a value: Qt reads the C++ QGeoSatelliteInfo, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream &stream,
+    #      const QGeoSatelliteInfo &info)
+    address = Rituals.call(
+        'ritual_ZN17QGeoSatelliteInfo13dataStreamOutER11QDataStreamRKS_',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(info),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @staticmethod
+  @overload(QDataStream, THIS)
+  def dataStreamIn(
+      stream: QDataStream,
+      info: QGeoSatelliteInfo,
+  ) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream
+    &stream, QGeoSatelliteInfo &info)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfo.html#dataStreamIn
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    info : QGeoSatelliteInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream,
+    #      QGeoSatelliteInfo &info)
+    address = Rituals.call(
+        'ritual_ZN17QGeoSatelliteInfo12dataStreamInER11QDataStreamRS_',
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(info),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +268,12 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoSatelliteInfo'
+
+  #  What C++ makes a QGeoSatelliteInfo of, unasked, where a
+  #  QGeoSatelliteInfo is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QGeoSatelliteInfo is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoSatelliteInfoPrivate',)
 
   #  Qt's '~QGeoSatelliteInfo()'. Naming it makes this a value class: Python
   #  owns every C++ QGeoSatelliteInfo behind a cute one, and removes it by
@@ -491,6 +565,37 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &stream, const
+    QGeoSatelliteInfo &info)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeosatelliteinfo.html#operator<<
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoSatelliteInfo
+    #      &info)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK17QGeoSatelliteInfo',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload.fallback
   def __rlshift__(self, *args: object) -> object:
     """
@@ -540,6 +645,29 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QGeoSatelliteInfoC1ERKS_', self._valueOf(other),
     ))
 
+  @overload(QGeoSatelliteInfoPrivate)
+  def __init__(self, dd: QGeoSatelliteInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfoPrivate &dd)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfo.html#QGeoSatelliteInfo
+
+    Parameters
+    ----------
+
+    dd : QGeoSatelliteInfoPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QGeoSatelliteInfo::QGeoSatelliteInfo(QGeoSatelliteInfoPrivate &dd)
+    self._noteCreation(QGeoSatelliteInfo, lambda: Rituals.call(
+        'ritual_ZN17QGeoSatelliteInfoC1ER24QGeoSatelliteInfoPrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,6 +687,25 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QGeoSatelliteInfo) -> None:
+    """
+    Calls Qt's 'void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeosatelliteinfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QGeoSatelliteInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)
+    self.uglySide.call(
+        'ritual_ZN17QGeoSatelliteInfo4swapERS_', self._addressOf(other),
+    )
 
   @overload(Attribute)
   def removeAttribute(self, attribute: Attribute) -> None:
@@ -589,43 +736,6 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoSatelliteInfo::detach()
     self.uglySide.call('ritual_ZN17QGeoSatelliteInfo6detachEv')
-
-  @staticmethod
-  def dataStreamIn(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream,
-    QGeoSatelliteInfo &info)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGeoSatelliteInfo.dataStreamIn' has no cute function yet. Qt's "
-        "'QDataStream &QGeoSatelliteInfo::dataStreamIn(QDataStream &stream, "
-        "QGeoSatelliteInfo &info)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def dataStreamOut(*__, **_) -> Never:
-    """
-    Qt's 'QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream &stream,
-    const QGeoSatelliteInfo &info)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoSatelliteInfo.dataStreamOut' has no cute function yet. Qt's "
-        "'QDataStream &QGeoSatelliteInfo::dataStreamOut(QDataStream "
-        "&stream, const QGeoSatelliteInfo &info)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoSatelliteInfo.swap' has no cute function yet. Qt's 'void "
-        "QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)': takes a type "
-        "Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<QGeoSatelliteInfo>': the list of QGeoSatelliteInfo, which

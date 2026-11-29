@@ -53,8 +53,6 @@ class QTemporaryFile(QFile):
     in Python what 'QTemporaryFilePrivate *QTemporaryFile::d_func()' takes.
   - Qt's 'QTemporaryFile::~QTemporaryFile()': the destructor: Python never
     removes a C++ QTemporaryFile.
-  - Qt's 'QTemporaryFile *QTemporaryFile::createNativeFile(QFile &file)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -151,6 +149,37 @@ class QTemporaryFile(QFile):
     #      &fileName)
     address = Rituals.call(
         'ritual_ZN14QTemporaryFile16createNativeFileERK7QString', fileName,
+    )
+    return QTemporaryFile._cuteAt(address)
+
+  @staticmethod
+  @overload(QFile)
+  def createNativeFile(file: QFile) -> Optional[QTemporaryFile]:
+    """
+    Calls Qt's 'QTemporaryFile *QTemporaryFile::createNativeFile(QFile
+    &file)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtemporaryfile.html#createNativeFile
+
+    Parameters
+    ----------
+
+    file : QFile
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QTemporaryFile]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QTemporaryFile *QTemporaryFile::createNativeFile(QFile &file)
+    address = Rituals.call(
+        'ritual_ZN14QTemporaryFile16createNativeFileER5QFile',
+        CuteMixin._addressOf(file),
     )
     return QTemporaryFile._cuteAt(address)
 

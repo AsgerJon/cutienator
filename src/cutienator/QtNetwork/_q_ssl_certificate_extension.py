@@ -18,8 +18,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 
 
@@ -36,7 +34,7 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslCertificateExtension that has a ritual and that
-  Python can call so far, 5 names in all: 'oid', 'name', 'value',
+  Python can call so far, 6 names in all: 'swap', 'oid', 'name', 'value',
   'isCritical', 'isSupported'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -52,8 +50,6 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslCertificateExtension::~QSslCertificateExtension()': the
     destructor: Python removes its C++ QSslCertificateExtension by it, and
     has no other use for it.
-  - Qt's 'void QSslCertificateExtension::swap(QSslCertificateExtension
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -67,9 +63,6 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslCertificateExtension back gives a copy the ritual
     made for Python, in a new cute QSslCertificateExtension.
-  - Each name of Qt's QSslCertificateExtension that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,16 +242,26 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QSslCertificateExtension) -> None:
     """
-    Qt's 'void QSslCertificateExtension::swap(QSslCertificateExtension
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QSslCertificateExtension::swap(QSslCertificateExtension
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsslcertificateextension.html#swap
+
+    Parameters
+    ----------
+
+    other : QSslCertificateExtension
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSslCertificateExtension.swap' has no cute function yet. Qt's "
-        "'void QSslCertificateExtension::swap(QSslCertificateExtension "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QSslCertificateExtension::swap(QSslCertificateExtension &other)
+    self.uglySide.call(
+        'ritual_ZN24QSslCertificateExtension4swapERS_',
+        self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QSslCertificateExtension>': the list of

@@ -310,7 +310,7 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
   def convertToString(
       engine: Optional[QV4.ExecutionEngine],
       value: QV4.Value,
-      a2: QV4.TypeHint = QV4.TypeHint.STRING_HINT,
+      hint: QV4.TypeHint = QV4.TypeHint.STRING_HINT,
   ) -> Optional[QV4.Heap.String]:
     """
     Calls Qt's 'Heap::String
@@ -331,7 +331,7 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
       own.
 
-    a2 : QV4.TypeHint
+    hint : QV4.TypeHint
       Passed on as its number. May be left out, as in Qt: it is then
       QV4.TypeHint.STRING_HINT.
 
@@ -347,7 +347,7 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
     address = Rituals.call(
         'ritual_ZN3QV414RuntimeHelpers15convertToStringEPNS_15ExecutionEngi'
         'neENS_5ValueENS_8TypeHintE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(value), a2.value,
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(value), hint.value,
     )
     return QV4.Heap.String._cuteAt(address)
 

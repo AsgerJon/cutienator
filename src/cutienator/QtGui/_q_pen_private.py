@@ -116,8 +116,8 @@ class QPenPrivate(QSharedData):
       self,
       brush: QBrush,
       width: float,
-      a2: Qt.PenStyle,
-      a3: Qt.PenCapStyle,
+      penStyle: Qt.PenStyle,
+      _capStyle: Qt.PenCapStyle,
       _joinStyle: Qt.PenJoinStyle,
   ) -> None:
     """
@@ -137,10 +137,10 @@ class QPenPrivate(QSharedData):
     width : float
       Passed on as it is.
 
-    a2 : Qt.PenStyle
+    penStyle : Qt.PenStyle
       Passed on as its number.
 
-    a3 : Qt.PenCapStyle
+    _capStyle : Qt.PenCapStyle
       Passed on as its number.
 
     _joinStyle : Qt.PenJoinStyle
@@ -151,7 +151,8 @@ class QPenPrivate(QSharedData):
     self._noteCreation(QPenPrivate, lambda: Rituals.call(
         'ritual_ZN11QPenPrivateC1ERK6QBrushdN2Qt8PenStyleENS3_11PenCapStyle'
         'ENS3_12PenJoinStyleE',
-        self._valueOf(brush), width, a2.value, a3.value, _joinStyle.value,
+        self._valueOf(brush), width, penStyle.value, _capStyle.value,
+        _joinStyle.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

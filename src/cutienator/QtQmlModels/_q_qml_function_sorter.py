@@ -189,9 +189,9 @@ class QQmlFunctionSorter(QQmlParserStatus):
   @overload(QModelIndex, QModelIndex, NoneType)
   def compare(
       self,
-      a0: QModelIndex,
-      a1: QModelIndex,
-      a2: Optional[QQmlSortFilterProxyModel],
+      sourceLeft: QModelIndex,
+      sourceRight: QModelIndex,
+      proxyModel: Optional[QQmlSortFilterProxyModel],
   ) -> QPartialOrdering:
     """
     Calls Qt's 'QPartialOrdering QQmlFunctionSorter::compare(const
@@ -203,15 +203,15 @@ class QQmlFunctionSorter(QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    sourceLeft : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : QModelIndex
+    sourceRight : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : Optional[QQmlSortFilterProxyModel]
+    proxyModel : Optional[QQmlSortFilterProxyModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -232,7 +232,9 @@ class QQmlFunctionSorter(QQmlParserStatus):
           'ritual_own_ZNK18QQmlFunctionSorter7compareERK11QModelIndexS2_PK2'
           '4QQmlSortFilterProxyModel')
     address = self.uglySide.call(
-        ritual, self._valueOf(a0), self._valueOf(a1), self._addressOf(a2),
+        ritual,
+        self._valueOf(sourceLeft), self._valueOf(sourceRight),
+        self._addressOf(proxyModel),
     )
     from ..QtCore import QPartialOrdering
     return QPartialOrdering._cuteOwning(address)

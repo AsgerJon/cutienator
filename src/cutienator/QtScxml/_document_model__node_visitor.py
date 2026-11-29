@@ -56,14 +56,17 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
     *sequence)': names 'DocumentModel::InstructionSequence', which has no
     cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const QList<DataElement *>
-    &dataElements)': takes a type Python has no way to hand over yet.
+    &dataElements)': names 'QList<DocumentModel::DataElement *>', which has
+    no cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const
-    QList<StateOrTransition *> &children)': takes a type Python has no way to
-    hand over yet.
+    QList<StateOrTransition *> &children)': names
+    'QList<DocumentModel::StateOrTransition *>', which has no cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const InstructionSequences
-    &sequences)': takes a type Python has no way to hand over yet.
+    &sequences)': names 'DocumentModel::InstructionSequences', which has no
+    cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const QList<Param *>
-    &params)': takes a type Python has no way to hand over yet.
+    &params)': names 'QList<DocumentModel::Param *>', which has no cute class
+    yet.
 
   What to expect
   --------------

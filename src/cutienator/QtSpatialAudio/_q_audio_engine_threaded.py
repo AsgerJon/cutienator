@@ -213,7 +213,7 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
-  def addSound(self, a0: Optional[QSpatialAudioSoundPrivate]) -> None:
+  def addSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
     Calls Qt's 'void QAudioEngineThreaded::addSound(QSpatialAudioSoundPrivate
     *a0)'.
@@ -223,7 +223,7 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSpatialAudioSoundPrivate]
+    sound : Optional[QSpatialAudioSoundPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -231,12 +231,12 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
     self.uglySide.call(
         'ritual_ZN20QAudioEngineThreaded8addSoundEP25QSpatialAudioSoundPriv'
         'ate',
-        self._addressOf(a0),
+        self._addressOf(sound),
     )
 
   @overload(QSpatialAudioSoundPrivate)
   @overload(NoneType)
-  def removeSound(self, a0: Optional[QSpatialAudioSoundPrivate]) -> None:
+  def removeSound(self, sound: Optional[QSpatialAudioSoundPrivate]) -> None:
     """
     Calls Qt's 'void
     QAudioEngineThreaded::removeSound(QSpatialAudioSoundPrivate *a0)'.
@@ -247,7 +247,7 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
     Parameters
     ----------
 
-    a0 : Optional[QSpatialAudioSoundPrivate]
+    sound : Optional[QSpatialAudioSoundPrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -255,7 +255,7 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
     self.uglySide.call(
         'ritual_ZN20QAudioEngineThreaded11removeSoundEP25QSpatialAudioSound'
         'Private',
-        self._addressOf(a0),
+        self._addressOf(sound),
     )
 
   def updateRoomEffects(self) -> None:

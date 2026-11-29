@@ -22,8 +22,9 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
+  from ..QtCore import QXmlStreamReader, QXmlStreamWriter
   from . import DomBrush, DomChar, DomColor, DomDate, DomDateTime, DomFont
   from . import DomLocale, DomPalette, DomPoint, DomPointF, DomRect, DomRectF
   from . import DomResourceIcon, DomResourcePixmap, DomSize, DomSizeF
@@ -53,6 +54,8 @@ else:
   DomStringList = WAIT['DomStringList']
   DomTime = WAIT['DomTime']
   DomUrl = WAIT['DomUrl']
+  QXmlStreamReader = WAIT['QXmlStreamReader']
+  QXmlStreamWriter = WAIT['QXmlStreamWriter']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -68,26 +71,27 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DomProperty that has a ritual and that Python can
-  call so far, 97 names in all: 'hasAttributeName', 'attributeName',
-  'setAttributeName', 'clearAttributeName', 'hasAttributeStdset',
-  'attributeStdset', 'setAttributeStdset', 'clearAttributeStdset', 'kind',
-  'elementBool', 'setElementBool', 'elementColor', 'takeElementColor',
-  'setElementColor', 'elementCstring', 'setElementCstring', 'elementCursor',
-  'setElementCursor', 'elementCursorShape', 'setElementCursorShape',
-  'elementEnum', 'setElementEnum', 'elementFont', 'takeElementFont',
-  'setElementFont', 'elementIconSet', 'takeElementIconSet',
-  'setElementIconSet', 'elementPixmap', 'takeElementPixmap',
-  'setElementPixmap', 'elementPalette', 'takeElementPalette',
-  'setElementPalette', 'elementPoint', 'takeElementPoint', 'setElementPoint',
-  'elementRect', 'takeElementRect', 'setElementRect', 'elementSet',
-  'setElementSet', 'elementLocale', 'takeElementLocale', 'setElementLocale',
-  'elementSizePolicy', 'takeElementSizePolicy', 'setElementSizePolicy',
-  'elementSize', 'takeElementSize', 'setElementSize', 'elementString',
-  'takeElementString', 'setElementString', 'elementStringList',
-  'takeElementStringList', 'setElementStringList', 'elementNumber',
-  'setElementNumber', 'elementFloat', 'setElementFloat', 'elementDouble',
-  'setElementDouble', 'elementDate', 'takeElementDate', 'setElementDate',
-  'elementTime', 'takeElementTime', 'setElementTime', 'elementDateTime',
+  call so far, 99 names in all: 'read', 'write', 'hasAttributeName',
+  'attributeName', 'setAttributeName', 'clearAttributeName',
+  'hasAttributeStdset', 'attributeStdset', 'setAttributeStdset',
+  'clearAttributeStdset', 'kind', 'elementBool', 'setElementBool',
+  'elementColor', 'takeElementColor', 'setElementColor', 'elementCstring',
+  'setElementCstring', 'elementCursor', 'setElementCursor',
+  'elementCursorShape', 'setElementCursorShape', 'elementEnum',
+  'setElementEnum', 'elementFont', 'takeElementFont', 'setElementFont',
+  'elementIconSet', 'takeElementIconSet', 'setElementIconSet',
+  'elementPixmap', 'takeElementPixmap', 'setElementPixmap', 'elementPalette',
+  'takeElementPalette', 'setElementPalette', 'elementPoint',
+  'takeElementPoint', 'setElementPoint', 'elementRect', 'takeElementRect',
+  'setElementRect', 'elementSet', 'setElementSet', 'elementLocale',
+  'takeElementLocale', 'setElementLocale', 'elementSizePolicy',
+  'takeElementSizePolicy', 'setElementSizePolicy', 'elementSize',
+  'takeElementSize', 'setElementSize', 'elementString', 'takeElementString',
+  'setElementString', 'elementStringList', 'takeElementStringList',
+  'setElementStringList', 'elementNumber', 'setElementNumber',
+  'elementFloat', 'setElementFloat', 'elementDouble', 'setElementDouble',
+  'elementDate', 'takeElementDate', 'setElementDate', 'elementTime',
+  'takeElementTime', 'setElementTime', 'elementDateTime',
   'takeElementDateTime', 'setElementDateTime', 'elementPointF',
   'takeElementPointF', 'setElementPointF', 'elementRectF',
   'takeElementRectF', 'setElementRectF', 'elementSizeF', 'takeElementSizeF',
@@ -103,10 +107,6 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'DomProperty::~DomProperty()': the destructor: Python never removes
     a C++ DomProperty.
-  - Qt's 'void DomProperty::read(QXmlStreamReader &reader)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void DomProperty::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -124,9 +124,6 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ DomProperty.
-  - Each name of Qt's DomProperty that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside DomProperty, each a class in here as in C++,
@@ -1514,6 +1511,53 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QXmlStreamReader)
+  def read(self, reader: QXmlStreamReader) -> None:
+    """
+    Calls Qt's 'void DomProperty::read(QXmlStreamReader &reader)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domproperty.html#read
+
+    Parameters
+    ----------
+
+    reader : QXmlStreamReader
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void DomProperty::read(QXmlStreamReader &reader)
+    self.uglySide.call(
+        'ritual_ZN11DomProperty4readER16QXmlStreamReader',
+        self._addressOf(reader),
+    )
+
+  @overload(QXmlStreamWriter)
+  @overload(QXmlStreamWriter, str)
+  def write(self, writer: QXmlStreamWriter, tagName: str = '') -> None:
+    """
+    Calls Qt's 'void DomProperty::write(QXmlStreamWriter &writer, const
+    QString &tagName) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/domproperty.html#write
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    tagName : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void DomProperty::write(QXmlStreamWriter &writer, const QString
+    #      &tagName) const
+    self.uglySide.call(
+        'ritual_ZNK11DomProperty5writeER16QXmlStreamWriterRK7QString',
+        self._addressOf(writer), tagName,
+    )
+
   def clearAttributeName(self) -> None:
     """
     Calls Qt's 'void DomProperty::clearAttributeName()'.
@@ -1953,28 +1997,6 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
     """
     #  void DomProperty::clear()
     self.uglySide.call('ritual_ZN11DomProperty5clearEv')
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    Qt's 'void DomProperty::read(QXmlStreamReader &reader)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomProperty.read' has no cute function yet. Qt's 'void "
-        "DomProperty::read(QXmlStreamReader &reader)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def write(*__, **_) -> Never:
-    """
-    Qt's 'void DomProperty::write(QXmlStreamWriter &writer, const QString
-    &tagName) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'DomProperty.write' has no cute function yet. Qt's 'void "
-        "DomProperty::write(QXmlStreamWriter &writer, const QString "
-        "&tagName) const': takes a type Python has no way to hand over yet.")
 
 
 #  Qt's 'QList<DomProperty *>': the list of DomProperty, which

@@ -163,6 +163,12 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
       'QQmlFinalizerHook': 'ritual_cast_QQuickBehavior_QQmlFinalizerHook',
   }
 
+  #  What C++ makes a QQuickBehavior of, unasked, where a QQuickBehavior is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickBehavior is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickBehavior Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -248,7 +254,7 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, property: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQuickBehavior::setTarget(const QQmlProperty &a0)'.
 
@@ -257,7 +263,7 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    property : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -265,11 +271,14 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
     ritual = 'ritual_ZN14QQuickBehavior9setTargetERK12QQmlProperty'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickBehavior9setTargetERK12QQmlProperty'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(property))
 
   @overload(QQuickAbstractAnimation)
   @overload(NoneType)
-  def setAnimation(self, a0: Optional[QQuickAbstractAnimation]) -> None:
+  def setAnimation(
+      self,
+      animation: Optional[QQuickAbstractAnimation],
+  ) -> None:
     """
     Calls Qt's 'void QQuickBehavior::setAnimation(QQuickAbstractAnimation
     *a0)'.
@@ -279,14 +288,14 @@ class QQuickBehavior(QObject, QQmlPropertyValueInterceptor, QQmlFinalizerHook):
     Parameters
     ----------
 
-    a0 : Optional[QQuickAbstractAnimation]
+    animation : Optional[QQuickAbstractAnimation]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickBehavior::setAnimation(QQuickAbstractAnimation *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickBehavior12setAnimationEP23QQuickAbstractAnimation',
-        self._addressOf(a0),
+        self._addressOf(animation),
     )
 
   @overload(bool)

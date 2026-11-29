@@ -74,7 +74,7 @@ class QQmlListModel(QAbstractListModel):
   - Qt's 'QQmlListModel::~QQmlListModel()': the destructor: Python never
     removes a C++ QQmlListModel.
   - Qt's 'void QQmlListModel::emitItemsChanged(int index, int count, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -187,6 +187,12 @@ class QQmlListModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlListModel'
+
+  #  What C++ makes a QQmlListModel of, unasked, where a QQmlListModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlListModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQmlListModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -959,10 +965,10 @@ class QQmlListModel(QAbstractListModel):
   def emitItemsChanged(*__, **_) -> Never:
     """
     Qt's 'void QQmlListModel::emitItemsChanged(int index, int count, const
-    QList<int> &roles)': takes a type Python has no way to hand over yet.
+    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlListModel.emitItemsChanged' has no cute function yet. Qt's "
         "'void QQmlListModel::emitItemsChanged(int index, int count, const "
-        "QList<int> &roles)': takes a type Python has no way to hand over "
+        "QList<int> &roles)': names 'QList<int>', which has no cute class "
         "yet.")

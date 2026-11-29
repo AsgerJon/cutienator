@@ -63,7 +63,7 @@ class CameraLens(Qt3DRender.Render.BackendNode):
   - Qt's 'bool
     Qt3DRender::Render::CameraLens::viewMatrixForCamera(EntityManager
     *manager, Qt3DCore::QNodeId cameraId, Matrix4x4 &viewMatrix, Matrix4x4
-    &projectionMatrix)': takes a type Python has no way to hand over yet.
+    &projectionMatrix)': names 'Matrix4x4', which has no cute class yet.
 
   What to expect
   --------------
@@ -441,12 +441,12 @@ class CameraLens(Qt3DRender.Render.BackendNode):
     Qt's 'bool
     Qt3DRender::Render::CameraLens::viewMatrixForCamera(EntityManager
     *manager, Qt3DCore::QNodeId cameraId, Matrix4x4 &viewMatrix, Matrix4x4
-    &projectionMatrix)': takes a type Python has no way to hand over yet.
+    &projectionMatrix)': names 'Matrix4x4', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.CameraLens.viewMatrixForCamera' has no cute "
         "function yet. Qt's 'bool "
         "Qt3DRender::Render::CameraLens::viewMatrixForCamera(EntityManager "
         "*manager, Qt3DCore::QNodeId cameraId, Matrix4x4 &viewMatrix, "
-        "Matrix4x4 &projectionMatrix)': takes a type Python has no way to "
-        "hand over yet.")
+        "Matrix4x4 &projectionMatrix)': names 'Matrix4x4', which has no "
+        "cute class yet.")

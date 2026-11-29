@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -49,7 +50,7 @@ class QPlacePrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlacePrivate that has a ritual and that Python can
-  call so far, 24 names in all: 'clone', 'isEmpty', 'categories',
+  call so far, 25 names in all: 'clone', '__eq__', 'isEmpty', 'categories',
   'setCategories', 'location', 'setLocation', 'ratings', 'setRatings',
   'supplier', 'setSupplier', 'name', 'setName', 'placeId', 'setPlaceId',
   'attribution', 'setAttribution', 'visibility', 'setVisibility', 'icon',
@@ -62,15 +63,14 @@ class QPlacePrivate(QSharedData):
 
   - Qt's 'QPlacePrivate::~QPlacePrivate()': the destructor: Python never
     removes a C++ QPlacePrivate.
-  - Qt's 'bool QPlacePrivate::operator==(const QPlacePrivate &other) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QMap<QString, QPlaceAttribute>
-    &QPlacePrivate::extendedAttributes()': gives a type Python has no way to
-    take yet.
+    &QPlacePrivate::extendedAttributes()': gives 'QMap<QString,
+    QPlaceAttribute>', which has no cute class yet.
   - Qt's 'QMap<QString, QList<QPlaceContactDetail>> QPlacePrivate::contacts()
     const': gives a type Python has no way to take yet.
   - Qt's 'QMap<QString, QList<QPlaceContactDetail>>
-    &QPlacePrivate::contacts()': gives a type Python has no way to take yet.
+    &QPlacePrivate::contacts()': gives 'QMap<QString,
+    QList<QPlaceContactDetail>>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -715,6 +715,35 @@ class QPlacePrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def __eq__(self, other: QPlacePrivate) -> bool:
+    """
+    Calls Qt's 'bool QPlacePrivate::operator==(const QPlacePrivate &other)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#operator==
+
+    Parameters
+    ----------
+
+    other : QPlacePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QPlacePrivate::operator==(const QPlacePrivate &other) const
+    return self.uglySide.call(
+        'ritual_ZNK13QPlacePrivateeqERKS_', self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -782,13 +811,13 @@ class QPlacePrivate(QSharedData):
       QPlacePrivate::contacts() const': gives a type Python has no way to
       take yet.
     - Qt's 'QMap<QString, QList<QPlaceContactDetail>>
-      &QPlacePrivate::contacts()': gives a type Python has no way to take
-      yet.
+      &QPlacePrivate::contacts()': gives 'QMap<QString,
+      QList<QPlaceContactDetail>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QPlacePrivate.contacts' has no cute function yet. Qt's "
         "'QMap<QString, QList<QPlaceContactDetail>> "
         "QPlacePrivate::contacts() const': gives a type Python has no way "
         "to take yet. Qt's 'QMap<QString, QList<QPlaceContactDetail>> "
-        "&QPlacePrivate::contacts()': gives a type Python has no way to "
-        "take yet.")
+        "&QPlacePrivate::contacts()': gives 'QMap<QString, "
+        "QList<QPlaceContactDetail>>', which has no cute class yet.")

@@ -87,6 +87,12 @@ class QAbstractDataProxyPrivate(QObjectPrivate):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
 
+  #  What C++ makes a QAbstractDataProxyPrivate of, unasked, where a
+  #  QAbstractDataProxyPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QAbstractDataProxyPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractDataProxy.DataType',)
+
   #  A C++ QAbstractDataProxyPrivate Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

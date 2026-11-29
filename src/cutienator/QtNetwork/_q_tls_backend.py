@@ -55,7 +55,7 @@ class QTlsBackend(QObject):
   -----------
 
   Every function of Qt's QTlsBackend that has a ritual and that Python can
-  call so far, 47 names in all: 'metaObject', 'tr', 'isValid',
+  call so far, 48 names in all: 'metaObject', 'tr', 'isValid',
   'tlsLibraryVersionNumber', 'tlsLibraryVersionString',
   'tlsLibraryBuildVersionNumber', 'tlsLibraryBuildVersionString',
   'ensureInitialized', 'backendName', 'createKey', 'createCertificate',
@@ -63,16 +63,17 @@ class QTlsBackend(QObject):
   'curveIdFromShortName', 'curveIdFromLongName', 'shortNameForId',
   'longNameForId', 'isTlsNamedCurve', 'dhParametersFromDer',
   'dhParametersFromPem', 'availableBackendNames', 'defaultBackendName',
-  'findBackend', 'activeOrAnyBackend', 'setupClientPskAuth',
+  'findBackend', 'activeOrAnyBackend', 'resetBackend', 'setupClientPskAuth',
   'setupServerPskAuth', 'createCiphersuite', 'defaultCiphers',
   'defaultDtlsCiphers', 'setDefaultCiphers', 'setDefaultDtlsCiphers',
   'setDefaultSupportedCiphers', 'resetDefaultEllipticCurves',
   'setDefaultCaCertificates', 'rootLoadingOnDemandAllowed',
+  'storePeerCertificate', 'storePeerCertificateChain',
   'clearPeerCertificates', 'setPeerSessionShared', 'setSessionAsn1',
   'setSessionLifetimeHint', 'setAlpnStatus', 'setNegotiatedProtocol',
-  'storePeerCertificate', 'storePeerCertificateChain', 'addTrustedRoot',
-  'setEphemeralKey', 'forceAutotestSecurityLevel'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'addTrustedRoot', 'setEphemeralKey', 'forceAutotestSecurityLevel'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,16 +109,6 @@ class QTlsBackend(QObject):
     QString &backendName)': gives a type Python has no way to take yet.
   - Qt's 'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses(const
     QString &backendName)': gives a type Python has no way to take yet.
-  - Qt's 'void QTlsBackend::resetBackend(QSslKey &key, QTlsPrivate::TlsKey
-    *keyBackend)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QTlsBackend::storePeerCertificate(QSslConfiguration
-    &configuration, const QSslCertificate &peerCert)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QTlsBackend::storePeerCertificateChain(QSslConfiguration
-    &configuration, const QList<QSslCertificate> &peerCertificateChain)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QTlsBackend::clearPeerCertificates(QSslConfiguration
-    &configuration)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -143,9 +134,8 @@ class QTlsBackend(QObject):
   - Each name of Qt's QTlsBackend that has no cute function yet,
     'X509DerReader', 'X509PemReader', 'X509Pkcs12Reader', 'X509Verifier',
     '__init__', 'backend', 'createDtlsCryptograph', 'ellipticCurvesIds',
-    'implementedClasses', 'resetBackend', 'supportedFeatures',
-    'supportedProtocols', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'implementedClasses', 'supportedFeatures', 'supportedProtocols', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,6 +266,38 @@ class QTlsBackend(QObject):
     #  QTlsBackend *QTlsBackend::activeOrAnyBackend()
     address = Rituals.call('ritual_ZN11QTlsBackend18activeOrAnyBackendEv')
     return QTlsBackend._cuteAt(address)
+
+  @staticmethod
+  @overload(QSslKey, WAIT['QTlsPrivate.TlsKey'])
+  @overload(QSslKey, NoneType)
+  def resetBackend(
+      key: QSslKey,
+      keyBackend: Optional[QTlsPrivate.TlsKey],
+  ) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::resetBackend(QSslKey &key,
+    QTlsPrivate::TlsKey *keyBackend)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#resetBackend
+
+    Parameters
+    ----------
+
+    key : QSslKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    keyBackend : Optional[QTlsPrivate.TlsKey]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QTlsBackend::resetBackend(QSslKey &key, QTlsPrivate::TlsKey
+    #      *keyBackend)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend12resetBackendER7QSslKeyPN11QTlsPrivate6TlsK'
+        'eyE',
+        CuteMixin._addressOf(key), CuteMixin._addressOf(keyBackend),
+    )
 
   @staticmethod
   @overload(QSslPreSharedKeyAuthenticator, str, int, int, int)
@@ -692,6 +714,164 @@ class QTlsBackend(QObject):
     )
 
   @staticmethod
+  @overload(QSslConfiguration, QSslCertificate)
+  def storePeerCertificate(
+      configuration: QSslConfiguration,
+      peerCert: QSslCertificate,
+  ) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::storePeerCertificate(QSslConfiguration
+    &configuration, const QSslCertificate &peerCert)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificate
+
+    Parameters
+    ----------
+
+    configuration : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    peerCert : QSslCertificate
+      Passed on as a value: Qt reads the C++ QSslCertificate, which stays
+      Python's own.
+    """
+    #  void QTlsBackend::storePeerCertificate(QSslConfiguration
+    #      &configuration, const QSslCertificate &peerCert)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend20storePeerCertificateER17QSslConfigurationR'
+        'K15QSslCertificate',
+        CuteMixin._addressOf(configuration), CuteMixin._valueOf(peerCert),
+    )
+
+  @staticmethod
+  @overload(QSslSocketPrivate, QSslCertificate)
+  @overload(NoneType, QSslCertificate)
+  def storePeerCertificate(
+      d: Optional[QSslSocketPrivate],
+      peerCert: QSslCertificate,
+  ) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::storePeerCertificate(QSslSocketPrivate *d,
+    const QSslCertificate &peerCert)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificate
+
+    Parameters
+    ----------
+
+    d : Optional[QSslSocketPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    peerCert : QSslCertificate
+      Passed on as a value: Qt reads the C++ QSslCertificate, which stays
+      Python's own.
+    """
+    #  void QTlsBackend::storePeerCertificate(QSslSocketPrivate *d, const
+    #      QSslCertificate &peerCert)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend20storePeerCertificateEP17QSslSocketPrivateR'
+        'K15QSslCertificate',
+        CuteMixin._addressOf(d), CuteMixin._valueOf(peerCert),
+    )
+
+  @staticmethod
+  @overload(QSslConfiguration, QList[QSslCertificate])
+  def storePeerCertificateChain(
+      configuration: QSslConfiguration,
+      peerCertificateChain: QList[QSslCertificate],
+  ) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::storePeerCertificateChain(QSslConfiguration
+    &configuration, const QList<QSslCertificate> &peerCertificateChain)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificateChain
+
+    Parameters
+    ----------
+
+    configuration : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    peerCertificateChain : QList[QSslCertificate]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTlsBackend::storePeerCertificateChain(QSslConfiguration
+    #      &configuration, const QList<QSslCertificate>
+    #      &peerCertificateChain)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend25storePeerCertificateChainER17QSslConfigura'
+        'tionRK5QListI15QSslCertificateE',
+        CuteMixin._addressOf(configuration),
+        CuteMixin._valueOf(peerCertificateChain),
+    )
+
+  @staticmethod
+  @overload(QSslSocketPrivate, QList[QSslCertificate])
+  @overload(NoneType, QList[QSslCertificate])
+  def storePeerCertificateChain(
+      d: Optional[QSslSocketPrivate],
+      peerChain: QList[QSslCertificate],
+  ) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::storePeerCertificateChain(QSslSocketPrivate
+    *d, const QList<QSslCertificate> &peerChain)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificateChain
+
+    Parameters
+    ----------
+
+    d : Optional[QSslSocketPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    peerChain : QList[QSslCertificate]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTlsBackend::storePeerCertificateChain(QSslSocketPrivate *d,
+    #      const QList<QSslCertificate> &peerChain)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend25storePeerCertificateChainEP17QSslSocketPri'
+        'vateRK5QListI15QSslCertificateE',
+        CuteMixin._addressOf(d), CuteMixin._valueOf(peerChain),
+    )
+
+  @staticmethod
+  @overload(QSslConfiguration)
+  def clearPeerCertificates(configuration: QSslConfiguration) -> None:
+    """
+    Calls Qt's 'void QTlsBackend::clearPeerCertificates(QSslConfiguration
+    &configuration)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsbackend.html#clearPeerCertificates
+
+    Parameters
+    ----------
+
+    configuration : QSslConfiguration
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QTlsBackend::clearPeerCertificates(QSslConfiguration
+    #      &configuration)
+    Rituals.call(
+        'ritual_ZN11QTlsBackend21clearPeerCertificatesER17QSslConfiguration',
+        CuteMixin._addressOf(configuration),
+    )
+
+  @staticmethod
   @overload(QSslSocketPrivate)
   @overload(NoneType)
   def clearPeerCertificates(d: Optional[QSslSocketPrivate]) -> None:
@@ -874,73 +1054,6 @@ class QTlsBackend(QObject):
         'ritual_ZN11QTlsBackend21setNegotiatedProtocolEP17QSslSocketPrivate'
         'RK10QByteArray',
         CuteMixin._addressOf(d), CuteMixin._valueOf(protocol),
-    )
-
-  @staticmethod
-  @overload(QSslSocketPrivate, QSslCertificate)
-  @overload(NoneType, QSslCertificate)
-  def storePeerCertificate(
-      d: Optional[QSslSocketPrivate],
-      peerCert: QSslCertificate,
-  ) -> None:
-    """
-    Calls Qt's 'void QTlsBackend::storePeerCertificate(QSslSocketPrivate *d,
-    const QSslCertificate &peerCert)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificate
-
-    Parameters
-    ----------
-
-    d : Optional[QSslSocketPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    peerCert : QSslCertificate
-      Passed on as a value: Qt reads the C++ QSslCertificate, which stays
-      Python's own.
-    """
-    #  void QTlsBackend::storePeerCertificate(QSslSocketPrivate *d, const
-    #      QSslCertificate &peerCert)
-    Rituals.call(
-        'ritual_ZN11QTlsBackend20storePeerCertificateEP17QSslSocketPrivateR'
-        'K15QSslCertificate',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(peerCert),
-    )
-
-  @staticmethod
-  @overload(QSslSocketPrivate, QList[QSslCertificate])
-  @overload(NoneType, QList[QSslCertificate])
-  def storePeerCertificateChain(
-      d: Optional[QSslSocketPrivate],
-      peerChain: QList[QSslCertificate],
-  ) -> None:
-    """
-    Calls Qt's 'void QTlsBackend::storePeerCertificateChain(QSslSocketPrivate
-    *d, const QList<QSslCertificate> &peerChain)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtlsbackend.html#storePeerCertificateChain
-
-    Parameters
-    ----------
-
-    d : Optional[QSslSocketPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    peerChain : QList[QSslCertificate]
-      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
-      own. A list or tuple of Python is made into one first, and refused when
-      an element does not fit.
-    """
-    #  void QTlsBackend::storePeerCertificateChain(QSslSocketPrivate *d,
-    #      const QList<QSslCertificate> &peerChain)
-    Rituals.call(
-        'ritual_ZN11QTlsBackend25storePeerCertificateChainEP17QSslSocketPri'
-        'vateRK5QListI15QSslCertificateE',
-        CuteMixin._addressOf(d), CuteMixin._valueOf(peerChain),
     )
 
   @staticmethod
@@ -1762,17 +1875,6 @@ class QTlsBackend(QObject):
         "'QList<QSsl::ImplementedClass> "
         "QTlsBackend::implementedClasses(const QString &backendName)': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def resetBackend(*__, **_) -> Never:
-    """
-    Qt's 'void QTlsBackend::resetBackend(QSslKey &key, QTlsPrivate::TlsKey
-    *keyBackend)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.resetBackend' has no cute function yet. Qt's 'void "
-        "QTlsBackend::resetBackend(QSslKey &key, QTlsPrivate::TlsKey "
-        "*keyBackend)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def supportedFeatures(*__, **_) -> Never:

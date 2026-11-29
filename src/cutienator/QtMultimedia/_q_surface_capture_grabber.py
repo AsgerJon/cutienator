@@ -161,6 +161,12 @@ class QSurfaceCaptureGrabber(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSurfaceCaptureGrabber'
 
+  #  What C++ makes a QSurfaceCaptureGrabber of, unasked, where a
+  #  QSurfaceCaptureGrabber is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSurfaceCaptureGrabber is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSurfaceCaptureGrabber.ThreadPolicy',)
+
   #  A C++ QSurfaceCaptureGrabber Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

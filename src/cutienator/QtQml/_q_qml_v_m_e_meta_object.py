@@ -76,7 +76,8 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   - Qt's 'QQmlVMEMetaObject::QQmlVMEMetaObject(QV4::ExecutionEngine *engine,
     QObject *obj, const QQmlPropertyCache::ConstPtr &cache, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &qmlCompilationUnit, int
-    qmlObjectId)': takes a type Python has no way to hand over yet.
+    qmlObjectId)': names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>',
+    which has no cute class yet.
   - Qt's 'QQmlVMEMetaObject::~QQmlVMEMetaObject()': the destructor: Python
     never removes a C++ QQmlVMEMetaObject.
   - Qt's 'bool QQmlVMEMetaObject::aliasTarget(int index, QObject **target,
@@ -102,8 +103,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     QQmlVMEMetaObject::compilationUnit() const': gives a type Python has no
     way to take yet.
   - Qt's 'void QQmlVMEMetaObject::setCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': takes
-    a type Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
     int _id, void **_a)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QQmlVMEMetaObject::getListProperty(int id,
@@ -784,7 +786,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     return QObject._cuteAt(address)
 
   @overload(int)
-  def method(self, a0: int) -> int:
+  def method(self, localMethodIndex: int) -> int:
     """
     Calls Qt's 'QV4::ReturnedValue QQmlVMEMetaObject::method(int a0) const'.
 
@@ -793,14 +795,16 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    localMethodIndex : int
       Passed on as it is.
     """
     #  QV4::ReturnedValue QQmlVMEMetaObject::method(int a0) const
-    return self.uglySide.call('ritual_ZNK17QQmlVMEMetaObject6methodEi', a0)
+    return self.uglySide.call(
+        'ritual_ZNK17QQmlVMEMetaObject6methodEi', localMethodIndex,
+    )
 
   @overload(int)
-  def readVarProperty(self, a0: int) -> int:
+  def readVarProperty(self, id: int) -> int:
     """
     Calls Qt's 'QV4::ReturnedValue QQmlVMEMetaObject::readVarProperty(int a0)
     const'.
@@ -811,16 +815,16 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
     """
     #  QV4::ReturnedValue QQmlVMEMetaObject::readVarProperty(int a0) const
     return self.uglySide.call(
-        'ritual_ZNK17QQmlVMEMetaObject15readVarPropertyEi', a0,
+        'ritual_ZNK17QQmlVMEMetaObject15readVarPropertyEi', id,
     )
 
   @overload(int)
-  def readPropertyAsVariant(self, a0: int) -> QVariant:
+  def readPropertyAsVariant(self, id: int) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlVMEMetaObject::readPropertyAsVariant(int a0)
     const'.
@@ -831,7 +835,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
 
     Returns
@@ -842,7 +846,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     """
     #  QVariant QQmlVMEMetaObject::readPropertyAsVariant(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK17QQmlVMEMetaObject21readPropertyAsVariantEi', a0,
+        'ritual_ZNK17QQmlVMEMetaObject21readPropertyAsVariantEi', id,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
@@ -871,7 +875,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   @overload(int)
   def getQObjectGuardForProperty(
       self,
-      a0: int,
+      index: int,
   ) -> Optional[QQmlVMEVariantQObjectPtr]:
     """
     Calls Qt's 'QQmlVMEVariantQObjectPtr
@@ -883,7 +887,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -896,7 +900,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     #  QQmlVMEVariantQObjectPtr
     #      *QQmlVMEMetaObject::getQObjectGuardForProperty(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK17QQmlVMEMetaObject26getQObjectGuardForPropertyEi', a0,
+        'ritual_ZNK17QQmlVMEMetaObject26getQObjectGuardForPropertyEi', index,
     )
     from . import QQmlVMEVariantQObjectPtr
     return QQmlVMEVariantQObjectPtr._cuteAt(address)
@@ -1049,15 +1053,17 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Qt's 'QQmlVMEMetaObject::QQmlVMEMetaObject(QV4::ExecutionEngine *engine,
     QObject *obj, const QQmlPropertyCache::ConstPtr &cache, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &qmlCompilationUnit, int
-    qmlObjectId)': takes a type Python has no way to hand over yet.
+    qmlObjectId)': names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlVMEMetaObject.__init__' has no cute function yet. Qt's "
         "'QQmlVMEMetaObject::QQmlVMEMetaObject(QV4::ExecutionEngine "
         "*engine, QObject *obj, const QQmlPropertyCache::ConstPtr &cache, "
         "const QQmlRefPointer<QV4::ExecutableCompilationUnit> "
-        "&qmlCompilationUnit, int qmlObjectId)': takes a type Python has no "
-        "way to hand over yet.")
+        "&qmlCompilationUnit, int qmlObjectId)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1303,7 +1309,7 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     )
 
   @overload(int, WAIT['QV4.Value'])
-  def writeVarProperty(self, a0: int, a1: QV4.Value) -> None:
+  def writeVarProperty(self, id: int, value: QV4.Value) -> None:
     """
     Calls Qt's 'void QQmlVMEMetaObject::writeVarProperty(int a0, const
     QV4::Value &a1)'.
@@ -1314,17 +1320,17 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
 
-    a1 : QV4.Value
+    value : QV4.Value
       Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
       own.
     """
     #  void QQmlVMEMetaObject::writeVarProperty(int a0, const QV4::Value &a1)
     self.uglySide.call(
         'ritual_ZN17QQmlVMEMetaObject16writeVarPropertyEiRKN3QV45ValueE',
-        a0, self._valueOf(a1),
+        id, self._valueOf(value),
     )
 
   @overload(int, QVariant)
@@ -1472,11 +1478,13 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   def setCompilationUnit(*__, **_) -> Never:
     """
     Qt's 'void QQmlVMEMetaObject::setCompilationUnit(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': takes
-    a type Python has no way to hand over yet.
+    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlVMEMetaObject.setCompilationUnit' has no cute function yet. "
         "Qt's 'void QQmlVMEMetaObject::setCompilationUnit(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has "
+        "no cute class yet.")

@@ -25,6 +25,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+  QTransposeProxyModelPrivate = WAIT['QTransposeProxyModelPrivate']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -48,8 +49,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
   'setSourceModel', 'rowCount', 'columnCount', 'headerData', 'setHeaderData',
   'setItemData', 'span', 'itemData', 'mapFromSource', 'mapToSource',
   'parent', 'index', 'insertRows', 'removeRows', 'moveRows', 'insertColumns',
-  'removeColumns', 'moveColumns', 'sort'. It can be made from Python, in 1
-  way; see '__init__'.
+  'removeColumns', 'moveColumns', 'sort'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +64,6 @@ class QTransposeProxyModel(QAbstractProxyModel):
     *QTransposeProxyModel::d_func()' takes.
   - Qt's 'QTransposeProxyModel::~QTransposeProxyModel()': the destructor:
     Python never removes a C++ QTransposeProxyModel.
-  - Qt's
-    'QTransposeProxyModel::QTransposeProxyModel(QTransposeProxyModelPrivate
-    &a0, QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -632,6 +630,40 @@ class QTransposeProxyModel(QAbstractProxyModel):
     self._noteCreation(QTransposeProxyModel, lambda: Rituals.call(
         'ritual_ZN20QTransposeProxyModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QTransposeProxyModelPrivate, QObject)
+  @overload(QTransposeProxyModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QTransposeProxyModelPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTransposeProxyModel::QTransposeProxyModel(QTransposeProxyModelPrivate
+    &a0, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtransposeproxymodel.html#QTransposeProxyModel
+
+    Parameters
+    ----------
+
+    dd : QTransposeProxyModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QTransposeProxyModel::QTransposeProxyModel(QTransposeProxyModelPrivate
+    #      &a0, QObject *parent)
+    self._noteCreation(QTransposeProxyModel, lambda: Rituals.call(
+        'ritual_ZN20QTransposeProxyModelC1ER27QTransposeProxyModelPrivateP7'
+        'QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

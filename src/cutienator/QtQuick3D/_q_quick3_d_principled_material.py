@@ -149,11 +149,11 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   - Qt's 'QQuick3DPrincipledMaterial::~QQuick3DPrincipledMaterial()': the
     destructor: Python never removes a C++ QQuick3DPrincipledMaterial.
   - Qt's 'const TextureChannelMapping
-    &QQuick3DPrincipledMaterial::thicknessChannel() const': gives a type
-    Python has no way to take yet.
+    &QQuick3DPrincipledMaterial::thicknessChannel() const': gives
+    'QQuick3DMaterial::TextureChannelMapping', which has no cute class yet.
   - Qt's 'void QQuick3DPrincipledMaterial::setThicknessChannel(const
-    QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': takes a
-    type Python has no way to hand over yet.
+    QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': names
+    'QQuick3DMaterial::TextureChannelMapping', which has no cute class yet.
   - Qt's 'void QQuick3DPrincipledMaterial::markDirty(DirtyType type)': names
     the enum 'QQuick3DPrincipledMaterial::DirtyType', whose class cannot be
     named here.
@@ -5108,8 +5108,8 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DPrincipledMaterial::itemChange(ItemChange a0,
@@ -5121,10 +5121,10 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -5137,7 +5137,7 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
       ritual = (
           'ritual_own_ZN26QQuick3DPrincipledMaterial10itemChangeEN14QQuick3'
           'DObject10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QQuick3DSceneManager)
   @overload(NoneType)
@@ -5185,25 +5185,27 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
   def setThicknessChannel(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DPrincipledMaterial::setThicknessChannel(const
-    QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': takes a
-    type Python has no way to hand over yet.
+    QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': names
+    'QQuick3DMaterial::TextureChannelMapping', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DPrincipledMaterial.setThicknessChannel' has no cute "
         "function yet. Qt's 'void "
         "QQuick3DPrincipledMaterial::setThicknessChannel(const "
         "QQuick3DMaterial::TextureChannelMapping &newThicknessChannel)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QQuick3DMaterial::TextureChannelMapping', which has no cute "
+        "class yet.")
 
   @staticmethod
   def thicknessChannel(*__, **_) -> Never:
     """
     Qt's 'const TextureChannelMapping
-    &QQuick3DPrincipledMaterial::thicknessChannel() const': gives a type
-    Python has no way to take yet.
+    &QQuick3DPrincipledMaterial::thicknessChannel() const': gives
+    'QQuick3DMaterial::TextureChannelMapping', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DPrincipledMaterial.thicknessChannel' has no cute function "
         "yet. Qt's 'const TextureChannelMapping "
-        "&QQuick3DPrincipledMaterial::thicknessChannel() const': gives a "
-        "type Python has no way to take yet.")
+        "&QQuick3DPrincipledMaterial::thicknessChannel() const': gives "
+        "'QQuick3DMaterial::TextureChannelMapping', which has no cute class "
+        "yet.")

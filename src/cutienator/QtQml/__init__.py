@@ -1,16 +1,15 @@
 """
-The namespace '' of Qt, a package of 'cutienator.QtQml':
-what Qt writes inside it, under the names C++ has for it.
+The 'cutienator.QtQml' package provides the cute classes of the part of
+Qt named QtQml, under the name PySide6 has for it.
 
-  from cutienator.QtQml import 
-  .QQmlTriviallyDestructibleDebuggingEnabler
+  from cutienator.QtQml import AliasToRequiredInfo, DeferredQPropertyBinding
 
-A class is brought in the first time it is asked for.
+A class is brought in the first time it is asked for, with the files it
+needs and no others. So bringing in the package costs nothing, and a
+program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  Written by dev_tooling.PackageGenerator. Changes made here are
-#  lost.
 from __future__ import annotations
 
 import importlib

@@ -77,7 +77,8 @@ class QWaylandQuickSurface(QWaylandSurface):
     Python never removes a C++ QWaylandQuickSurface.
   - Qt's
     'QWaylandQuickSurface::QWaylandQuickSurface(QWaylandQuickSurfacePrivate
-    &dptr)': takes a type Python has no way to hand over yet.
+    &dptr)': names 'QWaylandQuickSurfacePrivate', which has no cute class
+    yet.
 
   What has no ritual
   ------------------

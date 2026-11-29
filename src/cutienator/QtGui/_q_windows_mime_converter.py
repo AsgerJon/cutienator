@@ -37,11 +37,11 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWindowsMimeConverter::~QWindowsMimeConverter()': the destructor:
     Python never removes a C++ QWindowsMimeConverter.
   - Qt's 'bool QWindowsMimeConverter::canConvertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData) const': takes a type Python has no
-    way to hand over yet.
+    &formatetc, const QMimeData *mimeData) const': names 'FORMATETC', which
+    has no cute class yet.
   - Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': takes
-    a type Python has no way to hand over yet.
+    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': names
+    'FORMATETC', which has no cute class yet.
   - Qt's 'QList<FORMATETC> QWindowsMimeConverter::formatsForMime(const
     QString &mimeType, const QMimeData *mimeData) const': gives a type Python
     has no way to take yet.
@@ -52,7 +52,7 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     &mimeType, IDataObject *pDataObj, QMetaType preferredType) const': names
     'IDataObject', which has no cute class yet.
   - Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
-    &formatetc) const': takes a type Python has no way to hand over yet.
+    &formatetc) const': names 'FORMATETC', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -213,14 +213,14 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   def canConvertFromMime(*__, **_) -> Never:
     """
     Qt's 'bool QWindowsMimeConverter::canConvertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData) const': takes a type Python has no
-    way to hand over yet.
+    &formatetc, const QMimeData *mimeData) const': names 'FORMATETC', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QWindowsMimeConverter.canConvertFromMime' has no cute function "
         "yet. Qt's 'bool QWindowsMimeConverter::canConvertFromMime(const "
-        "FORMATETC &formatetc, const QMimeData *mimeData) const': takes a "
-        "type Python has no way to hand over yet.")
+        "FORMATETC &formatetc, const QMimeData *mimeData) const': names "
+        "'FORMATETC', which has no cute class yet.")
 
   @staticmethod
   def canConvertToMime(*__, **_) -> Never:
@@ -239,14 +239,14 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   def convertFromMime(*__, **_) -> Never:
     """
     Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC
-    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': takes
-    a type Python has no way to hand over yet.
+    &formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': names
+    'FORMATETC', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWindowsMimeConverter.convertFromMime' has no cute function yet. "
         "Qt's 'bool QWindowsMimeConverter::convertFromMime(const FORMATETC "
         "&formatetc, const QMimeData *mimeData, STGMEDIUM *pmedium) const': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'FORMATETC', which has no cute class yet.")
 
   @staticmethod
   def convertToMime(*__, **_) -> Never:
@@ -278,10 +278,10 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   def mimeForFormat(*__, **_) -> Never:
     """
     Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC
-    &formatetc) const': takes a type Python has no way to hand over yet.
+    &formatetc) const': names 'FORMATETC', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QWindowsMimeConverter.mimeForFormat' has no cute function yet. "
         "Qt's 'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC "
-        "&formatetc) const': takes a type Python has no way to hand over "
-        "yet.")
+        "&formatetc) const': names 'FORMATETC', which has no cute class yet."
+    )

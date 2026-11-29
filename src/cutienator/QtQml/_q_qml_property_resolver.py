@@ -12,6 +12,7 @@ QQmlPropertyResolver binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from . import QQmlPropertyData
 
@@ -40,18 +41,12 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPropertyResolver that has a ritual and that
-  Python can call so far, 1 name in all: 'property'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 2 names in all: 'property', 'signal'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QQmlPropertyData *QQmlPropertyResolver::property(const
-    QString &name, bool *notInRevision, RevisionCheck check) const': takes a
-    number to change where it is.
-  - Qt's 'const QQmlPropertyData *QQmlPropertyResolver::signal(const QString
-    &name, bool *notInRevision, RevisionCheck check) const': takes a number
-    to change where it is.
   - Qt's 'QQmlPropertyResolver::~QQmlPropertyResolver()': the destructor:
     Python removes its C++ QQmlPropertyResolver by it, and has no other use
     for it.
@@ -68,9 +63,6 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlPropertyResolver back gives a copy the ritual
     made for Python, in a new cute QQmlPropertyResolver.
-  - Each name of Qt's QQmlPropertyResolver that has no cute function yet,
-    'signal', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlPropertyResolver, each a class in here as
@@ -96,6 +88,12 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlPropertyResolver'
+
+  #  What C++ makes a QQmlPropertyResolver of, unasked, where a
+  #  QQmlPropertyResolver is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlPropertyResolver is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlPropertyCache.ConstPtr',)
 
   #  Qt's '~QQmlPropertyResolver()'. Naming it makes this a value class:
   #  Python owns every C++ QQmlPropertyResolver behind a cute one, and
@@ -142,6 +140,90 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlPropertyData
     return QQmlPropertyData._cuteAt(address)
+
+  @overload(str)
+  @overload(str, RevisionCheck)
+  def property(
+      self,
+      name: str,
+      check: RevisionCheck = RevisionCheck.CheckRevision,
+  ) -> Tuple[Optional[QQmlPropertyData], bool]:
+    """
+    Calls Qt's 'const QQmlPropertyData *QQmlPropertyResolver::property(const
+    QString &name, bool *notInRevision, RevisionCheck check) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertyresolver.html#property
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    check : RevisionCheck
+      Passed on as its number. May be left out, as in Qt: it is then
+      RevisionCheck.CheckRevision.
+
+    Returns
+    -------
+
+    Tuple[Optional[QQmlPropertyData], bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'notInRevision'.
+    """
+    #  const QQmlPropertyData *QQmlPropertyResolver::property(const QString
+    #      &name, bool *notInRevision, RevisionCheck check) const
+    notInRevision = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK20QQmlPropertyResolver8propertyERK7QStringPbNS_13Revisio'
+        'nCheckE',
+        name, ctypes.addressof(notInRevision), check.value,
+    )
+    from . import QQmlPropertyData
+    given = QQmlPropertyData._cuteAt(address)
+    return given, notInRevision.value
+
+  @overload(str)
+  @overload(str, RevisionCheck)
+  def signal(
+      self,
+      name: str,
+      check: RevisionCheck = RevisionCheck.CheckRevision,
+  ) -> Tuple[Optional[QQmlPropertyData], bool]:
+    """
+    Calls Qt's 'const QQmlPropertyData *QQmlPropertyResolver::signal(const
+    QString &name, bool *notInRevision, RevisionCheck check) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlpropertyresolver.html#signal
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    check : RevisionCheck
+      Passed on as its number. May be left out, as in Qt: it is then
+      RevisionCheck.CheckRevision.
+
+    Returns
+    -------
+
+    Tuple[Optional[QQmlPropertyData], bool]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'notInRevision'.
+    """
+    #  const QQmlPropertyData *QQmlPropertyResolver::signal(const QString
+    #      &name, bool *notInRevision, RevisionCheck check) const
+    notInRevision = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK20QQmlPropertyResolver6signalERK7QStringPbNS_13RevisionC'
+        'heckE',
+        name, ctypes.addressof(notInRevision), check.value,
+    )
+    from . import QQmlPropertyData
+    given = QQmlPropertyData._cuteAt(address)
+    return given, notInRevision.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,16 +284,3 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def signal(*__, **_) -> Never:
-    """
-    Qt's 'const QQmlPropertyData *QQmlPropertyResolver::signal(const QString
-    &name, bool *notInRevision, RevisionCheck check) const': takes a number
-    to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlPropertyResolver.signal' has no cute function yet. Qt's "
-        "'const QQmlPropertyData *QQmlPropertyResolver::signal(const "
-        "QString &name, bool *notInRevision, RevisionCheck check) const': "
-        "takes a number to change where it is.")

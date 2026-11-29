@@ -17,12 +17,21 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from . import QSvgAbstractAnimation, QSvgNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,20 +52,16 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
   -----------
 
   Every function of Qt's QSvgAnimateNode that has a ritual and that Python
-  can call so far, 10 names in all: 'setLinkId', 'linkId', 'animationType',
+  can call so far, 12 names in all: 'setLinkId', 'linkId', 'animationType',
   'isActive', 'setRunningTime', 'setRepeatCount', 'setFill', 'fill',
-  'setAdditiveType', 'additiveType'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'setAdditiveType', 'additiveType', 'drawCommand', 'shouldDrawNode'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgAnimateNode::~QSvgAnimateNode()': the destructor: Python never
     removes a C++ QSvgAnimateNode.
-  - Qt's 'void QSvgAnimateNode::drawCommand(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgAnimateNode::shouldDrawNode(QPainter *p, QSvgExtraStates
-    &states) const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -211,6 +216,39 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
     return QSvgAnimateNode.Additive(self.uglySide.call(
         'ritual_ZNK15QSvgAnimateNode12additiveTypeEv',
     ))
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgAnimateNode::shouldDrawNode(QPainter *p,
+    QSvgExtraStates &states) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatenode.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgAnimateNode::shouldDrawNode(QPainter *p, QSvgExtraStates
+    #      &states) const
+    return self.uglySide.call(
+        'ritual_ZNK15QSvgAnimateNode14shouldDrawNodeEP8QPainterR15QSvgExtra'
+        'States',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,3 +435,35 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgAnimateNode::drawCommand(QPainter *p,
+    QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvganimatenode.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgAnimateNode::drawCommand(QPainter *p, QSvgExtraStates
+    #      &states)
+    self.uglySide.call(
+        'ritual_ZN15QSvgAnimateNode11drawCommandEP8QPainterR15QSvgExtraStat'
+        'es',
+        self._addressOf(p), self._addressOf(states),
+    )

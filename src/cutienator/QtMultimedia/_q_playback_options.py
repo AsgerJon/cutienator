@@ -33,10 +33,10 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaybackOptions that has a ritual and that Python
-  can call so far, 13 names in all: 'resetNetworkTimeout', 'playbackIntent',
-  'setPlaybackIntent', 'resetPlaybackIntent', 'probeSize', 'setProbeSize',
-  'resetProbeSize', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 14 names in all: 'swap', 'resetNetworkTimeout',
+  'playbackIntent', 'setPlaybackIntent', 'resetPlaybackIntent', 'probeSize',
+  'setProbeSize', 'resetProbeSize', '__eq__', '__ne__', '__lt__', '__gt__',
+  '__le__', '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,8 +50,6 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QPlaybackOptions::~QPlaybackOptions()': the destructor: Python
     removes its C++ QPlaybackOptions by it, and has no other use for it.
-  - Qt's 'void QPlaybackOptions::swap(QPlaybackOptions &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'std::chrono::milliseconds QPlaybackOptions::networkTimeout()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds
@@ -75,8 +73,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlaybackOptions back gives a copy the ritual made
     for Python, in a new cute QPlaybackOptions.
   - Each name of Qt's QPlaybackOptions that has no cute function yet,
-    'networkTimeout', 'setNetworkTimeout', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'networkTimeout', 'setNetworkTimeout', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlaybackOptions, each a class in here as in
@@ -448,6 +446,25 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPlaybackOptions) -> None:
+    """
+    Calls Qt's 'void QPlaybackOptions::swap(QPlaybackOptions &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaybackoptions.html#swap
+
+    Parameters
+    ----------
+
+    other : QPlaybackOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlaybackOptions::swap(QPlaybackOptions &other)
+    self.uglySide.call(
+        'ritual_ZN16QPlaybackOptions4swapERS_', self._addressOf(other),
+    )
+
   def resetNetworkTimeout(self) -> None:
     """
     Calls Qt's 'void QPlaybackOptions::resetNetworkTimeout()'.
@@ -500,14 +517,3 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
         "Qt's 'void "
         "QPlaybackOptions::setNetworkTimeout(std::chrono::milliseconds "
         "timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPlaybackOptions::swap(QPlaybackOptions &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlaybackOptions.swap' has no cute function yet. Qt's 'void "
-        "QPlaybackOptions::swap(QPlaybackOptions &other)': takes a type "
-        "Python has no way to hand over yet.")

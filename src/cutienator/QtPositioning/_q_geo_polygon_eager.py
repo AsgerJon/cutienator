@@ -85,6 +85,12 @@ class QGeoPolygonEager(QGeoPolygon):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPolygonEager'
 
+  #  What C++ makes a QGeoPolygonEager of, unasked, where a QGeoPolygonEager
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGeoPolygonEager is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoPolygon', 'QGeoShape',)
+
   #  Qt's '~QGeoPolygonEager()'. Naming it makes this a value class: Python
   #  owns every C++ QGeoPolygonEager behind a cute one, and removes it by
   #  this ritual.

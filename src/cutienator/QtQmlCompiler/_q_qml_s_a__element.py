@@ -33,14 +33,14 @@ class Element(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Element that has a ritual and that Python
-  can call so far, 28 names in all: 'scopeType', 'baseType', 'baseTypeName',
+  can call so far, 29 names in all: 'scopeType', 'baseType', 'baseTypeName',
   'parentScope', 'inherits', 'isFileRootComponent', 'isNull', 'internalId',
   'accessSemantics', 'isComposite', 'hasProperty', 'hasOwnProperty',
   'property', 'isPropertyRequired', 'defaultPropertyName', 'hasMethod',
   'ownMethods', 'sourceLocation', 'idSourceLocation', 'filePath',
   'hasPropertyBindings', 'hasOwnPropertyBindings', 'ownPropertyBindings',
-  '__bool__', 'name', '__eq__', '__ne__', 'hash'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  '__bool__', 'name', '__eq__', '__ne__', 'hash', 'swap'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +59,6 @@ class Element(CuteMixin, metaclass=MetaCute):
     name for.
   - Qt's 'bool QQmlSA::Element::operatorEqualsImpl(const Element &a0, const
     Element &a1)': an operator Python has no name for.
-  - Qt's 'void QQmlSA::Element::swap(Element &other)': takes a type Python
-    has no way to hand over yet.
 
   What to expect
   --------------
@@ -75,8 +73,8 @@ class Element(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlSA::Element back gives a copy the ritual made for
     Python, in a new cute QQmlSA::Element.
   - Each name of Qt's QQmlSA::Element that has no cute function yet,
-    'propertyBindings', 'swap', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'propertyBindings', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,7 +175,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     return Element._cuteOwning(address)
 
   @overload(THIS)
-  def inherits(self, a0: Element) -> bool:
+  def inherits(self, element: Element) -> bool:
     """
     Calls Qt's 'bool QQmlSA::Element::inherits(const Element &a0) const'.
 
@@ -186,13 +184,13 @@ class Element(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Element
+    element : Element
       Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
       Python's own.
     """
     #  bool QQmlSA::Element::inherits(const Element &a0) const
     return self.uglySide.call(
-        'ritual_ZNK6QQmlSA7Element8inheritsERKS0_', self._valueOf(a0),
+        'ritual_ZNK6QQmlSA7Element8inheritsERKS0_', self._valueOf(element),
     )
 
   def isFileRootComponent(self) -> bool:
@@ -685,7 +683,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: Element) -> None:
+  def __init__(self, other: Element) -> None:
     """
     Notes what was given, for Qt's 'QQmlSA::Element::Element(const Element
     &a0)', which is called at the first use.
@@ -695,13 +693,13 @@ class Element(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Element
+    other : Element
       Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
       Python's own.
     """
     #  QQmlSA::Element::Element(const Element &a0)
     self._noteCreation(Element, lambda: Rituals.call(
-        'ritual_ZN6QQmlSA7ElementC1ERKS0_', self._valueOf(a0),
+        'ritual_ZN6QQmlSA7ElementC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,6 +722,25 @@ class Element(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: Element) -> None:
+    """
+    Calls Qt's 'void QQmlSA::Element::swap(Element &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsa-element.html#swap
+
+    Parameters
+    ----------
+
+    other : Element
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlSA::Element::swap(Element &other)
+    self.uglySide.call(
+        'ritual_ZN6QQmlSA7Element4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def propertyBindings(*__, **_) -> Never:
     """
@@ -734,14 +751,3 @@ class Element(CuteMixin, metaclass=MetaCute):
         "'QQmlSA.Element.propertyBindings' has no cute function yet. Qt's "
         "'QList<Binding> QQmlSA::Element::propertyBindings(const QString "
         "&propertyName) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlSA::Element::swap(Element &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.Element.swap' has no cute function yet. Qt's 'void "
-        "QQmlSA::Element::swap(Element &other)': takes a type Python has no "
-        "way to hand over yet.")

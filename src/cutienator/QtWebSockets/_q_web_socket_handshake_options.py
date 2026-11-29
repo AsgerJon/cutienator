@@ -17,9 +17,6 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
   """
@@ -35,7 +32,7 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebSocketHandshakeOptions that has a ritual and
-  that Python can call so far, 5 names in all: 'subprotocols',
+  that Python can call so far, 6 names in all: 'swap', 'subprotocols',
   'setSubprotocols', 'equals', '__eq__', '__ne__'. It can be made from
   Python, in 2 ways; see '__init__'.
 
@@ -54,8 +51,6 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebSocketHandshakeOptions
     &QWebSocketHandshakeOptions::operator=(const QWebSocketHandshakeOptions
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -69,9 +64,6 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebSocketHandshakeOptions back gives a copy the
     ritual made for Python, in a new cute QWebSocketHandshakeOptions.
-  - Each name of Qt's QWebSocketHandshakeOptions that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,13 +301,25 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QWebSocketHandshakeOptions) -> None:
     """
-    Qt's 'void QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsockethandshakeoptions.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebSocketHandshakeOptions
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWebSocketHandshakeOptions.swap' has no cute function yet. Qt's "
-        "'void QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN26QWebSocketHandshakeOptions4swapERS_',
+        self._addressOf(other),
+    )

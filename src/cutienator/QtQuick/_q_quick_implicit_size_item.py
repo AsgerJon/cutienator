@@ -16,15 +16,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickImplicitSizeItemPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickImplicitSizeItemPrivate = WAIT['QQuickImplicitSizeItemPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,9 +48,8 @@ class QQuickImplicitSizeItem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickImplicitSizeItem that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +60,6 @@ class QQuickImplicitSizeItem(QQuickItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickImplicitSizeItem::qt_qmlMarker_anonymous()': one of Qt's
     own inner workings.
-  - Qt's 'QQuickImplicitSizeItem::QQuickImplicitSizeItem(
-    QQuickImplicitSizeItemPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QQuickImplicitSizeItemPrivate
     *QQuickImplicitSizeItem::d_func() const': takes in Python what
     'QQuickImplicitSizeItemPrivate *QQuickImplicitSizeItem::d_func()' takes.
@@ -82,9 +83,6 @@ class QQuickImplicitSizeItem(QQuickItem):
   - Qt tells when it has removed the C++ QQuickImplicitSizeItem. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickImplicitSizeItem that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,18 +191,40 @@ class QQuickImplicitSizeItem(QQuickItem):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickImplicitSizeItemPrivate, QQuickItem)
+  @overload(QQuickImplicitSizeItemPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickImplicitSizeItemPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
     """
-    Qt's 'QQuickImplicitSizeItem::QQuickImplicitSizeItem(
-    QQuickImplicitSizeItemPrivate &dd, QQuickItem *parent)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQuickImplicitSizeItem::QQuickImplicitSizeItem(
+    QQuickImplicitSizeItemPrivate &dd, QQuickItem *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimplicitsizeitem.html#QQuickImplicitSizeItem
+
+    Parameters
+    ----------
+
+    dd : QQuickImplicitSizeItemPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QQuickImplicitSizeItem.__init__' has no cute function yet. Qt's "
-        "'QQuickImplicitSizeItem::QQuickImplicitSizeItem(QQuickImplicitSizeI"
-        "temPrivate &dd, QQuickItem *parent)': takes a type Python has no "
-        "way to hand over yet.")
+    #  QQuickImplicitSizeItem::QQuickImplicitSizeItem(
+    #      QQuickImplicitSizeItemPrivate &dd, QQuickItem *parent)
+    self._noteCreation(QQuickImplicitSizeItem, lambda: Rituals.call(
+        'ritual_ZN22QQuickImplicitSizeItemC1ER29QQuickImplicitSizeItemPriva'
+        'teP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

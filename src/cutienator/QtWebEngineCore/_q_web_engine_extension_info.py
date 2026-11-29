@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
   from . import QWebEngineExtensionInfoPrivate
@@ -46,9 +46,9 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineExtensionInfo that has a ritual and that
-  Python can call so far, 9 names in all: 'name', 'id', 'description',
-  'path', 'error', 'actionPopupUrl', 'isEnabled', 'isLoaded', 'isInstalled'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 10 names in all: 'swap', 'name', 'id',
+  'description', 'path', 'error', 'actionPopupUrl', 'isEnabled', 'isLoaded',
+  'isInstalled'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineExtensionInfo
     &QWebEngineExtensionInfo::operator=(QWebEngineExtensionInfo &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo
-    &other)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +83,6 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineExtensionInfo back gives a copy the ritual
     made for Python, in a new cute QWebEngineExtensionInfo.
-  - Each name of Qt's QWebEngineExtensionInfo that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,16 +348,26 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QWebEngineExtensionInfo) -> None:
     """
-    Qt's 'void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineextensioninfo.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebEngineExtensionInfo
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWebEngineExtensionInfo.swap' has no cute function yet. Qt's "
-        "'void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo &other)
+    self.uglySide.call(
+        'ritual_ZN23QWebEngineExtensionInfo4swapERS_',
+        self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QWebEngineExtensionInfo>': the list of

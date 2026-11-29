@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QWebSocketCorsAuthenticatorPrivate
 
@@ -36,7 +36,7 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebSocketCorsAuthenticator that has a ritual and
-  that Python can call so far, 4 names in all: 'd_func', 'origin',
+  that Python can call so far, 5 names in all: 'd_func', 'swap', 'origin',
   'setAllowed', 'allowed'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -56,8 +56,6 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebSocketCorsAuthenticator
     &QWebSocketCorsAuthenticator::operator=(QWebSocketCorsAuthenticator
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QWebSocketCorsAuthenticator
     &QWebSocketCorsAuthenticator::operator=(const QWebSocketCorsAuthenticator
     &other)': assignment: Python binds a name and has no operator for it.
@@ -74,9 +72,6 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebSocketCorsAuthenticator back gives a copy the
     ritual made for Python, in a new cute QWebSocketCorsAuthenticator.
-  - Each name of Qt's QWebSocketCorsAuthenticator that has no cute function
-    yet, 'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,14 +257,25 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
     from . import QWebSocketCorsAuthenticatorPrivate
     return QWebSocketCorsAuthenticatorPrivate._cuteAt(address)
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QWebSocketCorsAuthenticator) -> None:
     """
-    Qt's 'void QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator
-    &other)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void
+    QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketcorsauthenticator.html#swap
+
+    Parameters
+    ----------
+
+    other : QWebSocketCorsAuthenticator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QWebSocketCorsAuthenticator.swap' has no cute function yet. Qt's "
-        "'void "
-        "QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator "
-        "&other)': takes a type Python has no way to hand over yet.")
+    #  void QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator
+    #      &other)
+    self.uglySide.call(
+        'ritual_ZN27QWebSocketCorsAuthenticator4swapERS_',
+        self._addressOf(other),
+    )

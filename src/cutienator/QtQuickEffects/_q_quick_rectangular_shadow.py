@@ -154,6 +154,12 @@ class QQuickRectangularShadow(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickRectangularShadow'
 
+  #  What C++ makes a QQuickRectangularShadow of, unasked, where a
+  #  QQuickRectangularShadow is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QQuickRectangularShadow is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables

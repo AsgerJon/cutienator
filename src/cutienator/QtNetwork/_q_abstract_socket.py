@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractSocketPrivate = WAIT['QAbstractSocketPrivate']
   QAuthenticator = WAIT['QAuthenticator']
   QHostAddress = WAIT['QHostAddress']
   QNetworkProxy = WAIT['QNetworkProxy']
@@ -60,7 +61,7 @@ class QAbstractSocket(QIODevice):
   'stateChanged', 'errorOccurred', 'proxyAuthenticationRequired', 'skipData',
   'writeData', 'setSocketState', 'setSocketError', 'setLocalPort',
   'setLocalAddress', 'setPeerPort', 'setPeerAddress', 'setPeerName',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +76,6 @@ class QAbstractSocket(QIODevice):
     'char', which has no cute class yet.
   - Qt's 'qint64 QAbstractSocket::readLineData(char *data, qint64 maxlen)':
     names 'char', which has no cute class yet.
-  - Qt's 'QAbstractSocket::QAbstractSocket(SocketType socketType,
-    QAbstractSocketPrivate &dd, QObject *parent)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'const QAbstractSocketPrivate *QAbstractSocket::d_func() const':
     takes in Python what 'QAbstractSocketPrivate *QAbstractSocket::d_func()'
     takes.
@@ -980,6 +978,47 @@ class QAbstractSocket(QIODevice):
     self._noteCreation(QAbstractSocket, lambda: Rituals.call(
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeEP7QObject',
         socketType.value, self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(SocketType, QAbstractSocketPrivate)
+  @overload(SocketType, QAbstractSocketPrivate, QObject)
+  @overload(SocketType, QAbstractSocketPrivate, NoneType)
+  def __init__(
+      self,
+      socketType: SocketType,
+      dd: QAbstractSocketPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractSocket::QAbstractSocket(SocketType socketType,
+    QAbstractSocketPrivate &dd, QObject *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocket.html#QAbstractSocket
+
+    Parameters
+    ----------
+
+    socketType : SocketType
+      Passed on as its number.
+
+    dd : QAbstractSocketPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractSocket::QAbstractSocket(SocketType socketType,
+    #      QAbstractSocketPrivate &dd, QObject *parent)
+    self._noteCreation(QAbstractSocket, lambda: Rituals.call(
+        'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeER22QAbstractSocketPri'
+        'vateP7QObject',
+        socketType.value, self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 from . import QGeoMap
@@ -58,8 +58,8 @@ class QGeoMapPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoMapPrivate that has a ritual and that Python can
-  call so far, 18 names in all: 'q_func', 'setCameraCapabilities',
-  'cameraCapabilities', 'supportedMapItemTypes', 'addMapItem',
+  call so far, 19 names in all: 'q_func', 'setCameraCapabilities',
+  'cameraCapabilities', 'get', 'supportedMapItemTypes', 'addMapItem',
   'removeMapItem', 'changeViewportSize', 'changeCameraData',
   'changeActiveMapType', 'mapWidth', 'mapHeight', 'setCopyrightVisible',
   'copyrightVisible', 'maximumCenterLatitudeAtZoom',
@@ -73,8 +73,6 @@ class QGeoMapPrivate(QObjectPrivate):
     what 'QGeoMap *QGeoMapPrivate::q_func()' takes.
   - Qt's 'QGeoMapPrivate::~QGeoMapPrivate()': the destructor: Python never
     removes a C++ QGeoMapPrivate.
-  - Qt's 'const QGeoMapPrivate *QGeoMapPrivate::get(const QGeoMap &map)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -101,6 +99,36 @@ class QGeoMapPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QGeoMap)
+  def get(map: QGeoMap) -> Optional[QGeoMapPrivate]:
+    """
+    Calls Qt's 'const QGeoMapPrivate *QGeoMapPrivate::get(const QGeoMap
+    &map)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeomapprivate.html#get
+
+    Parameters
+    ----------
+
+    map : QGeoMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QGeoMapPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QGeoMapPrivate *QGeoMapPrivate::get(const QGeoMap &map)
+    address = Rituals.call(
+        'ritual_ZN14QGeoMapPrivate3getERK7QGeoMap',
+        CuteMixin._addressOf(map),
+    )
+    return QGeoMapPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

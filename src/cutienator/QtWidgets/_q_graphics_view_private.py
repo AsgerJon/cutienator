@@ -12,6 +12,7 @@ QGraphicsViewPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,10 +20,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QAbstractScrollAreaPrivate, QGraphicsView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QPoint, QPointF, QRect, QRectF
   from ..QtGui import QCursor, QDropEvent, QMouseEvent, QRegion, QTouchEvent
@@ -42,6 +44,7 @@ else:
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
+  QRegion = WAIT['QRegion']
   QStyleOptionGraphicsItem = WAIT['QStyleOptionGraphicsItem']
   QTouchEvent = WAIT['QTouchEvent']
   QTransform = WAIT['QTransform']
@@ -65,7 +68,7 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QGraphicsViewPrivate that has a ritual and that
-  Python can call so far, 35 names in all: 'q_func',
+  Python can call so far, 36 names in all: 'q_func',
   'recalculateContentSize', 'centerView', 'updateLastCenterPoint',
   'horizontalScroll', 'verticalScroll', 'mapRectToScene', 'mapRectFromScene',
   'updateScroll', 'canStartScrollingAt', 'replayLastMouseEvent',
@@ -75,9 +78,9 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
   'storeDragDropEvent', 'populateSceneDragDropEvent', 'mapToViewTransform',
   'mapToViewRect', 'mapToViewRegion', 'processPendingUpdates', 'updateAll',
   'dispatchPendingUpdateRequests', 'setUpdateClip', 'updateRectF',
-  'updateRect', 'updateRegion', 'mapToScene', 'translateTouchEvent',
-  'updateInputMethodSensitivity'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'updateRect', 'updateRegion', 'findItems', 'mapToScene',
+  'translateTouchEvent', 'updateInputMethodSensitivity'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,9 +89,6 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     in Python what 'QGraphicsView *QGraphicsViewPrivate::q_func()' takes.
   - Qt's 'QGraphicsViewPrivate::~QGraphicsViewPrivate()': the destructor:
     Python never removes a C++ QGraphicsViewPrivate.
-  - Qt's 'QList<QGraphicsItem *> QGraphicsViewPrivate::findItems(const
-    QRegion &exposedRegion, bool *allItems, const QTransform &viewTransform)
-    const': takes a number to change where it is.
 
   What to expect
   --------------
@@ -101,9 +101,6 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsViewPrivate.
-  - Each name of Qt's QGraphicsViewPrivate that has no cute function yet,
-    'findItems', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,6 +433,52 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     from ..QtGui import QRegion
     return QRegion._cuteOwning(address)
 
+  @overload(QRegion, QTransform)
+  def findItems(
+      self,
+      exposedRegion: QRegion,
+      viewTransform: QTransform,
+  ) -> Tuple[QList[QGraphicsItem], bool]:
+    """
+    Calls Qt's 'QList<QGraphicsItem *> QGraphicsViewPrivate::findItems(const
+    QRegion &exposedRegion, bool *allItems, const QTransform &viewTransform)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsviewprivate.html#findItems
+
+    Parameters
+    ----------
+
+    exposedRegion : QRegion
+      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
+      own.
+
+    viewTransform : QTransform
+      Passed on as a value: Qt reads the C++ QTransform, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[QList[QGraphicsItem], bool]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'allItems'.
+    """
+    #  QList<QGraphicsItem *> QGraphicsViewPrivate::findItems(const QRegion
+    #      &exposedRegion, bool *allItems, const QTransform &viewTransform)
+    #      const
+    allItems = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK20QGraphicsViewPrivate9findItemsERK7QRegionPbRK10QTransf'
+        'orm',
+        self._valueOf(exposedRegion), ctypes.addressof(allItems),
+        self._valueOf(viewTransform),
+    )
+    from . import QGraphicsItem
+    given = QList[QGraphicsItem]._cuteOwning(address)
+    return given, allItems.value
+
   @overload(QPointF)
   def mapToScene(self, point: QPointF) -> QPointF:
     """
@@ -502,7 +545,7 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
 
   @overload(QGraphicsItem)
   @overload(NoneType)
-  def setUpdateClip(self, a0: Optional[QGraphicsItem]) -> None:
+  def setUpdateClip(self, item: Optional[QGraphicsItem]) -> None:
     """
     Calls Qt's 'void QGraphicsViewPrivate::setUpdateClip(QGraphicsItem *a0)'.
 
@@ -512,14 +555,14 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QGraphicsItem]
+    item : Optional[QGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QGraphicsViewPrivate::setUpdateClip(QGraphicsItem *a0)
     self.uglySide.call(
         'ritual_ZN20QGraphicsViewPrivate13setUpdateClipEP13QGraphicsItem',
-        self._addressOf(a0, 'QGraphicsItem'),
+        self._addressOf(item, 'QGraphicsItem'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1009,16 +1052,3 @@ class QGraphicsViewPrivate(QAbstractScrollAreaPrivate):
     self.uglySide.call(
         'ritual_ZN20QGraphicsViewPrivate28updateInputMethodSensitivityEv',
     )
-
-  @staticmethod
-  def findItems(*__, **_) -> Never:
-    """
-    Qt's 'QList<QGraphicsItem *> QGraphicsViewPrivate::findItems(const
-    QRegion &exposedRegion, bool *allItems, const QTransform &viewTransform)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsViewPrivate.findItems' has no cute function yet. Qt's "
-        "'QList<QGraphicsItem *> QGraphicsViewPrivate::findItems(const "
-        "QRegion &exposedRegion, bool *allItems, const QTransform "
-        "&viewTransform) const': takes a number to change where it is.")

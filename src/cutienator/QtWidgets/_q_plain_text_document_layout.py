@@ -155,6 +155,12 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlainTextDocumentLayout'
 
+  #  What C++ makes a QPlainTextDocumentLayout of, unasked, where a
+  #  QPlainTextDocumentLayout is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QPlainTextDocumentLayout is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTextDocument',)
+
   #  A C++ QPlainTextDocumentLayout Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -195,7 +201,7 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     return QMetaObject._cuteAt(address)
 
   @overload(QPointF, Qt.HitTestAccuracy)
-  def hitTest(self, a0: QPointF, a1: Qt.HitTestAccuracy) -> int:
+  def hitTest(self, a0: QPointF, HitTestAccuracy: Qt.HitTestAccuracy) -> int:
     """
     Calls Qt's 'int QPlainTextDocumentLayout::hitTest(const QPointF &a0,
     Qt::HitTestAccuracy a1) const'.
@@ -210,7 +216,7 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    a1 : Qt.HitTestAccuracy
+    HitTestAccuracy : Qt.HitTestAccuracy
       Passed on as its number.
     """
     #  int QPlainTextDocumentLayout::hitTest(const QPointF &a0,
@@ -222,7 +228,9 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
       ritual = (
           'ritual_own_ZNK24QPlainTextDocumentLayout7hitTestERK7QPointFN2Qt1'
           '5HitTestAccuracyE')
-    return self.uglySide.call(ritual, self._valueOf(a0, 'QPointF'), a1.value)
+    return self.uglySide.call(
+        ritual, self._valueOf(a0, 'QPointF'), HitTestAccuracy.value,
+    )
 
   def pageCount(self) -> int:
     """
@@ -524,7 +532,12 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     )
 
   @overload(int, int, int)
-  def documentChanged(self, from_: int, a1: int, charsAdded: int) -> None:
+  def documentChanged(
+      self,
+      from_: int,
+      charsRemoved: int,
+      charsAdded: int,
+  ) -> None:
     """
     Calls Qt's 'void QPlainTextDocumentLayout::documentChanged(int from, int
     a1, int charsAdded)'.
@@ -538,7 +551,7 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     from_ : int
       Passed on as it is.
 
-    a1 : int
+    charsRemoved : int
       Passed on as it is.
 
     charsAdded : int
@@ -549,7 +562,7 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     ritual = 'ritual_ZN24QPlainTextDocumentLayout15documentChangedEiii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN24QPlainTextDocumentLayout15documentChangedEiii'
-    self.uglySide.call(ritual, from_, a1, charsAdded)
+    self.uglySide.call(ritual, from_, charsRemoved, charsAdded)
 
   @overload(QTextBlock)
   def layoutBlock(self, block: QTextBlock) -> None:

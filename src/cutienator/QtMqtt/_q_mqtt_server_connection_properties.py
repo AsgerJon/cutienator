@@ -367,7 +367,7 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QMqttServerConnectionProperties) -> None:
+  def __init__(self, rhs: QMqttServerConnectionProperties) -> None:
     """
     Notes what was given, for Qt's
     'QMqttServerConnectionProperties::QMqttServerConnectionProperties(const
@@ -379,7 +379,7 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
     Parameters
     ----------
 
-    a0 : QMqttServerConnectionProperties
+    rhs : QMqttServerConnectionProperties
       Passed on as a value: Qt reads the C++ QMqttServerConnectionProperties,
       which stays Python's own.
     """
@@ -387,7 +387,7 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
     #      QMqttServerConnectionProperties &a0)
     self._noteCreation(QMqttServerConnectionProperties, lambda: Rituals.call(
         'ritual_ZN31QMqttServerConnectionPropertiesC1ERKS_',
-        self._valueOf(a0),
+        self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

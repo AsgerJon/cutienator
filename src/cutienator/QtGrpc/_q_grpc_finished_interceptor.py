@@ -9,10 +9,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QGrpcInterceptionContext, QGrpcStatus
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
+  QGrpcStatus = WAIT['QGrpcStatus']
 
 
 class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
@@ -23,7 +31,8 @@ class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcFinishedInterceptor yet. None can be made from
+  Every function of Qt's QGrpcFinishedInterceptor that has a ritual and that
+  Python can call so far, 1 name in all: 'onFinished'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -31,9 +40,6 @@ class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QGrpcFinishedInterceptor::~QGrpcFinishedInterceptor()': the
     destructor: Python never removes a C++ QGrpcFinishedInterceptor.
-  - Qt's 'void QGrpcFinishedInterceptor::onFinished(QGrpcInterceptionContext
-    &context, QGrpcStatus &status)': takes a type Python has no way to hand
-    over yet.
 
   What to expect
   --------------
@@ -46,9 +52,6 @@ class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcFinishedInterceptor.
-  - Each name of Qt's QGrpcFinishedInterceptor that has no cute function yet,
-    'onFinished', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,16 +126,35 @@ class QGrpcFinishedInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onFinished(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext, QGrpcStatus)
+  def onFinished(
+      self,
+      context: QGrpcInterceptionContext,
+      status: QGrpcStatus,
+  ) -> None:
     """
-    Qt's 'void QGrpcFinishedInterceptor::onFinished(QGrpcInterceptionContext
-    &context, QGrpcStatus &status)': takes a type Python has no way to hand
-    over yet.
+    Calls Qt's 'void
+    QGrpcFinishedInterceptor::onFinished(QGrpcInterceptionContext &context,
+    QGrpcStatus &status)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcfinishedinterceptor.html#onFinished
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    status : QGrpcStatus
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QGrpcFinishedInterceptor.onFinished' has no cute function yet. "
-        "Qt's 'void "
-        "QGrpcFinishedInterceptor::onFinished(QGrpcInterceptionContext "
-        "&context, QGrpcStatus &status)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QGrpcFinishedInterceptor::onFinished(QGrpcInterceptionContext
+    #      &context, QGrpcStatus &status)
+    self.uglySide.call(
+        'ritual_ZN24QGrpcFinishedInterceptor10onFinishedER24QGrpcIntercepti'
+        'onContextR11QGrpcStatus',
+        self._addressOf(context), self._addressOf(status),
+    )

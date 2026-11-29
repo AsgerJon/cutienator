@@ -44,8 +44,8 @@ class QSignalBlocker(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSignalBlocker::QSignalBlocker(QObject &o)': takes a type Python
-    has no way to hand over yet.
+  - Qt's 'QSignalBlocker::QSignalBlocker(QObject &o)': takes in Python what
+    'QSignalBlocker::QSignalBlocker(QObject *o)' takes.
   - Qt's 'QSignalBlocker::~QSignalBlocker()': the destructor: Python never
     removes a C++ QSignalBlocker.
   - Qt's 'QSignalBlocker::QSignalBlocker(QSignalBlocker &&other)': takes a

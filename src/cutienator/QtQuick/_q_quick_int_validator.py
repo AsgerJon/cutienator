@@ -131,6 +131,12 @@ class QQuickIntValidator(QIntValidator):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickIntValidator'
 
+  #  What C++ makes a QQuickIntValidator of, unasked, where a
+  #  QQuickIntValidator is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickIntValidator is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickIntValidator Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.

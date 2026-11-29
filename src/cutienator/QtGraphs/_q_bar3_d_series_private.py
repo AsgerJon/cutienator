@@ -74,7 +74,7 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   - Qt's 'QBar3DSeriesPrivate::~QBar3DSeriesPrivate()': the destructor:
     Python never removes a C++ QBar3DSeriesPrivate.
   - Qt's 'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
 
   What to expect
   --------------
@@ -619,9 +619,10 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   def setDataArray(*__, **_) -> Never:
     """
     Qt's 'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
-    &newDataArray)': takes a type Python has no way to hand over yet.
+    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QBar3DSeriesPrivate.setDataArray' has no cute function yet. Qt's "
         "'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray "
-        "&newDataArray)': takes a type Python has no way to hand over yet.")
+        "&newDataArray)': names 'QBarDataArray', which has no cute class "
+        "yet.")

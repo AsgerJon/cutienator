@@ -81,8 +81,8 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     const': gives a type Python has no way to take yet.
   - Qt's 'void
     Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThresholds(
-    const QList<qreal> &thresholds)': takes a type Python has no way to hand
-    over yet.
+    const QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute
+    class yet.
   - Qt's 'const Quick3DLevelOfDetailLoaderPrivate
     *Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::d_func() const':
     takes in Python what 'Quick3DLevelOfDetailLoaderPrivate
@@ -764,15 +764,15 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     """
     Qt's 'void
     Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThresholds(
-    const QList<qreal> &thresholds)': takes a type Python has no way to hand
-    over yet.
+    const QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoader.setThresholds' "
         "has no cute function yet. Qt's 'void "
         "Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThreshold"
-        "s(const QList<qreal> &thresholds)': takes a type Python has no way "
-        "to hand over yet.")
+        "s(const QList<qreal> &thresholds)': names 'QList<qreal>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def thresholds(*__, **_) -> Never:

@@ -82,6 +82,12 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiColorAttachment'
 
+  #  What C++ makes a QRhiColorAttachment of, unasked, where a
+  #  QRhiColorAttachment is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QRhiColorAttachment is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiTexture', 'QRhiRenderBuffer',)
+
   #  Qt's '~QRhiColorAttachment()'. Naming it makes this a value class:
   #  Python owns every C++ QRhiColorAttachment behind a cute one, and removes
   #  it by this ritual.

@@ -47,7 +47,7 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkRequestFactory that has a ritual and that
-  Python can call so far, 27 names in all: 'baseUrl', 'setBaseUrl',
+  Python can call so far, 28 names in all: 'swap', 'baseUrl', 'setBaseUrl',
   'sslConfiguration', 'setSslConfiguration', 'createRequest',
   'setCommonHeaders', 'commonHeaders', 'clearCommonHeaders', 'bearerToken',
   'setBearerToken', 'clearBearerToken', 'userName', 'setUserName',
@@ -72,8 +72,6 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkRequestFactory
     &QNetworkRequestFactory::operator=(QNetworkRequestFactory &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QNetworkRequestFactory::swap(QNetworkRequestFactory &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void
     QNetworkRequestFactory::setTransferTimeout(std::chrono::milliseconds
     timeout)': takes a type Python has no way to hand over yet.
@@ -93,8 +91,8 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   - A function giving a QNetworkRequestFactory back gives a copy the ritual
     made for Python, in a new cute QNetworkRequestFactory.
   - Each name of Qt's QNetworkRequestFactory that has no cute function yet,
-    'setTransferTimeout', 'swap', 'transferTimeout', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'setTransferTimeout', 'transferTimeout', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -819,6 +817,26 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QNetworkRequestFactory) -> None:
+    """
+    Calls Qt's 'void QNetworkRequestFactory::swap(QNetworkRequestFactory
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkrequestfactory.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkRequestFactory
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkRequestFactory::swap(QNetworkRequestFactory &other)
+    self.uglySide.call(
+        'ritual_ZN22QNetworkRequestFactory4swapERS_', self._addressOf(other),
+    )
+
   def clearCommonHeaders(self) -> None:
     """
     Calls Qt's 'void QNetworkRequestFactory::clearCommonHeaders()'.
@@ -923,17 +941,6 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'void "
         "QNetworkRequestFactory::setTransferTimeout(std::chrono::millisecond"
         "s timeout)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkRequestFactory::swap(QNetworkRequestFactory &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkRequestFactory.swap' has no cute function yet. Qt's 'void "
-        "QNetworkRequestFactory::swap(QNetworkRequestFactory &other)': "
-        "takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def transferTimeout(*__, **_) -> Never:

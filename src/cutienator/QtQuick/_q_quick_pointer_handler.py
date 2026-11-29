@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
@@ -23,7 +24,7 @@ from ..QtGui import QPointingDevice
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QPointF
   from ..QtGui import QEventPoint, QPointerEvent
@@ -37,6 +38,7 @@ else:
   QPointF = WAIT['QPointF']
   QPointerEvent = WAIT['QPointerEvent']
   QQuickItem = WAIT['QQuickItem']
+  QQuickPointerHandlerPrivate = WAIT['QQuickPointerHandlerPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,7 +59,7 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickPointerHandler that has a ritual and that
-  Python can call so far, 48 names in all: 'metaObject', 'tr', 'enabled',
+  Python can call so far, 50 names in all: 'metaObject', 'tr', 'enabled',
   'setEnabled', 'active', 'target', 'setTarget', 'parentItem',
   'setParentItem', 'handlePointerEvent', 'grabPermissions',
   'setGrabPermissions', 'margin', 'setMargin', 'dragThreshold',
@@ -68,9 +70,10 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
   'parentChanged', 'classBegin', 'componentComplete', 'event',
   'currentEvent', 'wantsPointerEvent', 'wantsEventPoint',
   'handlePointerEventImpl', 'setActive', 'onTargetChanged',
-  'onActiveChanged', 'canGrab', 'approveGrabTransition', 'setPassiveGrab',
-  'setExclusiveGrab', 'eventPos', 'parentContains', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'onActiveChanged', 'onGrabChanged', 'canGrab', 'approveGrabTransition',
+  'setPassiveGrab', 'setExclusiveGrab', 'cancelAllGrabs', 'eventPos',
+  'parentContains', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,16 +86,6 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     own inner workings.
   - Qt's 'QQuickPointerHandler::~QQuickPointerHandler()': the destructor:
     Python never removes a C++ QQuickPointerHandler.
-  - Qt's
-    'QQuickPointerHandler::QQuickPointerHandler(QQuickPointerHandlerPrivate
-    &dd, QQuickItem *parent)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QQuickPointerHandler::cancelAllGrabs(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickPointerHandlerPrivate *QQuickPointerHandler::d_func()
     const': takes in Python what 'QQuickPointerHandlerPrivate
     *QQuickPointerHandler::d_func()' takes.
@@ -116,9 +109,6 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuickPointerHandler. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickPointerHandler that has no cute function yet,
-    'cancelAllGrabs', 'onGrabChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickPointerHandler, each a class in here as
@@ -817,6 +807,40 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
         self._addressOf(parent),
     ))
 
+  @overload(QQuickPointerHandlerPrivate, QQuickItem)
+  @overload(QQuickPointerHandlerPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickPointerHandlerPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPointerHandler::QQuickPointerHandler(QQuickPointerHandlerPrivate
+    &dd, QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointerhandler.html#QQuickPointerHandler
+
+    Parameters
+    ----------
+
+    dd : QQuickPointerHandlerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickPointerHandler::QQuickPointerHandler(QQuickPointerHandlerPrivate
+    #      &dd, QQuickItem *parent)
+    self._noteCreation(QQuickPointerHandler, lambda: Rituals.call(
+        'ritual_ZN20QQuickPointerHandlerC1ER27QQuickPointerHandlerPrivateP1'
+        '0QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1049,7 +1073,7 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QQuickPointerHandler::event(QEvent *a0)'.
 
@@ -1058,7 +1082,7 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1066,7 +1090,7 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     ritual = 'ritual_ZN20QQuickPointerHandler5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QQuickPointerHandler5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   def currentEvent(self) -> Optional[QPointerEvent]:
     """
@@ -1220,6 +1244,55 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
       ritual = 'ritual_own_ZN20QQuickPointerHandler15onActiveChangedEv'
     self.uglySide.call(ritual)
 
+  @overload(THIS, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint)
+  @overload(THIS, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  @overload(
+      NoneType, QPointingDevice.GrabTransition, QPointerEvent, QEventPoint,
+  )
+  @overload(NoneType, QPointingDevice.GrabTransition, NoneType, QEventPoint)
+  def onGrabChanged(
+      self,
+      grabber: Optional[QQuickPointerHandler],
+      transition: QPointingDevice.GrabTransition,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
+    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointerhandler.html#onGrabChanged
+
+    Parameters
+    ----------
+
+    grabber : Optional[QQuickPointerHandler]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    transition : QPointingDevice.GrabTransition
+      Passed on as its number.
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
+    #      *grabber, QPointingDevice::GrabTransition transition,
+    #      QPointerEvent *event, QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevi'
+        'ce14GrabTransitionEP13QPointerEventR11QEventPoint',
+        self._addressOf(grabber), transition.value, self._addressOf(event),
+        self._addressOf(point),
+    )
+
   @overload(QPointerEvent, QEventPoint)
   @overload(NoneType, QEventPoint)
   def canGrab(
@@ -1305,6 +1378,39 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
         self._addressOf(proposedGrabber, 'QObject'),
     )
 
+  @overload(QPointerEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def cancelAllGrabs(
+      self,
+      event: Optional[QPointerEvent],
+      point: QEventPoint,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickPointerHandler::cancelAllGrabs(QPointerEvent
+    *event, QEventPoint &point)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointerhandler.html#cancelAllGrabs
+
+    Parameters
+    ----------
+
+    event : Optional[QPointerEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    point : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickPointerHandler::cancelAllGrabs(QPointerEvent *event,
+    #      QEventPoint &point)
+    self.uglySide.call(
+        'ritual_ZN20QQuickPointerHandler14cancelAllGrabsEP13QPointerEventR1'
+        '1QEventPoint',
+        self._addressOf(event), self._addressOf(point),
+    )
+
   def d_func(self) -> Optional[QQuickPointerHandlerPrivate]:
     """
     Calls Qt's 'QQuickPointerHandlerPrivate *QQuickPointerHandler::d_func()'.
@@ -1322,31 +1428,3 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZN20QQuickPointerHandler6d_funcEv')
     from . import QQuickPointerHandlerPrivate
     return QQuickPointerHandlerPrivate._cuteAt(address)
-
-  @staticmethod
-  def cancelAllGrabs(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPointerHandler::cancelAllGrabs(QPointerEvent *event,
-    QEventPoint &point)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPointerHandler.cancelAllGrabs' has no cute function yet. "
-        "Qt's 'void QQuickPointerHandler::cancelAllGrabs(QPointerEvent "
-        "*event, QEventPoint &point)': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def onGrabChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickPointerHandler::onGrabChanged(QQuickPointerHandler
-    *grabber, QPointingDevice::GrabTransition transition, QPointerEvent
-    *event, QEventPoint &point)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPointerHandler.onGrabChanged' has no cute function yet. "
-        "Qt's 'void "
-        "QQuickPointerHandler::onGrabChanged(QQuickPointerHandler *grabber, "
-        "QPointingDevice::GrabTransition transition, QPointerEvent *event, "
-        "QEventPoint &point)': takes a type Python has no way to hand over "
-        "yet.")

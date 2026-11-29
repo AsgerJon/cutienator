@@ -7,6 +7,7 @@ QLayout binding of the Qt C++
 #  QtWidgets/qlayout.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -19,7 +20,7 @@ from ..QtCore import Qt, QObject
 from . import QLayoutItem, QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QChildEvent, QEvent, QMargins, QMetaObject, QRect
   from ..QtCore import QSize
@@ -30,6 +31,7 @@ else:
   #  see 'WAIT'.
   QChildEvent = WAIT['QChildEvent']
   QEvent = WAIT['QEvent']
+  QLayoutPrivate = WAIT['QLayoutPrivate']
   QMargins = WAIT['QMargins']
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
@@ -54,22 +56,22 @@ class QLayout(QObject, QLayoutItem):
   -----------
 
   Every function of Qt's QLayout that has a ritual and that Python can call
-  so far, 55 names in all: 'metaObject', 'tr', 'd_func', 'spacing',
+  so far, 56 names in all: 'metaObject', 'tr', 'd_func', 'spacing',
   'setSpacing', 'setContentsMargins', 'unsetContentsMargins',
-  'contentsMargins', 'contentsRect', 'setAlignment', 'setSizeConstraint',
-  'sizeConstraint', 'setSizeConstraints', 'setHorizontalSizeConstraint',
-  'horizontalSizeConstraint', 'setVerticalSizeConstraint',
-  'verticalSizeConstraint', 'setMenuBar', 'menuBar', 'parentWidget',
-  'invalidate', 'geometry', 'activate', 'update', 'addWidget', 'addItem',
-  'removeWidget', 'removeItem', 'expandingDirections', 'minimumSize',
-  'maximumSize', 'setGeometry', 'itemAt', 'takeAt', 'indexOf', 'count',
-  'isEmpty', 'controlTypes', 'replaceWidget', 'totalMinimumHeightForWidth',
-  'totalHeightForWidth', 'totalMinimumSize', 'totalMaximumSize',
-  'totalSizeHint', 'layout', 'setEnabled', 'isEnabled',
-  'closestAcceptableSize', 'widgetEvent', 'childEvent', 'addChildLayout',
-  'addChildWidget', 'adoptLayout', 'alignmentRect',
-  'activateRecursiveHelper'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'getContentsMargins', 'contentsMargins', 'contentsRect', 'setAlignment',
+  'setSizeConstraint', 'sizeConstraint', 'setSizeConstraints',
+  'setHorizontalSizeConstraint', 'horizontalSizeConstraint',
+  'setVerticalSizeConstraint', 'verticalSizeConstraint', 'setMenuBar',
+  'menuBar', 'parentWidget', 'invalidate', 'geometry', 'activate', 'update',
+  'addWidget', 'addItem', 'removeWidget', 'removeItem',
+  'expandingDirections', 'minimumSize', 'maximumSize', 'setGeometry',
+  'itemAt', 'takeAt', 'indexOf', 'count', 'isEmpty', 'controlTypes',
+  'replaceWidget', 'totalMinimumHeightForWidth', 'totalHeightForWidth',
+  'totalMinimumSize', 'totalMaximumSize', 'totalSizeHint', 'layout',
+  'setEnabled', 'isEnabled', 'closestAcceptableSize', 'widgetEvent',
+  'childEvent', 'addChildLayout', 'addChildWidget', 'adoptLayout',
+  'alignmentRect', 'activateRecursiveHelper'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,10 +84,6 @@ class QLayout(QObject, QLayoutItem):
     what 'QLayoutPrivate *QLayout::d_func()' takes.
   - Qt's 'QLayout::~QLayout()': the destructor: Python never removes a C++
     QLayout.
-  - Qt's 'void QLayout::getContentsMargins(int *left, int *top, int *right,
-    int *bottom) const': takes a number to change where it is.
-  - Qt's 'QLayout::QLayout(QLayoutPrivate &d, QLayout *a1, QWidget *a2)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -105,9 +103,6 @@ class QLayout(QObject, QLayoutItem):
   - Qt tells when it has removed the C++ QLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QLayout that has no cute function yet,
-    'getContentsMargins', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QLayout, each a class in here as in C++, and
@@ -766,7 +761,7 @@ class QLayout(QObject, QLayoutItem):
     return self.uglySide.call('ritual_ZNK7QLayout9isEnabledEv')
 
   @overload(QRect)
-  def alignmentRect(self, a0: QRect) -> QRect:
+  def alignmentRect(self, r: QRect) -> QRect:
     """
     Calls Qt's 'QRect QLayout::alignmentRect(const QRect &a0) const'.
 
@@ -775,7 +770,7 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
 
     Returns
@@ -786,7 +781,7 @@ class QLayout(QObject, QLayoutItem):
     """
     #  QRect QLayout::alignmentRect(const QRect &a0) const
     address = self.uglySide.call(
-        'ritual_ZNK7QLayout13alignmentRectERK5QRect', self._valueOf(a0),
+        'ritual_ZNK7QLayout13alignmentRectERK5QRect', self._valueOf(r),
     )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
@@ -796,7 +791,7 @@ class QLayout(QObject, QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setSpacing(self, a0: int) -> None:
+  def setSpacing(self, spacing: int) -> None:
     """
     Calls Qt's 'void QLayout::setSpacing(int a0)'.
 
@@ -805,14 +800,14 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : int
+    spacing : int
       Passed on as it is.
     """
     #  void QLayout::setSpacing(int a0)
     ritual = 'ritual_ZN7QLayout10setSpacingEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QLayout10setSpacingEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, spacing)
 
   @overload(int, int, int, int)
   def setContentsMargins(
@@ -1039,7 +1034,7 @@ class QLayout(QObject, QLayoutItem):
     )
 
   @overload(QRect)
-  def setGeometry(self, a0: QRect) -> None:
+  def setGeometry(self, r: QRect) -> None:
     """
     Calls Qt's 'void QLayout::setGeometry(const QRect &a0)'.
 
@@ -1048,17 +1043,17 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : QRect
+    r : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
     """
     #  void QLayout::setGeometry(const QRect &a0)
     ritual = 'ritual_ZN7QLayout11setGeometryERK5QRect'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QLayout11setGeometryERK5QRect'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(r))
 
   @overload(bool)
-  def setEnabled(self, a0: bool) -> None:
+  def setEnabled(self, enable: bool) -> None:
     """
     Calls Qt's 'void QLayout::setEnabled(bool a0)'.
 
@@ -1067,11 +1062,11 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QLayout::setEnabled(bool a0)
-    self.uglySide.call('ritual_ZN7QLayout10setEnabledEb', a0)
+    self.uglySide.call('ritual_ZN7QLayout10setEnabledEb', enable)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1105,6 +1100,43 @@ class QLayout(QObject, QLayoutItem):
     #  QLayout::QLayout(QWidget *parent)
     self._noteCreation(QLayout, lambda: Rituals.call(
         'ritual_ZN7QLayoutC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QLayoutPrivate, THIS, QWidget)
+  @overload(QLayoutPrivate, THIS, NoneType)
+  @overload(QLayoutPrivate, NoneType, QWidget)
+  @overload(QLayoutPrivate, NoneType, NoneType)
+  def __init__(
+      self,
+      d: QLayoutPrivate,
+      lay: Optional[QLayout],
+      w: Optional[QWidget],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QLayout::QLayout(QLayoutPrivate &d,
+    QLayout *a1, QWidget *a2)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlayout.html#QLayout
+
+    Parameters
+    ----------
+
+    d : QLayoutPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    lay : Optional[QLayout]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QLayout::QLayout(QLayoutPrivate &d, QLayout *a1, QWidget *a2)
+    self._noteCreation(QLayout, lambda: Rituals.call(
+        'ritual_ZN7QLayoutC1ER14QLayoutPrivatePS_P7QWidget',
+        self._addressOf(d), self._addressOf(lay), self._addressOf(w),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1153,6 +1185,32 @@ class QLayout(QObject, QLayoutItem):
     """
     #  void QLayout::unsetContentsMargins()
     self.uglySide.call('ritual_ZN7QLayout20unsetContentsMarginsEv')
+
+  def getContentsMargins(self) -> Tuple[int, int, int, int]:
+    """
+    Calls Qt's 'void QLayout::getContentsMargins(int *left, int *top, int
+    *right, int *bottom) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlayout.html#getContentsMargins
+
+    Returns
+    -------
+
+    Tuple[int, int, int, int]
+      What Qt left in 'left', 'top', 'right' and 'bottom', in that order.
+    """
+    #  void QLayout::getContentsMargins(int *left, int *top, int *right, int
+    #      *bottom) const
+    left = ctypes.c_int()
+    top = ctypes.c_int()
+    right = ctypes.c_int()
+    bottom = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZNK7QLayout18getContentsMarginsEPiS0_S0_S0_',
+        ctypes.addressof(left), ctypes.addressof(top),
+        ctypes.addressof(right), ctypes.addressof(bottom),
+    )
+    return left.value, top.value, right.value, bottom.value
 
   def invalidate(self) -> None:
     """
@@ -1206,7 +1264,7 @@ class QLayout(QObject, QLayoutItem):
 
   @overload(QLayoutItem)
   @overload(NoneType)
-  def addItem(self, a0: Optional[QLayoutItem]) -> None:
+  def addItem(self, item: Optional[QLayoutItem]) -> None:
     """
     Calls Qt's 'void QLayout::addItem(QLayoutItem *a0)'.
 
@@ -1215,14 +1273,14 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : Optional[QLayoutItem]
+    item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QLayout::addItem(QLayoutItem *a0)
     self.uglySide.call(
         'ritual_ZN7QLayout7addItemEP11QLayoutItem',
-        self._addressOf(a0, 'QLayoutItem'),
+        self._addressOf(item, 'QLayoutItem'),
     )
 
   @overload(QWidget)
@@ -1247,7 +1305,7 @@ class QLayout(QObject, QLayoutItem):
 
   @overload(QLayoutItem)
   @overload(NoneType)
-  def removeItem(self, a0: Optional[QLayoutItem]) -> None:
+  def removeItem(self, item: Optional[QLayoutItem]) -> None:
     """
     Calls Qt's 'void QLayout::removeItem(QLayoutItem *a0)'.
 
@@ -1256,14 +1314,14 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : Optional[QLayoutItem]
+    item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QLayout::removeItem(QLayoutItem *a0)
     self.uglySide.call(
         'ritual_ZN7QLayout10removeItemEP11QLayoutItem',
-        self._addressOf(a0, 'QLayoutItem'),
+        self._addressOf(item, 'QLayoutItem'),
     )
 
   @overload(int)
@@ -1369,7 +1427,7 @@ class QLayout(QObject, QLayoutItem):
 
   @overload(QEvent)
   @overload(NoneType)
-  def widgetEvent(self, a0: Optional[QEvent]) -> None:
+  def widgetEvent(self, e: Optional[QEvent]) -> None:
     """
     Calls Qt's 'void QLayout::widgetEvent(QEvent *a0)'.
 
@@ -1378,13 +1436,13 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QLayout::widgetEvent(QEvent *a0)
     self.uglySide.call(
-        'ritual_ZN7QLayout11widgetEventEP6QEvent', self._addressOf(a0),
+        'ritual_ZN7QLayout11widgetEventEP6QEvent', self._addressOf(e),
     )
 
   @overload(QChildEvent)
@@ -1467,14 +1525,3 @@ class QLayout(QObject, QLayoutItem):
     return self.uglySide.call(
         'ritual_ZN7QLayout11adoptLayoutEPS_', self._addressOf(layout),
     )
-
-  @staticmethod
-  def getContentsMargins(*__, **_) -> Never:
-    """
-    Qt's 'void QLayout::getContentsMargins(int *left, int *top, int *right,
-    int *bottom) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLayout.getContentsMargins' has no cute function yet. Qt's 'void "
-        "QLayout::getContentsMargins(int *left, int *top, int *right, int "
-        "*bottom) const': takes a number to change where it is.")

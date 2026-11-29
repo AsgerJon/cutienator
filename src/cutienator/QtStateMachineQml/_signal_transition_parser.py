@@ -40,12 +40,14 @@ class SignalTransitionParser(QQmlCustomParser):
 
   - Qt's 'void SignalTransitionParser::verifyBindings(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
-    const QList<const QV4::CompiledData::Binding *> &props)': takes a type
-    Python has no way to hand over yet.
+    const QList<const QV4::CompiledData::Binding *> &props)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'void SignalTransitionParser::applyBindings(QObject *object, const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QList<const QV4::CompiledData::Binding *> &bindings)': takes a type
-    Python has no way to hand over yet.
+    QList<const QV4::CompiledData::Binding *> &bindings)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'SignalTransitionParser::~SignalTransitionParser()': the destructor:
     Python removes its C++ SignalTransitionParser by it, and has no other use
     for it.

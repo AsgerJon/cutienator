@@ -133,6 +133,12 @@ class QCoapReplyPrivate(QIODevicePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoapReplyPrivate'
 
+  #  What C++ makes a QCoapReplyPrivate of, unasked, where a
+  #  QCoapReplyPrivate is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QCoapReplyPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCoapRequest',)
+
   #  A C++ QCoapReplyPrivate Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -227,7 +233,7 @@ class QCoapReplyPrivate(QIODevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QByteArray, int)
-  def _q_setRunning(self, a0: QByteArray, a1: int) -> None:
+  def _q_setRunning(self, token: QByteArray, messageId: int) -> None:
     """
     Calls Qt's 'void QCoapReplyPrivate::_q_setRunning(const QCoapToken &a0,
     QCoapMessageId a1)'.
@@ -238,26 +244,26 @@ class QCoapReplyPrivate(QIODevicePrivate):
     Parameters
     ----------
 
-    a0 : QByteArray
+    token : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    a1 : int
+    messageId : int
       Passed on as it is.
     """
     #  void QCoapReplyPrivate::_q_setRunning(const QCoapToken &a0,
     #      QCoapMessageId a1)
     self.uglySide.call(
         'ritual_ZN17QCoapReplyPrivate13_q_setRunningERK10QByteArrayt',
-        self._valueOf(a0), a1,
+        self._valueOf(token), messageId,
     )
 
   @overload(QHostAddress, QCoapMessage, QtCoap.ResponseCode)
   def _q_setContent(
       self,
       sender: QHostAddress,
-      a1: QCoapMessage,
-      a2: QtCoap.ResponseCode,
+      msg: QCoapMessage,
+      code: QtCoap.ResponseCode,
   ) -> None:
     """
     Calls Qt's 'void QCoapReplyPrivate::_q_setContent(const QHostAddress
@@ -273,11 +279,11 @@ class QCoapReplyPrivate(QIODevicePrivate):
       Passed on as a value: Qt reads the C++ QHostAddress, which stays
       Python's own.
 
-    a1 : QCoapMessage
+    msg : QCoapMessage
       Passed on as a value: Qt reads the C++ QCoapMessage, which stays
       Python's own.
 
-    a2 : QtCoap.ResponseCode
+    code : QtCoap.ResponseCode
       Passed on as its number.
     """
     #  void QCoapReplyPrivate::_q_setContent(const QHostAddress &sender,
@@ -290,7 +296,7 @@ class QCoapReplyPrivate(QIODevicePrivate):
           'ritual_own_ZN17QCoapReplyPrivate13_q_setContentERK12QHostAddress'
           'RK12QCoapMessageN6QtCoap12ResponseCodeE')
     self.uglySide.call(
-        ritual, self._valueOf(sender), self._valueOf(a1), a2.value,
+        ritual, self._valueOf(sender), self._valueOf(msg), code.value,
     )
 
   def _q_setNotified(self) -> None:
@@ -317,7 +323,7 @@ class QCoapReplyPrivate(QIODevicePrivate):
 
   @overload()
   @overload(QtCoap.Error)
-  def _q_setFinished(self, a0: QtCoap.Error = QtCoap.Error.Ok) -> None:
+  def _q_setFinished(self, newError: QtCoap.Error = QtCoap.Error.Ok) -> None:
     """
     Calls Qt's 'void QCoapReplyPrivate::_q_setFinished(QtCoap::Error a0)'.
 
@@ -327,14 +333,14 @@ class QCoapReplyPrivate(QIODevicePrivate):
     Parameters
     ----------
 
-    a0 : QtCoap.Error
+    newError : QtCoap.Error
       Passed on as its number. May be left out, as in Qt: it is then
       QtCoap.Error.Ok.
     """
     #  void QCoapReplyPrivate::_q_setFinished(QtCoap::Error a0)
     self.uglySide.call(
         'ritual_ZN17QCoapReplyPrivate14_q_setFinishedEN6QtCoap5ErrorE',
-        a0.value,
+        newError.value,
     )
 
   @overload(QtCoap.ResponseCode)

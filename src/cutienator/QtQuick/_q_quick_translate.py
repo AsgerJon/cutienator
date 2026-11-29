@@ -141,6 +141,12 @@ class QQuickTranslate(QQuickTransform):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTranslate'
 
+  #  What C++ makes a QQuickTranslate of, unasked, where a QQuickTranslate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTranslate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -194,7 +200,7 @@ class QQuickTranslate(QQuickTransform):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQuickTranslate::setX(qreal a0)'.
 
@@ -203,14 +209,14 @@ class QQuickTranslate(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQuickTranslate::setX(qreal a0)
-    self.uglySide.call('ritual_ZN15QQuickTranslate4setXEd', a0)
+    self.uglySide.call('ritual_ZN15QQuickTranslate4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQuickTranslate::setY(qreal a0)'.
 
@@ -219,11 +225,11 @@ class QQuickTranslate(QQuickTransform):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQuickTranslate::setY(qreal a0)
-    self.uglySide.call('ritual_ZN15QQuickTranslate4setYEd', a0)
+    self.uglySide.call('ritual_ZN15QQuickTranslate4setYEd', y)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,18 +19,17 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QModbusDevicePrivate, QModbusReply
+from . import QModbusDataUnit, QModbusDevicePrivate, QModbusReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QModbusClient, QModbusDataUnit, QModbusRequest
-  from . import QModbusResponse
+  from . import QModbusClient, QModbusPdu, QModbusRequest, QModbusResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QModbusDataUnit = WAIT['QModbusDataUnit']
+  QModbusPdu = WAIT['QModbusPdu']
   QModbusRequest = WAIT['QModbusRequest']
   QModbusResponse = WAIT['QModbusResponse']
 
@@ -52,9 +51,10 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   -----------
 
   Every function of Qt's QModbusClientPrivate that has a ritual and that
-  Python can call so far, 9 names in all: 'q_func', 'createReadRequest',
+  Python can call so far, 13 names in all: 'q_func', 'createReadRequest',
   'createWriteRequest', 'createRWRequest', 'processResponse',
-  'processReadCoilsResponse', 'enqueueRequest', 'isOpen',
+  'processReadCoilsResponse', 'collateBits', 'collateBytes',
+  'collateSingleValue', 'collateMultipleValues', 'enqueueRequest', 'isOpen',
   'processQueueElement'. None can be made from Python: one comes out of a
   function of another class that gives one back.
 
@@ -63,18 +63,6 @@ class QModbusClientPrivate(QModbusDevicePrivate):
 
   - Qt's 'const QModbusClient *QModbusClientPrivate::q_func() const': takes
     in Python what 'QModbusClient *QModbusClientPrivate::q_func()' takes.
-  - Qt's 'bool QModbusClientPrivate::collateBits(const QModbusPdu &pdu,
-    QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QModbusClientPrivate::collateBytes(const QModbusPdu &pdu,
-    QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'bool QModbusClientPrivate::collateSingleValue(const QModbusPdu
-    &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'bool QModbusClientPrivate::collateMultipleValues(const QModbusPdu
-    &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -94,8 +82,7 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     is as in C++.
   - Python never removes the C++ QModbusClientPrivate.
   - Each name of Qt's QModbusClientPrivate that has no cute function yet,
-    'collateBits', 'collateBytes', 'collateMultipleValues',
-    'collateSingleValue', 'processReadDiscreteInputsResponse',
+    'processReadDiscreteInputsResponse',
     'processReadHoldingRegistersResponse',
     'processReadInputRegistersResponse',
     'processReadWriteMultipleRegistersResponse',
@@ -610,6 +597,156 @@ class QModbusClientPrivate(QModbusDevicePrivate):
         self._valueOf(response), self._addressOf(data),
     )
 
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, NoneType)
+  def collateBits(
+      self,
+      pdu: QModbusPdu,
+      type: QModbusDataUnit.RegisterType,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusClientPrivate::collateBits(const QModbusPdu &pdu,
+    QModbusDataUnit::RegisterType type, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html#collateBits
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::collateBits(const QModbusPdu &pdu,
+    #      QModbusDataUnit::RegisterType type, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate11collateBitsERK10QModbusPduN15QMod'
+        'busDataUnit12RegisterTypeEPS3_',
+        self._addressOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, NoneType)
+  def collateBytes(
+      self,
+      pdu: QModbusPdu,
+      type: QModbusDataUnit.RegisterType,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusClientPrivate::collateBytes(const QModbusPdu
+    &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html#collateBytes
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::collateBytes(const QModbusPdu &pdu,
+    #      QModbusDataUnit::RegisterType type, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate12collateBytesERK10QModbusPduN15QMo'
+        'dbusDataUnit12RegisterTypeEPS3_',
+        self._addressOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, NoneType)
+  def collateSingleValue(
+      self,
+      pdu: QModbusPdu,
+      type: QModbusDataUnit.RegisterType,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusClientPrivate::collateSingleValue(const
+    QModbusPdu &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit
+    *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html#collateSingleValue
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::collateSingleValue(const QModbusPdu &pdu,
+    #      QModbusDataUnit::RegisterType type, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate18collateSingleValueERK10QModbusPdu'
+        'N15QModbusDataUnit12RegisterTypeEPS3_',
+        self._addressOf(pdu), type.value, self._addressOf(data),
+    )
+
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, QModbusDataUnit)
+  @overload(QModbusPdu, QModbusDataUnit.RegisterType, NoneType)
+  def collateMultipleValues(
+      self,
+      pdu: QModbusPdu,
+      type: QModbusDataUnit.RegisterType,
+      data: Optional[QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusClientPrivate::collateMultipleValues(const
+    QModbusPdu &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit
+    *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html#collateMultipleValues
+
+    Parameters
+    ----------
+
+    pdu : QModbusPdu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    type : QModbusDataUnit.RegisterType
+      Passed on as its number.
+
+    data : Optional[QModbusDataUnit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QModbusClientPrivate::collateMultipleValues(const QModbusPdu
+    #      &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusClientPrivate21collateMultipleValuesERK10QModbus'
+        'PduN15QModbusDataUnit12RegisterTypeEPS3_',
+        self._addressOf(pdu), type.value, self._addressOf(data),
+    )
+
   @overload(QModbusRequest, int, QModbusDataUnit, QModbusReply.ReplyType)
   def enqueueRequest(
       self,
@@ -696,60 +833,6 @@ class QModbusClientPrivate(QModbusDevicePrivate):
         'sponseRKNS_12QueueElementE',
         self._valueOf(pdu), self._valueOf(element),
     )
-
-  @staticmethod
-  def collateBits(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::collateBits(const QModbusPdu &pdu,
-    QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.collateBits' has no cute function yet. Qt's "
-        "'bool QModbusClientPrivate::collateBits(const QModbusPdu &pdu, "
-        "QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def collateBytes(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::collateBytes(const QModbusPdu &pdu,
-    QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.collateBytes' has no cute function yet. Qt's "
-        "'bool QModbusClientPrivate::collateBytes(const QModbusPdu &pdu, "
-        "QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes "
-        "a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def collateMultipleValues(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::collateMultipleValues(const QModbusPdu
-    &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.collateMultipleValues' has no cute function "
-        "yet. Qt's 'bool QModbusClientPrivate::collateMultipleValues(const "
-        "QModbusPdu &pdu, QModbusDataUnit::RegisterType type, "
-        "QModbusDataUnit *data)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def collateSingleValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusClientPrivate::collateSingleValue(const QModbusPdu
-    &pdu, QModbusDataUnit::RegisterType type, QModbusDataUnit *data)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QModbusClientPrivate.collateSingleValue' has no cute function "
-        "yet. Qt's 'bool QModbusClientPrivate::collateSingleValue(const "
-        "QModbusPdu &pdu, QModbusDataUnit::RegisterType type, "
-        "QModbusDataUnit *data)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def processReadDiscreteInputsResponse(*__, **_) -> Never:

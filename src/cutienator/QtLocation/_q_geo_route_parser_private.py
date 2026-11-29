@@ -57,8 +57,8 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     Python never removes a C++ QGeoRouteParserPrivate.
   - Qt's 'QGeoRouteReply::Error
     QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, QString
-    &errorString, const QByteArray &reply) const': takes a type Python has no
-    way to hand over yet.
+    &errorString, const QByteArray &reply) const': names 'QList<QGeoRoute>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -249,12 +249,12 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     """
     Qt's 'QGeoRouteReply::Error
     QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, QString
-    &errorString, const QByteArray &reply) const': takes a type Python has no
-    way to hand over yet.
+    &errorString, const QByteArray &reply) const': names 'QList<QGeoRoute>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoRouteParserPrivate.parseReply' has no cute function yet. Qt's "
         "'QGeoRouteReply::Error "
         "QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, "
-        "QString &errorString, const QByteArray &reply) const': takes a "
-        "type Python has no way to hand over yet.")
+        "QString &errorString, const QByteArray &reply) const': names "
+        "'QList<QGeoRoute>', which has no cute class yet.")

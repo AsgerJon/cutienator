@@ -67,7 +67,8 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   - Qt's 'CuboidGeometry::~CuboidGeometry()': the destructor: Python never
     removes a C++ CuboidGeometry.
   - Qt's 'void CuboidGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CuboidGeometry::GeometryData', which has no cute
+    class yet.
   - Qt's 'CuboidGeometry::GeometryData
     CuboidGeometry::generateCuboidGeometry(float xExtent, float yExtent,
     float zExtent, QSize yzMeshResolution, QSize xzMeshResolution, QSize
@@ -76,7 +77,8 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     CuboidGeometry::generateCuboidGeometryAsync(QPromise<CuboidGeometry::
     GeometryData> &promise, float xExtent, float yExtent, float zExtent,
     QSize yzMeshResolution, QSize xzMeshResolution, QSize xyMeshResolution)':
-    takes a type Python has no way to hand over yet.
+    names 'QPromise<CuboidGeometry::GeometryData>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -648,7 +650,8 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
     CuboidGeometry::generateCuboidGeometryAsync(QPromise<CuboidGeometry::
     GeometryData> &promise, float xExtent, float yExtent, float zExtent,
     QSize yzMeshResolution, QSize xzMeshResolution, QSize xyMeshResolution)':
-    takes a type Python has no way to hand over yet.
+    names 'QPromise<CuboidGeometry::GeometryData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'CuboidGeometry.generateCuboidGeometryAsync' has no cute function "
@@ -656,16 +659,19 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
         "CuboidGeometry::generateCuboidGeometryAsync(QPromise<CuboidGeometry"
         "::GeometryData> &promise, float xExtent, float yExtent, float "
         "zExtent, QSize yzMeshResolution, QSize xzMeshResolution, QSize "
-        "xyMeshResolution)': takes a type Python has no way to hand over "
+        "xyMeshResolution)': names "
+        "'QPromise<CuboidGeometry::GeometryData>', which has no cute class "
         "yet.")
 
   @staticmethod
   def updateGeometry(*__, **_) -> Never:
     """
     Qt's 'void CuboidGeometry::updateGeometry(const GeometryData
-    &geometryData)': takes a type Python has no way to hand over yet.
+    &geometryData)': names 'CuboidGeometry::GeometryData', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'CuboidGeometry.updateGeometry' has no cute function yet. Qt's "
         "'void CuboidGeometry::updateGeometry(const GeometryData "
-        "&geometryData)': takes a type Python has no way to hand over yet.")
+        "&geometryData)': names 'CuboidGeometry::GeometryData', which has "
+        "no cute class yet.")

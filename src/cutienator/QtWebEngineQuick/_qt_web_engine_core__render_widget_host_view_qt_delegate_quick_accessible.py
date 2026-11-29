@@ -302,7 +302,7 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
 
   @overload(QAccessibleInterface)
   @overload(NoneType)
-  def indexOfChild(self, a0: Optional[QAccessibleInterface]) -> int:
+  def indexOfChild(self, c: Optional[QAccessibleInterface]) -> int:
     """
     Calls Qt's 'int
     QtWebEngineCore::RenderWidgetHostViewQtDelegateQuickAccessible::
@@ -314,7 +314,7 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     Parameters
     ----------
 
-    a0 : Optional[QAccessibleInterface]
+    c : Optional[QAccessibleInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -323,7 +323,7 @@ class RenderWidgetHostViewQtDelegateQuickAccessible(QAccessibleObject):
     return self.uglySide.call(
         'ritual_ZNK15QtWebEngineCore45RenderWidgetHostViewQtDelegateQuickAc'
         'cessible12indexOfChildEPK20QAccessibleInterface',
-        self._addressOf(a0, 'QAccessibleInterface'),
+        self._addressOf(c, 'QAccessibleInterface'),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

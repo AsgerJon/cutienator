@@ -67,6 +67,16 @@ class QAbstractCollisionQueryServicePrivate(Qt3DCore.QAbstractServiceProviderPri
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate'
 
+  #  What C++ makes a
+  #  Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate of,
+  #  unasked, where a
+  #  Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Fallback Variables
 
   #  Private Variables

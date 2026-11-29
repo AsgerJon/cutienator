@@ -94,8 +94,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
   - Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
     QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
     *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
-    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': takes a type
-    Python has no way to hand over yet.
+    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': names
+    'QSet<QGesture *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1487,8 +1487,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
     Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
     QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
     *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
-    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': takes a type
-    Python has no way to hand over yet.
+    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': names
+    'QSet<QGesture *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGraphicsScenePrivate.gestureTargetsAtHotSpots' has no cute "
@@ -1497,8 +1497,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
         "QSet<QGesture *> &gestures, Qt::GestureFlag flag, "
         "QHash<QGraphicsObject *, QSet<QGesture *>> *targets, "
         "QSet<QGraphicsObject *> *itemsSet, QSet<QGesture *> *normal, "
-        "QSet<QGesture *> *conflicts)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSet<QGesture *> *conflicts)': names 'QSet<QGesture *>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def grabGesture(*__, **_) -> Never:

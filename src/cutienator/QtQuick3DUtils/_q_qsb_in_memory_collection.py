@@ -41,16 +41,15 @@ class QQsbInMemoryCollection(QQsbCollection):
   -----------
 
   Every function of Qt's QQsbInMemoryCollection that has a ritual and that
-  Python can call so far, 4 names in all: 'addEntry', 'clear', 'load',
-  'save'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'addEntry', 'extractEntry',
+  'clear', 'load', 'save'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'EntryMap QQsbInMemoryCollection::availableEntries() const': gives a
     type Python has no way to take yet.
-  - Qt's 'bool QQsbInMemoryCollection::extractEntry(Entry entry, EntryDesc
-    &entryDesc)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -189,6 +188,38 @@ class QQsbInMemoryCollection(QQsbCollection):
         ritual, self._valueOf(key), self._valueOf(entryDesc),
     )
     return QQsbCollection.Entry._cuteOwning(address)
+
+  @overload(QQsbCollection.Entry, QQsbCollection.EntryDesc)
+  def extractEntry(
+      self,
+      entry: QQsbCollection.Entry,
+      entryDesc: QQsbCollection.EntryDesc,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QQsbInMemoryCollection::extractEntry(Entry entry,
+    EntryDesc &entryDesc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbinmemorycollection.html#extractEntry
+
+    Parameters
+    ----------
+
+    entry : QQsbCollection.Entry
+      Passed on as a value: Qt reads the C++ QQsbCollection::Entry, which
+      stays Python's own.
+
+    entryDesc : QQsbCollection.EntryDesc
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QQsbInMemoryCollection::extractEntry(Entry entry, EntryDesc
+    #      &entryDesc)
+    return self.uglySide.call(
+        'ritual_ZN22QQsbInMemoryCollection12extractEntryEN14QQsbCollection5'
+        'EntryERNS0_9EntryDescE',
+        self._valueOf(entry), self._addressOf(entryDesc),
+    )
 
   def clear(self) -> None:
     """

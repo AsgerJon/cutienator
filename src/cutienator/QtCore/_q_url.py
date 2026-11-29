@@ -43,17 +43,17 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUrl that has a ritual and that Python can call so
-  far, 52 names in all: 'setUrl', 'fromEncoded', 'fromUserInput', 'isValid',
-  'errorString', 'isEmpty', 'clear', 'setScheme', 'scheme', 'setAuthority',
-  'authority', 'setUserInfo', 'userInfo', 'setUserName', 'userName',
-  'setPassword', 'password', 'setHost', 'host', 'setPort', 'port', 'setPath',
-  'path', 'fileName', 'hasQuery', 'setQuery', 'query', 'hasFragment',
-  'fragment', 'setFragment', 'resolved', 'isRelative', 'isParentOf',
-  'isLocalFile', 'fromLocalFile', 'toLocalFile', 'detach', 'isDetached',
-  'fromPercentEncoding', 'toPercentEncoding', 'fromAce', 'toAce',
-  'idnWhitelist', 'fromStringList', 'setIdnWhitelist', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__', 'detachToClear'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  far, 53 names in all: 'swap', 'setUrl', 'fromEncoded', 'fromUserInput',
+  'isValid', 'errorString', 'isEmpty', 'clear', 'setScheme', 'scheme',
+  'setAuthority', 'authority', 'setUserInfo', 'userInfo', 'setUserName',
+  'userName', 'setPassword', 'password', 'setHost', 'host', 'setPort',
+  'port', 'setPath', 'path', 'fileName', 'hasQuery', 'setQuery', 'query',
+  'hasFragment', 'fragment', 'setFragment', 'resolved', 'isRelative',
+  'isParentOf', 'isLocalFile', 'fromLocalFile', 'toLocalFile', 'detach',
+  'isDetached', 'fromPercentEncoding', 'toPercentEncoding', 'fromAce',
+  'toAce', 'idnWhitelist', 'fromStringList', 'setIdnWhitelist', '__eq__',
+  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'detachToClear'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QUrl::~QUrl()': the destructor: Python removes its C++ QUrl by it,
     and has no other use for it.
-  - Qt's 'void QUrl::swap(QUrl &other)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QString QUrl::url(FormattingOptions options) const': takes a type
     Python has no way to hand over yet.
   - Qt's 'QString QUrl::toString(FormattingOptions options) const': takes a
@@ -85,8 +83,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   - Qt's 'QStringList QUrl::toStringList(const QList<QUrl> &uris,
     FormattingOptions options)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'DataPtr &QUrl::data_ptr()': gives a type Python has no way to take
-    yet.
+  - Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -100,8 +98,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   - A function giving a QUrl back gives a copy the ritual made for Python, in
     a new cute QUrl.
   - Each name of Qt's QUrl that has no cute function yet, 'adjusted',
-    'data_ptr', 'matches', 'swap', 'toDisplayString', 'toEncoded',
-    'toString', 'toStringList', 'url', holds a function that raises
+    'data_ptr', 'matches', 'toDisplayString', 'toEncoded', 'toString',
+    'toStringList', 'url', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -293,7 +291,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QByteArray)
-  def fromPercentEncoding(a0: QByteArray) -> str:
+  def fromPercentEncoding(input: QByteArray) -> str:
     """
     Calls Qt's 'QString QUrl::fromPercentEncoding(const QByteArray &a0)'.
 
@@ -302,7 +300,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QByteArray
+    input : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
@@ -315,7 +313,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  QString QUrl::fromPercentEncoding(const QByteArray &a0)
     return Rituals.call(
         'ritual_ZN4QUrl19fromPercentEncodingERK10QByteArray',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(input),
     )
 
   @staticmethod
@@ -323,7 +321,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @overload(str, QByteArray)
   @overload(str, QByteArray, QByteArray)
   def toPercentEncoding(
-      a0: str,
+      input: str,
       exclude: Optional[QByteArray] = None,
       include: Optional[QByteArray] = None,
   ) -> QByteArray:
@@ -336,7 +334,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    input : str
       Passed on as it is: a QString is made of it for the call.
 
     exclude : Optional[QByteArray]
@@ -363,7 +361,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
       include = QByteArray()
     address = Rituals.call(
         'ritual_ZN4QUrl17toPercentEncodingERK7QStringRK10QByteArrayS5_',
-        a0, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include),
+        input, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include),
     )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
@@ -502,7 +500,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QStringList)
-  def setIdnWhitelist(a0: QStringList) -> None:
+  def setIdnWhitelist(list: QStringList) -> None:
     """
     Calls Qt's 'void QUrl::setIdnWhitelist(const QStringList &a0)'.
 
@@ -511,7 +509,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QStringList
+    list : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -519,7 +517,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  void QUrl::setIdnWhitelist(const QStringList &a0)
     Rituals.call(
         'ritual_ZN4QUrl15setIdnWhitelistERK5QListI7QStringE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(list),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -529,6 +527,12 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUrl'
+
+  #  What C++ makes a QUrl of, unasked, where a QUrl is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QUrl is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('str',)
 
   #  Qt's '~QUrl()'. Naming it makes this a value class: Python owns every
   #  C++ QUrl behind a cute one, and removes it by this ritual.
@@ -694,7 +698,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @overload(ComponentFormattingOptions)
   def password(
       self,
-      a0: ComponentFormattingOptions = (
+      options: ComponentFormattingOptions = (
           ComponentFormattingOptions.FullyDecoded),
   ) -> str:
     """
@@ -705,7 +709,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : ComponentFormattingOptions
+    options : ComponentFormattingOptions
       Passed on as its number. May be left out, as in Qt: it is then
       ComponentFormattingOptions.FullyDecoded.
 
@@ -718,14 +722,14 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  QString QUrl::password(ComponentFormattingOptions a0) const
     return self.uglySide.call(
         'ritual_ZNK4QUrl8passwordE6QFlagsINS_25ComponentFormattingOptionEE',
-        a0.value,
+        options.value,
     )
 
   @overload()
   @overload(ComponentFormattingOptions)
   def host(
       self,
-      a0: ComponentFormattingOptions = (
+      options: ComponentFormattingOptions = (
           ComponentFormattingOptions.FullyDecoded),
   ) -> str:
     """
@@ -736,7 +740,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : ComponentFormattingOptions
+    options : ComponentFormattingOptions
       Passed on as its number. May be left out, as in Qt: it is then
       ComponentFormattingOptions.FullyDecoded.
 
@@ -749,7 +753,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  QString QUrl::host(ComponentFormattingOptions a0) const
     return self.uglySide.call(
         'ritual_ZNK4QUrl4hostE6QFlagsINS_25ComponentFormattingOptionEE',
-        a0.value,
+        options.value,
     )
 
   @overload()
@@ -846,7 +850,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @overload(ComponentFormattingOptions)
   def query(
       self,
-      a0: ComponentFormattingOptions = (
+      options: ComponentFormattingOptions = (
           ComponentFormattingOptions.PrettyDecoded),
   ) -> str:
     """
@@ -857,7 +861,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : ComponentFormattingOptions
+    options : ComponentFormattingOptions
       Passed on as its number. May be left out, as in Qt: it is then
       ComponentFormattingOptions.PrettyDecoded.
 
@@ -870,7 +874,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  QString QUrl::query(ComponentFormattingOptions a0) const
     return self.uglySide.call(
         'ritual_ZNK4QUrl5queryE6QFlagsINS_25ComponentFormattingOptionEE',
-        a0.value,
+        options.value,
     )
 
   def hasFragment(self) -> bool:
@@ -1568,6 +1572,23 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QUrl) -> None:
+    """
+    Calls Qt's 'void QUrl::swap(QUrl &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qurl.html#swap
+
+    Parameters
+    ----------
+
+    other : QUrl
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QUrl::swap(QUrl &other)
+    self.uglySide.call('ritual_ZN4QUrl4swapERS_', self._addressOf(other))
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QUrl::clear()'.
@@ -1609,12 +1630,13 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
-    Qt's 'DataPtr &QUrl::data_ptr()': gives a type Python has no way to take
-    yet.
+    Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QUrl.data_ptr' has no cute function yet. Qt's 'DataPtr "
-        "&QUrl::data_ptr()': gives a type Python has no way to take yet.")
+        "&QUrl::data_ptr()': gives 'QUrlPrivate *', which has no cute class "
+        "yet.")
 
   @staticmethod
   def matches(*__, **_) -> Never:
@@ -1626,16 +1648,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
         "'QUrl.matches' has no cute function yet. Qt's 'bool "
         "QUrl::matches(const QUrl &url, FormattingOptions options) const': "
         "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QUrl::swap(QUrl &other)': takes a type Python has no way to
-    hand over yet.
-    """
-    raise NotImplementedError(
-        "'QUrl.swap' has no cute function yet. Qt's 'void QUrl::swap(QUrl "
-        "&other)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def toDisplayString(*__, **_) -> Never:

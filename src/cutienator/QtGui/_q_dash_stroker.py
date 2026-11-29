@@ -61,7 +61,7 @@ class QDashStroker(QStrokerOps):
   - Qt's 'QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle style)':
     gives a type Python has no way to take yet.
   - Qt's 'void QDashStroker::setDashPattern(const QList<qfixed>
-    &dashPattern)': takes a type Python has no way to hand over yet.
+    &dashPattern)': names 'QList<qfixed>', which has no cute class yet.
   - Qt's 'QList<qfixed> QDashStroker::dashPattern() const': gives a type
     Python has no way to take yet.
   - Qt's 'void QDashStroker::begin(void *data)': names 'void', which has no
@@ -104,6 +104,12 @@ class QDashStroker(QStrokerOps):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDashStroker'
+
+  #  What C++ makes a QDashStroker of, unasked, where a QDashStroker is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QDashStroker is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QStroker',)
 
   #  A C++ QDashStroker Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -305,9 +311,9 @@ class QDashStroker(QStrokerOps):
   def setDashPattern(*__, **_) -> Never:
     """
     Qt's 'void QDashStroker::setDashPattern(const QList<qfixed>
-    &dashPattern)': takes a type Python has no way to hand over yet.
+    &dashPattern)': names 'QList<qfixed>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QDashStroker.setDashPattern' has no cute function yet. Qt's 'void "
         "QDashStroker::setDashPattern(const QList<qfixed> &dashPattern)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<qfixed>', which has no cute class yet.")

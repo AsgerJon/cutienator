@@ -39,6 +39,7 @@ else:
   QLocale = WAIT['QLocale']
   QMarginsF = WAIT['QMarginsF']
   QMouseEvent = WAIT['QMouseEvent']
+  QQuickControlPrivate = WAIT['QQuickControlPrivate']
   QRectF = WAIT['QRectF']
   QTouchEvent = WAIT['QTouchEvent']
   QVariant = WAIT['QVariant']
@@ -98,7 +99,7 @@ class QQuickControl(QQuickItem):
   'localeChange', 'insetChange', 'enabledChange', 'accessibleRole',
   'accessibilityActiveChanged', 'accessibleName', 'maybeSetAccessibleName',
   'accessibleProperty', 'setAccessibleProperty', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,8 +110,6 @@ class QQuickControl(QQuickItem):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickControl::~QQuickControl()': the destructor: Python never
     removes a C++ QQuickControl.
-  - Qt's 'QQuickControl::QQuickControl(QQuickControlPrivate &dd, QQuickItem
-    *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QQuickControlPrivate *QQuickControl::d_func() const': takes
     in Python what 'QQuickControlPrivate *QQuickControl::d_func()' takes.
 
@@ -1125,6 +1124,38 @@ class QQuickControl(QQuickItem):
     #  QQuickControl::QQuickControl(QQuickItem *parent)
     self._noteCreation(QQuickControl, lambda: Rituals.call(
         'ritual_ZN13QQuickControlC1EP10QQuickItem', self._addressOf(parent),
+    ))
+
+  @overload(QQuickControlPrivate, QQuickItem)
+  @overload(QQuickControlPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickControlPrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickControl::QQuickControl(QQuickControlPrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickcontrol.html#QQuickControl
+
+    Parameters
+    ----------
+
+    dd : QQuickControlPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickControl::QQuickControl(QQuickControlPrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickControl, lambda: Rituals.call(
+        'ritual_ZN13QQuickControlC1ER20QQuickControlPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -34,6 +34,7 @@ else:
   QAbstractItemDelegate = WAIT['QAbstractItemDelegate']
   QAbstractItemModel = WAIT['QAbstractItemModel']
   QAbstractItemView = WAIT['QAbstractItemView']
+  QComboBoxPrivate = WAIT['QComboBoxPrivate']
   QCompleter = WAIT['QCompleter']
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QEvent = WAIT['QEvent']
@@ -93,7 +94,7 @@ class QComboBox(QWidget):
   'resizeEvent', 'paintEvent', 'showEvent', 'hideEvent', 'mousePressEvent',
   'mouseReleaseEvent', 'keyPressEvent', 'keyReleaseEvent', 'wheelEvent',
   'contextMenuEvent', 'inputMethodEvent', 'initStyleOption', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,8 +105,6 @@ class QComboBox(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QComboBox::~QComboBox()': the destructor: Python never removes a
     C++ QComboBox.
-  - Qt's 'QComboBox::QComboBox(QComboBoxPrivate &a0, QWidget *a1)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'const QComboBoxPrivate *QComboBox::d_func() const': takes in Python
     what 'QComboBoxPrivate *QComboBox::d_func()' takes.
 
@@ -809,7 +808,7 @@ class QComboBox(QWidget):
     return QSize._cuteOwning(address)
 
   @overload(Qt.InputMethodQuery)
-  def inputMethodQuery(self, a0: Qt.InputMethodQuery) -> QVariant:
+  def inputMethodQuery(self, query: Qt.InputMethodQuery) -> QVariant:
     """
     Calls Qt's 'QVariant QComboBox::inputMethodQuery(Qt::InputMethodQuery a0)
     const'.
@@ -819,7 +818,7 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    a0 : Qt.InputMethodQuery
+    query : Qt.InputMethodQuery
       Passed on as its number.
 
     Returns
@@ -834,7 +833,7 @@ class QComboBox(QWidget):
       ritual = (
           'ritual_own_ZNK9QComboBox16inputMethodQueryEN2Qt16InputMethodQuer'
           'yE')
-    address = self.uglySide.call(ritual, a0.value)
+    address = self.uglySide.call(ritual, query.value)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -930,7 +929,7 @@ class QComboBox(QWidget):
     self.uglySide.call('ritual_ZN9QComboBox20setDuplicatesEnabledEb', enable)
 
   @overload(bool)
-  def setFrame(self, a0: bool) -> None:
+  def setFrame(self, enable: bool) -> None:
     """
     Calls Qt's 'void QComboBox::setFrame(bool a0)'.
 
@@ -939,11 +938,11 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    a0 : bool
+    enable : bool
       Passed on as it is.
     """
     #  void QComboBox::setFrame(bool a0)
-    self.uglySide.call('ritual_ZN9QComboBox8setFrameEb', a0)
+    self.uglySide.call('ritual_ZN9QComboBox8setFrameEb', enable)
 
   @overload(InsertPolicy)
   def setInsertPolicy(self, policy: InsertPolicy) -> None:
@@ -1404,6 +1403,36 @@ class QComboBox(QWidget):
     #  QComboBox::QComboBox(QWidget *parent)
     self._noteCreation(QComboBox, lambda: Rituals.call(
         'ritual_ZN9QComboBoxC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QComboBoxPrivate, QWidget)
+  @overload(QComboBoxPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QComboBoxPrivate,
+      parent: Optional[QWidget],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QComboBox::QComboBox(QComboBoxPrivate
+    &a0, QWidget *a1)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcombobox.html#QComboBox
+
+    Parameters
+    ----------
+
+    dd : QComboBoxPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QComboBox::QComboBox(QComboBoxPrivate &a0, QWidget *a1)
+    self._noteCreation(QComboBox, lambda: Rituals.call(
+        'ritual_ZN9QComboBoxC1ER16QComboBoxPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2100,7 +2129,7 @@ class QComboBox(QWidget):
 
   @overload(QInputMethodEvent)
   @overload(NoneType)
-  def inputMethodEvent(self, a0: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
     """
     Calls Qt's 'void QComboBox::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -2109,7 +2138,7 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QInputMethodEvent]
+    e : Optional[QInputMethodEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -2118,7 +2147,7 @@ class QComboBox(QWidget):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN9QComboBox16inputMethodEventEP17QInputMethodEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionComboBox)
   @overload(NoneType)

@@ -43,15 +43,15 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanSignalDescription that has a ritual and that
-  Python can call so far, 34 names in all: 'isValid', 'name', 'setName',
-  'physicalUnit', 'setPhysicalUnit', 'receiver', 'setReceiver', 'comment',
-  'setComment', 'dataSource', 'setDataSource', 'dataEndian', 'setDataEndian',
-  'dataFormat', 'setDataFormat', 'startBit', 'setStartBit', 'bitLength',
-  'setBitLength', 'factor', 'setFactor', 'offset', 'setOffset', 'scaling',
-  'setScaling', 'minimum', 'maximum', 'setRange', 'multiplexState',
-  'setMultiplexState', 'clearMultiplexSignals', 'addMultiplexSignal',
-  '__rlshift__', 'debugStreaming'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 35 names in all: 'swap', 'isValid', 'name',
+  'setName', 'physicalUnit', 'setPhysicalUnit', 'receiver', 'setReceiver',
+  'comment', 'setComment', 'dataSource', 'setDataSource', 'dataEndian',
+  'setDataEndian', 'dataFormat', 'setDataFormat', 'startBit', 'setStartBit',
+  'bitLength', 'setBitLength', 'factor', 'setFactor', 'offset', 'setOffset',
+  'scaling', 'setScaling', 'minimum', 'maximum', 'setRange',
+  'multiplexState', 'setMultiplexState', 'clearMultiplexSignals',
+  'addMultiplexSignal', '__rlshift__', 'debugStreaming'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,16 +67,15 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCanSignalDescription
     &QCanSignalDescription::operator=(QCanSignalDescription &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCanSignalDescription::swap(QCanSignalDescription &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'MultiplexSignalValues QCanSignalDescription::multiplexSignals()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QCanSignalDescription::setMultiplexSignals(const
-    MultiplexSignalValues &multiplexorSignals)': takes a type Python has no
-    way to hand over yet.
+    MultiplexSignalValues &multiplexorSignals)': names
+    'QCanSignalDescription::MultiplexSignalValues', which has no cute class
+    yet.
   - Qt's 'void QCanSignalDescription::addMultiplexSignal(const QString &name,
-    const MultiplexValues &ranges)': takes a type Python has no way to hand
-    over yet.
+    const MultiplexValues &ranges)': names
+    'QCanSignalDescription::MultiplexValues', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -96,8 +95,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanSignalDescription back gives a copy the ritual
     made for Python, in a new cute QCanSignalDescription.
   - Each name of Qt's QCanSignalDescription that has no cute function yet,
-    'multiplexSignals', 'setMultiplexSignals', 'swap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'multiplexSignals', 'setMultiplexSignals', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCanSignalDescription, each a class in here
@@ -1049,6 +1048,26 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanSignalDescription) -> None:
+    """
+    Calls Qt's 'void QCanSignalDescription::swap(QCanSignalDescription
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcansignaldescription.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanSignalDescription
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanSignalDescription::swap(QCanSignalDescription &other)
+    self.uglySide.call(
+        'ritual_ZN21QCanSignalDescription4swapERS_', self._addressOf(other),
+    )
+
   def clearMultiplexSignals(self) -> None:
     """
     Calls Qt's 'void QCanSignalDescription::clearMultiplexSignals()'.
@@ -1104,25 +1123,16 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   def setMultiplexSignals(*__, **_) -> Never:
     """
     Qt's 'void QCanSignalDescription::setMultiplexSignals(const
-    MultiplexSignalValues &multiplexorSignals)': takes a type Python has no
-    way to hand over yet.
+    MultiplexSignalValues &multiplexorSignals)': names
+    'QCanSignalDescription::MultiplexSignalValues', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QCanSignalDescription.setMultiplexSignals' has no cute function "
         "yet. Qt's 'void QCanSignalDescription::setMultiplexSignals(const "
-        "MultiplexSignalValues &multiplexorSignals)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanSignalDescription::swap(QCanSignalDescription &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanSignalDescription.swap' has no cute function yet. Qt's 'void "
-        "QCanSignalDescription::swap(QCanSignalDescription &other)': takes "
-        "a type Python has no way to hand over yet.")
+        "MultiplexSignalValues &multiplexorSignals)': names "
+        "'QCanSignalDescription::MultiplexSignalValues', which has no cute "
+        "class yet.")
 
 
 #  Qt's 'QList<QCanSignalDescription>': the list of QCanSignalDescription,

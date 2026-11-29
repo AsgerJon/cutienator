@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -53,7 +54,7 @@ class PreviewConfigurationWidget(QGroupBox):
   Every function of Qt's qdesigner_internal::PreviewConfigurationWidget that
   has a ritual and that Python can call so far, 6 names in all: 'metaObject',
   'tr', 'saveState', 'slotEditAppStyleSheet', 'slotDeleteSkinEntry',
-  'slotSkinChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'slotSkinChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +68,6 @@ class PreviewConfigurationWidget(QGroupBox):
   - Qt's 'qdesigner_internal::PreviewConfigurationWidget::
     ~PreviewConfigurationWidget()': the destructor: Python never removes a
     C++ qdesigner_internal::PreviewConfigurationWidget.
-  - Qt's 'qdesigner_internal::PreviewConfigurationWidget::
-    PreviewConfigurationWidget(const PreviewConfigurationWidget &other)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -251,6 +249,32 @@ class PreviewConfigurationWidget(QGroupBox):
         self._addressOf(core), self._addressOf(parent),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: PreviewConfigurationWidget) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PreviewConfigurationWidget::
+    PreviewConfigurationWidget(const PreviewConfigurationWidget &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-previewconfigurationwidget.html
+
+    Parameters
+    ----------
+
+    other : PreviewConfigurationWidget
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  qdesigner_internal::PreviewConfigurationWidget::
+    #      PreviewConfigurationWidget(const PreviewConfigurationWidget
+    #      &other)
+    self._noteCreation(PreviewConfigurationWidget, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetC1ERKS0_',
+        self._addressOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +340,7 @@ class PreviewConfigurationWidget(QGroupBox):
     )
 
   @overload(int)
-  def slotSkinChanged(self, a0: int) -> None:
+  def slotSkinChanged(self, index: int) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::PreviewConfigurationWidget::slotSkinChanged(int a0)'.
@@ -327,7 +351,7 @@ class PreviewConfigurationWidget(QGroupBox):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
     """
     #  void qdesigner_internal::PreviewConfigurationWidget::slotSkinChanged(
@@ -335,5 +359,5 @@ class PreviewConfigurationWidget(QGroupBox):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal26PreviewConfigurationWidget15slotSki'
         'nChangedEi',
-        a0,
+        index,
     )

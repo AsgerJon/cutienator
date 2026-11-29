@@ -48,8 +48,8 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'bool
     QNmeaSatelliteInfoUpdate::setSatellitesInUse(QGeoSatelliteInfo::
-    SatelliteSystem system, const QList<int> &inUse)': takes a type Python
-    has no way to hand over yet.
+    SatelliteSystem system, const QList<int> &inUse)': names 'QList<int>',
+    which has no cute class yet.
   - Qt's 'QNmeaSatelliteInfoUpdate::~QNmeaSatelliteInfoUpdate()': the
     destructor: Python removes its C++ QNmeaSatelliteInfoUpdate by it, and
     has no other use for it.
@@ -284,12 +284,12 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool
     QNmeaSatelliteInfoUpdate::setSatellitesInUse(QGeoSatelliteInfo::
-    SatelliteSystem system, const QList<int> &inUse)': takes a type Python
-    has no way to hand over yet.
+    SatelliteSystem system, const QList<int> &inUse)': names 'QList<int>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNmeaSatelliteInfoUpdate.setSatellitesInUse' has no cute function "
         "yet. Qt's 'bool "
         "QNmeaSatelliteInfoUpdate::setSatellitesInUse(QGeoSatelliteInfo::Sat"
-        "elliteSystem system, const QList<int> &inUse)': takes a type "
-        "Python has no way to hand over yet.")
+        "elliteSystem system, const QList<int> &inUse)': names "
+        "'QList<int>', which has no cute class yet.")

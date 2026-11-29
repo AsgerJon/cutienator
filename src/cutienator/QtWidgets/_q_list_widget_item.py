@@ -18,9 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QSize, QVariant
+  from ..QtCore import QDataStream, QSize, QVariant
   from ..QtGui import QBrush, QFont, QIcon
   from . import QListModel, QListWidget
 else:
@@ -28,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QDataStream = WAIT['QDataStream']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
   QListWidget = WAIT['QListWidget']
@@ -52,14 +53,14 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QListWidgetItem that has a ritual and that Python
-  can call so far, 35 names in all: 'clone', 'listWidget', 'setSelected',
+  can call so far, 37 names in all: 'clone', 'listWidget', 'setSelected',
   'isSelected', 'setHidden', 'isHidden', 'flags', 'setFlags', 'text',
   'setText', 'icon', 'setIcon', 'statusTip', 'setStatusTip', 'toolTip',
   'setToolTip', 'whatsThis', 'setWhatsThis', 'font', 'setFont',
   'textAlignment', 'setTextAlignment', 'background', 'setBackground',
   'foreground', 'setForeground', 'checkState', 'setCheckState', 'sizeHint',
-  'setSizeHint', 'data', 'setData', '__lt__', 'type', 'listModel'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  'setSizeHint', 'data', 'setData', '__lt__', 'read', 'write', 'type',
+  'listModel'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +70,6 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QListWidgetItem::setTextAlignment(Qt::Alignment alignment)':
     takes in Python what 'void
     QListWidgetItem::setTextAlignment(Qt::AlignmentFlag alignment)' takes.
-  - Qt's 'void QListWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void QListWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QListWidgetItem &QListWidgetItem::operator=(const QListWidgetItem
     &other)': assignment: Python binds a name and has no operator for it.
 
@@ -88,9 +85,6 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QListWidgetItem back gives a copy the ritual made for
     Python, in a new cute QListWidgetItem.
-  - Each name of Qt's QListWidgetItem that has no cute function yet, 'read',
-    'write', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QListWidgetItem, each a class in here as in
@@ -982,27 +976,45 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def read(*__, **_) -> Never:
+  @overload(QDataStream)
+  def read(self, in_: QDataStream) -> None:
     """
-    Qt's 'void QListWidgetItem::read(QDataStream &in)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QListWidgetItem.read' has no cute function yet. Qt's 'void "
-        "QListWidgetItem::read(QDataStream &in)': takes a type Python has "
-        "no way to hand over yet.")
+    Calls Qt's 'void QListWidgetItem::read(QDataStream &in)'.
 
-  @staticmethod
-  def write(*__, **_) -> Never:
+    Qt's own words: https://doc.qt.io/qt-6/qlistwidgetitem.html#read
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QListWidgetItem::write(QDataStream &out) const': takes a type
-    Python has no way to hand over yet.
+    #  void QListWidgetItem::read(QDataStream &in)
+    self.uglySide.call(
+        'ritual_ZN15QListWidgetItem4readER11QDataStream',
+        self._addressOf(in_),
+    )
+
+  @overload(QDataStream)
+  def write(self, out: QDataStream) -> None:
     """
-    raise NotImplementedError(
-        "'QListWidgetItem.write' has no cute function yet. Qt's 'void "
-        "QListWidgetItem::write(QDataStream &out) const': takes a type "
-        "Python has no way to hand over yet.")
+    Calls Qt's 'void QListWidgetItem::write(QDataStream &out) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistwidgetitem.html#write
+
+    Parameters
+    ----------
+
+    out : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QListWidgetItem::write(QDataStream &out) const
+    self.uglySide.call(
+        'ritual_ZNK15QListWidgetItem5writeER11QDataStream',
+        self._addressOf(out),
+    )
 
 
 #  Qt's 'QList<QListWidgetItem *>': the list of QListWidgetItem, which

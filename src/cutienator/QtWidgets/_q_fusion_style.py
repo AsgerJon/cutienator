@@ -34,6 +34,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QApplication = WAIT['QApplication']
+  QFusionStylePrivate = WAIT['QFusionStylePrivate']
   QPainter = WAIT['QPainter']
   QPixmap = WAIT['QPixmap']
   QPoint = WAIT['QPoint']
@@ -67,7 +68,7 @@ class QFusionStyle(QCommonStyle):
   'hitTestComplexControl', 'subControlRect', 'generatedIconPixmap',
   'styleHint', 'itemPixmapRect', 'iconFromTheme', 'standardIcon',
   'standardPixmap', 'drawItemPixmap', 'drawItemText', 'polish', 'unpolish',
-  'isHighContrast', 'colorScheme'. It can be made from Python, in 1 way; see
+  'isHighContrast', 'colorScheme'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -81,10 +82,6 @@ class QFusionStyle(QCommonStyle):
     Python what 'QFusionStylePrivate *QFusionStyle::d_func()' takes.
   - Qt's 'QFusionStyle::~QFusionStyle()': the destructor: Python never
     removes a C++ QFusionStyle.
-  - Qt's 'void QFusionStyle::polish(QPalette &pal)': takes a type Python has
-    no way to hand over yet.
-  - Qt's 'QFusionStyle::QFusionStyle(QFusionStylePrivate &dd)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -161,6 +158,12 @@ class QFusionStyle(QCommonStyle):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFusionStyle'
+
+  #  What C++ makes a QFusionStyle of, unasked, where a QFusionStyle is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QFusionStyle is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFusionStylePrivate',)
 
   #  A C++ QFusionStyle Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -843,6 +846,28 @@ class QFusionStyle(QCommonStyle):
         'ritual_ZN12QFusionStyleC1Ev',
     ))
 
+  @overload(QFusionStylePrivate)
+  def __init__(self, dd: QFusionStylePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFusionStyle::QFusionStyle(QFusionStylePrivate &dd)', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfusionstyle.html#QFusionStyle
+
+    Parameters
+    ----------
+
+    dd : QFusionStylePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QFusionStyle::QFusionStyle(QFusionStylePrivate &dd)
+    self._noteCreation(QFusionStyle, lambda: Rituals.call(
+        'ritual_ZN12QFusionStyleC1ER19QFusionStylePrivate',
+        self._addressOf(dd),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1202,6 +1227,25 @@ class QFusionStyle(QCommonStyle):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QFusionStyle6polishEP12QApplication'
     self.uglySide.call(ritual, self._addressOf(app))
+
+  @overload(QPalette)
+  def polish(self, pal: QPalette) -> None:
+    """
+    Calls Qt's 'void QFusionStyle::polish(QPalette &pal)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfusionstyle.html#polish
+
+    Parameters
+    ----------
+
+    pal : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QFusionStyle::polish(QPalette &pal)
+    self.uglySide.call(
+        'ritual_ZN12QFusionStyle6polishER8QPalette', self._addressOf(pal),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

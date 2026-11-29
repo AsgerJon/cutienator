@@ -76,6 +76,13 @@ class QStencilTestArgumentsPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QStencilTestArgumentsPrivate'
 
+  #  What C++ makes a Qt3DRender::QStencilTestArgumentsPrivate of, unasked,
+  #  where a Qt3DRender::QStencilTestArgumentsPrivate is taken: the one
+  #  argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a Qt3DRender::QStencilTestArgumentsPrivate is
+  #  taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.QStencilTestArguments.StencilFaceMode',)
+
   #  Fallback Variables
 
   #  Private Variables

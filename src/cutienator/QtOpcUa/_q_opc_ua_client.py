@@ -7,6 +7,7 @@ QOpcUaClient binding of the Qt C++
 #  QtOpcUa/qopcuaclient.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +19,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QString, QUrl
   from . import QOpcUaAddNodeItem, QOpcUaAddReferenceItem
@@ -29,8 +30,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QOpcUaErrorState, QOpcUaExpandedNodeId
   from . import QOpcUaHistoryReadEventRequest, QOpcUaHistoryReadRawRequest
   from . import QOpcUaHistoryReadResponse, QOpcUaNode, QOpcUaPkiConfiguration
-  from . import QOpcUaReadItem, QOpcUaReadResult, QOpcUaWriteItem
-  from . import QOpcUaWriteResult
+  from . import QOpcUaQualifiedName, QOpcUaReadItem, QOpcUaReadResult
+  from . import QOpcUaWriteItem, QOpcUaWriteResult
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -73,20 +74,21 @@ class QOpcUaClient(QObject):
   -----------
 
   Every function of Qt's QOpcUaClient that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 57 names in all: 'metaObject', 'tr', 'd_func',
   'setApplicationIdentity', 'applicationIdentity', 'setPkiConfiguration',
   'pkiConfiguration', 'connectToEndpoint', 'disconnectFromEndpoint', 'node',
-  'updateNamespaceArray', 'namespaceArray', 'requestEndpoints',
-  'findServers', 'readNodeAttributes', 'writeNodeAttributes', 'addNode',
-  'deleteNode', 'addReference', 'deleteReference', 'endpoint', 'state',
-  'error', 'backend', 'setNamespaceAutoupdate',
-  'isNamespaceAutoupdateEnabled', 'setNamespaceAutoupdateInterval',
-  'namespaceAutoupdateInterval', 'setAuthenticationInformation',
-  'authenticationInformation', 'setConnectionSettings', 'connectionSettings',
-  'supportedSecurityPolicies', 'readHistoryData', 'readHistoryEvents',
-  'registerNodes', 'unregisterNodes', 'connected', 'disconnected',
-  'stateChanged', 'errorChanged', 'connectError', 'namespaceArrayUpdated',
-  'namespaceArrayChanged', 'endpointsRequestFinished', 'findServersFinished',
+  'updateNamespaceArray', 'namespaceArray', 'resolveExpandedNodeId',
+  'qualifiedNameFromNamespaceUri', 'requestEndpoints', 'findServers',
+  'readNodeAttributes', 'writeNodeAttributes', 'addNode', 'deleteNode',
+  'addReference', 'deleteReference', 'endpoint', 'state', 'error', 'backend',
+  'setNamespaceAutoupdate', 'isNamespaceAutoupdateEnabled',
+  'setNamespaceAutoupdateInterval', 'namespaceAutoupdateInterval',
+  'setAuthenticationInformation', 'authenticationInformation',
+  'setConnectionSettings', 'connectionSettings', 'supportedSecurityPolicies',
+  'readHistoryData', 'readHistoryEvents', 'registerNodes', 'unregisterNodes',
+  'connected', 'disconnected', 'stateChanged', 'errorChanged',
+  'connectError', 'namespaceArrayUpdated', 'namespaceArrayChanged',
+  'endpointsRequestFinished', 'findServersFinished',
   'readNodeAttributesFinished', 'writeNodeAttributesFinished',
   'addNodeFinished', 'deleteNodeFinished', 'addReferenceFinished',
   'deleteReferenceFinished', 'passwordForPrivateKeyRequired',
@@ -104,13 +106,6 @@ class QOpcUaClient(QObject):
     Python what 'QOpcUaClientPrivate *QOpcUaClient::d_func()' takes.
   - Qt's 'QOpcUaClient::~QOpcUaClient()': the destructor: Python never
     removes a C++ QOpcUaClient.
-  - Qt's 'QString QOpcUaClient::resolveExpandedNodeId(const
-    QOpcUaExpandedNodeId &expandedNodeId, bool *ok) const': takes a number to
-    change where it is.
-  - Qt's 'QOpcUaQualifiedName
-    QOpcUaClient::qualifiedNameFromNamespaceUri(const QString &namespaceUri,
-    const QString &name, bool *ok) const': takes a number to change where it
-    is.
   - Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
     QOpcUaClient::supportedUserTokenTypes() const': gives a type Python has
     no way to take yet.
@@ -135,7 +130,6 @@ class QOpcUaClient(QObject):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QOpcUaClient that has no cute function yet,
-    'qualifiedNameFromNamespaceUri', 'resolveExpandedNodeId',
     'supportedUserTokenTypes', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -323,6 +317,83 @@ class QOpcUaClient(QObject):
         'ritual_ZNK12QOpcUaClient14namespaceArrayEv',
     )
     return QStringList._cuteOwning(address)
+
+  @overload(QOpcUaExpandedNodeId)
+  def resolveExpandedNodeId(
+      self,
+      expandedNodeId: QOpcUaExpandedNodeId,
+  ) -> Tuple[str, bool]:
+    """
+    Calls Qt's 'QString QOpcUaClient::resolveExpandedNodeId(const
+    QOpcUaExpandedNodeId &expandedNodeId, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclient.html#resolveExpandedNodeId
+
+    Parameters
+    ----------
+
+    expandedNodeId : QOpcUaExpandedNodeId
+      Passed on as a value: Qt reads the C++ QOpcUaExpandedNodeId, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    Tuple[str, bool]
+      The text Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  QString QOpcUaClient::resolveExpandedNodeId(const QOpcUaExpandedNodeId
+    #      &expandedNodeId, bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK12QOpcUaClient21resolveExpandedNodeIdERK20QOpcUaExpanded'
+        'NodeIdPb',
+        self._valueOf(expandedNodeId), ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(str, str)
+  def qualifiedNameFromNamespaceUri(
+      self,
+      namespaceUri: str,
+      name: str,
+  ) -> Tuple[QOpcUaQualifiedName, bool]:
+    """
+    Calls Qt's 'QOpcUaQualifiedName
+    QOpcUaClient::qualifiedNameFromNamespaceUri(const QString &namespaceUri,
+    const QString &name, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclient.html#qualifiedNameFromNamespaceUri
+
+    Parameters
+    ----------
+
+    namespaceUri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[QOpcUaQualifiedName, bool]
+      A new cute QOpcUaQualifiedName around the copy Qt gave back. Python
+      owns it. Then what Qt left in 'ok'.
+    """
+    #  QOpcUaQualifiedName QOpcUaClient::qualifiedNameFromNamespaceUri(const
+    #      QString &namespaceUri, const QString &name, bool *ok) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK12QOpcUaClient29qualifiedNameFromNamespaceUriERK7QString'
+        'S2_Pb',
+        namespaceUri, name, ctypes.addressof(ok),
+    )
+    from . import QOpcUaQualifiedName
+    given = QOpcUaQualifiedName._cuteOwning(address)
+    return given, ok.value
 
   def endpoint(self) -> QOpcUaEndpointDescription:
     """
@@ -1685,34 +1756,6 @@ class QOpcUaClient(QObject):
         'EN6QOpcUa12UaStatusCodeE',
         self._valueOf(nodesToUnregister), statusCode.value,
     )
-
-  @staticmethod
-  def qualifiedNameFromNamespaceUri(*__, **_) -> Never:
-    """
-    Qt's 'QOpcUaQualifiedName
-    QOpcUaClient::qualifiedNameFromNamespaceUri(const QString &namespaceUri,
-    const QString &name, bool *ok) const': takes a number to change where it
-    is.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClient.qualifiedNameFromNamespaceUri' has no cute function "
-        "yet. Qt's 'QOpcUaQualifiedName "
-        "QOpcUaClient::qualifiedNameFromNamespaceUri(const QString "
-        "&namespaceUri, const QString &name, bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def resolveExpandedNodeId(*__, **_) -> Never:
-    """
-    Qt's 'QString QOpcUaClient::resolveExpandedNodeId(const
-    QOpcUaExpandedNodeId &expandedNodeId, bool *ok) const': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClient.resolveExpandedNodeId' has no cute function yet. "
-        "Qt's 'QString QOpcUaClient::resolveExpandedNodeId(const "
-        "QOpcUaExpandedNodeId &expandedNodeId, bool *ok) const': takes a "
-        "number to change where it is.")
 
   @staticmethod
   def supportedUserTokenTypes(*__, **_) -> Never:

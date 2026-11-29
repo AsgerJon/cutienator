@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtQuick import QQuickItem, QQuickTableView
@@ -26,6 +26,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQuickHeaderViewBasePrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuickHeaderViewBasePrivate = WAIT['QQuickHeaderViewBasePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +51,7 @@ class QQuickHeaderViewBase(QQuickTableView):
   Every function of Qt's QQuickHeaderViewBase that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
   'textRole', 'setTextRole', 'textRoleChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +65,6 @@ class QQuickHeaderViewBase(QQuickTableView):
     *QQuickHeaderViewBase::d_func()' takes.
   - Qt's 'QQuickHeaderViewBase::~QQuickHeaderViewBase()': the destructor:
     Python never removes a C++ QQuickHeaderViewBase.
-  - Qt's
-    'QQuickHeaderViewBase::QQuickHeaderViewBase(QQuickHeaderViewBasePrivate
-    &dd, QQuickItem *parent)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -260,6 +261,40 @@ class QQuickHeaderViewBase(QQuickTableView):
     self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.call(
         'ritual_ZN20QQuickHeaderViewBaseC1EN2Qt11OrientationEP10QQuickItem',
         orient.value, self._addressOf(parent),
+    ))
+
+  @overload(QQuickHeaderViewBasePrivate, QQuickItem)
+  @overload(QQuickHeaderViewBasePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickHeaderViewBasePrivate,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickHeaderViewBase::QQuickHeaderViewBase(QQuickHeaderViewBasePrivate
+    &dd, QQuickItem *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickheaderviewbase.html#QQuickHeaderViewBase
+
+    Parameters
+    ----------
+
+    dd : QQuickHeaderViewBasePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickHeaderViewBase::QQuickHeaderViewBase(QQuickHeaderViewBasePrivate
+    #      &dd, QQuickItem *parent)
+    self._noteCreation(QQuickHeaderViewBase, lambda: Rituals.call(
+        'ritual_ZN20QQuickHeaderViewBaseC1ER27QQuickHeaderViewBasePrivateP1'
+        '0QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

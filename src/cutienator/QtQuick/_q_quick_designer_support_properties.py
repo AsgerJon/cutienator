@@ -13,6 +13,7 @@ QQuickDesignerSupportProperties binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaProperty, QObject, QVariant
   from ..QtQml import QQmlContext, QQmlEngine, QQmlListReference
@@ -56,10 +57,10 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickDesignerSupportProperties that has a ritual
-  and that Python can call so far, 14 names in all:
+  and that Python can call so far, 15 names in all:
   'createNewDynamicProperty', 'registerNodeInstanceMetaObject',
   'registerCustomData', 'getResetValue', 'doResetProperty',
-  'hasValidResetBinding', 'setPropertyBinding',
+  'hasValidResetBinding', 'hasBindingForProperty', 'setPropertyBinding',
   'keepBindingFromGettingDeleted', 'isPropertyQObject',
   'readQObjectProperty', 'getPropertyCache', 'isPropertyBlackListed',
   'propertyNameListForWritableProperties', 'hasFullImplementedListInterface'.
@@ -69,9 +70,6 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QQuickDesignerSupportProperties::hasBindingForProperty(QObject
-    *object, QQmlContext *context, const QQuickDesignerSupport::PropertyName
-    &propertyName, bool *hasChanged)': takes a number to change where it is.
   - Qt's 'QQuickDesignerSupport::PropertyNameList
     QQuickDesignerSupportProperties::allPropertyNames(QObject *object, const
     QQuickDesignerSupport::PropertyName &baseName, QObjectList
@@ -95,8 +93,8 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickDesignerSupportProperties back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerSupportProperties.
   - Each name of Qt's QQuickDesignerSupportProperties that has no cute
-    function yet, 'allPropertyNames', 'hasBindingForProperty', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'allPropertyNames', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,6 +325,60 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(object, 'QObject'),
         CuteMixin._valueOf(propertyName),
     )
+
+  @staticmethod
+  @overload(QObject, QQmlContext, QByteArray)
+  @overload(QObject, NoneType, QByteArray)
+  @overload(NoneType, QQmlContext, QByteArray)
+  @overload(NoneType, NoneType, QByteArray)
+  def hasBindingForProperty(
+      object: Optional[QObject],
+      context: Optional[QQmlContext],
+      propertyName: QByteArray,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool
+    QQuickDesignerSupportProperties::hasBindingForProperty(QObject *object,
+    QQmlContext *context, const QQuickDesignerSupport::PropertyName
+    &propertyName, bool *hasChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportproperties.html
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    context : Optional[QQmlContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'hasChanged'.
+    """
+    #  bool QQuickDesignerSupportProperties::hasBindingForProperty(QObject
+    #      *object, QQmlContext *context, const
+    #      QQuickDesignerSupport::PropertyName &propertyName, bool
+    #      *hasChanged)
+    hasChanged = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN31QQuickDesignerSupportProperties21hasBindingForPropertyE'
+        'P7QObjectP11QQmlContextRK10QByteArrayPb',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(context), CuteMixin._valueOf(propertyName),
+        ctypes.addressof(hasChanged),
+    )
+    return given, hasChanged.value
 
   @staticmethod
   @overload(QObject, QQmlContext, QByteArray, str)
@@ -684,18 +736,3 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
         "const QQuickDesignerSupport::PropertyName &baseName, QObjectList "
         "*inspectedObjects, int depth)': names 'QObjectList', which has no "
         "cute class yet.")
-
-  @staticmethod
-  def hasBindingForProperty(*__, **_) -> Never:
-    """
-    Qt's 'bool QQuickDesignerSupportProperties::hasBindingForProperty(QObject
-    *object, QQmlContext *context, const QQuickDesignerSupport::PropertyName
-    &propertyName, bool *hasChanged)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQuickDesignerSupportProperties.hasBindingForProperty' has no "
-        "cute function yet. Qt's 'bool "
-        "QQuickDesignerSupportProperties::hasBindingForProperty(QObject "
-        "*object, QQmlContext *context, const "
-        "QQuickDesignerSupport::PropertyName &propertyName, bool "
-        "*hasChanged)': takes a number to change where it is.")

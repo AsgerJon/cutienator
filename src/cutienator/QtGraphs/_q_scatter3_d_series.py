@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QScatter3DSeriesPrivate = WAIT['QtGraphs:QScatter3DSeriesPrivate']
   QScatterDataItem = WAIT['QtGraphs:QScatterDataItem']
   QScatterDataProxy = WAIT['QtGraphs:QScatterDataProxy']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
@@ -57,7 +58,7 @@ class QScatter3DSeries(QAbstract3DSeries):
   'axisZ', 'resetAxisX', 'resetAxisY', 'resetAxisZ', 'dataProxyChanged',
   'selectedItemChanged', 'itemSizeChanged', 'dataArrayChanged',
   'scaleArrayChanged', 'axisXChanged', 'axisYChanged', 'axisZChanged'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +74,6 @@ class QScatter3DSeries(QAbstract3DSeries):
     inner workings.
   - Qt's 'QScatter3DSeries::~QScatter3DSeries()': the destructor: Python
     never removes a C++ QScatter3DSeries.
-  - Qt's 'QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate &d,
-    QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -575,6 +574,40 @@ class QScatter3DSeries(QAbstract3DSeries):
     self._noteCreation(QScatter3DSeries, lambda: Rituals.call(
         'ritual_ZN16QScatter3DSeriesC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QScatter3DSeriesPrivate)
+  @overload(QScatter3DSeriesPrivate, QObject)
+  @overload(QScatter3DSeriesPrivate, NoneType)
+  def __init__(
+      self,
+      d: QScatter3DSeriesPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate &d, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatter3dseries.html#QScatter3DSeries
+
+    Parameters
+    ----------
+
+    d : QScatter3DSeriesPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScatter3DSeries::QScatter3DSeries(QScatter3DSeriesPrivate &d, QObject
+    #      *parent)
+    self._noteCreation(QScatter3DSeries, lambda: Rituals.call(
+        'ritual_ZN16QScatter3DSeriesC1ER23QScatter3DSeriesPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

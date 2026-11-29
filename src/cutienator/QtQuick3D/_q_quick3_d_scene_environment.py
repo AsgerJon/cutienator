@@ -109,11 +109,12 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     QQuick3DSceneEnvironment::effects()': gives a type Python has no way to
     take yet.
   - Qt's 'void QQuick3DSceneEnvironment::setTemporalAAMode(const
-    QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': takes a type
-    Python has no way to hand over yet.
+    QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': names
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode', which has
+    no cute class yet.
   - Qt's 'const QVector<QQuick3DEffect *>
-    &QQuick3DSceneEnvironment::effectList() const': gives a type Python has
-    no way to take yet.
+    &QQuick3DSceneEnvironment::effectList() const': gives
+    'QVector<QQuick3DEffect *>', which has no cute class yet.
   - Qt's 'void QQuick3DSceneEnvironment::qmlAppendEffect(
     QQmlListProperty<QQuick3DEffect> *list, QQuick3DEffect *effect)': names
     'QQmlListProperty<QQuick3DEffect>', which has no cute class yet.
@@ -2116,8 +2117,8 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuick3DSceneEnvironment::itemChange(ItemChange a0,
@@ -2129,10 +2130,10 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -2145,7 +2146,7 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
       ritual = (
           'ritual_own_ZN24QQuick3DSceneEnvironment10itemChangeEN14QQuick3DO'
           'bject10ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QQuick3DSceneManager)
   @overload(NoneType)
@@ -2180,14 +2181,14 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   def effectList(*__, **_) -> Never:
     """
     Qt's 'const QVector<QQuick3DEffect *>
-    &QQuick3DSceneEnvironment::effectList() const': gives a type Python has
-    no way to take yet.
+    &QQuick3DSceneEnvironment::effectList() const': gives
+    'QVector<QQuick3DEffect *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DSceneEnvironment.effectList' has no cute function yet. "
         "Qt's 'const QVector<QQuick3DEffect *> "
-        "&QQuick3DSceneEnvironment::effectList() const': gives a type "
-        "Python has no way to take yet.")
+        "&QQuick3DSceneEnvironment::effectList() const': gives "
+        "'QVector<QQuick3DEffect *>', which has no cute class yet.")
 
   @staticmethod
   def effects(*__, **_) -> Never:
@@ -2263,11 +2264,13 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   def setTemporalAAMode(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DSceneEnvironment::setTemporalAAMode(const
-    QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': takes a type
-    Python has no way to hand over yet.
+    QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': names
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QQuick3DSceneEnvironment.setTemporalAAMode' has no cute function "
         "yet. Qt's 'void QQuick3DSceneEnvironment::setTemporalAAMode(const "
-        "QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': takes a "
-        "type Python has no way to hand over yet.")
+        "QQuick3DEnvironmentTemporalAAMode &newTemporalAAMode)': names "
+        "'QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode', "
+        "which has no cute class yet.")

@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QModelIndex
-  from ..QtCore import QSize
+  from ..QtCore import QObjectPrivate, QSize
   from ..QtGui import QHelpEvent, QPainter
   from . import QAbstractItemDelegatePrivate, QAbstractItemView
   from . import QStyleOptionViewItem, QWidget
@@ -33,6 +33,7 @@ else:
   QEvent = WAIT['QEvent']
   QHelpEvent = WAIT['QHelpEvent']
   QModelIndex = WAIT['QModelIndex']
+  QObjectPrivate = WAIT['QObjectPrivate']
   QPainter = WAIT['QPainter']
   QStyleOptionViewItem = WAIT['QStyleOptionViewItem']
   QWidget = WAIT['QWidget']
@@ -58,7 +59,7 @@ class QAbstractItemDelegate(QObject):
   'sizeHint', 'createEditor', 'destroyEditor', 'setEditorData',
   'setModelData', 'updateEditorGeometry', 'editorEvent', 'handleEditorEvent',
   'helpEvent', 'commitData', 'closeEditor', 'sizeHintChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +72,6 @@ class QAbstractItemDelegate(QObject):
     Python never removes a C++ QAbstractItemDelegate.
   - Qt's 'QList<int> QAbstractItemDelegate::paintingRoles() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func()
     const': takes in Python what 'QAbstractItemDelegatePrivate
     *QAbstractItemDelegate::d_func()' takes.
@@ -170,6 +169,12 @@ class QAbstractItemDelegate(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemDelegate'
+
+  #  What C++ makes a QAbstractItemDelegate of, unasked, where a
+  #  QAbstractItemDelegate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractItemDelegate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObjectPrivate',)
 
   #  A C++ QAbstractItemDelegate Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -531,6 +536,41 @@ class QAbstractItemDelegate(QObject):
     self._noteCreation(QAbstractItemDelegate, lambda: Rituals.call(
         'ritual_ZN21QAbstractItemDelegateC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemdelegate.html#QAbstractItemDelegate
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QAbstractItemDelegate::QAbstractItemDelegate(QObjectPrivate &a0,
+    #      QObject *parent)
+    self._noteCreation(QAbstractItemDelegate, lambda: Rituals.call(
+        'ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

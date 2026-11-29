@@ -1285,7 +1285,7 @@ class QMetaObjectPublisher(QObject):
 
   @overload(QTimerEvent)
   @overload(NoneType)
-  def timerEvent(self, a0: Optional[QTimerEvent]) -> None:
+  def timerEvent(self, event: Optional[QTimerEvent]) -> None:
     """
     Calls Qt's 'void QMetaObjectPublisher::timerEvent(QTimerEvent *a0)'.
 
@@ -1295,7 +1295,7 @@ class QMetaObjectPublisher(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QTimerEvent]
+    event : Optional[QTimerEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1304,7 +1304,7 @@ class QMetaObjectPublisher(QObject):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN20QMetaObjectPublisher10timerEventEP11QTimerEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   def onBlockUpdatesChanged(self) -> None:
     """

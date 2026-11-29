@@ -12,6 +12,7 @@ QHttpNetworkReplyPrivate binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QObjectPrivate
 from . import QHttpNetworkHeaderPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QIODevice, QUrl
   from . import QByteDataBuffer
@@ -57,13 +58,14 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
   -----------
 
   Every function of Qt's QHttpNetworkReplyPrivate that has a ritual and that
-  Python can call so far, 20 names in all: 'readStatus', 'parseStatus',
+  Python can call so far, 21 names in all: 'readStatus', 'parseStatus',
   'readHeader', 'parseHeader', 'appendHeaderField', 'readBody',
   'readBodyFast', 'clear', 'clearHttpLayerInformation', 'readReplyBodyRaw',
-  'readReplyBodyChunked', 'isRedirecting', 'shouldEmitSignals',
-  'expectContent', 'eraseData', 'bytesAvailable', 'isChunked',
-  'isConnectionCloseEnabled', 'isCompressed', 'removeAutoDecompressHeader'.
-  It can be made from Python, in 1 way; see '__init__'.
+  'readReplyBodyChunked', 'getChunkSize', 'isRedirecting',
+  'shouldEmitSignals', 'expectContent', 'eraseData', 'bytesAvailable',
+  'isChunked', 'isConnectionCloseEnabled', 'isCompressed',
+  'removeAutoDecompressHeader'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +74,6 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     destructor: Python never removes a C++ QHttpNetworkReplyPrivate.
   - Qt's 'qint64 QHttpNetworkReplyPrivate::readBodyVeryFast(QIODevice
     *socket, char *b)': names 'char', which has no cute class yet.
-  - Qt's 'qint64 QHttpNetworkReplyPrivate::getChunkSize(QIODevice *in, qint64
-    *chunkSize)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -87,8 +87,8 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     is as in C++.
   - Python never removes the C++ QHttpNetworkReplyPrivate.
   - Each name of Qt's QHttpNetworkReplyPrivate that has no cute function yet,
-    'getChunkSize', 'readBodyVeryFast', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'readBodyVeryFast', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpNetworkReplyPrivate, each a class in
@@ -128,6 +128,12 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
       'QHttpNetworkHeaderPrivate':
           'ritual_cast_QHttpNetworkReplyPrivate_QHttpNetworkHeaderPrivate',
   }
+
+  #  What C++ makes a QHttpNetworkReplyPrivate of, unasked, where a
+  #  QHttpNetworkReplyPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QHttpNetworkReplyPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QUrl',)
 
   #  Fallback Variables
 
@@ -525,6 +531,38 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
         self._addressOf(in_), self._addressOf(out),
     )
 
+  @overload(QIODevice)
+  @overload(NoneType)
+  def getChunkSize(self, in_: Optional[QIODevice]) -> Tuple[int, int]:
+    """
+    Calls Qt's 'qint64 QHttpNetworkReplyPrivate::getChunkSize(QIODevice *in,
+    qint64 *chunkSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpnetworkreplyprivate.html#getChunkSize
+
+    Parameters
+    ----------
+
+    in_ : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'chunkSize'.
+    """
+    #  qint64 QHttpNetworkReplyPrivate::getChunkSize(QIODevice *in, qint64
+    #      *chunkSize)
+    chunkSize = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZN24QHttpNetworkReplyPrivate12getChunkSizeEP9QIODevicePx',
+        self._addressOf(in_), ctypes.addressof(chunkSize),
+    )
+    return given, chunkSize.value
+
   def shouldEmitSignals(self) -> bool:
     """
     Calls Qt's 'bool QHttpNetworkReplyPrivate::shouldEmitSignals()'.
@@ -594,17 +632,6 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
     self.uglySide.call(
         'ritual_ZN24QHttpNetworkReplyPrivate26removeAutoDecompressHeaderEv',
     )
-
-  @staticmethod
-  def getChunkSize(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QHttpNetworkReplyPrivate::getChunkSize(QIODevice *in, qint64
-    *chunkSize)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QHttpNetworkReplyPrivate.getChunkSize' has no cute function yet. "
-        "Qt's 'qint64 QHttpNetworkReplyPrivate::getChunkSize(QIODevice *in, "
-        "qint64 *chunkSize)': takes a number to change where it is.")
 
   @staticmethod
   def readBodyVeryFast(*__, **_) -> Never:

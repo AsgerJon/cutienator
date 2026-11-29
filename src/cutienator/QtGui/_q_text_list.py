@@ -206,7 +206,7 @@ class QTextList(QTextBlockGroup):
     return QTextBlock._cuteOwning(address)
 
   @overload(QTextBlock)
-  def itemNumber(self, a0: QTextBlock) -> int:
+  def itemNumber(self, blockIt: QTextBlock) -> int:
     """
     Calls Qt's 'int QTextList::itemNumber(const QTextBlock &a0) const'.
 
@@ -215,17 +215,18 @@ class QTextList(QTextBlockGroup):
     Parameters
     ----------
 
-    a0 : QTextBlock
+    blockIt : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
     #  int QTextList::itemNumber(const QTextBlock &a0) const
     return self.uglySide.call(
-        'ritual_ZNK9QTextList10itemNumberERK10QTextBlock', self._valueOf(a0),
+        'ritual_ZNK9QTextList10itemNumberERK10QTextBlock',
+        self._valueOf(blockIt),
     )
 
   @overload(QTextBlock)
-  def itemText(self, a0: QTextBlock) -> str:
+  def itemText(self, blockIt: QTextBlock) -> str:
     """
     Calls Qt's 'QString QTextList::itemText(const QTextBlock &a0) const'.
 
@@ -234,7 +235,7 @@ class QTextList(QTextBlockGroup):
     Parameters
     ----------
 
-    a0 : QTextBlock
+    blockIt : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
 
@@ -246,7 +247,8 @@ class QTextList(QTextBlockGroup):
     """
     #  QString QTextList::itemText(const QTextBlock &a0) const
     return self.uglySide.call(
-        'ritual_ZNK9QTextList8itemTextERK10QTextBlock', self._valueOf(a0),
+        'ritual_ZNK9QTextList8itemTextERK10QTextBlock',
+        self._valueOf(blockIt),
     )
 
   def format(self) -> QTextListFormat:
@@ -361,7 +363,7 @@ class QTextList(QTextBlockGroup):
     self.uglySide.call('ritual_ZN9QTextList10removeItemEi', i)
 
   @overload(QTextBlock)
-  def remove(self, a0: QTextBlock) -> None:
+  def remove(self, block: QTextBlock) -> None:
     """
     Calls Qt's 'void QTextList::remove(const QTextBlock &a0)'.
 
@@ -370,13 +372,13 @@ class QTextList(QTextBlockGroup):
     Parameters
     ----------
 
-    a0 : QTextBlock
+    block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
     """
     #  void QTextList::remove(const QTextBlock &a0)
     self.uglySide.call(
-        'ritual_ZN9QTextList6removeERK10QTextBlock', self._valueOf(a0),
+        'ritual_ZN9QTextList6removeERK10QTextBlock', self._valueOf(block),
     )
 
   @overload(QTextBlock)

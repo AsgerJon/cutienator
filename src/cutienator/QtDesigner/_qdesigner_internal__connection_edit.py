@@ -29,6 +29,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPoint, QRect
   from ..QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent, QPaintEvent
   from ..QtGui import QPainter, QResizeEvent, QShowEvent, QUndoStack
+  from ..QtWidgets import QMenu
   from . import QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -37,6 +38,7 @@ else:
   QContextMenuEvent = WAIT['QContextMenuEvent']
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
   QKeyEvent = WAIT['QKeyEvent']
+  QMenu = WAIT['QMenu']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
   QPainter = WAIT['QPainter']
@@ -65,7 +67,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   -----------
 
   Every function of Qt's qdesigner_internal::ConnectionEdit that has a ritual
-  and that Python can call so far, 56 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 57 names in all: 'metaObject', 'tr',
   'setSelected', 'selected', 'connectionCount', 'connection',
   'indexOfConnection', 'setSource', 'setTarget', 'undoStack', 'clear',
   'showEvent', 'aboutToAddConnection', 'connectionAdded',
@@ -75,12 +77,13 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   'objectRemoved', 'updateLines', 'enableUpdateBackground', 'paintEvent',
   'mouseMoveEvent', 'mousePressEvent', 'mouseReleaseEvent', 'keyPressEvent',
   'mouseDoubleClickEvent', 'resizeEvent', 'contextMenuEvent',
-  'createConnection', 'modifyConnection', 'widgetAt', 'addConnection',
-  'widgetRect', 'endConnection', 'takeConnection', 'newlyAddedConnection',
-  'clearNewlyAddedConnection', 'findObjectsUnderMouse', 'startConnection',
-  'continueConnection', 'abortConnection', 'startDrag', 'continueDrag',
-  'endDrag', 'adjustHotSopt', 'connectionAt', 'endPointAt', 'paintLabel'. It
-  can be made from Python, in 1 way; see '__init__'.
+  'createConnection', 'modifyConnection', 'widgetAt', 'createContextMenu',
+  'addConnection', 'widgetRect', 'endConnection', 'takeConnection',
+  'newlyAddedConnection', 'clearNewlyAddedConnection',
+  'findObjectsUnderMouse', 'startConnection', 'continueConnection',
+  'abortConnection', 'startDrag', 'continueDrag', 'endDrag', 'adjustHotSopt',
+  'connectionAt', 'endPointAt', 'paintLabel'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,19 +97,18 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     destructor: Python never removes a C++
     qdesigner_internal::ConnectionEdit.
   - Qt's 'const QPointer<QWidget>
-    &qdesigner_internal::ConnectionEdit::background() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void qdesigner_internal::ConnectionEdit::createContextMenu(QMenu
-    &menu)': takes a type Python has no way to hand over yet.
+    &qdesigner_internal::ConnectionEdit::background() const': gives
+    'QPointer<QWidget>', which has no cute class yet.
   - Qt's 'State qdesigner_internal::ConnectionEdit::state() const': gives the
     enum 'qdesigner_internal::ConnectionEdit::State', whose class cannot be
     named here.
   - Qt's 'const ConnectionList
-    &qdesigner_internal::ConnectionEdit::connectionList() const': gives a
-    type Python has no way to take yet.
+    &qdesigner_internal::ConnectionEdit::connectionList() const': gives
+    'QList<qdesigner_internal::Connection *>', which has no cute class yet.
   - Qt's 'const ConnectionSet
-    &qdesigner_internal::ConnectionEdit::selection() const': gives a type
-    Python has no way to take yet.
+    &qdesigner_internal::ConnectionEdit::selection() const': gives
+    'QHash<qdesigner_internal::Connection *, qdesigner_internal::Connection
+    *>', which has no cute class yet.
   - Qt's 'void qdesigner_internal::ConnectionEdit::paintConnection(QPainter
     *p, Connection *con, WidgetSet *heavy_highlight_set, WidgetSet
     *light_highlight_set) const': names
@@ -132,9 +134,9 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::ConnectionEdit that has no cute
-    function yet, 'background', 'connectionList', 'createContextMenu',
-    'paintConnection', 'selection', 'state', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'background', 'connectionList', 'paintConnection',
+    'selection', 'state', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -820,7 +822,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
 
   @overload(QShowEvent)
   @overload(NoneType)
-  def showEvent(self, a0: Optional[QShowEvent]) -> None:
+  def showEvent(self, event: Optional[QShowEvent]) -> None:
     """
     Calls Qt's 'void qdesigner_internal::ConnectionEdit::showEvent(QShowEvent
     *a0)'.
@@ -831,7 +833,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
     Parameters
     ----------
 
-    a0 : Optional[QShowEvent]
+    event : Optional[QShowEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -843,7 +845,7 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
       ritual = (
           'ritual_own_ZN18qdesigner_internal14ConnectionEdit9showEventEP10Q'
           'ShowEvent')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(int)
   def aboutToAddConnection(self, idx: int) -> None:
@@ -1475,6 +1477,30 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
           'ionEPNS_10ConnectionE')
     self.uglySide.call(ritual, self._addressOf(con))
 
+  @overload(QMenu)
+  def createContextMenu(self, menu: QMenu) -> None:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::ConnectionEdit::createContextMenu(QMenu &menu)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-connectionedit.html
+
+    Parameters
+    ----------
+
+    menu : QMenu
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void qdesigner_internal::ConnectionEdit::createContextMenu(QMenu
+    #      &menu)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14ConnectionEdit17createContextMenuER'
+        '5QMenu',
+        self._addressOf(menu),
+    )
+
   @overload(WAIT['qdesigner_internal.Connection'])
   @overload(NoneType)
   def addConnection(
@@ -1869,39 +1895,28 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   def background(*__, **_) -> Never:
     """
     Qt's 'const QPointer<QWidget>
-    &qdesigner_internal::ConnectionEdit::background() const': gives a type
-    Python has no way to take yet.
+    &qdesigner_internal::ConnectionEdit::background() const': gives
+    'QPointer<QWidget>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ConnectionEdit.background' has no cute "
         "function yet. Qt's 'const QPointer<QWidget> "
-        "&qdesigner_internal::ConnectionEdit::background() const': gives a "
-        "type Python has no way to take yet.")
+        "&qdesigner_internal::ConnectionEdit::background() const': gives "
+        "'QPointer<QWidget>', which has no cute class yet.")
 
   @staticmethod
   def connectionList(*__, **_) -> Never:
     """
     Qt's 'const ConnectionList
-    &qdesigner_internal::ConnectionEdit::connectionList() const': gives a
-    type Python has no way to take yet.
+    &qdesigner_internal::ConnectionEdit::connectionList() const': gives
+    'QList<qdesigner_internal::Connection *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ConnectionEdit.connectionList' has no cute "
         "function yet. Qt's 'const ConnectionList "
         "&qdesigner_internal::ConnectionEdit::connectionList() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def createContextMenu(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::ConnectionEdit::createContextMenu(QMenu
-    &menu)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ConnectionEdit.createContextMenu' has no cute "
-        "function yet. Qt's 'void "
-        "qdesigner_internal::ConnectionEdit::createContextMenu(QMenu "
-        "&menu)': takes a type Python has no way to hand over yet.")
+        "gives 'QList<qdesigner_internal::Connection *>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def paintConnection(*__, **_) -> Never:
@@ -1924,14 +1939,16 @@ class ConnectionEdit(QWidget, qdesigner_internal.CETypes):
   def selection(*__, **_) -> Never:
     """
     Qt's 'const ConnectionSet
-    &qdesigner_internal::ConnectionEdit::selection() const': gives a type
-    Python has no way to take yet.
+    &qdesigner_internal::ConnectionEdit::selection() const': gives
+    'QHash<qdesigner_internal::Connection *, qdesigner_internal::Connection
+    *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ConnectionEdit.selection' has no cute function "
         "yet. Qt's 'const ConnectionSet "
-        "&qdesigner_internal::ConnectionEdit::selection() const': gives a "
-        "type Python has no way to take yet.")
+        "&qdesigner_internal::ConnectionEdit::selection() const': gives "
+        "'QHash<qdesigner_internal::Connection *, "
+        "qdesigner_internal::Connection *>', which has no cute class yet.")
 
   @staticmethod
   def state(*__, **_) -> Never:

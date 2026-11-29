@@ -14,11 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QIODevice
+from ..QtCore import QIODevice, QObject
 from . import QtCoap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
   from . import QCoapMessage, QCoapReplyPrivate, QCoapRequest
@@ -28,6 +28,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QCoapMessage = WAIT['QCoapMessage']
+  QCoapReplyPrivate = WAIT['QCoapReplyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +50,8 @@ class QCoapReply(QIODevice):
   call so far, 19 names in all: 'metaObject', 'tr', 'responseCode',
   'message', 'request', 'url', 'method', 'errorReceived', 'isRunning',
   'isFinished', 'isAborted', 'isSuccessful', 'abortRequest', 'finished',
-  'notified', 'error', 'aborted', 'writeData', 'd_func'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'notified', 'error', 'aborted', 'writeData', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QCoapReply(QIODevice):
     'char', which has no cute class yet.
   - Qt's 'const QCoapReplyPrivate *QCoapReply::d_func() const': takes in
     Python what 'QCoapReplyPrivate *QCoapReply::d_func()' takes.
-  - Qt's 'QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -87,9 +85,6 @@ class QCoapReply(QIODevice):
   - Qt tells when it has removed the C++ QCoapReply. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QCoapReply that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,16 +336,36 @@ class QCoapReply(QIODevice):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QCoapReplyPrivate)
+  @overload(QCoapReplyPrivate, QObject)
+  @overload(QCoapReplyPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QCoapReplyPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)':
-    takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QCoapReply::QCoapReply(QCoapReplyPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapreply.html#QCoapReply
+
+    Parameters
+    ----------
+
+    dd : QCoapReplyPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QCoapReply.__init__' has no cute function yet. Qt's "
-        "'QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)': "
-        "takes a type Python has no way to hand over yet.")
+    #  QCoapReply::QCoapReply(QCoapReplyPrivate &dd, QObject *parent)
+    self._noteCreation(QCoapReply, lambda: Rituals.call(
+        'ritual_ZN10QCoapReplyC1ER17QCoapReplyPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

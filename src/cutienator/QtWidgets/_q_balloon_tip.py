@@ -207,7 +207,7 @@ class QBalloonTip(QWidget):
 
   @overload(QResizeEvent)
   @overload(NoneType)
-  def resizeEvent(self, a0: Optional[QResizeEvent]) -> None:
+  def resizeEvent(self, ev: Optional[QResizeEvent]) -> None:
     """
     Calls Qt's 'void QBalloonTip::resizeEvent(QResizeEvent *a0)'.
 
@@ -216,7 +216,7 @@ class QBalloonTip(QWidget):
     Parameters
     ----------
 
-    a0 : Optional[QResizeEvent]
+    ev : Optional[QResizeEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -224,7 +224,7 @@ class QBalloonTip(QWidget):
     ritual = 'ritual_ZN11QBalloonTip11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QBalloonTip11resizeEventEP12QResizeEvent'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
   @overload(NoneType)

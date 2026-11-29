@@ -165,6 +165,12 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGRenderDefaultMaterial'
 
+  #  What C++ makes a QSSGRenderDefaultMaterial of, unasked, where a
+  #  QSSGRenderDefaultMaterial is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSSGRenderDefaultMaterial is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSSGRenderGraphObject.Type',)
+
   #  Fallback Variables
 
   #  Private Variables

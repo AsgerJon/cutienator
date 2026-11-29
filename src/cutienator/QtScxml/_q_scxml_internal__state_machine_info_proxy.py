@@ -49,15 +49,16 @@ class StateMachineInfoProxy(QObject):
     QScxmlInternal::StateMachineInfoProxy::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
   - Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
   - Qt's 'void
     QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
+    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -196,41 +197,45 @@ class StateMachineInfoProxy(QObject):
   def statesEntered(*__, **_) -> Never:
     """
     Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlInternal.StateMachineInfoProxy.statesEntered' has no cute "
         "function yet. Qt's 'void "
         "QScxmlInternal::StateMachineInfoProxy::statesEntered(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
+        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def statesExited(*__, **_) -> Never:
     """
     Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': takes a type Python has
-    no way to hand over yet.
+    QList<QScxmlStateMachineInfo::StateId> &states)': names
+    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlInternal.StateMachineInfoProxy.statesExited' has no cute "
         "function yet. Qt's 'void "
         "QScxmlInternal::StateMachineInfoProxy::statesExited(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
+        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def transitionsTriggered(*__, **_) -> Never:
     """
     Qt's 'void
     QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes a type
-    Python has no way to hand over yet.
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
+    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QScxmlInternal.StateMachineInfoProxy.transitionsTriggered' has no "
         "cute function yet. Qt's 'void "
         "QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const "
-        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': takes "
-        "a type Python has no way to hand over yet.")
+        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names "
+        "'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute "
+        "class yet.")

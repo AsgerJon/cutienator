@@ -82,6 +82,12 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCompletionEngine'
 
+  #  What C++ makes a QCompletionEngine of, unasked, where a
+  #  QCompletionEngine is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QCompletionEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCompleterPrivate',)
+
   #  A C++ QCompletionEngine Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -341,7 +347,12 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     return QMatchData._cuteOwning(address)
 
   @overload(str, QModelIndex, QMatchData)
-  def saveInCache(self, a0: str, a1: QModelIndex, a2: QMatchData) -> None:
+  def saveInCache(
+      self,
+      part: str,
+      parent: QModelIndex,
+      m: QMatchData,
+  ) -> None:
     """
     Calls Qt's 'void QCompletionEngine::saveInCache(QString a0, const
     QModelIndex &a1, const QMatchData &a2)'.
@@ -351,14 +362,14 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
+    part : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : QMatchData
+    m : QMatchData
       Passed on as a value: Qt reads the C++ QMatchData, which stays Python's
       own.
     """
@@ -367,11 +378,11 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN17QCompletionEngine11saveInCacheE7QStringRK11QModelIndexR'
         'K10QMatchData',
-        a0, self._valueOf(a1), self._valueOf(a2),
+        part, self._valueOf(parent), self._valueOf(m),
     )
 
   @overload(int)
-  def filterOnDemand(self, a0: int) -> None:
+  def filterOnDemand(self, n: int) -> None:
     """
     Calls Qt's 'void QCompletionEngine::filterOnDemand(int a0)'.
 
@@ -381,11 +392,11 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    n : int
       Passed on as it is.
     """
     #  void QCompletionEngine::filterOnDemand(int a0)
     ritual = 'ritual_ZN17QCompletionEngine14filterOnDemandEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QCompletionEngine14filterOnDemandEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, n)

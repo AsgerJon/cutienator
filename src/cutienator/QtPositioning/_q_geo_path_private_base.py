@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -42,22 +43,18 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   -----------
 
   Every function of Qt's QGeoPathPrivateBase that has a ritual and that
-  Python can call so far, 19 names in all: 'isValid', 'isEmpty', 'center',
-  'boundingGeoRectangle', 'hash', 'path', 'length', 'size', 'coordinateAt',
-  'containsCoordinate', 'translate', 'setPath', 'clearPath', 'addCoordinate',
-  'insertCoordinate', 'replaceCoordinate', 'removeCoordinate', 'markDirty',
-  'ensureBoundingBoxUpdated'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 20 names in all: 'isValid', 'isEmpty', 'center',
+  '__eq__', 'boundingGeoRectangle', 'hash', 'path', 'length', 'size',
+  'coordinateAt', 'containsCoordinate', 'translate', 'setPath', 'clearPath',
+  'addCoordinate', 'insertCoordinate', 'replaceCoordinate',
+  'removeCoordinate', 'markDirty', 'ensureBoundingBoxUpdated'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGeoPathPrivateBase::QGeoPathPrivateBase(const QGeoPathPrivateBase
-    &other)': takes a type Python has no way to hand over yet.
   - Qt's 'QGeoPathPrivateBase::~QGeoPathPrivateBase()': the destructor:
     Python never removes a C++ QGeoPathPrivateBase.
-  - Qt's 'bool QGeoPathPrivateBase::operator==(const QGeoShapePrivate &other)
-    const': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -432,6 +429,38 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QGeoShapePrivate)
+  def __eq__(self, other: QGeoShapePrivate) -> bool:
+    """
+    Calls Qt's 'bool QGeoPathPrivateBase::operator==(const QGeoShapePrivate
+    &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopathprivatebase.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoShapePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoPathPrivateBase::operator==(const QGeoShapePrivate &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK19QGeoPathPrivateBaseeqERK16QGeoShapePrivate',
+        self._addressOf(other),
+    )
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,6 +503,29 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
     self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.call(
         'ritual_ZN19QGeoPathPrivateBaseC1ERK5QListI14QGeoCoordinateE',
         self._valueOf(path),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoPathPrivateBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoPathPrivateBase::QGeoPathPrivateBase(const QGeoPathPrivateBase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopathprivatebase.html#QGeoPathPrivateBase
+
+    Parameters
+    ----------
+
+    other : QGeoPathPrivateBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QGeoPathPrivateBase::QGeoPathPrivateBase(const QGeoPathPrivateBase
+    #      &other)
+    self._noteCreation(QGeoPathPrivateBase, lambda: Rituals.call(
+        'ritual_ZN19QGeoPathPrivateBaseC1ERKS_', self._addressOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

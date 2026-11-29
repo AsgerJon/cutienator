@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QXmlStreamAttributes
   from ..QtGui import QColor, QPen
-  from . import QSvgDocument, QSvgStyleProperty
+  from . import QSvgCssHandler, QSvgDocument, QSvgStyleProperty
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,13 +51,13 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgHandler that has a ritual and that Python can
-  call so far, 29 names in all: 'device', 'document', 'ok', 'errorString',
+  call so far, 30 names in all: 'device', 'document', 'ok', 'errorString',
   'lineNumber', 'setDefaultCoordinateSystem', 'defaultCoordinateSystem',
   'pushColor', 'pushColorCopy', 'popColor', 'currentColor',
   'pushUnresolvedStyle', 'setCurrentSvgFontFamily', 'setInStyle', 'inStyle',
-  'setAnimPeriod', 'animationDuration', 'defaultPen', 'options',
-  'animatorType', 'trustedSourceMode', 'startElement', 'endElement',
-  'characters', 'processingInstruction', 'init', 'parse',
+  'cssHandler', 'setAnimPeriod', 'animationDuration', 'defaultPen',
+  'options', 'animatorType', 'trustedSourceMode', 'startElement',
+  'endElement', 'characters', 'processingInstruction', 'init', 'parse',
   'resolvePaintServers', 'resolveNodes'. It can be made from Python, in 2
   ways; see '__init__'.
 
@@ -69,8 +69,6 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QSvgHandler::~QSvgHandler()': the destructor: Python never removes
     a C++ QSvgHandler.
-  - Qt's 'QSvgCssHandler &QSvgHandler::cssHandler()': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
@@ -90,8 +88,8 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSvgHandler.
   - Each name of Qt's QSvgHandler that has no cute function yet,
-    'cssHandler', 'takeDocument', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'takeDocument', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +103,12 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgHandler'
+
+  #  What C++ makes a QSvgHandler of, unasked, where a QSvgHandler is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSvgHandler is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QIODevice', 'QByteArray',)
 
   #  Fallback Variables
 
@@ -562,6 +566,24 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
         self._addressOf(prop),
     )
 
+  def cssHandler(self) -> Optional[QSvgCssHandler]:
+    """
+    Calls Qt's 'QSvgCssHandler &QSvgHandler::cssHandler()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvghandler.html#cssHandler
+
+    Returns
+    -------
+
+    Optional[QSvgCssHandler]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSvgCssHandler &QSvgHandler::cssHandler()
+    address = self.uglySide.call('ritual_ZN11QSvgHandler10cssHandlerEv')
+    from . import QSvgCssHandler
+    return QSvgCssHandler._cuteAt(address)
+
   @overload(str, QXmlStreamAttributes)
   def startElement(
       self,
@@ -689,17 +711,6 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     """
     #  void QSvgHandler::resolveNodes()
     self.uglySide.call('ritual_ZN11QSvgHandler12resolveNodesEv')
-
-  @staticmethod
-  def cssHandler(*__, **_) -> Never:
-    """
-    Qt's 'QSvgCssHandler &QSvgHandler::cssHandler()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgHandler.cssHandler' has no cute function yet. Qt's "
-        "'QSvgCssHandler &QSvgHandler::cssHandler()': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def takeDocument(*__, **_) -> Never:

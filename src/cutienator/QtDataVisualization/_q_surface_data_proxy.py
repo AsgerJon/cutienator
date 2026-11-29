@@ -70,17 +70,17 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   - Qt's 'void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow
     *row)': names 'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
-    QSurfaceDataArray &rows)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
+    class yet.
   - Qt's 'int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)': names
     'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
-    takes a type Python has no way to hand over yet.
+    names 'QSurfaceDataArray', which has no cute class yet.
   - Qt's 'void QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow
     *row)': names 'QSurfaceDataRow', which has no cute class yet.
   - Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
-    QSurfaceDataArray &rows)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -717,12 +717,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   def addRows(*__, **_) -> Never:
     """
     Qt's 'int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)':
-    takes a type Python has no way to hand over yet.
+    names 'QSurfaceDataArray', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSurfaceDataProxy.addRows' has no cute function yet. Qt's 'int "
-        "QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)': takes "
-        "a type Python has no way to hand over yet.")
+        "QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)': names "
+        "'QSurfaceDataArray', which has no cute class yet.")
 
   @staticmethod
   def array(*__, **_) -> Never:
@@ -750,14 +750,14 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   def insertRows(*__, **_) -> Never:
     """
     Qt's 'void QSurfaceDataProxy::insertRows(int rowIndex, const
-    QSurfaceDataArray &rows)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSurfaceDataProxy.insertRows' has no cute function yet. Qt's "
         "'void QSurfaceDataProxy::insertRows(int rowIndex, const "
-        "QSurfaceDataArray &rows)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no "
+        "cute class yet.")
 
   @staticmethod
   def resetArray(*__, **_) -> Never:
@@ -785,10 +785,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   def setRows(*__, **_) -> Never:
     """
     Qt's 'void QSurfaceDataProxy::setRows(int rowIndex, const
-    QSurfaceDataArray &rows)': takes a type Python has no way to hand over
-    yet.
+    QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QSurfaceDataProxy.setRows' has no cute function yet. Qt's 'void "
         "QSurfaceDataProxy::setRows(int rowIndex, const QSurfaceDataArray "
-        "&rows)': takes a type Python has no way to hand over yet.")
+        "&rows)': names 'QSurfaceDataArray', which has no cute class yet.")

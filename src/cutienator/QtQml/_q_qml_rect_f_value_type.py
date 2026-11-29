@@ -90,6 +90,12 @@ class QQmlRectFValueType(QRectF):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlRectFValueType'
 
+  #  What C++ makes a QQmlRectFValueType of, unasked, where a
+  #  QQmlRectFValueType is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlRectFValueType is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRectF', 'QRect',)
+
   #  Qt's '~QQmlRectFValueType()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlRectFValueType behind a cute one, and removes it by
   #  this ritual.
@@ -199,7 +205,7 @@ class QQmlRectFValueType(QRectF):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setX(self, a0: float) -> None:
+  def setX(self, x: float) -> None:
     """
     Calls Qt's 'void QQmlRectFValueType::setX(qreal a0)'.
 
@@ -208,14 +214,14 @@ class QQmlRectFValueType(QRectF):
     Parameters
     ----------
 
-    a0 : float
+    x : float
       Passed on as it is.
     """
     #  void QQmlRectFValueType::setX(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlRectFValueType4setXEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlRectFValueType4setXEd', x)
 
   @overload(float)
-  def setY(self, a0: float) -> None:
+  def setY(self, y: float) -> None:
     """
     Calls Qt's 'void QQmlRectFValueType::setY(qreal a0)'.
 
@@ -224,14 +230,14 @@ class QQmlRectFValueType(QRectF):
     Parameters
     ----------
 
-    a0 : float
+    y : float
       Passed on as it is.
     """
     #  void QQmlRectFValueType::setY(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlRectFValueType4setYEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlRectFValueType4setYEd', y)
 
   @overload(float)
-  def setWidth(self, a0: float) -> None:
+  def setWidth(self, w: float) -> None:
     """
     Calls Qt's 'void QQmlRectFValueType::setWidth(qreal a0)'.
 
@@ -240,14 +246,14 @@ class QQmlRectFValueType(QRectF):
     Parameters
     ----------
 
-    a0 : float
+    w : float
       Passed on as it is.
     """
     #  void QQmlRectFValueType::setWidth(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlRectFValueType8setWidthEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlRectFValueType8setWidthEd', w)
 
   @overload(float)
-  def setHeight(self, a0: float) -> None:
+  def setHeight(self, h: float) -> None:
     """
     Calls Qt's 'void QQmlRectFValueType::setHeight(qreal a0)'.
 
@@ -256,11 +262,11 @@ class QQmlRectFValueType(QRectF):
     Parameters
     ----------
 
-    a0 : float
+    h : float
       Passed on as it is.
     """
     #  void QQmlRectFValueType::setHeight(qreal a0)
-    self.uglySide.call('ritual_ZN18QQmlRectFValueType9setHeightEd', a0)
+    self.uglySide.call('ritual_ZN18QQmlRectFValueType9setHeightEd', h)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

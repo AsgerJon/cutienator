@@ -131,6 +131,12 @@ class QQuickMediaPlayer(QMediaPlayer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMediaPlayer'
 
+  #  What C++ makes a QQuickMediaPlayer of, unasked, where a
+  #  QQuickMediaPlayer is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQuickMediaPlayer is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables

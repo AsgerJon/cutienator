@@ -61,7 +61,9 @@ class QWebEngineNotification(QObject):
     'QWebEngineNotificationPrivate', which has no cute class yet.
   - Qt's 'QWebEngineNotification::QWebEngineNotification(const
     QSharedPointer<QtWebEngineCore::UserNotificationController>
-    &controller)': takes a type Python has no way to hand over yet.
+    &controller)': names
+    'QSharedPointer<QtWebEngineCore::UserNotificationController>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -348,13 +350,17 @@ class QWebEngineNotification(QObject):
     """
     Qt's 'QWebEngineNotification::QWebEngineNotification(const
     QSharedPointer<QtWebEngineCore::UserNotificationController>
-    &controller)': takes a type Python has no way to hand over yet.
+    &controller)': names
+    'QSharedPointer<QtWebEngineCore::UserNotificationController>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QWebEngineNotification.__init__' has no cute function yet. Qt's "
         "'QWebEngineNotification::QWebEngineNotification(const "
         "QSharedPointer<QtWebEngineCore::UserNotificationController> "
-        "&controller)': takes a type Python has no way to hand over yet.")
+        "&controller)': names "
+        "'QSharedPointer<QtWebEngineCore::UserNotificationController>', "
+        "which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

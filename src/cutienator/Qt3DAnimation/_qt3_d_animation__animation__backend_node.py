@@ -79,6 +79,13 @@ class BackendNode(Qt3DCore.QBackendNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::Animation::BackendNode'
 
+  #  What C++ makes a Qt3DAnimation::Animation::BackendNode of, unasked,
+  #  where a Qt3DAnimation::Animation::BackendNode is taken: the one argument
+  #  of each constructor Qt does not declare 'explicit'. A call given one of
+  #  these where a Qt3DAnimation::Animation::BackendNode is taken makes one
+  #  of it; see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QBackendNode.Mode',)
+
   #  A C++ Qt3DAnimation::Animation::BackendNode Python makes is of a C++
   #  class of ours, in which Python can take functions over. This ritual
   #  hands one over; see 'CuteMixin._takeOver'.

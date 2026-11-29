@@ -342,7 +342,7 @@ class QQuickImageProviderOptions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QQuickImageProviderOptions) -> bool:
+  def __eq__(self, other: QQuickImageProviderOptions) -> bool:
     """
     Calls Qt's 'bool QQuickImageProviderOptions::operator==(const
     QQuickImageProviderOptions &a0) const'.
@@ -353,14 +353,15 @@ class QQuickImageProviderOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQuickImageProviderOptions
+    other : QQuickImageProviderOptions
       Passed on as a value: Qt reads the C++ QQuickImageProviderOptions,
       which stays Python's own.
     """
     #  bool QQuickImageProviderOptions::operator==(const
     #      QQuickImageProviderOptions &a0) const
     return self.uglySide.call(
-        'ritual_ZNK26QQuickImageProviderOptionseqERKS_', self._valueOf(a0),
+        'ritual_ZNK26QQuickImageProviderOptionseqERKS_',
+        self._valueOf(other),
     )
 
   @overload.fallback
@@ -392,7 +393,7 @@ class QQuickImageProviderOptions(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QQuickImageProviderOptions) -> None:
+  def __init__(self, other: QQuickImageProviderOptions) -> None:
     """
     Notes what was given, for Qt's
     'QQuickImageProviderOptions::QQuickImageProviderOptions(const
@@ -404,14 +405,14 @@ class QQuickImageProviderOptions(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQuickImageProviderOptions
+    other : QQuickImageProviderOptions
       Passed on as a value: Qt reads the C++ QQuickImageProviderOptions,
       which stays Python's own.
     """
     #  QQuickImageProviderOptions::QQuickImageProviderOptions(const
     #      QQuickImageProviderOptions &a0)
     self._noteCreation(QQuickImageProviderOptions, lambda: Rituals.call(
-        'ritual_ZN26QQuickImageProviderOptionsC1ERKS_', self._valueOf(a0),
+        'ritual_ZN26QQuickImageProviderOptionsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

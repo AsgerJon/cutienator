@@ -14,7 +14,26 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..cute import WAIT
 from . import QSvgNode
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+  from ..QtGui import QPainter
+  from . import QSvgExtraStates
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgDummyNode(QSvgNode):
@@ -29,16 +48,14 @@ class QSvgDummyNode(QSvgNode):
   -----------
 
   Every function of Qt's QSvgDummyNode that has a ritual and that Python can
-  call so far, 1 name in all: 'type'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  call so far, 2 names in all: 'drawCommand', 'type'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgDummyNode::~QSvgDummyNode()': the destructor: Python never
     removes a C++ QSvgDummyNode.
-  - Qt's 'void QSvgDummyNode::drawCommand(QPainter *a0, QSvgExtraStates
-    &a1)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -137,3 +154,29 @@ class QSvgDummyNode(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(self, a0: Optional[QPainter], a1: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgDummyNode::drawCommand(QPainter *a0, QSvgExtraStates
+    &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgdummynode.html#drawCommand
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgDummyNode::drawCommand(QPainter *a0, QSvgExtraStates &a1)
+    self.uglySide.call(
+        'ritual_ZN13QSvgDummyNode11drawCommandEP8QPainterR15QSvgExtraStates',
+        self._addressOf(a0), self._addressOf(a1),
+    )

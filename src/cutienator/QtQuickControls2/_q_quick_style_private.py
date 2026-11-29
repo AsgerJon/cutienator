@@ -49,11 +49,11 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedPointer<QSettings> QQuickStylePrivate::settings(const
     QString &group)': gives a type Python has no way to take yet.
   - Qt's 'const QFont *QQuickStylePrivate::readFont(const
-    QSharedPointer<QSettings> &settings)': takes a type Python has no way to
-    hand over yet.
+    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
+    which has no cute class yet.
   - Qt's 'const QPalette *QQuickStylePrivate::readPalette(const
-    QSharedPointer<QSettings> &settings)': takes a type Python has no way to
-    hand over yet.
+    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
+    which has no cute class yet.
   - Qt's 'QQuickStylePrivate::~QQuickStylePrivate()': the destructor: Python
     removes its C++ QQuickStylePrivate by it, and has no other use for it.
 
@@ -331,27 +331,27 @@ class QQuickStylePrivate(CuteMixin, metaclass=MetaCute):
   def readFont(*__, **_) -> Never:
     """
     Qt's 'const QFont *QQuickStylePrivate::readFont(const
-    QSharedPointer<QSettings> &settings)': takes a type Python has no way to
-    hand over yet.
+    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickStylePrivate.readFont' has no cute function yet. Qt's "
         "'const QFont *QQuickStylePrivate::readFont(const "
-        "QSharedPointer<QSettings> &settings)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSharedPointer<QSettings> &settings)': names "
+        "'QSharedPointer<QSettings>', which has no cute class yet.")
 
   @staticmethod
   def readPalette(*__, **_) -> Never:
     """
     Qt's 'const QPalette *QQuickStylePrivate::readPalette(const
-    QSharedPointer<QSettings> &settings)': takes a type Python has no way to
-    hand over yet.
+    QSharedPointer<QSettings> &settings)': names 'QSharedPointer<QSettings>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQuickStylePrivate.readPalette' has no cute function yet. Qt's "
         "'const QPalette *QQuickStylePrivate::readPalette(const "
-        "QSharedPointer<QSettings> &settings)': takes a type Python has no "
-        "way to hand over yet.")
+        "QSharedPointer<QSettings> &settings)': names "
+        "'QSharedPointer<QSettings>', which has no cute class yet.")
 
   @staticmethod
   def settings(*__, **_) -> Never:

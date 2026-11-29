@@ -69,7 +69,8 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   - Qt's 'QAbstractAnimationJob
     *QQuickAnchorAnimation::transition(QQuickStateActions &actions,
     QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateActions', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -150,6 +151,12 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnchorAnimation'
 
+  #  What C++ makes a QQuickAnchorAnimation of, unasked, where a
+  #  QQuickAnchorAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickAnchorAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickAnchorAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -223,7 +230,7 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setDuration(self, a0: int) -> None:
+  def setDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickAnchorAnimation::setDuration(int a0)'.
 
@@ -233,14 +240,16 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickAnchorAnimation::setDuration(int a0)
-    self.uglySide.call('ritual_ZN21QQuickAnchorAnimation11setDurationEi', a0)
+    self.uglySide.call(
+        'ritual_ZN21QQuickAnchorAnimation11setDurationEi', duration,
+    )
 
   @overload(QEasingCurve)
-  def setEasing(self, a0: QEasingCurve) -> None:
+  def setEasing(self, e: QEasingCurve) -> None:
     """
     Calls Qt's 'void QQuickAnchorAnimation::setEasing(const QEasingCurve
     &a0)'.
@@ -251,14 +260,14 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
     Parameters
     ----------
 
-    a0 : QEasingCurve
+    e : QEasingCurve
       Passed on as a value: Qt reads the C++ QEasingCurve, which stays
       Python's own.
     """
     #  void QQuickAnchorAnimation::setEasing(const QEasingCurve &a0)
     self.uglySide.call(
         'ritual_ZN21QQuickAnchorAnimation9setEasingERK12QEasingCurve',
-        self._valueOf(a0),
+        self._valueOf(e),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

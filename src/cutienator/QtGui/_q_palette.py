@@ -18,8 +18,9 @@ from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
+  from ..QtCore import QDataStream
   from . import QBrush, QColor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -27,6 +28,7 @@ else:
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
+  QDataStream = WAIT['QDataStream']
 
 
 class QPalette(CuteMixin, metaclass=MetaCute):
@@ -42,14 +44,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPalette that has a ritual and that Python can call
-  so far, 39 names in all: 'currentColorGroup', 'setCurrentColorGroup',
-  'color', 'brush', 'setColor', 'setBrush', 'isBrushSet', 'setColorGroup',
-  'isEqual', 'windowText', 'button', 'light', 'dark', 'mid', 'text', 'base',
-  'alternateBase', 'toolTipBase', 'toolTipText', 'window', 'midlight',
-  'brightText', 'buttonText', 'shadow', 'highlight', 'highlightedText',
-  'link', 'linkVisited', 'placeholderText', 'accent', '__eq__', '__ne__',
-  'isCopyOf', 'cacheKey', 'resolve', 'resolveMask', 'setResolveMask', 'init',
-  'detach'. It can be made from Python, in 7 ways; see '__init__'.
+  so far, 41 names in all: 'swap', 'currentColorGroup',
+  'setCurrentColorGroup', 'color', 'brush', 'setColor', 'setBrush',
+  'isBrushSet', 'setColorGroup', 'isEqual', 'windowText', 'button', 'light',
+  'dark', 'mid', 'text', 'base', 'alternateBase', 'toolTipBase',
+  'toolTipText', 'window', 'midlight', 'brightText', 'buttonText', 'shadow',
+  'highlight', 'highlightedText', 'link', 'linkVisited', 'placeholderText',
+  'accent', '__eq__', '__ne__', 'isCopyOf', 'cacheKey', 'resolve',
+  'resolveMask', 'setResolveMask', 'init', 'detach', '__rlshift__'. It can be
+  made from Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,12 +65,8 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QPalette &QPalette::operator=(QPalette &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QPalette::swap(QPalette &other)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'QVariant QPalette::operator QVariant() const': an operator Python
     has no name for.
-  - Qt's 'QDataStream &operator<<(QDataStream &s, const QPalette &p)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,8 +84,6 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPalette back gives a copy the ritual made for
     Python, in a new cute QPalette.
-  - Each name of Qt's QPalette that has no cute function yet, 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPalette, each a class in here as in C++, and
@@ -145,6 +142,12 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPalette'
+
+  #  What C++ makes a QPalette of, unasked, where a QPalette is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QPalette is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QColor', 'Qt.GlobalColor',)
 
   #  Qt's '~QPalette()'. Naming it makes this a value class: Python owns
   #  every C++ QPalette behind a cute one, and removes it by this ritual.
@@ -1319,6 +1322,44 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, s: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &s, const QPalette &p)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#operator<<
+
+    Parameters
+    ----------
+
+    s : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &s, const QPalette &p)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK8QPalette',
+        CuteMixin._addressOf(s), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1575,6 +1616,23 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QPalette) -> None:
+    """
+    Calls Qt's 'void QPalette::swap(QPalette &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpalette.html#swap
+
+    Parameters
+    ----------
+
+    other : QPalette
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPalette::swap(QPalette &other)
+    self.uglySide.call('ritual_ZN8QPalette4swapERS_', self._addressOf(other))
+
   def init(self) -> None:
     """
     Calls Qt's 'void QPalette::init()'.
@@ -1592,14 +1650,3 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     """
     #  void QPalette::detach()
     self.uglySide.call('ritual_ZN8QPalette6detachEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QPalette::swap(QPalette &other)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPalette.swap' has no cute function yet. Qt's 'void "
-        "QPalette::swap(QPalette &other)': takes a type Python has no way "
-        "to hand over yet.")

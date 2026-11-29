@@ -43,8 +43,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QPalettePrivate::QPalettePrivate(const
-    QExplicitlySharedDataPointer<Data> &data)': takes a type Python has no
-    way to hand over yet.
+    QExplicitlySharedDataPointer<Data> &data)': names
+    'QExplicitlySharedDataPointer<QPalettePrivate::Data>', which has no cute
+    class yet.
   - Qt's 'QPalettePrivate::~QPalettePrivate()': the destructor: Python
     removes its C++ QPalettePrivate by it, and has no other use for it.
 

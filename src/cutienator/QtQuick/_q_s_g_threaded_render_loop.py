@@ -180,7 +180,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   @overload(NoneType)
   def createRenderContext(
       self,
-      a0: Optional[QSGContext],
+      sg: Optional[QSGContext],
   ) -> Optional[QSGRenderContext]:
     """
     Calls Qt's 'QSGRenderContext
@@ -192,7 +192,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QSGContext]
+    sg : Optional[QSGContext]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -212,7 +212,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       ritual = (
           'ritual_own_ZNK21QSGThreadedRenderLoop19createRenderContextEP10QS'
           'GContext')
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(sg))
     from . import QSGRenderContext
     return QSGRenderContext._cuteAt(address)
 
@@ -318,7 +318,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def show(self, a0: Optional[QQuickWindow]) -> None:
+  def show(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QSGThreadedRenderLoop::show(QQuickWindow *a0)'.
 
@@ -327,7 +327,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -335,11 +335,11 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     ritual = 'ritual_ZN21QSGThreadedRenderLoop4showEP12QQuickWindow'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QSGThreadedRenderLoop4showEP12QQuickWindow'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def hide(self, a0: Optional[QQuickWindow]) -> None:
+  def hide(self, window: Optional[QQuickWindow]) -> None:
     """
     Calls Qt's 'void QSGThreadedRenderLoop::hide(QQuickWindow *a0)'.
 
@@ -348,7 +348,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -356,7 +356,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     ritual = 'ritual_ZN21QSGThreadedRenderLoop4hideEP12QQuickWindow'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QSGThreadedRenderLoop4hideEP12QQuickWindow'
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(window))
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -430,7 +430,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
 
   @overload(QQuickWindow)
   @overload(NoneType)
-  def grab(self, a0: Optional[QQuickWindow]) -> QImage:
+  def grab(self, window: Optional[QQuickWindow]) -> QImage:
     """
     Calls Qt's 'QImage QSGThreadedRenderLoop::grab(QQuickWindow *a0)'.
 
@@ -439,7 +439,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QQuickWindow]
+    window : Optional[QQuickWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -453,7 +453,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     ritual = 'ritual_ZN21QSGThreadedRenderLoop4grabEP12QQuickWindow'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QSGThreadedRenderLoop4grabEP12QQuickWindow'
-    address = self.uglySide.call(ritual, self._addressOf(a0))
+    address = self.uglySide.call(ritual, self._addressOf(window))
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -553,7 +553,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
 
   @overload(QEvent)
   @overload(NoneType)
-  def event(self, a0: Optional[QEvent]) -> bool:
+  def event(self, e: Optional[QEvent]) -> bool:
     """
     Calls Qt's 'bool QSGThreadedRenderLoop::event(QEvent *a0)'.
 
@@ -562,7 +562,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     Parameters
     ----------
 
-    a0 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -570,7 +570,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     ritual = 'ritual_ZN21QSGThreadedRenderLoop5eventEP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QSGThreadedRenderLoop5eventEP6QEvent'
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QQuickWindow, QRunnable)
   @overload(QQuickWindow, NoneType)

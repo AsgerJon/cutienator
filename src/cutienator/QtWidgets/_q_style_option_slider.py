@@ -90,6 +90,12 @@ class QStyleOptionSlider(QStyleOptionComplex):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStyleOptionSlider'
 
+  #  What C++ makes a QStyleOptionSlider of, unasked, where a
+  #  QStyleOptionSlider is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QStyleOptionSlider is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('int',)
+
   #  Qt's '~QStyleOptionSlider()'. Naming it makes this a value class: Python
   #  owns every C++ QStyleOptionSlider behind a cute one, and removes it by
   #  this ritual.

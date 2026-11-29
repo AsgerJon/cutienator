@@ -88,6 +88,12 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'FileProperty'
 
+  #  What C++ makes a FileProperty of, unasked, where a FileProperty is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a FileProperty is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFileInfo',)
+
   #  Qt's '~FileProperty()'. Naming it makes this a value class: Python owns
   #  every C++ FileProperty behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN12FilePropertyD1Ev'

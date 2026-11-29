@@ -38,8 +38,8 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': names
+    'std::vector<uchar>', which has no cute class yet.
   - Qt's 'const uchar *HPack::BitOStream::begin() const': gives 'unsigned
     char', which has no cute class yet.
   - Qt's 'const uchar *HPack::BitOStream::end() const': gives 'unsigned
@@ -127,13 +127,13 @@ class BitOStream(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': names
+    'std::vector<uchar>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'HPack.BitOStream.__init__' has no cute function yet. Qt's "
-        "'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': takes "
-        "a type Python has no way to hand over yet.")
+        "'HPack::BitOStream::BitOStream(std::vector<uchar> &buffer)': names "
+        "'std::vector<uchar>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

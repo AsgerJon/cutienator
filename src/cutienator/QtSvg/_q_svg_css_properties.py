@@ -88,6 +88,12 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgCssProperties'
 
+  #  What C++ makes a QSvgCssProperties of, unasked, where a
+  #  QSvgCssProperties is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QSvgCssProperties is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QXmlStreamAttributes',)
+
   #  Qt's '~QSvgCssProperties()'. Naming it makes this a value class: Python
   #  owns every C++ QSvgCssProperties behind a cute one, and removes it by
   #  this ritual.

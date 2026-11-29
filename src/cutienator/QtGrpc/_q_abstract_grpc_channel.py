@@ -17,6 +17,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QAbstractGrpcChannelPrivate, QGrpcChannelOptions
+  from . import QGrpcInterceptorChain
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,9 +34,9 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractGrpcChannel that has a ritual and that
-  Python can call so far, 3 names in all: 'channelOptions',
-  'setChannelOptions', 'd_func'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  Python can call so far, 4 names in all: 'channelOptions',
+  'setChannelOptions', 'interceptorChain', 'd_func'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,9 +48,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     to take yet.
   - Qt's 'void QAbstractGrpcChannel::setChannelOptions(QGrpcChannelOptions
     &&options)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QGrpcInterceptorChain
-    &QAbstractGrpcChannel::interceptorChain() const': gives a type Python has
-    no way to take yet.
   - Qt's 'void QAbstractGrpcChannel::call(QGrpcOperationContext
     *operationContext, QByteArray &&messageData)': takes a type Python has no
     way to hand over yet.
@@ -85,9 +83,9 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractGrpcChannel.
   - Each name of Qt's QAbstractGrpcChannel that has no cute function yet,
-    '__init__', 'bidiStream', 'call', 'clientStream', 'interceptorChain',
-    'serializer', 'serverStream', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'bidiStream', 'call', 'clientStream', 'serializer',
+    'serverStream', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +161,29 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
     )
     from . import QGrpcChannelOptions
     return QGrpcChannelOptions._cuteOwning(address)
+
+  def interceptorChain(self) -> Optional[QGrpcInterceptorChain]:
+    """
+    Calls Qt's 'const QGrpcInterceptorChain
+    &QAbstractGrpcChannel::interceptorChain() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractgrpcchannel.html#interceptorChain
+
+    Returns
+    -------
+
+    Optional[QGrpcInterceptorChain]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  const QGrpcInterceptorChain &QAbstractGrpcChannel::interceptorChain()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNKR20QAbstractGrpcChannel16interceptorChainEv',
+    )
+    from . import QGrpcInterceptorChain
+    return QGrpcInterceptorChain._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,19 +345,6 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
         "'void QAbstractGrpcChannel::clientStream(QGrpcOperationContext "
         "*operationContext, QByteArray &&messageData)': takes a type Python "
         "has no way to hand over yet.")
-
-  @staticmethod
-  def interceptorChain(*__, **_) -> Never:
-    """
-    Qt's 'const QGrpcInterceptorChain
-    &QAbstractGrpcChannel::interceptorChain() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractGrpcChannel.interceptorChain' has no cute function yet. "
-        "Qt's 'const QGrpcInterceptorChain "
-        "&QAbstractGrpcChannel::interceptorChain() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def serializer(*__, **_) -> Never:

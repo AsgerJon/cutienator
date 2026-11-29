@@ -70,7 +70,7 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<unsigned int> ProceduralMesh::indexes() const': gives a type
     Python has no way to take yet.
   - Qt's 'void ProceduralMesh::setIndexes(const QList<unsigned int>
-    &newIndexes)': takes a type Python has no way to hand over yet.
+    &newIndexes)': names 'QList<unsigned int>', which has no cute class yet.
   - Qt's 'QQmlListProperty<ProceduralMeshSubset> ProceduralMesh::subsets()':
     gives a type Python has no way to take yet.
   - Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
@@ -887,12 +887,13 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   def setIndexes(*__, **_) -> Never:
     """
     Qt's 'void ProceduralMesh::setIndexes(const QList<unsigned int>
-    &newIndexes)': takes a type Python has no way to hand over yet.
+    &newIndexes)': names 'QList<unsigned int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ProceduralMesh.setIndexes' has no cute function yet. Qt's 'void "
         "ProceduralMesh::setIndexes(const QList<unsigned int> "
-        "&newIndexes)': takes a type Python has no way to hand over yet.")
+        "&newIndexes)': names 'QList<unsigned int>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def subsets(*__, **_) -> Never:

@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,7 +43,7 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::Lookup that has a ritual and that Python can
-  call so far, 35 names in all: 'resolveGetter', 'resolvePrimitiveGetter',
+  call so far, 45 names in all: 'resolveGetter', 'resolvePrimitiveGetter',
   'resolveGlobalGetter', 'resolveProtoGetter', 'getterGeneric',
   'getterTwoClasses', 'getterFallback', 'getter0MemberData', 'getter0Inline',
   'getterProto', 'getter0Inlinegetter0Inline',
@@ -53,42 +53,16 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   'getterQObjectMethod', 'getterFallbackMethod', 'getterValueType',
   'primitiveGetterProto', 'primitiveGetterAccessor', 'stringLengthGetter',
   'globalGetterGeneric', 'globalGetterProto', 'globalGetterProtoAccessor',
-  'resolveSetter', 'markObjects', 'contextGetter', 'doCallGlobal',
-  'globalGetter', 'getter', 'releasePropertyCache'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'resolveSetter', 'setterGeneric', 'setterTwoClasses', 'setterFallback',
+  'setter0MemberData', 'setter0Inline', 'setter0setter0', 'setterInsert',
+  'setterQObject', 'arrayLengthSetter', 'markObjects', 'contextGetter',
+  'doCallGlobal', 'globalGetter', 'getter', 'setter', 'releasePropertyCache'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QV4::Lookup::setterGeneric(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setterTwoClasses(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setterFallback(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setter0MemberData(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setter0Inline(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setter0setter0(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setterInsert(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setterQObject(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::arrayLengthSetter(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-  - Qt's 'bool QV4::Lookup::setter(ExecutionEngine *engine, Value &object,
-    const Value &value)': takes a type Python has no way to hand over yet.
   - Qt's 'QV4::Lookup::~Lookup()': the destructor: Python removes its C++
     QV4::Lookup by it, and has no other use for it.
 
@@ -104,11 +78,6 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::Lookup back gives a copy the ritual made for
     Python, in a new cute QV4::Lookup.
-  - Each name of Qt's QV4::Lookup that has no cute function yet,
-    'arrayLengthSetter', 'setter', 'setter0Inline', 'setter0MemberData',
-    'setter0setter0', 'setterFallback', 'setterGeneric', 'setterInsert',
-    'setterQObject', 'setterTwoClasses', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Lookup, each a class in here as in C++,
@@ -1134,6 +1103,465 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setterGeneric(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setterGeneric(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setterGeneric
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setterGeneric(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup13setterGenericEPS0_PNS_15ExecutionEngineERNS_'
+        '5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setterTwoClasses(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setterTwoClasses(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setterTwoClasses
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setterTwoClasses(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup16setterTwoClassesEPS0_PNS_15ExecutionEngineER'
+        'NS_5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setterFallback(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setterFallback(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setterFallback
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setterFallback(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup14setterFallbackEPS0_PNS_15ExecutionEngineERNS'
+        '_5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setter0MemberData(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setter0MemberData(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setter0MemberData
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setter0MemberData(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup17setter0MemberDataEPS0_PNS_15ExecutionEngineE'
+        'RNS_5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setter0Inline(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setter0Inline(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setter0Inline
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setter0Inline(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup13setter0InlineEPS0_PNS_15ExecutionEngineERNS_'
+        '5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setter0setter0(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setter0setter0(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setter0setter0
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setter0setter0(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup14setter0setter0EPS0_PNS_15ExecutionEngineERNS'
+        '_5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setterInsert(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setterInsert(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setterInsert
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setterInsert(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup12setterInsertEPS0_PNS_15ExecutionEngineERNS_5'
+        'ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setterQObject(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setterQObject(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setterQObject
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setterQObject(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup13setterQObjectEPS0_PNS_15ExecutionEngineERNS_'
+        '5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
+  @overload(
+      THIS, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(THIS, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  @overload(
+      NoneType, WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'],
+  )
+  @overload(NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def arrayLengthSetter(
+      lookup: Optional[Lookup],
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::arrayLengthSetter(Lookup *lookup,
+    ExecutionEngine *engine, Value &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#arrayLengthSetter
+
+    Parameters
+    ----------
+
+    lookup : Optional[Lookup]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::arrayLengthSetter(Lookup *lookup, ExecutionEngine
+    #      *engine, Value &object, const Value &value)
+    return Rituals.call(
+        'ritual_ZN3QV46Lookup17arrayLengthSetterEPS0_PNS_15ExecutionEngineE'
+        'RNS_5ValueERKS4_',
+        CuteMixin._addressOf(lookup), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(object), CuteMixin._valueOf(value),
+    )
+
+  @staticmethod
   @overload(Call, THIS, WAIT['QV4.ExecutionEngine'])
   @overload(Call, THIS, NoneType)
   @overload(Call, NoneType, WAIT['QV4.ExecutionEngine'])
@@ -1509,6 +1937,45 @@ class Lookup(CuteMixin, metaclass=MetaCute):
         self._addressOf(engine), self._valueOf(object),
     )
 
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+  )
+  @overload(NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'])
+  def setter(
+      self,
+      engine: Optional[QV4.ExecutionEngine],
+      object: QV4.Value,
+      value: QV4.Value,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QV4::Lookup::setter(ExecutionEngine *engine, Value
+    &object, const Value &value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#setter
+
+    Parameters
+    ----------
+
+    engine : Optional[QV4.ExecutionEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : QV4.Value
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : QV4.Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  bool QV4::Lookup::setter(ExecutionEngine *engine, Value &object, const
+    #      Value &value)
+    return self.uglySide.call(
+        'ritual_ZN3QV46Lookup6setterEPNS_15ExecutionEngineERNS_5ValueERKS3_',
+        self._addressOf(engine), self._addressOf(object),
+        self._valueOf(value),
+    )
+
   def releasePropertyCache(self) -> None:
     """
     Calls Qt's 'void QV4::Lookup::releasePropertyCache()'.
@@ -1518,131 +1985,3 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     """
     #  void QV4::Lookup::releasePropertyCache()
     self.uglySide.call('ritual_ZN3QV46Lookup20releasePropertyCacheEv')
-
-  @staticmethod
-  def arrayLengthSetter(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::arrayLengthSetter(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.arrayLengthSetter' has no cute function yet. Qt's "
-        "'bool QV4::Lookup::arrayLengthSetter(Lookup *lookup, "
-        "ExecutionEngine *engine, Value &object, const Value &value)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setter(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setter(ExecutionEngine *engine, Value &object,
-    const Value &value)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setter' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setter(ExecutionEngine *engine, Value &object, const "
-        "Value &value)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setter0Inline(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setter0Inline(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setter0Inline' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setter0Inline(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setter0MemberData(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setter0MemberData(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setter0MemberData' has no cute function yet. Qt's "
-        "'bool QV4::Lookup::setter0MemberData(Lookup *lookup, "
-        "ExecutionEngine *engine, Value &object, const Value &value)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setter0setter0(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setter0setter0(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setter0setter0' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setter0setter0(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setterFallback(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setterFallback(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setterFallback' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setterFallback(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setterGeneric(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setterGeneric(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setterGeneric' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setterGeneric(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setterInsert(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setterInsert(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setterInsert' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setterInsert(Lookup *lookup, ExecutionEngine *engine, "
-        "Value &object, const Value &value)': takes a type Python has no "
-        "way to hand over yet.")
-
-  @staticmethod
-  def setterQObject(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setterQObject(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setterQObject' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setterQObject(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def setterTwoClasses(*__, **_) -> Never:
-    """
-    Qt's 'bool QV4::Lookup::setterTwoClasses(Lookup *lookup, ExecutionEngine
-    *engine, Value &object, const Value &value)': takes a type Python has no
-    way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QV4.Lookup.setterTwoClasses' has no cute function yet. Qt's 'bool "
-        "QV4::Lookup::setterTwoClasses(Lookup *lookup, ExecutionEngine "
-        "*engine, Value &object, const Value &value)': takes a type Python "
-        "has no way to hand over yet.")

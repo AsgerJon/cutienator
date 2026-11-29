@@ -203,7 +203,7 @@ class QStackedWidget(QFrame):
 
   @overload(QWidget)
   @overload(NoneType)
-  def indexOf(self, a0: Optional[QWidget]) -> int:
+  def indexOf(self, widget: Optional[QWidget]) -> int:
     """
     Calls Qt's 'int QStackedWidget::indexOf(const QWidget *a0) const'.
 
@@ -212,17 +212,18 @@ class QStackedWidget(QFrame):
     Parameters
     ----------
 
-    a0 : Optional[QWidget]
+    widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  int QStackedWidget::indexOf(const QWidget *a0) const
     return self.uglySide.call(
-        'ritual_ZNK14QStackedWidget7indexOfEPK7QWidget', self._addressOf(a0),
+        'ritual_ZNK14QStackedWidget7indexOfEPK7QWidget',
+        self._addressOf(widget),
     )
 
   @overload(int)
-  def widget(self, a0: int) -> Optional[QWidget]:
+  def widget(self, index: int) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QStackedWidget::widget(int a0) const'.
 
@@ -231,7 +232,7 @@ class QStackedWidget(QFrame):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -242,7 +243,9 @@ class QStackedWidget(QFrame):
       no object.
     """
     #  QWidget *QStackedWidget::widget(int a0) const
-    address = self.uglySide.call('ritual_ZNK14QStackedWidget6widgetEi', a0)
+    address = self.uglySide.call(
+        'ritual_ZNK14QStackedWidget6widgetEi', index,
+    )
     return QWidget._cuteAt(address)
 
   def count(self) -> int:

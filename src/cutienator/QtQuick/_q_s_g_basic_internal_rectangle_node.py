@@ -60,7 +60,8 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   ------------------------------------------
 
   - Qt's 'void QSGBasicInternalRectangleNode::setGradientStops(const
-    QGradientStops &stops)': takes a type Python has no way to hand over yet.
+    QGradientStops &stops)': names 'QGradientStops', which has no cute class
+    yet.
   - Qt's 'void
     QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::DirtyState
     *state)': names 'QSGNode::DirtyState', which has no cute class yet.

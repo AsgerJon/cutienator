@@ -16,12 +16,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QFile
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QFile = WAIT['QFile']
 
 
 class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
@@ -37,18 +44,17 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSResourceFileMapper that has a ritual and that
-  Python can call so far, 9 names in all: 'allQmlJSFilter',
+  Python can call so far, 10 names in all: 'allQmlJSFilter',
   'localFileFilter', 'resourceFileFilter', 'resourceQmlDirectoryFilter',
-  'isEmpty', 'isFile', 'filePaths', 'resourcePaths', 'entry'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'isEmpty', 'isFile', 'filePaths', 'resourcePaths', 'entry',
+  'populateFromQrcFile'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter &filter)
     const': gives a type Python has no way to take yet.
-  - Qt's 'void QQmlJSResourceFileMapper::populateFromQrcFile(QFile &file)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QQmlJSResourceFileMapper::~QQmlJSResourceFileMapper()': the
     destructor: Python removes its C++ QQmlJSResourceFileMapper by it, and
     has no other use for it.
@@ -66,8 +72,8 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJSResourceFileMapper back gives a copy the ritual
     made for Python, in a new cute QQmlJSResourceFileMapper.
   - Each name of Qt's QQmlJSResourceFileMapper that has no cute function yet,
-    'filter', 'populateFromQrcFile', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'filter', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSResourceFileMapper, each a class in
@@ -640,6 +646,28 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QFile)
+  def populateFromQrcFile(self, file: QFile) -> None:
+    """
+    Calls Qt's 'void QQmlJSResourceFileMapper::populateFromQrcFile(QFile
+    &file)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsresourcefilemapper.html#populateFromQrcFile
+
+    Parameters
+    ----------
+
+    file : QFile
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlJSResourceFileMapper::populateFromQrcFile(QFile &file)
+    self.uglySide.call(
+        'ritual_ZN24QQmlJSResourceFileMapper19populateFromQrcFileER5QFile',
+        self._addressOf(file),
+    )
+
   @staticmethod
   def filter(*__, **_) -> Never:
     """
@@ -650,15 +678,3 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
         "'QQmlJSResourceFileMapper.filter' has no cute function yet. Qt's "
         "'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter "
         "&filter) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def populateFromQrcFile(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSResourceFileMapper::populateFromQrcFile(QFile &file)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSResourceFileMapper.populateFromQrcFile' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlJSResourceFileMapper::populateFromQrcFile(QFile &file)': takes "
-        "a type Python has no way to hand over yet.")

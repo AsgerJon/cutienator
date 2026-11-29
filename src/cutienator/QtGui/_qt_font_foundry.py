@@ -87,6 +87,12 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtFontFoundry'
 
+  #  What C++ makes a QtFontFoundry of, unasked, where a QtFontFoundry is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QtFontFoundry is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QtFontFoundry()'. Naming it makes this a value class: Python owns
   #  every C++ QtFontFoundry behind a cute one, and removes it by this
   #  ritual.
@@ -164,8 +170,8 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
   @overload(QtFontStyle.Key, str, StyleRetrievalFlags)
   def style(
       self,
-      a0: QtFontStyle.Key,
-      a1: str = '',
+      key: QtFontStyle.Key,
+      styleName: str = '',
       flags: StyleRetrievalFlags = StyleRetrievalFlags.NoRetrievalFlags,
   ) -> Optional[QtFontStyle]:
     """
@@ -177,11 +183,11 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QtFontStyle.Key
+    key : QtFontStyle.Key
       Passed on as a value: Qt reads the C++ QtFontStyle::Key, which stays
       Python's own.
 
-    a1 : str
+    styleName : str
       Passed on as it is: a QString is made of it for the call. May be left
       out, as in Qt: it is then ''.
 
@@ -201,6 +207,6 @@ class QtFontFoundry(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN13QtFontFoundry5styleERKN11QtFontStyle3KeyERK7QStringNS_1'
         '9StyleRetrievalFlagsE',
-        self._valueOf(a0), a1, flags.value,
+        self._valueOf(key), styleName, flags.value,
     )
     return QtFontStyle._cuteAt(address)

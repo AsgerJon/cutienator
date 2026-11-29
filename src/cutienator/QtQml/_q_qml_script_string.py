@@ -7,6 +7,7 @@ QQmlScriptString binding of the Qt C++
 #  QtQml/qqmlscriptstring.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -16,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QObject
   from . import QQmlContext
@@ -45,9 +46,9 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlScriptString that has a ritual and that Python
-  can call so far, 6 names in all: '__eq__', '__ne__', 'isEmpty',
-  'isUndefinedLiteral', 'isNullLiteral', 'stringLiteral'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  can call so far, 8 names in all: '__eq__', '__ne__', 'isEmpty',
+  'isUndefinedLiteral', 'isNullLiteral', 'stringLiteral', 'numberLiteral',
+  'booleanLiteral'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,10 +58,6 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlScriptString &QQmlScriptString::operator=(const
     QQmlScriptString &a0)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'qreal QQmlScriptString::numberLiteral(bool *ok) const': takes a
-    number to change where it is.
-  - Qt's 'bool QQmlScriptString::booleanLiteral(bool *ok) const': takes a
-    number to change where it is.
 
   What has no ritual
   ------------------
@@ -79,9 +76,6 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlScriptString back gives a copy the ritual made
     for Python, in a new cute QQmlScriptString.
-  - Each name of Qt's QQmlScriptString that has no cute function yet,
-    'booleanLiteral', 'numberLiteral', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +158,48 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QQmlScriptString13stringLiteralEv',
     )
 
+  def numberLiteral(self) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal QQmlScriptString::numberLiteral(bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlscriptstring.html#numberLiteral
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal QQmlScriptString::numberLiteral(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK16QQmlScriptString13numberLiteralEPb',
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  def booleanLiteral(self) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QQmlScriptString::booleanLiteral(bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlscriptstring.html#booleanLiteral
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  bool QQmlScriptString::booleanLiteral(bool *ok) const
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZNK16QQmlScriptString14booleanLiteralEPb',
+        ctypes.addressof(ok),
+    )
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,7 +213,7 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QQmlScriptString) -> bool:
+  def __eq__(self, other: QQmlScriptString) -> bool:
     """
     Calls Qt's 'bool QQmlScriptString::operator==(const QQmlScriptString &a0)
     const'.
@@ -187,13 +223,13 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlScriptString
+    other : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
     """
     #  bool QQmlScriptString::operator==(const QQmlScriptString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK16QQmlScriptStringeqERKS_', self._valueOf(a0),
+        'ritual_ZNK16QQmlScriptStringeqERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -206,7 +242,7 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     return NotImplemented
 
   @overload(THIS)
-  def __ne__(self, a0: QQmlScriptString) -> bool:
+  def __ne__(self, other: QQmlScriptString) -> bool:
     """
     Calls Qt's 'bool QQmlScriptString::operator!=(const QQmlScriptString &a0)
     const'.
@@ -216,13 +252,13 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlScriptString
+    other : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
     """
     #  bool QQmlScriptString::operator!=(const QQmlScriptString &a0) const
     return self.uglySide.call(
-        'ritual_ZNK16QQmlScriptStringneERKS_', self._valueOf(a0),
+        'ritual_ZNK16QQmlScriptStringneERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -253,7 +289,7 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QQmlScriptString) -> None:
+  def __init__(self, other: QQmlScriptString) -> None:
     """
     Notes what was given, for Qt's 'QQmlScriptString::QQmlScriptString(const
     QQmlScriptString &a0)', which is called at the first use.
@@ -264,13 +300,13 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlScriptString
+    other : QQmlScriptString
       Passed on as a value: Qt reads the C++ QQmlScriptString, which stays
       Python's own.
     """
     #  QQmlScriptString::QQmlScriptString(const QQmlScriptString &a0)
     self._noteCreation(QQmlScriptString, lambda: Rituals.call(
-        'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(a0),
+        'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(other),
     ))
 
   @overload(str, QQmlContext, QObject)
@@ -331,25 +367,3 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def booleanLiteral(*__, **_) -> Never:
-    """
-    Qt's 'bool QQmlScriptString::booleanLiteral(bool *ok) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlScriptString.booleanLiteral' has no cute function yet. Qt's "
-        "'bool QQmlScriptString::booleanLiteral(bool *ok) const': takes a "
-        "number to change where it is.")
-
-  @staticmethod
-  def numberLiteral(*__, **_) -> Never:
-    """
-    Qt's 'qreal QQmlScriptString::numberLiteral(bool *ok) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlScriptString.numberLiteral' has no cute function yet. Qt's "
-        "'qreal QQmlScriptString::numberLiteral(bool *ok) const': takes a "
-        "number to change where it is.")

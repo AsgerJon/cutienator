@@ -12,6 +12,7 @@ ScatterInstancing binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,9 +22,9 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QByteArray, QMetaObject
   from . import DataItemHolder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,10 +46,11 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ScatterInstancing that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'dataArray',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'dataArray',
   'setDataArray', 'hideDataItem', 'unhidePreviousDataItem', 'resetVisibilty',
   'markDataDirty', 'rangeGradient', 'setRangeGradient', 'setTransparency',
-  'isDirty'. It can be made from Python, in 1 way; see '__init__'.
+  'isDirty', 'getInstanceBuffer'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,12 +59,10 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int ScatterInstancing::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QList<float> &ScatterInstancing::customData() const': gives a
-    type Python has no way to take yet.
+  - Qt's 'const QList<float> &ScatterInstancing::customData() const': gives
+    'QList<float>', which has no cute class yet.
   - Qt's 'void ScatterInstancing::setCustomData(const QList<float>
-    &newCustomData)': takes a type Python has no way to hand over yet.
-  - Qt's 'QByteArray ScatterInstancing::getInstanceBuffer(int
-    *instanceCount)': takes a number to change where it is.
+    &newCustomData)': names 'QList<float>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -377,24 +377,50 @@ class ScatterInstancing(CuteMixin, metaclass=MetaCute):
     #  void ScatterInstancing::markDataDirty()
     self.uglySide.call('ritual_ZN17ScatterInstancing13markDataDirtyEv')
 
+  def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
+    """
+    Calls Qt's 'QByteArray ScatterInstancing::getInstanceBuffer(int
+    *instanceCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterinstancing.html#getInstanceBuffer
+
+    Returns
+    -------
+
+    Tuple[QByteArray, int]
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'instanceCount'.
+    """
+    #  QByteArray ScatterInstancing::getInstanceBuffer(int *instanceCount)
+    instanceCount = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZN17ScatterInstancing17getInstanceBufferEPi',
+        ctypes.addressof(instanceCount),
+    )
+    from ..QtCore import QByteArray
+    given = QByteArray._cuteOwning(address)
+    return given, instanceCount.value
+
   @staticmethod
   def customData(*__, **_) -> Never:
     """
-    Qt's 'const QList<float> &ScatterInstancing::customData() const': gives a
-    type Python has no way to take yet.
+    Qt's 'const QList<float> &ScatterInstancing::customData() const': gives
+    'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterInstancing.customData' has no cute function yet. Qt's "
         "'const QList<float> &ScatterInstancing::customData() const': gives "
-        "a type Python has no way to take yet.")
+        "'QList<float>', which has no cute class yet.")
 
   @staticmethod
   def setCustomData(*__, **_) -> Never:
     """
     Qt's 'void ScatterInstancing::setCustomData(const QList<float>
-    &newCustomData)': takes a type Python has no way to hand over yet.
+    &newCustomData)': names 'QList<float>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ScatterInstancing.setCustomData' has no cute function yet. Qt's "
         "'void ScatterInstancing::setCustomData(const QList<float> "
-        "&newCustomData)': takes a type Python has no way to hand over yet.")
+        "&newCustomData)': names 'QList<float>', which has no cute class "
+        "yet.")

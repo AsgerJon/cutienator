@@ -48,8 +48,9 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
 
   - Qt's 'Qt3DRender::TextureDownloadRequest::TextureDownloadRequest(const
     QTextureFromSourceGeneratorPtr &functor, const QUrl &url,
-    Qt3DCore::QAspectEngine *engine, Qt3DCore::QNodeId texNodeId)': takes a
-    type Python has no way to hand over yet.
+    Qt3DCore::QAspectEngine *engine, Qt3DCore::QNodeId texNodeId)': names
+    'Qt3DRender::QTextureFromSourceGeneratorPtr', which has no cute class
+    yet.
   - Qt's 'Qt3DRender::TextureDownloadRequest::~TextureDownloadRequest()': the
     destructor: Python removes its C++ Qt3DRender::TextureDownloadRequest by
     it, and has no other use for it.
@@ -122,8 +123,9 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
     """
     Qt's 'Qt3DRender::TextureDownloadRequest::TextureDownloadRequest(const
     QTextureFromSourceGeneratorPtr &functor, const QUrl &url,
-    Qt3DCore::QAspectEngine *engine, Qt3DCore::QNodeId texNodeId)': takes a
-    type Python has no way to hand over yet.
+    Qt3DCore::QAspectEngine *engine, Qt3DCore::QNodeId texNodeId)': names
+    'Qt3DRender::QTextureFromSourceGeneratorPtr', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.TextureDownloadRequest.__init__' has no cute function "
@@ -131,7 +133,8 @@ class TextureDownloadRequest(Qt3DCore.QDownloadRequest):
         "'Qt3DRender::TextureDownloadRequest::TextureDownloadRequest(const "
         "QTextureFromSourceGeneratorPtr &functor, const QUrl &url, "
         "Qt3DCore::QAspectEngine *engine, Qt3DCore::QNodeId texNodeId)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'Qt3DRender::QTextureFromSourceGeneratorPtr', which has no "
+        "cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

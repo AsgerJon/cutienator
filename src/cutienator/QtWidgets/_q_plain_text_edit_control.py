@@ -203,7 +203,7 @@ class QPlainTextEditControl(QWidgetTextControl):
   def hitTest(
       self,
       point: QPointF,
-      a1: Qt.HitTestAccuracy = Qt.HitTestAccuracy.FuzzyHit,
+      HitTestAccuracy: Qt.HitTestAccuracy = Qt.HitTestAccuracy.FuzzyHit,
   ) -> int:
     """
     Calls Qt's 'int QPlainTextEditControl::hitTest(const QPointF &point,
@@ -218,7 +218,7 @@ class QPlainTextEditControl(QWidgetTextControl):
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
 
-    a1 : Qt.HitTestAccuracy
+    HitTestAccuracy : Qt.HitTestAccuracy
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.HitTestAccuracy.FuzzyHit.
     """
@@ -232,7 +232,7 @@ class QPlainTextEditControl(QWidgetTextControl):
           'ritual_own_ZNK21QPlainTextEditControl7hitTestERK7QPointFN2Qt15Hi'
           'tTestAccuracyE')
     return self.uglySide.call(
-        ritual, self._valueOf(point, 'QPointF'), a1.value,
+        ritual, self._valueOf(point, 'QPointF'), HitTestAccuracy.value,
     )
 
   @overload(QTextBlock)

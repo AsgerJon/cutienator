@@ -19,12 +19,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtGui import QColor, QRhiCommandBuffer
-  from . import QCanvasPainter, QCanvasPainterItem
+  from . import QCanvasOffscreenCanvas, QCanvasPainter, QCanvasPainterItem
   from ..QtQuick import QQuickRhiItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
   QCanvasPainter = WAIT['QCanvasPainter']
   QCanvasPainterItem = WAIT['QCanvasPainterItem']
   QQuickRhiItem = WAIT['QQuickRhiItem']
@@ -44,20 +45,17 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterItemRenderer that has a ritual and
-  that Python can call so far, 14 names in all: 'fillColor', 'painter',
+  that Python can call so far, 15 names in all: 'fillColor', 'painter',
   'width', 'height', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'synchronizeData',
-  'initialize', 'render', 'synchronize', 'endCanvasPainting'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'initialize', 'render', 'synchronize', 'beginCanvasPainting',
+  'endCanvasPainting'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasPainterItemRenderer::~QCanvasPainterItemRenderer()': the
     destructor: Python never removes a C++ QCanvasPainterItemRenderer.
-  - Qt's 'void
-    QCanvasPainterItemRenderer::beginCanvasPainting(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
   - Qt's 'QCanvasPainterItemRendererPrivate
     *QCanvasPainterItemRenderer::d_func()': gives
     'QCanvasPainterItemRendererPrivate', which has no cute class yet.
@@ -86,9 +84,8 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCanvasPainterItemRenderer.
   - Each name of Qt's QCanvasPainterItemRenderer that has no cute function
-    yet, 'beginCanvasPainting', 'd_func', 'grabCanvas', 'grabCanvasImpl',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, 'd_func', 'grabCanvas', 'grabCanvasImpl', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,6 +490,31 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
           'RhiItem')
     self.uglySide.call(ritual, self._addressOf(item))
 
+  @overload(QCanvasOffscreenCanvas)
+  def beginCanvasPainting(self, canvas: QCanvasOffscreenCanvas) -> None:
+    """
+    Calls Qt's 'void
+    QCanvasPainterItemRenderer::beginCanvasPainting(QCanvasOffscreenCanvas
+    &canvas)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainteritemrenderer.html
+
+    Parameters
+    ----------
+
+    canvas : QCanvasOffscreenCanvas
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasPainterItemRenderer::beginCanvasPainting(
+    #      QCanvasOffscreenCanvas &canvas)
+    self.uglySide.call(
+        'ritual_ZN26QCanvasPainterItemRenderer19beginCanvasPaintingER22QCan'
+        'vasOffscreenCanvas',
+        self._addressOf(canvas),
+    )
+
   def endCanvasPainting(self) -> None:
     """
     Calls Qt's 'void QCanvasPainterItemRenderer::endCanvasPainting()'.
@@ -504,19 +526,6 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN26QCanvasPainterItemRenderer17endCanvasPaintingEv',
     )
-
-  @staticmethod
-  def beginCanvasPainting(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QCanvasPainterItemRenderer::beginCanvasPainting(QCanvasOffscreenCanvas
-    &canvas)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPainterItemRenderer.beginCanvasPainting' has no cute "
-        "function yet. Qt's 'void "
-        "QCanvasPainterItemRenderer::beginCanvasPainting(QCanvasOffscreenCan"
-        "vas &canvas)': takes a type Python has no way to hand over yet.")
 
   @staticmethod
   def d_func(*__, **_) -> Never:

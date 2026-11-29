@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -26,6 +26,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF, QSize
   from . import QSSGLayerRenderPreparationResultFlags, QSSGRenderLayer
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRectF = WAIT['QRectF']
+  QSSGRenderLayer = WAIT['QSSGRenderLayer']
 
 
 class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
@@ -44,15 +50,11 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGLayerRenderPreparationResult that has a ritual
   and that Python can call so far, 8 names in all: 'setState', 'getState',
   'isNull', 'isLayerVisible', 'textureDimensions', 'getViewport', 'getFlags',
-  'getLayer'. It can be made from Python, in 1 way; see '__init__'.
+  'getLayer'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's
-    'QSSGLayerRenderPreparationResult::QSSGLayerRenderPreparationResult(const
-    QRectF &inViewport, QSSGRenderLayer &inLayer)': takes a type Python has
-    no way to hand over yet.
   - Qt's
     'QSSGLayerRenderPreparationResult::~QSSGLayerRenderPreparationResult()':
     the destructor: Python removes its C++ QSSGLayerRenderPreparationResult
@@ -299,6 +301,38 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGLayerRenderPreparationResult, lambda: Rituals.call(
             'ritual_ZN32QSSGLayerRenderPreparationResultC1Ev',
+        ))
+
+  @overload(QRectF, QSSGRenderLayer)
+  def __init__(self, inViewport: QRectF, inLayer: QSSGRenderLayer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLayerRenderPreparationResult::QSSGLayerRenderPreparationResult(const
+    QRectF &inViewport, QSSGRenderLayer &inLayer)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderpreparationresult.html
+
+    Parameters
+    ----------
+
+    inViewport : QRectF
+      Passed on as a value: Qt reads the C++ QRectF, which stays Python's
+      own.
+
+    inLayer : QSSGRenderLayer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSSGLayerRenderPreparationResult::
+    #      QSSGLayerRenderPreparationResult(const QRectF &inViewport,
+    #      QSSGRenderLayer &inLayer)
+    self._noteCreation(
+        QSSGLayerRenderPreparationResult, lambda: Rituals.call(
+            'ritual_ZN32QSSGLayerRenderPreparationResultC1ERK6QRectFR15QSSG'
+            'RenderLayer',
+            self._valueOf(inViewport), self._addressOf(inLayer),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

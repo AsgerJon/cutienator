@@ -67,9 +67,11 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     QCRhiDistanceFieldGlyphCache::IndexList *indices)': names
     'QCRhiDistanceFieldGlyphCache::VertexList', which has no cute class yet.
   - Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey &key,
-    GlyphData &gd)': takes a type Python has no way to hand over yet.
+    GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', which has no
+    cute class yet.
   - Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -105,6 +107,12 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCRhiColorGlyphCache'
+
+  #  What C++ makes a QCRhiColorGlyphCache of, unasked, where a
+  #  QCRhiColorGlyphCache is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QCRhiColorGlyphCache is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhi',)
 
   #  Qt's '~QCRhiColorGlyphCache()'. Naming it makes this a value class:
   #  Python owns every C++ QCRhiColorGlyphCache behind a cute one, and
@@ -364,22 +372,25 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   def referenceGlyph(*__, **_) -> Never:
     """
     Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey &key,
-    GlyphData &gd)': takes a type Python has no way to hand over yet.
+    GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QCRhiColorGlyphCache.referenceGlyph' has no cute function yet. "
         "Qt's 'void QCRhiColorGlyphCache::referenceGlyph(const GlyphKey "
-        "&key, GlyphData &gd)': takes a type Python has no way to hand over "
-        "yet.")
+        "&key, GlyphData &gd)': names 'QCRhiColorGlyphCache::GlyphKey', "
+        "which has no cute class yet.")
 
   @staticmethod
   def releaseGlyphs(*__, **_) -> Never:
     """
     Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
-    &glyphs)': takes a type Python has no way to hand over yet.
+    &glyphs)': names 'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QCRhiColorGlyphCache.releaseGlyphs' has no cute function yet. "
         "Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const "
-        "QSet<GlyphKey> &glyphs)': takes a type Python has no way to hand "
-        "over yet.")
+        "QSet<GlyphKey> &glyphs)': names "
+        "'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no cute class "
+        "yet.")

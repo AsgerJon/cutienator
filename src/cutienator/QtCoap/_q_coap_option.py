@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QCoapOptionPrivate
@@ -42,9 +42,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapOption that has a ritual and that Python can
-  call so far, 9 names in all: 'opaqueValue', 'uintValue', 'stringValue',
-  'length', 'name', 'isValid', '__eq__', '__ne__', 'd_func'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  call so far, 10 names in all: 'swap', 'opaqueValue', 'uintValue',
+  'stringValue', 'length', 'name', 'isValid', '__eq__', '__ne__', 'd_func'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +57,6 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapOption &QCoapOption::operator=(QCoapOption &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCoapOption::swap(QCoapOption &other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'const QCoapOptionPrivate *QCoapOption::d_func() const': takes in
     Python what 'QCoapOptionPrivate *QCoapOption::d_func()' takes.
 
@@ -74,9 +72,6 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCoapOption back gives a copy the ritual made for
     Python, in a new cute QCoapOption.
-  - Each name of Qt's QCoapOption that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QCoapOption, each a class in here as in C++,
@@ -120,6 +115,12 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoapOption'
+
+  #  What C++ makes a QCoapOption of, unasked, where a QCoapOption is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QCoapOption is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QCoapOption.OptionName',)
 
   #  Qt's '~QCoapOption()'. Naming it makes this a value class: Python owns
   #  every C++ QCoapOption behind a cute one, and removes it by this ritual.
@@ -409,6 +410,25 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCoapOption) -> None:
+    """
+    Calls Qt's 'void QCoapOption::swap(QCoapOption &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapoption.html#swap
+
+    Parameters
+    ----------
+
+    other : QCoapOption
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCoapOption::swap(QCoapOption &other)
+    self.uglySide.call(
+        'ritual_ZN11QCoapOption4swapERS_', self._addressOf(other),
+    )
+
   def d_func(self) -> Optional[QCoapOptionPrivate]:
     """
     Calls Qt's 'QCoapOptionPrivate *QCoapOption::d_func()'.
@@ -426,17 +446,6 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN11QCoapOption6d_funcEv')
     from . import QCoapOptionPrivate
     return QCoapOptionPrivate._cuteAt(address)
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCoapOption::swap(QCoapOption &other)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCoapOption.swap' has no cute function yet. Qt's 'void "
-        "QCoapOption::swap(QCoapOption &other)': takes a type Python has no "
-        "way to hand over yet.")
 
 
 #  Qt's 'QList<QCoapOption>': the list of QCoapOption, which

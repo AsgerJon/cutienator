@@ -23,10 +23,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
+  from . import QQmlAdaptorModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
   QVariant = WAIT['QVariant']
 
 
@@ -43,9 +45,9 @@ class QQmlDMListAccessorData(QQmlDelegateModelItem):
   -----------
 
   Every function of Qt's QQmlDMListAccessorData that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'modelData', 'get',
-  'setValue', 'modelDataChanged'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  Python can call so far, 6 names in all: 'metaObject', 'modelData', 'get',
+  'setValue', 'resolveIndex', 'modelDataChanged'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +58,6 @@ class QQmlDMListAccessorData(QQmlDelegateModelItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlDMListAccessorData::~QQmlDMListAccessorData()': the destructor:
     Python never removes a C++ QQmlDMListAccessorData.
-  - Qt's 'bool QQmlDMListAccessorData::resolveIndex(const QQmlAdaptorModel
-    &model, int idx)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -249,6 +249,33 @@ class QQmlDMListAccessorData(QQmlDelegateModelItem):
     """
     #  QV4::ReturnedValue QQmlDMListAccessorData::get()
     return self.uglySide.call('ritual_ZN22QQmlDMListAccessorData3getEv')
+
+  @overload(QQmlAdaptorModel, int)
+  def resolveIndex(self, model: QQmlAdaptorModel, idx: int) -> bool:
+    """
+    Calls Qt's 'bool QQmlDMListAccessorData::resolveIndex(const
+    QQmlAdaptorModel &model, int idx)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldmlistaccessordata.html#resolveIndex
+
+    Parameters
+    ----------
+
+    model : QQmlAdaptorModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    idx : int
+      Passed on as it is.
+    """
+    #  bool QQmlDMListAccessorData::resolveIndex(const QQmlAdaptorModel
+    #      &model, int idx)
+    return self.uglySide.call(
+        'ritual_ZN22QQmlDMListAccessorData12resolveIndexERK16QQmlAdaptorMod'
+        'eli',
+        self._addressOf(model), idx,
+    )
 
   def modelDataChanged(self) -> None:
     """

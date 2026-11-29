@@ -12,6 +12,7 @@ HPack::BitIStream binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Tuple
 
 
 class BitIStream(CuteMixin, metaclass=MetaCute):
@@ -37,17 +38,15 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's HPack::BitIStream that has a ritual and that Python
-  can call so far, 7 names in all: 'bitLength', 'hasMoreBits',
-  'streamOffset', 'skipBits', 'rewindOffset', 'error', 'setError'. It can be
-  made from Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'bitLength', 'hasMoreBits',
+  'streamOffset', 'skipBits', 'rewindOffset', 'read', 'error', 'setError'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'HPack::BitIStream::BitIStream(const uchar *f, const uchar *l)':
     names 'uchar', which has no cute class yet.
-  - Qt's 'bool HPack::BitIStream::read(quint32 *dstPtr)': takes a number to
-    change where it is.
   - Qt's 'HPack::BitIStream::~BitIStream()': the destructor: Python removes
     its C++ HPack::BitIStream by it, and has no other use for it.
 
@@ -69,8 +68,8 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   - A function giving a HPack::BitIStream back gives a copy the ritual made
     for Python, in a new cute HPack::BitIStream.
   - Each name of Qt's HPack::BitIStream that has no cute function yet,
-    'peekBits', 'read', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'peekBits', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside HPack::BitIStream, each a class in here as in
@@ -265,6 +264,25 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5HPack10BitIStream12rewindOffsetEy', nBits,
     )
 
+  def read(self) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool HPack::BitIStream::read(quint32 *dstPtr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitistream.html#read
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'dstPtr'.
+    """
+    #  bool HPack::BitIStream::read(quint32 *dstPtr)
+    dstPtr = ctypes.c_uint()
+    given = self.uglySide.call(
+        'ritual_ZN5HPack10BitIStream4readEPj', ctypes.addressof(dstPtr),
+    )
+    return given, dstPtr.value
+
   @staticmethod
   def peekBits(*__, **_) -> Never:
     """
@@ -275,22 +293,3 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
         "'HPack.BitIStream.peekBits' has no cute function yet. Qt's "
         "'HPack::BitIStream::peekBits': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def read(*__, **_) -> Never:
-    """
-    - Qt's 'bool HPack::BitIStream::read(quint32 *dstPtr)': takes a number to
-      change where it is.
-    - Qt's 'bool HPack::BitIStream::read(QByteArray *dstPtr)': leans on
-      'HPack::huffman_decode_string(HPack::BitIStream&, QByteArray*)', which
-      Qt's source does not mark for use from outside Qt and has no code for
-      that could be taken.
-    """
-    raise NotImplementedError(
-        "'HPack.BitIStream.read' has no cute function yet. Qt's 'bool "
-        "HPack::BitIStream::read(quint32 *dstPtr)': takes a number to "
-        "change where it is. Qt's 'bool HPack::BitIStream::read(QByteArray "
-        "*dstPtr)': leans on "
-        "'HPack::huffman_decode_string(HPack::BitIStream&, QByteArray*)', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")

@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QSizeF
   from . import QPointingDevice, QPointingDeviceUniqueId, QVector2D
@@ -46,7 +46,7 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QEventPoint that has a ritual and that Python can
-  call so far, 41 names in all: '__eq__', '__ne__', 'position',
+  call so far, 42 names in all: '__eq__', '__ne__', 'swap', 'position',
   'pressPosition', 'grabPosition', 'lastPosition', 'scenePosition',
   'scenePressPosition', 'sceneGrabPosition', 'sceneLastPosition',
   'globalPosition', 'globalPressPosition', 'globalGrabPosition',
@@ -69,8 +69,6 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QEventPoint::~QEventPoint()': the destructor: Python removes its
     C++ QEventPoint by it, and has no other use for it.
-  - Qt's 'void QEventPoint::swap(QEventPoint &other)': takes a type Python
-    has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -89,9 +87,6 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QEventPoint back gives a copy the ritual made for
     Python, in a new cute QEventPoint.
-  - Each name of Qt's QEventPoint that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QEventPoint, each a class in here as in C++,
@@ -952,16 +947,24 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QEventPoint) -> None:
     """
-    Qt's 'void QEventPoint::swap(QEventPoint &other)': takes a type Python
-    has no way to hand over yet.
+    Calls Qt's 'void QEventPoint::swap(QEventPoint &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qeventpoint.html#swap
+
+    Parameters
+    ----------
+
+    other : QEventPoint
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QEventPoint.swap' has no cute function yet. Qt's 'void "
-        "QEventPoint::swap(QEventPoint &other)': takes a type Python has no "
-        "way to hand over yet.")
+    #  void QEventPoint::swap(QEventPoint &other)
+    self.uglySide.call(
+        'ritual_ZN11QEventPoint4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QEventPoint>': the list of QEventPoint, which

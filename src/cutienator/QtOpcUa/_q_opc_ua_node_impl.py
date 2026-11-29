@@ -80,11 +80,11 @@ class QOpcUaNodeImpl(QObject):
   - Qt's 'QOpcUaNodeImpl::~QOpcUaNodeImpl()': the destructor: Python never
     removes a C++ QOpcUaNodeImpl.
   - Qt's 'bool QOpcUaNodeImpl::writeAttributes(const QOpcUaNode::AttributeMap
-    &toWrite, QOpcUa::Types valueAttributeType)': takes a type Python has no
-    way to hand over yet.
+    &toWrite, QOpcUa::Types valueAttributeType)': names
+    'QOpcUaNode::AttributeMap', which has no cute class yet.
   - Qt's 'bool QOpcUaNodeImpl::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': takes a type Python has no way to
-    hand over yet.
+    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1096,25 +1096,25 @@ class QOpcUaNodeImpl(QObject):
   def callMethod(*__, **_) -> Never:
     """
     Qt's 'bool QOpcUaNodeImpl::callMethod(const QString &methodNodeId, const
-    QList<QOpcUa::TypedVariant> &args)': takes a type Python has no way to
-    hand over yet.
+    QList<QOpcUa::TypedVariant> &args)': names 'QList<QOpcUa::TypedVariant>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaNodeImpl.callMethod' has no cute function yet. Qt's 'bool "
         "QOpcUaNodeImpl::callMethod(const QString &methodNodeId, const "
-        "QList<QOpcUa::TypedVariant> &args)': takes a type Python has no "
-        "way to hand over yet.")
+        "QList<QOpcUa::TypedVariant> &args)': names "
+        "'QList<QOpcUa::TypedVariant>', which has no cute class yet.")
 
   @staticmethod
   def writeAttributes(*__, **_) -> Never:
     """
     Qt's 'bool QOpcUaNodeImpl::writeAttributes(const QOpcUaNode::AttributeMap
-    &toWrite, QOpcUa::Types valueAttributeType)': takes a type Python has no
-    way to hand over yet.
+    &toWrite, QOpcUa::Types valueAttributeType)': names
+    'QOpcUaNode::AttributeMap', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaNodeImpl.writeAttributes' has no cute function yet. Qt's "
         "'bool QOpcUaNodeImpl::writeAttributes(const "
         "QOpcUaNode::AttributeMap &toWrite, QOpcUa::Types "
-        "valueAttributeType)': takes a type Python has no way to hand over "
-        "yet.")
+        "valueAttributeType)': names 'QOpcUaNode::AttributeMap', which has "
+        "no cute class yet.")

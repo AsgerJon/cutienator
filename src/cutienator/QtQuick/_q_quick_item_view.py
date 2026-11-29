@@ -24,11 +24,12 @@ from . import QQuickFlickable, QQuickItem
 from ..QtQmlModels import QQmlDelegateModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QVariant
   from ..QtQml import QQmlComponent
-  from . import QQuickItemViewPrivate, QQuickTransition
+  from . import QQuickFlickablePrivate, QQuickItemViewPrivate
+  from . import QQuickTransition
   from ..QtQmlModels import QQmlChangeSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,6 +37,7 @@ else:
   #  see 'WAIT'.
   QQmlChangeSet = WAIT['QQmlChangeSet']
   QQmlComponent = WAIT['QQmlComponent']
+  QQuickFlickablePrivate = WAIT['QQuickFlickablePrivate']
   QQuickTransition = WAIT['QQuickTransition']
   QRectF = WAIT['QRectF']
   QVariant = WAIT['QVariant']
@@ -101,8 +103,8 @@ class QQuickItemView(QQuickFlickable):
   'geometryChange', 'minYExtent', 'maxYExtent', 'minXExtent', 'maxXExtent',
   'destroyRemoved', 'createdItem', 'initItem', 'modelUpdated',
   'destroyingItem', 'onItemPooled', 'onItemReused', 'animStopped',
-  'trackedPositionChanged', 'd_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'trackedPositionChanged', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,8 +115,6 @@ class QQuickItemView(QQuickFlickable):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickItemView::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'QQuickItemView::QQuickItemView(QQuickFlickablePrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'QQuickItemView::~QQuickItemView()': the destructor: Python never
     removes a C++ QQuickItemView.
   - Qt's 'const QQuickItemViewPrivate *QQuickItemView::d_func() const': takes
@@ -139,9 +139,6 @@ class QQuickItemView(QQuickFlickable):
   - Qt tells when it has removed the C++ QQuickItemView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickItemView that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickItemView, each a class in here as in
@@ -244,6 +241,12 @@ class QQuickItemView(QQuickFlickable):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItemView'
+
+  #  What C++ makes a QQuickItemView of, unasked, where a QQuickItemView is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickItemView is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickFlickablePrivate',)
 
   #  A C++ QQuickItemView Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1025,7 +1028,7 @@ class QQuickItemView(QQuickFlickable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setModel(self, a0: QVariant) -> None:
+  def setModel(self, m: QVariant) -> None:
     """
     Calls Qt's 'void QQuickItemView::setModel(const QVariant &a0)'.
 
@@ -1034,18 +1037,18 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : QVariant
+    m : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQuickItemView::setModel(const QVariant &a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView8setModelERK8QVariant', self._valueOf(a0),
+        'ritual_ZN14QQuickItemView8setModelERK8QVariant', self._valueOf(m),
     )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setDelegate(self, a0: Optional[QQmlComponent]) -> None:
+  def setDelegate(self, delegate: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickItemView::setDelegate(QQmlComponent *a0)'.
 
@@ -1054,14 +1057,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    delegate : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemView::setDelegate(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickItemView11setDelegateEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(delegate),
     )
 
   @overload(int)
@@ -1082,7 +1085,7 @@ class QQuickItemView(QQuickFlickable):
     self.uglySide.call('ritual_ZN14QQuickItemView15setCurrentIndexEi', idx)
 
   @overload(bool)
-  def setWrapEnabled(self, a0: bool) -> None:
+  def setWrapEnabled(self, wrap: bool) -> None:
     """
     Calls Qt's 'void QQuickItemView::setWrapEnabled(bool a0)'.
 
@@ -1091,14 +1094,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : bool
+    wrap : bool
       Passed on as it is.
     """
     #  void QQuickItemView::setWrapEnabled(bool a0)
-    self.uglySide.call('ritual_ZN14QQuickItemView14setWrapEnabledEb', a0)
+    self.uglySide.call('ritual_ZN14QQuickItemView14setWrapEnabledEb', wrap)
 
   @overload(bool)
-  def setKeyNavigationEnabled(self, a0: bool) -> None:
+  def setKeyNavigationEnabled(self, keyNavigationEnabled: bool) -> None:
     """
     Calls Qt's 'void QQuickItemView::setKeyNavigationEnabled(bool a0)'.
 
@@ -1108,16 +1111,17 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : bool
+    keyNavigationEnabled : bool
       Passed on as it is.
     """
     #  void QQuickItemView::setKeyNavigationEnabled(bool a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView23setKeyNavigationEnabledEb', a0,
+        'ritual_ZN14QQuickItemView23setKeyNavigationEnabledEb',
+        keyNavigationEnabled,
     )
 
   @overload(int)
-  def setCacheBuffer(self, a0: int) -> None:
+  def setCacheBuffer(self, b: int) -> None:
     """
     Calls Qt's 'void QQuickItemView::setCacheBuffer(int a0)'.
 
@@ -1126,14 +1130,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : int
+    b : int
       Passed on as it is.
     """
     #  void QQuickItemView::setCacheBuffer(int a0)
-    self.uglySide.call('ritual_ZN14QQuickItemView14setCacheBufferEi', a0)
+    self.uglySide.call('ritual_ZN14QQuickItemView14setCacheBufferEi', b)
 
   @overload(int)
-  def setDisplayMarginBeginning(self, a0: int) -> None:
+  def setDisplayMarginBeginning(self, margin: int) -> None:
     """
     Calls Qt's 'void QQuickItemView::setDisplayMarginBeginning(int a0)'.
 
@@ -1143,16 +1147,16 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : int
+    margin : int
       Passed on as it is.
     """
     #  void QQuickItemView::setDisplayMarginBeginning(int a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView25setDisplayMarginBeginningEi', a0,
+        'ritual_ZN14QQuickItemView25setDisplayMarginBeginningEi', margin,
     )
 
   @overload(int)
-  def setDisplayMarginEnd(self, a0: int) -> None:
+  def setDisplayMarginEnd(self, margin: int) -> None:
     """
     Calls Qt's 'void QQuickItemView::setDisplayMarginEnd(int a0)'.
 
@@ -1162,16 +1166,16 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : int
+    margin : int
       Passed on as it is.
     """
     #  void QQuickItemView::setDisplayMarginEnd(int a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView19setDisplayMarginEndEi', a0,
+        'ritual_ZN14QQuickItemView19setDisplayMarginEndEi', margin,
     )
 
   @overload(Qt.LayoutDirection)
-  def setLayoutDirection(self, a0: Qt.LayoutDirection) -> None:
+  def setLayoutDirection(self, layoutDirection: Qt.LayoutDirection) -> None:
     """
     Calls Qt's 'void QQuickItemView::setLayoutDirection(Qt::LayoutDirection
     a0)'.
@@ -1182,14 +1186,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : Qt.LayoutDirection
+    layoutDirection : Qt.LayoutDirection
       Passed on as its number.
     """
     #  void QQuickItemView::setLayoutDirection(Qt::LayoutDirection a0)
     self.uglySide.call(
         'ritual_ZN14QQuickItemView18setLayoutDirectionEN2Qt15LayoutDirectio'
         'nE',
-        a0.value,
+        layoutDirection.value,
     )
 
   @overload(VerticalLayoutDirection)
@@ -1222,7 +1226,7 @@ class QQuickItemView(QQuickFlickable):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setFooter(self, a0: Optional[QQmlComponent]) -> None:
+  def setFooter(self, footerComponent: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickItemView::setFooter(QQmlComponent *a0)'.
 
@@ -1231,19 +1235,19 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    footerComponent : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemView::setFooter(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickItemView9setFooterEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(footerComponent),
     )
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setHeader(self, a0: Optional[QQmlComponent]) -> None:
+  def setHeader(self, headerComponent: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickItemView::setHeader(QQmlComponent *a0)'.
 
@@ -1252,14 +1256,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    headerComponent : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemView::setHeader(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickItemView9setHeaderEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(headerComponent),
     )
 
   @overload(QQuickTransition)
@@ -1481,7 +1485,10 @@ class QQuickItemView(QQuickFlickable):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setHighlight(self, a0: Optional[QQmlComponent]) -> None:
+  def setHighlight(
+      self,
+      highlightComponent: Optional[QQmlComponent],
+  ) -> None:
     """
     Calls Qt's 'void QQuickItemView::setHighlight(QQmlComponent *a0)'.
 
@@ -1490,18 +1497,18 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    highlightComponent : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickItemView::setHighlight(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN14QQuickItemView12setHighlightEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(highlightComponent),
     )
 
   @overload(bool)
-  def setHighlightFollowsCurrentItem(self, a0: bool) -> None:
+  def setHighlightFollowsCurrentItem(self, autoHighlight: bool) -> None:
     """
     Calls Qt's 'void QQuickItemView::setHighlightFollowsCurrentItem(bool
     a0)'.
@@ -1512,7 +1519,7 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : bool
+    autoHighlight : bool
       Passed on as it is.
     """
     #  void QQuickItemView::setHighlightFollowsCurrentItem(bool a0)
@@ -1520,7 +1527,7 @@ class QQuickItemView(QQuickFlickable):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN14QQuickItemView30setHighlightFollowsCurrentItemEb')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, autoHighlight)
 
   @overload(HighlightRangeMode)
   def setHighlightRangeMode(self, mode: HighlightRangeMode) -> None:
@@ -1545,7 +1552,7 @@ class QQuickItemView(QQuickFlickable):
     )
 
   @overload(float)
-  def setPreferredHighlightBegin(self, a0: float) -> None:
+  def setPreferredHighlightBegin(self, start: float) -> None:
     """
     Calls Qt's 'void QQuickItemView::setPreferredHighlightBegin(qreal a0)'.
 
@@ -1555,16 +1562,16 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : float
+    start : float
       Passed on as it is.
     """
     #  void QQuickItemView::setPreferredHighlightBegin(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView26setPreferredHighlightBeginEd', a0,
+        'ritual_ZN14QQuickItemView26setPreferredHighlightBeginEd', start,
     )
 
   @overload(float)
-  def setPreferredHighlightEnd(self, a0: float) -> None:
+  def setPreferredHighlightEnd(self, end: float) -> None:
     """
     Calls Qt's 'void QQuickItemView::setPreferredHighlightEnd(qreal a0)'.
 
@@ -1574,16 +1581,16 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : float
+    end : float
       Passed on as it is.
     """
     #  void QQuickItemView::setPreferredHighlightEnd(qreal a0)
     self.uglySide.call(
-        'ritual_ZN14QQuickItemView24setPreferredHighlightEndEd', a0,
+        'ritual_ZN14QQuickItemView24setPreferredHighlightEndEd', end,
     )
 
   @overload(int)
-  def setHighlightMoveDuration(self, a0: int) -> None:
+  def setHighlightMoveDuration(self, duration: int) -> None:
     """
     Calls Qt's 'void QQuickItemView::setHighlightMoveDuration(int a0)'.
 
@@ -1593,14 +1600,14 @@ class QQuickItemView(QQuickFlickable):
     Parameters
     ----------
 
-    a0 : int
+    duration : int
       Passed on as it is.
     """
     #  void QQuickItemView::setHighlightMoveDuration(int a0)
     ritual = 'ritual_ZN14QQuickItemView24setHighlightMoveDurationEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QQuickItemView24setHighlightMoveDurationEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, duration)
 
   @overload(bool)
   def setReuseItems(self, reuse: bool) -> None:
@@ -1695,17 +1702,38 @@ class QQuickItemView(QQuickFlickable):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickFlickablePrivate)
+  @overload(QQuickFlickablePrivate, QQuickItem)
+  @overload(QQuickFlickablePrivate, NoneType)
+  def __init__(
+      self,
+      dd: QQuickFlickablePrivate,
+      parent: Optional[QQuickItem] = None,
+  ) -> None:
     """
-    Qt's 'QQuickItemView::QQuickItemView(QQuickFlickablePrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQuickItemView::QQuickItemView(QQuickFlickablePrivate &dd, QQuickItem
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitemview.html#QQuickItemView
+
+    Parameters
+    ----------
+
+    dd : QQuickFlickablePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickItemView.__init__' has no cute function yet. Qt's "
-        "'QQuickItemView::QQuickItemView(QQuickFlickablePrivate &dd, "
-        "QQuickItem *parent)': takes a type Python has no way to hand over "
-        "yet.")
+    #  QQuickItemView::QQuickItemView(QQuickFlickablePrivate &dd, QQuickItem
+    #      *parent)
+    self._noteCreation(QQuickItemView, lambda: Rituals.call(
+        'ritual_ZN14QQuickItemViewC1ER22QQuickFlickablePrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -86,6 +86,12 @@ class QQmlAliasAnnotator(QQmlCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlAliasAnnotator'
 
+  #  What C++ makes a QQmlAliasAnnotator of, unasked, where a
+  #  QQmlAliasAnnotator is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQmlAliasAnnotator is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlTypeCompiler',)
+
   #  Qt's '~QQmlAliasAnnotator()'. Naming it makes this a value class: Python
   #  owns every C++ QQmlAliasAnnotator behind a cute one, and removes it by
   #  this ritual.

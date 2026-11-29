@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QGeoCodeReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
 
 class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
@@ -32,16 +32,16 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGeoCodeReplyPrivate yet. It can be made from Python,
+  Every function of Qt's QGeoCodeReplyPrivate that has a ritual and that
+  Python can call so far, 1 name in all: 'get'. It can be made from Python,
   in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const
-    QGeoCodeReply &reply)': takes a type Python has no way to hand over yet.
   - Qt's 'QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(QGeoCodeReply
-    &reply)': takes a type Python has no way to hand over yet.
+    &reply)': takes in Python what 'const QGeoCodeReplyPrivate
+    *QGeoCodeReplyPrivate::get(const QGeoCodeReply &reply)' takes.
 
   What has no ritual
   ------------------
@@ -59,14 +59,42 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoCodeReplyPrivate.
-  - Each name of Qt's QGeoCodeReplyPrivate that has no cute function yet,
-    'get', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QGeoCodeReply)
+  def get(reply: QGeoCodeReply) -> Optional[QGeoCodeReplyPrivate]:
+    """
+    Calls Qt's 'const QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const
+    QGeoCodeReply &reply)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeocodereplyprivate.html#get
+
+    Parameters
+    ----------
+
+    reply : QGeoCodeReply
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QGeoCodeReplyPrivate]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  const QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const
+    #      QGeoCodeReply &reply)
+    address = Rituals.call(
+        'ritual_ZN20QGeoCodeReplyPrivate3getERK13QGeoCodeReply',
+        CuteMixin._addressOf(reply),
+    )
+    return QGeoCodeReplyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,20 +193,3 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def get(*__, **_) -> Never:
-    """
-    - Qt's 'const QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const
-      QGeoCodeReply &reply)': takes a type Python has no way to hand over
-      yet.
-    - Qt's 'QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(QGeoCodeReply
-      &reply)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGeoCodeReplyPrivate.get' has no cute function yet. Qt's 'const "
-        "QGeoCodeReplyPrivate *QGeoCodeReplyPrivate::get(const "
-        "QGeoCodeReply &reply)': takes a type Python has no way to hand "
-        "over yet. Qt's 'QGeoCodeReplyPrivate "
-        "*QGeoCodeReplyPrivate::get(QGeoCodeReply &reply)': takes a type "
-        "Python has no way to hand over yet.")

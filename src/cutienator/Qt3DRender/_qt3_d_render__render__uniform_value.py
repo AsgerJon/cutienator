@@ -68,10 +68,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     Python what 'Qt3DRender::Render::UniformValue::UniformValue(float f)'
     takes.
   - Qt's 'Qt3DRender::Render::UniformValue::UniformValue(const QMatrix3x3
-    &mat33)': takes a type Python has no way to hand over yet.
+    &mat33)': names 'QMatrix3x3', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::UniformValue::UniformValue(const
-    QVector<QMatrix4x4> &v)': takes a type Python has no way to hand over
-    yet.
+    QVector<QMatrix4x4> &v)': names 'QVector<QMatrix4x4>', which has no cute
+    class yet.
   - Qt's 'Qt3DRender::Render::UniformValue::~UniformValue()': the destructor:
     Python removes its C++ Qt3DRender::Render::UniformValue by it, and has no
     other use for it.
@@ -159,6 +159,16 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::UniformValue'
+
+  #  What C++ makes a Qt3DRender::Render::UniformValue of, unasked, where a
+  #  Qt3DRender::Render::UniformValue is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::Render::UniformValue is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = (
+      'int', 'float', 'bool', 'QVector2D', 'QVector3D', 'QVector4D',
+      'QMatrix4x4', 'Qt3DCore.QNodeId',
+  )
 
   #  Qt's '~Qt3DRender::Render::UniformValue()'. Naming it makes this a value
   #  class: Python owns every C++ Qt3DRender::Render::UniformValue behind a

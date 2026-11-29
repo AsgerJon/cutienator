@@ -236,6 +236,12 @@ class QQuickWebEngineProfile(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWebEngineProfile'
 
+  #  What C++ makes a QQuickWebEngineProfile of, unasked, where a
+  #  QQuickWebEngineProfile is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickWebEngineProfile is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickWebEngineProfile Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -481,7 +487,7 @@ class QQuickWebEngineProfile(QObject):
   @overload(QByteArray)
   def urlSchemeHandler(
       self,
-      a0: QByteArray,
+      scheme: QByteArray,
   ) -> Optional[QWebEngineUrlSchemeHandler]:
     """
     Calls Qt's 'const QWebEngineUrlSchemeHandler
@@ -493,7 +499,7 @@ class QQuickWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : QByteArray
+    scheme : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
@@ -510,7 +516,7 @@ class QQuickWebEngineProfile(QObject):
     address = self.uglySide.call(
         'ritual_ZNK22QQuickWebEngineProfile16urlSchemeHandlerERK10QByteArra'
         'y',
-        self._valueOf(a0),
+        self._valueOf(scheme),
     )
     from ..QtWebEngineCore import QWebEngineUrlSchemeHandler
     return QWebEngineUrlSchemeHandler._cuteAt(address)
@@ -885,7 +891,7 @@ class QQuickWebEngineProfile(QObject):
     )
 
   @overload(HttpCacheType)
-  def setHttpCacheType(self, a0: HttpCacheType) -> None:
+  def setHttpCacheType(self, httpCacheType: HttpCacheType) -> None:
     """
     Calls Qt's 'void
     QQuickWebEngineProfile::setHttpCacheType(QQuickWebEngineProfile::
@@ -897,7 +903,7 @@ class QQuickWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : HttpCacheType
+    httpCacheType : HttpCacheType
       Passed on as its number.
     """
     #  void QQuickWebEngineProfile::setHttpCacheType(QQuickWebEngineProfile::
@@ -905,11 +911,14 @@ class QQuickWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickWebEngineProfile16setHttpCacheTypeENS_13HttpCache'
         'TypeE',
-        a0.value,
+        httpCacheType.value,
     )
 
   @overload(PersistentCookiesPolicy)
-  def setPersistentCookiesPolicy(self, a0: PersistentCookiesPolicy) -> None:
+  def setPersistentCookiesPolicy(
+      self,
+      newPersistentCookiesPolicy: PersistentCookiesPolicy,
+  ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineProfile::setPersistentCookiesPolicy(
     QQuickWebEngineProfile::PersistentCookiesPolicy a0)'.
@@ -920,7 +929,7 @@ class QQuickWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : PersistentCookiesPolicy
+    newPersistentCookiesPolicy : PersistentCookiesPolicy
       Passed on as its number.
     """
     #  void QQuickWebEngineProfile::setPersistentCookiesPolicy(
@@ -928,13 +937,13 @@ class QQuickWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickWebEngineProfile26setPersistentCookiesPolicyENS_2'
         '3PersistentCookiesPolicyE',
-        a0.value,
+        newPersistentCookiesPolicy.value,
     )
 
   @overload(PersistentPermissionsPolicy)
   def setPersistentPermissionsPolicy(
       self,
-      a0: PersistentPermissionsPolicy,
+      newPersistentPermissionsPolicy: PersistentPermissionsPolicy,
   ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineProfile::setPersistentPermissionsPolicy(
@@ -946,7 +955,7 @@ class QQuickWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : PersistentPermissionsPolicy
+    newPersistentPermissionsPolicy : PersistentPermissionsPolicy
       Passed on as its number.
     """
     #  void QQuickWebEngineProfile::setPersistentPermissionsPolicy(
@@ -954,7 +963,7 @@ class QQuickWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickWebEngineProfile30setPersistentPermissionsPolicyE'
         'NS_27PersistentPermissionsPolicyE',
-        a0.value,
+        newPersistentPermissionsPolicy.value,
     )
 
   @overload(int)
@@ -1210,7 +1219,7 @@ class QQuickWebEngineProfile(QObject):
   def installUrlSchemeHandler(
       self,
       scheme: QByteArray,
-      a1: Optional[QWebEngineUrlSchemeHandler],
+      handler: Optional[QWebEngineUrlSchemeHandler],
   ) -> None:
     """
     Calls Qt's 'void QQuickWebEngineProfile::installUrlSchemeHandler(const
@@ -1226,7 +1235,7 @@ class QQuickWebEngineProfile(QObject):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    a1 : Optional[QWebEngineUrlSchemeHandler]
+    handler : Optional[QWebEngineUrlSchemeHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1235,7 +1244,7 @@ class QQuickWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickWebEngineProfile23installUrlSchemeHandlerERK10QBy'
         'teArrayP26QWebEngineUrlSchemeHandler',
-        self._valueOf(scheme), self._addressOf(a1),
+        self._valueOf(scheme), self._addressOf(handler),
     )
 
   @overload(QByteArray)
@@ -1264,7 +1273,7 @@ class QQuickWebEngineProfile(QObject):
   @overload(NoneType)
   def removeUrlSchemeHandler(
       self,
-      a0: Optional[QWebEngineUrlSchemeHandler],
+      handler: Optional[QWebEngineUrlSchemeHandler],
   ) -> None:
     """
     Calls Qt's 'void
@@ -1277,7 +1286,7 @@ class QQuickWebEngineProfile(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QWebEngineUrlSchemeHandler]
+    handler : Optional[QWebEngineUrlSchemeHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1286,7 +1295,7 @@ class QQuickWebEngineProfile(QObject):
     self.uglySide.call(
         'ritual_ZN22QQuickWebEngineProfile22removeUrlSchemeHandlerEP26QWebE'
         'ngineUrlSchemeHandler',
-        self._addressOf(a0),
+        self._addressOf(handler),
     )
 
   def removeAllUrlSchemeHandlers(self) -> None:

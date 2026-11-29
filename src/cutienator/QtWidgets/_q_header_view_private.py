@@ -25,7 +25,8 @@ from . import QAbstractItemView, QAbstractItemViewPrivate, QHeaderView
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QBitArray, QModelIndex, QPersistentModelIndex
+  from ..QtCore import QBitArray, QDataStream, QModelIndex
+  from ..QtCore import QPersistentModelIndex
   from . import QScrollBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -262,17 +263,13 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     -----------
 
     Every function of Qt's QHeaderViewPrivate::SectionItem that has a ritual
-    and that Python can call so far, 2 names in all: 'sectionSize',
-    'calculatedEndPos'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    and that Python can call so far, 4 names in all: 'sectionSize',
+    'calculatedEndPos', 'write', 'read'. It can be made from Python, in 2
+    ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'void QHeaderViewPrivate::SectionItem::write(QDataStream &out)
-      const': takes a type Python has no way to hand over yet.
-    - Qt's 'void QHeaderViewPrivate::SectionItem::read(QDataStream &in)':
-      takes a type Python has no way to hand over yet.
     - Qt's 'QHeaderViewPrivate::SectionItem::~SectionItem()': the destructor:
       Python removes its C++ QHeaderViewPrivate::SectionItem by it, and has
       no other use for it.
@@ -290,10 +287,13 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     - A function giving a QHeaderViewPrivate::SectionItem back gives a copy
       the ritual made for Python, in a new cute
       QHeaderViewPrivate::SectionItem.
-    - Each name of Qt's QHeaderViewPrivate::SectionItem that has no cute
-      function yet, 'read', 'write', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QDataStream = WAIT['QDataStream']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,27 +429,49 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def read(*__, **_) -> Never:
+    @overload(QDataStream)
+    def write(self, out: QDataStream) -> None:
       """
-      Qt's 'void QHeaderViewPrivate::SectionItem::read(QDataStream &in)':
-      takes a type Python has no way to hand over yet.
-      """
-      raise NotImplementedError(
-          "'QHeaderViewPrivate.SectionItem.read' has no cute function yet. "
-          "Qt's 'void QHeaderViewPrivate::SectionItem::read(QDataStream "
-          "&in)': takes a type Python has no way to hand over yet.")
+      Calls Qt's 'void QHeaderViewPrivate::SectionItem::write(QDataStream
+      &out) const'.
 
-    @staticmethod
-    def write(*__, **_) -> Never:
+      Qt's own words:
+      https://doc.qt.io/qt-6/qheaderviewprivate-sectionitem.html#write
+
+      Parameters
+      ----------
+
+      out : QDataStream
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      Qt's 'void QHeaderViewPrivate::SectionItem::write(QDataStream &out)
-      const': takes a type Python has no way to hand over yet.
+      #  void QHeaderViewPrivate::SectionItem::write(QDataStream &out) const
+      self.uglySide.call(
+          'ritual_ZNK18QHeaderViewPrivate11SectionItem5writeER11QDataStream',
+          self._addressOf(out),
+      )
+
+    @overload(QDataStream)
+    def read(self, in_: QDataStream) -> None:
       """
-      raise NotImplementedError(
-          "'QHeaderViewPrivate.SectionItem.write' has no cute function yet. "
-          "Qt's 'void QHeaderViewPrivate::SectionItem::write(QDataStream "
-          "&out) const': takes a type Python has no way to hand over yet.")
+      Calls Qt's 'void QHeaderViewPrivate::SectionItem::read(QDataStream
+      &in)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qheaderviewprivate-sectionitem.html#read
+
+      Parameters
+      ----------
+
+      in_ : QDataStream
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
+      """
+      #  void QHeaderViewPrivate::SectionItem::read(QDataStream &in)
+      self.uglySide.call(
+          'ritual_ZN18QHeaderViewPrivate11SectionItem4readER11QDataStream',
+          self._addressOf(in_),
+      )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1399,7 +1421,12 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     )
 
   @overload(QModelIndex, int, int)
-  def sectionsRemoved(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def sectionsRemoved(
+      self,
+      parent: QModelIndex,
+      logicalFirst: int,
+      logicalLast: int,
+  ) -> None:
     """
     Calls Qt's 'void QHeaderViewPrivate::sectionsRemoved(const QModelIndex
     &a0, int a1, int a2)'.
@@ -1410,21 +1437,21 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    logicalFirst : int
       Passed on as it is.
 
-    a2 : int
+    logicalLast : int
       Passed on as it is.
     """
     #  void QHeaderViewPrivate::sectionsRemoved(const QModelIndex &a0, int
     #      a1, int a2)
     self.uglySide.call(
         'ritual_ZN18QHeaderViewPrivate15sectionsRemovedERK11QModelIndexii',
-        self._valueOf(a0), a1, a2,
+        self._valueOf(parent), logicalFirst, logicalLast,
     )
 
   @overload(QModelIndex, int, int, QModelIndex, int)

@@ -7,6 +7,7 @@ QMetaProperty binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -134,7 +135,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaProperty::name() const
     chars = self.uglySide.call('ritual_ZNK13QMetaProperty4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def typeName(self) -> Optional[str]:
     """
@@ -150,7 +151,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QMetaProperty::typeName() const
     chars = self.uglySide.call('ritual_ZNK13QMetaProperty8typeNameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def type(self) -> QVariant.Type:
     """

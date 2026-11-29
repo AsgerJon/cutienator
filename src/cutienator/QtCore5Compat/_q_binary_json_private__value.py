@@ -12,17 +12,25 @@ QBinaryJsonPrivate::Value binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QJsonValue
+  from . import QBinaryJsonValue
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QBinaryJsonValue = WAIT['QBinaryJsonValue']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,21 +50,16 @@ class Value(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBinaryJsonPrivate::Value that has a ritual and that
-  Python can call so far, 18 names in all: 'intValue', 'data', 'usedStorage',
+  Python can call so far, 20 names in all: 'intValue', 'data', 'usedStorage',
   'toBoolean', 'toDouble', 'toString', 'asString', 'asLatin1String', 'base',
-  'toScalarJsonValue', 'setIsLatinKey', 'isLatinKey', 'setIsLatinOrIntValue',
-  'isLatinOrIntValue', 'setType', 'type', 'setValue', 'value'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'toScalarJsonValue', 'requiredStorage', 'valueToStore', 'setIsLatinKey',
+  'isLatinKey', 'setIsLatinOrIntValue', 'isLatinOrIntValue', 'setType',
+  'type', 'setValue', 'value'. None can be made from Python: one comes out of
+  a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uint QBinaryJsonPrivate::Value::requiredStorage(const
-    QBinaryJsonValue &v, bool *compressed)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'uint QBinaryJsonPrivate::Value::valueToStore(const QBinaryJsonValue
-    &v, uint offset)': takes a type Python has no way to hand over yet.
   - Qt's 'QBinaryJsonPrivate::Value::~Value()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::Value by it, and has no other use for
     it.
@@ -80,14 +83,74 @@ class Value(CuteMixin, metaclass=MetaCute):
   - A function giving a QBinaryJsonPrivate::Value back gives a copy the
     ritual made for Python, in a new cute QBinaryJsonPrivate::Value.
   - Each name of Qt's QBinaryJsonPrivate::Value that has no cute function
-    yet, 'copyData', 'isValidHelper', 'requiredStorage', 'valueToStore',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, 'copyData', 'isValidHelper', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QBinaryJsonValue)
+  def requiredStorage(v: QBinaryJsonValue) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'uint QBinaryJsonPrivate::Value::requiredStorage(const
+    QBinaryJsonValue &v, bool *compressed)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-value.html#requiredStorage
+
+    Parameters
+    ----------
+
+    v : QBinaryJsonValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'compressed'.
+    """
+    #  uint QBinaryJsonPrivate::Value::requiredStorage(const QBinaryJsonValue
+    #      &v, bool *compressed)
+    compressed = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5Value15requiredStorageERK16QBinaryJs'
+        'onValuePb',
+        CuteMixin._addressOf(v), ctypes.addressof(compressed),
+    )
+    return given, compressed.value
+
+  @staticmethod
+  @overload(QBinaryJsonValue, int)
+  def valueToStore(v: QBinaryJsonValue, offset: int) -> int:
+    """
+    Calls Qt's 'uint QBinaryJsonPrivate::Value::valueToStore(const
+    QBinaryJsonValue &v, uint offset)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-value.html#valueToStore
+
+    Parameters
+    ----------
+
+    v : QBinaryJsonValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    offset : int
+      Passed on as it is.
+    """
+    #  uint QBinaryJsonPrivate::Value::valueToStore(const QBinaryJsonValue
+    #      &v, uint offset)
+    return Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5Value12valueToStoreERK16QBinaryJsonV'
+        'aluej',
+        CuteMixin._addressOf(v), offset,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,7 +216,7 @@ class Value(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK18QBinaryJsonPrivate5Value4dataEPKNS_4BaseE',
         self._addressOf(b),
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload(WAIT['QBinaryJsonPrivate.Base'])
   @overload(NoneType)
@@ -564,28 +627,3 @@ class Value(CuteMixin, metaclass=MetaCute):
         "IsValidStack &stack) const': Qt's library has no name for it, and "
         "its code in Qt's source does not compile apart from its file: use "
         "of undeclared identifier 'isValidValueOffset'.")
-
-  @staticmethod
-  def requiredStorage(*__, **_) -> Never:
-    """
-    Qt's 'uint QBinaryJsonPrivate::Value::requiredStorage(const
-    QBinaryJsonValue &v, bool *compressed)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.Value.requiredStorage' has no cute function "
-        "yet. Qt's 'uint QBinaryJsonPrivate::Value::requiredStorage(const "
-        "QBinaryJsonValue &v, bool *compressed)': takes a type Python has "
-        "no way to hand over yet.")
-
-  @staticmethod
-  def valueToStore(*__, **_) -> Never:
-    """
-    Qt's 'uint QBinaryJsonPrivate::Value::valueToStore(const QBinaryJsonValue
-    &v, uint offset)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBinaryJsonPrivate.Value.valueToStore' has no cute function yet. "
-        "Qt's 'uint QBinaryJsonPrivate::Value::valueToStore(const "
-        "QBinaryJsonValue &v, uint offset)': takes a type Python has no way "
-        "to hand over yet.")

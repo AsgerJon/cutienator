@@ -41,15 +41,15 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCoapPrivateKey that has a ritual and that Python
-  can call so far, 5 names in all: 'isNull', 'key', 'algorithm',
+  can call so far, 6 names in all: 'swap', 'isNull', 'key', 'algorithm',
   'encodingFormat', 'passPhrase'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCoapPrivateKey::QCoapPrivateKey(const Qt::HANDLE &handle)': takes
-    a type Python has no way to hand over yet.
+  - Qt's 'QCoapPrivateKey::QCoapPrivateKey(const Qt::HANDLE &handle)': names
+    'Qt::HANDLE', which has no cute class yet.
   - Qt's 'QCoapPrivateKey::QCoapPrivateKey(QCoapPrivateKey &&other)': takes a
     type Python has no way to hand over yet.
   - Qt's 'QCoapPrivateKey::~QCoapPrivateKey()': the destructor: Python
@@ -58,8 +58,6 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QCoapPrivateKey &QCoapPrivateKey::operator=(const QCoapPrivateKey
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCoapPrivateKey::swap(QCoapPrivateKey &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'Qt::HANDLE QCoapPrivateKey::handle() const': gives 'void', which
     has no cute class yet.
 
@@ -76,8 +74,8 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   - A function giving a QCoapPrivateKey back gives a copy the ritual made for
     Python, in a new cute QCoapPrivateKey.
   - Each name of Qt's QCoapPrivateKey that has no cute function yet,
-    'handle', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'handle', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,6 +310,25 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCoapPrivateKey) -> None:
+    """
+    Calls Qt's 'void QCoapPrivateKey::swap(QCoapPrivateKey &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoapprivatekey.html#swap
+
+    Parameters
+    ----------
+
+    other : QCoapPrivateKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCoapPrivateKey::swap(QCoapPrivateKey &other)
+    self.uglySide.call(
+        'ritual_ZN15QCoapPrivateKey4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def handle(*__, **_) -> Never:
     """
@@ -322,14 +339,3 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
         "'QCoapPrivateKey.handle' has no cute function yet. Qt's "
         "'Qt::HANDLE QCoapPrivateKey::handle() const': gives 'void', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCoapPrivateKey::swap(QCoapPrivateKey &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCoapPrivateKey.swap' has no cute function yet. Qt's 'void "
-        "QCoapPrivateKey::swap(QCoapPrivateKey &other)': takes a type "
-        "Python has no way to hand over yet.")

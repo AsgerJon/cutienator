@@ -48,11 +48,12 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
     Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster *rayCaster)':
     gives a type Python has no way to take yet.
   - Qt's 'bool Qt3DRender::Render::RayCastingJob::pick(const
-    QList<QPair<Entity *, RayCaster *>> &entities)': takes a type Python has
-    no way to hand over yet.
+    QList<QPair<Entity *, RayCaster *>> &entities)': names
+    'QList<QPair<Qt3DRender::Render::Entity *, Qt3DRender::Render::RayCaster
+    *>>', which has no cute class yet.
   - Qt's 'void Qt3DRender::Render::RayCastingJob::dispatchHits(RayCaster
-    *rayCaster, const PickingUtils::HitList &sphereHits)': takes a type
-    Python has no way to hand over yet.
+    *rayCaster, const PickingUtils::HitList &sphereHits)': names
+    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -180,15 +181,16 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
   def dispatchHits(*__, **_) -> Never:
     """
     Qt's 'void Qt3DRender::Render::RayCastingJob::dispatchHits(RayCaster
-    *rayCaster, const PickingUtils::HitList &sphereHits)': takes a type
-    Python has no way to hand over yet.
+    *rayCaster, const PickingUtils::HitList &sphereHits)': names
+    'Qt3DRender::Render::PickingUtils::HitList', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.RayCastingJob.dispatchHits' has no cute "
         "function yet. Qt's 'void "
         "Qt3DRender::Render::RayCastingJob::dispatchHits(RayCaster "
-        "*rayCaster, const PickingUtils::HitList &sphereHits)': takes a "
-        "type Python has no way to hand over yet.")
+        "*rayCaster, const PickingUtils::HitList &sphereHits)': names "
+        "'Qt3DRender::Render::PickingUtils::HitList', which has no cute "
+        "class yet.")
 
   @staticmethod
   def pick(*__, **_) -> Never:
@@ -197,8 +199,9 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
       Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster
       *rayCaster)': gives a type Python has no way to take yet.
     - Qt's 'bool Qt3DRender::Render::RayCastingJob::pick(const
-      QList<QPair<Entity *, RayCaster *>> &entities)': takes a type Python
-      has no way to hand over yet.
+      QList<QPair<Entity *, RayCaster *>> &entities)': names
+      'QList<QPair<Qt3DRender::Render::Entity *,
+      Qt3DRender::Render::RayCaster *>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.RayCastingJob.pick' has no cute function yet. "
@@ -206,5 +209,6 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
         "Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster "
         "*rayCaster)': gives a type Python has no way to take yet. Qt's "
         "'bool Qt3DRender::Render::RayCastingJob::pick(const "
-        "QList<QPair<Entity *, RayCaster *>> &entities)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<QPair<Entity *, RayCaster *>> &entities)': names "
+        "'QList<QPair<Qt3DRender::Render::Entity *, "
+        "Qt3DRender::Render::RayCaster *>>', which has no cute class yet.")

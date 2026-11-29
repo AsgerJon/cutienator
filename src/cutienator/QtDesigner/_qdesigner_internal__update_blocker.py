@@ -82,6 +82,13 @@ class UpdateBlocker(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::UpdateBlocker'
 
+  #  What C++ makes a qdesigner_internal::UpdateBlocker of, unasked, where a
+  #  qdesigner_internal::UpdateBlocker is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a qdesigner_internal::UpdateBlocker is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QWidget',)
+
   #  Fallback Variables
 
   #  Private Variables

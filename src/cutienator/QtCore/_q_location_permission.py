@@ -16,9 +16,6 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QLocationPermission(CuteMixin, metaclass=MetaCute):
   """
@@ -33,9 +30,9 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocationPermission that has a ritual and that
-  Python can call so far, 4 names in all: 'setAccuracy', 'accuracy',
-  'setAvailability', 'availability'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 5 names in all: 'setAccuracy', 'accuracy',
+  'setAvailability', 'availability', 'swap'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +48,6 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLocationPermission
     &QLocationPermission::operator=(QLocationPermission &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QLocationPermission::swap(QLocationPermission &other)': takes
-    a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -71,9 +66,6 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLocationPermission back gives a copy the ritual made
     for Python, in a new cute QLocationPermission.
-  - Each name of Qt's QLocationPermission that has no cute function yet,
-    'swap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QLocationPermission, each a class in here as
@@ -279,13 +271,21 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QLocationPermission) -> None:
     """
-    Qt's 'void QLocationPermission::swap(QLocationPermission &other)': takes
-    a type Python has no way to hand over yet.
+    Calls Qt's 'void QLocationPermission::swap(QLocationPermission &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocationpermission.html#swap
+
+    Parameters
+    ----------
+
+    other : QLocationPermission
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QLocationPermission.swap' has no cute function yet. Qt's 'void "
-        "QLocationPermission::swap(QLocationPermission &other)': takes a "
-        "type Python has no way to hand over yet.")
+    #  void QLocationPermission::swap(QLocationPermission &other)
+    self.uglySide.call(
+        'ritual_ZN19QLocationPermission4swapERS_', self._addressOf(other),
+    )

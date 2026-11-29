@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaLocalizedText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,15 +38,14 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaEnumField that has a ritual and that Python
-  can call so far, 10 names in all: 'value', 'setValue', 'displayName',
-  'setDisplayName', 'description', 'setDescription', 'name', 'setName',
-  '__eq__', '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 11 names in all: 'swap', 'value', 'setValue',
+  'displayName', 'setDisplayName', 'description', 'setDescription', 'name',
+  'setName', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpcUaEnumField::swap(QOpcUaEnumField &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QOpcUaEnumField &QOpcUaEnumField::operator=(QOpcUaEnumField
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpcUaEnumField::QOpcUaEnumField(QOpcUaEnumField &&other)': takes a
@@ -72,9 +69,6 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaEnumField back gives a copy the ritual made for
     Python, in a new cute QOpcUaEnumField.
-  - Each name of Qt's QOpcUaEnumField that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,16 +375,24 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QOpcUaEnumField) -> None:
     """
-    Qt's 'void QOpcUaEnumField::swap(QOpcUaEnumField &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QOpcUaEnumField::swap(QOpcUaEnumField &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaenumfield.html#swap
+
+    Parameters
+    ----------
+
+    other : QOpcUaEnumField
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QOpcUaEnumField.swap' has no cute function yet. Qt's 'void "
-        "QOpcUaEnumField::swap(QOpcUaEnumField &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QOpcUaEnumField::swap(QOpcUaEnumField &other)
+    self.uglySide.call(
+        'ritual_ZN15QOpcUaEnumField4swapERS_', self._addressOf(other),
+    )
 
 
 #  Qt's 'QList<QOpcUaEnumField>': the list of QOpcUaEnumField, which

@@ -206,7 +206,7 @@ class PromiseObject(QV4.Heap.Object, QV4.Heap.PromiseObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(State)
-  def setState(self, a0: State) -> None:
+  def setState(self, state: State) -> None:
     """
     Calls Qt's 'void QV4::Heap::PromiseObject::setState(State a0)'.
 
@@ -216,12 +216,13 @@ class PromiseObject(QV4.Heap.Object, QV4.Heap.PromiseObjectData):
     Parameters
     ----------
 
-    a0 : State
+    state : State
       Passed on as its number.
     """
     #  void QV4::Heap::PromiseObject::setState(State a0)
     self.uglySide.call(
-        'ritual_ZN3QV44Heap13PromiseObject8setStateENS1_5StateE', a0.value,
+        'ritual_ZN3QV44Heap13PromiseObject8setStateENS1_5StateE',
+        state.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

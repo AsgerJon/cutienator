@@ -180,7 +180,7 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
 
   @overload(QUndoCommand)
   @overload(NoneType)
-  def mergeWith(self, a0: Optional[QUndoCommand]) -> bool:
+  def mergeWith(self, other: Optional[QUndoCommand]) -> bool:
     """
     Calls Qt's 'bool qdesigner_internal::CECommand::mergeWith(const
     QUndoCommand *a0)'.
@@ -191,7 +191,7 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
     Parameters
     ----------
 
-    a0 : Optional[QUndoCommand]
+    other : Optional[QUndoCommand]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -202,4 +202,4 @@ class CECommand(QUndoCommand, qdesigner_internal.CETypes):
       ritual = (
           'ritual_own_ZN18qdesigner_internal9CECommand9mergeWithEPK12QUndoC'
           'ommand')
-    return self.uglySide.call(ritual, self._addressOf(a0))
+    return self.uglySide.call(ritual, self._addressOf(other))

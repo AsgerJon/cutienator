@@ -44,8 +44,8 @@ class BackendNode(Qt3DCore.QBackendNode):
 
   Every function of Qt's Qt3DRender::Render::BackendNode that has a ritual
   and that Python can call so far, 4 names in all: 'syncFromFrontEnd',
-  'setRenderer', 'renderer', 'markDirty'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setRenderer', 'renderer', 'markDirty'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +55,6 @@ class BackendNode(Qt3DCore.QBackendNode):
   - Qt's 'QSharedPointer<RenderBackendResourceAccessor>
     Qt3DRender::Render::BackendNode::resourceAccessor() const': gives a type
     Python has no way to take yet.
-  - Qt's 'Qt3DRender::Render::BackendNode::BackendNode(Qt3DCore::
-    QBackendNodePrivate &dd)': takes a type Python has no way to hand over
-    yet.
 
   What to expect
   --------------
@@ -86,6 +83,13 @@ class BackendNode(Qt3DCore.QBackendNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::BackendNode'
+
+  #  What C++ makes a Qt3DRender::Render::BackendNode of, unasked, where a
+  #  Qt3DRender::Render::BackendNode is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DRender::Render::BackendNode is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('Qt3DCore.QBackendNode.Mode',)
 
   #  A C++ Qt3DRender::Render::BackendNode Python makes is of a C++ class of
   #  ours, in which Python can take functions over. This ritual hands one
@@ -197,6 +201,31 @@ class BackendNode(Qt3DCore.QBackendNode):
         'ritual_ZN10Qt3DRender6Render11BackendNodeC1EN8Qt3DCore12QBackendNo'
         'de4ModeE',
         mode.value,
+    ))
+
+  @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
+  def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::BackendNode::BackendNode(Qt3DCore::
+    QBackendNodePrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-backendnode.html#BackendNode
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QBackendNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DRender::Render::BackendNode::BackendNode(Qt3DCore::
+    #      QBackendNodePrivate &dd)
+    self._noteCreation(BackendNode, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render11BackendNodeC1ERN8Qt3DCore19QBackendN'
+        'odePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

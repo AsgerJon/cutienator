@@ -61,8 +61,8 @@ class QSequentialAnimationGroup(QAnimationGroup):
     QSequentialAnimationGroup::bindableCurrentAnimation() const': gives a
     type Python has no way to take yet.
   - Qt's 'QSequentialAnimationGroup::QSequentialAnimationGroup(
-    QSequentialAnimationGroupPrivate &dd, QObject *parent)': takes a type
-    Python has no way to hand over yet.
+    QSequentialAnimationGroupPrivate &dd, QObject *parent)': names
+    'QSequentialAnimationGroupPrivate', which has no cute class yet.
   - Qt's 'QSequentialAnimationGroupPrivate
     *QSequentialAnimationGroup::d_func()': gives
     'QSequentialAnimationGroupPrivate', which has no cute class yet.
@@ -149,6 +149,12 @@ class QSequentialAnimationGroup(QAnimationGroup):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSequentialAnimationGroup'
+
+  #  What C++ makes a QSequentialAnimationGroup of, unasked, where a
+  #  QSequentialAnimationGroup is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QSequentialAnimationGroup is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QSequentialAnimationGroup Python makes is of a C++ class of ours,
   #  in which Python can take functions over. This ritual hands one over; see
@@ -399,7 +405,7 @@ class QSequentialAnimationGroup(QAnimationGroup):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(int)
-  def updateCurrentTime(self, a0: int) -> None:
+  def updateCurrentTime(self, currentTime: int) -> None:
     """
     Calls Qt's 'void QSequentialAnimationGroup::updateCurrentTime(int a0)'.
 
@@ -409,7 +415,7 @@ class QSequentialAnimationGroup(QAnimationGroup):
     Parameters
     ----------
 
-    a0 : int
+    currentTime : int
       Passed on as it is.
     """
     #  void QSequentialAnimationGroup::updateCurrentTime(int a0)
@@ -417,7 +423,7 @@ class QSequentialAnimationGroup(QAnimationGroup):
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN25QSequentialAnimationGroup17updateCurrentTimeEi')
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, currentTime)
 
   @overload(QAbstractAnimation.State, QAbstractAnimation.State)
   def updateState(

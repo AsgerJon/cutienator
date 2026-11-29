@@ -5,6 +5,7 @@ Ugly encapsulates the C++ representation of something cute.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import sys
 import weakref
 from typing import TYPE_CHECKING
 
@@ -13,7 +14,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from . import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Any
+  from typing import Any, Dict, Optional
 
 
 class Ugly:
@@ -95,6 +96,13 @@ class Ugly:
   - Only a QObject can be watched. For any other C++ object Python does
     not own, nothing notices when C++ deletes it, and an address held
     here can go bad.
+  - A watched QObject that Qt holds, through a parent or a function of
+    Qt that took its address, keeps its cute side alive, and this Ugly
+    with it, for as long as Qt has not removed it: Qt may call on it a
+    function the program wrote anew, or hand it back. See
+    'keepCuteSide'. One Qt does not hold, which Python alone holds, is
+    removed by Qt's 'deleteLater' when the program lets go of it, as
+    PySide does; see 'letGo'.
   - Qt calls some of its functions itself, as 'paintEvent', and a class
     of a program may write such a function anew. For that, the C++
     object Python makes is of a C++ class of ours, built on the class
@@ -121,6 +129,13 @@ class Ugly:
   __watch_make_ritual__ = 'ritual_ZN8QPointerI7QObjectEC1IvEEPS0_'
   __watch_ask_ritual__ = 'ritual_ZNK8QPointerI7QObjectE6isNullEv'
   __watch_drop_ritual__ = 'ritual_ZN8QPointerI7QObjectED1Ev'
+  #  The two rituals of Qt's QObject that ask for its parent and that
+  #  remove it once Qt's loop of events gets to it.
+  __parent_ritual__ = 'ritual_ZNK7QObject6parentEv'
+  __remove_ritual__ = 'ritual_ZN7QObject11deleteLaterEv'
+  #  Every Ugly whose cute side is kept, by the address of its C++
+  #  object; see 'keepCuteSide'. Held strongly.
+  __kept_uglies__ = dict()  # type: Dict[int, Any]
 
   #  Fallback Variables
 
@@ -137,6 +152,9 @@ class Ugly:
   __watcher_address__ = None  # type: Optional[int]
   #  Whether the C++ object is of a C++ class of ours; see 'setOurs'.
   __is_ours__ = False  # type: bool
+  #  The cute side, held strongly while Qt holds the C++ object; see
+  #  'keepCuteSide'.
+  __kept_side__ = None  # type: Any
 
   #  Public Variables
 
@@ -236,6 +254,17 @@ class Ugly:
     """Says whether Qt watches the C++ object, which it does after
     'watch'."""
     return False if self.__watcher_address__ is None else True
+
+  def isKept(self) -> bool:
+    """Says whether the cute side is kept alive while Qt holds the C++
+    object; see 'keepCuteSide'."""
+    return False if self.__kept_side__ is None else True
+
+  def hasParent(self) -> bool:
+    """Asks Qt whether the C++ QObject has a parent, which removes it
+    when it goes itself. Only for a watched QObject."""
+    parent = Rituals.call(self.__parent_ritual__, self.getAddress())
+    return True if parent else False
 
   def isGone(self) -> bool:
     """
@@ -560,12 +589,59 @@ class Ugly:
 
     The cute side calls this when it hands the address to Qt as an
     address: Qt may keep the object, and may remove it itself. It
-    cannot be taken back. On an Ugly whose C++ object Python does not
-    own it does nothing.
+    cannot be taken back. A watched QObject is from here on held by Qt,
+    so its cute side is kept alive; see 'keepCuteSide'. On any other
+    Ugly whose C++ object Python does not own it does nothing.
     """
     if self.__delete_watch__ is not None:
       self.__delete_watch__.detach()
     self.__delete_ritual__ = None
+    if self.isWatched():
+      self.keepCuteSide()
+
+  def keepCuteSide(self) -> None:
+    """
+    Keeps the cute side alive, and this Ugly with it, until Qt removes
+    the C++ object. Qt holds the object, through a parent or a function
+    that took its address, and may call on it a function the program
+    wrote anew, or hand it back: the cute side that answers is the one
+    the program made, with all it holds. Only for a watched QObject; a
+    second call does nothing. Each call lets go of the cute sides kept
+    whose C++ objects Qt has removed since; see 'releaseGone'.
+
+    Raises
+    ------
+
+    MissingVariable
+      'setCuteSide' has not been called on this Ugly.
+    """
+    type(self).releaseGone()
+    if self.__kept_side__ is not None:
+      return
+    self.__kept_side__ = self.getCuteSide()
+    type(self).__kept_uglies__[self.getAddress()] = self
+
+  @classmethod
+  def releaseGone(cls) -> None:
+    """Lets go of each cute side kept whose C++ object Qt has removed,
+    so Python can collect it."""
+    kept = cls.__kept_uglies__
+    for address, ugly in list(kept.items()):
+      if ugly.isGone():
+        del kept[address]
+        ugly.__kept_side__ = None
+
+  def letGo(self) -> None:
+    """
+    The program let go of the cute side of a QObject Python made, which
+    Qt did not hold when it was last asked: Python alone held it, so
+    Qt's 'deleteLater' removes the C++ object, as PySide does. Nothing
+    is removed while Python ends, when Qt has removed the object
+    already, or when it has a parent after all, which removes it.
+    """
+    if sys.is_finalizing() or self.isGone() or self.hasParent():
+      return
+    Rituals.call(self.__remove_ritual__, self.getAddress())
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """

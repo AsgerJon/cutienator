@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QEventDispatcherGlibPrivate = WAIT['QEventDispatcherGlibPrivate']
   QSocketNotifier = WAIT['QSocketNotifier']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -51,7 +52,7 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
   'processEvents', 'registerSocketNotifier', 'unregisterSocketNotifier',
   'unregisterTimer', 'unregisterTimers', 'wakeUp', 'interrupt',
-  'versionSupported'. It can be made from Python, in 1 way; see '__init__'.
+  'versionSupported'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +75,6 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     *object) const': gives a type Python has no way to take yet.
   - Qt's 'Duration QEventDispatcherGlib::remainingTime(Qt::TimerId timerId)
     const': gives a type Python has no way to take yet.
-  - Qt's
-    'QEventDispatcherGlib::QEventDispatcherGlib(QEventDispatcherGlibPrivate
-    &dd, QObject *parent)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -244,6 +242,40 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     self._noteCreation(QEventDispatcherGlib, lambda: Rituals.call(
         'ritual_ZN20QEventDispatcherGlibC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QEventDispatcherGlibPrivate, QObject)
+  @overload(QEventDispatcherGlibPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QEventDispatcherGlibPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QEventDispatcherGlib::QEventDispatcherGlib(QEventDispatcherGlibPrivate
+    &dd, QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventdispatcherglib.html#QEventDispatcherGlib
+
+    Parameters
+    ----------
+
+    dd : QEventDispatcherGlibPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QEventDispatcherGlib::QEventDispatcherGlib(QEventDispatcherGlibPrivate
+    #      &dd, QObject *parent)
+    self._noteCreation(QEventDispatcherGlib, lambda: Rituals.call(
+        'ritual_ZN20QEventDispatcherGlibC1ER27QEventDispatcherGlibPrivateP7'
+        'QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

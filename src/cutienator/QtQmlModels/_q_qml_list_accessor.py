@@ -150,7 +150,7 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call('ritual_ZNK16QQmlListAccessor5countEv')
 
   @overload(int)
-  def at(self, a0: int) -> QVariant:
+  def at(self, idx: int) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlListAccessor::at(qsizetype a0) const'.
 
@@ -159,7 +159,7 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
 
     Returns
@@ -169,7 +169,7 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQmlListAccessor::at(qsizetype a0) const
-    address = self.uglySide.call('ritual_ZNK16QQmlListAccessor2atEx', a0)
+    address = self.uglySide.call('ritual_ZNK16QQmlListAccessor2atEx', idx)
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -196,7 +196,7 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QVariant)
-  def setList(self, a0: QVariant) -> None:
+  def setList(self, v: QVariant) -> None:
     """
     Calls Qt's 'void QQmlListAccessor::setList(const QVariant &a0)'.
 
@@ -205,13 +205,13 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QVariant
+    v : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQmlListAccessor::setList(const QVariant &a0)
     self.uglySide.call(
-        'ritual_ZN16QQmlListAccessor7setListERK8QVariant', self._valueOf(a0),
+        'ritual_ZN16QQmlListAccessor7setListERK8QVariant', self._valueOf(v),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +261,7 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, QVariant)
-  def set(self, a0: int, a1: QVariant) -> None:
+  def set(self, idx: int, value: QVariant) -> None:
     """
     Calls Qt's 'void QQmlListAccessor::set(qsizetype a0, const QVariant
     &a1)'.
@@ -271,15 +271,15 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
     """
     #  void QQmlListAccessor::set(qsizetype a0, const QVariant &a1)
     self.uglySide.call(
         'ritual_ZN16QQmlListAccessor3setExRK8QVariant',
-        a0, self._valueOf(a1),
+        idx, self._valueOf(value),
     )

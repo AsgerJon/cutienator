@@ -56,10 +56,10 @@ class QOpenGLDebugLogger(QObject):
     never removes a C++ QOpenGLDebugLogger.
   - Qt's 'void QOpenGLDebugLogger::enableMessages(const QList<GLuint> &ids,
     QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types types)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<GLuint>', which has no cute class yet.
   - Qt's 'void QOpenGLDebugLogger::disableMessages(const QList<GLuint> &ids,
     QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types types)':
-    takes a type Python has no way to hand over yet.
+    names 'QList<GLuint>', which has no cute class yet.
   - Qt's 'QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()': gives
     'QOpenGLDebugLoggerPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()

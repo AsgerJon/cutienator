@@ -181,7 +181,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     return self.uglySide.call('ritual_ZNK22QQmlDesignerMetaObject5countEv')
 
   @overload(int)
-  def name(self, a0: int) -> QByteArray:
+  def name(self, idx: int) -> QByteArray:
     """
     Calls Qt's 'QByteArray QQmlDesignerMetaObject::name(int a0) const'.
 
@@ -190,7 +190,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    idx : int
       Passed on as it is.
 
     Returns
@@ -201,7 +201,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     """
     #  QByteArray QQmlDesignerMetaObject::name(int a0) const
     address = self.uglySide.call(
-        'ritual_ZNK22QQmlDesignerMetaObject4nameEi', a0,
+        'ritual_ZNK22QQmlDesignerMetaObject4nameEi', idx,
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
@@ -313,7 +313,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     )
 
   @overload(int, QVariant)
-  def propertyWriteValue(self, a0: int, a1: QVariant) -> QVariant:
+  def propertyWriteValue(self, a0: int, value: QVariant) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlDesignerMetaObject::propertyWriteValue(int a0,
     const QVariant &a1)'.
@@ -327,7 +327,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     a0 : int
       Passed on as it is.
 
-    a1 : QVariant
+    value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
@@ -345,7 +345,7 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
       ritual = (
           'ritual_own_ZN22QQmlDesignerMetaObject18propertyWriteValueEiRK8QV'
           'ariant')
-    address = self.uglySide.call(ritual, a0, self._valueOf(a1))
+    address = self.uglySide.call(ritual, a0, self._valueOf(value))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 

@@ -17,9 +17,6 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import Qt, QStringList
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QRegExp(CuteMixin, metaclass=MetaCute):
   """
@@ -34,7 +31,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegExp that has a ritual and that Python can call
-  so far, 28 names in all: '__eq__', '__ne__', 'isEmpty', 'isValid',
+  so far, 29 names in all: 'swap', '__eq__', '__ne__', 'isEmpty', 'isValid',
   'pattern', 'setPattern', 'caseSensitivity', 'setCaseSensitivity',
   'patternSyntax', 'setPatternSyntax', 'isMinimal', 'setMinimal',
   'exactMatch', 'indexIn', 'lastIndexIn', 'matchedLength', 'captureCount',
@@ -51,8 +48,6 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     binds a name and has no operator for it.
   - Qt's 'QRegExp &QRegExp::operator=(QRegExp &&other)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QRegExp::swap(QRegExp &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QVariant QRegExp::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QStringList QRegExp::capturedTexts()': takes in Python what
@@ -75,8 +70,6 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRegExp back gives a copy the ritual made for Python,
     in a new cute QRegExp.
-  - Each name of Qt's QRegExp that has no cute function yet, 'swap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRegExp, each a class in here as in C++, and
@@ -875,13 +868,19 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QRegExp) -> None:
     """
-    Qt's 'void QRegExp::swap(QRegExp &other)': takes a type Python has no way
-    to hand over yet.
+    Calls Qt's 'void QRegExp::swap(QRegExp &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qregexp.html#swap
+
+    Parameters
+    ----------
+
+    other : QRegExp
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QRegExp.swap' has no cute function yet. Qt's 'void "
-        "QRegExp::swap(QRegExp &other)': takes a type Python has no way to "
-        "hand over yet.")
+    #  void QRegExp::swap(QRegExp &other)
+    self.uglySide.call('ritual_ZN7QRegExp4swapERS_', self._addressOf(other))

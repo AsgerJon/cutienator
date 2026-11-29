@@ -163,6 +163,12 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickBoundaryRule'
 
+  #  What C++ makes a QQuickBoundaryRule of, unasked, where a
+  #  QQuickBoundaryRule is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickBoundaryRule is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickBoundaryRule Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -341,7 +347,7 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlProperty)
-  def setTarget(self, a0: QQmlProperty) -> None:
+  def setTarget(self, property: QQmlProperty) -> None:
     """
     Calls Qt's 'void QQuickBoundaryRule::setTarget(const QQmlProperty &a0)'.
 
@@ -350,7 +356,7 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlProperty
+    property : QQmlProperty
       Passed on as a value: Qt reads the C++ QQmlProperty, which stays
       Python's own.
     """
@@ -358,7 +364,7 @@ class QQuickBoundaryRule(CuteMixin, metaclass=MetaCute):
     ritual = 'ritual_ZN18QQuickBoundaryRule9setTargetERK12QQmlProperty'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QQuickBoundaryRule9setTargetERK12QQmlProperty'
-    self.uglySide.call(ritual, self._valueOf(a0))
+    self.uglySide.call(ritual, self._valueOf(property))
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

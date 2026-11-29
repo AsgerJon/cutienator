@@ -78,7 +78,7 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
   @overload(NoneType, QUntypedPropertyData)
   @overload(NoneType, NoneType)
   def notify(
-      a0: Optional[QPropertyObserver],
+      self: Optional[QPropertyObserver],
       a1: Optional[QUntypedPropertyData],
   ) -> None:
     """
@@ -92,7 +92,7 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
     Parameters
     ----------
 
-    a0 : Optional[QPropertyObserver]
+    self : Optional[QPropertyObserver]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -105,7 +105,7 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
     Rituals.call(
         'ritual_ZN33QWebChannelPropertyChangeNotifier6notifyEP17QPropertyOb'
         'serverP20QUntypedPropertyData',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+        CuteMixin._addressOf(self), CuteMixin._addressOf(a1),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

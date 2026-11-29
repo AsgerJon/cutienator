@@ -67,8 +67,8 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   - Qt's 'int QHttpServerHttp2ProtocolHandler::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QHttpServerHttp2ProtocolHandler::onHeadersReceived(quint32 id,
-    const HPack::HttpHeader &headers)': takes a type Python has no way to
-    hand over yet.
+    const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -639,12 +639,12 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   def onHeadersReceived(*__, **_) -> Never:
     """
     Qt's 'void QHttpServerHttp2ProtocolHandler::onHeadersReceived(quint32 id,
-    const HPack::HttpHeader &headers)': takes a type Python has no way to
-    hand over yet.
+    const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QHttpServerHttp2ProtocolHandler.onHeadersReceived' has no cute "
         "function yet. Qt's 'void "
         "QHttpServerHttp2ProtocolHandler::onHeadersReceived(quint32 id, "
-        "const HPack::HttpHeader &headers)': takes a type Python has no way "
-        "to hand over yet.")
+        "const HPack::HttpHeader &headers)': names 'HPack::HttpHeader', "
+        "which has no cute class yet.")

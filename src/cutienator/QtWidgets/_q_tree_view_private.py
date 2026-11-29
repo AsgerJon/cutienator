@@ -12,6 +12,7 @@ QTreeViewPrivate binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,7 +25,7 @@ from ..QtCore import QVariantAnimation
 from . import QAbstractItemViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QModelIndex, QPersistentModelIndex, QPoint, QRect
   from ..QtCore import QVariant
@@ -61,7 +62,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QTreeViewPrivate that has a ritual and that Python
-  can call so far, 55 names in all: 'q_func', 'initialize',
+  can call so far, 56 names in all: 'q_func', 'initialize',
   'clearConnections', 'logicalIndexForTree', 'isTreePosition',
   'draggablePaintPairs', 'adjustViewOptionsForIndex',
   'beginAnimatedOperation', 'drawAnimatedOperation',
@@ -71,13 +72,13 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   'intersectedRect', 'layout', 'doItemsLayout', 'pageUp', 'pageDown',
   'itemForKeyHome', 'itemForKeyEnd', 'itemHeight', 'indentationForItem',
   'coordinateForItem', 'itemAtCoordinate', 'viewIndex', 'modelIndex',
-  'insertViewItems', 'removeViewItems', 'lastVisibleItem', 'columnAt',
-  'hasVisibleChildren', 'expandOrCollapseItemAtPos', 'updateScrollBars',
-  'itemDecorationAt', 'itemDecorationRect', 'select',
-  'paintAlternatingRowColors', 'widthHintForIndex', 'visualRect',
-  'storeExpanded', 'isIndexExpanded', 'isRowHidden',
-  'isItemHiddenOrDisabled', 'above', 'below', 'invalidateHeightCache',
-  'accessibleTable2Index', 'accessibleChildIndex',
+  'insertViewItems', 'removeViewItems', 'firstVisibleItem',
+  'lastVisibleItem', 'columnAt', 'hasVisibleChildren',
+  'expandOrCollapseItemAtPos', 'updateScrollBars', 'itemDecorationAt',
+  'itemDecorationRect', 'select', 'paintAlternatingRowColors',
+  'widthHintForIndex', 'visualRect', 'storeExpanded', 'isIndexExpanded',
+  'isRowHidden', 'isItemHiddenOrDisabled', 'above', 'below',
+  'invalidateHeightCache', 'accessibleTable2Index', 'accessibleChildIndex',
   'updateIndentationFromStyle', 'updateAccessibility'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
@@ -91,8 +92,6 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   - Qt's 'void QTreeViewPrivate::prepareAnimatedOperation(int item,
     QVariantAnimation::Direction d)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'int QTreeViewPrivate::firstVisibleItem(int *offset) const': takes a
-    number to change where it is.
   - Qt's 'QList<std::pair<int, int>> QTreeViewPrivate::columnRanges(const
     QModelIndex &topIndex, const QModelIndex &bottomIndex) const': gives a
     type Python has no way to take yet.
@@ -122,7 +121,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QTreeViewPrivate.
   - Each name of Qt's QTreeViewPrivate that has no cute function yet,
-    '__init__', 'calcLogicalIndices', 'columnRanges', 'firstVisibleItem',
+    '__init__', 'calcLogicalIndices', 'columnRanges',
     'prepareAnimatedOperation', 'startAndEndColumns', 'updateChildCount',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
@@ -318,7 +317,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @overload(QVariant)
-    def updateCurrentValue(self, a0: QVariant) -> None:
+    def updateCurrentValue(self, current: QVariant) -> None:
       """
       Calls Qt's 'void
       QTreeViewPrivate::AnimatedOperation::updateCurrentValue(const QVariant
@@ -330,7 +329,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
       Parameters
       ----------
 
-      a0 : QVariant
+      current : QVariant
         Passed on as a value: Qt reads the C++ QVariant, which stays Python's
         own.
       """
@@ -343,13 +342,13 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
         ritual = (
             'ritual_own_ZN16QTreeViewPrivate17AnimatedOperation18updateCurr'
             'entValueERK8QVariant')
-      self.uglySide.call(ritual, self._valueOf(a0))
+      self.uglySide.call(ritual, self._valueOf(current))
 
     @overload(QAbstractAnimation.State, QAbstractAnimation.State)
     def updateState(
         self,
         state: QAbstractAnimation.State,
-        a1: QAbstractAnimation.State,
+        State: QAbstractAnimation.State,
     ) -> None:
       """
       Calls Qt's 'void QTreeViewPrivate::AnimatedOperation::updateState(State
@@ -364,7 +363,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
       state : QAbstractAnimation.State
         Passed on as its number.
 
-      a1 : QAbstractAnimation.State
+      State : QAbstractAnimation.State
         Passed on as its number.
       """
       #  void QTreeViewPrivate::AnimatedOperation::updateState(State state,
@@ -376,7 +375,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
         ritual = (
             'ritual_own_ZN16QTreeViewPrivate17AnimatedOperation11updateStat'
             'eEN18QAbstractAnimation5StateES2_')
-      self.uglySide.call(ritual, state.value, a1.value)
+      self.uglySide.call(ritual, state.value, State.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,6 +749,27 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     )
     from ..QtCore import QModelIndex
     return QModelIndex._cuteOwning(address)
+
+  def firstVisibleItem(self) -> Tuple[int, int]:
+    """
+    Calls Qt's 'int QTreeViewPrivate::firstVisibleItem(int *offset) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreeviewprivate.html#firstVisibleItem
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'offset'.
+    """
+    #  int QTreeViewPrivate::firstVisibleItem(int *offset) const
+    offset = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZNK16QTreeViewPrivate16firstVisibleItemEPi',
+        ctypes.addressof(offset),
+    )
+    return given, offset.value
 
   @overload()
   @overload(int)
@@ -1334,9 +1354,9 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   @overload(QModelIndex, int, int)
   def columnsAboutToBeRemoved(
       self,
-      a0: QModelIndex,
-      a1: int,
-      a2: int,
+      parent: QModelIndex,
+      start: int,
+      end: int,
   ) -> None:
     """
     Calls Qt's 'void QTreeViewPrivate::columnsAboutToBeRemoved(const
@@ -1348,14 +1368,14 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    start : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QTreeViewPrivate::columnsAboutToBeRemoved(const QModelIndex &a0,
@@ -1367,10 +1387,15 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
       ritual = (
           'ritual_own_ZN16QTreeViewPrivate23columnsAboutToBeRemovedERK11QMo'
           'delIndexii')
-    self.uglySide.call(ritual, self._valueOf(a0), a1, a2)
+    self.uglySide.call(ritual, self._valueOf(parent), start, end)
 
   @overload(QModelIndex, int, int)
-  def columnsRemoved(self, a0: QModelIndex, a1: int, a2: int) -> None:
+  def columnsRemoved(
+      self,
+      parent: QModelIndex,
+      start: int,
+      end: int,
+  ) -> None:
     """
     Calls Qt's 'void QTreeViewPrivate::columnsRemoved(const QModelIndex &a0,
     int a1, int a2)'.
@@ -1381,14 +1406,14 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     Parameters
     ----------
 
-    a0 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a1 : int
+    start : int
       Passed on as it is.
 
-    a2 : int
+    end : int
       Passed on as it is.
     """
     #  void QTreeViewPrivate::columnsRemoved(const QModelIndex &a0, int a1,
@@ -1398,7 +1423,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
       ritual = (
           'ritual_own_ZN16QTreeViewPrivate14columnsRemovedERK11QModelIndexi'
           'i')
-    self.uglySide.call(ritual, self._valueOf(a0), a1, a2)
+    self.uglySide.call(ritual, self._valueOf(parent), start, end)
 
   def modelAboutToBeReset(self) -> None:
     """
@@ -1769,17 +1794,6 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
         "'QList<std::pair<int, int>> QTreeViewPrivate::columnRanges(const "
         "QModelIndex &topIndex, const QModelIndex &bottomIndex) const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def firstVisibleItem(*__, **_) -> Never:
-    """
-    Qt's 'int QTreeViewPrivate::firstVisibleItem(int *offset) const': takes a
-    number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QTreeViewPrivate.firstVisibleItem' has no cute function yet. Qt's "
-        "'int QTreeViewPrivate::firstVisibleItem(int *offset) const': takes "
-        "a number to change where it is.")
 
   @staticmethod
   def prepareAnimatedOperation(*__, **_) -> Never:

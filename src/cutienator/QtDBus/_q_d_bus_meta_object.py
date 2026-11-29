@@ -47,7 +47,8 @@ class QDBusMetaObject(QMetaObject):
 
   - Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': takes a type Python has no way to hand over yet.
+    QDBusError &error)': names 'QHash<QString, QDBusMetaObject *>', which has
+    no cute class yet.
   - Qt's 'QDBusMetaObject::~QDBusMetaObject()': the destructor: Python
     removes its C++ QDBusMetaObject by it, and has no other use for it.
   - Qt's 'const int *QDBusMetaObject::inputTypesForMethod(int id) const':
@@ -175,14 +176,15 @@ class QDBusMetaObject(QMetaObject):
     """
     Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': takes a type Python has no way to hand over yet.
+    QDBusError &error)': names 'QHash<QString, QDBusMetaObject *>', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QDBusMetaObject.createMetaObject' has no cute function yet. Qt's "
         "'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString "
         "&interface, const QString &xml, QHash<QString, QDBusMetaObject *> "
-        "&map, QDBusError &error)': takes a type Python has no way to hand "
-        "over yet.")
+        "&map, QDBusError &error)': names 'QHash<QString, QDBusMetaObject "
+        "*>', which has no cute class yet.")
 
   @staticmethod
   def inputTypesForMethod(*__, **_) -> Never:

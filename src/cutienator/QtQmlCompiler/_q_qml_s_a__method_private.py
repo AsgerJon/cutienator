@@ -81,7 +81,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QQmlJSMetaMethod)
-  def createMethod(a0: QQmlJSMetaMethod) -> QQmlSA.Method:
+  def createMethod(jsMethod: QQmlJSMetaMethod) -> QQmlSA.Method:
     """
     Calls Qt's 'QQmlSA::Method QQmlSA::MethodPrivate::createMethod(const
     QQmlJSMetaMethod &a0)'.
@@ -92,7 +92,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlJSMetaMethod
+    jsMethod : QQmlJSMetaMethod
       Passed on as a value: Qt reads the C++ QQmlJSMetaMethod, which stays
       Python's own.
 
@@ -106,13 +106,13 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     #      QQmlJSMetaMethod &a0)
     address = Rituals.call(
         'ritual_ZN6QQmlSA13MethodPrivate12createMethodERK16QQmlJSMetaMethod',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(jsMethod),
     )
     return QQmlSA.Method._cuteOwning(address)
 
   @staticmethod
   @overload(WAIT['QQmlSA.Method'])
-  def method(a0: QQmlSA.Method) -> QQmlJSMetaMethod:
+  def method(method: QQmlSA.Method) -> QQmlJSMetaMethod:
     """
     Calls Qt's 'QQmlJSMetaMethod QQmlSA::MethodPrivate::method(const
     QQmlSA::Method &a0)'.
@@ -122,7 +122,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QQmlSA.Method
+    method : QQmlSA.Method
       Passed on as a value: Qt reads the C++ QQmlSA::Method, which stays
       Python's own.
 
@@ -137,7 +137,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     #      &a0)
     address = Rituals.call(
         'ritual_ZN6QQmlSA13MethodPrivate6methodERKNS_6MethodE',
-        CuteMixin._valueOf(a0),
+        CuteMixin._valueOf(method),
     )
     from . import QQmlJSMetaMethod
     return QQmlJSMetaMethod._cuteOwning(address)
@@ -244,7 +244,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(WAIT['QQmlSA.Method'])
   @overload(NoneType)
-  def __init__(self, a0: Optional[QQmlSA.Method]) -> None:
+  def __init__(self, iface: Optional[QQmlSA.Method]) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::MethodPrivate::MethodPrivate(Method *a0)', which is called at
@@ -256,19 +256,23 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Method]
+    iface : Optional[QQmlSA.Method]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QQmlSA::MethodPrivate::MethodPrivate(Method *a0)
     self._noteCreation(MethodPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodE',
-        self._addressOf(a0),
+        self._addressOf(iface),
     ))
 
   @overload(WAIT['QQmlSA.Method'], THIS)
   @overload(NoneType, THIS)
-  def __init__(self, a0: Optional[QQmlSA.Method], a1: MethodPrivate) -> None:
+  def __init__(
+      self,
+      iface: Optional[QQmlSA.Method],
+      other: MethodPrivate,
+  ) -> None:
     """
     Notes what was given, for Qt's
     'QQmlSA::MethodPrivate::MethodPrivate(Method *a0, const MethodPrivate
@@ -280,11 +284,11 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QQmlSA.Method]
+    iface : Optional[QQmlSA.Method]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : MethodPrivate
+    other : MethodPrivate
       Passed on as a value: Qt reads the C++ QQmlSA::MethodPrivate, which
       stays Python's own.
     """
@@ -292,7 +296,7 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     #      &a1)
     self._noteCreation(MethodPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodERKS0_',
-        self._addressOf(a0), self._valueOf(a1),
+        self._addressOf(iface), self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

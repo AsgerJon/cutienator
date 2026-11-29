@@ -317,7 +317,7 @@ class QDesignerPromotionDialog(QDialog):
   @overload(QItemSelection, QItemSelection)
   def slotSelectionChanged(
       self,
-      a0: QItemSelection,
+      selected: QItemSelection,
       a1: QItemSelection,
   ) -> None:
     """
@@ -331,7 +331,7 @@ class QDesignerPromotionDialog(QDialog):
     Parameters
     ----------
 
-    a0 : QItemSelection
+    selected : QItemSelection
       Passed on as a value: Qt reads the C++ QItemSelection, which stays
       Python's own.
 
@@ -345,14 +345,14 @@ class QDesignerPromotionDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal24QDesignerPromotionDialog20slotSelec'
         'tionChangedERK14QItemSelectionS3_',
-        self._valueOf(a0), self._valueOf(a1),
+        self._valueOf(selected), self._valueOf(a1),
     )
 
   @overload(QDesignerWidgetDataBaseItemInterface, str)
   @overload(NoneType, str)
   def slotIncludeFileChanged(
       self,
-      a0: Optional[QDesignerWidgetDataBaseItemInterface],
+      dbItem: Optional[QDesignerWidgetDataBaseItemInterface],
       includeFile: str,
   ) -> None:
     """
@@ -366,7 +366,7 @@ class QDesignerPromotionDialog(QDialog):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerWidgetDataBaseItemInterface]
+    dbItem : Optional[QDesignerWidgetDataBaseItemInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -379,14 +379,14 @@ class QDesignerPromotionDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal24QDesignerPromotionDialog22slotInclu'
         'deFileChangedEP36QDesignerWidgetDataBaseItemInterfaceRK7QString',
-        self._addressOf(a0), includeFile,
+        self._addressOf(dbItem), includeFile,
     )
 
   @overload(QDesignerWidgetDataBaseItemInterface, str)
   @overload(NoneType, str)
   def slotClassNameChanged(
       self,
-      a0: Optional[QDesignerWidgetDataBaseItemInterface],
+      dbItem: Optional[QDesignerWidgetDataBaseItemInterface],
       newName: str,
   ) -> None:
     """
@@ -400,7 +400,7 @@ class QDesignerPromotionDialog(QDialog):
     Parameters
     ----------
 
-    a0 : Optional[QDesignerWidgetDataBaseItemInterface]
+    dbItem : Optional[QDesignerWidgetDataBaseItemInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -413,7 +413,7 @@ class QDesignerPromotionDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal24QDesignerPromotionDialog20slotClass'
         'NameChangedEP36QDesignerWidgetDataBaseItemInterfaceRK7QString',
-        self._addressOf(a0), newName,
+        self._addressOf(dbItem), newName,
     )
 
   def slotUpdateFromWidgetDatabase(self) -> None:
@@ -432,7 +432,7 @@ class QDesignerPromotionDialog(QDialog):
     )
 
   @overload(QPoint)
-  def slotTreeViewContextMenu(self, a0: QPoint) -> None:
+  def slotTreeViewContextMenu(self, pos: QPoint) -> None:
     """
     Calls Qt's 'void
     qdesigner_internal::QDesignerPromotionDialog::slotTreeViewContextMenu(
@@ -444,7 +444,7 @@ class QDesignerPromotionDialog(QDialog):
     Parameters
     ----------
 
-    a0 : QPoint
+    pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
@@ -453,7 +453,7 @@ class QDesignerPromotionDialog(QDialog):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal24QDesignerPromotionDialog23slotTreeV'
         'iewContextMenuERK6QPoint',
-        self._valueOf(a0),
+        self._valueOf(pos),
     )
 
   def slotEditSignalsSlots(self) -> None:

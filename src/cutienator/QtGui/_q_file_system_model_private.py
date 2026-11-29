@@ -70,8 +70,8 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   - Qt's 'QFileSystemModelPrivate::~QFileSystemModelPrivate()': the
     destructor: Python never removes a C++ QFileSystemModelPrivate.
   - Qt's 'void QFileSystemModelPrivate::fileSystemChanged(const QString
-    &path, const QList<std::pair<QString, QFileInfo>> &a1)': takes a type
-    Python has no way to hand over yet.
+    &path, const QList<std::pair<QString, QFileInfo>> &a1)': names
+    'QList<std::pair<QString, QFileInfo>>', which has no cute class yet.
 
   What to expect
   --------------
@@ -209,7 +209,7 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     a ritual and that Python can call so far, 23 names in all: 'size',
     'type', 'lastModified', 'isReadable', 'isWritable', 'isExecutable',
     'isDir', 'fileInfo', 'isFile', 'isSystem', 'isHidden', 'isSymLink',
-    'caseSensitive', 'icon', '__gt__', '__lt__', '__ne__', '__eq__',
+    'caseSensitive', 'icon', '__lt__', '__gt__', '__ne__', '__eq__',
     'hasInformation', 'populate', 'visibleLocation', 'updateIcon',
     'retranslateStrings'. It can be made from Python, in 1 way; see
     '__init__'.
@@ -223,9 +223,6 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     - Qt's 'QFile::Permissions
       QFileSystemModelPrivate::QFileSystemNode::permissions() const': gives a
       type Python has no way to take yet.
-    - Qt's 'bool QFileSystemModelPrivate::QFileSystemNode::operator<(const
-      QFileSystemNode &node) const': takes a type Python has no way to hand
-      over yet.
 
     What has no ritual
     ------------------
@@ -547,12 +544,12 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload(str)
-    def __gt__(self, name: str) -> bool:
+    @overload(THIS)
+    def __lt__(self, node: QFileSystemModelPrivate.QFileSystemNode) -> bool:
       """
       Calls Qt's 'bool
-      QFileSystemModelPrivate::QFileSystemNode::operator>(const QString
-      &name) const'.
+      QFileSystemModelPrivate::QFileSystemNode::operator<(const
+      QFileSystemNode &node) const'.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qfilesystemmodelprivate-qfilesystemnode.html
@@ -560,25 +557,16 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       Parameters
       ----------
 
-      name : str
-        Passed on as it is: a QString is made of it for the call.
+      node : QFileSystemModelPrivate.QFileSystemNode
+        Passed on as the address of its C++ object, which Qt reads and may
+        change: the change is seen in the object.
       """
-      #  bool QFileSystemModelPrivate::QFileSystemNode::operator>(const
-      #      QString &name) const
+      #  bool QFileSystemModelPrivate::QFileSystemNode::operator<(const
+      #      QFileSystemNode &node) const
       return self.uglySide.call(
-          'ritual_ZNK23QFileSystemModelPrivate15QFileSystemNodegtERK7QStrin'
-          'g',
-          name,
+          'ritual_ZNK23QFileSystemModelPrivate15QFileSystemNodeltERKS0_',
+          self._addressOf(node),
       )
-
-    @overload.fallback
-    def __gt__(self, *args: object) -> object:
-      """
-      Tells Python that no function of this name takes what it was
-      handed, with Python's own word for it. Python then asks the
-      other side of the operator.
-      """
-      return NotImplemented
 
     @overload(str)
     def __lt__(self, name: str) -> bool:
@@ -606,6 +594,39 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(str)
+    def __gt__(self, name: str) -> bool:
+      """
+      Calls Qt's 'bool
+      QFileSystemModelPrivate::QFileSystemNode::operator>(const QString
+      &name) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemmodelprivate-qfilesystemnode.html
+
+      Parameters
+      ----------
+
+      name : str
+        Passed on as it is: a QString is made of it for the call.
+      """
+      #  bool QFileSystemModelPrivate::QFileSystemNode::operator>(const
+      #      QString &name) const
+      return self.uglySide.call(
+          'ritual_ZNK23QFileSystemModelPrivate15QFileSystemNodegtERK7QStrin'
+          'g',
+          name,
+      )
+
+    @overload.fallback
+    def __gt__(self, *args: object) -> object:
       """
       Tells Python that no function of this name takes what it was
       handed, with Python's own word for it. Python then asks the
@@ -1752,11 +1773,12 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   def fileSystemChanged(*__, **_) -> Never:
     """
     Qt's 'void QFileSystemModelPrivate::fileSystemChanged(const QString
-    &path, const QList<std::pair<QString, QFileInfo>> &a1)': takes a type
-    Python has no way to hand over yet.
+    &path, const QList<std::pair<QString, QFileInfo>> &a1)': names
+    'QList<std::pair<QString, QFileInfo>>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFileSystemModelPrivate.fileSystemChanged' has no cute function "
         "yet. Qt's 'void QFileSystemModelPrivate::fileSystemChanged(const "
         "QString &path, const QList<std::pair<QString, QFileInfo>> &a1)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'QList<std::pair<QString, QFileInfo>>', which has no cute "
+        "class yet.")

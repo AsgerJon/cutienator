@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QLatin1String
 else:
@@ -42,8 +43,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusSignature that has a ritual and that Python can
-  call so far, 3 names in all: 'setSignature', 'signature', 'doCheck'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  call so far, 4 names in all: 'swap', 'setSignature', 'signature',
+  'doCheck'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +54,6 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     takes.
   - Qt's 'QDBusSignature::QDBusSignature(QString &&sig)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'void QDBusSignature::swap(QDBusSignature &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QDBusSignature::~QDBusSignature()': the destructor: Python removes
     its C++ QDBusSignature by it, and has no other use for it.
 
@@ -70,9 +69,6 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusSignature back gives a copy the ritual made for
     Python, in a new cute QDBusSignature.
-  - Each name of Qt's QDBusSignature that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +224,25 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QDBusSignature) -> None:
+    """
+    Calls Qt's 'void QDBusSignature::swap(QDBusSignature &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbussignature.html#swap
+
+    Parameters
+    ----------
+
+    other : QDBusSignature
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QDBusSignature::swap(QDBusSignature &other)
+    self.uglySide.call(
+        'ritual_ZN14QDBusSignature4swapERS_', self._addressOf(other),
+    )
+
   def doCheck(self) -> None:
     """
     Calls Qt's 'void QDBusSignature::doCheck()'.
@@ -236,14 +251,3 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusSignature::doCheck()
     self.uglySide.call('ritual_ZN14QDBusSignature7doCheckEv')
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QDBusSignature::swap(QDBusSignature &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QDBusSignature.swap' has no cute function yet. Qt's 'void "
-        "QDBusSignature::swap(QDBusSignature &other)': takes a type Python "
-        "has no way to hand over yet.")

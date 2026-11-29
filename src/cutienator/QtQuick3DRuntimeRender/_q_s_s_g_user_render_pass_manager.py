@@ -67,18 +67,18 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     take yet.
   - Qt's 'QSSGRhiRenderableTextureV2Ptr
     QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
-    QSSGRenderUserPass &userPass)': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderUserPass &userPass)': gives a type Python has no way to take
+    yet.
   - Qt's 'QSSGRhiRenderableTextureV2Ptr
     QSSGUserRenderPassManager::getUserPassTexureResult(const
-    QSSGRenderUserPass &userPass) const': takes a type Python has no way to
-    hand over yet.
+    QSSGRenderUserPass &userPass) const': gives a type Python has no way to
+    take yet.
   - Qt's 'bool QSSGUserRenderPassManager::derefTexture(const
-    std::unique_ptr<QRhiTexture> &texture)': takes a type Python has no way
-    to hand over yet.
+    std::unique_ptr<QRhiTexture> &texture)': names
+    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
   - Qt's 'void QSSGUserRenderPassManager::refTexture(const
-    std::unique_ptr<QRhiTexture> &texture)': takes a type Python has no way
-    to hand over yet.
+    std::unique_ptr<QRhiTexture> &texture)': names
+    'std::unique_ptr<QRhiTexture>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -445,27 +445,27 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QSSGRhiRenderableTextureV2Ptr
     QSSGUserRenderPassManager::getOrCreateRenderableTexture(const
-    QSSGRenderUserPass &userPass)': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderUserPass &userPass)': gives a type Python has no way to take
+    yet.
     """
     raise NotImplementedError(
         "'QSSGUserRenderPassManager.getOrCreateRenderableTexture' has no "
         "cute function yet. Qt's 'QSSGRhiRenderableTextureV2Ptr "
         "QSSGUserRenderPassManager::getOrCreateRenderableTexture(const "
-        "QSSGRenderUserPass &userPass)': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGRenderUserPass &userPass)': gives a type Python has no way to "
+        "take yet.")
 
   @staticmethod
   def getUserPassTexureResult(*__, **_) -> Never:
     """
     Qt's 'QSSGRhiRenderableTextureV2Ptr
     QSSGUserRenderPassManager::getUserPassTexureResult(const
-    QSSGRenderUserPass &userPass) const': takes a type Python has no way to
-    hand over yet.
+    QSSGRenderUserPass &userPass) const': gives a type Python has no way to
+    take yet.
     """
     raise NotImplementedError(
         "'QSSGUserRenderPassManager.getUserPassTexureResult' has no cute "
         "function yet. Qt's 'QSSGRhiRenderableTextureV2Ptr "
         "QSSGUserRenderPassManager::getUserPassTexureResult(const "
-        "QSSGRenderUserPass &userPass) const': takes a type Python has no "
-        "way to hand over yet.")
+        "QSSGRenderUserPass &userPass) const': gives a type Python has no "
+        "way to take yet.")

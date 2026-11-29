@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from . import QOpcUaApplicationDescription, QOpcUaUserTokenPolicy
@@ -45,8 +45,8 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaEndpointDescription that has a ritual and that
-  Python can call so far, 17 names in all: '__eq__', 'endpointUrl',
-  'setEndpointUrl', 'server', 'setServer', 'serverCertificate',
+  Python can call so far, 18 names in all: '__eq__', 'endpointUrl',
+  'setEndpointUrl', 'server', 'serverRef', 'setServer', 'serverCertificate',
   'setServerCertificate', 'securityMode', 'setSecurityMode',
   'securityPolicy', 'setSecurityPolicy', 'userIdentityTokens',
   'setUserIdentityTokens', 'transportProfileUri', 'setTransportProfileUri',
@@ -62,12 +62,9 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaEndpointDescription::~QOpcUaEndpointDescription()': the
     destructor: Python removes its C++ QOpcUaEndpointDescription by it, and
     has no other use for it.
-  - Qt's 'QOpcUaApplicationDescription
-    &QOpcUaEndpointDescription::serverRef()': gives a type Python has no way
-    to take yet.
   - Qt's 'QList<QOpcUaUserTokenPolicy>
-    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives
+    'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,7 +84,7 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaEndpointDescription back gives a copy the
     ritual made for Python, in a new cute QOpcUaEndpointDescription.
   - Each name of Qt's QOpcUaEndpointDescription that has no cute function
-    yet, 'serverRef', 'userIdentityTokensRef', holds a function that raises
+    yet, 'userIdentityTokensRef', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -490,7 +487,7 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QOpcUaEndpointDescription) -> bool:
+  def __eq__(self, rhs: QOpcUaEndpointDescription) -> bool:
     """
     Calls Qt's 'bool QOpcUaEndpointDescription::operator==(const
     QOpcUaEndpointDescription &a0) const'.
@@ -501,14 +498,14 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaEndpointDescription
+    rhs : QOpcUaEndpointDescription
       Passed on as a value: Qt reads the C++ QOpcUaEndpointDescription, which
       stays Python's own.
     """
     #  bool QOpcUaEndpointDescription::operator==(const
     #      QOpcUaEndpointDescription &a0) const
     return self.uglySide.call(
-        'ritual_ZNK25QOpcUaEndpointDescriptioneqERKS_', self._valueOf(a0),
+        'ritual_ZNK25QOpcUaEndpointDescriptioneqERKS_', self._valueOf(rhs),
     )
 
   @overload.fallback
@@ -540,7 +537,7 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaEndpointDescription) -> None:
+  def __init__(self, rhs: QOpcUaEndpointDescription) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaEndpointDescription::QOpcUaEndpointDescription(const
@@ -552,14 +549,14 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaEndpointDescription
+    rhs : QOpcUaEndpointDescription
       Passed on as a value: Qt reads the C++ QOpcUaEndpointDescription, which
       stays Python's own.
     """
     #  QOpcUaEndpointDescription::QOpcUaEndpointDescription(const
     #      QOpcUaEndpointDescription &a0)
     self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaEndpointDescriptionC1ERKS_', self._valueOf(a0),
+        'ritual_ZN25QOpcUaEndpointDescriptionC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,31 +579,40 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def serverRef(*__, **_) -> Never:
+  def serverRef(self) -> Optional[QOpcUaApplicationDescription]:
     """
-    Qt's 'QOpcUaApplicationDescription
-    &QOpcUaEndpointDescription::serverRef()': gives a type Python has no way
-    to take yet.
+    Calls Qt's 'QOpcUaApplicationDescription
+    &QOpcUaEndpointDescription::serverRef()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaendpointdescription.html#serverRef
+
+    Returns
+    -------
+
+    Optional[QOpcUaApplicationDescription]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QOpcUaEndpointDescription.serverRef' has no cute function yet. "
-        "Qt's 'QOpcUaApplicationDescription "
-        "&QOpcUaEndpointDescription::serverRef()': gives a type Python has "
-        "no way to take yet.")
+    #  QOpcUaApplicationDescription &QOpcUaEndpointDescription::serverRef()
+    address = self.uglySide.call(
+        'ritual_ZN25QOpcUaEndpointDescription9serverRefEv',
+    )
+    from . import QOpcUaApplicationDescription
+    return QOpcUaApplicationDescription._cuteAt(address)
 
   @staticmethod
   def userIdentityTokensRef(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUaUserTokenPolicy>
-    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives a type Python
-    has no way to take yet.
+    &QOpcUaEndpointDescription::userIdentityTokensRef()': gives
+    'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaEndpointDescription.userIdentityTokensRef' has no cute "
         "function yet. Qt's 'QList<QOpcUaUserTokenPolicy> "
-        "&QOpcUaEndpointDescription::userIdentityTokensRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaEndpointDescription::userIdentityTokensRef()': gives "
+        "'QList<QOpcUaUserTokenPolicy>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaEndpointDescription>': the list of

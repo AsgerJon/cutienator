@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -50,8 +51,8 @@ class QBitmap(QPixmap):
   -----------
 
   Every function of Qt's QBitmap that has a ritual and that Python can call
-  so far, 4 names in all: 'clear', 'fromImage', 'fromPixmap', 'transformed'.
-  It can be made from Python, in 5 ways; see '__init__'.
+  so far, 5 names in all: 'swap', 'clear', 'fromImage', 'fromPixmap',
+  'transformed'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QBitmap(QPixmap):
     QBitmap by it, and has no other use for it.
   - Qt's 'QBitmap &QBitmap::operator=(const QPixmap &a0)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'void QBitmap::swap(QBitmap &other)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QVariant QBitmap::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QBitmap QBitmap::fromImage(QImage &&image, Qt::ImageConversionFlags
@@ -347,6 +346,23 @@ class QBitmap(QPixmap):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QBitmap) -> None:
+    """
+    Calls Qt's 'void QBitmap::swap(QBitmap &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#swap
+
+    Parameters
+    ----------
+
+    other : QBitmap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QBitmap::swap(QBitmap &other)
+    self.uglySide.call('ritual_ZN7QBitmap4swapERS_', self._addressOf(other))
 
   def clear(self) -> None:
     """

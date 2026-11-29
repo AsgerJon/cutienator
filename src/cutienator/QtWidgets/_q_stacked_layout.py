@@ -219,7 +219,7 @@ class QStackedLayout(QLayout):
     return self.uglySide.call('ritual_ZNK14QStackedLayout12currentIndexEv')
 
   @overload(int)
-  def widget(self, a0: int) -> Optional[QWidget]:
+  def widget(self, index: int) -> Optional[QWidget]:
     """
     Calls Qt's 'QWidget *QStackedLayout::widget(int a0) const'.
 
@@ -228,7 +228,7 @@ class QStackedLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -239,7 +239,9 @@ class QStackedLayout(QLayout):
       no object.
     """
     #  QWidget *QStackedLayout::widget(int a0) const
-    address = self.uglySide.call('ritual_ZNK14QStackedLayout6widgetEi', a0)
+    address = self.uglySide.call(
+        'ritual_ZNK14QStackedLayout6widgetEi', index,
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -315,7 +317,7 @@ class QStackedLayout(QLayout):
     return QSize._cuteOwning(address)
 
   @overload(int)
-  def itemAt(self, a0: int) -> Optional[QLayoutItem]:
+  def itemAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Calls Qt's 'QLayoutItem *QStackedLayout::itemAt(int a0) const'.
 
@@ -324,7 +326,7 @@ class QStackedLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -338,7 +340,7 @@ class QStackedLayout(QLayout):
     ritual = 'ritual_ZNK14QStackedLayout6itemAtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK14QStackedLayout6itemAtEi'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, index)
     return QLayoutItem._cuteAt(address)
 
   def hasHeightForWidth(self) -> bool:
@@ -609,7 +611,7 @@ class QStackedLayout(QLayout):
     self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
 
   @overload(int)
-  def takeAt(self, a0: int) -> Optional[QLayoutItem]:
+  def takeAt(self, index: int) -> Optional[QLayoutItem]:
     """
     Calls Qt's 'QLayoutItem *QStackedLayout::takeAt(int a0)'.
 
@@ -618,7 +620,7 @@ class QStackedLayout(QLayout):
     Parameters
     ----------
 
-    a0 : int
+    index : int
       Passed on as it is.
 
     Returns
@@ -632,7 +634,7 @@ class QStackedLayout(QLayout):
     ritual = 'ritual_ZN14QStackedLayout6takeAtEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStackedLayout6takeAtEi'
-    address = self.uglySide.call(ritual, a0)
+    address = self.uglySide.call(ritual, index)
     return QLayoutItem._cuteAt(address)
 
   @overload(int)

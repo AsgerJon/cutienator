@@ -30,6 +30,7 @@ else:
   #  see 'WAIT'.
   QAbstractFileIconProvider = WAIT['QAbstractFileIconProvider']
   QEvent = WAIT['QEvent']
+  QFileSystemModelPrivate = WAIT['QFileSystemModelPrivate']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
   QTimeZone = WAIT['QTimeZone']
@@ -64,8 +65,8 @@ class QFileSystemModel(QAbstractItemModel):
   'nameFilterDisables', 'setNameFilters', 'nameFilters', 'setOption',
   'testOption', 'setOptions', 'options', 'filePath', 'isDir', 'size', 'type',
   'lastModified', 'mkdir', 'rmdir', 'fileName', 'fileIcon', 'fileInfo',
-  'remove', 'timerEvent', 'event', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'remove', 'timerEvent', 'event', 'd_func'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +79,6 @@ class QFileSystemModel(QAbstractItemModel):
     never removes a C++ QFileSystemModel.
   - Qt's 'QFile::Permissions QFileSystemModel::permissions(const QModelIndex
     &index) const': gives a type Python has no way to take yet.
-  - Qt's 'QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0,
-    QObject *parent)': takes a type Python has no way to hand over yet.
   - Qt's 'const QFileSystemModelPrivate *QFileSystemModel::d_func() const':
     takes in Python what 'QFileSystemModelPrivate
     *QFileSystemModel::d_func()' takes.
@@ -190,6 +189,12 @@ class QFileSystemModel(QAbstractItemModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileSystemModel'
+
+  #  What C++ makes a QFileSystemModel of, unasked, where a QFileSystemModel
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QFileSystemModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QFileSystemModelPrivate',)
 
   #  A C++ QFileSystemModel Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1365,6 +1370,40 @@ class QFileSystemModel(QAbstractItemModel):
     self._noteCreation(QFileSystemModel, lambda: Rituals.call(
         'ritual_ZN16QFileSystemModelC1EP7QObject',
         self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QFileSystemModelPrivate)
+  @overload(QFileSystemModelPrivate, QObject)
+  @overload(QFileSystemModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QFileSystemModelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemmodel.html#QFileSystemModel
+
+    Parameters
+    ----------
+
+    dd : QFileSystemModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QFileSystemModel::QFileSystemModel(QFileSystemModelPrivate &a0,
+    #      QObject *parent)
+    self._noteCreation(QFileSystemModel, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

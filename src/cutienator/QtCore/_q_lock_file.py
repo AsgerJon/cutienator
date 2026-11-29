@@ -7,18 +7,28 @@ QLockFile binding of the Qt C++
 #  QtCore/qlockfile.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QLockFilePrivate
+  from . import QLockFilePrivate, QString
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QString = WAIT['QString']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLockFile(CuteMixin, metaclass=MetaCute):
@@ -30,9 +40,10 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLockFile that has a ritual and that Python can call
-  so far, 10 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
-  'setStaleLockTime', 'staleLockTime', 'isLocked', 'removeStaleLockFile',
-  'error', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  so far, 11 names in all: 'fileName', 'lock', 'tryLock', 'unlock',
+  'setStaleLockTime', 'staleLockTime', 'isLocked', 'getLockInfo',
+  'removeStaleLockFile', 'error', 'd_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,8 +56,6 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'std::chrono::milliseconds QLockFile::staleLockTimeAsDuration()
     const': gives a type Python has no way to take yet.
-  - Qt's 'bool QLockFile::getLockInfo(qint64 *pid, QString *hostname, QString
-    *appname) const': takes a number to change where it is.
   - Qt's 'const QLockFilePrivate *QLockFile::d_func() const': takes in Python
     what 'QLockFilePrivate *QLockFile::d_func()' takes.
 
@@ -65,7 +74,7 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QLockFile.
-  - Each name of Qt's QLockFile that has no cute function yet, 'getLockInfo',
+  - Each name of Qt's QLockFile that has no cute function yet,
     'staleLockTimeAsDuration', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -140,6 +149,48 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     #  bool QLockFile::isLocked() const
     return self.uglySide.call('ritual_ZNK9QLockFile8isLockedEv')
 
+  @overload(QString, QString)
+  @overload(QString, NoneType)
+  @overload(NoneType, QString)
+  @overload(NoneType, NoneType)
+  def getLockInfo(
+      self,
+      hostname: Optional[QString],
+      appname: Optional[QString],
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QLockFile::getLockInfo(qint64 *pid, QString *hostname,
+    QString *appname) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlockfile.html#getLockInfo
+
+    Parameters
+    ----------
+
+    hostname : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    appname : Optional[QString]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'pid'.
+    """
+    #  bool QLockFile::getLockInfo(qint64 *pid, QString *hostname, QString
+    #      *appname) const
+    pid = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZNK9QLockFile11getLockInfoEPxP7QStringS2_',
+        ctypes.addressof(pid), self._addressOf(hostname),
+        self._addressOf(appname),
+    )
+    return given, pid.value
+
   def error(self) -> LockError:
     """
     Calls Qt's 'LockError QLockFile::error() const'.
@@ -163,7 +214,7 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def setStaleLockTime(self, a0: int) -> None:
+  def setStaleLockTime(self, staleLockTime: int) -> None:
     """
     Calls Qt's 'void QLockFile::setStaleLockTime(int a0)'.
 
@@ -172,11 +223,13 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : int
+    staleLockTime : int
       Passed on as it is.
     """
     #  void QLockFile::setStaleLockTime(int a0)
-    self.uglySide.call('ritual_ZN9QLockFile16setStaleLockTimeEi', a0)
+    self.uglySide.call(
+        'ritual_ZN9QLockFile16setStaleLockTimeEi', staleLockTime,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,17 +342,6 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN9QLockFile6d_funcEv')
     from . import QLockFilePrivate
     return QLockFilePrivate._cuteAt(address)
-
-  @staticmethod
-  def getLockInfo(*__, **_) -> Never:
-    """
-    Qt's 'bool QLockFile::getLockInfo(qint64 *pid, QString *hostname, QString
-    *appname) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLockFile.getLockInfo' has no cute function yet. Qt's 'bool "
-        "QLockFile::getLockInfo(qint64 *pid, QString *hostname, QString "
-        "*appname) const': takes a number to change where it is.")
 
   @staticmethod
   def staleLockTimeAsDuration(*__, **_) -> Never:

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import Qt3DCore
 
@@ -46,7 +46,7 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
 
   Every function of Qt's Qt3DCore::QOpenGLInformationService that has a
   ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'format'. It can be made from Python, in 1 way; see '__init__'.
+  'format'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +56,6 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
   - Qt's 'int
     Qt3DCore::QOpenGLInformationService::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'Qt3DCore::QOpenGLInformationService::QOpenGLInformationService(
-    QOpenGLInformationServicePrivate &dd)': takes a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -137,6 +134,13 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QOpenGLInformationService'
+
+  #  What C++ makes a Qt3DCore::QOpenGLInformationService of, unasked, where
+  #  a Qt3DCore::QOpenGLInformationService is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a Qt3DCore::QOpenGLInformationService is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('str', 'Qt3DCore.QOpenGLInformationServicePrivate',)
 
   #  A C++ Qt3DCore::QOpenGLInformationService Python makes is of a C++ class
   #  of ours, in which Python can take functions over. This ritual hands one
@@ -250,6 +254,31 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QOpenGLInformationService, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore25QOpenGLInformationServiceC1ERK7QString',
         description,
+    ))
+
+  @overload(WAIT['Qt3DCore.QOpenGLInformationServicePrivate'])
+  def __init__(self, dd: Qt3DCore.QOpenGLInformationServicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QOpenGLInformationService::QOpenGLInformationService(
+    QOpenGLInformationServicePrivate &dd)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qopenglinformationservice.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QOpenGLInformationServicePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DCore::QOpenGLInformationService::QOpenGLInformationService(
+    #      QOpenGLInformationServicePrivate &dd)
+    self._noteCreation(QOpenGLInformationService, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore25QOpenGLInformationServiceC1ERNS_32QOpenGLInfor'
+        'mationServicePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

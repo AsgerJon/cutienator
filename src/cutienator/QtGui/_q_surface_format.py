@@ -198,6 +198,12 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSurfaceFormat'
 
+  #  What C++ makes a QSurfaceFormat of, unasked, where a QSurfaceFormat is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSurfaceFormat is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSurfaceFormat.FormatOption',)
+
   #  Qt's '~QSurfaceFormat()'. Naming it makes this a value class: Python
   #  owns every C++ QSurfaceFormat behind a cute one, and removes it by this
   #  ritual.

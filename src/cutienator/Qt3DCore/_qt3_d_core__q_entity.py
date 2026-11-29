@@ -40,7 +40,7 @@ class QEntity(Qt3DCore.QNode):
   Every function of Qt's Qt3DCore::QEntity that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'addComponent',
   'removeComponent', 'parentEntity', 'onParentChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +53,6 @@ class QEntity(Qt3DCore.QNode):
     removes a C++ Qt3DCore::QEntity.
   - Qt's 'QComponentVector Qt3DCore::QEntity::components() const': gives a
     type Python has no way to take yet.
-  - Qt's 'Qt3DCore::QEntity::QEntity(QEntityPrivate &dd, QNode *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QEntityPrivate *Qt3DCore::QEntity::d_func() const': takes in
     Python what 'QEntityPrivate *Qt3DCore::QEntity::d_func()' takes.
 
@@ -227,6 +225,37 @@ class QEntity(Qt3DCore.QNode):
     #  Qt3DCore::QEntity::QEntity(QNode *parent)
     self._noteCreation(QEntity, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore7QEntityC1EPNS_5QNodeE', self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DCore.QEntityPrivate'])
+  @overload(WAIT['Qt3DCore.QEntityPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DCore.QEntityPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DCore.QEntityPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QEntity::QEntity(QEntityPrivate
+    &dd, QNode *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qentity.html#QEntity
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QEntityPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DCore::QEntity::QEntity(QEntityPrivate &dd, QNode *parent)
+    self._noteCreation(QEntity, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore7QEntityC1ERNS_14QEntityPrivateEPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

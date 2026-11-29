@@ -43,8 +43,8 @@ class QPhysicsCommandSetIsKinematic(QPhysicsCommand):
   - Qt's 'QPhysicsCommandSetIsKinematic::~QPhysicsCommandSetIsKinematic()':
     the destructor: Python never removes a C++ QPhysicsCommandSetIsKinematic.
   - Qt's 'void QPhysicsCommandSetIsKinematic::execute(const QDynamicRigidBody
-    &rigidBody, physx::PxRigidBody &body)': takes a type Python has no way to
-    hand over yet.
+    &rigidBody, physx::PxRigidBody &body)': names 'physx::PxRigidBody', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

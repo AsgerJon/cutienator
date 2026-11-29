@@ -12,6 +12,7 @@ QQmlColorProvider binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +20,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
   from ..QtCore import QVariant
 else:
@@ -42,19 +43,16 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlColorProvider that has a ritual and that Python
-  can call so far, 7 names in all: 'fromRgbF', 'fromHslF', 'fromHsvF',
-  'lighter', 'darker', 'alpha', 'tint'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 9 names in all: 'colorFromString', 'rgbaFromString',
+  'fromRgbF', 'fromHslF', 'fromHsvF', 'lighter', 'darker', 'alpha', 'tint'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlColorProvider::~QQmlColorProvider()': the destructor: Python
     removes its C++ QQmlColorProvider by it, and has no other use for it.
-  - Qt's 'QVariant QQmlColorProvider::colorFromString(const QString &a0, bool
-    *a1)': takes a number to change where it is.
-  - Qt's 'unsigned int QQmlColorProvider::rgbaFromString(const QString &a0,
-    bool *a1)': takes a number to change where it is.
 
   What to expect
   --------------
@@ -68,9 +66,6 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlColorProvider back gives a copy the ritual made
     for Python, in a new cute QQmlColorProvider.
-  - Each name of Qt's QQmlColorProvider that has no cute function yet,
-    'colorFromString', 'rgbaFromString', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +221,69 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def colorFromString(self, a0: str) -> Tuple[QVariant, bool]:
+    """
+    Calls Qt's 'QVariant QQmlColorProvider::colorFromString(const QString
+    &a0, bool *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcolorprovider.html#colorFromString
+
+    Parameters
+    ----------
+
+    a0 : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[QVariant, bool]
+      A new cute QVariant around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QVariant QQmlColorProvider::colorFromString(const QString &a0, bool
+    #      *a1)
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN17QQmlColorProvider15colorFromStringERK7QStringPb',
+        a0, ctypes.addressof(ok),
+    )
+    from ..QtCore import QVariant
+    given = QVariant._cuteOwning(address)
+    return given, ok.value
+
+  @overload(str)
+  def rgbaFromString(self, a0: str) -> Tuple[int, bool]:
+    """
+    Calls Qt's 'unsigned int QQmlColorProvider::rgbaFromString(const QString
+    &a0, bool *a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcolorprovider.html#rgbaFromString
+
+    Parameters
+    ----------
+
+    a0 : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    Tuple[int, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  unsigned int QQmlColorProvider::rgbaFromString(const QString &a0, bool
+    #      *a1)
+    ok = ctypes.c_bool()
+    given = self.uglySide.call(
+        'ritual_ZN17QQmlColorProvider14rgbaFromStringERK7QStringPb',
+        a0, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(float, float, float, float)
   def fromRgbF(self, a0: float, a1: float, a2: float, a3: float) -> QVariant:
@@ -472,25 +530,3 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
-
-  @staticmethod
-  def colorFromString(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QQmlColorProvider::colorFromString(const QString &a0, bool
-    *a1)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlColorProvider.colorFromString' has no cute function yet. Qt's "
-        "'QVariant QQmlColorProvider::colorFromString(const QString &a0, "
-        "bool *a1)': takes a number to change where it is.")
-
-  @staticmethod
-  def rgbaFromString(*__, **_) -> Never:
-    """
-    Qt's 'unsigned int QQmlColorProvider::rgbaFromString(const QString &a0,
-    bool *a1)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QQmlColorProvider.rgbaFromString' has no cute function yet. Qt's "
-        "'unsigned int QQmlColorProvider::rgbaFromString(const QString &a0, "
-        "bool *a1)': takes a number to change where it is.")

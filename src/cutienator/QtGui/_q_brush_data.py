@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -23,7 +24,7 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QBrushData yet. It can be made from Python, in 1 way;
+  No function of Qt's QBrushData yet. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -31,8 +32,6 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QBrushData::~QBrushData()': the destructor: Python never removes a
     C++ QBrushData.
-  - Qt's 'QBrushData::QBrushData(const QBrushData &a0)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QBrushData::QBrushData(QBrushData &&a0)': takes a type Python has
     no way to hand over yet.
   - Qt's 'QBrushData &QBrushData::operator=(const QBrushData &a0)':
@@ -103,6 +102,26 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
     #  QBrushData::QBrushData()
     self._noteCreation(QBrushData, lambda: Rituals.call(
         'ritual_ZN10QBrushDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: QBrushData) -> None:
+    """
+    Notes what was given, for Qt's 'QBrushData::QBrushData(const QBrushData
+    &a0)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbrushdata.html#QBrushData
+
+    Parameters
+    ----------
+
+    a0 : QBrushData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QBrushData::QBrushData(const QBrushData &a0)
+    self._noteCreation(QBrushData, lambda: Rituals.call(
+        'ritual_ZN10QBrushDataC1ERKS_', self._addressOf(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,0 +1,1877 @@
+"""IdeWindow is the window of Cute IDE."""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+import keyword
+import os
+import sys
+import textwrap
+import time
+import tokenize
+from typing import TYPE_CHECKING
+
+from worktoy.waitaminute import MissingVariable
+
+from cutienator.QtCore import Qt
+from cutienator.QtGui import QKeySequence
+from cutienator.QtWidgets import QApplication, QDockWidget, QFileDialog
+from cutienator.QtWidgets import QInputDialog, QLabel
+from cutienator.QtWidgets import QMainWindow, QMessageBox, QToolTip
+from cutienator.QtWidgets import QWidget
+
+from ..cute_kit import Command, Menu, Row, SaveQuestion
+from ._breadcrumbs import Breadcrumbs
+from ._code_analysis import CodeAnalysis
+from ._code_formatter import CodeFormatter
+from ._code_editor import CodeEditor
+from ._code_style import CodeStyle
+from ._copyright_notice import CopyrightNotice
+from ._debug_panel import DebugPanel
+from ._doc_finder import DocFinder
+from ._edit_actions import EditActions
+from ._editor_tabs import EditorTabs
+from ._find_bar import FindBar
+from ._find_panel import FindPanel
+from ._fuzzy_match import FuzzyMatch
+from ._git_changes import GitChanges
+from ._ide_settings import IdeSettings
+from ._ide_icons import IdeIcons
+from ._import_cleaner import ImportCleaner
+from ._navigation_history import NavigationHistory
+from ._problems_panel import ProblemsPanel
+from ._project_index import ProjectIndex
+from ._project_tree import ProjectTree
+from ._quick_picker import QuickPicker
+from ._run_panel import RunPanel
+from ._save_actions import SaveActions
+from ._session import Session
+from ._settings_dialog import SettingsDialog
+from ._structure_panel import StructurePanel
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+
+  from cutienator.QtGui import QCloseEvent, QDragEnterEvent, QDropEvent
+  from cutienator.QtCore import QTimerEvent
+
+  Keys = Union[str, QKeySequence.StandardKey, None]
+
+
+class IdeWindow(QMainWindow):
+  """
+  The window of Cute IDE: the editors in the middle, under their tabs
+  and the find bar, over the breadcrumbs of the cursor; at the left the
+  panels Project and Structure; at the bottom Run, Debug, Console, Find
+  and Problems; the menus, and a status bar of the branch of git, the
+  line and column of the cursor, the indentation, the problems, and how
+  far the index of the folder is.
+
+  The breakpoints and bookmarks of the files open are kept by their
+  editors, those of the files closed by the window, and all of them in
+  the session. A file run under the debugger, Shift+F9, stops at its
+  breakpoints, and the window shows the line in its editor.
+
+  The settings, an 'IdeSettings' kept in the session and set in File >
+  Settings, Ctrl+Alt+S, are the style of code every editor follows, the
+  actions on save run when the user saves, and auto-save: the files
+  changed are saved once typing stops for a while, and when Cute IDE
+  loses the focus, without the actions on save. A save the user asks
+  for runs the actions first and only then asks whether the file has
+  changes, so Ctrl+S on a file with none still reformats it.
+
+  cutienator has no signals yet, so the window asks on a timer, every
+  'TICK' milliseconds: whether the text of the editor shown changed,
+  by its revision, whatever changed it, to find its problems and its
+  changes since git's last commit again once typing pauses for 'PAUSE'
+  seconds; where its cursor is; whether files changed on the disk, and
+  the branch of git, every two seconds; whether it is time to save the
+  files by itself, or Cute IDE lost the focus; and it reads more of the
+  folder into the index, a few milliseconds a tick.
+  """
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  TICK = 100
+  PAUSE = 0.35
+  PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Find',
+            'Problems')
+
+  #  Fallback Variables
+
+  #  Private Variables
+  __window_session__ = None
+  __window_index__ = None
+  __window_history__ = None
+  __window_tabs__ = None
+  __find_bar__ = None
+  __project_tree__ = None
+  __structure_panel__ = None
+  __problems_panel__ = None
+  __find_panel__ = None
+  __run_panel__ = None
+  __console_panel__ = None
+  __window_picker__ = None
+  __window_docks__ = None
+  __window_commands__ = None
+  __status_labels__ = None
+  __timer_id__ = None
+  __analysis_due__ = None
+  __analyzed_key__ = None
+  __disk_checked__ = 0.0
+  __last_run__ = None
+  __asked_paths__ = None
+  __recent_menu__ = None
+  __recent_commands__ = None
+  __console_started__ = False
+  __window_busy__ = False
+  __debug_panel__ = None
+  __window_crumbs__ = None
+  __kept_marks__ = None
+  __debug_editor__ = None
+  __last_debug__ = None
+  __changes_due__ = None
+  __seen_key__ = None
+  __edited_at__ = None
+  __was_active__ = None
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getSession(self) -> Session:
+    """Gives what is remembered between runs."""
+    if self.__window_session__ is None:
+      raise MissingVariable(self, '__window_session__', Session)
+    return self.__window_session__
+
+  def getIndex(self) -> ProjectIndex:
+    """Gives the index of the folder open."""
+    if self.__window_index__ is None:
+      raise MissingVariable(self, '__window_index__', ProjectIndex)
+    return self.__window_index__
+
+  def getFolder(self) -> str:
+    """Gives the folder open."""
+    return self.getIndex().getRoot()
+
+  def getTabs(self) -> EditorTabs:
+    """Gives the editors and their tabs."""
+    return self.__window_tabs__
+
+  def getCurrent(self) -> Optional[CodeEditor]:
+    """Gives the editor shown, or None."""
+    return self.__window_tabs__.getCurrent()
+
+  def getFindBar(self) -> FindBar:
+    """Gives the find bar."""
+    return self.__find_bar__
+
+  def getProjectTree(self) -> ProjectTree:
+    """Gives the tree of files."""
+    return self.__project_tree__
+
+  def getStructurePanel(self) -> StructurePanel:
+    """Gives the outline."""
+    return self.__structure_panel__
+
+  def getProblemsPanel(self) -> ProblemsPanel:
+    """Gives the list of problems."""
+    return self.__problems_panel__
+
+  def getFindPanel(self) -> FindPanel:
+    """Gives Find in Files."""
+    return self.__find_panel__
+
+  def getRunPanel(self) -> RunPanel:
+    """Gives the panel of runs."""
+    return self.__run_panel__
+
+  def getConsolePanel(self) -> RunPanel:
+    """Gives the console."""
+    return self.__console_panel__
+
+  def getDebugPanel(self) -> DebugPanel:
+    """Gives the panel of the debugger."""
+    return self.__debug_panel__
+
+  def getSettings(self) -> IdeSettings:
+    """Gives the settings the user chose."""
+    return self.getSession().getSettings()
+
+  def getBreadcrumbs(self) -> Breadcrumbs:
+    """Gives the breadcrumbs of the cursor."""
+    return self.__window_crumbs__
+
+  def collectMarks(self, kind: str) -> Dict[str, List[int]]:
+    """Gives the lines, from 1, of the breakpoints, or of the bookmarks,
+    of every file: of the files open as their editors have them now."""
+    marks = dict(self.__kept_marks__[kind])
+    for editor in self.__window_tabs__.getEditors():
+      path = editor.getPath()
+      if path is None:
+        continue
+      lines = self._readMarks(editor, kind)
+      if lines:
+        marks[path] = lines
+      else:
+        marks.pop(path, None)
+    return marks
+
+  @staticmethod
+  def _readMarks(editor: CodeEditor, kind: str) -> List[int]:
+    """Gives the lines, from 1, of the breakpoints or the bookmarks of
+    an editor."""
+    if kind == 'breakpoints':
+      return editor.getBreakpointLines()
+    return [line + 1 for line in editor.getBookmarks().getLines()]
+
+  def getPicker(self) -> QuickPicker:
+    """Gives the picker."""
+    return self.__window_picker__
+
+  def getDock(self, name: str) -> QDockWidget:
+    """Gives the dock of a panel by its name, as 'Run'."""
+    return self.__window_docks__[name]
+
+  def getCommand(self, text: str) -> Command:
+    """Gives a command of the menus by its text, without '&'."""
+    return self.__window_commands__[text]
+
+  def getCommands(self) -> Dict[str, Command]:
+    """Gives every command of the menus by its text."""
+    return dict(self.__window_commands__)
+
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setSettings(self, settings: IdeSettings) -> None:
+    """Sets the settings the user chose: every editor follows them, and
+    the session keeps them."""
+    self.getSession().setSettings(settings)
+    for editor in self.__window_tabs__.getEditors():
+      editor.applySettings(settings)
+      if editor.isPython():
+        self.__analysis_due__ = 0.0
+    self.__analyzed_key__ = None
+    if self.__window_index__ is not None:
+      self._saveSession()
+
+  def setSession(self, session: Session) -> None:
+    """Sets what is remembered between runs."""
+    self.__window_session__ = session
+    self.__kept_marks__ = {'breakpoints': session.getBreakpoints(),
+                           'bookmarks': session.getBookmarks()}
+    CodeStyle.setFontSize(session.getFontSize())
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _noteEditor(self, editor: Optional[CodeEditor]) -> None:
+    """The editor shown changed: its outline, problems and place."""
+    if editor is None or not editor.isPython():
+      self.__structure_panel__.setAnalysis(None)
+      self.__problems_panel__.setProblems(None)
+    else:
+      analysis = editor.getAnalysis()
+      if analysis is None:
+        self.__analysis_due__ = 0.0
+      else:
+        self._showAnalysis(analysis)
+    if editor is not None and editor.getPath() is not None:
+      self.__project_tree__.selectPath(editor.getPath())
+      self._refreshChanges(editor)
+    self.__find_bar__.refresh(True)
+    self._showPlace()
+
+  def _noteBreakpoints(self, editor: CodeEditor) -> None:
+    """The breakpoints of an editor changed: the program debugged is
+    told."""
+    path = editor.getPath()
+    if path is not None:
+      self.__debug_panel__.sendBreaks(path, editor.getBreakpointLines())
+
+  def _noteClosed(self, editor: CodeEditor) -> None:
+    """An editor closes: the window keeps its marks."""
+    path = editor.getPath()
+    if path is None:
+      return
+    for kind in ('breakpoints', 'bookmarks'):
+      lines = self._readMarks(editor, kind)
+      if lines:
+        self.__kept_marks__[kind][path] = lines
+      else:
+        self.__kept_marks__[kind].pop(path, None)
+    if editor is self.__debug_editor__:
+      self.__debug_editor__ = None
+
+  def _noteFileChange(self, kind: str, path: str,
+                      new: Optional[str]) -> None:
+    """The tree made, renamed or removed a file or folder: the index and
+    the editors follow."""
+    index = self.getIndex()
+    tabs = self.__window_tabs__
+    inside = path.rstrip(os.sep) + os.sep
+    if kind == 'created':
+      if os.path.isfile(path):
+        index.noteCreated(path)
+      return
+    index.noteRemoved(path)
+    for editor in tabs.getEditors():
+      known = editor.getPath()
+      if known is None or not (known == path or known.startswith(inside)):
+        continue
+      if kind == 'renamed':
+        editor.setPath(new + known[len(path):])
+        tabs.renameKey(editor)
+        index.noteCreated(editor.getPath())
+      else:
+        tabs.closeEditor(editor, ask=False)
+        self.__window_history__.forget(known)
+    if kind == 'renamed' and os.path.isdir(new):
+      self.__window_index__ = ProjectIndex(self.getFolder())
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __init__(self, parent: Optional[QWidget] = None) -> None:
+    """An empty window; 'setSession' and 'build' make it."""
+    super().__init__(parent)
+    self.__window_history__ = NavigationHistory()
+    self.__window_commands__ = {}
+    self.__window_docks__ = {}
+    self.__status_labels__ = {}
+    self.__asked_paths__ = set()
+    self.__recent_commands__ = []
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def build(self) -> None:
+    """Makes the editors, the panels, the menus and the status bar, and
+    starts the timer."""
+    self.setWindowIcon(IdeIcons.createAppIcon())
+    self.setWindowTitle('Cute IDE')
+    tabs = EditorTabs()
+    tabs.setPrepareAction(self._prepareEditor)
+    tabs.setCurrentAction(self._noteEditor)
+    tabs.setCloseQuestion(self._askToClose)
+    tabs.setClosedAction(self._noteClosed)
+    findBar = FindBar()
+    findBar.setEditorSource(tabs.getCurrent)
+    tabs.getLayout().insertWidget(1, findBar)
+    crumbs = Breadcrumbs()
+    crumbs.setPlaceAction(lambda line: self._goInCurrent(line, 0))
+    tabs.getLayout().addWidget(crumbs)
+    self.__window_crumbs__ = crumbs
+    self.setCentralWidget(tabs)
+    self.__window_tabs__, self.__find_bar__ = tabs, findBar
+    self._buildPanels()
+    self._buildMenus()
+    self._buildStatus()
+    self.__window_picker__ = QuickPicker(self)
+    self.setAcceptDrops(True)
+    self.__timer_id__ = self.startTimer(self.TICK)
+    self.resize(1400, 900)
+
+  def _buildPanels(self) -> None:
+    """Makes the panels and puts them in docks at the left and the
+    bottom."""
+    tree = ProjectTree()
+    tree.setOpenAction(self.openFile)
+    tree.setChangeAction(self._noteFileChange)
+    structure = StructurePanel()
+    structure.setGoAction(lambda line, column: self._goInCurrent(
+        line, column))
+    problems = ProblemsPanel()
+    problems.setGoAction(self._goInCurrent)
+    finder = FindPanel()
+    finder.setFilesSource(lambda: self.getIndex().getFiles())
+    finder.setRelativeSource(lambda path: self.getIndex().getRelative(path))
+    finder.setOpenAction(self.openAt)
+    run = RunPanel(False)
+    run.setAgainAction(self.runAgain)
+    run.setOpenAction(self.openAt)
+    console = RunPanel(True)
+    console.setAgainAction(self.restartConsole)
+    console.setOpenAction(self.openAt)
+    debug = DebugPanel()
+    debug.setPlaceAction(self.openAt)
+    debug.setStopAction(self._showStop)
+    debug.setAgainAction(self.debugAgain)
+    self.__debug_panel__ = debug
+    self.__project_tree__, self.__structure_panel__ = tree, structure
+    self.__problems_panel__, self.__find_panel__ = problems, finder
+    self.__run_panel__, self.__console_panel__ = run, console
+    left, bottom = (Qt.DockWidgetArea.LeftDockWidgetArea,
+                    Qt.DockWidgetArea.BottomDockWidgetArea)
+    for name, widget, area in (('Project', tree, left),
+                               ('Structure', structure, left),
+                               ('Run', run, bottom),
+                               ('Debug', debug, bottom),
+                               ('Console', console, bottom),
+                               ('Find', finder, bottom),
+                               ('Problems', problems, bottom)):
+      self._addDock(name, widget, area)
+    docks = self.__window_docks__
+    self.tabifyDockWidget(docks['Project'], docks['Structure'])
+    for name in ('Debug', 'Console', 'Find', 'Problems'):
+      self.tabifyDockWidget(docks['Run'], docks[name])
+    docks['Project'].raise_()
+    docks['Run'].raise_()
+
+  def _addDock(self, name: str, widget: QWidget,
+               area: Qt.DockWidgetArea) -> None:
+    """Puts a panel in a dock of a name at a side."""
+    dock = QDockWidget(name, self)
+    dock.setObjectName(name)
+    Feature = QDockWidget.DockWidgetFeature
+    dock.setFeatures(Feature.DockWidgetMovable | Feature.DockWidgetClosable
+                     | Feature.DockWidgetFloatable)
+    dock.setWidget(widget)
+    self.addDockWidget(area, dock)
+    self.__window_docks__[name] = dock
+
+  def _addMenu(self, title: str, owner: Optional[Menu] = None) -> Menu:
+    """Puts a menu of a title on the menu bar, or in another menu."""
+    menu = Menu(title, self)
+    if owner is None:
+      self.menuBar().addMenu(menu)
+    else:
+      owner.addMenu(menu)
+    return menu
+
+  def _addCommand(self, menu: Menu, text: str, keys: Keys,
+                  action: Callable[[], Any]) -> Command:
+    """Puts a command in a menu: its text, its keys or None, and the
+    function it runs."""
+    command = Command(text, self)
+    if keys is not None:
+      command.setShortcut(QKeySequence(keys))
+    command.setAction(action)
+    menu.addAction(command)
+    self.__window_commands__[text.replace('&', '')] = command
+    return command
+
+  def _withEditor(self, action: Callable[[CodeEditor], Any]
+                  ) -> Callable[[], None]:
+    """Gives a function that calls an action with the editor shown, if
+    there is one, and notes what it changed."""
+    def run() -> None:
+      editor = self.getCurrent()
+      if editor is not None:
+        action(editor)
+        editor.poll()
+    return run
+
+  def _buildMenus(self) -> None:
+    """Makes the menus and their commands."""
+    add, edit = self._addCommand, self._withEditor
+    Standard = QKeySequence.StandardKey
+    menu = self._addMenu('&File')
+    add(menu, '&New File', Standard.New, self.newFile)
+    add(menu, '&Open File...', Standard.Open, self.openFileDialog)
+    add(menu, 'Open &Folder...', None, self.openFolderDialog)
+    self.__recent_menu__ = self._addMenu('Open &Recent', menu)
+    menu.addSeparator()
+    add(menu, '&Save', Standard.Save, self.save)
+    add(menu, 'Save &As...', 'Shift+Ctrl+S', self.saveAs)
+    add(menu, 'Save A&ll', 'Ctrl+Alt+Shift+S', self.saveAll)
+    menu.addSeparator()
+    add(menu, '&Close Tab', 'Ctrl+W', self.closeCurrent)
+    add(menu, 'Se&ttings...', 'Ctrl+Alt+S', self.openSettings)
+    add(menu, '&Quit', Standard.Quit, self.close)
+    menu = self._addMenu('&Edit')
+    add(menu, '&Undo', None, edit(lambda e: e.undo()))
+    add(menu, '&Redo', None, edit(lambda e: e.redo()))
+    menu.addSeparator()
+    add(menu, 'Cu&t', None, edit(lambda e: e.cut()))
+    add(menu, '&Copy', None, edit(lambda e: e.copy()))
+    add(menu, '&Paste', None, edit(lambda e: e.paste()))
+    add(menu, 'Select &All', None, edit(lambda e: e.selectAll()))
+    menu.addSeparator()
+    add(menu, '&Find...', 'Ctrl+F', lambda: self.openFind(False))
+    add(menu, 'R&eplace...', 'Ctrl+R', lambda: self.openFind(True))
+    add(menu, 'Find &Next', 'F3', self.__find_bar__.findNext)
+    add(menu, 'Find Pre&vious', 'Shift+F3', self.__find_bar__.findPrevious)
+    add(menu, 'Find in F&iles...', 'Ctrl+Shift+F', self.findInFiles)
+    add(menu, 'Find TO&DO', None, self.findTodos)
+    menu.addSeparator()
+    add(menu, 'Co&mment Lines', 'Ctrl+/', edit(EditActions.toggleComment))
+    add(menu, 'D&uplicate', 'Ctrl+D', edit(EditActions.duplicate))
+    add(menu, 'De&lete Lines', 'Ctrl+Y', edit(EditActions.deleteLines))
+    add(menu, 'Move Lines U&p', 'Alt+Shift+Up', edit(
+        lambda e: EditActions.moveLines(e, True)))
+    add(menu, 'Move Lines Do&wn', 'Alt+Shift+Down', edit(
+        lambda e: EditActions.moveLines(e, False)))
+    add(menu, 'C&omplete', None, edit(lambda e: e.complete()))
+    menu = self._addMenu('&Code')
+    add(menu, '&Rename...', 'Shift+F6', self.renameName)
+    add(menu, 'Find &Usages', 'Alt+F7', self.findUsages)
+    add(menu, 'Quick &Documentation', 'F1', self.quickDocumentation)
+    add(menu, 'Remove &Unused Imports', 'Ctrl+Alt+O',
+        self.removeUnusedImports)
+    add(menu, 'Reformat C&ode', 'Ctrl+Alt+L', self.reformatCode)
+    add(menu, 'Update Copyright &Notice', None, self.updateNotice)
+    menu.addSeparator()
+    add(menu, '&Fold', 'Ctrl+-', edit(lambda e: e.foldHere()))
+    add(menu, '&Unfold', 'Ctrl+=', edit(lambda e: e.unfoldHere()))
+    add(menu, 'Fold &All', 'Ctrl+Shift+-', edit(
+        lambda e: e.foldEverything()))
+    add(menu, 'Unfold A&ll', 'Ctrl+Shift+=', edit(
+        lambda e: e.unfoldEverything()))
+    menu.addSeparator()
+    add(menu, '&Next Problem', 'F2', lambda: self.stepProblem(1))
+    add(menu, '&Previous Problem', 'Shift+F2', lambda: self.stepProblem(-1))
+    menu.addSeparator()
+    add(menu, 'Next &Change', 'Ctrl+Alt+Shift+Down',
+        lambda: self.stepChange(1))
+    add(menu, 'Previous C&hange', 'Ctrl+Alt+Shift+Up',
+        lambda: self.stepChange(-1))
+    add(menu, 'Re&vert Change', 'Ctrl+Alt+Z', self.revertChange)
+    menu = self._addMenu('&Navigate')
+    add(menu, 'Go to &File...', 'Ctrl+Shift+N', self.goToFile)
+    add(menu, 'Go to &Symbol...', 'Ctrl+Alt+Shift+N', self.goToSymbol)
+    add(menu, 'Go to &Line...', 'Ctrl+G', self.goToLine)
+    add(menu, 'Go to &Definition', 'Ctrl+B', self.goToDefinition)
+    add(menu, '&Recent Files...', 'Ctrl+E', self.showRecentFiles)
+    menu.addSeparator()
+    add(menu, '&Back', 'Ctrl+Alt+Left', self.goBack)
+    add(menu, 'F&orward', 'Ctrl+Alt+Right', self.goForward)
+    add(menu, 'Ne&xt Tab', 'Alt+Right', lambda: self.__window_tabs__.stepTab(
+        1))
+    add(menu, 'Pre&vious Tab', 'Alt+Left',
+        lambda: self.__window_tabs__.stepTab(-1))
+    add(menu, 'Select in &Project', 'Alt+F1', self.selectInProject)
+    menu.addSeparator()
+    add(menu, 'Toggle Book&mark', 'F11', self.toggleBookmark)
+    add(menu, 'Show Boo&kmarks...', 'Shift+F11', self.showBookmarks)
+    menu = self._addMenu('&Run')
+    add(menu, '&Run File', 'Shift+F10', self.runFile)
+    add(menu, 'Run &Again', 'Ctrl+F5', self.runAgain)
+    add(menu, '&Stop', 'Ctrl+F2', self.stopRun)
+    menu.addSeparator()
+    add(menu, '&Debug File', 'Shift+F9', self.debugFile)
+    add(menu, 'Res&ume', 'F9', self.__debug_panel__.resume)
+    add(menu, '&Pause', None, self.__debug_panel__.pause)
+    add(menu, 'Step &Over', 'F8', self.__debug_panel__.stepOver)
+    add(menu, 'Step &Into', 'F7', self.__debug_panel__.stepInto)
+    add(menu, 'Step Ou&t', 'Shift+F8', self.__debug_panel__.stepOut)
+    add(menu, 'Toggle &Breakpoint', 'Ctrl+F8', self.toggleBreakpoint)
+    add(menu, 'Clear All Breakpoints', None, self.clearBreakpoints)
+    menu.addSeparator()
+    add(menu, 'Run Selection in &Console', 'Alt+Shift+E', self.runSelection)
+    add(menu, 'Restart C&onsole', None, self.restartConsole)
+    menu = self._addMenu('&View')
+    add(menu, 'Find &Action...', 'Ctrl+Shift+A', self.findAction)
+    menu.addSeparator()
+    for number, name in (('1', 'Project'), ('7', 'Structure'),
+                         ('4', 'Run'), ('5', 'Debug'), ('8', 'Console'),
+                         ('3', 'Find'), ('6', 'Problems')):
+      add(menu, '&%s Panel' % name, 'Alt+%s' % number,
+          lambda name=name: self.togglePanel(name))
+    menu.addSeparator()
+    add(menu, '&Bigger Font', 'Ctrl+Alt+=', lambda: self.zoom(1))
+    add(menu, '&Smaller Font', 'Ctrl+Alt+-', lambda: self.zoom(-1))
+    add(menu, '&Reset Font', 'Ctrl+Alt+0', lambda: self.zoom(0))
+    menu = self._addMenu('&Help')
+    add(menu, '&About Cute IDE', None, self.showAbout)
+
+  def _buildStatus(self) -> None:
+    """Makes the labels of the status bar."""
+    bar = self.statusBar()
+    for name in ('branch', 'index', 'problems', 'kind', 'indent', 'ending',
+                 'place'):
+      label = QLabel()
+      label.setContentsMargins(8, 0, 8, 0)
+      bar.addPermanentWidget(label)
+      self.__status_labels__[name] = label
+
+  def _setStatus(self, name: str, text: str) -> None:
+    """Shows a text in a label of the status bar, if it changed."""
+    label = self.__status_labels__[name]
+    if label.text() != text:
+      label.setText(text)
+
+  def say(self, text: str) -> None:
+    """Shows a message in the status bar for a while."""
+    self.statusBar().showMessage(text, 6000)
+
+  def _showPlace(self) -> None:
+    """Shows the line and column of the cursor, and what the file is."""
+    editor = self.getCurrent()
+    if editor is None:
+      for name in ('place', 'indent', 'ending', 'kind', 'problems'):
+        self._setStatus(name, '')
+      return
+    line, column = editor.getCursorPlace()
+    chosen = len(editor.getSelectedText())
+    place = 'Ln %d, Col %d' % (line, column)
+    if chosen:
+      place += ' (%d chars)' % chosen
+    self._setStatus('place', place)
+    unit = editor.getIndentUnit()
+    self._setStatus('indent', 'Tabs' if unit == '\t' else (
+        '%d spaces' % len(unit)))
+    self._setStatus('ending', 'CRLF' if editor.getLineEnding() == '\r\n'
+                    else 'LF')
+    self._setStatus('kind', 'Python' if editor.isPython() else 'Text')
+
+  def _showAnalysis(self, analysis: CodeAnalysis) -> None:
+    """Shows what was found of the file shown in the panels."""
+    problems = analysis.getProblems()
+    self.__structure_panel__.setAnalysis(analysis)
+    self.__problems_panel__.setProblems(problems)
+    count = len(problems)
+    self.getDock('Problems').setWindowTitle(
+        'Problems (%d)' % count if count else 'Problems')
+    errors = sum(1 for p in problems if p.getSeverity() == 'error')
+    if errors:
+      text = '%d errors, %d other problems' % (errors, count - errors)
+    else:
+      text = '%d problem%s' % (count, '' if count == 1 else 's') if (
+          count) else 'No problems'
+    self._setStatus('problems', text)
+
+  def _analyze(self, editor: CodeEditor) -> None:
+    """Finds the problems and outline of the text of an editor."""
+    self.__analysis_due__ = None
+    if not editor.isPython():
+      return
+    self.__analyzed_key__ = (id(editor), editor.document().revision())
+    name = editor.getPath() or editor.getTitle()
+    analysis = CodeAnalysis.analyze(
+        editor.toPlainText(), name,
+        self.getSettings().get('maxLineLength'))
+    editor.setAnalysis(analysis)
+    self._showAnalysis(analysis)
+
+  def _prepareEditor(self, editor: CodeEditor) -> None:
+    """Makes a new editor ready: its actions and its style."""
+    editor.setDefinitionAction(self._goToDefinitionAt)
+    editor.setEscapeAction(self._escape)
+    editor.setZoomAction(self.zoom)
+    editor.applySettings(self.getSettings())
+    editor.applyStyle()
+    path = editor.getPath()
+    if path is not None:
+      kept = self.__kept_marks__
+      editor.getBookmarks().setLines(
+          line - 1 for line in kept['bookmarks'].get(path, ()))
+      editor.setBreakpointLines(kept['breakpoints'].get(path, ()))
+    editor.setBreakpointAction(self._noteBreakpoints)
+
+  def _escape(self) -> None:
+    """Escape in the editor closes the find bar."""
+    if self.__find_bar__.isVisible():
+      self.__find_bar__.closeBar()
+
+  def _askToClose(self, editor: CodeEditor) -> bool:
+    """Asks whether to save an editor before it closes; tells whether
+    it may close."""
+    answer = SaveQuestion.ask(self, 'Close %s' % editor.getTitle(),
+                              "'%s' is not saved." % editor.getTitle(),
+                              'Save', "Don't Save")
+    if answer == SaveQuestion.SAVE:
+      return self.saveEditor(editor)
+    return answer == SaveQuestion.DROP
+
+  def _warn(self, title: str, text: str) -> None:
+    """Shows a warning."""
+    QMessageBox.warning(self, title, text)
+
+  def _notePlace(self) -> None:
+    """Notes where the cursor is before a jump, to go back."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self.__window_history__.note(editor.getKey(),
+                                   editor.textCursor().position())
+
+  def _goInCurrent(self, line: int, column: int, length: int = 0) -> None:
+    """Goes to a place in the editor shown."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    self._notePlace()
+    editor.goTo(line, column, length)
+    editor.setFocus()
+
+  def _goToPlace(self, place: Tuple[str, int]) -> None:
+    """Goes to a place noted: a file and a position in it."""
+    key, position = place
+    editor = None
+    for known in self.__window_tabs__.getEditors():
+      if known.getKey() == key:
+        editor = known
+        self.__window_tabs__.setCurrent(known)
+    if editor is None and os.path.isfile(key):
+      editor = self.openFile(key)
+    if editor is None:
+      return
+    cursor = editor.textCursor()
+    cursor.setPosition(min(position, editor.document().characterCount() - 1))
+    editor.ensureShown(cursor.block())
+    editor.setTextCursor(cursor)
+    editor.centerCursor()
+    editor.poll()
+
+  def _planRun(self, path: str) -> Tuple[List[str], str, List[str], str]:
+    """Gives how to run a file of Python: the arguments of Python, the
+    folder to run in, the folders to put on the path of imports, and a
+    title. A file inside a package, a folder with '__init__.py', runs as
+    a module of it, 'python -m', from the folder above the package, so
+    its relative imports work; any other file runs as a script in its own
+    folder."""
+    folder = os.path.dirname(path)
+    parts = [os.path.splitext(os.path.basename(path))[0]]
+    while os.path.isfile(os.path.join(folder, '__init__.py')):
+      parts.insert(0, os.path.basename(folder))
+      folder = os.path.dirname(folder)
+    roots = [folder, self.getFolder()]
+    roots += [os.path.join(root, 'src') for root in roots]
+    if len(parts) > 1:
+      if parts[-1] == '__main__':
+        parts.pop()
+      module = '.'.join(parts)
+      return ['-u', '-m', module], folder, roots, module
+    return ['-u', path], folder, roots, os.path.basename(path)
+
+  @staticmethod
+  def _createEnvironment(roots: List[str]) -> Dict[str, str]:
+    """Gives the environment of a run: this one, with folders put first
+    on the path of imports, and Python told to write at once, in
+    UTF-8."""
+    environment = dict(os.environ)
+    paths = []
+    for root in roots:
+      if os.path.isdir(root) and root not in paths:
+        paths.append(root)
+    if environment.get('PYTHONPATH'):
+      paths.append(environment['PYTHONPATH'])
+    environment['PYTHONPATH'] = os.pathsep.join(paths)
+    environment['PYTHONUNBUFFERED'] = '1'
+    environment['PYTHONIOENCODING'] = 'utf-8'
+    return environment
+
+  def _showPanel(self, name: str) -> None:
+    """Shows a panel in front of the others in its dock."""
+    dock = self.getDock(name)
+    dock.show()
+    dock.raise_()
+
+  def _findModuleFile(self, module: str, level: int,
+                      here: Optional[str]) -> Optional[str]:
+    """Gives the file of a module of the folder open, by the folders a
+    run puts on the path, or of a relative import, or None."""
+    parts = module.split('.') if module else []
+    bases = []
+    if level and here is not None:
+      base = os.path.dirname(here)
+      for _ in range(level - 1):
+        base = os.path.dirname(base)
+      bases.append(base)
+    elif here is not None:
+      bases.extend(self._planRun(here)[2])
+    else:
+      bases.append(self.getFolder())
+    for base in bases:
+      stem = os.path.join(base, *parts) if parts else base
+      for candidate in (stem + '.py', os.path.join(stem, '__init__.py')):
+        if os.path.isfile(candidate):
+          return candidate
+    return None
+
+  def _findSymbolLine(self, path: str, name: str) -> Optional[int]:
+    """Gives the line of a class or function of a name in a file."""
+    self.getIndex().noteFile(path)
+    for symbol in self.getIndex().findSymbols(name):
+      if symbol[2] == path:
+        return symbol[3]
+    return None
+
+  def _goToDefinitionAt(self, editor: CodeEditor, position: int) -> None:
+    """Goes to where the name at a position is defined: in the file, in
+    the module it is imported from, or anywhere in the folder."""
+    found = editor.getWordAt(position)
+    if found is None:
+      self.say('No name at the cursor.')
+      return
+    word = found[2]
+    analysis = editor.getParsedAnalysis() or editor.getAnalysis()
+    line = editor.textCursor().blockNumber() + 1
+    if analysis is not None and word in analysis.getImports():
+      module, name, level = analysis.getImports()[word]
+      target = self._findModuleFile(module, level, editor.getPath())
+      if name is not None and target is None:
+        target = self._findModuleFile('%s.%s' % (module, name), level,
+                                      editor.getPath())
+        name = None
+      if target is not None:
+        symbol = self._findSymbolLine(target, name) if name else None
+        self.openAt(target, symbol or 1)
+        return
+    if analysis is not None:
+      places = [p for p in analysis.getDefinitions(word) if p[0] != line]
+      if places:
+        self._goInCurrent(places[0][0], places[0][1], len(word))
+        return
+    symbols = self.getIndex().findSymbols(word)
+    if len(symbols) == 1:
+      self.openAt(symbols[0][2], symbols[0][3])
+    elif symbols:
+      self.__window_picker__.showPicker(
+          'Definitions of %s' % word,
+          lambda text: self._describeSymbols(symbols, text),
+          lambda row: self.openAt(*row.getPayload()))
+    else:
+      self.say("No definition of '%s' found." % word)
+
+  def _describeSymbols(self, symbols: List[Tuple[str, str, str, int]],
+                       text: str) -> List[Row]:
+    """Gives the rows of symbols that match a text, the best first."""
+    badges = {'class': ('C', 'cyan'), 'function': ('f', 'blue'),
+              'method': ('m', 'blue')}
+    index = self.getIndex()
+    scored = []
+    for name, kind, path, line in symbols:
+      score = FuzzyMatch.score(text, name)
+      if score is None:
+        continue
+      scored.append((-score[0], name, Row(
+          name, '%s:%d' % (index.getRelative(path), line), badges[kind],
+          (path, line), places=score[1])))
+    scored.sort(key=lambda item: item[:2])
+    return [row for _, _, row in scored[:200]]
+
+  def _findFiles(self, text: str) -> List[Row]:
+    """Gives the rows of the files of the folder that match a text, the
+    best first; the files opened last when nothing is typed."""
+    index = self.getIndex()
+    if not text:
+      recent = [p for p in self.getSession().getRecentFiles()
+                if os.path.isfile(p)]
+      return [self._describeFile(path, ()) for path in recent]
+    pattern = FuzzyMatch.createFilter(text)
+    scored = []
+    for path in index.getFiles():
+      name = os.path.basename(path)
+      if pattern.search(name):
+        score = FuzzyMatch.score(text, name)
+        if score is not None:
+          scored.append((-score[0], len(path), path, score[1]))
+          continue
+      relative = index.getRelative(path)
+      if pattern.search(relative):
+        score = FuzzyMatch.score(text, relative)
+        if score is not None:
+          scored.append((40 - score[0], len(path), path, ()))
+    scored.sort(key=lambda item: item[:3])
+    return [self._describeFile(path, places)
+            for _, _, path, places in scored[:200]]
+
+  def _describeFile(self, path: str, places: Any) -> Row:
+    """Gives the row of a file: its name and its folder."""
+    index = self.getIndex()
+    folder = os.path.dirname(index.getRelative(path))
+    badge = ('P', 'green') if path.endswith('.py') else ('F', 'muted')
+    return Row(os.path.basename(path), folder or '.', badge, path,
+               places=places)
+
+  def _findActions(self, text: str) -> List[Row]:
+    """Gives the rows of the commands that match a text."""
+    scored = []
+    for name, command in self.__window_commands__.items():
+      score = FuzzyMatch.score(text, name)
+      if score is None:
+        continue
+      keys = command.shortcut().toString()
+      scored.append((-score[0], name, Row(name.rstrip('.'), keys,
+                                          ('A', 'violet'), command,
+                                          places=score[1])))
+    scored.sort(key=lambda item: item[:2])
+    return [row for _, _, row in scored]
+
+  def _rebuildRecent(self) -> None:
+    """Fills the menu of folders opened before."""
+    menu = self.__recent_menu__
+    menu.clear()
+    self.__recent_commands__ = []
+    for folder in self.getSession().getRecentFolders():
+      command = Command(folder, menu)
+      command.setAction(lambda folder=folder: self.openFolder(folder))
+      menu.addAction(command)
+      self.__recent_commands__.append(command)
+
+  def _checkDisk(self) -> None:
+    """Reads again the files changed on the disk and not here; asks
+    about those changed in both places."""
+    for editor in self.__window_tabs__.getEditors():
+      path = editor.getPath()
+      if path is None or not editor.isChangedOnDisk():
+        continue
+      if not os.path.exists(path):
+        if path not in self.__asked_paths__:
+          self.__asked_paths__.add(path)
+          self.say("'%s' is gone from the disk." % os.path.basename(path))
+        continue
+      if not editor.isModified():
+        editor.reloadFile()
+        self.say("Read '%s' again: it changed on the disk." % (
+            os.path.basename(path)))
+        continue
+      if path in self.__asked_paths__:
+        continue
+      self.__asked_paths__.add(path)
+      box = QMessageBox(self)
+      box.setIcon(QMessageBox.Icon.Question)
+      box.setWindowTitle('Changed on Disk')
+      box.setText("'%s' changed on the disk, and here." % (
+          os.path.basename(path)))
+      Role = QMessageBox.ButtonRole
+      box.addButton('Read from Disk', Role.DestructiveRole)
+      keep = box.addButton('Keep Mine', Role.RejectRole)
+      box.setDefaultButton(keep)
+      box.setEscapeButton(keep)
+      box.exec()
+      if box.clickedButton() is not None and box.buttonRole(
+          box.clickedButton()) is Role.DestructiveRole:
+        editor.reloadFile()
+
+  def _saveSession(self) -> None:
+    """Writes what to remember: the files open and where."""
+    session = self.getSession()
+    files = [(editor.getPath(), editor.textCursor().position())
+             for editor in self.__window_tabs__.getEditors()
+             if editor.getPath() is not None]
+    current = self.getCurrent()
+    session.setFiles(files, None if current is None else current.getPath())
+    session.setFontSize(CodeStyle.getFontSize())
+    session.setBreakpoints(self.collectMarks('breakpoints'))
+    session.setBookmarks(self.collectMarks('bookmarks'))
+    try:
+      session.save()
+    except OSError as refusal:
+      self._warn('Session', 'Cute IDE could not write %s: %s' % (
+          session.getPath(), refusal))
+
+  def _refreshChanges(self, editor: CodeEditor) -> None:
+    """Finds the changes of an editor's file since git's last commit."""
+    self.__changes_due__ = None
+    path = editor.getPath()
+    committed = None if path is None else GitChanges.readCommitted(path)
+    if committed is None:
+      editor.setChanges(None)
+      return
+    editor.setChanges(GitChanges(committed,
+                                 editor.toPlainText().split('\n')))
+
+  def _showBranch(self) -> None:
+    """Shows the branch of git of the folder open, if it is in a
+    repository."""
+    if self.__window_index__ is None:
+      return
+    branch = GitChanges.readBranch(self.getFolder())
+    self._setStatus('branch', '' if branch is None else 'git: %s' % branch)
+
+  def _showStop(self, path: Optional[str], line: int) -> None:
+    """Shows the line the program debugged stopped at, in its editor;
+    or, without a path, that it goes on."""
+    known = self.__debug_editor__
+    if known is not None:
+      known.setExecutionLine(None)
+      self.__debug_editor__ = None
+    if path is None or not os.path.isfile(path):
+      return
+    self.openAt(path, line)
+    editor = self.__window_tabs__.findEditor(path)
+    if editor is not None:
+      editor.setExecutionLine(line - 1)
+      self.__debug_editor__ = editor
+
+  def _runSaveActions(self, editor: CodeEditor, path: str) -> List[str]:
+    """Runs the actions on save of the settings on an editor about to be
+    saved at a path; gives what to say of what was done, and of what was
+    not."""
+    settings = self.getSettings()
+    year = time.localtime().tm_year
+    actions = SaveActions(settings, '', year)
+    if not actions.isWanted():
+      return []
+    if settings.get('noticeOnSave'):
+      actions = SaveActions(settings, SaveActions.findAuthor(path), year)
+    python = path.endswith(CodeEditor.PYTHON_SUFFIXES)
+    text, done, refused = actions.apply(editor.toPlainText(), path, python)
+    if text != editor.toPlainText():
+      editor.replaceText(text)
+      editor.applySettings(settings)
+      editor.poll()
+    said = []
+    if done:
+      said.append('First %s.' % ', '.join(done))
+    said.extend(refused)
+    return said
+
+  def _noteActive(self, active: bool) -> None:
+    """Notes whether Cute IDE has the focus; when it loses it to another
+    program, the files changed are saved, if the settings say so."""
+    was = self.__was_active__
+    self.__was_active__ = active
+    if was and not active and self.getSettings().get('autoSaveFocus'):
+      self.autoSave()
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def timerEvent(self, event: QTimerEvent) -> None:
+    """Asks what changed; see the class."""
+    if self.__window_busy__:
+      return
+    self.__window_busy__ = True
+    try:
+      self._tick()
+    finally:
+      self.__window_busy__ = False
+
+  def _tick(self) -> None:
+    """One look at what changed."""
+    now = time.perf_counter()
+    editor = self.getCurrent()
+    tabs = self.__window_tabs__
+    if editor is not None:
+      changed = editor.poll()
+      key = (id(editor), editor.document().revision())
+      seen = self.__seen_key__
+      if changed or (seen is not None and seen[0] == key[0] and (
+          seen != key)):
+        self.__analysis_due__ = now + self.PAUSE
+        self.__changes_due__ = now + self.PAUSE
+        self.__edited_at__ = now
+      self.__seen_key__ = key
+      due = self.__analysis_due__
+      if due is not None and now >= due and key != self.__analyzed_key__:
+        self._analyze(editor)
+      elif due is not None and key == self.__analyzed_key__:
+        self.__analysis_due__ = None
+      if self.__changes_due__ is not None and now >= self.__changes_due__:
+        self._refreshChanges(editor)
+      self._showPlace()
+      line = editor.getCursorPlace()[0]
+      self.__structure_panel__.follow(line)
+      self.__window_crumbs__.setCrumbs(Breadcrumbs.findCrumbs(
+          editor.getTitle(), editor.getParsedAnalysis() or (
+              editor.getAnalysis()), line))
+    else:
+      self.__window_crumbs__.setCrumbs([])
+    tabs.updateTitles()
+    self.__find_bar__.refresh()
+    if self.__window_index__ is not None:
+      index = self.__window_index__
+      if not index.isDone():
+        index.step(0.012)
+      self._setStatus('index', index.describe())
+    settings = self.getSettings()
+    edited = self.__edited_at__
+    if edited is not None and settings.get('autoSaveIdle') and (
+        now - edited >= settings.get('autoSaveSeconds')):
+      self.__edited_at__ = None
+      self.autoSave()
+    self._noteActive(QApplication.applicationState()
+                     is Qt.ApplicationState.ApplicationActive)
+    if now - self.__disk_checked__ > 2.0:
+      self.__disk_checked__ = now
+      self._checkDisk()
+      if editor is not None:
+        self._refreshChanges(editor)
+      self._showBranch()
+
+  def closeEvent(self, event: QCloseEvent) -> None:
+    """Asks to save what is not saved, stops the programs running, and
+    writes the session."""
+    unsaved = [e for e in self.__window_tabs__.getEditors()
+               if e.isModified()]
+    if unsaved:
+      if len(unsaved) == 1:
+        text = "'%s' is not saved." % unsaved[0].getTitle()
+      else:
+        text = '%d files are not saved.' % len(unsaved)
+      answer = SaveQuestion.ask(self, 'Exit', text, 'Save All and Exit',
+                                'Exit Without Saving')
+      if answer == SaveQuestion.CANCEL:
+        event.ignore()
+        return
+      if answer == SaveQuestion.SAVE:
+        for editor in unsaved:
+          if not self.saveEditor(editor):
+            event.ignore()
+            return
+    self.__run_panel__.stop()
+    self.__debug_panel__.stop()
+    self.__console_panel__.stop()
+    if self.__window_index__ is not None:
+      self._saveSession()
+    if self.__timer_id__ is not None:
+      self.killTimer(self.__timer_id__)
+      self.__timer_id__ = None
+    event.accept()
+
+  def dragEnterEvent(self, event: QDragEnterEvent) -> None:
+    """Takes a drag of files."""
+    if event.mimeData().hasUrls():
+      event.acceptProposedAction()
+
+  def dragMoveEvent(self, event: QDragEnterEvent) -> None:
+    """Takes a drag of files over the window."""
+    if event.mimeData().hasUrls():
+      event.acceptProposedAction()
+
+  def dropEvent(self, event: QDropEvent) -> None:
+    """Opens the files dropped, or the folder."""
+    for url in event.mimeData().urls():
+      path = url.toLocalFile()
+      if os.path.isdir(path):
+        self.openFolder(path)
+      elif os.path.isfile(path):
+        self.openFile(path)
+    event.acceptProposedAction()
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def openFolder(self, folder: str, restore: bool = False) -> bool:
+    """Opens a folder, the files open before closed, asking to save
+    them; with 'restore', opens the files of the session again. Tells
+    whether it opened."""
+    folder = os.path.abspath(folder)
+    if not os.path.isdir(folder):
+      self._warn('Open Folder', "'%s' is not a folder." % folder)
+      return False
+    tabs = self.__window_tabs__
+    if self.__window_index__ is not None:
+      for editor in tabs.getEditors():
+        if not tabs.closeEditor(editor):
+          return False
+      self._saveSession()
+    session = self.getSession()
+    GitChanges.forget()
+    self.__window_index__ = ProjectIndex(folder)
+    self.__project_tree__.setRoot(folder)
+    self.setWindowTitle('%s - Cute IDE' % os.path.basename(folder))
+    if restore:
+      for path, position in session.getFiles():
+        if not os.path.isfile(path):
+          continue
+        editor = self.openFile(path)
+        if editor is not None:
+          self._goToPlace((path, position))
+      current = session.getCurrent()
+      if current is not None and tabs.findEditor(current) is not None:
+        tabs.setCurrent(tabs.findEditor(current))
+    session.setFolder(folder)
+    self._rebuildRecent()
+    self._saveSession()
+    self._showBranch()
+    return True
+
+  def restoreSession(self, folder: Optional[str] = None) -> None:
+    """Opens a folder, or the folder of the session, or the folder
+    Python runs in, with its files open when it is the folder of the
+    session."""
+    session = self.getSession()
+    chosen = folder or session.getFolder() or os.getcwd()
+    if not os.path.isdir(chosen):
+      chosen = os.getcwd()
+    same = session.getFolder() is not None and os.path.abspath(
+        chosen) == os.path.abspath(session.getFolder())
+    self.openFolder(chosen, same)
+
+  def openFile(self, path: str) -> Optional[CodeEditor]:
+    """Shows a file in an editor, opening it if it is not; gives the
+    editor, or None when it cannot be read."""
+    try:
+      editor = self.__window_tabs__.openFile(path)
+    except (OSError, UnicodeDecodeError) as refusal:
+      self._warn('Open File', "Cute IDE cannot open '%s': %s" % (
+          path, refusal))
+      return None
+    self.getSession().noteFile(editor.getPath())
+    self.__project_tree__.selectPath(editor.getPath())
+    return editor
+
+  def openAt(self, path: str, line: int, column: int = 0,
+             length: int = 0) -> None:
+    """Opens a file at a line and column, a length selected after it."""
+    if not os.path.isabs(path):
+      path = os.path.join(self.getFolder(), path)
+    self._notePlace()
+    editor = self.openFile(path)
+    if editor is not None:
+      editor.goTo(line, column, length)
+      editor.setFocus()
+
+  def newFile(self) -> None:
+    """Opens an editor of a new file."""
+    self.__window_tabs__.newFile()
+
+  def openFileDialog(self) -> None:
+    """Asks for a file and opens it."""
+    path = QFileDialog.getOpenFileName(self, 'Open File', self.getFolder())
+    if path:
+      self.openFile(path)
+
+  def openFolderDialog(self) -> None:
+    """Asks for a folder and opens it."""
+    folder = QFileDialog.getExistingDirectory(self, 'Open Folder',
+                                              self.getFolder())
+    if folder:
+      self.openFolder(folder)
+
+  def saveEditor(self, editor: CodeEditor, actions: bool = True,
+                 auto: bool = False) -> bool:
+    """
+    Saves an editor, asking for a path when it has none; tells whether
+    it is saved.
+
+    The actions on save run first, unless told not to, and only then is
+    it asked whether there is anything to save: a file with no changes
+    that the actions change, as one that needs a reformat, is written,
+    and one they leave as it is, is not. An auto-save runs no actions,
+    leaves a file with no path, and tells of a failure in the status bar.
+    """
+    if editor.getPath() is None:
+      if auto:
+        return False
+      return self.saveEditorAs(editor, actions)
+    said = []
+    if actions and not auto:
+      said = self._runSaveActions(editor, editor.getPath())
+    if not editor.isModified():
+      if not auto:
+        self.say(' '.join(["'%s' has no changes to save." % (
+            editor.getTitle())] + said))
+      return True
+    try:
+      editor.saveFile()
+    except OSError as refusal:
+      if auto:
+        self.say('Auto-save could not save %s: %s' % (editor.getPath(),
+                                                       refusal))
+        return False
+      self._warn('Save', 'Cute IDE cannot save %s: %s' % (editor.getPath(),
+                                                          refusal))
+      return False
+    if editor.getPath().endswith('.py'):
+      self.getIndex().noteFile(editor.getPath())
+    self._refreshChanges(editor)
+    self.__window_tabs__.updateTitles()
+    if not auto:
+      self.say(' '.join(["Saved '%s'." % editor.getTitle()] + said))
+    return True
+
+  def saveEditorAs(self, editor: CodeEditor, actions: bool = True) -> bool:
+    """Asks for a path and saves an editor there, first running the
+    actions on save, unless told not to; tells whether it saved."""
+    start = editor.getPath() or os.path.join(self.getFolder(),
+                                             editor.getTitle() + '.py')
+    path = QFileDialog.getSaveFileName(self, 'Save As', start)
+    if not path:
+      return False
+    said = self._runSaveActions(editor, path) if actions else []
+    try:
+      editor.saveFile(path)
+    except OSError as refusal:
+      self._warn('Save As', 'Cute IDE cannot save %s: %s' % (path, refusal))
+      return False
+    self.__window_tabs__.renameKey(editor)
+    self.getIndex().noteCreated(editor.getPath())
+    self.getSession().noteFile(editor.getPath())
+    self.say(' '.join(["Saved '%s'." % editor.getTitle()] + said))
+    return True
+
+  def save(self) -> None:
+    """Saves the editor shown, its actions on save first, even when it
+    has no changes; see 'saveEditor'."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self.saveEditor(editor)
+
+  def saveAs(self) -> None:
+    """Saves the editor shown somewhere else."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self.saveEditorAs(editor)
+
+  def saveAll(self) -> None:
+    """Saves every editor, each its actions on save first, even one with
+    no changes, which is written only if they changed it; see
+    'saveEditor'. A file not saved yet with nothing in it is left."""
+    written = unchanged = 0
+    for editor in self.__window_tabs__.getEditors():
+      path = editor.getPath()
+      if path is None and not editor.isModified():
+        continue
+      stamp = None if path is None else CodeEditor.readStamp(path)
+      if not self.saveEditor(editor):
+        return
+      if stamp is None or CodeEditor.readStamp(editor.getPath()) != stamp:
+        written += 1
+      else:
+        unchanged += 1
+    self.say('Saved all: %d written, %d with no changes.' % (written,
+                                                             unchanged))
+
+  def closeCurrent(self) -> None:
+    """Closes the editor shown, asking first if it is not saved."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self.__window_tabs__.closeEditor(editor)
+
+  def openFind(self, replace: bool) -> None:
+    """Opens the find bar, with the replacement or without."""
+    if self.getCurrent() is not None:
+      self.__find_bar__.openBar(replace)
+
+  def findInFiles(self) -> None:
+    """Shows Find in Files, with the text selected to find."""
+    finder = self.__find_panel__
+    editor = self.getCurrent()
+    self._showPanel('Find')
+    if editor is not None:
+      chosen = editor.getSelectedText()
+      if chosen and '\n' not in chosen:
+        finder.setQuery(chosen)
+        finder.start()
+    finder.focusQuery()
+
+  def findTodos(self) -> None:
+    """Finds the TODO and FIXME notes of every file."""
+    finder = self.__find_panel__
+    finder.setQuery(r'\b(TODO|FIXME)\b', True)
+    self._showPanel('Find')
+    finder.start()
+
+  def renameName(self) -> None:
+    """Asks for a new name of the name at the cursor, and gives it to
+    every place of the name in the file."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    found = editor.getWordAt(editor.textCursor().position())
+    if found is None:
+      self.say('No name at the cursor to rename.')
+      return
+    old = found[2]
+    new, ok = QInputDialog.getText(self, 'Rename', "New name of '%s':" % old,
+                                   text=old)
+    new = new.strip()
+    if not ok or new == old:
+      return
+    if not new.isidentifier() or keyword.iskeyword(new):
+      self._warn('Rename', "'%s' is not a name in Python." % new)
+      return
+    try:
+      count = editor.renameName(old, new)
+    except (tokenize.TokenError, SyntaxError) as refusal:
+      self._warn('Rename', 'The file is not whole Python yet: %s' % refusal)
+      return
+    editor.poll()
+    self.say("Renamed '%s' to '%s' in %d places." % (old, new, count))
+
+  def removeUnusedImports(self) -> None:
+    """Takes the imports never used out of the file shown."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    text = editor.toPlainText()
+    analysis = CodeAnalysis.analyze(text, editor.getPath() or 'x.py')
+    if not analysis.isParsed():
+      self.say('Python does not take the file as it is.')
+      return
+    edits = ImportCleaner.createEdits(text, analysis)
+    if not edits:
+      self.say('No imports to remove.')
+      return
+    editor.applyLineEdits(edits)
+    editor.poll()
+    self.say('Removed the unused imports of %d lines.' % len(edits))
+
+  def stepProblem(self, step: int) -> None:
+    """Goes to the next problem after the cursor, or before it."""
+    editor = self.getCurrent()
+    analysis = None if editor is None else editor.getAnalysis()
+    if analysis is None or not analysis.getProblems():
+      self.say('No problems.')
+      return
+    problems = analysis.getProblems()
+    line, column = editor.getCursorPlace()
+    here = (line, column - 1)
+    places = [(p.getLine(), p.getColumn()) for p in problems]
+    if step > 0:
+      chosen = next((i for i, place in enumerate(places) if place > here), 0)
+    else:
+      chosen = next((i for i in range(len(places) - 1, -1, -1)
+                     if places[i] < here), len(places) - 1)
+    problem = problems[chosen]
+    editor.goTo(problem.getLine(), problem.getColumn(), problem.getLength())
+    self.say(problem.getMessage())
+
+  def goToFile(self) -> None:
+    """Shows the picker of the files of the folder."""
+    self.__window_picker__.showPicker(
+        'Go to File', self._findFiles,
+        lambda row: self.openFile(row.getPayload()))
+
+  def goToSymbol(self) -> None:
+    """Shows the picker of the classes and functions of the folder."""
+    symbols = self.getIndex().getSymbols()
+    self.__window_picker__.showPicker(
+        'Go to Symbol', lambda text: self._describeSymbols(symbols, text),
+        lambda row: self.openAt(*row.getPayload()))
+
+  def findAction(self) -> None:
+    """Shows the picker of the commands of the menus."""
+    self.__window_picker__.showPicker(
+        'Find Action', self._findActions,
+        lambda row: row.getPayload().run())
+
+  def showRecentFiles(self) -> None:
+    """Shows the picker of the files opened last."""
+    def provide(text: str) -> List[Row]:
+      found = []
+      for path in self.getSession().getRecentFiles():
+        score = FuzzyMatch.score(text, os.path.basename(path))
+        if score is not None and os.path.isfile(path):
+          found.append(self._describeFile(path, score[1]))
+      return found
+    self.__window_picker__.showPicker(
+        'Recent Files', provide, lambda row: self.openFile(row.getPayload()))
+
+  def goToLine(self) -> None:
+    """Asks for a line and goes to it."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    count = editor.document().blockCount()
+    line, ok = QInputDialog.getInt(self, 'Go to Line',
+                                   'Line, 1 to %d:' % count,
+                                   editor.getCursorPlace()[0], 1, count)
+    if ok:
+      self._goInCurrent(line, 0)
+
+  def goToDefinition(self) -> None:
+    """Goes to where the name at the cursor is defined."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self._goToDefinitionAt(editor, editor.textCursor().position())
+
+  def goBack(self) -> None:
+    """Goes back to where the cursor was before the last jump."""
+    editor = self.getCurrent()
+    key = '' if editor is None else editor.getKey()
+    position = 0 if editor is None else editor.textCursor().position()
+    place = self.__window_history__.back(key, position)
+    if place is not None:
+      self._goToPlace(place)
+
+  def goForward(self) -> None:
+    """Goes forward again, after going back."""
+    editor = self.getCurrent()
+    key = '' if editor is None else editor.getKey()
+    position = 0 if editor is None else editor.textCursor().position()
+    place = self.__window_history__.forward(key, position)
+    if place is not None:
+      self._goToPlace(place)
+
+  def selectInProject(self) -> None:
+    """Shows the file of the editor shown in the tree of files."""
+    editor = self.getCurrent()
+    self._showPanel('Project')
+    if editor is not None and editor.getPath() is not None:
+      self.__project_tree__.selectPath(editor.getPath())
+    self.__project_tree__.setFocus()
+
+  def runFile(self) -> None:
+    """Saves the file shown and runs it with the Python of Cute IDE;
+    see '_planRun'."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if (editor.isModified() or editor.getPath() is None) and (
+        not self.saveEditor(editor, False)):
+      return
+    self._runPath(editor.getPath())
+
+  def _runPath(self, path: str) -> None:
+    """Runs a file of Python in the panel Run."""
+    arguments, folder, roots, title = self._planRun(path)
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(sys.executable, arguments, folder,
+                             self._createEnvironment(roots), title)
+    except OSError as refusal:
+      self._warn('Run', str(refusal))
+      return
+    self.__last_run__ = path
+
+  def runAgain(self) -> None:
+    """Runs the file run last again, saved first."""
+    path = self.__last_run__
+    if path is None:
+      self.runFile()
+      return
+    editor = self.__window_tabs__.findEditor(path)
+    if editor is not None and editor.isModified():
+      if not self.saveEditor(editor, False):
+        return
+    self._runPath(path)
+
+  def stopRun(self) -> None:
+    """Stops the program run, and the program debugged."""
+    self.__run_panel__.stop()
+    self.__debug_panel__.stop()
+
+  def restartConsole(self) -> None:
+    """Starts Python's prompt in the console, again if it runs."""
+    folder = self.getFolder()
+    roots = [folder, os.path.join(folder, 'src')]
+    self._showPanel('Console')
+    try:
+      self.__console_panel__.run(sys.executable, ['-i', '-q', '-u'],
+                                 folder, self._createEnvironment(roots),
+                                 'Python console')
+    except OSError as refusal:
+      self._warn('Console', str(refusal))
+      return
+    self.__console_started__ = True
+
+  def runSelection(self) -> None:
+    """Sends the lines selected, or the line of the cursor, to the
+    console, starting it if needed."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    code = editor.getSelectedText() or editor.textCursor().block().text()
+    if not self.__console_panel__.isRunning():
+      self.restartConsole()
+    self._showPanel('Console')
+    self.__console_panel__.sendCode(textwrap.dedent(code))
+
+  def togglePanel(self, name: str) -> None:
+    """Shows a panel and gives it the keys, or hides it when it has
+    them."""
+    dock = self.getDock(name)
+    focus = QApplication.focusWidget()
+    widget = dock.widget()
+    if dock.isVisible() and focus is not None and (
+        widget is focus or widget.isAncestorOf(focus)):
+      dock.hide()
+      editor = self.getCurrent()
+      if editor is not None:
+        editor.setFocus()
+      return
+    self._showPanel(name)
+    if name == 'Console' and not self.__console_started__:
+      self.restartConsole()
+    if name in ('Run', 'Debug', 'Console'):
+      widget.getInput().setFocus()
+    elif name == 'Find':
+      widget.focusQuery()
+    else:
+      widget.setFocus()
+
+  def zoom(self, step: int) -> None:
+    """Makes the font of code a point bigger, or smaller, or as it was
+    at first, by 0."""
+    size = CodeStyle.getFontSize() + step if step else Session.FONT_SIZE
+    CodeStyle.setFontSize(size)
+    for editor in self.__window_tabs__.getEditors():
+      editor.applyStyle()
+    for panel in (self.__run_panel__, self.__console_panel__):
+      panel.getOutput().applyStyle()
+      panel.getInput().setFont(CodeStyle.getFont())
+    self.__debug_panel__.applyStyle()
+    self.getSession().setFontSize(CodeStyle.getFontSize())
+    self.say('Font of code: %.1f points' % CodeStyle.getFontSize())
+
+  def showAbout(self) -> None:
+    """Tells what Cute IDE is."""
+    QMessageBox.about(self, 'About Cute IDE', (
+        '<b>Cute IDE</b><p>An editor of Python with the tools of an IDE, '
+        'written in Python on cutienator, an example of it.</p>'
+        '<p>Find Action, Ctrl+Shift+A, lists every command and its '
+        'keys.</p>'))
+
+  def debugFile(self) -> None:
+    """Saves the file shown and runs it under the debugger, as 'runFile'
+    runs it; it stops at the breakpoints of every file."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if (editor.isModified() or editor.getPath() is None) and (
+        not self.saveEditor(editor, False)):
+      return
+    self._debugPath(editor.getPath())
+
+  def _debugPath(self, path: str) -> None:
+    """Runs a file of Python in the panel Debug."""
+    arguments, folder, roots, title = self._planRun(path)
+    if arguments[:1] == ['-u']:
+      arguments = arguments[1:]
+    self._showPanel('Debug')
+    try:
+      self.__debug_panel__.debug(sys.executable, arguments, folder,
+                                 self._createEnvironment(roots),
+                                 self.collectMarks('breakpoints'), title)
+    except OSError as refusal:
+      self._warn('Debug', str(refusal))
+      return
+    self.__last_debug__ = path
+
+  def debugAgain(self) -> None:
+    """Debugs the file debugged last again, saved first."""
+    path = self.__last_debug__
+    if path is None:
+      self.debugFile()
+      return
+    editor = self.__window_tabs__.findEditor(path)
+    if editor is not None and editor.isModified():
+      if not self.saveEditor(editor, False):
+        return
+    self._debugPath(path)
+
+  def toggleBreakpoint(self) -> None:
+    """Sets a breakpoint at the line of the cursor, or takes it away."""
+    editor = self.getCurrent()
+    if editor is not None:
+      line = editor.textCursor().blockNumber()
+      now = editor.toggleBreakpoint(line)
+      self.say('Breakpoint %s at line %d.' % ('set' if now else 'taken away',
+                                               line + 1))
+
+  def clearBreakpoints(self) -> None:
+    """Takes every breakpoint away, of the files open and closed."""
+    debug = self.__debug_panel__
+    for path in self.__kept_marks__['breakpoints']:
+      debug.sendBreaks(path, [])
+    self.__kept_marks__['breakpoints'] = {}
+    for editor in self.__window_tabs__.getEditors():
+      if editor.getBreakpointLines():
+        editor.setBreakpointLines([])
+    self.say('Every breakpoint is taken away.')
+
+  def toggleBookmark(self) -> None:
+    """Sets a bookmark at the line of the cursor, or takes it away."""
+    editor = self.getCurrent()
+    if editor is not None:
+      line = editor.textCursor().blockNumber()
+      now = editor.toggleBookmark(line)
+      self.say('Bookmark %s at line %d.' % ('set' if now else 'taken away',
+                                             line + 1))
+
+  def _findBookmarks(self, text: str) -> List[Row]:
+    """Gives the rows of the bookmarks that match a text, by the text of
+    their lines or the names of their files."""
+    rows = []
+    index = self.getIndex()
+    for path, lines in sorted(self.collectMarks('bookmarks').items()):
+      editor = self.__window_tabs__.findEditor(path)
+      try:
+        if editor is not None:
+          texts = editor.toPlainText().split('\n')
+        else:
+          with open(path, 'rb') as file:
+            texts = file.read().decode('utf-8', 'replace').split('\n')
+      except OSError:
+        continue
+      for line in lines:
+        shown = texts[line - 1].strip() if line <= len(texts) else ''
+        place = '%s:%d' % (index.getRelative(path), line)
+        score = FuzzyMatch.score(text, shown) or FuzzyMatch.score(text,
+                                                                  place)
+        if text and score is None:
+          continue
+        rows.append(Row(shown or '(empty line)', place, ('B', 'cyan'),
+                        (path, line)))
+    return rows
+
+  def showBookmarks(self) -> None:
+    """Shows the picker of the bookmarks of every file."""
+    if not self.collectMarks('bookmarks'):
+      self.say('No bookmarks: F11 sets one at the line of the cursor.')
+      return
+    self.__window_picker__.showPicker(
+        'Bookmarks', self._findBookmarks,
+        lambda row: self.openAt(*row.getPayload()))
+
+  def findUsages(self) -> None:
+    """Finds every place of the name at the cursor in the files of
+    Python of the folder."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    found = editor.getWordAt(editor.textCursor().position())
+    if found is None:
+      self.say('No name at the cursor.')
+      return
+    self._showPanel('Find')
+    self.__find_panel__.findUsages(found[2])
+
+  def _findDocumentation(self, editor: CodeEditor, word: str
+                         ) -> Optional[Tuple[Any, str]]:
+    """Gives what defines a name at the cursor of an editor, and where:
+    in the module it is imported from, in the file, among the names of
+    Python, or anywhere in the folder."""
+    analysis = editor.getParsedAnalysis() or editor.getAnalysis()
+    here = editor.getPath()
+    index = self.getIndex()
+    if analysis is not None and word in analysis.getImports():
+      module, name, level = analysis.getImports()[word]
+      target = self._findModuleFile(module, level, here)
+      if name is not None and target is None:
+        target = self._findModuleFile('%s.%s' % (module, name), level, here)
+        name = None
+      if target is not None:
+        found = DocFinder.findInFile(target, name)
+        if found is not None:
+          return found, index.getRelative(target)
+      return None
+    if analysis is not None and analysis.getDefinitions(word):
+      line = analysis.getDefinitions(word)[0][0]
+      found = DocFinder.findInText(editor.toPlainText(), word, line)
+      if found is not None:
+        return found, '%s:%d' % (editor.getTitle(), line)
+    found = DocFinder.findBuiltin(word)
+    if found is not None:
+      return found, 'built in'
+    for symbol in index.findSymbols(word):
+      found = DocFinder.findInFile(symbol[2], word)
+      if found is not None:
+        return found, '%s:%d' % (index.getRelative(symbol[2]), symbol[3])
+    return None
+
+  def quickDocumentation(self) -> None:
+    """Shows, in a tip at the cursor, how the name at it is defined and
+    its docstring."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    found = editor.getWordAt(editor.textCursor().position())
+    if found is None:
+      self.say('No name at the cursor.')
+      return
+    documented = self._findDocumentation(editor, found[2])
+    if documented is None:
+      self.say("No definition of '%s' found." % found[2])
+      return
+    rect = editor.cursorRect()
+    point = editor.viewport().mapToGlobal(rect.bottomLeft())
+    QToolTip.showText(point, DocFinder.describeHtml(*documented), editor)
+
+  def revertChange(self) -> None:
+    """Puts the change at the cursor back as git's last commit has it."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if not editor.revertChange():
+      self.say('No change at the cursor.')
+      return
+    editor.poll()
+    self._refreshChanges(editor)
+    self.say('Put the change back as the last commit has it.')
+
+  def stepChange(self, step: int) -> None:
+    """Goes to the next change since git's last commit, or the one
+    before."""
+    editor = self.getCurrent()
+    if editor is not None and not editor.stepChange(step):
+      self.say('No changes since the last commit.')
+
+  def autoSave(self) -> int:
+    """Saves the files changed that have a path, without the actions on
+    save, as Cute IDE does by itself; tells how many it saved."""
+    saved = 0
+    for editor in self.__window_tabs__.getEditors():
+      if editor.isModified() and editor.getPath() is not None:
+        if self.saveEditor(editor, False, True):
+          saved += 1
+    if saved:
+      self.say('Auto-saved %d file%s.' % (saved, '' if saved == 1 else 's'))
+    return saved
+
+  def openSettings(self) -> None:
+    """Shows the settings, and keeps what is set when OK closes them."""
+    dialog = SettingsDialog(self.getSettings(), self)
+    dialog.exec()
+    if dialog.isAccepted():
+      self.setSettings(dialog.createSettings())
+      self.say('Settings kept.')
+    dialog.deleteLater()
+
+  def reformatCode(self) -> None:
+    """Reformats the file shown to the style of the settings, as one step
+    to undo."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    try:
+      text = CodeFormatter(self.getSettings()).reformat(editor.toPlainText())
+    except (ValueError, RuntimeError) as refusal:
+      self.say(str(refusal))
+      return
+    if text == editor.toPlainText():
+      self.say('The file is in the style already.')
+      return
+    editor.replaceText(text)
+    editor.applySettings(self.getSettings())
+    editor.poll()
+    self.say('Reformatted to the style.')
+
+  def updateNotice(self) -> None:
+    """Puts the notice of copyright and license of the settings in the
+    file shown, or brings its year up to date."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    settings = self.getSettings()
+    path = editor.getPath() or os.path.join(self.getFolder(),
+                                            editor.getTitle() + '.py')
+    notice = CopyrightNotice(settings.get('noticeText'),
+                             SaveActions.findAuthor(path),
+                             time.localtime().tm_year,
+                             settings.get('noticeAtTop'))
+    text = notice.apply(editor.toPlainText(), os.path.basename(path))
+    if text == editor.toPlainText():
+      self.say('The notice is up to date.')
+      return
+    editor.replaceText(text)
+    editor.poll()
+    self.say('Put in the notice.')

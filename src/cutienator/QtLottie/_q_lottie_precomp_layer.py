@@ -24,12 +24,14 @@ from . import QLottieBase, QLottieLayer
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QLottieRenderer
   from ..QtCore import QJsonObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLottieRenderer = WAIT['QLottieRenderer']
 
 
 class QLottiePrecompLayer(QLottieLayer):
@@ -48,14 +50,13 @@ class QLottiePrecompLayer(QLottieLayer):
   -----------
 
   Every function of Qt's QLottiePrecompLayer that has a ritual and that
-  Python can call so far, 4 names in all: 'clone', 'updateProperties',
-  'parse', 'refId'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 5 names in all: 'clone', 'updateProperties',
+  'render', 'parse', 'refId'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLottiePrecompLayer::render(QLottieRenderer &renderer) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QLottieProperty<qreal> QLottiePrecompLayer::timeRemapProperty()
     const': gives a type Python has no way to take yet.
   - Qt's 'QLottiePrecompLayer::~QLottiePrecompLayer()': the destructor:
@@ -236,6 +237,27 @@ class QLottiePrecompLayer(QLottieLayer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QLottiePrecompLayer16updatePropertiesEi'
     self.uglySide.call(ritual, frame)
+
+  @overload(QLottieRenderer)
+  def render(self, renderer: QLottieRenderer) -> None:
+    """
+    Calls Qt's 'void QLottiePrecompLayer::render(QLottieRenderer &renderer)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottieprecomplayer.html#render
+
+    Parameters
+    ----------
+
+    renderer : QLottieRenderer
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QLottiePrecompLayer::render(QLottieRenderer &renderer) const
+    self.uglySide.call(
+        'ritual_ZNK19QLottiePrecompLayer6renderER15QLottieRenderer',
+        self._addressOf(renderer),
+    )
 
   @overload(QJsonObject)
   def parse(self, definition: QJsonObject) -> int:

@@ -953,7 +953,7 @@ class QMediaPlayer(QObject):
     )
 
   @overload(bool)
-  def setPitchCompensation(self, a0: bool) -> None:
+  def setPitchCompensation(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QMediaPlayer::setPitchCompensation(bool a0) const'.
 
@@ -963,12 +963,12 @@ class QMediaPlayer(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QMediaPlayer::setPitchCompensation(bool a0) const
     self.uglySide.call(
-        'ritual_ZNK12QMediaPlayer20setPitchCompensationEb', a0,
+        'ritual_ZNK12QMediaPlayer20setPitchCompensationEb', enabled,
     )
 
   @overload(QPlaybackOptions)
@@ -1394,7 +1394,7 @@ class QMediaPlayer(QObject):
     )
 
   @overload(bool)
-  def pitchCompensationChanged(self, a0: bool) -> None:
+  def pitchCompensationChanged(self, enabled: bool) -> None:
     """
     Calls Qt's 'void QMediaPlayer::pitchCompensationChanged(bool a0)'.
 
@@ -1404,12 +1404,12 @@ class QMediaPlayer(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    enabled : bool
       Passed on as it is.
     """
     #  void QMediaPlayer::pitchCompensationChanged(bool a0)
     self.uglySide.call(
-        'ritual_ZN12QMediaPlayer24pitchCompensationChangedEb', a0,
+        'ritual_ZN12QMediaPlayer24pitchCompensationChangedEb', enabled,
     )
 
   def playbackOptionsChanged(self) -> None:

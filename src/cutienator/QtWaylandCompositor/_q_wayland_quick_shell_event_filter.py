@@ -156,6 +156,13 @@ class QWaylandQuickShellEventFilter(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickShellEventFilter'
 
+  #  What C++ makes a QWaylandQuickShellEventFilter of, unasked, where a
+  #  QWaylandQuickShellEventFilter is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QWaylandQuickShellEventFilter is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -295,7 +302,11 @@ class QWaylandQuickShellEventFilter(QObject):
   @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
   @overload(NoneType, NoneType)
-  def eventFilter(self, a0: Optional[QObject], a1: Optional[QEvent]) -> bool:
+  def eventFilter(
+      self,
+      receiver: Optional[QObject],
+      e: Optional[QEvent],
+  ) -> bool:
     """
     Calls Qt's 'bool QWaylandQuickShellEventFilter::eventFilter(QObject *a0,
     QEvent *a1)'.
@@ -306,11 +317,11 @@ class QWaylandQuickShellEventFilter(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    receiver : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QEvent]
+    e : Optional[QEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -324,7 +335,7 @@ class QWaylandQuickShellEventFilter(QObject):
           'ritual_own_ZN29QWaylandQuickShellEventFilter11eventFilterEP7QObj'
           'ectP6QEvent')
     return self.uglySide.call(
-        ritual, self._addressOf(a0, 'QObject'), self._addressOf(a1),
+        ritual, self._addressOf(receiver, 'QObject'), self._addressOf(e),
     )
 
   @staticmethod

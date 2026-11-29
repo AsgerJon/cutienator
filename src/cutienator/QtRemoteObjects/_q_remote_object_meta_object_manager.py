@@ -197,7 +197,7 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
 
   @overload(QMetaObject)
   @overload(NoneType)
-  def addFromMetaObject(self, a0: Optional[QMetaObject]) -> None:
+  def addFromMetaObject(self, metaObject: Optional[QMetaObject]) -> None:
     """
     Calls Qt's 'void QRemoteObjectMetaObjectManager::addFromMetaObject(const
     QMetaObject *a0)'.
@@ -208,7 +208,7 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QMetaObject]
+    metaObject : Optional[QMetaObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -217,7 +217,7 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN30QRemoteObjectMetaObjectManager17addFromMetaObjectEPK11Q'
         'MetaObject',
-        self._addressOf(a0, 'QMetaObject'),
+        self._addressOf(metaObject, 'QMetaObject'),
     )
 
   @staticmethod

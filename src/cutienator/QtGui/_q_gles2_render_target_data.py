@@ -83,6 +83,12 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGles2RenderTargetData'
 
+  #  What C++ makes a QGles2RenderTargetData of, unasked, where a
+  #  QGles2RenderTargetData is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGles2RenderTargetData is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  Qt's '~QGles2RenderTargetData()'. Naming it makes this a value class:
   #  Python owns every C++ QGles2RenderTargetData behind a cute one, and
   #  removes it by this ritual.

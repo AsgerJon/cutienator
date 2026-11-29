@@ -49,19 +49,18 @@ class QCanvasBrushPrivate(QSharedData):
   -----------
 
   Every function of Qt's QCanvasBrushPrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'clone', 'createPaint', 'get',
-  'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  Python can call so far, 5 names in all: 'clone', 'createPaint', 'equals',
+  'get', 'create'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasBrushPrivate::~QCanvasBrushPrivate()': the destructor:
     Python never removes a C++ QCanvasBrushPrivate.
-  - Qt's 'bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QCanvasBrushPrivate *QCanvasBrushPrivate::get(QCanvasBrush
-    &brush)': takes a type Python has no way to hand over yet.
+    &brush)': takes in Python what 'QCanvasBrushPrivate
+    *QCanvasBrushPrivate::get(const QCanvasBrush &brush)' takes.
 
   What has no ritual
   ------------------
@@ -82,8 +81,8 @@ class QCanvasBrushPrivate(QSharedData):
     is as in C++.
   - Python never removes the C++ QCanvasBrushPrivate.
   - Each name of Qt's QCanvasBrushPrivate that has no cute function yet,
-    '__init__', 'equals', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +237,28 @@ class QCanvasBrushPrivate(QSharedData):
     from . import QCPaint
     return QCPaint._cuteOwning(address)
 
+  @overload(THIS)
+  def equals(self, other: QCanvasBrushPrivate) -> bool:
+    """
+    Calls Qt's 'bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate
+    &other) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasbrushprivate.html#equals
+
+    Parameters
+    ----------
+
+    other : QCanvasBrushPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK19QCanvasBrushPrivate6equalsERKS_',
+        self._addressOf(other),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,14 +324,3 @@ class QCanvasBrushPrivate(QSharedData):
     #  QCanvasBrushPrivate *QCanvasBrushPrivate::clone()
     address = self.uglySide.call('ritual_ZN19QCanvasBrushPrivate5cloneEv')
     return QCanvasBrushPrivate._cuteAt(address)
-
-  @staticmethod
-  def equals(*__, **_) -> Never:
-    """
-    Qt's 'bool QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasBrushPrivate.equals' has no cute function yet. Qt's 'bool "
-        "QCanvasBrushPrivate::equals(const QCanvasBrushPrivate &other) "
-        "const': takes a type Python has no way to hand over yet.")

@@ -21,9 +21,10 @@ from ..occult import Rituals
 from . import QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
+  from ..QtGui import QBrush, QFont, QPen
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -48,20 +49,15 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QChartPrivate that has a ritual and that Python can
-  call so far, 6 names in all: 'init', 'zoomIn', 'zoomOut', 'zoomReset',
-  'isZoomed', 'scroll'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'defaultPen', 'defaultBrush', 'defaultFont',
+  'init', 'zoomIn', 'zoomOut', 'zoomReset', 'isZoomed', 'scroll'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QChartPrivate::~QChartPrivate()': the destructor: Python removes
     its C++ QChartPrivate by it, and has no other use for it.
-  - Qt's 'QPen &QChartPrivate::defaultPen()': gives a type Python has no way
-    to take yet.
-  - Qt's 'QBrush &QChartPrivate::defaultBrush()': gives a type Python has no
-    way to take yet.
-  - Qt's 'QFont &QChartPrivate::defaultFont()': gives a type Python has no
-    way to take yet.
 
   What to expect
   --------------
@@ -75,14 +71,68 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QChartPrivate back gives a copy the ritual made for
     Python, in a new cute QChartPrivate.
-  - Each name of Qt's QChartPrivate that has no cute function yet,
-    'defaultBrush', 'defaultFont', 'defaultPen', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def defaultPen() -> Optional[QPen]:
+    """
+    Calls Qt's 'QPen &QChartPrivate::defaultPen()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchartprivate.html#defaultPen
+
+    Returns
+    -------
+
+    Optional[QPen]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QPen &QChartPrivate::defaultPen()
+    address = Rituals.call('ritual_ZN13QChartPrivate10defaultPenEv')
+    from ..QtGui import QPen
+    return QPen._cuteAt(address)
+
+  @staticmethod
+  def defaultBrush() -> Optional[QBrush]:
+    """
+    Calls Qt's 'QBrush &QChartPrivate::defaultBrush()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchartprivate.html#defaultBrush
+
+    Returns
+    -------
+
+    Optional[QBrush]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QBrush &QChartPrivate::defaultBrush()
+    address = Rituals.call('ritual_ZN13QChartPrivate12defaultBrushEv')
+    from ..QtGui import QBrush
+    return QBrush._cuteAt(address)
+
+  @staticmethod
+  def defaultFont() -> Optional[QFont]:
+    """
+    Calls Qt's 'QFont &QChartPrivate::defaultFont()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchartprivate.html#defaultFont
+
+    Returns
+    -------
+
+    Optional[QFont]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QFont &QChartPrivate::defaultFont()
+    address = Rituals.call('ritual_ZN13QChartPrivate11defaultFontEv')
+    from ..QtGui import QFont
+    return QFont._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,36 +316,3 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QChartPrivate::scroll(qreal dx, qreal dy)
     self.uglySide.call('ritual_ZN13QChartPrivate6scrollEdd', dx, dy)
-
-  @staticmethod
-  def defaultBrush(*__, **_) -> Never:
-    """
-    Qt's 'QBrush &QChartPrivate::defaultBrush()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QChartPrivate.defaultBrush' has no cute function yet. Qt's "
-        "'QBrush &QChartPrivate::defaultBrush()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def defaultFont(*__, **_) -> Never:
-    """
-    Qt's 'QFont &QChartPrivate::defaultFont()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QChartPrivate.defaultFont' has no cute function yet. Qt's 'QFont "
-        "&QChartPrivate::defaultFont()': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def defaultPen(*__, **_) -> Never:
-    """
-    Qt's 'QPen &QChartPrivate::defaultPen()': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QChartPrivate.defaultPen' has no cute function yet. Qt's 'QPen "
-        "&QChartPrivate::defaultPen()': gives a type Python has no way to "
-        "take yet.")

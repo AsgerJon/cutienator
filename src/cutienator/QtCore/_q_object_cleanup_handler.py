@@ -287,7 +287,7 @@ class QObjectCleanupHandler(QObject):
 
   @overload(QObject)
   @overload(NoneType)
-  def objectDestroyed(self, a0: Optional[QObject]) -> None:
+  def objectDestroyed(self, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QObjectCleanupHandler::objectDestroyed(QObject *a0)'.
 
@@ -297,12 +297,12 @@ class QObjectCleanupHandler(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QObjectCleanupHandler::objectDestroyed(QObject *a0)
     self.uglySide.call(
         'ritual_ZN21QObjectCleanupHandler15objectDestroyedEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(object, 'QObject'),
     )

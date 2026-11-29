@@ -182,7 +182,7 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
     return QSqlQueryModel._cuteAt(address)
 
   @overload(int)
-  def prefetch(self, a0: int) -> None:
+  def prefetch(self, limit: int) -> None:
     """
     Calls Qt's 'void QSqlQueryModelPrivate::prefetch(int a0)'.
 
@@ -192,11 +192,11 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
     Parameters
     ----------
 
-    a0 : int
+    limit : int
       Passed on as it is.
     """
     #  void QSqlQueryModelPrivate::prefetch(int a0)
-    self.uglySide.call('ritual_ZN21QSqlQueryModelPrivate8prefetchEi', a0)
+    self.uglySide.call('ritual_ZN21QSqlQueryModelPrivate8prefetchEi', limit)
 
   @overload(int)
   def initColOffsets(self, size: int) -> None:

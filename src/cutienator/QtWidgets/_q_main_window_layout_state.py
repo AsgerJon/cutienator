@@ -12,6 +12,7 @@ QMainWindowLayoutState binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,9 +21,9 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from . import QWidget
+  from . import QLayoutItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,16 +48,14 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMainWindowLayoutState that has a ritual and that
-  Python can call so far, 6 names in all: 'deleteCentralWidgetItem',
-  'contains', 'setCentralWidget', 'centralWidget', 'clear', 'isValid'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 7 names in all: 'deleteCentralWidgetItem',
+  'itemAt', 'contains', 'setCentralWidget', 'centralWidget', 'clear',
+  'isValid'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QLayoutItem *QMainWindowLayoutState::itemAt(int index, int *x)
-    const': takes a number to change where it is.
   - Qt's 'QMainWindowLayoutState::~QMainWindowLayoutState()': the destructor:
     Python removes its C++ QMainWindowLayoutState by it, and has no other use
     for it.
@@ -88,7 +87,7 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QMainWindowLayoutState.
   - Each name of Qt's QMainWindowLayoutState that has no cute function yet,
     '__init__', 'apply', 'checkFormat', 'deleteAllLayoutItems', 'fitLayout',
-    'fits', 'gapIndex', 'gapRect', 'indexOf', 'insertGap', 'item', 'itemAt',
+    'fits', 'gapIndex', 'gapRect', 'indexOf', 'insertGap', 'item',
     'itemRect', 'minimumSize', 'plug', 'remove', 'restoreState', 'saveState',
     'sizeHint', 'takeAt', 'unplug', holds a function that raises
     'NotImplementedError', and its docstring says why.
@@ -140,6 +139,37 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def itemAt(self, index: int) -> Tuple[Optional[QLayoutItem], int]:
+    """
+    Calls Qt's 'QLayoutItem *QMainWindowLayoutState::itemAt(int index, int
+    *x) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindowlayoutstate.html#itemAt
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[Optional[QLayoutItem], int]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'x'.
+    """
+    #  QLayoutItem *QMainWindowLayoutState::itemAt(int index, int *x) const
+    x = ctypes.c_int()
+    address = self.uglySide.call(
+        'ritual_ZNK22QMainWindowLayoutState6itemAtEiPi',
+        index, ctypes.addressof(x),
+    )
+    from . import QLayoutItem
+    given = QLayoutItem._cuteAt(address)
+    return given, x.value
 
   @overload(QWidget)
   @overload(NoneType)
@@ -456,17 +486,6 @@ class QMainWindowLayoutState(CuteMixin, metaclass=MetaCute):
         "'QDockAreaLayoutItem::QDockAreaLayoutItem(QDockAreaLayoutItem "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def itemAt(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutItem *QMainWindowLayoutState::itemAt(int index, int *x)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QMainWindowLayoutState.itemAt' has no cute function yet. Qt's "
-        "'QLayoutItem *QMainWindowLayoutState::itemAt(int index, int *x) "
-        "const': takes a number to change where it is.")
 
   @staticmethod
   def itemRect(*__, **_) -> Never:

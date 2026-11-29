@@ -165,6 +165,12 @@ class QQuickLoader(QQuickImplicitSizeItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickLoader'
 
+  #  What C++ makes a QQuickLoader of, unasked, where a QQuickLoader is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickLoader is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickLoader Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -408,7 +414,7 @@ class QQuickLoader(QQuickImplicitSizeItem):
 
   @overload(QQmlComponent)
   @overload(NoneType)
-  def setSourceComponent(self, a0: Optional[QQmlComponent]) -> None:
+  def setSourceComponent(self, comp: Optional[QQmlComponent]) -> None:
     """
     Calls Qt's 'void QQuickLoader::setSourceComponent(QQmlComponent *a0)'.
 
@@ -418,14 +424,14 @@ class QQuickLoader(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Optional[QQmlComponent]
+    comp : Optional[QQmlComponent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickLoader::setSourceComponent(QQmlComponent *a0)
     self.uglySide.call(
         'ritual_ZN12QQuickLoader18setSourceComponentEP13QQmlComponent',
-        self._addressOf(a0),
+        self._addressOf(comp),
     )
 
   @overload(bool)

@@ -56,8 +56,8 @@ class QmlListWrapper(QV4.Heap.Object):
   ------------------------------------------
 
   - Qt's 'void QV4::Heap::QmlListWrapper::init(QObject *object, const
-    QQmlListProperty<QObject> &list, QMetaType propertyType)': takes a type
-    Python has no way to hand over yet.
+    QQmlListProperty<QObject> &list, QMetaType propertyType)': names
+    'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'const QQmlListProperty<QObject>
     *QV4::Heap::QmlListWrapper::property() const': gives
     'QQmlListProperty<QObject>', which has no cute class yet.

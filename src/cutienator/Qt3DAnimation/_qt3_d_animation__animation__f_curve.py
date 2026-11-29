@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QJsonObject
 else:
@@ -55,7 +55,8 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'Keyframe &Qt3DAnimation::Animation::FCurve::keyframe(int index)':
-    gives a type Python has no way to take yet.
+    takes in Python what 'const Keyframe
+    &Qt3DAnimation::Animation::FCurve::keyframe(int index) const' takes.
   - Qt's 'Qt3DAnimation::Animation::FCurve::~FCurve()': the destructor:
     Python removes its C++ Qt3DAnimation::Animation::FCurve by it, and has no
     other use for it.

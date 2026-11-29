@@ -7,6 +7,7 @@ QStringConverter binding of the Qt C++
 #  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -134,7 +135,7 @@ class QStringConverter(QStringConverterBase):
         'ritual_ZN16QStringConverter15nameForEncodingENS_8EncodingE',
         e.value,
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
   def availableCodecs() -> QStringList:
@@ -206,7 +207,7 @@ class QStringConverter(QStringConverterBase):
     """
     #  const char *QStringConverter::name() const
     chars = self.uglySide.call('ritual_ZNK16QStringConverter4nameEv')
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

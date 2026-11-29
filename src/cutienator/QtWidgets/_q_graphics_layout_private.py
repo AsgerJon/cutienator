@@ -12,6 +12,7 @@ QGraphicsLayoutPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,10 +20,10 @@ from worktoy.dispatch import overload
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
-from . import QGraphicsLayoutItemPrivate
+from . import QGraphicsLayoutItemPrivate, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QGraphicsItem, QGraphicsLayout, QGraphicsLayoutItem
 else:
@@ -54,9 +55,9 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   -----------
 
   Every function of Qt's QGraphicsLayoutPrivate that has a ritual and that
-  Python can call so far, 5 names in all: 'q_func', 'reparentChildItems',
-  'visualDirection', 'addChildLayoutItem', 'activateRecursive'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'q_func', 'reparentChildItems',
+  'getMargin', 'visualDirection', 'addChildLayoutItem', 'activateRecursive'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,6 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   - Qt's 'const QGraphicsLayout *QGraphicsLayoutPrivate::q_func() const':
     takes in Python what 'QGraphicsLayout *QGraphicsLayoutPrivate::q_func()'
     takes.
-  - Qt's 'void QGraphicsLayoutPrivate::getMargin(qreal *result, qreal
-    userMargin, QStyle::PixelMetric pm) const': takes a number to change
-    where it is.
   - Qt's 'QGraphicsLayoutPrivate::~QGraphicsLayoutPrivate()': the destructor:
     Python removes its C++ QGraphicsLayoutPrivate by it, and has no other use
     for it.
@@ -83,9 +81,6 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
     is as in C++.
   - A function giving a QGraphicsLayoutPrivate back gives a copy the ritual
     made for Python, in a new cute QGraphicsLayoutPrivate.
-  - Each name of Qt's QGraphicsLayoutPrivate that has no cute function yet,
-    'getMargin', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +229,40 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
         self._addressOf(newParent, 'QGraphicsItem'),
     )
 
+  @overload(float, QStyle.PixelMetric)
+  def getMargin(self, userMargin: float, pm: QStyle.PixelMetric) -> float:
+    """
+    Calls Qt's 'void QGraphicsLayoutPrivate::getMargin(qreal *result, qreal
+    userMargin, QStyle::PixelMetric pm) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayoutprivate.html#getMargin
+
+    Parameters
+    ----------
+
+    userMargin : float
+      Passed on as it is.
+
+    pm : QStyle.PixelMetric
+      Passed on as its number.
+
+    Returns
+    -------
+
+    float
+      What Qt left in 'result', in that order.
+    """
+    #  void QGraphicsLayoutPrivate::getMargin(qreal *result, qreal
+    #      userMargin, QStyle::PixelMetric pm) const
+    result = ctypes.c_double()
+    self.uglySide.call(
+        'ritual_ZNK22QGraphicsLayoutPrivate9getMarginEPddN6QStyle11PixelMet'
+        'ricE',
+        ctypes.addressof(result), userMargin, pm.value,
+    )
+    return result.value
+
   @overload(QGraphicsLayoutItem)
   @overload(NoneType)
   def addChildLayoutItem(self, item: Optional[QGraphicsLayoutItem]) -> None:
@@ -283,16 +312,3 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
         'ayoutItem',
         self._addressOf(item, 'QGraphicsLayoutItem'),
     )
-
-  @staticmethod
-  def getMargin(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsLayoutPrivate::getMargin(qreal *result, qreal
-    userMargin, QStyle::PixelMetric pm) const': takes a number to change
-    where it is.
-    """
-    raise NotImplementedError(
-        "'QGraphicsLayoutPrivate.getMargin' has no cute function yet. Qt's "
-        "'void QGraphicsLayoutPrivate::getMargin(qreal *result, qreal "
-        "userMargin, QStyle::PixelMetric pm) const': takes a number to "
-        "change where it is.")

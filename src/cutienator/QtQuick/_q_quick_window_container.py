@@ -427,8 +427,8 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      data: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickWindowContainer::itemChange(QQuickItem::ItemChange
@@ -440,10 +440,10 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    data : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -456,7 +456,7 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
       ritual = (
           'ritual_own_ZN21QQuickWindowContainer10itemChangeEN10QQuickItem10'
           'ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(data))
 
   def updatePolish(self) -> None:
     """
@@ -512,7 +512,7 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
 
   @overload(QFocusEvent)
   @overload(NoneType)
-  def focusInEvent(self, a0: Optional[QFocusEvent]) -> None:
+  def focusInEvent(self, event: Optional[QFocusEvent]) -> None:
     """
     Calls Qt's 'void QQuickWindowContainer::focusInEvent(QFocusEvent *a0)'.
 
@@ -522,7 +522,7 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Optional[QFocusEvent]
+    event : Optional[QFocusEvent]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -532,7 +532,7 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
       ritual = (
           'ritual_own_ZN21QQuickWindowContainer12focusInEventEP11QFocusEven'
           't')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(event))
 
   def releaseResources(self) -> None:
     """

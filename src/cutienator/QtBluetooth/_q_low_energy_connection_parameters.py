@@ -16,9 +16,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
   """
@@ -34,10 +31,10 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyConnectionParameters that has a ritual and
-  that Python can call so far, 10 names in all: '__eq__', '__ne__',
+  that Python can call so far, 11 names in all: '__eq__', '__ne__',
   'setIntervalRange', 'minimumInterval', 'maximumInterval', 'setLatency',
-  'latency', 'setSupervisionTimeout', 'supervisionTimeout', 'equals'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'latency', 'setSupervisionTimeout', 'supervisionTimeout', 'swap', 'equals'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +46,6 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     &QLowEnergyConnectionParameters::operator=(const
     QLowEnergyConnectionParameters &other)': assignment: Python binds a name
     and has no operator for it.
-  - Qt's 'void
-    QLowEnergyConnectionParameters::swap(QLowEnergyConnectionParameters
-    &other)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -65,9 +59,6 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLowEnergyConnectionParameters back gives a copy the
     ritual made for Python, in a new cute QLowEnergyConnectionParameters.
-  - Each name of Qt's QLowEnergyConnectionParameters that has no cute
-    function yet, 'swap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,15 +381,26 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QLowEnergyConnectionParameters) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QLowEnergyConnectionParameters::swap(QLowEnergyConnectionParameters
-    &other)': takes a type Python has no way to hand over yet.
+    &other)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergyconnectionparameters.html#swap
+
+    Parameters
+    ----------
+
+    other : QLowEnergyConnectionParameters
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QLowEnergyConnectionParameters.swap' has no cute function yet. "
-        "Qt's 'void "
-        "QLowEnergyConnectionParameters::swap(QLowEnergyConnectionParameters"
-        " &other)': takes a type Python has no way to hand over yet.")
+    #  void QLowEnergyConnectionParameters::swap(
+    #      QLowEnergyConnectionParameters &other)
+    self.uglySide.call(
+        'ritual_ZN30QLowEnergyConnectionParameters4swapERS_',
+        self._addressOf(other),
+    )

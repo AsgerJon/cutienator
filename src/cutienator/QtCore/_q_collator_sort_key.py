@@ -16,7 +16,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QCollatorSortKeyPrivate
 else:
@@ -43,9 +43,9 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCollatorSortKey that has a ritual and that Python
-  can call so far, 7 names in all: 'compare', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 8 names in all: 'swap', 'compare', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +59,6 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QCollatorSortKey &QCollatorSortKey::operator=(QCollatorSortKey
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QCollatorSortKey::swap(QCollatorSortKey &other)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -79,9 +77,6 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCollatorSortKey back gives a copy the ritual made
     for Python, in a new cute QCollatorSortKey.
-  - Each name of Qt's QCollatorSortKey that has no cute function yet, 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +90,12 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCollatorSortKey'
+
+  #  What C++ makes a QCollatorSortKey of, unasked, where a QCollatorSortKey
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QCollatorSortKey is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCollatorSortKeyPrivate',)
 
   #  Qt's '~QCollatorSortKey()'. Naming it makes this a value class: Python
   #  owns every C++ QCollatorSortKey behind a cute one, and removes it by
@@ -400,13 +401,21 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def swap(*__, **_) -> Never:
+  @overload(THIS)
+  def swap(self, other: QCollatorSortKey) -> None:
     """
-    Qt's 'void QCollatorSortKey::swap(QCollatorSortKey &other)': takes a type
-    Python has no way to hand over yet.
+    Calls Qt's 'void QCollatorSortKey::swap(QCollatorSortKey &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcollatorsortkey.html#swap
+
+    Parameters
+    ----------
+
+    other : QCollatorSortKey
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QCollatorSortKey.swap' has no cute function yet. Qt's 'void "
-        "QCollatorSortKey::swap(QCollatorSortKey &other)': takes a type "
-        "Python has no way to hand over yet.")
+    #  void QCollatorSortKey::swap(QCollatorSortKey &other)
+    self.uglySide.call(
+        'ritual_ZN16QCollatorSortKey4swapERS_', self._addressOf(other),
+    )

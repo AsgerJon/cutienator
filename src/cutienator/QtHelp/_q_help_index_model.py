@@ -134,6 +134,12 @@ class QHelpIndexModel(QStringListModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHelpIndexModel'
 
+  #  What C++ makes a QHelpIndexModel of, unasked, where a QHelpIndexModel is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QHelpIndexModel is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QHelpEngineCore',)
+
   #  Fallback Variables
 
   #  Private Variables

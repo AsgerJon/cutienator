@@ -18,7 +18,7 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDebug, QRectF
+  from ..QtCore import QDataStream, QDebug, QRectF
   from ..QtGui import QColor
   from . import QCanvasBoxShadowPrivate
 else:
@@ -27,6 +27,7 @@ else:
   #  see 'WAIT'.
   QCanvasBoxShadowPrivate = WAIT['QCanvasBoxShadowPrivate']
   QColor = WAIT['QColor']
+  QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
   QRectF = WAIT['QRectF']
 
@@ -48,11 +49,11 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasBoxShadow that has a ritual and that Python
-  can call so far, 22 names in all: 'rect', 'setRect', 'boundingRect',
+  can call so far, 23 names in all: 'rect', 'setRect', 'boundingRect',
   'radius', 'setRadius', 'blur', 'setBlur', 'spread', 'setSpread', 'color',
   'setColor', 'topLeftRadius', 'setTopLeftRadius', 'topRightRadius',
   'setTopRightRadius', 'bottomLeftRadius', 'setBottomLeftRadius',
-  'bottomRightRadius', 'setBottomRightRadius', '__eq__', '__ne__',
+  'bottomRightRadius', 'setBottomRightRadius', 'swap', '__eq__', '__ne__',
   '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -71,10 +72,6 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QVariant QCanvasBoxShadow::operator QVariant() const': an operator
     Python has no name for.
-  - Qt's 'void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QCanvasBoxShadow
-    &a1)': takes a type Python has no way to hand over yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QCanvasBoxShadow &a1)': an
     operator between other classes, written inside this one.
 
@@ -96,8 +93,8 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   - A function giving a QCanvasBoxShadow back gives a copy the ritual made
     for Python, in a new cute QCanvasBoxShadow.
   - Each name of Qt's QCanvasBoxShadow that has no cute function yet,
-    'detach', 'swap', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'detach', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,6 +519,36 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     """
     return NotImplemented
 
+  @overload(QDataStream)
+  def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
+    """
+    Calls Qt's 'QDataStream &operator<<(QDataStream &a0, const
+    QCanvasBoxShadow &a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasboxshadow.html#operator<<
+
+    Parameters
+    ----------
+
+    a0 : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    Optional[QDataStream]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasBoxShadow &a1)
+    address = Rituals.call(
+        'ritual_ZlsR11QDataStreamRK16QCanvasBoxShadow',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
+    from ..QtCore import QDataStream
+    return QDataStream._cuteAt(address)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -636,7 +663,7 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QCanvasBoxShadow) -> None:
+  def __init__(self, p: QCanvasBoxShadow) -> None:
     """
     Notes what was given, for Qt's 'QCanvasBoxShadow::QCanvasBoxShadow(const
     QCanvasBoxShadow &a0)', which is called at the first use.
@@ -647,13 +674,13 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QCanvasBoxShadow
+    p : QCanvasBoxShadow
       Passed on as a value: Qt reads the C++ QCanvasBoxShadow, which stays
       Python's own.
     """
     #  QCanvasBoxShadow::QCanvasBoxShadow(const QCanvasBoxShadow &a0)
     self._noteCreation(QCanvasBoxShadow, lambda: Rituals.call(
-        'ritual_ZN16QCanvasBoxShadowC1ERKS_', self._valueOf(a0),
+        'ritual_ZN16QCanvasBoxShadowC1ERKS_', self._valueOf(p),
     ))
 
   @overload(QCanvasBoxShadowPrivate)
@@ -700,6 +727,25 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QCanvasBoxShadow) -> None:
+    """
+    Calls Qt's 'void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvasboxshadow.html#swap
+
+    Parameters
+    ----------
+
+    other : QCanvasBoxShadow
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)
+    self.uglySide.call(
+        'ritual_ZN16QCanvasBoxShadow4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def detach(*__, **_) -> Never:
     """
@@ -714,14 +760,3 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
         "'QCanvasBoxShadowPrivate::createPaint(QCanvasPainter*) const', "
         "which Qt's source does not mark for use from outside Qt and has no "
         "code for that could be taken.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasBoxShadow.swap' has no cute function yet. Qt's 'void "
-        "QCanvasBoxShadow::swap(QCanvasBoxShadow &other)': takes a type "
-        "Python has no way to hand over yet.")

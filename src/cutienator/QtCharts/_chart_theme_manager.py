@@ -71,7 +71,7 @@ class ChartThemeManager(QObject):
   - Qt's 'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap()
     const': gives a type Python has no way to take yet.
   - Qt's 'int ChartThemeManager::createIndexKey(const QList<int> &keys)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -616,12 +616,12 @@ class ChartThemeManager(QObject):
   def createIndexKey(*__, **_) -> Never:
     """
     Qt's 'int ChartThemeManager::createIndexKey(const QList<int> &keys)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'ChartThemeManager.createIndexKey' has no cute function yet. Qt's "
         "'int ChartThemeManager::createIndexKey(const QList<int> &keys) "
-        "const': takes a type Python has no way to hand over yet.")
+        "const': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def seriesMap(*__, **_) -> Never:

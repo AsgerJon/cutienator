@@ -53,8 +53,8 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     QMap<QByteArray, QByteArray> *headers) const': names 'QMap<QByteArray,
     QByteArray>', which has no cute class yet.
   - Qt's 'QByteArray QTlsPrivate::TlsKey::pemFromDer(const QByteArray &der,
-    const QMap<QByteArray, QByteArray> &headers) const': takes a type Python
-    has no way to hand over yet.
+    const QMap<QByteArray, QByteArray> &headers) const': names
+    'QMap<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType
     type)': names 'void', which has no cute class yet.
   - Qt's 'Qt::HANDLE QTlsPrivate::TlsKey::handle() const': gives 'void',
@@ -655,11 +655,11 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   def pemFromDer(*__, **_) -> Never:
     """
     Qt's 'QByteArray QTlsPrivate::TlsKey::pemFromDer(const QByteArray &der,
-    const QMap<QByteArray, QByteArray> &headers) const': takes a type Python
-    has no way to hand over yet.
+    const QMap<QByteArray, QByteArray> &headers) const': names
+    'QMap<QByteArray, QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QTlsPrivate.TlsKey.pemFromDer' has no cute function yet. Qt's "
         "'QByteArray QTlsPrivate::TlsKey::pemFromDer(const QByteArray &der, "
-        "const QMap<QByteArray, QByteArray> &headers) const': takes a type "
-        "Python has no way to hand over yet.")
+        "const QMap<QByteArray, QByteArray> &headers) const': names "
+        "'QMap<QByteArray, QByteArray>', which has no cute class yet.")

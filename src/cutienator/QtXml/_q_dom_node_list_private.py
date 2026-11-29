@@ -92,6 +92,12 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNodeListPrivate'
 
+  #  What C++ makes a QDomNodeListPrivate of, unasked, where a
+  #  QDomNodeListPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QDomNodeListPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomNodePrivate',)
+
   #  Qt's '~QDomNodeListPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QDomNodeListPrivate behind a cute one, and removes
   #  it by this ritual.
@@ -251,7 +257,7 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
-  def __eq__(self, a0: QDomNodeListPrivate) -> bool:
+  def __eq__(self, other: QDomNodeListPrivate) -> bool:
     """
     Calls Qt's 'bool QDomNodeListPrivate::operator==(const
     QDomNodeListPrivate &a0) const'.
@@ -262,14 +268,14 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QDomNodeListPrivate
+    other : QDomNodeListPrivate
       Passed on as a value: Qt reads the C++ QDomNodeListPrivate, which stays
       Python's own.
     """
     #  bool QDomNodeListPrivate::operator==(const QDomNodeListPrivate &a0)
     #      const
     return self.uglySide.call(
-        'ritual_ZNK19QDomNodeListPrivateeqERKS_', self._valueOf(a0),
+        'ritual_ZNK19QDomNodeListPrivateeqERKS_', self._valueOf(other),
     )
 
   @overload.fallback
@@ -287,7 +293,7 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(QDomNodePrivate)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QDomNodePrivate]) -> None:
+  def __init__(self, n_impl: Optional[QDomNodePrivate]) -> None:
     """
     Notes what was given, for Qt's
     'QDomNodeListPrivate::QDomNodeListPrivate(QDomNodePrivate *a0)', which is
@@ -299,19 +305,19 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDomNodePrivate]
+    n_impl : Optional[QDomNodePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QDomNodeListPrivate::QDomNodeListPrivate(QDomNodePrivate *a0)
     self._noteCreation(QDomNodeListPrivate, lambda: Rituals.call(
         'ritual_ZN19QDomNodeListPrivateC1EP15QDomNodePrivate',
-        self._addressOf(a0),
+        self._addressOf(n_impl),
     ))
 
   @overload(QDomNodePrivate, str)
   @overload(NoneType, str)
-  def __init__(self, a0: Optional[QDomNodePrivate], a1: str) -> None:
+  def __init__(self, n_impl: Optional[QDomNodePrivate], name: str) -> None:
     """
     Notes what was given, for Qt's
     'QDomNodeListPrivate::QDomNodeListPrivate(QDomNodePrivate *a0, const
@@ -323,27 +329,27 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDomNodePrivate]
+    n_impl : Optional[QDomNodePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    name : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  QDomNodeListPrivate::QDomNodeListPrivate(QDomNodePrivate *a0, const
     #      QString &a1)
     self._noteCreation(QDomNodeListPrivate, lambda: Rituals.call(
         'ritual_ZN19QDomNodeListPrivateC1EP15QDomNodePrivateRK7QString',
-        self._addressOf(a0), a1,
+        self._addressOf(n_impl), name,
     ))
 
   @overload(QDomNodePrivate, str, str)
   @overload(NoneType, str, str)
   def __init__(
       self,
-      a0: Optional[QDomNodePrivate],
-      a1: str,
-      a2: str,
+      n_impl: Optional[QDomNodePrivate],
+      _nsURI: str,
+      localName: str,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -356,21 +362,21 @@ class QDomNodeListPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDomNodePrivate]
+    n_impl : Optional[QDomNodePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : str
+    _nsURI : str
       Passed on as it is: a QString is made of it for the call.
 
-    a2 : str
+    localName : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  QDomNodeListPrivate::QDomNodeListPrivate(QDomNodePrivate *a0, const
     #      QString &a1, const QString &a2)
     self._noteCreation(QDomNodeListPrivate, lambda: Rituals.call(
         'ritual_ZN19QDomNodeListPrivateC1EP15QDomNodePrivateRK7QStringS4_',
-        self._addressOf(a0), a1, a2,
+        self._addressOf(n_impl), _nsURI, localName,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

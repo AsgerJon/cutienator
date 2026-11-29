@@ -12,6 +12,7 @@ QLocationUtils binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,10 +23,10 @@ from ..occult import Rituals
 from . import QGeoSatelliteInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QTime
-  from . import QGeoCoordinate
+  from . import QGeoCoordinate, QGeoPositionInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,6 +34,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QGeoCoordinate = WAIT['QGeoCoordinate']
+  QGeoPositionInfo = WAIT['QGeoPositionInfo']
   QTime = WAIT['QTime']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,32 +55,27 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocationUtils that has a ritual and that Python can
-  call so far, 24 names in all: 'isValidLat', 'isValidLong', 'clipLat',
+  call so far, 26 names in all: 'isValidLat', 'isValidLong', 'clipLat',
   'wrapLong', 'azimuthToCardinalDirection4', 'azimuthToCardinalDirection8',
   'azimuthToCardinalDirection16', 'wrapLongExt', 'mirrorAzimuthX',
   'mirrorAzimuthY', 'radians', 'degrees', 'earthMeanRadius',
   'earthMeanCircumference', 'mercatorMaxLatitude', 'antipodalPoint',
-  'mapLeftLongitude', 'mapRightLongitude', 'metersPerPixel',
+  'mapLeftLongitude', 'mapRightLongitude', 'split_double', 'metersPerPixel',
   'getNmeaSentenceType', 'getSatelliteSystem',
-  'getSatelliteSystemBySatelliteId', 'hasValidNmeaChecksum', 'getNmeaTime'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'getSatelliteSystemBySatelliteId', 'getPosInfoFromNmea',
+  'hasValidNmeaChecksum', 'getNmeaTime'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLocationUtils::split_double(double input, float *hipart,
-    float *lopart)': takes a number to change where it is.
-  - Qt's 'bool QLocationUtils::getPosInfoFromNmea(QByteArrayView bv,
-    QGeoPositionInfo *info, double uere, bool *hasFix)': takes a number to
-    change where it is.
   - Qt's 'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus
     QLocationUtils::getSatInfoFromNmea(QByteArrayView bv,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': takes a type Python has no way to hand over yet.
+    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
   - Qt's 'QGeoSatelliteInfo::SatelliteSystem
     QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
-    &pnrsInUse)': takes a type Python has no way to hand over yet.
+    &pnrsInUse)': names 'QList<int>', which has no cute class yet.
   - Qt's 'bool QLocationUtils::getNmeaLatLong(const QByteArray &latString,
     char latDirection, const QByteArray &lngString, char lngDirection, double
     *lat, double *lon)': takes a single letter as C has it.
@@ -98,9 +95,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   - A function giving a QLocationUtils back gives a copy the ritual made for
     Python, in a new cute QLocationUtils.
   - Each name of Qt's QLocationUtils that has no cute function yet,
-    'getNmeaLatLong', 'getPosInfoFromNmea', 'getSatInUseFromNmea',
-    'getSatInfoFromNmea', 'split_double', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getNmeaLatLong', 'getSatInUseFromNmea', 'getSatInfoFromNmea', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocationUtils, each a class in here as in
@@ -510,6 +506,37 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(float)
+  def split_double(input: float) -> Tuple[float, float]:
+    """
+    Calls Qt's 'void QLocationUtils::split_double(double input, float
+    *hipart, float *lopart)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocationutils.html#split_double
+
+    Parameters
+    ----------
+
+    input : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[float, float]
+      What Qt left in 'hipart' and 'lopart', in that order.
+    """
+    #  void QLocationUtils::split_double(double input, float *hipart, float
+    #      *lopart)
+    hipart = ctypes.c_float()
+    lopart = ctypes.c_float()
+    Rituals.call(
+        'ritual_ZN14QLocationUtils12split_doubleEdPfS0_',
+        input, ctypes.addressof(hipart), ctypes.addressof(lopart),
+    )
+    return hipart.value, lopart.value
+
+  @staticmethod
   @overload(float, QGeoCoordinate)
   def metersPerPixel(zoomLevel: float, coordinate: QGeoCoordinate) -> float:
     """
@@ -632,6 +659,52 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QLocationUtils31getSatelliteSystemBySatelliteIdEi',
         satId,
     ))
+
+  @staticmethod
+  @overload(QByteArrayView, QGeoPositionInfo, float)
+  @overload(QByteArrayView, NoneType, float)
+  def getPosInfoFromNmea(
+      bv: QByteArrayView,
+      info: Optional[QGeoPositionInfo],
+      uere: float,
+  ) -> Tuple[bool, bool]:
+    """
+    Calls Qt's 'bool QLocationUtils::getPosInfoFromNmea(QByteArrayView bv,
+    QGeoPositionInfo *info, double uere, bool *hasFix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocationutils.html#getPosInfoFromNmea
+
+    Parameters
+    ----------
+
+    bv : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    info : Optional[QGeoPositionInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    uere : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, bool]
+      What Qt gave back. Then what Qt left in 'hasFix'.
+    """
+    #  bool QLocationUtils::getPosInfoFromNmea(QByteArrayView bv,
+    #      QGeoPositionInfo *info, double uere, bool *hasFix)
+    hasFix = ctypes.c_bool()
+    given = Rituals.call(
+        'ritual_ZN14QLocationUtils18getPosInfoFromNmeaE14QByteArrayViewP16Q'
+        'GeoPositionInfodPb',
+        CuteMixin._valueOf(bv), CuteMixin._addressOf(info), uere,
+        ctypes.addressof(hasFix),
+    )
+    return given, hasFix.value
 
   @staticmethod
   @overload(QByteArrayView)
@@ -758,30 +831,17 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
         "double *lat, double *lon)': takes a single letter as C has it.")
 
   @staticmethod
-  def getPosInfoFromNmea(*__, **_) -> Never:
-    """
-    Qt's 'bool QLocationUtils::getPosInfoFromNmea(QByteArrayView bv,
-    QGeoPositionInfo *info, double uere, bool *hasFix)': takes a number to
-    change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocationUtils.getPosInfoFromNmea' has no cute function yet. Qt's "
-        "'bool QLocationUtils::getPosInfoFromNmea(QByteArrayView bv, "
-        "QGeoPositionInfo *info, double uere, bool *hasFix)': takes a "
-        "number to change where it is.")
-
-  @staticmethod
   def getSatInUseFromNmea(*__, **_) -> Never:
     """
     Qt's 'QGeoSatelliteInfo::SatelliteSystem
     QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
-    &pnrsInUse)': takes a type Python has no way to hand over yet.
+    &pnrsInUse)': names 'QList<int>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLocationUtils.getSatInUseFromNmea' has no cute function yet. "
         "Qt's 'QGeoSatelliteInfo::SatelliteSystem "
         "QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int> "
-        "&pnrsInUse)': takes a type Python has no way to hand over yet.")
+        "&pnrsInUse)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def getSatInfoFromNmea(*__, **_) -> Never:
@@ -789,23 +849,12 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     Qt's 'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus
     QLocationUtils::getSatInfoFromNmea(QByteArrayView bv,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': takes a type Python has no way to hand over yet.
+    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QLocationUtils.getSatInfoFromNmea' has no cute function yet. Qt's "
         "'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus "
         "QLocationUtils::getSatInfoFromNmea(QByteArrayView bv, "
         "QList<QGeoSatelliteInfo> &infos, "
-        "QGeoSatelliteInfo::SatelliteSystem &system)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def split_double(*__, **_) -> Never:
-    """
-    Qt's 'void QLocationUtils::split_double(double input, float *hipart,
-    float *lopart)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QLocationUtils.split_double' has no cute function yet. Qt's 'void "
-        "QLocationUtils::split_double(double input, float *hipart, float "
-        "*lopart)': takes a number to change where it is.")
+        "QGeoSatelliteInfo::SatelliteSystem &system)': names "
+        "'QList<QGeoSatelliteInfo>', which has no cute class yet.")

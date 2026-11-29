@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QSSGRenderContextInterface
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
 
 
 class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
@@ -30,15 +40,12 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderMotionVectorMap that has a ritual and that
   Python can call so far, 3 names in all: 'endFrame',
-  'releaseCachedResources', 'cleanupStaleEntries'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'releaseCachedResources', 'cleanupStaleEntries'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
   - Qt's 'QSSGRenderMotionVectorMap::~QSSGRenderMotionVectorMap()': the
     destructor: Python never removes a C++ QSSGRenderMotionVectorMap.
   - Qt's 'MotionResultData QSSGRenderMotionVectorMap::trackMotionData(const
@@ -49,11 +56,13 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     &currentMorphWeights)': names 'void', which has no cute class yet.
   - Qt's 'void
     QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
-    &entry)': takes a type Python has no way to hand over yet.
+    &entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', which has
+    no cute class yet.
   - Qt's 'QSSGRenderImageTexture
     QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
     std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
-    takes a type Python has no way to hand over yet.
+    names 'std::shared_ptr<QSSGRenderTextureData>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -72,7 +81,7 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderMotionVectorMap.
   - Each name of Qt's QSSGRenderMotionVectorMap that has no cute function
-    yet, '__init__', 'loadAndReleaseIfNeeded', 'releaseEntryResources',
+    yet, 'loadAndReleaseIfNeeded', 'releaseEntryResources',
     'trackMotionData', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -229,18 +238,31 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderContextInterface)
+  def __init__(self, inContext: QSSGRenderContextInterface) -> None:
     """
-    Qt's 'QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
-    QSSGRenderContextInterface &inContext)': takes a type Python has no way
-    to hand over yet.
+    Notes what was given, for Qt's
+    'QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
+    QSSGRenderContextInterface &inContext)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendermotionvectormap.html
+
+    Parameters
+    ----------
+
+    inContext : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QSSGRenderMotionVectorMap.__init__' has no cute function yet. "
-        "Qt's 'QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const "
-        "QSSGRenderContextInterface &inContext)': takes a type Python has "
-        "no way to hand over yet.")
+    #  QSSGRenderMotionVectorMap::QSSGRenderMotionVectorMap(const
+    #      QSSGRenderContextInterface &inContext)
+    self._noteCreation(QSSGRenderMotionVectorMap, lambda: Rituals.call(
+        'ritual_ZN25QSSGRenderMotionVectorMapC1ERK26QSSGRenderContextInterf'
+        'ace',
+        self._addressOf(inContext),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,27 +324,31 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     Qt's 'QSSGRenderImageTexture
     QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
     std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
-    takes a type Python has no way to hand over yet.
+    names 'std::shared_ptr<QSSGRenderTextureData>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QSSGRenderMotionVectorMap.loadAndReleaseIfNeeded' has no cute "
         "function yet. Qt's 'QSSGRenderImageTexture "
         "QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const "
         "std::shared_ptr<QSSGRenderTextureData> &textureData, QSize "
-        "lastSize)': takes a type Python has no way to hand over yet.")
+        "lastSize)': names 'std::shared_ptr<QSSGRenderTextureData>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def releaseEntryResources(*__, **_) -> Never:
     """
     Qt's 'void
     QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData
-    &entry)': takes a type Python has no way to hand over yet.
+    &entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', which has
+    no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderMotionVectorMap.releaseEntryResources' has no cute "
         "function yet. Qt's 'void "
         "QSSGRenderMotionVectorMap::releaseEntryResources(MotionStoreData "
-        "&entry)': takes a type Python has no way to hand over yet.")
+        "&entry)': names 'QSSGRenderMotionVectorMap::MotionStoreData', "
+        "which has no cute class yet.")
 
   @staticmethod
   def trackMotionData(*__, **_) -> Never:

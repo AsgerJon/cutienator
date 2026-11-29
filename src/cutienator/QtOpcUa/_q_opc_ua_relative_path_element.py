@@ -438,7 +438,7 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(THIS)
-  def __init__(self, a0: QOpcUaRelativePathElement) -> None:
+  def __init__(self, rhs: QOpcUaRelativePathElement) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
@@ -450,14 +450,14 @@ class QOpcUaRelativePathElement(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QOpcUaRelativePathElement
+    rhs : QOpcUaRelativePathElement
       Passed on as a value: Qt reads the C++ QOpcUaRelativePathElement, which
       stays Python's own.
     """
     #  QOpcUaRelativePathElement::QOpcUaRelativePathElement(const
     #      QOpcUaRelativePathElement &a0)
     self._noteCreation(QOpcUaRelativePathElement, lambda: Rituals.call(
-        'ritual_ZN25QOpcUaRelativePathElementC1ERKS_', self._valueOf(a0),
+        'ritual_ZN25QOpcUaRelativePathElementC1ERKS_', self._valueOf(rhs),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

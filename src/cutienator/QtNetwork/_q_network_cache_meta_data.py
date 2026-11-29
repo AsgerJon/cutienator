@@ -42,8 +42,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkCacheMetaData that has a ritual and that
-  Python can call so far, 13 names in all: '__eq__', '__ne__', 'isValid',
-  'url', 'setUrl', 'headers', 'setHeaders', 'lastModified',
+  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
+  'isValid', 'url', 'setUrl', 'headers', 'setHeaders', 'lastModified',
   'setLastModified', 'expirationDate', 'setExpirationDate', 'saveToDisk',
   'setSaveToDisk'. It can be made from Python, in 2 ways; see '__init__'.
 
@@ -59,16 +59,16 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkCacheMetaData &QNetworkCacheMetaData::operator=(const
     QNetworkCacheMetaData &other)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'void QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
-    &headers)': takes a type Python has no way to hand over yet.
+    &headers)': names 'QNetworkCacheMetaData::RawHeaderList', which has no
+    cute class yet.
   - Qt's 'AttributesMap QNetworkCacheMetaData::attributes() const': gives a
     type Python has no way to take yet.
   - Qt's 'void QNetworkCacheMetaData::setAttributes(const AttributesMap
-    &attributes)': takes a type Python has no way to hand over yet.
+    &attributes)': names 'QNetworkCacheMetaData::AttributesMap', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -83,9 +83,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   - A function giving a QNetworkCacheMetaData back gives a copy the ritual
     made for Python, in a new cute QNetworkCacheMetaData.
   - Each name of Qt's QNetworkCacheMetaData that has no cute function yet,
-    'attributes', 'rawHeaders', 'setAttributes', 'setRawHeaders', 'swap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'attributes', 'rawHeaders', 'setAttributes', 'setRawHeaders', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,6 +454,26 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: QNetworkCacheMetaData) -> None:
+    """
+    Calls Qt's 'void QNetworkCacheMetaData::swap(QNetworkCacheMetaData
+    &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetworkcachemetadata.html#swap
+
+    Parameters
+    ----------
+
+    other : QNetworkCacheMetaData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)
+    self.uglySide.call(
+        'ritual_ZN21QNetworkCacheMetaData4swapERS_', self._addressOf(other),
+    )
+
   @staticmethod
   def attributes(*__, **_) -> Never:
     """
@@ -481,33 +500,26 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   def setAttributes(*__, **_) -> Never:
     """
     Qt's 'void QNetworkCacheMetaData::setAttributes(const AttributesMap
-    &attributes)': takes a type Python has no way to hand over yet.
+    &attributes)': names 'QNetworkCacheMetaData::AttributesMap', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkCacheMetaData.setAttributes' has no cute function yet. "
         "Qt's 'void QNetworkCacheMetaData::setAttributes(const "
-        "AttributesMap &attributes)': takes a type Python has no way to "
-        "hand over yet.")
+        "AttributesMap &attributes)': names "
+        "'QNetworkCacheMetaData::AttributesMap', which has no cute class "
+        "yet.")
 
   @staticmethod
   def setRawHeaders(*__, **_) -> Never:
     """
     Qt's 'void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
-    &headers)': takes a type Python has no way to hand over yet.
+    &headers)': names 'QNetworkCacheMetaData::RawHeaderList', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QNetworkCacheMetaData.setRawHeaders' has no cute function yet. "
         "Qt's 'void QNetworkCacheMetaData::setRawHeaders(const "
-        "RawHeaderList &headers)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkCacheMetaData.swap' has no cute function yet. Qt's 'void "
-        "QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)': takes "
-        "a type Python has no way to hand over yet.")
+        "RawHeaderList &headers)': names "
+        "'QNetworkCacheMetaData::RawHeaderList', which has no cute class "
+        "yet.")

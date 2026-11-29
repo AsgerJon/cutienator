@@ -121,7 +121,7 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QWidget])
-  def setTabs(self, a0: QList[QWidget]) -> None:
+  def setTabs(self, tabWidgets: QList[QWidget]) -> None:
     """
     Calls Qt's 'void QAbstractPrintDialogPrivate::setTabs(const QList<QWidget
     *> &a0)'.
@@ -132,7 +132,7 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
     Parameters
     ----------
 
-    a0 : QList[QWidget]
+    tabWidgets : QList[QWidget]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
@@ -140,7 +140,7 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
     #  void QAbstractPrintDialogPrivate::setTabs(const QList<QWidget *> &a0)
     self.uglySide.call(
         'ritual_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QWidgetE',
-        self._valueOf(a0),
+        self._valueOf(tabWidgets),
     )
 
   @overload(QPrinter)

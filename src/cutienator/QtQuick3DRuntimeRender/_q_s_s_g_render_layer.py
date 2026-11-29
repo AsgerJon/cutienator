@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QSSGRenderNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QVector3D
   from . import QSSGRenderEffect, QSSGRenderRoot
@@ -51,9 +51,10 @@ class QSSGRenderLayer(QSSGRenderNode):
   -----------
 
   Every function of Qt's QSSGRenderLayer that has a ritual and that Python
-  can call so far, 12 names in all: 'isDirty', 'markDirty', 'clearDirty',
-  'ref', 'ssaoEnabled', 'setProbeOrientation', 'hasEffect', 'isMsaaEnabled',
-  'isSsaaEnabled', 'isProgressiveAAEnabled', 'isTemporalAAEnabled',
+  can call so far, 15 names in all: 'isDirty', 'markDirty', 'clearDirty',
+  'ref', 'ssaoEnabled', 'setProbeOrientation', 'addEffect', 'hasEffect',
+  'setImportScene', 'removeImportScene', 'isMsaaEnabled', 'isSsaaEnabled',
+  'isProgressiveAAEnabled', 'isTemporalAAEnabled',
   'ssaaMultiplierForQuality'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -62,12 +63,6 @@ class QSSGRenderLayer(QSSGRenderNode):
 
   - Qt's 'QSSGRenderLayer::~QSSGRenderLayer()': the destructor: Python never
     removes a C++ QSSGRenderLayer.
-  - Qt's 'void QSSGRenderLayer::addEffect(QSSGRenderEffect &inEffect)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderLayer::setImportScene(QSSGRenderNode &rootNode)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSSGRenderLayer::removeImportScene(QSSGRenderNode
-    &importedNode)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -80,9 +75,6 @@ class QSSGRenderLayer(QSSGRenderNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderLayer.
-  - Each name of Qt's QSSGRenderLayer that has no cute function yet,
-    'addEffect', 'removeImportScene', 'setImportScene', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderLayer, each a class in here as in
@@ -637,6 +629,28 @@ class QSSGRenderLayer(QSSGRenderNode):
         self._valueOf(angles),
     )
 
+  @overload(QSSGRenderNode)
+  def setImportScene(self, rootNode: QSSGRenderNode) -> None:
+    """
+    Calls Qt's 'void QSSGRenderLayer::setImportScene(QSSGRenderNode
+    &rootNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderlayer.html#setImportScene
+
+    Parameters
+    ----------
+
+    rootNode : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderLayer::setImportScene(QSSGRenderNode &rootNode)
+    self.uglySide.call(
+        'ritual_ZN15QSSGRenderLayer14setImportSceneER14QSSGRenderNode',
+        self._addressOf(rootNode),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,35 +756,44 @@ class QSSGRenderLayer(QSSGRenderNode):
         self._addressOf(inRootNode),
     )
 
-  @staticmethod
-  def addEffect(*__, **_) -> Never:
+  @overload(QSSGRenderEffect)
+  def addEffect(self, inEffect: QSSGRenderEffect) -> None:
     """
-    Qt's 'void QSSGRenderLayer::addEffect(QSSGRenderEffect &inEffect)': takes
-    a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderLayer.addEffect' has no cute function yet. Qt's 'void "
-        "QSSGRenderLayer::addEffect(QSSGRenderEffect &inEffect)': takes a "
-        "type Python has no way to hand over yet.")
+    Calls Qt's 'void QSSGRenderLayer::addEffect(QSSGRenderEffect &inEffect)'.
 
-  @staticmethod
-  def removeImportScene(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderLayer::removeImportScene(QSSGRenderNode
-    &importedNode)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderLayer.removeImportScene' has no cute function yet. Qt's "
-        "'void QSSGRenderLayer::removeImportScene(QSSGRenderNode "
-        "&importedNode)': takes a type Python has no way to hand over yet.")
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderlayer.html#addEffect
 
-  @staticmethod
-  def setImportScene(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    inEffect : QSSGRenderEffect
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    Qt's 'void QSSGRenderLayer::setImportScene(QSSGRenderNode &rootNode)':
-    takes a type Python has no way to hand over yet.
+    #  void QSSGRenderLayer::addEffect(QSSGRenderEffect &inEffect)
+    self.uglySide.call(
+        'ritual_ZN15QSSGRenderLayer9addEffectER16QSSGRenderEffect',
+        self._addressOf(inEffect),
+    )
+
+  @overload(QSSGRenderNode)
+  def removeImportScene(self, importedNode: QSSGRenderNode) -> None:
     """
-    raise NotImplementedError(
-        "'QSSGRenderLayer.setImportScene' has no cute function yet. Qt's "
-        "'void QSSGRenderLayer::setImportScene(QSSGRenderNode &rootNode)': "
-        "takes a type Python has no way to hand over yet.")
+    Calls Qt's 'void QSSGRenderLayer::removeImportScene(QSSGRenderNode
+    &importedNode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderlayer.html#removeImportScene
+
+    Parameters
+    ----------
+
+    importedNode : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSSGRenderLayer::removeImportScene(QSSGRenderNode &importedNode)
+    self.uglySide.call(
+        'ritual_ZN15QSSGRenderLayer17removeImportSceneER14QSSGRenderNode',
+        self._addressOf(importedNode),
+    )

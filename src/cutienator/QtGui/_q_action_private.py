@@ -24,13 +24,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
-  from . import QAction
+  from . import QAction, QShortcutMap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAction = WAIT['QAction']
   QObject = WAIT['QObject']
+  QShortcutMap = WAIT['QShortcutMap']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,9 +50,10 @@ class QActionPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QActionPrivate that has a ritual and that Python can
-  call so far, 9 names in all: 'q_func', 'destroy', 'get', 'setEnabled',
-  'setVisible', 'menu', 'setMenu', 'showStatusText', 'sendDataChanged'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 11 names in all: 'q_func', 'destroy', 'get', 'setEnabled',
+  'setVisible', 'menu', 'setMenu', 'redoGrab', 'setShortcutEnabled',
+  'showStatusText', 'sendDataChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +64,6 @@ class QActionPrivate(QObjectPrivate):
     removes a C++ QActionPrivate.
   - Qt's 'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher()
     const': gives a type Python has no way to take yet.
-  - Qt's 'void QActionPrivate::redoGrab(QShortcutMap &map)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QActionPrivate::setShortcutEnabled(bool enable, QShortcutMap
-    &map)': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -85,9 +83,8 @@ class QActionPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QActionPrivate.
   - Each name of Qt's QActionPrivate that has no cute function yet,
-    'contextMatcher', 'redoGrab', 'redoGrabAlternate', 'setShortcutEnabled',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'contextMatcher', 'redoGrabAlternate', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +263,32 @@ class QActionPrivate(QObjectPrivate):
       ritual = 'ritual_own_ZN14QActionPrivate7setMenuEP7QObject'
     self.uglySide.call(ritual, self._addressOf(menu, 'QObject'))
 
+  @overload(bool, QShortcutMap)
+  def setShortcutEnabled(self, enable: bool, map: QShortcutMap) -> None:
+    """
+    Calls Qt's 'void QActionPrivate::setShortcutEnabled(bool enable,
+    QShortcutMap &map)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qactionprivate.html#setShortcutEnabled
+
+    Parameters
+    ----------
+
+    enable : bool
+      Passed on as it is.
+
+    map : QShortcutMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QActionPrivate::setShortcutEnabled(bool enable, QShortcutMap
+    #      &map)
+    self.uglySide.call(
+        'ritual_ZN14QActionPrivate18setShortcutEnabledEbR12QShortcutMap',
+        enable, self._addressOf(map),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +364,26 @@ class QActionPrivate(QObjectPrivate):
       ritual = 'ritual_own_ZN14QActionPrivate7destroyEv'
     self.uglySide.call(ritual)
 
+  @overload(QShortcutMap)
+  def redoGrab(self, map: QShortcutMap) -> None:
+    """
+    Calls Qt's 'void QActionPrivate::redoGrab(QShortcutMap &map)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qactionprivate.html#redoGrab
+
+    Parameters
+    ----------
+
+    map : QShortcutMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QActionPrivate::redoGrab(QShortcutMap &map)
+    self.uglySide.call(
+        'ritual_ZN14QActionPrivate8redoGrabER12QShortcutMap',
+        self._addressOf(map),
+    )
+
   @overload(QObject, str)
   @overload(NoneType, str)
   def showStatusText(self, widget: Optional[QObject], str: str) -> bool:
@@ -389,17 +432,6 @@ class QActionPrivate(QObjectPrivate):
         "const': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def redoGrab(*__, **_) -> Never:
-    """
-    Qt's 'void QActionPrivate::redoGrab(QShortcutMap &map)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QActionPrivate.redoGrab' has no cute function yet. Qt's 'void "
-        "QActionPrivate::redoGrab(QShortcutMap &map)': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
   def redoGrabAlternate(*__, **_) -> Never:
     """
     Qt's 'void QActionPrivate::redoGrabAlternate(QShortcutMap &map)': cannot
@@ -419,14 +451,3 @@ class QActionPrivate(QObjectPrivate):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def setShortcutEnabled(*__, **_) -> Never:
-    """
-    Qt's 'void QActionPrivate::setShortcutEnabled(bool enable, QShortcutMap
-    &map)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QActionPrivate.setShortcutEnabled' has no cute function yet. Qt's "
-        "'void QActionPrivate::setShortcutEnabled(bool enable, QShortcutMap "
-        "&map)': takes a type Python has no way to hand over yet.")

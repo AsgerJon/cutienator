@@ -17,12 +17,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..QtQml import QQmlOpenMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from ..QtCore import QVariant
+  from ..QtCore import QMetaPropertyBuilder, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaPropertyBuilder = WAIT['QMetaPropertyBuilder']
 
 
 class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
@@ -43,16 +49,13 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
   -----------
 
   Every function of Qt's QQmlDelegateModelPartsMetaObject that has a ritual
-  and that Python can call so far, 1 name in all: 'initialValue'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  and that Python can call so far, 2 names in all: 'propertyCreated',
+  'initialValue'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlDelegateModelPartsMetaObject::propertyCreated(int a0,
-    QMetaPropertyBuilder &a1)': takes a type Python has no way to hand over
-    yet.
   - Qt's
     'QQmlDelegateModelPartsMetaObject::~QQmlDelegateModelPartsMetaObject()':
     the destructor: Python removes its C++ QQmlDelegateModelPartsMetaObject
@@ -169,8 +172,35 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, QMetaPropertyBuilder)
+  def propertyCreated(self, a0: int, prop: QMetaPropertyBuilder) -> None:
+    """
+    Calls Qt's 'void QQmlDelegateModelPartsMetaObject::propertyCreated(int
+    a0, QMetaPropertyBuilder &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelpartsmetaobject.html
+
+    Parameters
+    ----------
+
+    a0 : int
+      Passed on as it is.
+
+    prop : QMetaPropertyBuilder
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQmlDelegateModelPartsMetaObject::propertyCreated(int a0,
+    #      QMetaPropertyBuilder &a1)
+    self.uglySide.call(
+        'ritual_ZN32QQmlDelegateModelPartsMetaObject15propertyCreatedEiR20Q'
+        'MetaPropertyBuilder',
+        a0, self._addressOf(prop),
+    )
+
   @overload(int)
-  def initialValue(self, a0: int) -> QVariant:
+  def initialValue(self, id: int) -> QVariant:
     """
     Calls Qt's 'QVariant QQmlDelegateModelPartsMetaObject::initialValue(int
     a0)'.
@@ -181,7 +211,7 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
     Parameters
     ----------
 
-    a0 : int
+    id : int
       Passed on as it is.
 
     Returns
@@ -192,7 +222,7 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
     """
     #  QVariant QQmlDelegateModelPartsMetaObject::initialValue(int a0)
     address = self.uglySide.call(
-        'ritual_ZN32QQmlDelegateModelPartsMetaObject12initialValueEi', a0,
+        'ritual_ZN32QQmlDelegateModelPartsMetaObject12initialValueEi', id,
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)

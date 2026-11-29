@@ -12,6 +12,7 @@ PolarDomain binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +23,7 @@ from ..QtCore import QList
 from . import AbstractDomain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QSizeF
 else:
@@ -49,8 +50,9 @@ class PolarDomain(AbstractDomain):
   -----------
 
   Every function of Qt's PolarDomain that has a ritual and that Python can
-  call so far, 5 names in all: 'metaObject', 'tr', 'setSize',
-  'calculateGeometryPoints', 'polarCoordinateToPoint'. None can be made from
+  call so far, 8 names in all: 'metaObject', 'tr', 'setSize',
+  'calculateGeometryPoint', 'calculateGeometryPoints', 'toAngularCoordinate',
+  'toRadialCoordinate', 'polarCoordinateToPoint'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
@@ -62,12 +64,6 @@ class PolarDomain(AbstractDomain):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PolarDomain::~PolarDomain()': the destructor: Python never removes
     a C++ PolarDomain.
-  - Qt's 'QPointF PolarDomain::calculateGeometryPoint(const QPointF &point,
-    bool &ok) const': takes a number to change where it is.
-  - Qt's 'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
-  - Qt's 'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
 
   What has no ritual
   ------------------
@@ -91,8 +87,8 @@ class PolarDomain(AbstractDomain):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's PolarDomain that has no cute function yet, '__init__',
-    'toAngularCoordinate', 'toRadialCoordinate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +194,48 @@ class PolarDomain(AbstractDomain):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @overload(QPointF, bool)
+  def calculateGeometryPoint(
+      self,
+      point: QPointF,
+      ok: bool,
+  ) -> Tuple[QPointF, bool]:
+    """
+    Calls Qt's 'QPointF PolarDomain::calculateGeometryPoint(const QPointF
+    &point, bool &ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polardomain.html#calculateGeometryPoint
+
+    Parameters
+    ----------
+
+    point : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[QPointF, bool]
+      A new cute QPointF around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'ok'.
+    """
+    #  QPointF PolarDomain::calculateGeometryPoint(const QPointF &point, bool
+    #      &ok) const
+    ok = ctypes.c_bool(ok)
+    address = self.uglySide.call(
+        'ritual_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb',
+        self._valueOf(point, 'QPointF'), ctypes.addressof(ok),
+    )
+    from ..QtCore import QPointF
+    given = QPointF._cuteOwning(address)
+    return given, ok.value
+
   @overload(QList[QPointF])
   def calculateGeometryPoints(self, list: QList[QPointF]) -> QList[QPointF]:
     """
@@ -230,6 +268,76 @@ class PolarDomain(AbstractDomain):
     )
     from ..QtCore import QPointF
     return QList[QPointF]._cuteOwning(address)
+
+  @overload(float, bool)
+  def toAngularCoordinate(
+      self,
+      value: float,
+      ok: bool,
+  ) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polardomain.html#toAngularCoordinate
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok) const
+    ok = ctypes.c_bool(ok)
+    given = self.uglySide.call(
+        'ritual_ZNK11PolarDomain19toAngularCoordinateEdRb',
+        value, ctypes.addressof(ok),
+    )
+    return given, ok.value
+
+  @overload(float, bool)
+  def toRadialCoordinate(self, value: float, ok: bool) -> Tuple[float, bool]:
+    """
+    Calls Qt's 'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polardomain.html#toRadialCoordinate
+
+    Parameters
+    ----------
+
+    value : float
+      Passed on as it is.
+
+    ok : bool
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    Returns
+    -------
+
+    Tuple[float, bool]
+      What Qt gave back. Then what Qt left in 'ok'.
+    """
+    #  qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok) const
+    ok = ctypes.c_bool(ok)
+    given = self.uglySide.call(
+        'ritual_ZNK11PolarDomain18toRadialCoordinateEdRb',
+        value, ctypes.addressof(ok),
+    )
+    return given, ok.value
 
   @overload(float, float)
   def polarCoordinateToPoint(
@@ -336,25 +444,3 @@ class PolarDomain(AbstractDomain):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def toAngularCoordinate(*__, **_) -> Never:
-    """
-    Qt's 'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'PolarDomain.toAngularCoordinate' has no cute function yet. Qt's "
-        "'qreal PolarDomain::toAngularCoordinate(qreal value, bool &ok) "
-        "const': takes a number to change where it is.")
-
-  @staticmethod
-  def toRadialCoordinate(*__, **_) -> Never:
-    """
-    Qt's 'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok)
-    const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'PolarDomain.toRadialCoordinate' has no cute function yet. Qt's "
-        "'qreal PolarDomain::toRadialCoordinate(qreal value, bool &ok) "
-        "const': takes a number to change where it is.")

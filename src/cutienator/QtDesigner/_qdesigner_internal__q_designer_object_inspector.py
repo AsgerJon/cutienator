@@ -17,10 +17,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
-from . import QDesignerObjectInspectorInterface
+from . import QDesignerObjectInspectorInterface, qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,10 +46,10 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerObjectInspector that
-  has a ritual and that Python can call so far, 5 names in all: 'metaObject',
-  'tr', 'selectObject', 'clearSelection', 'mainContainerChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  has a ritual and that Python can call so far, 6 names in all: 'metaObject',
+  'tr', 'selectObject', 'getSelection', 'clearSelection',
+  'mainContainerChanged'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +60,6 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
   - Qt's 'int
     qdesigner_internal::QDesignerObjectInspector::qt_metacall(QMetaObject::
     Call a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    qdesigner_internal::QDesignerObjectInspector::getSelection(Selection &s)
-    const': takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -88,8 +85,8 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's qdesigner_internal::QDesignerObjectInspector that has
-    no cute function yet, '__init__', 'getSelection', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    no cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,6 +308,31 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
         self._addressOf(o, 'QObject'),
     )
 
+  @overload(WAIT['qdesigner_internal.Selection'])
+  def getSelection(self, s: qdesigner_internal.Selection) -> None:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::QDesignerObjectInspector::getSelection(Selection &s)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerobjectinspector.html
+
+    Parameters
+    ----------
+
+    s : qdesigner_internal.Selection
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void qdesigner_internal::QDesignerObjectInspector::getSelection(
+    #      Selection &s) const
+    self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal24QDesignerObjectInspector12getSelec'
+        'tionERNS_9SelectionE',
+        self._addressOf(s),
+    )
+
   def clearSelection(self) -> None:
     """
     Calls Qt's 'void
@@ -343,16 +365,3 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
           'ritual_own_ZN18qdesigner_internal24QDesignerObjectInspector20mai'
           'nContainerChangedEv')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def getSelection(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::QDesignerObjectInspector::getSelection(Selection &s)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerObjectInspector.getSelection' has no "
-        "cute function yet. Qt's 'void "
-        "qdesigner_internal::QDesignerObjectInspector::getSelection(Selectio"
-        "n &s) const': takes a type Python has no way to hand over yet.")

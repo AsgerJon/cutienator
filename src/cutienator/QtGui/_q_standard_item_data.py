@@ -49,7 +49,8 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QStandardItemData::QStandardItemData(const std::pair<const int &,
-    const QVariant &> &p)': takes a type Python has no way to hand over yet.
+    const QVariant &> &p)': names 'std::pair<const int &, const QVariant &>',
+    which has no cute class yet.
   - Qt's 'QStandardItemData::~QStandardItemData()': the destructor: Python
     removes its C++ QStandardItemData by it, and has no other use for it.
 

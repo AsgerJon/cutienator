@@ -812,8 +812,8 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   @overload(QQuick3DObject.ItemChange, QQuick3DObject.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuick3DObject.ItemChange,
-      a1: QQuick3DObject.ItemChangeData,
+      change: QQuick3DObject.ItemChange,
+      value: QQuick3DObject.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void
@@ -825,10 +825,10 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     Parameters
     ----------
 
-    a0 : QQuick3DObject.ItemChange
+    change : QQuick3DObject.ItemChange
       Passed on as its number.
 
-    a1 : QQuick3DObject.ItemChangeData
+    value : QQuick3DObject.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
     """
@@ -841,7 +841,7 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
       ritual = (
           'ritual_own_ZN18QQuick3DRenderPass10itemChangeEN14QQuick3DObject1'
           '0ItemChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   @overload(QMetaProperty, QQuick3DPropertyChangedTracker.DirtyPropertyHint)
   def markTrackedPropertyDirty(

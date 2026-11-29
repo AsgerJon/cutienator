@@ -219,7 +219,7 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setItemHeight(self, a0: float) -> None:
+  def setItemHeight(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemHeight(qreal a0)'.
 
@@ -229,16 +229,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickAnchorsPrivate::setItemHeight(qreal a0)
-    self.uglySide.call(
-        'ritual_ZN20QQuickAnchorsPrivate13setItemHeightEd', a0,
-    )
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate13setItemHeightEd', v)
 
   @overload(float)
-  def setItemWidth(self, a0: float) -> None:
+  def setItemWidth(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemWidth(qreal a0)'.
 
@@ -248,14 +246,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickAnchorsPrivate::setItemWidth(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate12setItemWidthEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate12setItemWidthEd', v)
 
   @overload(float)
-  def setItemX(self, a0: float) -> None:
+  def setItemX(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemX(qreal a0)'.
 
@@ -264,14 +262,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickAnchorsPrivate::setItemX(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate8setItemXEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate8setItemXEd', v)
 
   @overload(float)
-  def setItemY(self, a0: float) -> None:
+  def setItemY(self, v: float) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemY(qreal a0)'.
 
@@ -280,14 +278,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : float
+    v : float
       Passed on as it is.
     """
     #  void QQuickAnchorsPrivate::setItemY(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate8setItemYEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickAnchorsPrivate8setItemYEd', v)
 
   @overload(QPointF)
-  def setItemPos(self, a0: QPointF) -> None:
+  def setItemPos(self, v: QPointF) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemPos(const QPointF &a0)'.
 
@@ -297,18 +295,18 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QPointF
+    v : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
     """
     #  void QQuickAnchorsPrivate::setItemPos(const QPointF &a0)
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate10setItemPosERK7QPointF',
-        self._valueOf(a0, 'QPointF'),
+        self._valueOf(v, 'QPointF'),
     )
 
   @overload(QSizeF)
-  def setItemSize(self, a0: QSizeF) -> None:
+  def setItemSize(self, v: QSizeF) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::setItemSize(const QSizeF &a0)'.
 
@@ -318,14 +316,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : QSizeF
+    v : QSizeF
       Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
       own.
     """
     #  void QQuickAnchorsPrivate::setItemSize(const QSizeF &a0)
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate11setItemSizeERK6QSizeF',
-        self._valueOf(a0),
+        self._valueOf(v),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,7 +392,7 @@ class QQuickAnchorsPrivate(QObjectPrivate):
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def clearItem(self, a0: Optional[QQuickItem]) -> None:
+  def clearItem(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::clearItem(QQuickItem *a0)'.
 
@@ -404,19 +402,19 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchorsPrivate::clearItem(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate9clearItemEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def addDepend(self, a0: Optional[QQuickItem]) -> None:
+  def addDepend(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::addDepend(QQuickItem *a0)'.
 
@@ -426,19 +424,19 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchorsPrivate::addDepend(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate9addDependEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QQuickItem)
   @overload(NoneType)
-  def remDepend(self, a0: Optional[QQuickItem]) -> None:
+  def remDepend(self, item: Optional[QQuickItem]) -> None:
     """
     Calls Qt's 'void QQuickAnchorsPrivate::remDepend(QQuickItem *a0)'.
 
@@ -448,14 +446,14 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    a0 : Optional[QQuickItem]
+    item : Optional[QQuickItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickAnchorsPrivate::remDepend(QQuickItem *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate9remDependEP10QQuickItem',
-        self._addressOf(a0),
+        self._addressOf(item),
     )
 
   @overload(QQuickItem, QQuickGeometryChange, QRectF)
@@ -463,7 +461,7 @@ class QQuickAnchorsPrivate(QObjectPrivate):
   def itemGeometryChanged(
       self,
       a0: Optional[QQuickItem],
-      a1: QQuickGeometryChange,
+      change: QQuickGeometryChange,
       a2: QRectF,
   ) -> None:
     """
@@ -480,7 +478,7 @@ class QQuickAnchorsPrivate(QObjectPrivate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : QQuickGeometryChange
+    change : QQuickGeometryChange
       Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
       stays Python's own.
 
@@ -493,7 +491,7 @@ class QQuickAnchorsPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem'
         '20QQuickGeometryChangeRK6QRectF',
-        self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
+        self._addressOf(a0), self._valueOf(change), self._valueOf(a2),
     )
 
   def anchorPrivate(self) -> Optional[QQuickAnchorsPrivate]:

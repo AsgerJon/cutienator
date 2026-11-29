@@ -50,9 +50,9 @@ class QSqlCachedResult(QSqlResult):
     takes in Python what 'QSqlCachedResultPrivate
     *QSqlCachedResult::d_func()' takes.
   - Qt's 'bool QSqlCachedResult::gotoNext(ValueCache &values, int index)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'ValueCache &QSqlCachedResult::cache()': gives a type Python has no
-    way to take yet.
+    names 'QSqlCachedResult::ValueCache', which has no cute class yet.
+  - Qt's 'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>',
+    which has no cute class yet.
   - Qt's 'void QSqlCachedResult::virtual_hook(int id, void *data)': names
     'void', which has no cute class yet.
 
@@ -391,21 +391,21 @@ class QSqlCachedResult(QSqlResult):
   @staticmethod
   def cache(*__, **_) -> Never:
     """
-    Qt's 'ValueCache &QSqlCachedResult::cache()': gives a type Python has no
-    way to take yet.
+    Qt's 'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSqlCachedResult.cache' has no cute function yet. Qt's "
-        "'ValueCache &QSqlCachedResult::cache()': gives a type Python has "
-        "no way to take yet.")
+        "'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def gotoNext(*__, **_) -> Never:
     """
     Qt's 'bool QSqlCachedResult::gotoNext(ValueCache &values, int index)':
-    takes a type Python has no way to hand over yet.
+    names 'QSqlCachedResult::ValueCache', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSqlCachedResult.gotoNext' has no cute function yet. Qt's 'bool "
-        "QSqlCachedResult::gotoNext(ValueCache &values, int index)': takes "
-        "a type Python has no way to hand over yet.")
+        "QSqlCachedResult::gotoNext(ValueCache &values, int index)': names "
+        "'QSqlCachedResult::ValueCache', which has no cute class yet.")

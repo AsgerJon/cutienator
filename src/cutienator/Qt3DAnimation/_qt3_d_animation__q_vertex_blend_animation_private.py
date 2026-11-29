@@ -13,6 +13,7 @@ Qt3DAnimation::QVertexBlendAnimationPrivate binding of the Qt C++
 #  is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -23,7 +24,7 @@ from ..QtCore import QAbstractAnimationPrivate
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
 
 class QVertexBlendAnimationPrivate(QAbstractAnimationPrivate):
@@ -40,17 +41,13 @@ class QVertexBlendAnimationPrivate(QAbstractAnimationPrivate):
   -----------
 
   Every function of Qt's Qt3DAnimation::QVertexBlendAnimationPrivate that has
-  a ritual and that Python can call so far, 2 names in all:
-  'updateAnimation', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  a ritual and that Python can call so far, 3 names in all:
+  'getAttributesInPosition', 'updateAnimation', 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    Qt3DAnimation::QVertexBlendAnimationPrivate::getAttributesInPosition(
-    float position, int *target0, int *target1, float *interpolator)': takes
-    a number to change where it is.
   - Qt's 'const QVertexBlendAnimation
     *Qt3DAnimation::QVertexBlendAnimationPrivate::q_func() const': takes in
     Python what 'QVertexBlendAnimation
@@ -67,9 +64,6 @@ class QVertexBlendAnimationPrivate(QAbstractAnimationPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::QVertexBlendAnimationPrivate.
-  - Each name of Qt's Qt3DAnimation::QVertexBlendAnimationPrivate that has no
-    cute function yet, 'getAttributesInPosition', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +143,45 @@ class QVertexBlendAnimationPrivate(QAbstractAnimationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
+  def getAttributesInPosition(
+      self,
+      position: float,
+  ) -> Tuple[int, int, float]:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QVertexBlendAnimationPrivate::getAttributesInPosition(
+    float position, int *target0, int *target1, float *interpolator)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qvertexblendanimationprivate.html
+
+    Parameters
+    ----------
+
+    position : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int, float]
+      What Qt left in 'target0', 'target1' and 'interpolator', in that order.
+    """
+    #  void Qt3DAnimation::QVertexBlendAnimationPrivate::
+    #      getAttributesInPosition(float position, int *target0, int
+    #      *target1, float *interpolator)
+    target0 = ctypes.c_int()
+    target1 = ctypes.c_int()
+    interpolator = ctypes.c_float()
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation28QVertexBlendAnimationPrivate23getAttribu'
+        'tesInPositionEfPiS1_Pf',
+        position, ctypes.addressof(target0), ctypes.addressof(target1),
+        ctypes.addressof(interpolator),
+    )
+    return target0.value, target1.value, interpolator.value
+
+  @overload(float)
   def updateAnimation(self, position: float) -> None:
     """
     Calls Qt's 'void
@@ -194,18 +227,3 @@ class QVertexBlendAnimationPrivate(QAbstractAnimationPrivate):
         'ritual_ZN13Qt3DAnimation28QVertexBlendAnimationPrivate6q_funcEv',
     )
     return Qt3DAnimation.QVertexBlendAnimation._cuteAt(address)
-
-  @staticmethod
-  def getAttributesInPosition(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DAnimation::QVertexBlendAnimationPrivate::getAttributesInPosition(
-    float position, int *target0, int *target1, float *interpolator)': takes
-    a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QVertexBlendAnimationPrivate.getAttributesInPosition"
-        "' has no cute function yet. Qt's 'void "
-        "Qt3DAnimation::QVertexBlendAnimationPrivate::getAttributesInPositio"
-        "n(float position, int *target0, int *target1, float "
-        "*interpolator)': takes a number to change where it is.")

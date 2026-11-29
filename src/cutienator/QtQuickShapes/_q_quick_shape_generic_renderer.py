@@ -13,6 +13,7 @@ QQuickShapeGenericRenderer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -62,13 +63,13 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeGenericRenderer that has a ritual and
-  that Python can call so far, 19 names in all: 'setPath', 'setStrokeColor',
-  'setStrokeWidth', 'setCosmeticStroke', 'setFillColor', 'setFillRule',
-  'setJoinStyle', 'setCapStyle', 'setFillGradient', 'setStrokeGradient',
-  'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
-  'endSync', 'flags', 'handleSceneChange', 'updateNode', 'setRootNode',
-  'maybeUpdateAsyncItem'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 20 names in all: 'beginSync', 'setPath',
+  'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
+  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setFillGradient',
+  'setStrokeGradient', 'setFillTextureProvider', 'setFillTransform',
+  'setTriangulationScale', 'endSync', 'flags', 'handleSceneChange',
+  'updateNode', 'setRootNode', 'maybeUpdateAsyncItem'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +77,10 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeGenericRenderer::~QQuickShapeGenericRenderer()': the
     destructor: Python removes its C++ QQuickShapeGenericRenderer by it, and
     has no other use for it.
-  - Qt's 'void QQuickShapeGenericRenderer::beginSync(int totalCount, bool
-    *countChanged)': takes a number to change where it is.
   - Qt's 'void QQuickShapeGenericRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': takes a type Python has no way to hand over
-    yet.
+    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
+    class yet.
   - Qt's 'void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *)
     a0, void *a1)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickShapeGenericRenderer::triangulateFill(const QPainterPath
@@ -779,6 +778,36 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def beginSync(self, totalCount: int) -> bool:
+    """
+    Calls Qt's 'void QQuickShapeGenericRenderer::beginSync(int totalCount,
+    bool *countChanged)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericrenderer.html#beginSync
+
+    Parameters
+    ----------
+
+    totalCount : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'countChanged', in that order.
+    """
+    #  void QQuickShapeGenericRenderer::beginSync(int totalCount, bool
+    #      *countChanged)
+    countChanged = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN26QQuickShapeGenericRenderer9beginSyncEiPb',
+        totalCount, ctypes.addressof(countChanged),
+    )
+    return countChanged.value
 
   @overload(bool)
   def endSync(self, async_: bool) -> None:

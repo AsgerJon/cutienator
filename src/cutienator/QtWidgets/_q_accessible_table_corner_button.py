@@ -80,6 +80,13 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleTableCornerButton'
 
+  #  What C++ makes a QAccessibleTableCornerButton of, unasked, where a
+  #  QAccessibleTableCornerButton is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QAccessibleTableCornerButton is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QAbstractItemView',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -193,7 +200,7 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
     return self.uglySide.call(ritual)
 
   @overload(int, int)
-  def childAt(self, a0: int, a1: int) -> Optional[QAccessibleInterface]:
+  def childAt(self, x: int, y: int) -> Optional[QAccessibleInterface]:
     """
     Calls Qt's 'QAccessibleInterface
     *QAccessibleTableCornerButton::childAt(int a0, int a1) const'.
@@ -204,10 +211,10 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
     Parameters
     ----------
 
-    a0 : int
+    x : int
       Passed on as it is.
 
-    a1 : int
+    y : int
       Passed on as it is.
 
     Returns
@@ -222,7 +229,7 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
     ritual = 'ritual_ZNK28QAccessibleTableCornerButton7childAtEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK28QAccessibleTableCornerButton7childAtEii'
-    address = self.uglySide.call(ritual, a0, a1)
+    address = self.uglySide.call(ritual, x, y)
     return QAccessibleInterface._cuteAt(address)
 
   def childCount(self) -> int:
@@ -355,7 +362,7 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAccessible.Text, str)
-  def setText(self, a0: QAccessible.Text, a1: str) -> None:
+  def setText(self, a0: QAccessible.Text, text: str) -> None:
     """
     Calls Qt's 'void QAccessibleTableCornerButton::setText(QAccessible::Text
     a0, const QString &a1)'.
@@ -369,7 +376,7 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
     a0 : QAccessible.Text
       Passed on as its number.
 
-    a1 : str
+    text : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QAccessibleTableCornerButton::setText(QAccessible::Text a0, const
@@ -381,7 +388,7 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
       ritual = (
           'ritual_own_ZN28QAccessibleTableCornerButton7setTextEN11QAccessib'
           'le4TextERK7QString')
-    self.uglySide.call(ritual, a0.value, a1)
+    self.uglySide.call(ritual, a0.value, text)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

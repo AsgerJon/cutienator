@@ -64,7 +64,7 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
   'vertexShaderCodeChanged', 'tessellationControlShaderCodeChanged',
   'tessellationEvaluationShaderCodeChanged', 'geometryShaderCodeChanged',
   'fragmentShaderCodeChanged', 'computeShaderCodeChanged', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +76,6 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QShaderProgramBuilder::~QShaderProgramBuilder()': the
     destructor: Python never removes a C++ Qt3DRender::QShaderProgramBuilder.
-  - Qt's 'Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
-    QShaderProgramBuilderPrivate &dd, Qt3DCore::QNode *parent)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'const QShaderProgramBuilderPrivate
     *Qt3DRender::QShaderProgramBuilder::d_func() const': takes in Python what
     'QShaderProgramBuilderPrivate
@@ -765,6 +762,42 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     self._noteCreation(QShaderProgramBuilder, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'])
+  @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QShaderProgramBuilderPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
+    QShaderProgramBuilderPrivate &dd, Qt3DCore::QNode *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderprogrambuilder.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QShaderProgramBuilderPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
+    #      QShaderProgramBuilderPrivate &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QShaderProgramBuilder, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1ERNS_28QShaderProgra'
+        'mBuilderPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

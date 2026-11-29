@@ -67,7 +67,8 @@ class QQuickTransition(QObject):
   - Qt's 'QQuickTransitionInstance
     *QQuickTransition::prepare(QQuickStateOperation::ActionList &actions,
     QList<QQmlProperty> &after, QQuickTransitionManager *end, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateOperation::ActionList', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -147,6 +148,12 @@ class QQuickTransition(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickTransition'
+
+  #  What C++ makes a QQuickTransition of, unasked, where a QQuickTransition
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQuickTransition is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ QQuickTransition Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -247,7 +254,7 @@ class QQuickTransition(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  def setFromState(self, a0: str) -> None:
+  def setFromState(self, f: str) -> None:
     """
     Calls Qt's 'void QQuickTransition::setFromState(const QString &a0)'.
 
@@ -256,16 +263,16 @@ class QQuickTransition(QObject):
     Parameters
     ----------
 
-    a0 : str
+    f : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickTransition::setFromState(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QQuickTransition12setFromStateERK7QString', a0,
+        'ritual_ZN16QQuickTransition12setFromStateERK7QString', f,
     )
 
   @overload(str)
-  def setToState(self, a0: str) -> None:
+  def setToState(self, t: str) -> None:
     """
     Calls Qt's 'void QQuickTransition::setToState(const QString &a0)'.
 
@@ -274,16 +281,16 @@ class QQuickTransition(QObject):
     Parameters
     ----------
 
-    a0 : str
+    t : str
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QQuickTransition::setToState(const QString &a0)
     self.uglySide.call(
-        'ritual_ZN16QQuickTransition10setToStateERK7QString', a0,
+        'ritual_ZN16QQuickTransition10setToStateERK7QString', t,
     )
 
   @overload(bool)
-  def setReversible(self, a0: bool) -> None:
+  def setReversible(self, r: bool) -> None:
     """
     Calls Qt's 'void QQuickTransition::setReversible(bool a0)'.
 
@@ -293,11 +300,11 @@ class QQuickTransition(QObject):
     Parameters
     ----------
 
-    a0 : bool
+    r : bool
       Passed on as it is.
     """
     #  void QQuickTransition::setReversible(bool a0)
-    self.uglySide.call('ritual_ZN16QQuickTransition13setReversibleEb', a0)
+    self.uglySide.call('ritual_ZN16QQuickTransition13setReversibleEb', r)
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
@@ -455,12 +462,13 @@ class QQuickTransition(QObject):
     Qt's 'QQuickTransitionInstance
     *QQuickTransition::prepare(QQuickStateOperation::ActionList &actions,
     QList<QQmlProperty> &after, QQuickTransitionManager *end, QObject
-    *defaultTarget)': takes a type Python has no way to hand over yet.
+    *defaultTarget)': names 'QQuickStateOperation::ActionList', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QQuickTransition.prepare' has no cute function yet. Qt's "
         "'QQuickTransitionInstance "
         "*QQuickTransition::prepare(QQuickStateOperation::ActionList "
         "&actions, QList<QQmlProperty> &after, QQuickTransitionManager "
-        "*end, QObject *defaultTarget)': takes a type Python has no way to "
-        "hand over yet.")
+        "*end, QObject *defaultTarget)': names "
+        "'QQuickStateOperation::ActionList', which has no cute class yet.")

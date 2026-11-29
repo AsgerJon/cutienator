@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractTextDocumentLayoutPrivate = WAIT['QAbstractTextDocumentLayoutPrivate']
   QPaintDevice = WAIT['QPaintDevice']
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
@@ -62,7 +63,7 @@ class QAbstractTextDocumentLayout(QObject):
   'unregisterHandler', 'handlerForObject', 'update', 'updateBlock',
   'documentSizeChanged', 'pageCountChanged', 'documentChanged',
   'resizeInlineObject', 'positionInlineObject', 'drawInlineObject',
-  'formatIndex', 'format'. It can be made from Python, in 1 way; see
+  'formatIndex', 'format'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -78,9 +79,6 @@ class QAbstractTextDocumentLayout(QObject):
     *QAbstractTextDocumentLayout::d_func()' takes.
   - Qt's 'QAbstractTextDocumentLayout::~QAbstractTextDocumentLayout()': the
     destructor: Python never removes a C++ QAbstractTextDocumentLayout.
-  - Qt's 'QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
-    QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)': takes a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -913,6 +911,41 @@ class QAbstractTextDocumentLayout(QObject):
     self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.call(
         'ritual_ZN27QAbstractTextDocumentLayoutC1EP13QTextDocument',
         self._addressOf(doc),
+    ))
+
+  @overload(QAbstractTextDocumentLayoutPrivate, QTextDocument)
+  @overload(QAbstractTextDocumentLayoutPrivate, NoneType)
+  def __init__(
+      self,
+      p: QAbstractTextDocumentLayoutPrivate,
+      document: Optional[QTextDocument],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
+    QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracttextdocumentlayout.html
+
+    Parameters
+    ----------
+
+    p : QAbstractTextDocumentLayoutPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    document : Optional[QTextDocument]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(
+    #      QAbstractTextDocumentLayoutPrivate &a0, QTextDocument *a1)
+    self._noteCreation(QAbstractTextDocumentLayout, lambda: Rituals.call(
+        'ritual_ZN27QAbstractTextDocumentLayoutC1ER34QAbstractTextDocumentL'
+        'ayoutPrivateP13QTextDocument',
+        self._addressOf(p), self._addressOf(document),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

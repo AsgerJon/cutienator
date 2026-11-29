@@ -22,7 +22,7 @@ from ..QtCore import Qt
 from ..QtGui import QDropEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,16 +45,13 @@ class QQuickDropEventEx(QDropEvent):
   -----------
 
   Every function of Qt's QQuickDropEventEx that has a ritual and that Python
-  can call so far, 1 name in all: 'setProposedAction'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'setProposedAction', 'copyActions'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQuickDropEventEx::copyActions(const QDropEvent &from)': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'void QQuickDropEventEx::copyActions(QDropEvent *to, const
-    QDropEvent &from)': takes a type Python has no way to hand over yet.
   - Qt's 'QQuickDropEventEx::~QQuickDropEventEx()': the destructor: Python
     removes its C++ QQuickDropEventEx by it, and has no other use for it.
 
@@ -70,9 +67,6 @@ class QQuickDropEventEx(QDropEvent):
     is as in C++.
   - A function giving a QQuickDropEventEx back gives a copy the ritual made
     for Python, in a new cute QQuickDropEventEx.
-  - Each name of Qt's QQuickDropEventEx that has no cute function yet,
-    'copyActions', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,17 +192,50 @@ class QQuickDropEventEx(QDropEvent):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QDropEvent)
+  def copyActions(self, from_: QDropEvent) -> None:
+    """
+    Calls Qt's 'void QQuickDropEventEx::copyActions(const QDropEvent &from)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdropeventex.html#copyActions
+
+    Parameters
+    ----------
+
+    from_ : QDropEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QQuickDropEventEx::copyActions(const QDropEvent &from)
+    self.uglySide.call(
+        'ritual_ZN17QQuickDropEventEx11copyActionsERK10QDropEvent',
+        self._addressOf(from_),
+    )
+
   @staticmethod
-  def copyActions(*__, **_) -> Never:
+  @overload(QDropEvent, QDropEvent)
+  @overload(NoneType, QDropEvent)
+  def copyActions(to: Optional[QDropEvent], from_: QDropEvent) -> None:
     """
-    - Qt's 'void QQuickDropEventEx::copyActions(const QDropEvent &from)':
-      takes a type Python has no way to hand over yet.
-    - Qt's 'void QQuickDropEventEx::copyActions(QDropEvent *to, const
-      QDropEvent &from)': takes a type Python has no way to hand over yet.
+    Calls Qt's 'void QQuickDropEventEx::copyActions(QDropEvent *to, const
+    QDropEvent &from)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickdropeventex.html#copyActions
+
+    Parameters
+    ----------
+
+    to : Optional[QDropEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    from_ : QDropEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
     """
-    raise NotImplementedError(
-        "'QQuickDropEventEx.copyActions' has no cute function yet. Qt's "
-        "'void QQuickDropEventEx::copyActions(const QDropEvent &from)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QQuickDropEventEx::copyActions(QDropEvent *to, const QDropEvent "
-        "&from)': takes a type Python has no way to hand over yet.")
+    #  void QQuickDropEventEx::copyActions(QDropEvent *to, const QDropEvent
+    #      &from)
+    Rituals.call(
+        'ritual_ZN17QQuickDropEventEx11copyActionsEP10QDropEventRKS0_',
+        CuteMixin._addressOf(to), CuteMixin._addressOf(from_),
+    )

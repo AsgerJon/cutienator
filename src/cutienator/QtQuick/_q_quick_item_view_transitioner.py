@@ -68,7 +68,8 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     has no other use for it.
   - Qt's 'const QList<int>
     &QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransitioner::
-    TransitionType type) const': gives a type Python has no way to take yet.
+    TransitionType type) const': gives 'QList<int>', which has no cute class
+    yet.
   - Qt's 'void QQuickItemViewTransitioner::finishedTransition(
     QQuickItemViewTransitionJob *job, QQuickItemViewTransitionableItem
     *item)': names 'QQuickItemViewTransitionJob', which has no cute class
@@ -460,11 +461,12 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'const QList<int>
     &QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransitioner::
-    TransitionType type) const': gives a type Python has no way to take yet.
+    TransitionType type) const': gives 'QList<int>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQuickItemViewTransitioner.targetIndexes' has no cute function "
         "yet. Qt's 'const QList<int> "
         "&QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransition"
-        "er::TransitionType type) const': gives a type Python has no way to "
-        "take yet.")
+        "er::TransitionType type) const': gives 'QList<int>', which has no "
+        "cute class yet.")

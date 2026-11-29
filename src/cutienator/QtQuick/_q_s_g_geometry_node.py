@@ -18,11 +18,12 @@ from . import QSGBasicGeometryNode
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QSGMaterial
+  from . import QSGGeometryNodePrivate, QSGMaterial
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSGGeometryNodePrivate = WAIT['QSGGeometryNodePrivate']
   QSGMaterial = WAIT['QSGMaterial']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -45,15 +46,13 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   can call so far, 9 names in all: 'setMaterial', 'material',
   'setOpaqueMaterial', 'opaqueMaterial', 'activeMaterial', 'setRenderOrder',
   'renderOrder', 'setInheritedOpacity', 'inheritedOpacity'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGGeometryNode::~QSGGeometryNode()': the destructor: Python never
     removes a C++ QSGGeometryNode.
-  - Qt's 'QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -79,6 +78,12 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGGeometryNode'
+
+  #  What C++ makes a QSGGeometryNode of, unasked, where a QSGGeometryNode is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QSGGeometryNode is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QSGGeometryNodePrivate',)
 
   #  A C++ QSGGeometryNode Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -297,6 +302,29 @@ class QSGGeometryNode(QSGBasicGeometryNode):
     #  QSGGeometryNode::QSGGeometryNode()
     self._noteCreation(QSGGeometryNode, lambda: Rituals.call(
         'ritual_ZN15QSGGeometryNodeC1Ev',
+    ))
+
+  @overload(QSGGeometryNodePrivate)
+  def __init__(self, dd: QSGGeometryNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometrynode.html#QSGGeometryNode
+
+    Parameters
+    ----------
+
+    dd : QSGGeometryNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)
+    self._noteCreation(QSGGeometryNode, lambda: Rituals.call(
+        'ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

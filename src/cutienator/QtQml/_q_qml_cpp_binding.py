@@ -59,14 +59,16 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     QQmlCppBinding::createTranslationBindingForBindable(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, QObject
     *bindingTarget, int metaPropertyIndex, const QQmlTranslation
-    &translationData, const QString &propertyName)': takes a type Python has
-    no way to hand over yet.
+    &translationData, const QString &propertyName)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'void QQmlCppBinding::createTranslationBindingForNonBindable(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlSourceLocation &location, const QQmlTranslation &translationData,
     QObject *thisObject, QObject *bindingTarget, int metaPropertyIndex, const
-    QString &propertyName, int valueTypePropertyIndex)': takes a type Python
-    has no way to hand over yet.
+    QString &propertyName, int valueTypePropertyIndex)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
   - Qt's 'QQmlCppBinding::~QQmlCppBinding()': the destructor: Python removes
     its C++ QQmlCppBinding by it, and has no other use for it.
 
@@ -328,8 +330,9 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     QQmlCppBinding::createTranslationBindingForBindable(const
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, QObject
     *bindingTarget, int metaPropertyIndex, const QQmlTranslation
-    &translationData, const QString &propertyName)': takes a type Python has
-    no way to hand over yet.
+    &translationData, const QString &propertyName)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlCppBinding.createTranslationBindingForBindable' has no cute "
@@ -337,8 +340,9 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
         "QQmlCppBinding::createTranslationBindingForBindable(const "
         "QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, QObject "
         "*bindingTarget, int metaPropertyIndex, const QQmlTranslation "
-        "&translationData, const QString &propertyName)': takes a type "
-        "Python has no way to hand over yet.")
+        "&translationData, const QString &propertyName)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")
 
   @staticmethod
   def createTranslationBindingForNonBindable(*__, **_) -> Never:
@@ -347,8 +351,9 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &unit, const
     QQmlSourceLocation &location, const QQmlTranslation &translationData,
     QObject *thisObject, QObject *bindingTarget, int metaPropertyIndex, const
-    QString &propertyName, int valueTypePropertyIndex)': takes a type Python
-    has no way to hand over yet.
+    QString &propertyName, int valueTypePropertyIndex)': names
+    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlCppBinding.createTranslationBindingForNonBindable' has no "
@@ -358,5 +363,6 @@ class QQmlCppBinding(CuteMixin, metaclass=MetaCute):
         "QQmlSourceLocation &location, const QQmlTranslation "
         "&translationData, QObject *thisObject, QObject *bindingTarget, int "
         "metaPropertyIndex, const QString &propertyName, int "
-        "valueTypePropertyIndex)': takes a type Python has no way to hand "
-        "over yet.")
+        "valueTypePropertyIndex)': names "
+        "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
+        "cute class yet.")

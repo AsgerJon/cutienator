@@ -30,6 +30,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGeoRouteParserPrivate = WAIT['QGeoRouteParserPrivate']
   QGeoRouteRequest = WAIT['QGeoRouteRequest']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,9 +51,8 @@ class QGeoRouteParser(QObject):
 
   Every function of Qt's QGeoRouteParser that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'requestUrl', 'trafficSide', 'setTrafficSide', 'trafficSideChanged'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'requestUrl', 'trafficSide', 'setTrafficSide', 'trafficSideChanged'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +67,8 @@ class QGeoRouteParser(QObject):
   - Qt's 'QGeoRouteParser::~QGeoRouteParser()': the destructor: Python never
     removes a C++ QGeoRouteParser.
   - Qt's 'QGeoRouteReply::Error QGeoRouteParser::parseReply(QList<QGeoRoute>
-    &routes, QString &errorString, const QByteArray &reply) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QGeoRouteParser::QGeoRouteParser(QGeoRouteParserPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
+    &routes, QString &errorString, const QByteArray &reply) const': names
+    'QList<QGeoRoute>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,8 +90,8 @@ class QGeoRouteParser(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGeoRouteParser that has no cute function yet,
-    '__init__', 'parseReply', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'parseReply', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QGeoRouteParser, each a class in here as in
@@ -162,6 +160,12 @@ class QGeoRouteParser(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoRouteParser'
+
+  #  What C++ makes a QGeoRouteParser of, unasked, where a QGeoRouteParser is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QGeoRouteParser is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QGeoRouteParserPrivate',)
 
   #  A C++ QGeoRouteParser Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -288,17 +292,39 @@ class QGeoRouteParser(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QGeoRouteParserPrivate)
+  @overload(QGeoRouteParserPrivate, QObject)
+  @overload(QGeoRouteParserPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QGeoRouteParserPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QGeoRouteParser::QGeoRouteParser(QGeoRouteParserPrivate &dd,
-    QObject *parent)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QGeoRouteParser::QGeoRouteParser(QGeoRouteParserPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparser.html#QGeoRouteParser
+
+    Parameters
+    ----------
+
+    dd : QGeoRouteParserPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QGeoRouteParser.__init__' has no cute function yet. Qt's "
-        "'QGeoRouteParser::QGeoRouteParser(QGeoRouteParserPrivate &dd, "
-        "QObject *parent)': takes a type Python has no way to hand over yet."
-    )
+    #  QGeoRouteParser::QGeoRouteParser(QGeoRouteParserPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QGeoRouteParser, lambda: Rituals.call(
+        'ritual_ZN15QGeoRouteParserC1ER22QGeoRouteParserPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,12 +389,12 @@ class QGeoRouteParser(QObject):
   def parseReply(*__, **_) -> Never:
     """
     Qt's 'QGeoRouteReply::Error QGeoRouteParser::parseReply(QList<QGeoRoute>
-    &routes, QString &errorString, const QByteArray &reply) const': takes a
-    type Python has no way to hand over yet.
+    &routes, QString &errorString, const QByteArray &reply) const': names
+    'QList<QGeoRoute>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QGeoRouteParser.parseReply' has no cute function yet. Qt's "
         "'QGeoRouteReply::Error "
         "QGeoRouteParser::parseReply(QList<QGeoRoute> &routes, QString "
-        "&errorString, const QByteArray &reply) const': takes a type Python "
-        "has no way to hand over yet.")
+        "&errorString, const QByteArray &reply) const': names "
+        "'QList<QGeoRoute>', which has no cute class yet.")

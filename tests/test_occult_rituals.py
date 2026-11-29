@@ -45,6 +45,7 @@ _STOP = 'ritual_ZN16QCoreApplication4exitEi'
 _LIBRARY = """
 extern "C" int ritual_cutie_plus(int x) { return x + 1; }
 extern "C" double ritual_cutie_half(double x) { return x / 2; }
+extern "C" const char *ritual_cutie_same(const char *x) { return x; }
 """
 
 
@@ -481,6 +482,7 @@ class TestOccultRituals(BaseTest):
     self._ritual('QtCute', 'q_a', dict(
         ritual_cutie_plus=['int', 'int'],
         ritual_cutie_half=['double', 'double'],
+        ritual_cutie_same=['chars', 'chars'],
         ritual_cutie_gone=['nothing']))
     self._ritual('QtCore', 'q_string', {
         name: ['nothing'] for name in (*_TEXT, _STOP)})
@@ -524,6 +526,72 @@ class TestOccultRituals(BaseTest):
       Rituals.getOpened('QtCute')
     self.assertIn('Rituals.summon()', str(caught.exception))
 
+  def _refused(self, needed: bytes) -> str:
+    """A part QtCute whose target file the system refuses: bytes that
+    are no shared object, holding a name a target file needs, as one
+    built against a version of Qt needs a private function of it."""
+    self._ritual('QtCute', 'q_a', dict(ritual_a=['nothing']))
+    self._qt('QtCute')
+    self._openable()
+    target = Rituals.getTargetFile('QtCute')
+    with open(target, 'wb') as file:
+      file.write(b'no shared object, needing ' + needed)
+    return target
+
+  def test_a_target_file_built_against_another_qt(self) -> None:
+    """A target file built against another version of Qt than this
+    machine runs is refused with both versions named, and how to build
+    it again; the system's words are kept as the cause."""
+    target = self._refused(b'_ZN14QObjectPrivateC2E16QtPrivate_6_12_0')
+    with mock.patch.object(Rituals, '_findRunningQtVersion',
+                           return_value='6.12.1'):
+      with self.assertRaises(OSError) as caught:
+        Rituals.getOpened('QtCute')
+    said = str(caught.exception)
+    for words in (target, 'against Qt 6.12.0', 'runs Qt 6.12.1',
+                  'check_summon.py REPORT_FILE QtCute'):
+      self.assertIn(words, said)
+    self.assertIsInstance(caught.exception.__cause__, OSError)
+
+  def test_a_target_file_built_against_this_qt(self) -> None:
+    """A target file built against the very Qt this machine runs, and
+    refused all the same, is refused in the system's own words."""
+    self._refused(b'_ZN14QObjectPrivateC2E16QtPrivate_6_12_1')
+    with mock.patch.object(Rituals, '_findRunningQtVersion',
+                           return_value='6.12.1'):
+      with self.assertRaises(OSError) as caught:
+        Rituals.getOpened('QtCute')
+    self.assertNotIn('was built against', str(caught.exception))
+    self.assertIsNone(caught.exception.__cause__)
+
+  def test_a_target_file_that_names_no_version(self) -> None:
+    """A target file needing no private function named by a version of
+    Qt says nothing of a version, and the Qt here is not asked."""
+    self._refused(b'_ZN7QObjectC2EPS_')
+    with mock.patch.object(Rituals, '_findRunningQtVersion') as asked:
+      with self.assertRaises(OSError) as caught:
+        Rituals.getOpened('QtCute')
+    asked.assert_not_called()
+    self.assertNotIn('was built against', str(caught.exception))
+
+  def test_the_version_of_the_qt_here(self) -> None:
+    """The Qt here says its version by 'qVersion' of its QtCore; there is
+    none to ask where QtCore is missing, cannot be opened, or has no
+    'qVersion'."""
+    self.assertIsNone(Rituals._findRunningQtVersion())
+    self._qt('QtCore')
+    self.assertIsNone(Rituals._findRunningQtVersion())
+    qtCore = mock.Mock()
+    qtCore.qVersion.return_value = b'6.12.1'
+    with mock.patch.object(ctypes, 'CDLL', return_value=qtCore) as opening:
+      self.assertEqual(Rituals._findRunningQtVersion(), '6.12.1')
+    opening.assert_called_once_with(
+        os.path.join(self.lib, 'libQt6Core.so.6'))
+    self.assertEqual(qtCore.qVersion.restype, ctypes.c_char_p)
+    self.assertEqual(qtCore.qVersion.argtypes, [])
+    with mock.patch.object(ctypes, 'CDLL', return_value=mock.Mock(spec=[])):
+      self.assertIsNone(Rituals._findRunningQtVersion())
+
   def test_opening_that_leaves_nothing_does_not_loop(self) -> None:
     """When opening leaves nothing open, asking raises, not loops."""
     with mock.patch.object(Rituals, '_createOpened'):
@@ -564,6 +632,20 @@ class TestOccultRituals(BaseTest):
     self.assertEqual(Rituals.call('ritual_cutie_plus', 41), 42)
     self.assertEqual(
         Rituals.callFrom('QtCute', 'ritual_cutie_half', 5.0), 2.5)
+
+  def test_text_as_c_has_it(self) -> None:
+    """Text as C has it goes in as 'bytes', and comes back as the address
+    of its first character, which reads the bytes, zero bytes and all;
+    no address comes back as None."""
+    self._opened()
+    opened = Rituals.getOpened('QtCute')
+    self.assertEqual(opened.ritual_cutie_same.restype, ctypes.c_void_p)
+    self.assertEqual(opened.ritual_cutie_same.argtypes, [ctypes.c_char_p])
+    given = b'a\x00b'
+    address = Rituals.call('ritual_cutie_same', given)
+    self.assertIsInstance(address, int)
+    self.assertEqual(ctypes.string_at(address, 3), given)
+    self.assertIsNone(Rituals.call('ritual_cutie_same', None))
 
   def test_a_ritual_compiled_out_here(self) -> None:
     """A ritual the target file does not offer, with no reason left
@@ -813,6 +895,23 @@ class TestOccultRituals(BaseTest):
       self.assertEqual(Rituals.takeText(9), 'cute')
       self.assertEqual(Rituals.giveText('cute'), 7)
     make.assert_called_once_with('cute')
+
+  def test_text_held_for_a_call(self) -> None:
+    """'holdText' makes a text of Qt; 'releaseText' reads it as Qt left
+    it and removes it, also when reading raises."""
+    with mock.patch.object(Rituals, '_makeText', return_value=7) as make:
+      self.assertEqual(Rituals.holdText('cute'), 7)
+    make.assert_called_once_with('cute')
+    with mock.patch.object(Rituals, '_readText', return_value='left'), \
+        mock.patch.object(Rituals, '_dropText') as drop:
+      self.assertEqual(Rituals.releaseText(7), 'left')
+    drop.assert_called_once_with(7)
+    with mock.patch.object(Rituals, '_readText',
+                           side_effect=RuntimeError('read')), \
+        mock.patch.object(Rituals, '_dropText') as drop:
+      with self.assertRaises(RuntimeError):
+        Rituals.releaseText(8)
+    drop.assert_called_once_with(8)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SUMMONING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

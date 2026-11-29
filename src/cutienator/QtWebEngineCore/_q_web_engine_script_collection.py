@@ -290,7 +290,7 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QWebEngineScript)
-  def remove(self, a0: QWebEngineScript) -> bool:
+  def remove(self, script: QWebEngineScript) -> bool:
     """
     Calls Qt's 'bool QWebEngineScriptCollection::remove(const
     QWebEngineScript &a0)'.
@@ -301,14 +301,14 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : QWebEngineScript
+    script : QWebEngineScript
       Passed on as a value: Qt reads the C++ QWebEngineScript, which stays
       Python's own.
     """
     #  bool QWebEngineScriptCollection::remove(const QWebEngineScript &a0)
     return self.uglySide.call(
         'ritual_ZN26QWebEngineScriptCollection6removeERK16QWebEngineScript',
-        self._valueOf(a0),
+        self._valueOf(script),
     )
 
   def clear(self) -> None:

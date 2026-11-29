@@ -26,8 +26,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QBrush, QColor, QFontEngine, QImage, QPaintEngineExPrivate
-  from . import QPaintEngineState, QPainterPath, QPainterState, QPixmap
-  from . import QRegion, QStaticTextItem, QTransform
+  from . import QPaintEngineState, QPainterPath, QPainterState, QPen, QPixmap
+  from . import QRegion, QStaticTextItem, QTransform, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -41,6 +41,7 @@ else:
   QPaintEngineState = WAIT['QPaintEngineState']
   QPainterPath = WAIT['QPainterPath']
   QPainterState = WAIT['QPainterState']
+  QPen = WAIT['QPen']
   QPixmap = WAIT['QPixmap']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
@@ -49,6 +50,7 @@ else:
   QRegion = WAIT['QRegion']
   QStaticTextItem = WAIT['QStaticTextItem']
   QTransform = WAIT['QTransform']
+  QVectorPath = WAIT['QVectorPath']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -67,14 +69,14 @@ class QPaintEngineEx(QPaintEngine):
   -----------
 
   Every function of Qt's QPaintEngineEx that has a ritual and that Python can
-  call so far, 33 names in all: 'd_func', 'createState', 'clip',
-  'clipEnabledChanged', 'penChanged', 'brushChanged', 'brushOriginChanged',
-  'opacityChanged', 'compositionModeChanged', 'renderHintsChanged',
-  'transformChanged', 'fillRect', 'drawRoundedRect', 'drawRects',
-  'drawLines', 'drawEllipse', 'drawPath', 'drawPoints', 'drawPolygon',
-  'drawPixmap', 'drawImage', 'drawTiledPixmap', 'drawPixmapFragments',
-  'updateState', 'drawStaticTextItem', 'setState', 'state', 'sync',
-  'beginNativePainting', 'endNativePainting', 'flags',
+  call so far, 36 names in all: 'd_func', 'createState', 'draw', 'fill',
+  'stroke', 'clip', 'clipEnabledChanged', 'penChanged', 'brushChanged',
+  'brushOriginChanged', 'opacityChanged', 'compositionModeChanged',
+  'renderHintsChanged', 'transformChanged', 'fillRect', 'drawRoundedRect',
+  'drawRects', 'drawLines', 'drawEllipse', 'drawPath', 'drawPoints',
+  'drawPolygon', 'drawPixmap', 'drawImage', 'drawTiledPixmap',
+  'drawPixmapFragments', 'updateState', 'drawStaticTextItem', 'setState',
+  'state', 'sync', 'beginNativePainting', 'endNativePainting', 'flags',
   'requiresPretransformedGlyphPositions', 'shouldDrawCachedGlyphs'. None can
   be made from Python: one comes out of a function of another class that
   gives one back.
@@ -84,14 +86,6 @@ class QPaintEngineEx(QPaintEngine):
 
   - Qt's 'const QPaintEngineExPrivate *QPaintEngineEx::d_func() const': takes
     in Python what 'QPaintEngineExPrivate *QPaintEngineEx::d_func()' takes.
-  - Qt's 'void QPaintEngineEx::draw(const QVectorPath &path)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
-    &brush)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QPaintEngineEx::stroke(const QVectorPath &path, const QPen
-    &pen)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QPaintEngineEx::clip(const QVectorPath &path,
-    Qt::ClipOperation op)': takes a type Python has no way to hand over yet.
   - Qt's 'const QPainterState *QPaintEngineEx::state() const': takes in
     Python what 'QPainterState *QPaintEngineEx::state()' takes.
 
@@ -114,8 +108,8 @@ class QPaintEngineEx(QPaintEngine):
     is as in C++.
   - Python never removes the C++ QPaintEngineEx.
   - Each name of Qt's QPaintEngineEx that has no cute function yet,
-    '__init__', 'draw', 'fill', 'stroke', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QPaintEngineEx, each a class in here as in
@@ -567,6 +561,101 @@ class QPaintEngineEx(QPaintEngine):
     address = self.uglySide.call('ritual_ZN14QPaintEngineEx6d_funcEv')
     from . import QPaintEngineExPrivate
     return QPaintEngineExPrivate._cuteAt(address)
+
+  @overload(QVectorPath)
+  def draw(self, path: QVectorPath) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::draw(const QVectorPath &path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#draw
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPaintEngineEx::draw(const QVectorPath &path)
+    self.uglySide.call(
+        'ritual_ZN14QPaintEngineEx4drawERK11QVectorPath',
+        self._addressOf(path),
+    )
+
+  @overload(QVectorPath, QBrush)
+  def fill(self, path: QVectorPath, brush: QBrush) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::fill(const QVectorPath &path, const
+    QBrush &brush)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#fill
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    brush : QBrush
+      Passed on as a value: Qt reads the C++ QBrush, which stays Python's
+      own.
+    """
+    #  void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
+    #      &brush)
+    self.uglySide.call(
+        'ritual_ZN14QPaintEngineEx4fillERK11QVectorPathRK6QBrush',
+        self._addressOf(path), self._valueOf(brush),
+    )
+
+  @overload(QVectorPath, QPen)
+  def stroke(self, path: QVectorPath, pen: QPen) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::stroke(const QVectorPath &path, const
+    QPen &pen)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#stroke
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    pen : QPen
+      Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+    """
+    #  void QPaintEngineEx::stroke(const QVectorPath &path, const QPen &pen)
+    self.uglySide.call(
+        'ritual_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen',
+        self._addressOf(path), self._valueOf(pen),
+    )
+
+  @overload(QVectorPath, Qt.ClipOperation)
+  def clip(self, path: QVectorPath, op: Qt.ClipOperation) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::clip(const QVectorPath &path,
+    Qt::ClipOperation op)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#clip
+
+    Parameters
+    ----------
+
+    path : QVectorPath
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    op : Qt.ClipOperation
+      Passed on as its number.
+    """
+    #  void QPaintEngineEx::clip(const QVectorPath &path, Qt::ClipOperation
+    #      op)
+    self.uglySide.call(
+        'ritual_ZN14QPaintEngineEx4clipERK11QVectorPathN2Qt13ClipOperationE',
+        self._addressOf(path), op.value,
+    )
 
   @overload(QRect, Qt.ClipOperation)
   def clip(self, rect: QRect, op: Qt.ClipOperation) -> None:
@@ -1345,7 +1434,10 @@ class QPaintEngineEx(QPaintEngine):
 
   @overload(QStaticTextItem)
   @overload(NoneType)
-  def drawStaticTextItem(self, a0: Optional[QStaticTextItem]) -> None:
+  def drawStaticTextItem(
+      self,
+      staticTextItem: Optional[QStaticTextItem],
+  ) -> None:
     """
     Calls Qt's 'void QPaintEngineEx::drawStaticTextItem(QStaticTextItem
     *a0)'.
@@ -1356,7 +1448,7 @@ class QPaintEngineEx(QPaintEngine):
     Parameters
     ----------
 
-    a0 : Optional[QStaticTextItem]
+    staticTextItem : Optional[QStaticTextItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -1367,7 +1459,7 @@ class QPaintEngineEx(QPaintEngine):
       ritual = (
           'ritual_own_ZN14QPaintEngineEx18drawStaticTextItemEP15QStaticText'
           'Item')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(staticTextItem))
 
   def state(self) -> Optional[QPainterState]:
     """
@@ -1424,36 +1516,3 @@ class QPaintEngineEx(QPaintEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QPaintEngineEx17endNativePaintingEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def draw(*__, **_) -> Never:
-    """
-    Qt's 'void QPaintEngineEx::draw(const QVectorPath &path)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPaintEngineEx.draw' has no cute function yet. Qt's 'void "
-        "QPaintEngineEx::draw(const QVectorPath &path)': takes a type "
-        "Python has no way to hand over yet.")
-
-  @staticmethod
-  def fill(*__, **_) -> Never:
-    """
-    Qt's 'void QPaintEngineEx::fill(const QVectorPath &path, const QBrush
-    &brush)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPaintEngineEx.fill' has no cute function yet. Qt's 'void "
-        "QPaintEngineEx::fill(const QVectorPath &path, const QBrush "
-        "&brush)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def stroke(*__, **_) -> Never:
-    """
-    Qt's 'void QPaintEngineEx::stroke(const QVectorPath &path, const QPen
-    &pen)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPaintEngineEx.stroke' has no cute function yet. Qt's 'void "
-        "QPaintEngineEx::stroke(const QVectorPath &path, const QPen &pen)': "
-        "takes a type Python has no way to hand over yet.")

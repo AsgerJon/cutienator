@@ -26,7 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF
   from ..QtGui import QImage, QPainter
-  from . import QSvgRectF
+  from . import QSvgExtraStates, QSvgRectF
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,6 +34,7 @@ else:
   QImage = WAIT['QImage']
   QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,7 +53,8 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   -----------
 
   Every function of Qt's QSvgFeFilterPrimitive that has a ritual and that
-  Python can call so far, 9 names in all: 'localSubRegion',
+  Python can call so far, 13 names in all: 'drawCommand', 'shouldDrawNode',
+  'internalFastBounds', 'internalBounds', 'localSubRegion',
   'globalSubRegion', 'clipToTransformedBounds', 'apply',
   'requiresSourceAlpha', 'input', 'result', 'rect', 'castToFilterPrimitive'.
   None can be made from Python: one comes out of a function of another class
@@ -63,17 +65,6 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
 
   - Qt's 'QSvgFeFilterPrimitive::~QSvgFeFilterPrimitive()': the destructor:
     Python never removes a C++ QSvgFeFilterPrimitive.
-  - Qt's 'void QSvgFeFilterPrimitive::drawCommand(QPainter *a0,
-    QSvgExtraStates &a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
-    QSvgExtraStates &a1) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QRectF QSvgFeFilterPrimitive::internalFastBounds(QPainter *a0,
-    QSvgExtraStates &a1) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
-    QSvgExtraStates &a1) const': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -187,6 +178,121 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def shouldDrawNode(
+      self,
+      a0: Optional[QPainter],
+      a1: QSvgExtraStates,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
+    QSvgExtraStates &a1) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#shouldDrawNode
+
+    Parameters
+    ----------
+
+    a0 : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
+    #      QSvgExtraStates &a1) const
+    return self.uglySide.call(
+        'ritual_ZNK21QSvgFeFilterPrimitive14shouldDrawNodeEP8QPainterR15QSv'
+        'gExtraStates',
+        self._addressOf(a0), self._addressOf(a1),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalFastBounds(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgFeFilterPrimitive::internalFastBounds(QPainter
+    *a0, QSvgExtraStates &a1) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#internalFastBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgFeFilterPrimitive::internalFastBounds(QPainter *a0,
+    #      QSvgExtraStates &a1) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QSvgFeFilterPrimitive18internalFastBoundsEP8QPainterR1'
+        '5QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def internalBounds(
+      self,
+      p: Optional[QPainter],
+      a1: QSvgExtraStates,
+  ) -> QRectF:
+    """
+    Calls Qt's 'QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
+    QSvgExtraStates &a1) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#internalBounds
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a1 : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QRectF
+      A new cute QRectF around the copy Qt gave back. Python owns it.
+    """
+    #  QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
+    #      QSvgExtraStates &a1) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QSvgFeFilterPrimitive14internalBoundsEP8QPainterR15QSv'
+        'gExtraStates',
+        self._addressOf(p), self._addressOf(a1),
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteOwning(address)
 
   @overload(QRectF, QRectF, QtSvg.UnitTypes, QtSvg.UnitTypes)
   def localSubRegion(
@@ -477,6 +583,39 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def drawCommand(
+      self,
+      p: Optional[QPainter],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgFeFilterPrimitive::drawCommand(QPainter *a0,
+    QSvgExtraStates &a1)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#drawCommand
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgFeFilterPrimitive::drawCommand(QPainter *a0, QSvgExtraStates
+    #      &a1)
+    self.uglySide.call(
+        'ritual_ZN21QSvgFeFilterPrimitive11drawCommandEP8QPainterR15QSvgExt'
+        'raStates',
+        self._addressOf(p), self._addressOf(states),
+    )
 
   @overload(QImage, QPainter, QRectF)
   @overload(QImage, NoneType, QRectF)

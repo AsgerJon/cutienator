@@ -20,7 +20,9 @@ from ..occult import Rituals
 from . import QSSGRenderTextureData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+  from ..QtCore import QByteArray
 
 
 class QSSGRenderSkin(QSSGRenderTextureData):
@@ -34,7 +36,8 @@ class QSSGRenderSkin(QSSGRenderTextureData):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderSkin yet. It can be made from Python, in 1
+  Every function of Qt's QSSGRenderSkin that has a ritual and that Python can
+  call so far, 1 name in all: 'boneData'. It can be made from Python, in 1
   way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -42,8 +45,6 @@ class QSSGRenderSkin(QSSGRenderTextureData):
 
   - Qt's 'QSSGRenderSkin::~QSSGRenderSkin()': the destructor: Python never
     removes a C++ QSSGRenderSkin.
-  - Qt's 'QByteArray &QSSGRenderSkin::boneData()': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -61,9 +62,6 @@ class QSSGRenderSkin(QSSGRenderTextureData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderSkin.
-  - Each name of Qt's QSSGRenderSkin that has no cute function yet,
-    'boneData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,13 +137,20 @@ class QSSGRenderSkin(QSSGRenderTextureData):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def boneData(*__, **_) -> Never:
+  def boneData(self) -> Optional[QByteArray]:
     """
-    Qt's 'QByteArray &QSSGRenderSkin::boneData()': gives a type Python has no
-    way to take yet.
+    Calls Qt's 'QByteArray &QSSGRenderSkin::boneData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderskin.html#boneData
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
     """
-    raise NotImplementedError(
-        "'QSSGRenderSkin.boneData' has no cute function yet. Qt's "
-        "'QByteArray &QSSGRenderSkin::boneData()': gives a type Python has "
-        "no way to take yet.")
+    #  QByteArray &QSSGRenderSkin::boneData()
+    address = self.uglySide.call('ritual_ZN14QSSGRenderSkin8boneDataEv')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)

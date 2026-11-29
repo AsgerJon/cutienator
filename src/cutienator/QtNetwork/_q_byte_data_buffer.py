@@ -18,9 +18,10 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QByteArrayView
 else:
@@ -43,17 +44,15 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteDataBuffer that has a ritual and that Python
-  can call so far, 14 names in all: 'squeezeFirst', 'append', 'prepend',
-  'read', 'readAll', 'readPointer', 'advanceReadPointer', 'clear',
-  'byteAmount', 'bufferCount', 'isEmpty', 'sizeNextBlock', 'canReadLine',
-  'last'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  can call so far, 16 names in all: 'popFront', 'squeezeFirst', 'append',
+  'prepend', 'read', 'readAll', 'readPointer', 'advanceReadPointer', 'clear',
+  'byteAmount', 'bufferCount', 'isEmpty', 'sizeNextBlock', '__getitem__',
+  'canReadLine', 'last'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QByteDataBuffer::popFront(QByteArray &ba, qint64 n)': takes a
-    type Python has no way to hand over yet.
   - Qt's 'void QByteDataBuffer::append(QByteDataBuffer &&other)': takes a
     type Python has no way to hand over yet.
   - Qt's 'void QByteDataBuffer::append(QByteArray &&bd)': takes a type Python
@@ -64,8 +63,6 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     'char', which has no cute class yet.
   - Qt's 'char QByteDataBuffer::getChar()': gives a single letter as C has
     it.
-  - Qt's 'QByteArray &QByteDataBuffer::operator[](qsizetype i)': gives a type
-    Python has no way to take yet.
   - Qt's 'QByteDataBuffer::~QByteDataBuffer()': the destructor: Python
     removes its C++ QByteDataBuffer by it, and has no other use for it.
 
@@ -82,13 +79,37 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   - A function giving a QByteDataBuffer back gives a copy the ritual made for
     Python, in a new cute QByteDataBuffer.
   - Each name of Qt's QByteDataBuffer that has no cute function yet,
-    'getChar', 'popFront', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getChar', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QByteArray, int)
+  def popFront(ba: QByteArray, n: int) -> None:
+    """
+    Calls Qt's 'void QByteDataBuffer::popFront(QByteArray &ba, qint64 n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytedatabuffer.html#popFront
+
+    Parameters
+    ----------
+
+    ba : QByteArray
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    n : int
+      Passed on as it is.
+    """
+    #  void QByteDataBuffer::popFront(QByteArray &ba, qint64 n)
+    Rituals.call(
+        'ritual_ZN15QByteDataBuffer8popFrontER10QByteArrayx',
+        CuteMixin._addressOf(ba), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +228,31 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(int)
+  def __getitem__(self, i: int) -> Optional[QByteArray]:
+    """
+    Calls Qt's 'QByteArray &QByteDataBuffer::operator[](qsizetype i)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbytedatabuffer.html#operator[]
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Optional[QByteArray]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QByteArray &QByteDataBuffer::operator[](qsizetype i)
+    address = self.uglySide.call('ritual_ZN15QByteDataBufferixEx', i)
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,14 +442,3 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QByteDataBuffer.getChar' has no cute function yet. Qt's 'char "
         "QByteDataBuffer::getChar()': gives a single letter as C has it.")
-
-  @staticmethod
-  def popFront(*__, **_) -> Never:
-    """
-    Qt's 'void QByteDataBuffer::popFront(QByteArray &ba, qint64 n)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QByteDataBuffer.popFront' has no cute function yet. Qt's 'void "
-        "QByteDataBuffer::popFront(QByteArray &ba, qint64 n)': takes a type "
-        "Python has no way to hand over yet.")

@@ -41,9 +41,9 @@ class QSqlIndex(QSqlRecord):
   -----------
 
   Every function of Qt's QSqlIndex that has a ritual and that Python can call
-  so far, 7 names in all: 'setCursorName', 'cursorName', 'setName', 'name',
-  'append', 'isDescending', 'setDescending'. It can be made from Python, in 2
-  ways; see '__init__'.
+  so far, 8 names in all: 'swap', 'setCursorName', 'cursorName', 'setName',
+  'name', 'append', 'isDescending', 'setDescending'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +56,6 @@ class QSqlIndex(QSqlRecord):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QSqlIndex &QSqlIndex::operator=(QSqlIndex &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'void QSqlIndex::swap(QSqlIndex &other)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -285,6 +283,25 @@ class QSqlIndex(QSqlRecord):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def swap(self, other: QSqlIndex) -> None:
+    """
+    Calls Qt's 'void QSqlIndex::swap(QSqlIndex &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlindex.html#swap
+
+    Parameters
+    ----------
+
+    other : QSqlIndex
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSqlIndex::swap(QSqlIndex &other)
+    self.uglySide.call(
+        'ritual_ZN9QSqlIndex4swapERS_', self._addressOf(other),
+    )
 
   @overload(QSqlField)
   def append(self, field: QSqlField) -> None:

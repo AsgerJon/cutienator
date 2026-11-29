@@ -68,7 +68,8 @@ class QAbstractTransition(QObject):
     QAbstractTransition::bindableTransitionType()': gives a type Python has
     no way to take yet.
   - Qt's 'QAbstractTransition::QAbstractTransition(QAbstractTransitionPrivate
-    &dd, QState *parent)': takes a type Python has no way to hand over yet.
+    &dd, QState *parent)': names 'QAbstractTransitionPrivate', which has no
+    cute class yet.
   - Qt's 'QAbstractTransitionPrivate *QAbstractTransition::d_func()': gives
     'QAbstractTransitionPrivate', which has no cute class yet.
   - Qt's 'const QAbstractTransitionPrivate *QAbstractTransition::d_func()
@@ -164,6 +165,12 @@ class QAbstractTransition(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractTransition'
+
+  #  What C++ makes a QAbstractTransition of, unasked, where a
+  #  QAbstractTransition is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractTransition is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QState',)
 
   #  A C++ QAbstractTransition Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see

@@ -399,7 +399,7 @@ class QIOQnxSource(QIODevice):
 
   @overload(str, int)
   @overload(NoneType, int)
-  def writeData(self, a0: Optional[str], a1: int) -> int:
+  def writeData(self, data: Optional[str], size: int) -> int:
     """
     Calls Qt's 'qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)'.
 
@@ -408,15 +408,15 @@ class QIOQnxSource(QIODevice):
     Parameters
     ----------
 
-    a0 : Optional[str]
+    data : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
-    a1 : int
+    size : int
       Passed on as it is.
     """
     #  qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)
     return self.uglySide.call(
-        'ritual_ZN12QIOQnxSource9writeDataEPKcx', self._bytesOf(a0), a1,
+        'ritual_ZN12QIOQnxSource9writeDataEPKcx', self._bytesOf(data), size,
     )
 
   @overload(QIODeviceBase.OpenMode)

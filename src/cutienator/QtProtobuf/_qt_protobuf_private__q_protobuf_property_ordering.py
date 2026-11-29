@@ -8,6 +8,7 @@ QtProtobufPrivate::QProtobufPropertyOrdering binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -364,7 +365,7 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK17QtProtobufPrivate25QProtobufPropertyOrdering9char_data'
         'Ev',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   @overload(int, int)
   def uint_dataForIndex(self, index: int, offset: int) -> int:

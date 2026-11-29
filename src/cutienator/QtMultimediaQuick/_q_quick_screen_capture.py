@@ -138,6 +138,12 @@ class QQuickScreenCapture(QScreenCapture):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickScreenCapture'
 
+  #  What C++ makes a QQuickScreenCapture of, unasked, where a
+  #  QQuickScreenCapture is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickScreenCapture is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -289,7 +295,7 @@ class QQuickScreenCapture(QScreenCapture):
     return QQuickScreenInfo._cuteAt(address)
 
   @overload(float)
-  def qmlSetMaximumFrameRate(self, a0: float) -> None:
+  def qmlSetMaximumFrameRate(self, frameRate: float) -> None:
     """
     Calls Qt's 'void QQuickScreenCapture::qmlSetMaximumFrameRate(qreal a0)'.
 
@@ -299,12 +305,13 @@ class QQuickScreenCapture(QScreenCapture):
     Parameters
     ----------
 
-    a0 : float
+    frameRate : float
       Passed on as it is.
     """
     #  void QQuickScreenCapture::qmlSetMaximumFrameRate(qreal a0)
     self.uglySide.call(
-        'ritual_ZN19QQuickScreenCapture22qmlSetMaximumFrameRateEd', a0,
+        'ritual_ZN19QQuickScreenCapture22qmlSetMaximumFrameRateEd',
+        frameRate,
     )
 
   def qmlResetMaximumFrameRate(self) -> None:

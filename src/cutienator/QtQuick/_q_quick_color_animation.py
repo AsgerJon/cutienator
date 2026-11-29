@@ -144,6 +144,12 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickColorAnimation'
 
+  #  What C++ makes a QQuickColorAnimation of, unasked, where a
+  #  QQuickColorAnimation is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickColorAnimation is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
   #  A C++ QQuickColorAnimation Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -221,7 +227,7 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QColor)
-  def setFrom(self, a0: QColor) -> None:
+  def setFrom(self, f: QColor) -> None:
     """
     Calls Qt's 'void QQuickColorAnimation::setFrom(const QColor &a0)'.
 
@@ -230,18 +236,18 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QColor
+    f : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
     #  void QQuickColorAnimation::setFrom(const QColor &a0)
     self.uglySide.call(
         'ritual_ZN20QQuickColorAnimation7setFromERK6QColor',
-        self._valueOf(a0),
+        self._valueOf(f),
     )
 
   @overload(QColor)
-  def setTo(self, a0: QColor) -> None:
+  def setTo(self, t: QColor) -> None:
     """
     Calls Qt's 'void QQuickColorAnimation::setTo(const QColor &a0)'.
 
@@ -250,13 +256,13 @@ class QQuickColorAnimation(QQuickPropertyAnimation):
     Parameters
     ----------
 
-    a0 : QColor
+    t : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
     """
     #  void QQuickColorAnimation::setTo(const QColor &a0)
     self.uglySide.call(
-        'ritual_ZN20QQuickColorAnimation5setToERK6QColor', self._valueOf(a0),
+        'ritual_ZN20QQuickColorAnimation5setToERK6QColor', self._valueOf(t),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

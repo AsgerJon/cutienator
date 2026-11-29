@@ -54,16 +54,16 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   - Qt's 'const QOAuth1 *QOAuth1Private::q_func() const': takes in Python
     what 'QOAuth1 *QOAuth1Private::q_func()' takes.
   - Qt's 'QOAuth1Private::QOAuth1Private(const std::pair<QString, QString>
-    &clientCredentials, QNetworkAccessManager *networkAccessManager)': takes
-    a type Python has no way to hand over yet.
+    &clientCredentials, QNetworkAccessManager *networkAccessManager)': names
+    'std::pair<QString, QString>', which has no cute class yet.
   - Qt's 'QByteArray QOAuth1Private::generateSignature(const
     QMultiMap<QString, QVariant> &parameters, const QUrl &url,
-    QNetworkAccessManager::Operation operation) const': takes a type Python
-    has no way to hand over yet.
+    QNetworkAccessManager::Operation operation) const': names
+    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'QByteArray QOAuth1Private::generateSignature(const
     QMultiMap<QString, QVariant> &parameters, const QUrl &url, const
-    QByteArray &verb) const': takes a type Python has no way to hand over
-    yet.
+    QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -289,14 +289,14 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QOAuth1Private::QOAuth1Private(const std::pair<QString, QString>
-    &clientCredentials, QNetworkAccessManager *networkAccessManager)': takes
-    a type Python has no way to hand over yet.
+    &clientCredentials, QNetworkAccessManager *networkAccessManager)': names
+    'std::pair<QString, QString>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOAuth1Private.__init__' has no cute function yet. Qt's "
         "'QOAuth1Private::QOAuth1Private(const std::pair<QString, QString> "
         "&clientCredentials, QNetworkAccessManager *networkAccessManager)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::pair<QString, QString>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,22 +434,23 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     """
     - Qt's 'QByteArray QOAuth1Private::generateSignature(const
       QMultiMap<QString, QVariant> &parameters, const QUrl &url,
-      QNetworkAccessManager::Operation operation) const': takes a type Python
-      has no way to hand over yet.
+      QNetworkAccessManager::Operation operation) const': names
+      'QMultiMap<QString, QVariant>', which has no cute class yet.
     - Qt's 'QByteArray QOAuth1Private::generateSignature(const
       QMultiMap<QString, QVariant> &parameters, const QUrl &url, const
-      QByteArray &verb) const': takes a type Python has no way to hand over
-      yet.
+      QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', which
+      has no cute class yet.
     """
     raise NotImplementedError(
         "'QOAuth1Private.generateSignature' has no cute function yet. Qt's "
         "'QByteArray QOAuth1Private::generateSignature(const "
         "QMultiMap<QString, QVariant> &parameters, const QUrl &url, "
-        "QNetworkAccessManager::Operation operation) const': takes a type "
-        "Python has no way to hand over yet. Qt's 'QByteArray "
-        "QOAuth1Private::generateSignature(const QMultiMap<QString, "
-        "QVariant> &parameters, const QUrl &url, const QByteArray &verb) "
-        "const': takes a type Python has no way to hand over yet.")
+        "QNetworkAccessManager::Operation operation) const': names "
+        "'QMultiMap<QString, QVariant>', which has no cute class yet. Qt's "
+        "'QByteArray QOAuth1Private::generateSignature(const "
+        "QMultiMap<QString, QVariant> &parameters, const QUrl &url, const "
+        "QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', "
+        "which has no cute class yet.")
 
   @staticmethod
   def requestToken(*__, **_) -> Never:

@@ -302,7 +302,7 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
 
   @overload(QObject)
   @overload(NoneType)
-  def setTargetObject(self, a0: Optional[QObject]) -> None:
+  def setTargetObject(self, o: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QQuickKeyframeGroup::setTargetObject(QObject *a0)'.
 
@@ -312,14 +312,14 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
     Parameters
     ----------
 
-    a0 : Optional[QObject]
+    o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickKeyframeGroup::setTargetObject(QObject *a0)
     self.uglySide.call(
         'ritual_ZN19QQuickKeyframeGroup15setTargetObjectEP7QObject',
-        self._addressOf(a0, 'QObject'),
+        self._addressOf(o, 'QObject'),
     )
 
   @overload(str)

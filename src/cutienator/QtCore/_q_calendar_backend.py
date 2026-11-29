@@ -12,6 +12,7 @@ QCalendarBackend binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QCalendar, QLocale, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QCalendarLocale, QDate, QDateTime, QTime
 else:
@@ -42,11 +43,11 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCalendarBackend that has a ritual and that Python
-  can call so far, 34 names in all: 'name', 'names', 'calendarSystem',
+  can call so far, 35 names in all: 'name', 'names', 'calendarSystem',
   'calendarId', 'daysInMonth', 'daysInYear', 'monthsInYear', 'isDateValid',
   'isLeapYear', 'isLunar', 'isLuniSolar', 'isSolar', 'isProleptic',
   'hasYearZero', 'maximumDaysInMonth', 'minimumDaysInMonth',
-  'maximumMonthsInYear', 'julianDayToDate', 'dayOfWeek',
+  'maximumMonthsInYear', 'dateToJulianDay', 'julianDayToDate', 'dayOfWeek',
   'matchCenturyToWeekday', 'monthName', 'standaloneMonthName', 'weekDayName',
   'standaloneWeekDayName', 'dateTimeToString', 'isGregorian',
   'registerCustomBackend', 'availableCalendars', 'localeMonthIndexData',
@@ -59,8 +60,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCalendarBackend::~QCalendarBackend()': the destructor: Python
     never removes a C++ QCalendarBackend.
-  - Qt's 'bool QCalendarBackend::dateToJulianDay(int year, int month, int
-    day, qint64 *jd) const': takes a number to change where it is.
   - Qt's 'const char16_t *QCalendarBackend::localeMonthData() const': gives
     'unsigned short', which has no cute class yet.
 
@@ -83,8 +82,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCalendarBackend.
   - Each name of Qt's QCalendarBackend that has no cute function yet,
-    '__init__', 'dateToJulianDay', 'localeMonthData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'localeMonthData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,6 +684,47 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK16QCalendarBackend19maximumMonthsInYearEv'
     return self.uglySide.call(ritual)
 
+  @overload(int, int, int)
+  def dateToJulianDay(
+      self,
+      year: int,
+      month: int,
+      day: int,
+  ) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QCalendarBackend::dateToJulianDay(int year, int month,
+    int day, qint64 *jd) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcalendarbackend.html#dateToJulianDay
+
+    Parameters
+    ----------
+
+    year : int
+      Passed on as it is.
+
+    month : int
+      Passed on as it is.
+
+    day : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'jd'.
+    """
+    #  bool QCalendarBackend::dateToJulianDay(int year, int month, int day,
+    #      qint64 *jd) const
+    jd = ctypes.c_longlong()
+    given = self.uglySide.call(
+        'ritual_ZNK16QCalendarBackend15dateToJulianDayEiiiPx',
+        year, month, day, ctypes.addressof(jd),
+    )
+    return given, jd.value
+
   @overload(int)
   def julianDayToDate(self, jd: int) -> QCalendar.YearMonthDay:
     """
@@ -1138,17 +1178,6 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
         self._valueOf(names),
     )
     return QCalendar.SystemId._cuteOwning(address)
-
-  @staticmethod
-  def dateToJulianDay(*__, **_) -> Never:
-    """
-    Qt's 'bool QCalendarBackend::dateToJulianDay(int year, int month, int
-    day, qint64 *jd) const': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCalendarBackend.dateToJulianDay' has no cute function yet. Qt's "
-        "'bool QCalendarBackend::dateToJulianDay(int year, int month, int "
-        "day, qint64 *jd) const': takes a number to change where it is.")
 
   @staticmethod
   def localeMonthData(*__, **_) -> Never:

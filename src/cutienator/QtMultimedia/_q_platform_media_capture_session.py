@@ -388,7 +388,10 @@ class QPlatformMediaCaptureSession(QObject):
 
   @overload(QPlatformSurfaceCapture)
   @overload(NoneType)
-  def setScreenCapture(self, a0: Optional[QPlatformSurfaceCapture]) -> None:
+  def setScreenCapture(
+      self,
+      screenCapture: Optional[QPlatformSurfaceCapture],
+  ) -> None:
     """
     Calls Qt's 'void
     QPlatformMediaCaptureSession::setScreenCapture(QPlatformSurfaceCapture
@@ -400,7 +403,7 @@ class QPlatformMediaCaptureSession(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformSurfaceCapture]
+    screenCapture : Optional[QPlatformSurfaceCapture]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -413,11 +416,14 @@ class QPlatformMediaCaptureSession(QObject):
       ritual = (
           'ritual_own_ZN28QPlatformMediaCaptureSession16setScreenCaptureEP2'
           '3QPlatformSurfaceCapture')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(screenCapture))
 
   @overload(QPlatformSurfaceCapture)
   @overload(NoneType)
-  def setWindowCapture(self, a0: Optional[QPlatformSurfaceCapture]) -> None:
+  def setWindowCapture(
+      self,
+      windowCapture: Optional[QPlatformSurfaceCapture],
+  ) -> None:
     """
     Calls Qt's 'void
     QPlatformMediaCaptureSession::setWindowCapture(QPlatformSurfaceCapture
@@ -429,7 +435,7 @@ class QPlatformMediaCaptureSession(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformSurfaceCapture]
+    windowCapture : Optional[QPlatformSurfaceCapture]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -442,13 +448,13 @@ class QPlatformMediaCaptureSession(QObject):
       ritual = (
           'ritual_own_ZN28QPlatformMediaCaptureSession16setWindowCaptureEP2'
           '3QPlatformSurfaceCapture')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(windowCapture))
 
   @overload(QPlatformVideoFrameInput)
   @overload(NoneType)
   def setVideoFrameInput(
       self,
-      a0: Optional[QPlatformVideoFrameInput],
+      input: Optional[QPlatformVideoFrameInput],
   ) -> None:
     """
     Calls Qt's 'void
@@ -461,7 +467,7 @@ class QPlatformMediaCaptureSession(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformVideoFrameInput]
+    input : Optional[QPlatformVideoFrameInput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -474,7 +480,7 @@ class QPlatformMediaCaptureSession(QObject):
       ritual = (
           'ritual_own_ZN28QPlatformMediaCaptureSession18setVideoFrameInputE'
           'P24QPlatformVideoFrameInput')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(input))
 
   @overload(QPlatformMediaRecorder)
   @overload(NoneType)
@@ -534,7 +540,7 @@ class QPlatformMediaCaptureSession(QObject):
   @overload(NoneType)
   def setAudioBufferInput(
       self,
-      a0: Optional[QPlatformAudioBufferInput],
+      input: Optional[QPlatformAudioBufferInput],
   ) -> None:
     """
     Calls Qt's 'void QPlatformMediaCaptureSession::setAudioBufferInput(
@@ -546,7 +552,7 @@ class QPlatformMediaCaptureSession(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformAudioBufferInput]
+    input : Optional[QPlatformAudioBufferInput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -559,7 +565,7 @@ class QPlatformMediaCaptureSession(QObject):
       ritual = (
           'ritual_own_ZN28QPlatformMediaCaptureSession19setAudioBufferInput'
           'EP25QPlatformAudioBufferInput')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(input))
 
   @overload(QVideoSink)
   @overload(NoneType)
@@ -590,7 +596,7 @@ class QPlatformMediaCaptureSession(QObject):
 
   @overload(QPlatformAudioOutput)
   @overload(NoneType)
-  def setAudioOutput(self, a0: Optional[QPlatformAudioOutput]) -> None:
+  def setAudioOutput(self, output: Optional[QPlatformAudioOutput]) -> None:
     """
     Calls Qt's 'void
     QPlatformMediaCaptureSession::setAudioOutput(QPlatformAudioOutput *a0)'.
@@ -601,7 +607,7 @@ class QPlatformMediaCaptureSession(QObject):
     Parameters
     ----------
 
-    a0 : Optional[QPlatformAudioOutput]
+    output : Optional[QPlatformAudioOutput]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
@@ -614,7 +620,7 @@ class QPlatformMediaCaptureSession(QObject):
       ritual = (
           'ritual_own_ZN28QPlatformMediaCaptureSession14setAudioOutputEP20Q'
           'PlatformAudioOutput')
-    self.uglySide.call(ritual, self._addressOf(a0))
+    self.uglySide.call(ritual, self._addressOf(output))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

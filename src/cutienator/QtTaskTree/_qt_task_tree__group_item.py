@@ -28,32 +28,32 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::GroupItem yet. It can be made from Python,
+  Every function of Qt's QtTaskTree::GroupItem that has a ritual and that
+  Python can call so far, 1 name in all: 'swap'. It can be made from Python,
   in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupItems &children)':
-    takes a type Python has no way to hand over yet.
+    names 'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'GroupItem &QtTaskTree::GroupItem::operator=(const GroupItem
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(GroupItem &&other)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'void QtTaskTree::GroupItem::swap(GroupItem &other)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(Type type)': names the enum
     'QtTaskTree::GroupItem::Type', whose class cannot be named here.
-  - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupData &data)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupData &data)': names
+    'QtTaskTree::GroupItem::GroupData', which has no cute class yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(const TaskHandler &handler)':
-    takes a type Python has no way to hand over yet.
+    names 'QtTaskTree::GroupItem::TaskHandler', which has no cute class yet.
   - Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': takes a type Python has no way to hand over yet.
+    &children)': names 'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
-    &handler)': takes a type Python has no way to hand over yet.
+    &handler)': names 'QtTaskTree::GroupItem::GroupHandler', which has no
+    cute class yet.
   - Qt's 'TaskHandler QtTaskTree::GroupItem::taskHandler() const': gives a
     type Python has no way to take yet.
 
@@ -76,8 +76,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::GroupItem.
   - Each name of Qt's QtTaskTree::GroupItem that has no cute function yet,
-    'addChildren', 'groupHandler', 'swap', 'taskHandler', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'addChildren', 'groupHandler', 'taskHandler', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,38 +219,49 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(THIS)
+  def swap(self, other: GroupItem) -> None:
+    """
+    Calls Qt's 'void QtTaskTree::GroupItem::swap(GroupItem &other)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-groupitem.html#swap
+
+    Parameters
+    ----------
+
+    other : GroupItem
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QtTaskTree::GroupItem::swap(GroupItem &other)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree9GroupItem4swapERS0_', self._addressOf(other),
+    )
+
   @staticmethod
   def addChildren(*__, **_) -> Never:
     """
     Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': takes a type Python has no way to hand over yet.
+    &children)': names 'QtTaskTree::GroupItems', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.GroupItem.addChildren' has no cute function yet. Qt's "
         "'void QtTaskTree::GroupItem::addChildren(const GroupItems "
-        "&children)': takes a type Python has no way to hand over yet.")
+        "&children)': names 'QtTaskTree::GroupItems', which has no cute "
+        "class yet.")
 
   @staticmethod
   def groupHandler(*__, **_) -> Never:
     """
     Qt's 'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
-    &handler)': takes a type Python has no way to hand over yet.
+    &handler)': names 'QtTaskTree::GroupItem::GroupHandler', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QtTaskTree.GroupItem.groupHandler' has no cute function yet. Qt's "
         "'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler "
-        "&handler)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def swap(*__, **_) -> Never:
-    """
-    Qt's 'void QtTaskTree::GroupItem::swap(GroupItem &other)': takes a type
-    Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtTaskTree.GroupItem.swap' has no cute function yet. Qt's 'void "
-        "QtTaskTree::GroupItem::swap(GroupItem &other)': takes a type "
-        "Python has no way to hand over yet.")
+        "&handler)': names 'QtTaskTree::GroupItem::GroupHandler', which has "
+        "no cute class yet.")
 
   @staticmethod
   def taskHandler(*__, **_) -> Never:

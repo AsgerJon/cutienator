@@ -27,8 +27,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QDate, QDateTime, QMetaObject, QPointF
   from ..QtCore import QRectF, QSizeF, QTime, QUrl, QVariant
-  from . import QJSEngine, QJSValue, QQmlApplication, QQmlEngine
-  from . import QQmlPlatform, QQmlV4Function
+  from . import QJSEngine, QJSManagedValue, QJSValue, QQmlApplication
+  from . import QQmlEngine, QQmlPlatform, QQmlV4Function
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,6 +37,7 @@ else:
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
   QJSEngine = WAIT['QJSEngine']
+  QJSManagedValue = WAIT['QJSManagedValue']
   QJSValue = WAIT['QJSValue']
   QQmlEngine = WAIT['QQmlEngine']
   QQmlV4Function = WAIT['QQmlV4Function']
@@ -61,14 +62,15 @@ class QtObject(QObject):
   -----------
 
   Every function of Qt's QtObject that has a ritual and that Python can call
-  so far, 52 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
+  so far, 55 names in all: 'metaObject', 'tr', 'qmlExtendedNamespace',
   'create', 'include', 'isQtObject', 'color', 'rgba', 'hsla', 'hsva',
   'colorEqual', 'rect', 'point', 'size', 'vector2d', 'vector3d', 'vector4d',
   'quaternion', 'matrix4x4', 'lighter', 'darker', 'alpha', 'tint',
   'formatDate', 'formatTime', 'formatDateTime', 'locale', 'url',
   'resolvedUrl', 'openUrlExternally', 'font', 'fontFamilies', 'md5', 'btoa',
   'atob', 'escapeHtml', 'quit', 'exit', 'createQmlObject', 'createComponent',
-  'binding', 'callLater', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
+  'binding', 'callLater', 'enumStringToValue', 'enumValueToString',
+  'enumValueToStrings', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'platform', 'application', 'inputMethod', 'styleHints', 'qmlEngine',
   'jsEngine', 'v4Engine'. It can be made from Python, in 1 way; see
   '__init__'.
@@ -84,14 +86,6 @@ class QtObject(QObject):
     workings.
   - Qt's 'void QtObject::qt_qmlMarker_extendedNamespace()': one of Qt's own
     inner workings.
-  - Qt's 'double QtObject::enumStringToValue(const QJSManagedValue &enumType,
-    const QString &string)': takes a type Python has no way to hand over yet.
-  - Qt's 'QString QtObject::enumValueToString(const QJSManagedValue
-    &enumType, double value)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QStringList QtObject::enumValueToStrings(const QJSManagedValue
-    &enumType, double value)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QBindable<QString> QtObject::uiLanguageBindable()': gives a type
     Python has no way to take yet.
   - Qt's 'Contexts QtObject::getContexts() const': gives a type Python has no
@@ -115,10 +109,9 @@ class QtObject(QObject):
   - Qt tells when it has removed the C++ QtObject. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QtObject that has no cute function yet,
-    'enumStringToValue', 'enumValueToString', 'enumValueToStrings',
-    'getContexts', 'retrieveFromEnum', 'uiLanguageBindable', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QtObject that has no cute function yet, 'getContexts',
+    'retrieveFromEnum', 'uiLanguageBindable', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QtObject, each a class in here as in C++, and
@@ -244,6 +237,12 @@ class QtObject(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtObject'
+
+  #  What C++ makes a QtObject of, unasked, where a QtObject is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QtObject is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QV4.ExecutionEngine',)
 
   #  Fallback Variables
 
@@ -2695,6 +2694,107 @@ class QtObject(QObject):
         self._addressOf(args),
     )
 
+  @overload(QJSManagedValue, str)
+  def enumStringToValue(
+      self,
+      enumType: QJSManagedValue,
+      string: str,
+  ) -> float:
+    """
+    Calls Qt's 'double QtObject::enumStringToValue(const QJSManagedValue
+    &enumType, const QString &string)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtobject.html#enumStringToValue
+
+    Parameters
+    ----------
+
+    enumType : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    string : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  double QtObject::enumStringToValue(const QJSManagedValue &enumType,
+    #      const QString &string)
+    return self.uglySide.call(
+        'ritual_ZN8QtObject17enumStringToValueERK15QJSManagedValueRK7QStrin'
+        'g',
+        self._addressOf(enumType), string,
+    )
+
+  @overload(QJSManagedValue, float)
+  def enumValueToString(
+      self,
+      enumType: QJSManagedValue,
+      value: float,
+  ) -> str:
+    """
+    Calls Qt's 'QString QtObject::enumValueToString(const QJSManagedValue
+    &enumType, double value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtobject.html#enumValueToString
+
+    Parameters
+    ----------
+
+    enumType : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QtObject::enumValueToString(const QJSManagedValue &enumType,
+    #      double value)
+    return self.uglySide.call(
+        'ritual_ZN8QtObject17enumValueToStringERK15QJSManagedValued',
+        self._addressOf(enumType), value,
+    )
+
+  @overload(QJSManagedValue, float)
+  def enumValueToStrings(
+      self,
+      enumType: QJSManagedValue,
+      value: float,
+  ) -> QStringList:
+    """
+    Calls Qt's 'QStringList QtObject::enumValueToStrings(const
+    QJSManagedValue &enumType, double value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtobject.html#enumValueToStrings
+
+    Parameters
+    ----------
+
+    enumType : QJSManagedValue
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    value : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList QtObject::enumValueToStrings(const QJSManagedValue
+    #      &enumType, double value)
+    address = self.uglySide.call(
+        'ritual_ZN8QtObject18enumValueToStringsERK15QJSManagedValued',
+        self._addressOf(enumType), value,
+    )
+    return QStringList._cuteOwning(address)
+
   def uiLanguageChanged(self) -> None:
     """
     Calls Qt's 'void QtObject::uiLanguageChanged()'.
@@ -2739,44 +2839,6 @@ class QtObject(QObject):
     address = self.uglySide.call('ritual_ZN8QtObject11applicationEv')
     from . import QQmlApplication
     return QQmlApplication._cuteAt(address)
-
-  @staticmethod
-  def enumStringToValue(*__, **_) -> Never:
-    """
-    Qt's 'double QtObject::enumStringToValue(const QJSManagedValue &enumType,
-    const QString &string)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QtObject.enumStringToValue' has no cute function yet. Qt's "
-        "'double QtObject::enumStringToValue(const QJSManagedValue "
-        "&enumType, const QString &string)': takes a type Python has no way "
-        "to hand over yet.")
-
-  @staticmethod
-  def enumValueToString(*__, **_) -> Never:
-    """
-    Qt's 'QString QtObject::enumValueToString(const QJSManagedValue
-    &enumType, double value)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtObject.enumValueToString' has no cute function yet. Qt's "
-        "'QString QtObject::enumValueToString(const QJSManagedValue "
-        "&enumType, double value)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def enumValueToStrings(*__, **_) -> Never:
-    """
-    Qt's 'QStringList QtObject::enumValueToStrings(const QJSManagedValue
-    &enumType, double value)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QtObject.enumValueToStrings' has no cute function yet. Qt's "
-        "'QStringList QtObject::enumValueToStrings(const QJSManagedValue "
-        "&enumType, double value)': takes a type Python has no way to hand "
-        "over yet.")
 
   @staticmethod
   def getContexts(*__, **_) -> Never:

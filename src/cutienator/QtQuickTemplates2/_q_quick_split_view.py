@@ -78,7 +78,8 @@ class QQuickSplitView(QQuickContainer):
   - Qt's 'QQuickSplitView::~QQuickSplitView()': the destructor: Python never
     removes a C++ QQuickSplitView.
   - Qt's 'QQuickSplitView::QQuickSplitView(QQuickSplitViewPrivate &dd,
-    QQuickItem *parent)': takes a type Python has no way to hand over yet.
+    QQuickItem *parent)': names 'QQuickSplitViewPrivate', which has no cute
+    class yet.
   - Qt's 'QQuickSplitViewPrivate *QQuickSplitView::d_func()': gives
     'QQuickSplitViewPrivate', which has no cute class yet.
   - Qt's 'const QQuickSplitViewPrivate *QQuickSplitView::d_func() const':

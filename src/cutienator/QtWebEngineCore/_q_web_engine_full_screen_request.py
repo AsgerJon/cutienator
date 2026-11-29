@@ -55,8 +55,8 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     has no other use for it.
   - Qt's 'QWebEngineFullScreenRequest::QWebEngineFullScreenRequest(const QUrl
     &origin, bool toggleOn, const std::function<void (bool)>
-    &setFullScreenCallback)': takes a type Python has no way to hand over
-    yet.
+    &setFullScreenCallback)': names 'std::function<void (bool)>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

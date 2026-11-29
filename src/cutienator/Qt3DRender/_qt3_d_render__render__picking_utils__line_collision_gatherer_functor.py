@@ -53,8 +53,8 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
     computeHits(const std::vector<Entity *> &entities,
-    Qt3DRender::QPickingSettings::PickResultMode mode)': takes a type Python
-    has no way to hand over yet.
+    Qt3DRender::QPickingSettings::PickResultMode mode)': names
+    'std::vector<Qt3DRender::Render::Entity *>', which has no cute class yet.
   - Qt's 'HitList
     Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::pick(
     const Entity *entity) const': gives a type Python has no way to take yet.

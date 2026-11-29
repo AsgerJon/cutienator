@@ -60,13 +60,15 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlType QQmlTypePrivate::visibleQmlTypeByName(const
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit, const QString
-    &elementName, QQmlTypeLoader *typeLoader)': takes a type Python has no
-    way to hand over yet.
+    &elementName, QQmlTypeLoader *typeLoader)': names
+    'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
+    class yet.
   - Qt's 'QQmlTypePrivate::~QQmlTypePrivate()': the destructor: Python never
     removes a C++ QQmlTypePrivate.
   - Qt's 'void QQmlTypePrivate::createListOfPossibleConflictingItems(const
     QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, QStringList path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<QQmlTypePrivate::EnumInfo>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
@@ -693,6 +695,12 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTypePrivate'
 
+  #  What C++ makes a QQmlTypePrivate of, unasked, where a QQmlTypePrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QQmlTypePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQmlType.RegistrationType',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1128,15 +1136,16 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlTypePrivate::createListOfPossibleConflictingItems(const
     QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, QStringList path)
-    const': takes a type Python has no way to hand over yet.
+    const': names 'QList<QQmlTypePrivate::EnumInfo>', which has no cute class
+    yet.
     """
     raise NotImplementedError(
         "'QQmlTypePrivate.createListOfPossibleConflictingItems' has no cute "
         "function yet. Qt's 'void "
         "QQmlTypePrivate::createListOfPossibleConflictingItems(const "
         "QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, "
-        "QStringList path) const': takes a type Python has no way to hand "
-        "over yet.")
+        "QStringList path) const': names "
+        "'QList<QQmlTypePrivate::EnumInfo>', which has no cute class yet.")
 
   @staticmethod
   def doGetEnumOp(*__, **_) -> Never:

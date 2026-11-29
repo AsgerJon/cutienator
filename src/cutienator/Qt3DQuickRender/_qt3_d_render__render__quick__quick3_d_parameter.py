@@ -48,7 +48,7 @@ class Quick3DParameter(Qt3DRender.QParameter):
 
   Every function of Qt's Qt3DRender::Render::Quick::Quick3DParameter that has
   a ritual and that Python can call so far, 3 names in all: 'metaObject',
-  'tr', 'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'tr', 'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class Quick3DParameter(Qt3DRender.QParameter):
     *Qt3DRender::Render::Quick::Quick3DParameter::d_func() const': takes in
     Python what 'Quick3DParameterPrivate
     *Qt3DRender::Render::Quick::Quick3DParameter::d_func()' takes.
-  - Qt's 'Qt3DRender::Render::Quick::Quick3DParameter::Quick3DParameter(
-    Quick3DParameterPrivate &dd, QNode *parent)': takes a type Python has no
-    way to hand over yet.
 
   What has no ritual
   ------------------
@@ -145,6 +142,14 @@ class Quick3DParameter(Qt3DRender.QParameter):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::Quick::Quick3DParameter'
+
+  #  What C++ makes a Qt3DRender::Render::Quick::Quick3DParameter of,
+  #  unasked, where a Qt3DRender::Render::Quick::Quick3DParameter is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a
+  #  Qt3DRender::Render::Quick::Quick3DParameter is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('Qt3DRender.Render.Quick.Quick3DParameterPrivate',)
 
   #  A C++ Qt3DRender::Render::Quick::Quick3DParameter Python makes is of a
   #  C++ class of ours, in which Python can take functions over. This ritual
@@ -228,6 +233,47 @@ class Quick3DParameter(Qt3DRender.QParameter):
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DParameterC1EPN8Qt3DCore'
         '5QNodeE',
         self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.Render.Quick.Quick3DParameterPrivate'])
+  @overload(
+      WAIT['Qt3DRender.Render.Quick.Quick3DParameterPrivate'],
+      Qt3DCore.QNode,
+  )
+  @overload(
+      WAIT['Qt3DRender.Render.Quick.Quick3DParameterPrivate'], NoneType,
+  )
+  def __init__(
+      self,
+      dd: Qt3DRender.Render.Quick.Quick3DParameterPrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::Quick::Quick3DParameter::Quick3DParameter(
+    Quick3DParameterPrivate &dd, QNode *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-quick-quick3dparameter.html
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.Render.Quick.Quick3DParameterPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::Render::Quick::Quick3DParameter::Quick3DParameter(
+    #      Quick3DParameterPrivate &dd, QNode *parent)
+    self._noteCreation(Quick3DParameter, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render5Quick16Quick3DParameterC1ERNS1_23Quic'
+        'k3DParameterPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

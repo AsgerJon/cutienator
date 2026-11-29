@@ -66,8 +66,8 @@ class GLXYSeriesDataManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'GLXYSeriesDataManager::~GLXYSeriesDataManager()': the destructor:
     Python never removes a C++ GLXYSeriesDataManager.
-  - Qt's 'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives a type Python
-    has no way to take yet.
+  - Qt's 'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives 'QHash<const
+    QXYSeries *, GLXYSeriesData *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -147,6 +147,12 @@ class GLXYSeriesDataManager(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'GLXYSeriesDataManager'
+
+  #  What C++ makes a GLXYSeriesDataManager of, unasked, where a
+  #  GLXYSeriesDataManager is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  GLXYSeriesDataManager is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
 
   #  A C++ GLXYSeriesDataManager Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -449,10 +455,11 @@ class GLXYSeriesDataManager(QObject):
   @staticmethod
   def dataMap(*__, **_) -> Never:
     """
-    Qt's 'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives a type Python
-    has no way to take yet.
+    Qt's 'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives 'QHash<const
+    QXYSeries *, GLXYSeriesData *>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'GLXYSeriesDataManager.dataMap' has no cute function yet. Qt's "
-        "'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives a type "
-        "Python has no way to take yet.")
+        "'GLXYDataMap &GLXYSeriesDataManager::dataMap()': gives "
+        "'QHash<const QXYSeries *, GLXYSeriesData *>', which has no cute "
+        "class yet.")

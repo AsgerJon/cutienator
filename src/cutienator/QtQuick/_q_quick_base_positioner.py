@@ -32,6 +32,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QQuickBasePositionerPrivate = WAIT['QQuickBasePositionerPrivate']
   QQuickPositionerAttached = WAIT['QQuickPositionerAttached']
   QQuickTransition = WAIT['QQuickTransition']
   QSizeF = WAIT['QSizeF']
@@ -66,7 +67,7 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
   'topPaddingChanged', 'leftPaddingChanged', 'rightPaddingChanged',
   'bottomPaddingChanged', 'positioningComplete', 'prePositioning',
   'doPositioning', 'reportConflictingAnchors', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,10 +82,6 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     own inner workings.
   - Qt's 'QQuickBasePositioner::~QQuickBasePositioner()': the destructor:
     Python never removes a C++ QQuickBasePositioner.
-  - Qt's
-    'QQuickBasePositioner::QQuickBasePositioner(QQuickBasePositionerPrivate
-    &dd, PositionerType at, QQuickItem *parent)': takes a type Python has no
-    way to hand over yet.
   - Qt's 'void QQuickBasePositioner::positionItem(qreal x, qreal y,
     PositionedItem *target)': names 'QQuickBasePositioner::PositionedItem',
     which has no cute class yet.
@@ -411,7 +408,7 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(float)
-  def setSpacing(self, a0: float) -> None:
+  def setSpacing(self, s: float) -> None:
     """
     Calls Qt's 'void QQuickBasePositioner::setSpacing(qreal a0)'.
 
@@ -421,15 +418,15 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : float
+    s : float
       Passed on as it is.
     """
     #  void QQuickBasePositioner::setSpacing(qreal a0)
-    self.uglySide.call('ritual_ZN20QQuickBasePositioner10setSpacingEd', a0)
+    self.uglySide.call('ritual_ZN20QQuickBasePositioner10setSpacingEd', s)
 
   @overload(QQuickTransition)
   @overload(NoneType)
-  def setPopulate(self, a0: Optional[QQuickTransition]) -> None:
+  def setPopulate(self, transition: Optional[QQuickTransition]) -> None:
     """
     Calls Qt's 'void QQuickBasePositioner::setPopulate(QQuickTransition
     *a0)'.
@@ -440,19 +437,19 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickTransition]
+    transition : Optional[QQuickTransition]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickBasePositioner::setPopulate(QQuickTransition *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickBasePositioner11setPopulateEP16QQuickTransition',
-        self._addressOf(a0),
+        self._addressOf(transition),
     )
 
   @overload(QQuickTransition)
   @overload(NoneType)
-  def setMove(self, a0: Optional[QQuickTransition]) -> None:
+  def setMove(self, mt: Optional[QQuickTransition]) -> None:
     """
     Calls Qt's 'void QQuickBasePositioner::setMove(QQuickTransition *a0)'.
 
@@ -461,19 +458,19 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickTransition]
+    mt : Optional[QQuickTransition]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickBasePositioner::setMove(QQuickTransition *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickBasePositioner7setMoveEP16QQuickTransition',
-        self._addressOf(a0),
+        self._addressOf(mt),
     )
 
   @overload(QQuickTransition)
   @overload(NoneType)
-  def setAdd(self, a0: Optional[QQuickTransition]) -> None:
+  def setAdd(self, add: Optional[QQuickTransition]) -> None:
     """
     Calls Qt's 'void QQuickBasePositioner::setAdd(QQuickTransition *a0)'.
 
@@ -482,14 +479,14 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : Optional[QQuickTransition]
+    add : Optional[QQuickTransition]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QQuickBasePositioner::setAdd(QQuickTransition *a0)
     self.uglySide.call(
         'ritual_ZN20QQuickBasePositioner6setAddEP16QQuickTransition',
-        self._addressOf(a0),
+        self._addressOf(add),
     )
 
   @overload(float)
@@ -603,7 +600,7 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
   @overload(PositionerType, NoneType)
   def __init__(
       self,
-      a0: PositionerType,
+      at: PositionerType,
       parent: Optional[QQuickItem],
   ) -> None:
     """
@@ -617,7 +614,7 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : PositionerType
+    at : PositionerType
       Passed on as its number.
 
     parent : Optional[QQuickItem]
@@ -629,7 +626,46 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     self._noteCreation(QQuickBasePositioner, lambda: Rituals.call(
         'ritual_ZN20QQuickBasePositionerC1ENS_14PositionerTypeEP10QQuickIte'
         'm',
-        a0.value, self._addressOf(parent),
+        at.value, self._addressOf(parent),
+    ))
+
+  @overload(QQuickBasePositionerPrivate, PositionerType, QQuickItem)
+  @overload(QQuickBasePositionerPrivate, PositionerType, NoneType)
+  def __init__(
+      self,
+      dd: QQuickBasePositionerPrivate,
+      at: PositionerType,
+      parent: Optional[QQuickItem],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickBasePositioner::QQuickBasePositioner(QQuickBasePositionerPrivate
+    &dd, PositionerType at, QQuickItem *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickbasepositioner.html#QQuickBasePositioner
+
+    Parameters
+    ----------
+
+    dd : QQuickBasePositionerPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    at : PositionerType
+      Passed on as its number.
+
+    parent : Optional[QQuickItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QQuickBasePositioner::QQuickBasePositioner(QQuickBasePositionerPrivate
+    #      &dd, PositionerType at, QQuickItem *parent)
+    self._noteCreation(QQuickBasePositioner, lambda: Rituals.call(
+        'ritual_ZN20QQuickBasePositionerC1ER27QQuickBasePositionerPrivateNS'
+        '_14PositionerTypeEP10QQuickItem',
+        self._addressOf(dd), at.value, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -773,8 +809,8 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
   @overload(QQuickItem.ItemChange, QQuickItem.ItemChangeData)
   def itemChange(
       self,
-      a0: QQuickItem.ItemChange,
-      a1: QQuickItem.ItemChangeData,
+      change: QQuickItem.ItemChange,
+      value: QQuickItem.ItemChangeData,
   ) -> None:
     """
     Calls Qt's 'void QQuickBasePositioner::itemChange(ItemChange a0, const
@@ -786,10 +822,10 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     Parameters
     ----------
 
-    a0 : QQuickItem.ItemChange
+    change : QQuickItem.ItemChange
       Passed on as its number.
 
-    a1 : QQuickItem.ItemChangeData
+    value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
     """
@@ -802,7 +838,7 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
       ritual = (
           'ritual_own_ZN20QQuickBasePositioner10itemChangeEN10QQuickItem10I'
           'temChangeERKNS0_14ItemChangeDataE')
-    self.uglySide.call(ritual, a0.value, self._valueOf(a1))
+    self.uglySide.call(ritual, change.value, self._valueOf(value))
 
   def updatePolish(self) -> None:
     """

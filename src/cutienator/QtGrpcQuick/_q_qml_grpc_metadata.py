@@ -60,8 +60,8 @@ class QQmlGrpcMetadata(QObject):
   - Qt's 'QQmlGrpcMetadata::~QQmlGrpcMetadata()': the destructor: Python
     never removes a C++ QQmlGrpcMetadata.
   - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QQmlGrpcMetadata::metadata() const': gives a type Python has no way to
-    take yet.
+    &QQmlGrpcMetadata::metadata() const': gives 'QMultiHash<QByteArray,
+    QByteArray>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -291,10 +291,11 @@ class QQmlGrpcMetadata(QObject):
   def metadata(*__, **_) -> Never:
     """
     Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QQmlGrpcMetadata::metadata() const': gives a type Python has no way to
-    take yet.
+    &QQmlGrpcMetadata::metadata() const': gives 'QMultiHash<QByteArray,
+    QByteArray>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QQmlGrpcMetadata.metadata' has no cute function yet. Qt's 'const "
         "QMultiHash<QByteArray, QByteArray> &QQmlGrpcMetadata::metadata() "
-        "const': gives a type Python has no way to take yet.")
+        "const': gives 'QMultiHash<QByteArray, QByteArray>', which has no "
+        "cute class yet.")

@@ -23,11 +23,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QThreadPool
-  from . import QSSGRenderRoot
+  from ..QtGui import QMatrix4x4
+  from . import QSSGRenderNode, QSSGRenderRoot
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QSSGRenderNode = WAIT['QSSGRenderNode']
   QSSGRenderRoot = WAIT['QSSGRenderRoot']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -44,10 +46,11 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGGlobalRenderNodeData that has a ritual and that
-  Python can call so far, 10 names in all: 'reindex', 'invalidate',
+  Python can call so far, 13 names in all: 'reindex', 'invalidate',
   'version', 'stateGeneration', 'bumpStateGeneration', 'nodeCount',
-  'storageSize', 'threadPool', 'collectNodes', 'updateGlobalState'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'storageSize', 'getGlobalTransform', 'getGlobalOpacity',
+  'getInstanceTransforms', 'threadPool', 'collectNodes', 'updateGlobalState'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,27 +64,18 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMatrix4x4
     QSSGGlobalRenderNodeData::getGlobalTransform(QSSGRenderNodeHandle h)
     const': takes a type Python has no way to hand over yet.
-  - Qt's 'QMatrix4x4 QSSGGlobalRenderNodeData::getGlobalTransform(const
-    QSSGRenderNode &node) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'float
     QSSGGlobalRenderNodeData::getGlobalOpacity(QSSGRenderNodeHandle h, float
     defaultValue) const': takes a type Python has no way to hand over yet.
-  - Qt's 'float QSSGGlobalRenderNodeData::getGlobalOpacity(const
-    QSSGRenderNode &node) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'InstanceTransforms
     QSSGGlobalRenderNodeData::getInstanceTransforms(QSSGRenderNodeHandle h)
     const': takes a type Python has no way to hand over yet.
-  - Qt's 'InstanceTransforms
-    QSSGGlobalRenderNodeData::getInstanceTransforms(const QSSGRenderNode
-    &node) const': takes a type Python has no way to hand over yet.
   - Qt's 'LayerNodeView
     QSSGGlobalRenderNodeData::getLayerNodeView(QSSGRenderLayerHandle h)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'LayerNodeView QSSGGlobalRenderNodeData::getLayerNodeView(const
-    QSSGRenderLayer &layer) const': takes a type Python has no way to hand
-    over yet.
+    QSSGRenderLayer &layer) const': gives a type Python has no way to take
+    yet.
 
   What has no ritual
   ------------------
@@ -100,7 +94,6 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGGlobalRenderNodeData.
   - Each name of Qt's QSSGGlobalRenderNodeData that has no cute function yet,
-    'getGlobalOpacity', 'getGlobalTransform', 'getInstanceTransforms',
     'getLayerNodeView', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -398,6 +391,99 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK24QSSGGlobalRenderNodeData11storageSizeEv',
     )
 
+  @overload(QSSGRenderNode)
+  def getGlobalTransform(self, node: QSSGRenderNode) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4 QSSGGlobalRenderNodeData::getGlobalTransform(const
+    QSSGRenderNode &node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgglobalrendernodedata.html#getGlobalTransform
+
+    Parameters
+    ----------
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QSSGGlobalRenderNodeData::getGlobalTransform(const
+    #      QSSGRenderNode &node) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QSSGGlobalRenderNodeData18getGlobalTransformERK14QSSGR'
+        'enderNode',
+        self._addressOf(node),
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @overload(QSSGRenderNode)
+  def getGlobalOpacity(self, node: QSSGRenderNode) -> float:
+    """
+    Calls Qt's 'float QSSGGlobalRenderNodeData::getGlobalOpacity(const
+    QSSGRenderNode &node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgglobalrendernodedata.html#getGlobalOpacity
+
+    Parameters
+    ----------
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  float QSSGGlobalRenderNodeData::getGlobalOpacity(const QSSGRenderNode
+    #      &node) const
+    return self.uglySide.call(
+        'ritual_ZNK24QSSGGlobalRenderNodeData16getGlobalOpacityERK14QSSGRen'
+        'derNode',
+        self._addressOf(node),
+    )
+
+  @overload(QSSGRenderNode)
+  def getInstanceTransforms(
+      self,
+      node: QSSGRenderNode,
+  ) -> InstanceTransforms:
+    """
+    Calls Qt's 'InstanceTransforms
+    QSSGGlobalRenderNodeData::getInstanceTransforms(const QSSGRenderNode
+    &node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgglobalrendernodedata.html
+
+    Parameters
+    ----------
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    InstanceTransforms
+      A new cute QSSGGlobalRenderNodeData::InstanceTransforms around the copy
+      Qt gave back. Python owns it.
+    """
+    #  InstanceTransforms
+    #      QSSGGlobalRenderNodeData::getInstanceTransforms(const
+    #      QSSGRenderNode &node) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QSSGGlobalRenderNodeData21getInstanceTransformsERK14QS'
+        'SGRenderNode',
+        self._addressOf(node),
+    )
+    return QSSGGlobalRenderNodeData.InstanceTransforms._cuteOwning(address)
+
   def threadPool(self) -> Optional[QThreadPool]:
     """
     Calls Qt's 'QThreadPool *QSSGGlobalRenderNodeData::threadPool() const'.
@@ -549,80 +635,14 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def getGlobalOpacity(*__, **_) -> Never:
-    """
-    - Qt's 'float
-      QSSGGlobalRenderNodeData::getGlobalOpacity(QSSGRenderNodeHandle h,
-      float defaultValue) const': takes a type Python has no way to hand over
-      yet.
-    - Qt's 'float QSSGGlobalRenderNodeData::getGlobalOpacity(const
-      QSSGRenderNode &node) const': takes a type Python has no way to hand
-      over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGGlobalRenderNodeData.getGlobalOpacity' has no cute function "
-        "yet. Qt's 'float "
-        "QSSGGlobalRenderNodeData::getGlobalOpacity(QSSGRenderNodeHandle h, "
-        "float defaultValue) const': takes a type Python has no way to hand "
-        "over yet. Qt's 'float "
-        "QSSGGlobalRenderNodeData::getGlobalOpacity(const QSSGRenderNode "
-        "&node) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def getGlobalTransform(*__, **_) -> Never:
-    """
-    - Qt's 'QMatrix4x4
-      QSSGGlobalRenderNodeData::getGlobalTransform(QSSGRenderNodeHandle h,
-      const QMatrix4x4 &defaultValue) const': takes a type Python has no way
-      to hand over yet.
-    - Qt's 'QMatrix4x4
-      QSSGGlobalRenderNodeData::getGlobalTransform(QSSGRenderNodeHandle h)
-      const': takes a type Python has no way to hand over yet.
-    - Qt's 'QMatrix4x4 QSSGGlobalRenderNodeData::getGlobalTransform(const
-      QSSGRenderNode &node) const': takes a type Python has no way to hand
-      over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGGlobalRenderNodeData.getGlobalTransform' has no cute function "
-        "yet. Qt's 'QMatrix4x4 "
-        "QSSGGlobalRenderNodeData::getGlobalTransform(QSSGRenderNodeHandle "
-        "h, const QMatrix4x4 &defaultValue) const': takes a type Python has "
-        "no way to hand over yet. Qt's 'QMatrix4x4 "
-        "QSSGGlobalRenderNodeData::getGlobalTransform(QSSGRenderNodeHandle "
-        "h) const': takes a type Python has no way to hand over yet. Qt's "
-        "'QMatrix4x4 QSSGGlobalRenderNodeData::getGlobalTransform(const "
-        "QSSGRenderNode &node) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
-  def getInstanceTransforms(*__, **_) -> Never:
-    """
-    - Qt's 'InstanceTransforms
-      QSSGGlobalRenderNodeData::getInstanceTransforms(QSSGRenderNodeHandle h)
-      const': takes a type Python has no way to hand over yet.
-    - Qt's 'InstanceTransforms
-      QSSGGlobalRenderNodeData::getInstanceTransforms(const QSSGRenderNode
-      &node) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSSGGlobalRenderNodeData.getInstanceTransforms' has no cute "
-        "function yet. Qt's 'InstanceTransforms "
-        "QSSGGlobalRenderNodeData::getInstanceTransforms(QSSGRenderNodeHandl"
-        "e h) const': takes a type Python has no way to hand over yet. Qt's "
-        "'InstanceTransforms "
-        "QSSGGlobalRenderNodeData::getInstanceTransforms(const "
-        "QSSGRenderNode &node) const': takes a type Python has no way to "
-        "hand over yet.")
-
-  @staticmethod
   def getLayerNodeView(*__, **_) -> Never:
     """
     - Qt's 'LayerNodeView
       QSSGGlobalRenderNodeData::getLayerNodeView(QSSGRenderLayerHandle h)
       const': takes a type Python has no way to hand over yet.
     - Qt's 'LayerNodeView QSSGGlobalRenderNodeData::getLayerNodeView(const
-      QSSGRenderLayer &layer) const': takes a type Python has no way to hand
-      over yet.
+      QSSGRenderLayer &layer) const': gives a type Python has no way to take
+      yet.
     """
     raise NotImplementedError(
         "'QSSGGlobalRenderNodeData.getLayerNodeView' has no cute function "
@@ -630,5 +650,5 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
         "QSSGGlobalRenderNodeData::getLayerNodeView(QSSGRenderLayerHandle "
         "h) const': takes a type Python has no way to hand over yet. Qt's "
         "'LayerNodeView QSSGGlobalRenderNodeData::getLayerNodeView(const "
-        "QSSGRenderLayer &layer) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QSSGRenderLayer &layer) const': gives a type Python has no way to "
+        "take yet.")

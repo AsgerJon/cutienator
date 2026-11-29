@@ -86,6 +86,12 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDomNamedNodeMapPrivate'
 
+  #  What C++ makes a QDomNamedNodeMapPrivate of, unasked, where a
+  #  QDomNamedNodeMapPrivate is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QDomNamedNodeMapPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QDomNodePrivate',)
+
   #  Qt's '~QDomNamedNodeMapPrivate()'. Naming it makes this a value class:
   #  Python owns every C++ QDomNamedNodeMapPrivate behind a cute one, and
   #  removes it by this ritual.
@@ -384,7 +390,7 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
 
   @overload(QDomNodePrivate)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QDomNodePrivate]) -> None:
+  def __init__(self, pimpl: Optional[QDomNodePrivate]) -> None:
     """
     Notes what was given, for Qt's
     'QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(QDomNodePrivate *a0)',
@@ -396,14 +402,14 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QDomNodePrivate]
+    pimpl : Optional[QDomNodePrivate]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(QDomNodePrivate *a0)
     self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.call(
         'ritual_ZN23QDomNamedNodeMapPrivateC1EP15QDomNodePrivate',
-        self._addressOf(a0),
+        self._addressOf(pimpl),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

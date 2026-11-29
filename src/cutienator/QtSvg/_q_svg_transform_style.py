@@ -21,12 +21,22 @@ from ..occult import Rituals
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtGui import QTransform
+  from typing import Optional
+
+  from ..QtGui import QPainter, QTransform
+  from . import QSvgExtraStates, QSvgNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QPainter = WAIT['QPainter']
+  QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgNode = WAIT['QSvgNode']
   QTransform = WAIT['QTransform']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSvgTransformStyle(QSvgStyleProperty):
@@ -45,19 +55,14 @@ class QSvgTransformStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgTransformStyle that has a ritual and that Python
-  can call so far, 3 names in all: 'type', 'qtransform', 'isDefault'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 5 names in all: 'apply', 'revert', 'type', 'qtransform',
+  'isDefault'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgTransformStyle::~QSvgTransformStyle()': the destructor: Python
     removes its C++ QSvgTransformStyle by it, and has no other use for it.
-  - Qt's 'void QSvgTransformStyle::apply(QPainter *p, const QSvgNode *node,
-    QSvgExtraStates &states)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates
-    &states)': takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -84,6 +89,12 @@ class QSvgTransformStyle(QSvgStyleProperty):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgTransformStyle'
+
+  #  What C++ makes a QSvgTransformStyle of, unasked, where a
+  #  QSvgTransformStyle is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QSvgTransformStyle is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QTransform',)
 
   #  A C++ QSvgTransformStyle Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -216,3 +227,68 @@ class QSvgTransformStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QPainter, QSvgNode, QSvgExtraStates)
+  @overload(QPainter, NoneType, QSvgExtraStates)
+  @overload(NoneType, QSvgNode, QSvgExtraStates)
+  @overload(NoneType, NoneType, QSvgExtraStates)
+  def apply(
+      self,
+      p: Optional[QPainter],
+      node: Optional[QSvgNode],
+      states: QSvgExtraStates,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgTransformStyle::apply(QPainter *p, const QSvgNode
+    *node, QSvgExtraStates &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtransformstyle.html#apply
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    node : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgTransformStyle::apply(QPainter *p, const QSvgNode *node,
+    #      QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN18QSvgTransformStyle5applyEP8QPainterPK8QSvgNodeR15QSvgEx'
+        'traStates',
+        self._addressOf(p), self._addressOf(node), self._addressOf(states),
+    )
+
+  @overload(QPainter, QSvgExtraStates)
+  @overload(NoneType, QSvgExtraStates)
+  def revert(self, p: Optional[QPainter], states: QSvgExtraStates) -> None:
+    """
+    Calls Qt's 'void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates
+    &states)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgtransformstyle.html#revert
+
+    Parameters
+    ----------
+
+    p : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    states : QSvgExtraStates
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgTransformStyle::revert(QPainter *p, QSvgExtraStates &states)
+    self.uglySide.call(
+        'ritual_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates',
+        self._addressOf(p), self._addressOf(states),
+    )

@@ -52,28 +52,28 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     &QOpcUaMultiDimensionalArray::operator=(const QOpcUaMultiDimensionalArray
     &rhs)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QVariantList &valueArray, const QList<quint32> &arrayDimensions)': takes
-    a type Python has no way to hand over yet.
+    QVariantList &valueArray, const QList<quint32> &arrayDimensions)': names
+    'QList<quint32>', which has no cute class yet.
   - Qt's 'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QList<quint32> &arrayDimensions)': takes a type Python has no way to hand
-    over yet.
+    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
+    cute class yet.
   - Qt's 'QOpcUaMultiDimensionalArray::~QOpcUaMultiDimensionalArray()': the
     destructor: Python removes its C++ QOpcUaMultiDimensionalArray by it, and
     has no other use for it.
   - Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()': gives
-    a type Python has no way to take yet.
+    'QList<QVariant>', which has no cute class yet.
   - Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const QList<quint32>
-    &indices) const': takes a type Python has no way to hand over yet.
+    &indices) const': names 'QList<quint32>', which has no cute class yet.
   - Qt's 'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32>
-    &indices) const': takes a type Python has no way to hand over yet.
+    &indices) const': names 'QList<quint32>', which has no cute class yet.
   - Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const QList<quint32>
-    &indices, const QVariant &value)': takes a type Python has no way to hand
-    over yet.
+    &indices, const QVariant &value)': names 'QList<quint32>', which has no
+    cute class yet.
   - Qt's 'QList<quint32> QOpcUaMultiDimensionalArray::arrayDimensions()
     const': gives a type Python has no way to take yet.
   - Qt's 'void QOpcUaMultiDimensionalArray::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': takes a type Python has no way to hand
-    over yet.
+    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
+    cute class yet.
   - Qt's 'QVariant QOpcUaMultiDimensionalArray::operator QVariant() const':
     an operator Python has no name for.
 
@@ -305,60 +305,61 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   def arrayIndex(*__, **_) -> Never:
     """
     Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const QList<quint32>
-    &indices) const': takes a type Python has no way to hand over yet.
+    &indices) const': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMultiDimensionalArray.arrayIndex' has no cute function yet. "
         "Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const "
-        "QList<quint32> &indices) const': takes a type Python has no way to "
-        "hand over yet.")
+        "QList<quint32> &indices) const': names 'QList<quint32>', which has "
+        "no cute class yet.")
 
   @staticmethod
   def setArrayDimensions(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaMultiDimensionalArray::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': takes a type Python has no way to hand
-    over yet.
+    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMultiDimensionalArray.setArrayDimensions' has no cute "
         "function yet. Qt's 'void "
         "QOpcUaMultiDimensionalArray::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': takes a type Python has no way "
-        "to hand over yet.")
+        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
+        "has no cute class yet.")
 
   @staticmethod
   def setValue(*__, **_) -> Never:
     """
     Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const QList<quint32>
-    &indices, const QVariant &value)': takes a type Python has no way to hand
-    over yet.
+    &indices, const QVariant &value)': names 'QList<quint32>', which has no
+    cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMultiDimensionalArray.setValue' has no cute function yet. "
         "Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const "
-        "QList<quint32> &indices, const QVariant &value)': takes a type "
-        "Python has no way to hand over yet.")
+        "QList<quint32> &indices, const QVariant &value)': names "
+        "'QList<quint32>', which has no cute class yet.")
 
   @staticmethod
   def value(*__, **_) -> Never:
     """
     Qt's 'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32>
-    &indices) const': takes a type Python has no way to hand over yet.
+    &indices) const': names 'QList<quint32>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMultiDimensionalArray.value' has no cute function yet. Qt's "
         "'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32> "
-        "&indices) const': takes a type Python has no way to hand over yet.")
+        "&indices) const': names 'QList<quint32>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def valueArrayRef(*__, **_) -> Never:
     """
     Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()': gives
-    a type Python has no way to take yet.
+    'QList<QVariant>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QOpcUaMultiDimensionalArray.valueArrayRef' has no cute function "
         "yet. Qt's 'QVariantList "
-        "&QOpcUaMultiDimensionalArray::valueArrayRef()': gives a type "
-        "Python has no way to take yet.")
+        "&QOpcUaMultiDimensionalArray::valueArrayRef()': gives "
+        "'QList<QVariant>', which has no cute class yet.")

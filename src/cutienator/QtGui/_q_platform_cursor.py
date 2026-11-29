@@ -20,12 +20,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPoint, QSize
-  from . import QCursor, QWindow
+  from . import QCursor, QMouseEvent, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCursor = WAIT['QCursor']
+  QMouseEvent = WAIT['QMouseEvent']
   QPoint = WAIT['QPoint']
   QWindow = WAIT['QWindow']
 
@@ -46,16 +47,10 @@ class QPlatformCursor(QObject):
   -----------
 
   Every function of Qt's QPlatformCursor that has a ritual and that Python
-  can call so far, 9 names in all: 'changeCursor', 'setOverrideCursor',
-  'clearOverrideCursor', 'pos', 'setPos', 'size', 'capabilities',
-  'setCapabilities', 'setCapability'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QPlatformCursor::pointerEvent(const QMouseEvent &event)':
-    takes a type Python has no way to hand over yet.
+  can call so far, 10 names in all: 'pointerEvent', 'changeCursor',
+  'setOverrideCursor', 'clearOverrideCursor', 'pos', 'setPos', 'size',
+  'capabilities', 'setCapabilities', 'setCapability'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
@@ -79,8 +74,8 @@ class QPlatformCursor(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformCursor that has no cute function yet,
-    '__init__', 'pointerEvent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformCursor, each a class in here as in
@@ -365,6 +360,27 @@ class QPlatformCursor(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QMouseEvent)
+  def pointerEvent(self, event: QMouseEvent) -> None:
+    """
+    Calls Qt's 'void QPlatformCursor::pointerEvent(const QMouseEvent
+    &event)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformcursor.html#pointerEvent
+
+    Parameters
+    ----------
+
+    event : QMouseEvent
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QPlatformCursor::pointerEvent(const QMouseEvent &event)
+    self.uglySide.call(
+        'ritual_ZN15QPlatformCursor12pointerEventERK11QMouseEvent',
+        self._addressOf(event),
+    )
+
   @overload(QCursor, QWindow)
   @overload(QCursor, NoneType)
   @overload(NoneType, QWindow)
@@ -410,14 +426,3 @@ class QPlatformCursor(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QPlatformCursor19clearOverrideCursorEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def pointerEvent(*__, **_) -> Never:
-    """
-    Qt's 'void QPlatformCursor::pointerEvent(const QMouseEvent &event)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformCursor.pointerEvent' has no cute function yet. Qt's "
-        "'void QPlatformCursor::pointerEvent(const QMouseEvent &event)': "
-        "takes a type Python has no way to hand over yet.")

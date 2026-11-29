@@ -35,7 +35,7 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DCore::QBackendNode that has a ritual and that
   Python can call so far, 7 names in all: 'peerId', 'setEnabled',
   'isEnabled', 'mode', 'syncFromFrontEnd', 'd_func', 'setPeerId'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,8 +45,6 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QBackendNodePrivate *Qt3DCore::QBackendNode::d_func() const':
     takes in Python what 'QBackendNodePrivate
     *Qt3DCore::QBackendNode::d_func()' takes.
-  - Qt's 'Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)':
-    takes a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -247,6 +245,29 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QBackendNode::QBackendNode(Mode mode)
     self._noteCreation(QBackendNode, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore12QBackendNodeC1ENS0_4ModeE', mode.value,
+    ))
+
+  @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
+  def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qbackendnode.html#QBackendNode
+
+    Parameters
+    ----------
+
+    dd : Qt3DCore.QBackendNodePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  Qt3DCore::QBackendNode::QBackendNode(QBackendNodePrivate &dd)
+    self._noteCreation(QBackendNode, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore12QBackendNodeC1ERNS_19QBackendNodePrivateE',
+        self._addressOf(dd),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

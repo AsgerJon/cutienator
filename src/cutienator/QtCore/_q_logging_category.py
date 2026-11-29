@@ -7,6 +7,7 @@ QLoggingCategory binding of the Qt C++
 #  QtCore/qloggingcategory.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -27,10 +28,10 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLoggingCategory that has a ritual and that Python
-  can call so far, 7 names in all: 'isDebugEnabled', 'isInfoEnabled',
-  'isWarningEnabled', 'isCriticalEnabled', 'categoryName', 'defaultCategory',
-  'setFilterRules'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  can call so far, 8 names in all: 'isDebugEnabled', 'isInfoEnabled',
+  'isWarningEnabled', 'isCriticalEnabled', 'categoryName', '__call__',
+  'defaultCategory', 'setFilterRules'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,10 +45,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     enum 'QtMsgType', whose class cannot be named here.
   - Qt's 'void QLoggingCategory::setEnabled(QtMsgType type, bool enable)':
     names the enum 'QtMsgType', whose class cannot be named here.
-  - Qt's 'QLoggingCategory &QLoggingCategory::operator()()': gives a type
-    Python has no way to take yet.
   - Qt's 'const QLoggingCategory &QLoggingCategory::operator()() const':
-    gives a type Python has no way to take yet.
+    takes in Python what 'QLoggingCategory &QLoggingCategory::operator()()'
+    takes.
   - Qt's 'CategoryFilter QLoggingCategory::installFilter(CategoryFilter a0)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QLoggingCategory::QLoggingCategory(UnregisteredInitialization a0,
@@ -201,7 +201,7 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     chars = self.uglySide.call(
         'ritual_ZNK16QLoggingCategory12categoryNameEv',
     )
-    return None if chars is None else chars.decode()
+    return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +214,23 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __call__(self) -> Optional[QLoggingCategory]:
+    """
+    Calls Qt's 'QLoggingCategory &QLoggingCategory::operator()()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qloggingcategory.html#operator()
+
+    Returns
+    -------
+
+    Optional[QLoggingCategory]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QLoggingCategory &QLoggingCategory::operator()()
+    address = self.uglySide.call('ritual_ZN16QLoggingCategoryclEv')
+    return QLoggingCategory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

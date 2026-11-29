@@ -60,17 +60,18 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     take yet.
   - Qt's 'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray,
     const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, float &u,
-    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': takes a number
-    to change where it is.
+    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': names the enum
+    'QSSGCullFaceMode', whose class cannot be named here.
   - Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data, const
     QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
     QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
-    int depth)': takes a type Python has no way to hand over yet.
+    int depth)': names 'QVector<QSSGRenderRay::IntersectionResult>', which
+    has no cute class yet.
   - Qt's 'QVector<IntersectionResult>
     QSSGRenderRay::intersectWithBVHTriangles(const RayData &data, const
     std::vector<QSSGMeshBVHTriangle> &bvhTriangles, int triangleOffset, int
-    triangleCount, QSSGCullFaceMode cullMode)': takes a type Python has no
-    way to hand over yet.
+    triangleCount, QSSGCullFaceMode cullMode)': names
+    'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.
   - Qt's 'std::optional<QVector2D> QSSGRenderRay::relative(const QMatrix4x4
     &inGlobalTransform, const QSSGBounds3 &inBounds, QSSGRenderBasisPlanes
     inPlane) const': names the enum 'QSSGRenderBasisPlanes', whose class
@@ -759,15 +760,17 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data, const
     QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
     QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
-    int depth)': takes a type Python has no way to hand over yet.
+    int depth)': names 'QVector<QSSGRenderRay::IntersectionResult>', which
+    has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderRay.intersectWithBVH' has no cute function yet. Qt's "
         "'void QSSGRenderRay::intersectWithBVH(const RayData &data, const "
         "QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh, "
         "QVector<IntersectionResult> &intersections, QSSGCullFaceMode "
-        "cullMode, int depth)': takes a type Python has no way to hand over "
-        "yet.")
+        "cullMode, int depth)': names "
+        "'QVector<QSSGRenderRay::IntersectionResult>', which has no cute "
+        "class yet.")
 
   @staticmethod
   def intersectWithBVHTriangles(*__, **_) -> Never:
@@ -775,8 +778,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     Qt's 'QVector<IntersectionResult>
     QSSGRenderRay::intersectWithBVHTriangles(const RayData &data, const
     std::vector<QSSGMeshBVHTriangle> &bvhTriangles, int triangleOffset, int
-    triangleCount, QSSGCullFaceMode cullMode)': takes a type Python has no
-    way to hand over yet.
+    triangleCount, QSSGCullFaceMode cullMode)': names
+    'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QSSGRenderRay.intersectWithBVHTriangles' has no cute function "
@@ -784,7 +787,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
         "QSSGRenderRay::intersectWithBVHTriangles(const RayData &data, "
         "const std::vector<QSSGMeshBVHTriangle> &bvhTriangles, int "
         "triangleOffset, int triangleCount, QSSGCullFaceMode cullMode)': "
-        "takes a type Python has no way to hand over yet.")
+        "names 'std::vector<QSSGMeshBVHTriangle>', which has no cute class "
+        "yet.")
 
   @staticmethod
   def relative(*__, **_) -> Never:
@@ -819,12 +823,13 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray,
     const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, float &u,
-    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': takes a number
-    to change where it is.
+    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': names the enum
+    'QSSGCullFaceMode', whose class cannot be named here.
     """
     raise NotImplementedError(
         "'QSSGRenderRay.triangleIntersect' has no cute function yet. Qt's "
         "'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray, "
         "const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, "
         "float &u, float &v, QVector3D &normal, QSSGCullFaceMode "
-        "cullMode)': takes a number to change where it is.")
+        "cullMode)': names the enum 'QSSGCullFaceMode', whose class cannot "
+        "be named here.")

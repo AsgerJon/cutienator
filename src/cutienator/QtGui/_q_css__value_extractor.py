@@ -12,6 +12,7 @@ QCss::ValueExtractor binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -20,15 +21,16 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QSize
-  from . import QBrush, QIcon, QTextLength
+  from . import QBrush, QFont, QIcon, QTextLength
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBrush = WAIT['QBrush']
+  QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
   QSize = WAIT['QSize']
 
@@ -50,45 +52,37 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::ValueExtractor that has a ritual and that
-  Python can call so far, 8 names in all: 'extractPalette',
-  'extractStyleFeatures', 'extractIcon', 'textLength', 'extractFont',
-  'lengthValue', 'sizeValue', 'sizeValues'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  Python can call so far, 11 names in all: 'extractFont', 'extractGeometry',
+  'extractBox', 'extractPalette', 'extractStyleFeatures', 'extractIcon',
+  'lengthValues', 'textLength', 'lengthValue', 'sizeValue', 'sizeValues'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
-    &declarations, const QPalette &a1)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'bool QCss::ValueExtractor::extractFont(QFont *font, int
-    *fontSizeAdjustment)': takes a number to change where it is.
+    &declarations, const QPalette &a1)': names 'QList<QCss::Declaration>',
+    which has no cute class yet.
   - Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0, QString
     *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, QCss::Attachment
     *a5, QCss::Origin *a6) const': names 'QCss::Repeat', which has no cute
     class yet.
-  - Qt's 'bool QCss::ValueExtractor::extractGeometry(int *w, int *h, int
-    *minw, int *minh, int *maxw, int *maxh)': takes a number to change where
-    it is.
   - Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, int *r,
     int *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode *a6,
-    Qt::Alignment *a7)': takes a number to change where it is.
-  - Qt's 'bool QCss::ValueExtractor::extractBox(int *margins, int *paddings,
-    int *spacing)': takes a number to change where it is.
+    Qt::Alignment *a7)': names 'QCss::Origin', which has no cute class yet.
   - Qt's 'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii)': takes a number to change
-    where it is.
+    *colors, BorderStyle *Styles, QSize *radii)': names 'QCss::BorderStyle',
+    which has no cute class yet.
   - Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': takes a
-    number to change where it is.
+    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': names
+    'QCss::BorderStyle', which has no cute class yet.
   - Qt's 'bool QCss::ValueExtractor::extractImage(QIcon *icon, Qt::Alignment
     *a, QSize *size) const': names 'Qt::Alignment', which has no cute class
     yet.
-  - Qt's 'void QCss::ValueExtractor::lengthValues(const Declaration &decl,
-    int *m)': takes a number to change where it is.
   - Qt's 'void QCss::ValueExtractor::borderValue(const Declaration &decl, int
-    *width, QCss::BorderStyle *style, QBrush *color)': takes a number to
-    change where it is.
+    *width, QCss::BorderStyle *style, QBrush *color)': names
+    'QCss::BorderStyle', which has no cute class yet.
   - Qt's 'QCss::ValueExtractor::~ValueExtractor()': the destructor: Python
     removes its C++ QCss::ValueExtractor by it, and has no other use for it.
 
@@ -106,9 +100,8 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QCss::ValueExtractor.
   - Each name of Qt's QCss::ValueExtractor that has no cute function yet,
     '__init__', 'borderValue', 'extractBackground', 'extractBorder',
-    'extractBox', 'extractGeometry', 'extractImage', 'extractOutline',
-    'extractPosition', 'lengthValues', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'extractImage', 'extractOutline', 'extractPosition', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,14 +320,14 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
-    &declarations, const QPalette &a1)': takes a type Python has no way to
-    hand over yet.
+    &declarations, const QPalette &a1)': names 'QList<QCss::Declaration>',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCss.ValueExtractor.__init__' has no cute function yet. Qt's "
         "'QCss::ValueExtractor::ValueExtractor(const QList<Declaration> "
-        "&declarations, const QPalette &a1)': takes a type Python has no "
-        "way to hand over yet.")
+        "&declarations, const QPalette &a1)': names "
+        "'QList<QCss::Declaration>', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,6 +348,141 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QFont)
+  @overload(NoneType)
+  def extractFont(self, font: Optional[QFont]) -> Tuple[bool, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractFont(QFont *font, int
+    *fontSizeAdjustment)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractFont
+
+    Parameters
+    ----------
+
+    font : Optional[QFont]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[bool, int]
+      What Qt gave back. Then what Qt left in 'fontSizeAdjustment'.
+    """
+    #  bool QCss::ValueExtractor::extractFont(QFont *font, int
+    #      *fontSizeAdjustment)
+    fontSizeAdjustment = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor11extractFontEP5QFontPi',
+        self._addressOf(font), ctypes.addressof(fontSizeAdjustment),
+    )
+    return given, fontSizeAdjustment.value
+
+  @overload()
+  def extractFont(self) -> None:
+    """
+    Calls Qt's 'void QCss::ValueExtractor::extractFont()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractFont
+    """
+    #  void QCss::ValueExtractor::extractFont()
+    self.uglySide.call('ritual_ZN4QCss14ValueExtractor11extractFontEv')
+
+  def extractGeometry(self) -> Tuple[bool, int, int, int, int, int, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractGeometry(int *w, int *h,
+    int *minw, int *minh, int *maxw, int *maxh)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractGeometry
+
+    Returns
+    -------
+
+    Tuple[bool, int, int, int, int, int, int]
+      What Qt gave back. Then what Qt left in 'w', 'h', 'minw', 'minh',
+      'maxw' and 'maxh'.
+    """
+    #  bool QCss::ValueExtractor::extractGeometry(int *w, int *h, int *minw,
+    #      int *minh, int *maxw, int *maxh)
+    w = ctypes.c_int()
+    h = ctypes.c_int()
+    minw = ctypes.c_int()
+    minh = ctypes.c_int()
+    maxw = ctypes.c_int()
+    maxh = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor15extractGeometryEPiS1_S1_S1_S1_S1_',
+        ctypes.addressof(w), ctypes.addressof(h), ctypes.addressof(minw),
+        ctypes.addressof(minh), ctypes.addressof(maxw),
+        ctypes.addressof(maxh),
+    )
+    return (
+        given, w.value, h.value, minw.value, minh.value, maxw.value,
+        maxh.value
+    )
+
+  def extractBox(self) -> Tuple[bool, int, int, int]:
+    """
+    Calls Qt's 'bool QCss::ValueExtractor::extractBox(int *margins, int
+    *paddings, int *spacing)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractBox
+
+    Returns
+    -------
+
+    Tuple[bool, int, int, int]
+      What Qt gave back. Then what Qt left in 'margins', 'paddings' and
+      'spacing'.
+    """
+    #  bool QCss::ValueExtractor::extractBox(int *margins, int *paddings, int
+    #      *spacing)
+    margins = ctypes.c_int()
+    paddings = ctypes.c_int()
+    spacing = ctypes.c_int()
+    given = self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor10extractBoxEPiS1_S1_',
+        ctypes.addressof(margins), ctypes.addressof(paddings),
+        ctypes.addressof(spacing),
+    )
+    return given, margins.value, paddings.value, spacing.value
+
+  @overload(WAIT['QCss.Declaration'])
+  def lengthValues(self, decl: QCss.Declaration) -> int:
+    """
+    Calls Qt's 'void QCss::ValueExtractor::lengthValues(const Declaration
+    &decl, int *m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#lengthValues
+
+    Parameters
+    ----------
+
+    decl : QCss.Declaration
+      Passed on as a value: Qt reads the C++ QCss::Declaration, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'm', in that order.
+    """
+    #  void QCss::ValueExtractor::lengthValues(const Declaration &decl, int
+    #      *m)
+    m = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN4QCss14ValueExtractor12lengthValuesERKNS_11DeclarationEPi',
+        self._valueOf(decl), ctypes.addressof(m),
+    )
+    return m.value
 
   @overload(WAIT['QCss.Declaration'])
   def textLength(self, decl: QCss.Declaration) -> QTextLength:
@@ -385,16 +513,6 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     )
     from . import QTextLength
     return QTextLength._cuteOwning(address)
-
-  def extractFont(self) -> None:
-    """
-    Calls Qt's 'void QCss::ValueExtractor::extractFont()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcss-valueextractor.html#extractFont
-    """
-    #  void QCss::ValueExtractor::extractFont()
-    self.uglySide.call('ritual_ZN4QCss14ValueExtractor11extractFontEv')
 
   @overload(WAIT['QCss.Value'])
   def lengthValue(self, v: QCss.Value) -> QCss.LengthData:
@@ -514,14 +632,14 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   def borderValue(*__, **_) -> Never:
     """
     Qt's 'void QCss::ValueExtractor::borderValue(const Declaration &decl, int
-    *width, QCss::BorderStyle *style, QBrush *color)': takes a number to
-    change where it is.
+    *width, QCss::BorderStyle *style, QBrush *color)': names
+    'QCss::BorderStyle', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCss.ValueExtractor.borderValue' has no cute function yet. Qt's "
         "'void QCss::ValueExtractor::borderValue(const Declaration &decl, "
-        "int *width, QCss::BorderStyle *style, QBrush *color)': takes a "
-        "number to change where it is.")
+        "int *width, QCss::BorderStyle *style, QBrush *color)': names "
+        "'QCss::BorderStyle', which has no cute class yet.")
 
   @staticmethod
   def extractBackground(*__, **_) -> Never:
@@ -542,38 +660,14 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   def extractBorder(*__, **_) -> Never:
     """
     Qt's 'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii)': takes a number to change
-    where it is.
+    *colors, BorderStyle *Styles, QSize *radii)': names 'QCss::BorderStyle',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCss.ValueExtractor.extractBorder' has no cute function yet. Qt's "
         "'bool QCss::ValueExtractor::extractBorder(int *borders, QBrush "
-        "*colors, BorderStyle *Styles, QSize *radii)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def extractBox(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractBox(int *margins, int *paddings,
-    int *spacing)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractBox' has no cute function yet. Qt's "
-        "'bool QCss::ValueExtractor::extractBox(int *margins, int "
-        "*paddings, int *spacing)': takes a number to change where it is.")
-
-  @staticmethod
-  def extractGeometry(*__, **_) -> Never:
-    """
-    Qt's 'bool QCss::ValueExtractor::extractGeometry(int *w, int *h, int
-    *minw, int *minh, int *maxw, int *maxh)': takes a number to change where
-    it is.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.extractGeometry' has no cute function yet. "
-        "Qt's 'bool QCss::ValueExtractor::extractGeometry(int *w, int *h, "
-        "int *minw, int *minh, int *maxw, int *maxh)': takes a number to "
-        "change where it is.")
+        "*colors, BorderStyle *Styles, QSize *radii)': names "
+        "'QCss::BorderStyle', which has no cute class yet.")
 
   @staticmethod
   def extractImage(*__, **_) -> Never:
@@ -592,36 +686,25 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   def extractOutline(*__, **_) -> Never:
     """
     Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, QBrush
-    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': takes a
-    number to change where it is.
+    *colors, BorderStyle *Styles, QSize *radii, int *offsets)': names
+    'QCss::BorderStyle', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCss.ValueExtractor.extractOutline' has no cute function yet. "
         "Qt's 'bool QCss::ValueExtractor::extractOutline(int *borders, "
         "QBrush *colors, BorderStyle *Styles, QSize *radii, int *offsets)': "
-        "takes a number to change where it is.")
+        "names 'QCss::BorderStyle', which has no cute class yet.")
 
   @staticmethod
   def extractPosition(*__, **_) -> Never:
     """
     Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, int *r,
     int *b, QCss::Origin *a4, Qt::Alignment *a5, QCss::PositionMode *a6,
-    Qt::Alignment *a7)': takes a number to change where it is.
+    Qt::Alignment *a7)': names 'QCss::Origin', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QCss.ValueExtractor.extractPosition' has no cute function yet. "
         "Qt's 'bool QCss::ValueExtractor::extractPosition(int *l, int *t, "
         "int *r, int *b, QCss::Origin *a4, Qt::Alignment *a5, "
-        "QCss::PositionMode *a6, Qt::Alignment *a7)': takes a number to "
-        "change where it is.")
-
-  @staticmethod
-  def lengthValues(*__, **_) -> Never:
-    """
-    Qt's 'void QCss::ValueExtractor::lengthValues(const Declaration &decl,
-    int *m)': takes a number to change where it is.
-    """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.lengthValues' has no cute function yet. Qt's "
-        "'void QCss::ValueExtractor::lengthValues(const Declaration &decl, "
-        "int *m)': takes a number to change where it is.")
+        "QCss::PositionMode *a6, Qt::Alignment *a7)': names 'QCss::Origin', "
+        "which has no cute class yet.")

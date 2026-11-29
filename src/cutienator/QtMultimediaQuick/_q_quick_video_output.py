@@ -180,6 +180,12 @@ class QQuickVideoOutput(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickVideoOutput'
 
+  #  What C++ makes a QQuickVideoOutput of, unasked, where a
+  #  QQuickVideoOutput is taken: the one argument of each constructor Qt does
+  #  not declare 'explicit'. A call given one of these where a
+  #  QQuickVideoOutput is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  A C++ QQuickVideoOutput Python makes is of a C++ class of ours, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
@@ -393,7 +399,7 @@ class QQuickVideoOutput(QQuickItem):
     )
 
   @overload(int)
-  def setOrientation(self, a0: int) -> None:
+  def setOrientation(self, orientation: int) -> None:
     """
     Calls Qt's 'void QQuickVideoOutput::setOrientation(int a0)'.
 
@@ -403,14 +409,16 @@ class QQuickVideoOutput(QQuickItem):
     Parameters
     ----------
 
-    a0 : int
+    orientation : int
       Passed on as it is.
     """
     #  void QQuickVideoOutput::setOrientation(int a0)
-    self.uglySide.call('ritual_ZN17QQuickVideoOutput14setOrientationEi', a0)
+    self.uglySide.call(
+        'ritual_ZN17QQuickVideoOutput14setOrientationEi', orientation,
+    )
 
   @overload(bool)
-  def setMirrored(self, a0: bool) -> None:
+  def setMirrored(self, mirrored: bool) -> None:
     """
     Calls Qt's 'void QQuickVideoOutput::setMirrored(bool a0)'.
 
@@ -419,11 +427,13 @@ class QQuickVideoOutput(QQuickItem):
     Parameters
     ----------
 
-    a0 : bool
+    mirrored : bool
       Passed on as it is.
     """
     #  void QQuickVideoOutput::setMirrored(bool a0)
-    self.uglySide.call('ritual_ZN17QQuickVideoOutput11setMirroredEb', a0)
+    self.uglySide.call(
+        'ritual_ZN17QQuickVideoOutput11setMirroredEb', mirrored,
+    )
 
   @overload(EndOfStreamPolicy)
   def setEndOfStreamPolicy(self, policy: EndOfStreamPolicy) -> None:
@@ -635,8 +645,8 @@ class QQuickVideoOutput(QQuickItem):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      oldNode: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickVideoOutput::updatePaintNode(QSGNode *a0,
@@ -648,11 +658,11 @@ class QQuickVideoOutput(QQuickItem):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    oldNode : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -673,7 +683,7 @@ class QQuickVideoOutput(QQuickItem):
           'ritual_own_ZN17QQuickVideoOutput15updatePaintNodeEP7QSGNodePN10Q'
           'QuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(oldNode, 'QSGNode'), self._addressOf(data),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
@@ -808,7 +818,7 @@ class QQuickVideoOutput(QQuickItem):
     )
 
   @overload(QSize)
-  def _q_newFrame(self, a0: QSize) -> None:
+  def _q_newFrame(self, size: QSize) -> None:
     """
     Calls Qt's 'void QQuickVideoOutput::_q_newFrame(QSize a0)'.
 
@@ -817,13 +827,13 @@ class QQuickVideoOutput(QQuickItem):
     Parameters
     ----------
 
-    a0 : QSize
+    size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
     """
     #  void QQuickVideoOutput::_q_newFrame(QSize a0)
     self.uglySide.call(
         'ritual_ZN17QQuickVideoOutput11_q_newFrameE5QSize',
-        self._valueOf(a0),
+        self._valueOf(size),
     )
 
   def _q_updateGeometry(self) -> None:

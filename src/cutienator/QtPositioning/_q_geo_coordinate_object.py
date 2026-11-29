@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -62,10 +63,6 @@ class QGeoCoordinateObject(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoCoordinateObject::~QGeoCoordinateObject()': the destructor:
     Python never removes a C++ QGeoCoordinateObject.
-  - Qt's 'bool QGeoCoordinateObject::operator==(const QGeoCoordinateObject
-    &other) const': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QGeoCoordinateObject::operator!=(const QGeoCoordinateObject
-    &other) const': takes a type Python has no way to hand over yet.
   - Qt's 'QBindable<QGeoCoordinate>
     QGeoCoordinateObject::bindableCoordinate()': gives a type Python has no
     way to take yet.
@@ -163,6 +160,12 @@ class QGeoCoordinateObject(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoCoordinateObject'
+
+  #  What C++ makes a QGeoCoordinateObject of, unasked, where a
+  #  QGeoCoordinateObject is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QGeoCoordinateObject is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QGeoCoordinate',)
 
   #  A C++ QGeoCoordinateObject Python makes is of a C++ class of ours, in
   #  which Python can take functions over. This ritual hands one over; see
@@ -279,6 +282,28 @@ class QGeoCoordinateObject(QObject):
         self._valueOf(other),
     )
 
+  @overload(THIS)
+  def __eq__(self, other: QGeoCoordinateObject) -> bool:
+    """
+    Calls Qt's 'bool QGeoCoordinateObject::operator==(const
+    QGeoCoordinateObject &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocoordinateobject.html#operator==
+
+    Parameters
+    ----------
+
+    other : QGeoCoordinateObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoCoordinateObject::operator==(const QGeoCoordinateObject
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK20QGeoCoordinateObjecteqERKS_', self._addressOf(other),
+    )
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -309,6 +334,28 @@ class QGeoCoordinateObject(QObject):
     return self.uglySide.call(
         'ritual_ZNK20QGeoCoordinateObjectneERK14QGeoCoordinate',
         self._valueOf(other),
+    )
+
+  @overload(THIS)
+  def __ne__(self, other: QGeoCoordinateObject) -> bool:
+    """
+    Calls Qt's 'bool QGeoCoordinateObject::operator!=(const
+    QGeoCoordinateObject &other) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocoordinateobject.html#operator!=
+
+    Parameters
+    ----------
+
+    other : QGeoCoordinateObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QGeoCoordinateObject::operator!=(const QGeoCoordinateObject
+    #      &other) const
+    return self.uglySide.call(
+        'ritual_ZNK20QGeoCoordinateObjectneERKS_', self._addressOf(other),
     )
 
   @overload.fallback

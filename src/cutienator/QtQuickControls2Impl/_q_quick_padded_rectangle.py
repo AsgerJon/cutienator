@@ -141,6 +141,12 @@ class QQuickPaddedRectangle(QQuickRectangle):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPaddedRectangle'
 
+  #  What C++ makes a QQuickPaddedRectangle of, unasked, where a
+  #  QQuickPaddedRectangle is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickPaddedRectangle is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QQuickItem',)
+
   #  Fallback Variables
 
   #  Private Variables
@@ -601,8 +607,8 @@ class QQuickPaddedRectangle(QQuickRectangle):
   @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
-      a0: Optional[QSGNode],
-      a1: Optional[QQuickItem.UpdatePaintNodeData],
+      node: Optional[QSGNode],
+      data: Optional[QQuickItem.UpdatePaintNodeData],
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QQuickPaddedRectangle::updatePaintNode(QSGNode *a0,
@@ -614,11 +620,11 @@ class QQuickPaddedRectangle(QQuickRectangle):
     Parameters
     ----------
 
-    a0 : Optional[QSGNode]
+    node : Optional[QSGNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    a1 : Optional[QQuickItem.UpdatePaintNodeData]
+    data : Optional[QQuickItem.UpdatePaintNodeData]
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
@@ -639,7 +645,7 @@ class QQuickPaddedRectangle(QQuickRectangle):
           'ritual_own_ZN21QQuickPaddedRectangle15updatePaintNodeEP7QSGNodeP'
           'N10QQuickItem19UpdatePaintNodeDataE')
     address = self.uglySide.call(
-        ritual, self._addressOf(a0, 'QSGNode'), self._addressOf(a1),
+        ritual, self._addressOf(node, 'QSGNode'), self._addressOf(data),
     )
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)

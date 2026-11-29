@@ -91,6 +91,12 @@ class QUnsortedModelEngine(QCompletionEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUnsortedModelEngine'
 
+  #  What C++ makes a QUnsortedModelEngine of, unasked, where a
+  #  QUnsortedModelEngine is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QUnsortedModelEngine is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QCompleterPrivate',)
+
   #  Qt's '~QUnsortedModelEngine()'. Naming it makes this a value class:
   #  Python owns every C++ QUnsortedModelEngine behind a cute one, and
   #  removes it by this ritual.
@@ -169,7 +175,7 @@ class QUnsortedModelEngine(QCompletionEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
-  def filterOnDemand(self, a0: int) -> None:
+  def filterOnDemand(self, n: int) -> None:
     """
     Calls Qt's 'void QUnsortedModelEngine::filterOnDemand(int a0)'.
 
@@ -179,17 +185,17 @@ class QUnsortedModelEngine(QCompletionEngine):
     Parameters
     ----------
 
-    a0 : int
+    n : int
       Passed on as it is.
     """
     #  void QUnsortedModelEngine::filterOnDemand(int a0)
     ritual = 'ritual_ZN20QUnsortedModelEngine14filterOnDemandEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QUnsortedModelEngine14filterOnDemandEi'
-    self.uglySide.call(ritual, a0)
+    self.uglySide.call(ritual, n)
 
   @overload(str, QModelIndex, int)
-  def filter(self, a0: str, a1: QModelIndex, a2: int) -> QMatchData:
+  def filter(self, part: str, parent: QModelIndex, n: int) -> QMatchData:
     """
     Calls Qt's 'QMatchData QUnsortedModelEngine::filter(const QString &a0,
     const QModelIndex &a1, int a2)'.
@@ -199,14 +205,14 @@ class QUnsortedModelEngine(QCompletionEngine):
     Parameters
     ----------
 
-    a0 : str
+    part : str
       Passed on as it is: a QString is made of it for the call.
 
-    a1 : QModelIndex
+    parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
 
-    a2 : int
+    n : int
       Passed on as it is.
 
     Returns
@@ -223,7 +229,7 @@ class QUnsortedModelEngine(QCompletionEngine):
       ritual = (
           'ritual_own_ZN20QUnsortedModelEngine6filterERK7QStringRK11QModelI'
           'ndexi')
-    address = self.uglySide.call(ritual, a0, self._valueOf(a1), a2)
+    address = self.uglySide.call(ritual, part, self._valueOf(parent), n)
     from . import QMatchData
     return QMatchData._cuteOwning(address)
 

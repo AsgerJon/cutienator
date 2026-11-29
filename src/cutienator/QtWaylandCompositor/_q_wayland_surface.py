@@ -95,7 +95,7 @@ class QWaylandSurface(QWaylandObject):
   - Qt's 'struct wl_resource *QWaylandSurface::resource() const': gives
     'struct wl_resource', which has no cute class yet.
   - Qt's 'QWaylandSurface::QWaylandSurface(QWaylandSurfacePrivate &dptr)':
-    takes a type Python has no way to hand over yet.
+    names 'QWaylandSurfacePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

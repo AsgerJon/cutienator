@@ -35,6 +35,7 @@ else:
   QDropEvent = WAIT['QDropEvent']
   QEvent = WAIT['QEvent']
   QItemSelection = WAIT['QItemSelection']
+  QListViewPrivate = WAIT['QListViewPrivate']
   QModelIndex = WAIT['QModelIndex']
   QMouseEvent = WAIT['QMouseEvent']
   QPaintEvent = WAIT['QPaintEvent']
@@ -80,7 +81,7 @@ class QListView(QAbstractItemView):
   'rectForIndex', 'setPositionForIndex', 'setSelection',
   'visualRegionForSelection', 'selectedIndexes', 'updateGeometries',
   'isIndexHidden', 'selectionChanged', 'currentChanged', 'viewportSizeHint',
-  'visualIndex', 'd_func'. It can be made from Python, in 1 way; see
+  'visualIndex', 'd_func'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -92,11 +93,9 @@ class QListView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QListView::~QListView()': the destructor: Python never removes a
     C++ QListView.
-  - Qt's 'QListView::QListView(QListViewPrivate &a0, QWidget *parent)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'void QListView::dataChanged(const QModelIndex &topLeft, const
-    QModelIndex &bottomRight, const QList<int> &roles)': takes a type Python
-    has no way to hand over yet.
+    QModelIndex &bottomRight, const QList<int> &roles)': names 'QList<int>',
+    which has no cute class yet.
   - Qt's 'QModelIndex QListView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -218,6 +217,12 @@ class QListView(QAbstractItemView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListView'
+
+  #  What C++ makes a QListView of, unasked, where a QListView is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QListView is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QListViewPrivate',)
 
   #  A C++ QListView Python makes is of a C++ class of ours, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -1076,6 +1081,37 @@ class QListView(QAbstractItemView):
     #  QListView::QListView(QWidget *parent)
     self._noteCreation(QListView, lambda: Rituals.call(
         'ritual_ZN9QListViewC1EP7QWidget', self._addressOf(parent),
+    ))
+
+  @overload(QListViewPrivate)
+  @overload(QListViewPrivate, QWidget)
+  @overload(QListViewPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QListViewPrivate,
+      parent: Optional[QWidget] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QListView::QListView(QListViewPrivate
+    &a0, QWidget *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#QListView
+
+    Parameters
+    ----------
+
+    dd : QListViewPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QListView::QListView(QListViewPrivate &a0, QWidget *parent)
+    self._noteCreation(QListView, lambda: Rituals.call(
+        'ritual_ZN9QListViewC1ER16QListViewPrivateP7QWidget',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

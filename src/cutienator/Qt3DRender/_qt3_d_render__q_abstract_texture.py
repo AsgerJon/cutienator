@@ -45,13 +45,13 @@ class QAbstractTexture(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractTexture that has a ritual and
-  that Python can call so far, 57 names in all: 'metaObject', 'tr', 'target',
+  that Python can call so far, 58 names in all: 'metaObject', 'tr', 'target',
   'format', 'generateMipMaps', 'status', 'addTextureImage',
-  'removeTextureImage', 'wrapMode', 'setSize', 'minificationFilter',
-  'magnificationFilter', 'maximumAnisotropy', 'comparisonFunction',
-  'comparisonMode', 'width', 'height', 'depth', 'layers', 'samples',
-  'mipLevels', 'handleType', 'handle', 'updateData', 'setFormat',
-  'setGenerateMipMaps', 'setWidth', 'setHeight', 'setDepth',
+  'removeTextureImage', 'setWrapMode', 'wrapMode', 'setSize',
+  'minificationFilter', 'magnificationFilter', 'maximumAnisotropy',
+  'comparisonFunction', 'comparisonMode', 'width', 'height', 'depth',
+  'layers', 'samples', 'mipLevels', 'handleType', 'handle', 'updateData',
+  'setFormat', 'setGenerateMipMaps', 'setWidth', 'setHeight', 'setDepth',
   'setMinificationFilter', 'setMagnificationFilter', 'setMaximumAnisotropy',
   'setComparisonFunction', 'setComparisonMode', 'setLayers', 'setSamples',
   'setMipLevels', 'formatChanged', 'statusChanged', 'generateMipMapsChanged',
@@ -60,7 +60,7 @@ class QAbstractTexture(Qt3DCore.QNode):
   'maximumAnisotropyChanged', 'comparisonFunctionChanged',
   'comparisonModeChanged', 'layersChanged', 'samplesChanged',
   'handleTypeChanged', 'handleChanged', 'mipLevelsChanged', 'setStatus',
-  'setHandle', 'setHandleType', 'd_func'. It can be made from Python, in 2
+  'setHandle', 'setHandleType', 'd_func'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -75,13 +75,6 @@ class QAbstractTexture(Qt3DCore.QNode):
   - Qt's 'QList<QAbstractTextureImage *>
     Qt3DRender::QAbstractTexture::textureImages() const': gives a type Python
     has no way to take yet.
-  - Qt's 'void Qt3DRender::QAbstractTexture::setWrapMode(const
-    QTextureWrapMode &wrapMode)': takes a type Python has no way to hand over
-    yet.
-  - Qt's
-    'Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
-    &dd, Qt3DCore::QNode *parent)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'const QAbstractTexturePrivate
     *Qt3DRender::QAbstractTexture::d_func() const': takes in Python what
     'QAbstractTexturePrivate *Qt3DRender::QAbstractTexture::d_func()' takes.
@@ -106,8 +99,8 @@ class QAbstractTexture(Qt3DCore.QNode):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DRender::QAbstractTexture that has no cute function
-    yet, 'setWrapMode', 'textureImages', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'textureImages', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QAbstractTexture, each a class in
@@ -689,6 +682,30 @@ class QAbstractTexture(Qt3DCore.QNode):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(WAIT['Qt3DRender.QTextureWrapMode'])
+  def setWrapMode(self, wrapMode: Qt3DRender.QTextureWrapMode) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QAbstractTexture::setWrapMode(const
+    QTextureWrapMode &wrapMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttexture.html#setWrapMode
+
+    Parameters
+    ----------
+
+    wrapMode : Qt3DRender.QTextureWrapMode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void Qt3DRender::QAbstractTexture::setWrapMode(const QTextureWrapMode
+    #      &wrapMode)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender16QAbstractTexture11setWrapModeERKNS_16QTextu'
+        'reWrapModeE',
+        self._addressOf(wrapMode),
+    )
+
   @overload(int)
   @overload(int, int)
   @overload(int, int, int)
@@ -1123,6 +1140,41 @@ class QAbstractTexture(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender16QAbstractTextureC1ENS0_6TargetEPN8Qt3DCore5'
         'QNodeE',
         target.value, self._addressOf(parent),
+    ))
+
+  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'])
+  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'], Qt3DCore.QNode)
+  @overload(WAIT['Qt3DRender.QAbstractTexturePrivate'], NoneType)
+  def __init__(
+      self,
+      dd: Qt3DRender.QAbstractTexturePrivate,
+      parent: Optional[Qt3DCore.QNode] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
+    &dd, Qt3DCore::QNode *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttexture.html#QAbstractTexture
+
+    Parameters
+    ----------
+
+    dd : Qt3DRender.QAbstractTexturePrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  Qt3DRender::QAbstractTexture::QAbstractTexture(QAbstractTexturePrivate
+    #      &dd, Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractTexture, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender16QAbstractTextureC1ERNS_23QAbstractTexturePr'
+        'ivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1621,19 +1673,6 @@ class QAbstractTexture(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender16QAbstractTexture6d_funcEv',
     )
     return Qt3DRender.QAbstractTexturePrivate._cuteAt(address)
-
-  @staticmethod
-  def setWrapMode(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::QAbstractTexture::setWrapMode(const
-    QTextureWrapMode &wrapMode)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTexture.setWrapMode' has no cute function "
-        "yet. Qt's 'void Qt3DRender::QAbstractTexture::setWrapMode(const "
-        "QTextureWrapMode &wrapMode)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def textureImages(*__, **_) -> Never:

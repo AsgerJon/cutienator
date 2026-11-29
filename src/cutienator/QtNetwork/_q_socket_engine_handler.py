@@ -183,7 +183,7 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
   def createSocketEngine(
       self,
       socketType: QAbstractSocket.SocketType,
-      a1: QNetworkProxy,
+      proxy: QNetworkProxy,
       parent: Optional[QObject],
   ) -> Optional[QAbstractSocketEngine]:
     """
@@ -200,7 +200,7 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
     socketType : QAbstractSocket.SocketType
       Passed on as its number.
 
-    a1 : QNetworkProxy
+    proxy : QNetworkProxy
       Passed on as a value: Qt reads the C++ QNetworkProxy, which stays
       Python's own.
 
@@ -221,7 +221,7 @@ class QSocketEngineHandler(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN20QSocketEngineHandler18createSocketEngineEN15QAbstractSo'
         'cket10SocketTypeERK13QNetworkProxyP7QObject',
-        socketType.value, self._valueOf(a1), self._addressOf(parent,
+        socketType.value, self._valueOf(proxy), self._addressOf(parent,
         'QObject'),
     )
     from . import QAbstractSocketEngine

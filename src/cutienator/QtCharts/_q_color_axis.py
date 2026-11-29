@@ -26,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QColorAxisPrivate = WAIT['QColorAxisPrivate']
   QLinearGradient = WAIT['QLinearGradient']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,7 +51,7 @@ class QColorAxis(QAbstractAxis):
   'size', 'setGradient', 'gradient', 'setAutoRange', 'autoRange',
   'minChanged', 'maxChanged', 'rangeChanged', 'tickCountChanged',
   'gradientChanged', 'sizeChanged', 'autoRangeChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QColorAxis(QAbstractAxis):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QColorAxis::~QColorAxis()': the destructor: Python never removes a
     C++ QColorAxis.
-  - Qt's 'QColorAxis::QColorAxis(QColorAxisPrivate &d, QObject *parent)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'const QColorAxisPrivate *QColorAxis::d_func() const': takes in
     Python what 'QColorAxisPrivate *QColorAxis::d_func()' takes.
 
@@ -393,6 +392,37 @@ class QColorAxis(QAbstractAxis):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QColorAxisPrivate)
+  @overload(QColorAxisPrivate, QObject)
+  @overload(QColorAxisPrivate, NoneType)
+  def __init__(
+      self,
+      d: QColorAxisPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QColorAxis::QColorAxis(QColorAxisPrivate
+    &d, QObject *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcoloraxis.html#QColorAxis
+
+    Parameters
+    ----------
+
+    d : QColorAxisPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QColorAxis::QColorAxis(QColorAxisPrivate &d, QObject *parent)
+    self._noteCreation(QColorAxis, lambda: Rituals.call(
+        'ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
